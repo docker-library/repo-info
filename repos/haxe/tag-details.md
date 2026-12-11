@@ -88,68 +88,68 @@
 ## `haxe:4.0`
 
 ```console
-$ docker pull haxe@sha256:55dd725c2395269ac4947ca3eb84c35ab32fa9888f5cfea01571f6856732f9d1
+$ docker pull haxe@sha256:67c6a071c21ec3d3f1784a7fe94fa194aba527b75e34351ac562f238cda34e38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.0` - windows version 10.0.26100.34029; amd64
+### `haxe:4.0` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:3604cfe612f302a1031a3911146687ec15bc50b33dfa58f2d2c5e0c6fb5ee5ba
+$ docker pull haxe@sha256:04dc20358231226a0189b8465d28c3ce4ca8dd733eb4bd28201e0725c1f2c99e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2441738370 bytes)**  
+-	Total Size: **2.4 GB (2442150637 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf1bee6553577f0f4f418cca10e7861a9ed2f8328b1fec22369b46725134cfec`
+-	Image ID: `sha256:49c840e183c0c80ef9765d169616f53293935bfdf1a7810131c2334503de1bd5`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:40 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Fri, 11 Dec 2026 00:43:49 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:44:04 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:17 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:18 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:20:30 GMT
+# Fri, 11 Dec 2026 00:44:55 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:45:01 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:45:02 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Fri, 11 Dec 2026 00:45:07 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:45:14 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:45:15 GMT
 CMD ["haxe"]
 ```
 
@@ -158,137 +158,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcf136348d74499accee5cb96341541fb58f7e1d113efe4b2afcd50e6bf977a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:ea613d9950fac7b340ec290c240710bcd24ff1058fc6773230f27806884c4375`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:194765996c482f15f42cd697211688f5993b7393117650a469cbca9e768c82fa`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1299 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:69057d11a0356d33cdb300274be39f06a0e62ef42adfc2672cccd86074293ede`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
+	-	`sha256:8f32623b674f4cb6521e534f63e0ef7f1bde29fded66ff5484760f180cb3a509`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcdea5a65b170bd1c9f9e4b305c9a4ca5a782f8389f169470b0e2b22f08691f4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:03804fb44af89f522e9f8f54ee731d62dda417c8a94726c6b648c998a83ce026`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5499d32c28f9936b788752074dad598a8fc84972024be8994960122f8847f36c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:df28dbbf5e9441b8def6ce9cd1c64c3ef6d42d0d612f4341c84758ef98e16a6c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:24 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4160a4b4fae74e724ff141db6ca3f0f1c134ef95c1ba2767f3fe33f6b8ec3507`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:656f1416c45a9324cca09952a4d6329b8295616d308a6da98b557d460557aa1f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c20a9e0930db6a37cfbea4f35c3af6ff20a5a7aa045285bacfcebb0bdac3e7ea`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 352.0 KB (351957 bytes)  
+	-	`sha256:a2c186f3b7f4f288ca6a89a6c738eda80528f5b6743efb663337f8c1d2aa64bd`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b5ab28454249345ac8e83a1a9595c8c7ffe95e3fb91a72b0ca7b6622ed3417c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12924519 bytes)  
+	-	`sha256:b83e4bffb3d3c54fd4382ad58fecfbdbf94c78f5abb8ba6b5b5a568bf3985aad`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 348.4 KB (348415 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0f1219d0167918c734a6a8fa3bdd98b74b606ead5ca195ebf0b756455611cd7b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 364.8 KB (364808 bytes)  
+	-	`sha256:d56059e7195481dee8b67060c363286cf00cf21d3272a5e4613df1e6970fd886`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 12.9 MB (12921010 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:511fc657c4855a7639fa089676cfe9f3ba7c6bc2b4ae41ab7bb88cb64810f664`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:2b32b9dd6a40300c57fae2c1aa5ef2f302173bce96f82fb6df97ecdeea9a3980`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 362.1 KB (362128 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b824b894e6fa1ebba91769f1d80396d5f4fc92199b469f3ad62dfee658275f59`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be9c92c3edca86c1c12b024dd31a1e0d4dbdf495feb3b695abbd81f9b2b51a11`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 2.2 MB (2205380 bytes)  
+	-	`sha256:dee4abb278f1bca7f28c147e2bdd3e8a4c433c82847c905f7875d08f88eed71c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
+		Size: 2.2 MB (2202402 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0cad026f024b42c420dc078128e165f87c459b229e9cbee7658ff965bc2cd254`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:a32f0697f77ab95615162762375f5d3f0ffba4caa61c48fa4b66b65167c6ef99`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcb8c7779ef24cd0554148db5418fd20d77b103b8fae0e37f3763fa44190952`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 7.2 MB (7203460 bytes)  
+	-	`sha256:0760d2a2f0e99d4d8dc117019cf479e0304f615f474615fc2df3e08abbbb30f2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 7.2 MB (7200339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dadbad53c115282497283b321b439345f8d90b39a7e029699ba973cbc0117b44`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 362.5 KB (362534 bytes)  
+	-	`sha256:62688ec126c6abca15fe92cc798895a9907e838ccaa6b7e43a1b3ee4cf565810`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 401.8 KB (401789 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:75bb46519ec76057d879389926e2d95f7cda38c41d1e144e48c203ee233702fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+	-	`sha256:8fa9198c5473cdfee706ac19ffd1abc054f7b65f5e1032fad612ebcc950faa14`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c722d909150103cdf52638b4aeb0aedf5057984b45d2bf2f2c2810ca3a25f480`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 407.1 KB (407071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:65cfeeaa8eb305d21a93196dc62dda092d92807e10f12187d3002cbcde9a925a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 425.4 KB (425421 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d7067bcd192c6773dfe59441bb4fea0974edfe6eef7e1ebf42060b5596234bf`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40fc9037733b23b237e7ced0db354ebbd4d9bed92e5920ac9ac244ee5409cd52`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 369.4 KB (369427 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5f82d59c4691a50df617d8bb70c06b6224c246ac353c561f8ad73f0c9587c7d6`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 387.0 KB (387018 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3878d6ff0afdb203928882bbd51a73e17e4aef3f3f4534a3ed705496456e14da`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.0` - windows version 10.0.20348.6016; amd64
+### `haxe:4.0` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:5ca8039bb29a2585330cbeae33ee60d05e1a08a02f821c6a1e5aa4eb180775e9
+$ docker pull haxe@sha256:017e413e7600a3102cb1b88b74bdea8c2bd540151b163fa028e7e3642d9b84ee
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285379292 bytes)**  
+-	Total Size: **2.3 GB (2285562673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f6887fd6ea5b44caca48bccc125c15112afc818d40b4dab0ea799c5b7d2d727`
+-	Image ID: `sha256:7b59040cd1de9fe323ef4da4d75d00ada001a4fbcd62a6e056e056e8bd5e1b18`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:28 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:29 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:58:36 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:58:54 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:22:52 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:01 GMT
+# Fri, 11 Dec 2026 00:59:08 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 00:59:09 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 00:59:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:53 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:04 GMT
+# Fri, 11 Dec 2026 00:59:59 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:12 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 CMD ["haxe"]
 ```
 
@@ -297,148 +297,148 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:be2fee53ede656d1c46b5f1adef3ed3b2a280f3afcf7f49c97337d07b5b15046`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e351ef426519f9c74743aa567499f69e895c6694dbcae81ff8f5ddde928be3d5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:daab90b13d40009ceac89671491e579546e1965eabeba3e9746fa4d934520865`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57a116b734266a05a3cbf69f840f9826ca013eff891f609ba01e04d135986d18`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:f5f71f26261939743dd9921ae02fe80c649c8234808b4e5de51b0645b5614d22`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:e8aa638c73d204416d504baad5b872246c37c30c2701e5246fa43608bfd99fb4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 348.5 KB (348490 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6f046fd9dacb81b3a7f38f66dbdf7978f69209e3eefc425bd6adb7fd90b2c96`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 12.9 MB (12911930 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a48024d912639a199570e5c109d14ed72da1fb56d39bffe8da4eac1ef655946`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 356.6 KB (356605 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:52a4aac89ec7db1186107ab63fbb3388ff8c97fe025aec79b9a4e71a92e0dd88`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1337 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9fe8b2a1a2d8b72ebb74c091e0695cba449d40673b8f50db0a538cfff0633a85`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 2.2 MB (2187330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:25ddfd3e293e9b616d1e0aabd703e0c2ff233e221c3c31f98fbdd94d377c5e41`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:16bd418d19d1d315c6836b5cd162180e946ceaf4258994ffba7a0b565ecdd4ad`  
+		Last Modified: Fri, 11 Dec 2026 01:00:16 GMT  
+		Size: 7.2 MB (7190761 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1f42add754f920fe045757730bc8fb9ce070016393aa5c1ef6e15e66105b006`  
+		Last Modified: Fri, 11 Dec 2026 01:00:12 GMT  
+		Size: 385.6 KB (385559 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1bf6fcbe11d688a7eddf0473f33f12a3b354ed19ee5c98b603cd26bc21acfb3`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
 		Size: 1.3 KB (1334 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:9e91002678f813abea16128eae816e30a9c835f0349e0d4c9113bc4e0081bcd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 396.9 KB (396904 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:21479fc2adbdf1b162bf7a7b6fa8c04f75e800e183b2ed271f514ce6a80333a9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 409.1 KB (409085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b4b049df518653a5fce813b447f0458e393204e1adc1ee566c806c9edd4a58a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:110c36700a5954b66233d8a2b1724399f5b434520a383cf84032ec38c03e8dde`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 2.2 MB (2189384 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:949b68a5bf32c1c011a8b11625e8069e12f49ec16c115facdec95f17ac742b90`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:83f627c5a5893e8969fa137a20e6fc71f0fadce1b2f6cce483d28a760b2a0903`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 7.2 MB (7201613 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f95ec6969c3d74cd769cbc72817a5eb243502c354ec3967430fd17151fccf860`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 352.1 KB (352054 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:35184b7a167a950d6b45e5b9201485a6b4841fdc28dcd6f54572938cc9605d34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1340 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03595ca7be732187c9e61ea952c8872e324fc3702425ca6c4ebc4b1ce4d72438`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 361.2 KB (361201 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d61a04f61fffb6662c1f29ab7e5d7677c54de9c353050bf0e4536c78f2a7243e`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 375.3 KB (375325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779f4e777f4c503610a86e40641edfde819303fb32e5ef750f9c1fe075b4d51b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:f81fe8b9f0d34d287397ba4f6103ffde9c4ae7deeaeba22796370ffda72a389b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.0-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:55dd725c2395269ac4947ca3eb84c35ab32fa9888f5cfea01571f6856732f9d1
+$ docker pull haxe@sha256:67c6a071c21ec3d3f1784a7fe94fa194aba527b75e34351ac562f238cda34e38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.0-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:4.0-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:3604cfe612f302a1031a3911146687ec15bc50b33dfa58f2d2c5e0c6fb5ee5ba
+$ docker pull haxe@sha256:04dc20358231226a0189b8465d28c3ce4ca8dd733eb4bd28201e0725c1f2c99e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2441738370 bytes)**  
+-	Total Size: **2.4 GB (2442150637 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf1bee6553577f0f4f418cca10e7861a9ed2f8328b1fec22369b46725134cfec`
+-	Image ID: `sha256:49c840e183c0c80ef9765d169616f53293935bfdf1a7810131c2334503de1bd5`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:40 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Fri, 11 Dec 2026 00:43:49 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:44:04 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:17 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:18 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:20:30 GMT
+# Fri, 11 Dec 2026 00:44:55 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:45:01 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:45:02 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Fri, 11 Dec 2026 00:45:07 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:45:14 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:45:15 GMT
 CMD ["haxe"]
 ```
 
@@ -447,137 +447,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcf136348d74499accee5cb96341541fb58f7e1d113efe4b2afcd50e6bf977a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:ea613d9950fac7b340ec290c240710bcd24ff1058fc6773230f27806884c4375`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:194765996c482f15f42cd697211688f5993b7393117650a469cbca9e768c82fa`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1299 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:69057d11a0356d33cdb300274be39f06a0e62ef42adfc2672cccd86074293ede`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
+	-	`sha256:8f32623b674f4cb6521e534f63e0ef7f1bde29fded66ff5484760f180cb3a509`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcdea5a65b170bd1c9f9e4b305c9a4ca5a782f8389f169470b0e2b22f08691f4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:03804fb44af89f522e9f8f54ee731d62dda417c8a94726c6b648c998a83ce026`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5499d32c28f9936b788752074dad598a8fc84972024be8994960122f8847f36c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:df28dbbf5e9441b8def6ce9cd1c64c3ef6d42d0d612f4341c84758ef98e16a6c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:24 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4160a4b4fae74e724ff141db6ca3f0f1c134ef95c1ba2767f3fe33f6b8ec3507`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:656f1416c45a9324cca09952a4d6329b8295616d308a6da98b557d460557aa1f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c20a9e0930db6a37cfbea4f35c3af6ff20a5a7aa045285bacfcebb0bdac3e7ea`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 352.0 KB (351957 bytes)  
+	-	`sha256:a2c186f3b7f4f288ca6a89a6c738eda80528f5b6743efb663337f8c1d2aa64bd`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b5ab28454249345ac8e83a1a9595c8c7ffe95e3fb91a72b0ca7b6622ed3417c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12924519 bytes)  
+	-	`sha256:b83e4bffb3d3c54fd4382ad58fecfbdbf94c78f5abb8ba6b5b5a568bf3985aad`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 348.4 KB (348415 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0f1219d0167918c734a6a8fa3bdd98b74b606ead5ca195ebf0b756455611cd7b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 364.8 KB (364808 bytes)  
+	-	`sha256:d56059e7195481dee8b67060c363286cf00cf21d3272a5e4613df1e6970fd886`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 12.9 MB (12921010 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:511fc657c4855a7639fa089676cfe9f3ba7c6bc2b4ae41ab7bb88cb64810f664`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:2b32b9dd6a40300c57fae2c1aa5ef2f302173bce96f82fb6df97ecdeea9a3980`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 362.1 KB (362128 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b824b894e6fa1ebba91769f1d80396d5f4fc92199b469f3ad62dfee658275f59`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be9c92c3edca86c1c12b024dd31a1e0d4dbdf495feb3b695abbd81f9b2b51a11`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 2.2 MB (2205380 bytes)  
+	-	`sha256:dee4abb278f1bca7f28c147e2bdd3e8a4c433c82847c905f7875d08f88eed71c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
+		Size: 2.2 MB (2202402 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0cad026f024b42c420dc078128e165f87c459b229e9cbee7658ff965bc2cd254`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:a32f0697f77ab95615162762375f5d3f0ffba4caa61c48fa4b66b65167c6ef99`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcb8c7779ef24cd0554148db5418fd20d77b103b8fae0e37f3763fa44190952`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 7.2 MB (7203460 bytes)  
+	-	`sha256:0760d2a2f0e99d4d8dc117019cf479e0304f615f474615fc2df3e08abbbb30f2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 7.2 MB (7200339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dadbad53c115282497283b321b439345f8d90b39a7e029699ba973cbc0117b44`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 362.5 KB (362534 bytes)  
+	-	`sha256:62688ec126c6abca15fe92cc798895a9907e838ccaa6b7e43a1b3ee4cf565810`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 401.8 KB (401789 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:75bb46519ec76057d879389926e2d95f7cda38c41d1e144e48c203ee233702fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+	-	`sha256:8fa9198c5473cdfee706ac19ffd1abc054f7b65f5e1032fad612ebcc950faa14`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c722d909150103cdf52638b4aeb0aedf5057984b45d2bf2f2c2810ca3a25f480`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 407.1 KB (407071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:65cfeeaa8eb305d21a93196dc62dda092d92807e10f12187d3002cbcde9a925a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 425.4 KB (425421 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d7067bcd192c6773dfe59441bb4fea0974edfe6eef7e1ebf42060b5596234bf`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40fc9037733b23b237e7ced0db354ebbd4d9bed92e5920ac9ac244ee5409cd52`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 369.4 KB (369427 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5f82d59c4691a50df617d8bb70c06b6224c246ac353c561f8ad73f0c9587c7d6`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 387.0 KB (387018 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3878d6ff0afdb203928882bbd51a73e17e4aef3f3f4534a3ed705496456e14da`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.0-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:4.0-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:5ca8039bb29a2585330cbeae33ee60d05e1a08a02f821c6a1e5aa4eb180775e9
+$ docker pull haxe@sha256:017e413e7600a3102cb1b88b74bdea8c2bd540151b163fa028e7e3642d9b84ee
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285379292 bytes)**  
+-	Total Size: **2.3 GB (2285562673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f6887fd6ea5b44caca48bccc125c15112afc818d40b4dab0ea799c5b7d2d727`
+-	Image ID: `sha256:7b59040cd1de9fe323ef4da4d75d00ada001a4fbcd62a6e056e056e8bd5e1b18`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:28 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:29 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:58:36 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:58:54 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:22:52 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:01 GMT
+# Fri, 11 Dec 2026 00:59:08 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 00:59:09 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 00:59:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:53 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:04 GMT
+# Fri, 11 Dec 2026 00:59:59 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:12 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 CMD ["haxe"]
 ```
 
@@ -586,147 +586,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:be2fee53ede656d1c46b5f1adef3ed3b2a280f3afcf7f49c97337d07b5b15046`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e351ef426519f9c74743aa567499f69e895c6694dbcae81ff8f5ddde928be3d5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:daab90b13d40009ceac89671491e579546e1965eabeba3e9746fa4d934520865`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57a116b734266a05a3cbf69f840f9826ca013eff891f609ba01e04d135986d18`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:f5f71f26261939743dd9921ae02fe80c649c8234808b4e5de51b0645b5614d22`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:e8aa638c73d204416d504baad5b872246c37c30c2701e5246fa43608bfd99fb4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 348.5 KB (348490 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6f046fd9dacb81b3a7f38f66dbdf7978f69209e3eefc425bd6adb7fd90b2c96`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 12.9 MB (12911930 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a48024d912639a199570e5c109d14ed72da1fb56d39bffe8da4eac1ef655946`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 356.6 KB (356605 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:52a4aac89ec7db1186107ab63fbb3388ff8c97fe025aec79b9a4e71a92e0dd88`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1337 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9fe8b2a1a2d8b72ebb74c091e0695cba449d40673b8f50db0a538cfff0633a85`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 2.2 MB (2187330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:25ddfd3e293e9b616d1e0aabd703e0c2ff233e221c3c31f98fbdd94d377c5e41`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:16bd418d19d1d315c6836b5cd162180e946ceaf4258994ffba7a0b565ecdd4ad`  
+		Last Modified: Fri, 11 Dec 2026 01:00:16 GMT  
+		Size: 7.2 MB (7190761 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1f42add754f920fe045757730bc8fb9ce070016393aa5c1ef6e15e66105b006`  
+		Last Modified: Fri, 11 Dec 2026 01:00:12 GMT  
+		Size: 385.6 KB (385559 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1bf6fcbe11d688a7eddf0473f33f12a3b354ed19ee5c98b603cd26bc21acfb3`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
 		Size: 1.3 KB (1334 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:9e91002678f813abea16128eae816e30a9c835f0349e0d4c9113bc4e0081bcd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 396.9 KB (396904 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:21479fc2adbdf1b162bf7a7b6fa8c04f75e800e183b2ed271f514ce6a80333a9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 409.1 KB (409085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b4b049df518653a5fce813b447f0458e393204e1adc1ee566c806c9edd4a58a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:110c36700a5954b66233d8a2b1724399f5b434520a383cf84032ec38c03e8dde`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 2.2 MB (2189384 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:949b68a5bf32c1c011a8b11625e8069e12f49ec16c115facdec95f17ac742b90`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:83f627c5a5893e8969fa137a20e6fc71f0fadce1b2f6cce483d28a760b2a0903`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 7.2 MB (7201613 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f95ec6969c3d74cd769cbc72817a5eb243502c354ec3967430fd17151fccf860`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 352.1 KB (352054 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:35184b7a167a950d6b45e5b9201485a6b4841fdc28dcd6f54572938cc9605d34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1340 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03595ca7be732187c9e61ea952c8872e324fc3702425ca6c4ebc4b1ce4d72438`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 361.2 KB (361201 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d61a04f61fffb6662c1f29ab7e5d7677c54de9c353050bf0e4536c78f2a7243e`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 375.3 KB (375325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779f4e777f4c503610a86e40641edfde819303fb32e5ef750f9c1fe075b4d51b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:f81fe8b9f0d34d287397ba4f6103ffde9c4ae7deeaeba22796370ffda72a389b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.0-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:df74524485b5f5af154b5c5dcec4c8dc44ae36e94e31c2d08972e89225ca99a2
+$ docker pull haxe@sha256:5ec390cc9fe924c0a50af69be9c123d27162d31d04d0e261a13d7ebf6e48280f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:4.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:5ca8039bb29a2585330cbeae33ee60d05e1a08a02f821c6a1e5aa4eb180775e9
+$ docker pull haxe@sha256:017e413e7600a3102cb1b88b74bdea8c2bd540151b163fa028e7e3642d9b84ee
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285379292 bytes)**  
+-	Total Size: **2.3 GB (2285562673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f6887fd6ea5b44caca48bccc125c15112afc818d40b4dab0ea799c5b7d2d727`
+-	Image ID: `sha256:7b59040cd1de9fe323ef4da4d75d00ada001a4fbcd62a6e056e056e8bd5e1b18`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:28 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:29 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:58:36 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:58:54 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:22:52 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:01 GMT
+# Fri, 11 Dec 2026 00:59:08 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 00:59:09 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 00:59:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:53 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:04 GMT
+# Fri, 11 Dec 2026 00:59:59 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:12 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 CMD ["haxe"]
 ```
 
@@ -735,147 +735,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:be2fee53ede656d1c46b5f1adef3ed3b2a280f3afcf7f49c97337d07b5b15046`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e351ef426519f9c74743aa567499f69e895c6694dbcae81ff8f5ddde928be3d5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:daab90b13d40009ceac89671491e579546e1965eabeba3e9746fa4d934520865`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57a116b734266a05a3cbf69f840f9826ca013eff891f609ba01e04d135986d18`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:f5f71f26261939743dd9921ae02fe80c649c8234808b4e5de51b0645b5614d22`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:e8aa638c73d204416d504baad5b872246c37c30c2701e5246fa43608bfd99fb4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 348.5 KB (348490 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6f046fd9dacb81b3a7f38f66dbdf7978f69209e3eefc425bd6adb7fd90b2c96`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 12.9 MB (12911930 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a48024d912639a199570e5c109d14ed72da1fb56d39bffe8da4eac1ef655946`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 356.6 KB (356605 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:52a4aac89ec7db1186107ab63fbb3388ff8c97fe025aec79b9a4e71a92e0dd88`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1337 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9fe8b2a1a2d8b72ebb74c091e0695cba449d40673b8f50db0a538cfff0633a85`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 2.2 MB (2187330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:25ddfd3e293e9b616d1e0aabd703e0c2ff233e221c3c31f98fbdd94d377c5e41`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:16bd418d19d1d315c6836b5cd162180e946ceaf4258994ffba7a0b565ecdd4ad`  
+		Last Modified: Fri, 11 Dec 2026 01:00:16 GMT  
+		Size: 7.2 MB (7190761 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1f42add754f920fe045757730bc8fb9ce070016393aa5c1ef6e15e66105b006`  
+		Last Modified: Fri, 11 Dec 2026 01:00:12 GMT  
+		Size: 385.6 KB (385559 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1bf6fcbe11d688a7eddf0473f33f12a3b354ed19ee5c98b603cd26bc21acfb3`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
 		Size: 1.3 KB (1334 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:9e91002678f813abea16128eae816e30a9c835f0349e0d4c9113bc4e0081bcd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 396.9 KB (396904 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:21479fc2adbdf1b162bf7a7b6fa8c04f75e800e183b2ed271f514ce6a80333a9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 409.1 KB (409085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b4b049df518653a5fce813b447f0458e393204e1adc1ee566c806c9edd4a58a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:110c36700a5954b66233d8a2b1724399f5b434520a383cf84032ec38c03e8dde`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 2.2 MB (2189384 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:949b68a5bf32c1c011a8b11625e8069e12f49ec16c115facdec95f17ac742b90`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:83f627c5a5893e8969fa137a20e6fc71f0fadce1b2f6cce483d28a760b2a0903`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 7.2 MB (7201613 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f95ec6969c3d74cd769cbc72817a5eb243502c354ec3967430fd17151fccf860`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 352.1 KB (352054 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:35184b7a167a950d6b45e5b9201485a6b4841fdc28dcd6f54572938cc9605d34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1340 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03595ca7be732187c9e61ea952c8872e324fc3702425ca6c4ebc4b1ce4d72438`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 361.2 KB (361201 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d61a04f61fffb6662c1f29ab7e5d7677c54de9c353050bf0e4536c78f2a7243e`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 375.3 KB (375325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779f4e777f4c503610a86e40641edfde819303fb32e5ef750f9c1fe075b4d51b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:f81fe8b9f0d34d287397ba4f6103ffde9c4ae7deeaeba22796370ffda72a389b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.0-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:784bdff4ef7e18c13cd840f47e11223a471c6928dade4be6b0d19ed3c1946f43
+$ docker pull haxe@sha256:70c9f49f9f0db30e274e972b2a457cfc1ceb6f4a795f968bcfba022f8c0aec2c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:4.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:4.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:3604cfe612f302a1031a3911146687ec15bc50b33dfa58f2d2c5e0c6fb5ee5ba
+$ docker pull haxe@sha256:04dc20358231226a0189b8465d28c3ce4ca8dd733eb4bd28201e0725c1f2c99e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2441738370 bytes)**  
+-	Total Size: **2.4 GB (2442150637 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf1bee6553577f0f4f418cca10e7861a9ed2f8328b1fec22369b46725134cfec`
+-	Image ID: `sha256:49c840e183c0c80ef9765d169616f53293935bfdf1a7810131c2334503de1bd5`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:40 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Fri, 11 Dec 2026 00:43:49 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:44:04 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:17 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:18 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:20:30 GMT
+# Fri, 11 Dec 2026 00:44:55 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:45:01 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:45:02 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Fri, 11 Dec 2026 00:45:07 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:45:14 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:45:15 GMT
 CMD ["haxe"]
 ```
 
@@ -884,148 +884,148 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcf136348d74499accee5cb96341541fb58f7e1d113efe4b2afcd50e6bf977a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:ea613d9950fac7b340ec290c240710bcd24ff1058fc6773230f27806884c4375`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:194765996c482f15f42cd697211688f5993b7393117650a469cbca9e768c82fa`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1299 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:69057d11a0356d33cdb300274be39f06a0e62ef42adfc2672cccd86074293ede`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
+	-	`sha256:8f32623b674f4cb6521e534f63e0ef7f1bde29fded66ff5484760f180cb3a509`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcdea5a65b170bd1c9f9e4b305c9a4ca5a782f8389f169470b0e2b22f08691f4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:03804fb44af89f522e9f8f54ee731d62dda417c8a94726c6b648c998a83ce026`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5499d32c28f9936b788752074dad598a8fc84972024be8994960122f8847f36c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:df28dbbf5e9441b8def6ce9cd1c64c3ef6d42d0d612f4341c84758ef98e16a6c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:24 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4160a4b4fae74e724ff141db6ca3f0f1c134ef95c1ba2767f3fe33f6b8ec3507`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:656f1416c45a9324cca09952a4d6329b8295616d308a6da98b557d460557aa1f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c20a9e0930db6a37cfbea4f35c3af6ff20a5a7aa045285bacfcebb0bdac3e7ea`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 352.0 KB (351957 bytes)  
+	-	`sha256:a2c186f3b7f4f288ca6a89a6c738eda80528f5b6743efb663337f8c1d2aa64bd`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b5ab28454249345ac8e83a1a9595c8c7ffe95e3fb91a72b0ca7b6622ed3417c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12924519 bytes)  
+	-	`sha256:b83e4bffb3d3c54fd4382ad58fecfbdbf94c78f5abb8ba6b5b5a568bf3985aad`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 348.4 KB (348415 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0f1219d0167918c734a6a8fa3bdd98b74b606ead5ca195ebf0b756455611cd7b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 364.8 KB (364808 bytes)  
+	-	`sha256:d56059e7195481dee8b67060c363286cf00cf21d3272a5e4613df1e6970fd886`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 12.9 MB (12921010 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:511fc657c4855a7639fa089676cfe9f3ba7c6bc2b4ae41ab7bb88cb64810f664`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:2b32b9dd6a40300c57fae2c1aa5ef2f302173bce96f82fb6df97ecdeea9a3980`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 362.1 KB (362128 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b824b894e6fa1ebba91769f1d80396d5f4fc92199b469f3ad62dfee658275f59`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be9c92c3edca86c1c12b024dd31a1e0d4dbdf495feb3b695abbd81f9b2b51a11`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 2.2 MB (2205380 bytes)  
+	-	`sha256:dee4abb278f1bca7f28c147e2bdd3e8a4c433c82847c905f7875d08f88eed71c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
+		Size: 2.2 MB (2202402 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0cad026f024b42c420dc078128e165f87c459b229e9cbee7658ff965bc2cd254`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:a32f0697f77ab95615162762375f5d3f0ffba4caa61c48fa4b66b65167c6ef99`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcb8c7779ef24cd0554148db5418fd20d77b103b8fae0e37f3763fa44190952`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 7.2 MB (7203460 bytes)  
+	-	`sha256:0760d2a2f0e99d4d8dc117019cf479e0304f615f474615fc2df3e08abbbb30f2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 7.2 MB (7200339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dadbad53c115282497283b321b439345f8d90b39a7e029699ba973cbc0117b44`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 362.5 KB (362534 bytes)  
+	-	`sha256:62688ec126c6abca15fe92cc798895a9907e838ccaa6b7e43a1b3ee4cf565810`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 401.8 KB (401789 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:75bb46519ec76057d879389926e2d95f7cda38c41d1e144e48c203ee233702fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+	-	`sha256:8fa9198c5473cdfee706ac19ffd1abc054f7b65f5e1032fad612ebcc950faa14`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c722d909150103cdf52638b4aeb0aedf5057984b45d2bf2f2c2810ca3a25f480`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 407.1 KB (407071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:65cfeeaa8eb305d21a93196dc62dda092d92807e10f12187d3002cbcde9a925a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 425.4 KB (425421 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d7067bcd192c6773dfe59441bb4fea0974edfe6eef7e1ebf42060b5596234bf`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40fc9037733b23b237e7ced0db354ebbd4d9bed92e5920ac9ac244ee5409cd52`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 369.4 KB (369427 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5f82d59c4691a50df617d8bb70c06b6224c246ac353c561f8ad73f0c9587c7d6`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 387.0 KB (387018 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3878d6ff0afdb203928882bbd51a73e17e4aef3f3f4534a3ed705496456e14da`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.0.5`
 
 ```console
-$ docker pull haxe@sha256:55dd725c2395269ac4947ca3eb84c35ab32fa9888f5cfea01571f6856732f9d1
+$ docker pull haxe@sha256:67c6a071c21ec3d3f1784a7fe94fa194aba527b75e34351ac562f238cda34e38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.0.5` - windows version 10.0.26100.34029; amd64
+### `haxe:4.0.5` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:3604cfe612f302a1031a3911146687ec15bc50b33dfa58f2d2c5e0c6fb5ee5ba
+$ docker pull haxe@sha256:04dc20358231226a0189b8465d28c3ce4ca8dd733eb4bd28201e0725c1f2c99e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2441738370 bytes)**  
+-	Total Size: **2.4 GB (2442150637 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf1bee6553577f0f4f418cca10e7861a9ed2f8328b1fec22369b46725134cfec`
+-	Image ID: `sha256:49c840e183c0c80ef9765d169616f53293935bfdf1a7810131c2334503de1bd5`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:40 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Fri, 11 Dec 2026 00:43:49 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:44:04 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:17 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:18 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:20:30 GMT
+# Fri, 11 Dec 2026 00:44:55 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:45:01 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:45:02 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Fri, 11 Dec 2026 00:45:07 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:45:14 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:45:15 GMT
 CMD ["haxe"]
 ```
 
@@ -1034,137 +1034,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcf136348d74499accee5cb96341541fb58f7e1d113efe4b2afcd50e6bf977a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:ea613d9950fac7b340ec290c240710bcd24ff1058fc6773230f27806884c4375`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:194765996c482f15f42cd697211688f5993b7393117650a469cbca9e768c82fa`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1299 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:69057d11a0356d33cdb300274be39f06a0e62ef42adfc2672cccd86074293ede`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
+	-	`sha256:8f32623b674f4cb6521e534f63e0ef7f1bde29fded66ff5484760f180cb3a509`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcdea5a65b170bd1c9f9e4b305c9a4ca5a782f8389f169470b0e2b22f08691f4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:03804fb44af89f522e9f8f54ee731d62dda417c8a94726c6b648c998a83ce026`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5499d32c28f9936b788752074dad598a8fc84972024be8994960122f8847f36c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:df28dbbf5e9441b8def6ce9cd1c64c3ef6d42d0d612f4341c84758ef98e16a6c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:24 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4160a4b4fae74e724ff141db6ca3f0f1c134ef95c1ba2767f3fe33f6b8ec3507`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:656f1416c45a9324cca09952a4d6329b8295616d308a6da98b557d460557aa1f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c20a9e0930db6a37cfbea4f35c3af6ff20a5a7aa045285bacfcebb0bdac3e7ea`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 352.0 KB (351957 bytes)  
+	-	`sha256:a2c186f3b7f4f288ca6a89a6c738eda80528f5b6743efb663337f8c1d2aa64bd`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b5ab28454249345ac8e83a1a9595c8c7ffe95e3fb91a72b0ca7b6622ed3417c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12924519 bytes)  
+	-	`sha256:b83e4bffb3d3c54fd4382ad58fecfbdbf94c78f5abb8ba6b5b5a568bf3985aad`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 348.4 KB (348415 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0f1219d0167918c734a6a8fa3bdd98b74b606ead5ca195ebf0b756455611cd7b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 364.8 KB (364808 bytes)  
+	-	`sha256:d56059e7195481dee8b67060c363286cf00cf21d3272a5e4613df1e6970fd886`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 12.9 MB (12921010 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:511fc657c4855a7639fa089676cfe9f3ba7c6bc2b4ae41ab7bb88cb64810f664`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:2b32b9dd6a40300c57fae2c1aa5ef2f302173bce96f82fb6df97ecdeea9a3980`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 362.1 KB (362128 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b824b894e6fa1ebba91769f1d80396d5f4fc92199b469f3ad62dfee658275f59`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be9c92c3edca86c1c12b024dd31a1e0d4dbdf495feb3b695abbd81f9b2b51a11`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 2.2 MB (2205380 bytes)  
+	-	`sha256:dee4abb278f1bca7f28c147e2bdd3e8a4c433c82847c905f7875d08f88eed71c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
+		Size: 2.2 MB (2202402 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0cad026f024b42c420dc078128e165f87c459b229e9cbee7658ff965bc2cd254`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:a32f0697f77ab95615162762375f5d3f0ffba4caa61c48fa4b66b65167c6ef99`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcb8c7779ef24cd0554148db5418fd20d77b103b8fae0e37f3763fa44190952`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 7.2 MB (7203460 bytes)  
+	-	`sha256:0760d2a2f0e99d4d8dc117019cf479e0304f615f474615fc2df3e08abbbb30f2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 7.2 MB (7200339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dadbad53c115282497283b321b439345f8d90b39a7e029699ba973cbc0117b44`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 362.5 KB (362534 bytes)  
+	-	`sha256:62688ec126c6abca15fe92cc798895a9907e838ccaa6b7e43a1b3ee4cf565810`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 401.8 KB (401789 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:75bb46519ec76057d879389926e2d95f7cda38c41d1e144e48c203ee233702fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+	-	`sha256:8fa9198c5473cdfee706ac19ffd1abc054f7b65f5e1032fad612ebcc950faa14`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c722d909150103cdf52638b4aeb0aedf5057984b45d2bf2f2c2810ca3a25f480`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 407.1 KB (407071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:65cfeeaa8eb305d21a93196dc62dda092d92807e10f12187d3002cbcde9a925a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 425.4 KB (425421 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d7067bcd192c6773dfe59441bb4fea0974edfe6eef7e1ebf42060b5596234bf`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40fc9037733b23b237e7ced0db354ebbd4d9bed92e5920ac9ac244ee5409cd52`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 369.4 KB (369427 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5f82d59c4691a50df617d8bb70c06b6224c246ac353c561f8ad73f0c9587c7d6`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 387.0 KB (387018 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3878d6ff0afdb203928882bbd51a73e17e4aef3f3f4534a3ed705496456e14da`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.0.5` - windows version 10.0.20348.6016; amd64
+### `haxe:4.0.5` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:5ca8039bb29a2585330cbeae33ee60d05e1a08a02f821c6a1e5aa4eb180775e9
+$ docker pull haxe@sha256:017e413e7600a3102cb1b88b74bdea8c2bd540151b163fa028e7e3642d9b84ee
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285379292 bytes)**  
+-	Total Size: **2.3 GB (2285562673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f6887fd6ea5b44caca48bccc125c15112afc818d40b4dab0ea799c5b7d2d727`
+-	Image ID: `sha256:7b59040cd1de9fe323ef4da4d75d00ada001a4fbcd62a6e056e056e8bd5e1b18`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:28 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:29 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:58:36 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:58:54 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:22:52 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:01 GMT
+# Fri, 11 Dec 2026 00:59:08 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 00:59:09 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 00:59:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:53 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:04 GMT
+# Fri, 11 Dec 2026 00:59:59 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:12 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 CMD ["haxe"]
 ```
 
@@ -1173,148 +1173,148 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:be2fee53ede656d1c46b5f1adef3ed3b2a280f3afcf7f49c97337d07b5b15046`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e351ef426519f9c74743aa567499f69e895c6694dbcae81ff8f5ddde928be3d5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:daab90b13d40009ceac89671491e579546e1965eabeba3e9746fa4d934520865`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57a116b734266a05a3cbf69f840f9826ca013eff891f609ba01e04d135986d18`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:f5f71f26261939743dd9921ae02fe80c649c8234808b4e5de51b0645b5614d22`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:e8aa638c73d204416d504baad5b872246c37c30c2701e5246fa43608bfd99fb4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 348.5 KB (348490 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6f046fd9dacb81b3a7f38f66dbdf7978f69209e3eefc425bd6adb7fd90b2c96`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 12.9 MB (12911930 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a48024d912639a199570e5c109d14ed72da1fb56d39bffe8da4eac1ef655946`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 356.6 KB (356605 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:52a4aac89ec7db1186107ab63fbb3388ff8c97fe025aec79b9a4e71a92e0dd88`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1337 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9fe8b2a1a2d8b72ebb74c091e0695cba449d40673b8f50db0a538cfff0633a85`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 2.2 MB (2187330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:25ddfd3e293e9b616d1e0aabd703e0c2ff233e221c3c31f98fbdd94d377c5e41`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:16bd418d19d1d315c6836b5cd162180e946ceaf4258994ffba7a0b565ecdd4ad`  
+		Last Modified: Fri, 11 Dec 2026 01:00:16 GMT  
+		Size: 7.2 MB (7190761 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1f42add754f920fe045757730bc8fb9ce070016393aa5c1ef6e15e66105b006`  
+		Last Modified: Fri, 11 Dec 2026 01:00:12 GMT  
+		Size: 385.6 KB (385559 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1bf6fcbe11d688a7eddf0473f33f12a3b354ed19ee5c98b603cd26bc21acfb3`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
 		Size: 1.3 KB (1334 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:9e91002678f813abea16128eae816e30a9c835f0349e0d4c9113bc4e0081bcd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 396.9 KB (396904 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:21479fc2adbdf1b162bf7a7b6fa8c04f75e800e183b2ed271f514ce6a80333a9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 409.1 KB (409085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b4b049df518653a5fce813b447f0458e393204e1adc1ee566c806c9edd4a58a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:110c36700a5954b66233d8a2b1724399f5b434520a383cf84032ec38c03e8dde`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 2.2 MB (2189384 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:949b68a5bf32c1c011a8b11625e8069e12f49ec16c115facdec95f17ac742b90`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:83f627c5a5893e8969fa137a20e6fc71f0fadce1b2f6cce483d28a760b2a0903`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 7.2 MB (7201613 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f95ec6969c3d74cd769cbc72817a5eb243502c354ec3967430fd17151fccf860`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 352.1 KB (352054 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:35184b7a167a950d6b45e5b9201485a6b4841fdc28dcd6f54572938cc9605d34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1340 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03595ca7be732187c9e61ea952c8872e324fc3702425ca6c4ebc4b1ce4d72438`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 361.2 KB (361201 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d61a04f61fffb6662c1f29ab7e5d7677c54de9c353050bf0e4536c78f2a7243e`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 375.3 KB (375325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779f4e777f4c503610a86e40641edfde819303fb32e5ef750f9c1fe075b4d51b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:f81fe8b9f0d34d287397ba4f6103ffde9c4ae7deeaeba22796370ffda72a389b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.0.5-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:55dd725c2395269ac4947ca3eb84c35ab32fa9888f5cfea01571f6856732f9d1
+$ docker pull haxe@sha256:67c6a071c21ec3d3f1784a7fe94fa194aba527b75e34351ac562f238cda34e38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.0.5-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:4.0.5-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:3604cfe612f302a1031a3911146687ec15bc50b33dfa58f2d2c5e0c6fb5ee5ba
+$ docker pull haxe@sha256:04dc20358231226a0189b8465d28c3ce4ca8dd733eb4bd28201e0725c1f2c99e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2441738370 bytes)**  
+-	Total Size: **2.4 GB (2442150637 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf1bee6553577f0f4f418cca10e7861a9ed2f8328b1fec22369b46725134cfec`
+-	Image ID: `sha256:49c840e183c0c80ef9765d169616f53293935bfdf1a7810131c2334503de1bd5`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:40 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Fri, 11 Dec 2026 00:43:49 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:44:04 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:17 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:18 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:20:30 GMT
+# Fri, 11 Dec 2026 00:44:55 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:45:01 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:45:02 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Fri, 11 Dec 2026 00:45:07 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:45:14 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:45:15 GMT
 CMD ["haxe"]
 ```
 
@@ -1323,137 +1323,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcf136348d74499accee5cb96341541fb58f7e1d113efe4b2afcd50e6bf977a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:ea613d9950fac7b340ec290c240710bcd24ff1058fc6773230f27806884c4375`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:194765996c482f15f42cd697211688f5993b7393117650a469cbca9e768c82fa`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1299 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:69057d11a0356d33cdb300274be39f06a0e62ef42adfc2672cccd86074293ede`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
+	-	`sha256:8f32623b674f4cb6521e534f63e0ef7f1bde29fded66ff5484760f180cb3a509`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcdea5a65b170bd1c9f9e4b305c9a4ca5a782f8389f169470b0e2b22f08691f4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:03804fb44af89f522e9f8f54ee731d62dda417c8a94726c6b648c998a83ce026`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5499d32c28f9936b788752074dad598a8fc84972024be8994960122f8847f36c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:df28dbbf5e9441b8def6ce9cd1c64c3ef6d42d0d612f4341c84758ef98e16a6c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:24 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4160a4b4fae74e724ff141db6ca3f0f1c134ef95c1ba2767f3fe33f6b8ec3507`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:656f1416c45a9324cca09952a4d6329b8295616d308a6da98b557d460557aa1f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c20a9e0930db6a37cfbea4f35c3af6ff20a5a7aa045285bacfcebb0bdac3e7ea`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 352.0 KB (351957 bytes)  
+	-	`sha256:a2c186f3b7f4f288ca6a89a6c738eda80528f5b6743efb663337f8c1d2aa64bd`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b5ab28454249345ac8e83a1a9595c8c7ffe95e3fb91a72b0ca7b6622ed3417c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12924519 bytes)  
+	-	`sha256:b83e4bffb3d3c54fd4382ad58fecfbdbf94c78f5abb8ba6b5b5a568bf3985aad`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 348.4 KB (348415 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0f1219d0167918c734a6a8fa3bdd98b74b606ead5ca195ebf0b756455611cd7b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 364.8 KB (364808 bytes)  
+	-	`sha256:d56059e7195481dee8b67060c363286cf00cf21d3272a5e4613df1e6970fd886`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 12.9 MB (12921010 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:511fc657c4855a7639fa089676cfe9f3ba7c6bc2b4ae41ab7bb88cb64810f664`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:2b32b9dd6a40300c57fae2c1aa5ef2f302173bce96f82fb6df97ecdeea9a3980`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 362.1 KB (362128 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b824b894e6fa1ebba91769f1d80396d5f4fc92199b469f3ad62dfee658275f59`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be9c92c3edca86c1c12b024dd31a1e0d4dbdf495feb3b695abbd81f9b2b51a11`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 2.2 MB (2205380 bytes)  
+	-	`sha256:dee4abb278f1bca7f28c147e2bdd3e8a4c433c82847c905f7875d08f88eed71c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
+		Size: 2.2 MB (2202402 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0cad026f024b42c420dc078128e165f87c459b229e9cbee7658ff965bc2cd254`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:a32f0697f77ab95615162762375f5d3f0ffba4caa61c48fa4b66b65167c6ef99`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcb8c7779ef24cd0554148db5418fd20d77b103b8fae0e37f3763fa44190952`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 7.2 MB (7203460 bytes)  
+	-	`sha256:0760d2a2f0e99d4d8dc117019cf479e0304f615f474615fc2df3e08abbbb30f2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 7.2 MB (7200339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dadbad53c115282497283b321b439345f8d90b39a7e029699ba973cbc0117b44`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 362.5 KB (362534 bytes)  
+	-	`sha256:62688ec126c6abca15fe92cc798895a9907e838ccaa6b7e43a1b3ee4cf565810`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 401.8 KB (401789 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:75bb46519ec76057d879389926e2d95f7cda38c41d1e144e48c203ee233702fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+	-	`sha256:8fa9198c5473cdfee706ac19ffd1abc054f7b65f5e1032fad612ebcc950faa14`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c722d909150103cdf52638b4aeb0aedf5057984b45d2bf2f2c2810ca3a25f480`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 407.1 KB (407071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:65cfeeaa8eb305d21a93196dc62dda092d92807e10f12187d3002cbcde9a925a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 425.4 KB (425421 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d7067bcd192c6773dfe59441bb4fea0974edfe6eef7e1ebf42060b5596234bf`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40fc9037733b23b237e7ced0db354ebbd4d9bed92e5920ac9ac244ee5409cd52`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 369.4 KB (369427 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5f82d59c4691a50df617d8bb70c06b6224c246ac353c561f8ad73f0c9587c7d6`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 387.0 KB (387018 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3878d6ff0afdb203928882bbd51a73e17e4aef3f3f4534a3ed705496456e14da`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.0.5-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:4.0.5-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:5ca8039bb29a2585330cbeae33ee60d05e1a08a02f821c6a1e5aa4eb180775e9
+$ docker pull haxe@sha256:017e413e7600a3102cb1b88b74bdea8c2bd540151b163fa028e7e3642d9b84ee
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285379292 bytes)**  
+-	Total Size: **2.3 GB (2285562673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f6887fd6ea5b44caca48bccc125c15112afc818d40b4dab0ea799c5b7d2d727`
+-	Image ID: `sha256:7b59040cd1de9fe323ef4da4d75d00ada001a4fbcd62a6e056e056e8bd5e1b18`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:28 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:29 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:58:36 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:58:54 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:22:52 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:01 GMT
+# Fri, 11 Dec 2026 00:59:08 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 00:59:09 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 00:59:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:53 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:04 GMT
+# Fri, 11 Dec 2026 00:59:59 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:12 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 CMD ["haxe"]
 ```
 
@@ -1462,147 +1462,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:be2fee53ede656d1c46b5f1adef3ed3b2a280f3afcf7f49c97337d07b5b15046`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e351ef426519f9c74743aa567499f69e895c6694dbcae81ff8f5ddde928be3d5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:daab90b13d40009ceac89671491e579546e1965eabeba3e9746fa4d934520865`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57a116b734266a05a3cbf69f840f9826ca013eff891f609ba01e04d135986d18`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:f5f71f26261939743dd9921ae02fe80c649c8234808b4e5de51b0645b5614d22`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:e8aa638c73d204416d504baad5b872246c37c30c2701e5246fa43608bfd99fb4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 348.5 KB (348490 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6f046fd9dacb81b3a7f38f66dbdf7978f69209e3eefc425bd6adb7fd90b2c96`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 12.9 MB (12911930 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a48024d912639a199570e5c109d14ed72da1fb56d39bffe8da4eac1ef655946`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 356.6 KB (356605 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:52a4aac89ec7db1186107ab63fbb3388ff8c97fe025aec79b9a4e71a92e0dd88`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1337 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9fe8b2a1a2d8b72ebb74c091e0695cba449d40673b8f50db0a538cfff0633a85`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 2.2 MB (2187330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:25ddfd3e293e9b616d1e0aabd703e0c2ff233e221c3c31f98fbdd94d377c5e41`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:16bd418d19d1d315c6836b5cd162180e946ceaf4258994ffba7a0b565ecdd4ad`  
+		Last Modified: Fri, 11 Dec 2026 01:00:16 GMT  
+		Size: 7.2 MB (7190761 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1f42add754f920fe045757730bc8fb9ce070016393aa5c1ef6e15e66105b006`  
+		Last Modified: Fri, 11 Dec 2026 01:00:12 GMT  
+		Size: 385.6 KB (385559 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1bf6fcbe11d688a7eddf0473f33f12a3b354ed19ee5c98b603cd26bc21acfb3`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
 		Size: 1.3 KB (1334 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:9e91002678f813abea16128eae816e30a9c835f0349e0d4c9113bc4e0081bcd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 396.9 KB (396904 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:21479fc2adbdf1b162bf7a7b6fa8c04f75e800e183b2ed271f514ce6a80333a9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 409.1 KB (409085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b4b049df518653a5fce813b447f0458e393204e1adc1ee566c806c9edd4a58a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:110c36700a5954b66233d8a2b1724399f5b434520a383cf84032ec38c03e8dde`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 2.2 MB (2189384 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:949b68a5bf32c1c011a8b11625e8069e12f49ec16c115facdec95f17ac742b90`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:83f627c5a5893e8969fa137a20e6fc71f0fadce1b2f6cce483d28a760b2a0903`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 7.2 MB (7201613 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f95ec6969c3d74cd769cbc72817a5eb243502c354ec3967430fd17151fccf860`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 352.1 KB (352054 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:35184b7a167a950d6b45e5b9201485a6b4841fdc28dcd6f54572938cc9605d34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1340 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03595ca7be732187c9e61ea952c8872e324fc3702425ca6c4ebc4b1ce4d72438`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 361.2 KB (361201 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d61a04f61fffb6662c1f29ab7e5d7677c54de9c353050bf0e4536c78f2a7243e`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 375.3 KB (375325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779f4e777f4c503610a86e40641edfde819303fb32e5ef750f9c1fe075b4d51b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:f81fe8b9f0d34d287397ba4f6103ffde9c4ae7deeaeba22796370ffda72a389b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.0.5-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:df74524485b5f5af154b5c5dcec4c8dc44ae36e94e31c2d08972e89225ca99a2
+$ docker pull haxe@sha256:5ec390cc9fe924c0a50af69be9c123d27162d31d04d0e261a13d7ebf6e48280f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.0.5-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:4.0.5-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:5ca8039bb29a2585330cbeae33ee60d05e1a08a02f821c6a1e5aa4eb180775e9
+$ docker pull haxe@sha256:017e413e7600a3102cb1b88b74bdea8c2bd540151b163fa028e7e3642d9b84ee
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285379292 bytes)**  
+-	Total Size: **2.3 GB (2285562673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f6887fd6ea5b44caca48bccc125c15112afc818d40b4dab0ea799c5b7d2d727`
+-	Image ID: `sha256:7b59040cd1de9fe323ef4da4d75d00ada001a4fbcd62a6e056e056e8bd5e1b18`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:58:25 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:58:27 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:28 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:58:29 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:58:36 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:58:54 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:22:52 GMT
+# Fri, 11 Dec 2026 00:58:59 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:01 GMT
+# Fri, 11 Dec 2026 00:59:08 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 00:59:09 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 00:59:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:53 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:04 GMT
+# Fri, 11 Dec 2026 00:59:59 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:12 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 CMD ["haxe"]
 ```
 
@@ -1611,147 +1611,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:d34efd82adc8ea10e5549e8a5a3a515830b5f86671dfd3239abf56730546185b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:be2fee53ede656d1c46b5f1adef3ed3b2a280f3afcf7f49c97337d07b5b15046`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e351ef426519f9c74743aa567499f69e895c6694dbcae81ff8f5ddde928be3d5`  
+		Last Modified: Fri, 11 Dec 2026 01:00:19 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:daab90b13d40009ceac89671491e579546e1965eabeba3e9746fa4d934520865`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57a116b734266a05a3cbf69f840f9826ca013eff891f609ba01e04d135986d18`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:f5f71f26261939743dd9921ae02fe80c649c8234808b4e5de51b0645b5614d22`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:e8aa638c73d204416d504baad5b872246c37c30c2701e5246fa43608bfd99fb4`  
+		Last Modified: Fri, 11 Dec 2026 01:00:17 GMT  
+		Size: 348.5 KB (348490 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d6f046fd9dacb81b3a7f38f66dbdf7978f69209e3eefc425bd6adb7fd90b2c96`  
+		Last Modified: Fri, 11 Dec 2026 01:00:18 GMT  
+		Size: 12.9 MB (12911930 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a48024d912639a199570e5c109d14ed72da1fb56d39bffe8da4eac1ef655946`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 356.6 KB (356605 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:52a4aac89ec7db1186107ab63fbb3388ff8c97fe025aec79b9a4e71a92e0dd88`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1337 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9fe8b2a1a2d8b72ebb74c091e0695cba449d40673b8f50db0a538cfff0633a85`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 2.2 MB (2187330 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:25ddfd3e293e9b616d1e0aabd703e0c2ff233e221c3c31f98fbdd94d377c5e41`  
+		Last Modified: Fri, 11 Dec 2026 01:00:15 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:16bd418d19d1d315c6836b5cd162180e946ceaf4258994ffba7a0b565ecdd4ad`  
+		Last Modified: Fri, 11 Dec 2026 01:00:16 GMT  
+		Size: 7.2 MB (7190761 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1f42add754f920fe045757730bc8fb9ce070016393aa5c1ef6e15e66105b006`  
+		Last Modified: Fri, 11 Dec 2026 01:00:12 GMT  
+		Size: 385.6 KB (385559 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e1bf6fcbe11d688a7eddf0473f33f12a3b354ed19ee5c98b603cd26bc21acfb3`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
 		Size: 1.3 KB (1334 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:9e91002678f813abea16128eae816e30a9c835f0349e0d4c9113bc4e0081bcd8`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 396.9 KB (396904 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
+	-	`sha256:21479fc2adbdf1b162bf7a7b6fa8c04f75e800e183b2ed271f514ce6a80333a9`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 409.1 KB (409085 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7b4b049df518653a5fce813b447f0458e393204e1adc1ee566c806c9edd4a58a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:110c36700a5954b66233d8a2b1724399f5b434520a383cf84032ec38c03e8dde`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 2.2 MB (2189384 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:949b68a5bf32c1c011a8b11625e8069e12f49ec16c115facdec95f17ac742b90`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 1.3 KB (1318 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:83f627c5a5893e8969fa137a20e6fc71f0fadce1b2f6cce483d28a760b2a0903`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 7.2 MB (7201613 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f95ec6969c3d74cd769cbc72817a5eb243502c354ec3967430fd17151fccf860`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 352.1 KB (352054 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:35184b7a167a950d6b45e5b9201485a6b4841fdc28dcd6f54572938cc9605d34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1340 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03595ca7be732187c9e61ea952c8872e324fc3702425ca6c4ebc4b1ce4d72438`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 361.2 KB (361201 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d61a04f61fffb6662c1f29ab7e5d7677c54de9c353050bf0e4536c78f2a7243e`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 375.3 KB (375325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:779f4e777f4c503610a86e40641edfde819303fb32e5ef750f9c1fe075b4d51b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:16 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:f81fe8b9f0d34d287397ba4f6103ffde9c4ae7deeaeba22796370ffda72a389b`  
+		Last Modified: Fri, 11 Dec 2026 01:00:11 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.0.5-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:784bdff4ef7e18c13cd840f47e11223a471c6928dade4be6b0d19ed3c1946f43
+$ docker pull haxe@sha256:70c9f49f9f0db30e274e972b2a457cfc1ceb6f4a795f968bcfba022f8c0aec2c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:4.0.5-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:4.0.5-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:3604cfe612f302a1031a3911146687ec15bc50b33dfa58f2d2c5e0c6fb5ee5ba
+$ docker pull haxe@sha256:04dc20358231226a0189b8465d28c3ce4ca8dd733eb4bd28201e0725c1f2c99e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2441738370 bytes)**  
+-	Total Size: **2.4 GB (2442150637 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf1bee6553577f0f4f418cca10e7861a9ed2f8328b1fec22369b46725134cfec`
+-	Image ID: `sha256:49c840e183c0c80ef9765d169616f53293935bfdf1a7810131c2334503de1bd5`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:40 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Fri, 11 Dec 2026 00:43:43 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:16 GMT
+# Fri, 11 Dec 2026 00:43:49 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:44:04 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:44:09 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:17 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:44:18 GMT
 ENV HAXE_VERSION=4.0.5
-# Tue, 08 Dec 2026 22:20:30 GMT
+# Fri, 11 Dec 2026 00:44:55 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.0.5/haxe-4.0.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '93130ae2b1083efbcd9b8911afe2ba00d5af995f016149fd7ec629fa439c6120') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:45:01 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:45:02 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Fri, 11 Dec 2026 00:45:07 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:45:14 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:45:15 GMT
 CMD ["haxe"]
 ```
 
@@ -1760,148 +1760,148 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcf136348d74499accee5cb96341541fb58f7e1d113efe4b2afcd50e6bf977a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:ea613d9950fac7b340ec290c240710bcd24ff1058fc6773230f27806884c4375`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:194765996c482f15f42cd697211688f5993b7393117650a469cbca9e768c82fa`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1299 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:69057d11a0356d33cdb300274be39f06a0e62ef42adfc2672cccd86074293ede`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
+	-	`sha256:8f32623b674f4cb6521e534f63e0ef7f1bde29fded66ff5484760f180cb3a509`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bcdea5a65b170bd1c9f9e4b305c9a4ca5a782f8389f169470b0e2b22f08691f4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:03804fb44af89f522e9f8f54ee731d62dda417c8a94726c6b648c998a83ce026`  
+		Last Modified: Fri, 11 Dec 2026 00:45:25 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5499d32c28f9936b788752074dad598a8fc84972024be8994960122f8847f36c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:df28dbbf5e9441b8def6ce9cd1c64c3ef6d42d0d612f4341c84758ef98e16a6c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:24 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4160a4b4fae74e724ff141db6ca3f0f1c134ef95c1ba2767f3fe33f6b8ec3507`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:656f1416c45a9324cca09952a4d6329b8295616d308a6da98b557d460557aa1f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
 		Size: 1.3 KB (1261 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c20a9e0930db6a37cfbea4f35c3af6ff20a5a7aa045285bacfcebb0bdac3e7ea`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 352.0 KB (351957 bytes)  
+	-	`sha256:a2c186f3b7f4f288ca6a89a6c738eda80528f5b6743efb663337f8c1d2aa64bd`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b5ab28454249345ac8e83a1a9595c8c7ffe95e3fb91a72b0ca7b6622ed3417c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12924519 bytes)  
+	-	`sha256:b83e4bffb3d3c54fd4382ad58fecfbdbf94c78f5abb8ba6b5b5a568bf3985aad`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 348.4 KB (348415 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0f1219d0167918c734a6a8fa3bdd98b74b606ead5ca195ebf0b756455611cd7b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 364.8 KB (364808 bytes)  
+	-	`sha256:d56059e7195481dee8b67060c363286cf00cf21d3272a5e4613df1e6970fd886`  
+		Last Modified: Fri, 11 Dec 2026 00:45:23 GMT  
+		Size: 12.9 MB (12921010 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:511fc657c4855a7639fa089676cfe9f3ba7c6bc2b4ae41ab7bb88cb64810f664`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:2b32b9dd6a40300c57fae2c1aa5ef2f302173bce96f82fb6df97ecdeea9a3980`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 362.1 KB (362128 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:b824b894e6fa1ebba91769f1d80396d5f4fc92199b469f3ad62dfee658275f59`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:be9c92c3edca86c1c12b024dd31a1e0d4dbdf495feb3b695abbd81f9b2b51a11`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 2.2 MB (2205380 bytes)  
+	-	`sha256:dee4abb278f1bca7f28c147e2bdd3e8a4c433c82847c905f7875d08f88eed71c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:21 GMT  
+		Size: 2.2 MB (2202402 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0cad026f024b42c420dc078128e165f87c459b229e9cbee7658ff965bc2cd254`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:a32f0697f77ab95615162762375f5d3f0ffba4caa61c48fa4b66b65167c6ef99`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5dcb8c7779ef24cd0554148db5418fd20d77b103b8fae0e37f3763fa44190952`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 7.2 MB (7203460 bytes)  
+	-	`sha256:0760d2a2f0e99d4d8dc117019cf479e0304f615f474615fc2df3e08abbbb30f2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:22 GMT  
+		Size: 7.2 MB (7200339 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dadbad53c115282497283b321b439345f8d90b39a7e029699ba973cbc0117b44`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 362.5 KB (362534 bytes)  
+	-	`sha256:62688ec126c6abca15fe92cc798895a9907e838ccaa6b7e43a1b3ee4cf565810`  
+		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
+		Size: 401.8 KB (401789 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:75bb46519ec76057d879389926e2d95f7cda38c41d1e144e48c203ee233702fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
+	-	`sha256:8fa9198c5473cdfee706ac19ffd1abc054f7b65f5e1032fad612ebcc950faa14`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c722d909150103cdf52638b4aeb0aedf5057984b45d2bf2f2c2810ca3a25f480`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 407.1 KB (407071 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:65cfeeaa8eb305d21a93196dc62dda092d92807e10f12187d3002cbcde9a925a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
+		Size: 425.4 KB (425421 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5d7067bcd192c6773dfe59441bb4fea0974edfe6eef7e1ebf42060b5596234bf`  
+		Last Modified: Fri, 11 Dec 2026 00:45:19 GMT  
 		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40fc9037733b23b237e7ced0db354ebbd4d9bed92e5920ac9ac244ee5409cd52`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 369.4 KB (369427 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5f82d59c4691a50df617d8bb70c06b6224c246ac353c561f8ad73f0c9587c7d6`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 387.0 KB (387018 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3878d6ff0afdb203928882bbd51a73e17e4aef3f3f4534a3ed705496456e14da`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.1`
 
 ```console
-$ docker pull haxe@sha256:0dc5c9fdefafb4ae00fd9d7fa0610cc18901b5115a1ab59987262dd9513421d5
+$ docker pull haxe@sha256:4bfd0db74e6f8130cd050a0755b0e7bc0c530995a04eda08936b81f81eaf4126
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.1` - windows version 10.0.26100.34029; amd64
+### `haxe:4.1` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:2bf6bb550db7052bcfe38110a2ecc1cf4b72f984da8ab3d40b1e4dd34891c49b
+$ docker pull haxe@sha256:ee2f07a134d1c1c8ae95b721275f8711312080fb26ff9d2a00f79a0c7d87143f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2442247876 bytes)**  
+-	Total Size: **2.4 GB (2442669384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8796c2d54f4793d9e8a4b15a2151775450969df7aeeb7f71d3504a7098b0299c`
+-	Image ID: `sha256:2920b098e98c6deb6d9c3071984f7f0190ddf7c9574b4b46aab29d3235d6fd40`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:18 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:13 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:19 GMT
+# Fri, 11 Dec 2026 00:43:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:45 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:44:51 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:44:58 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:44:59 GMT
 CMD ["haxe"]
 ```
 
@@ -1910,137 +1910,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:82e914418a67efff8bead82807b113b5e2b1002a930ef83a9f8882019c12ce8f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c4ff478b424949a22d7142f66cd775c66a8fe5c80dbf7a1cc4b4b302edaae59`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
+	-	`sha256:cea778c152da06a764253dc9f6986b1a7c8f0d8f65b2620343661e30b35fe5d1`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
 		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e2a85fd15df6599f330b090ccca085f944ae1f513dab5b46f52fc5fceac40b81`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:a9ab51f880fb1d23ada75e04e7a4b0c86787e40c8b005ceb42a4fcce29c61a72`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:670d25273e5cfc93724e256d99e2595b0f17e1dce36515113ee3cf0bbf3068b2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:243ceeeb7d33c1ea571968cb1be8c2a4923f16aad54e612925ba3d70a6abbfa8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e8c7fe98d04dd5dc5cbf617bb9f0451e286c1d106564bc8748a5ac0420c14a55`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e4d436740bfe7d7bc35276f8dfdc7e32d4fd084c092dd712fe7ba7334799f9a8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa479feac806febb38344a96a158c015dd2d16b7865c013cd598a3a6ca6e3c72`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:78dd42204e015f80c452ce2345614a80671afd9342fab9a00a1aaab0cb9d5b3b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 358.4 KB (358388 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab1a8c69445e9877ea30534a48850cfb88a66038241ca3681a713ecd586dd758`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12927264 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b14cb38646530e8f1df5721b19871bc0f91a7814aee33499f756b3d7f292b15b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 365.1 KB (365068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40ea276d2ce71a70709dd4f54b2b663837c0d24f22dd6b8945c9cbce5c087604`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5809bd449caab954158549358edd17878459b6718531a43aa4a073d8df75252`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 2.2 MB (2205834 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a2cb29391762a26efd30ee6f11b019b6d6220b7952a9c8314ddd10902bd33132`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+	-	`sha256:535091bd4d4002a06a820091d6536dfa640822a7684e2a25168a3e006c059ee4`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
 		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04ddfa9976170e170e170d048242110e6d9019ddd16516d8f8f8cbad3115d912`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 7.7 MB (7702178 bytes)  
+	-	`sha256:322bc29970ef53c93691e423430decb0f288522a1f7c7f7969ae5d561fb6b75b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:050175f0d971b52f695b5b2352a4b658950ec29d84429e72d66527ad9b11481c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 362.6 KB (362624 bytes)  
+	-	`sha256:aa67987018d125de906eddcdb4303b575bf4f28cbf3a640c325f2fba60bc65c9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 355.2 KB (355157 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ddce82f347e3401580f46e06f94b79703b8dd12b9061c762b3d56e85859902fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:6edea5f1fb356c3a7972a946feb01ac53851b848607483b757d83416ca1f4f6b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
+		Size: 12.9 MB (12925333 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1eb06136fda606dfbac073af9ddab9637043f3012dd8cb1a07dd76ba7dfdb55f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 369.8 KB (369792 bytes)  
+	-	`sha256:7048a35eca9284d6d05c84d72694c68751f1f9274f6cd967c802547f175bc082`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 363.8 KB (363833 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1dd7d2b459deed78d4529244415eaf88ab834a8eeb3f00ba8df312f6f2540679`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 387.4 KB (387434 bytes)  
+	-	`sha256:c739b456f6500bba2fb5897052d08788c12b879225f7d148dc5cc4fbdb478a1b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ec5fb0de9e4b81da2846b27ba8ae4f2d86670a61f60b67be5c6c17fd7352656d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:75a1c8b93781994daadab9c0fea33bd9beb54fa76681135b3d2f6f1b8b08c941`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 2.2 MB (2203983 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec68855b9c8804cff41ece6d5a41dd54d4cb6359edbc3056dd07df10e898dac5`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:78d19b4cf7f1c57d870b10b35f1f78841c3c42658de7c8b8fb37f7272d03fa5e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 7.7 MB (7700870 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1597ee4d7edb663eaafe2120802ce4e625b2868e4154677389dae7ae14262de9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 403.0 KB (403029 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:98feccc002c455f223f167d9e7b7be605b1d19e85e99740f1881ea1319eb6962`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0eba1bd66dce3cc36fec4c3c24b2f9d6682111e7e51318c88c3e5c36b8a28c22`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 408.2 KB (408169 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:12a7a69cdcd90c9811a28d19c2d6a4837f080a4c622e853b7a000d67c2cafd80`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 426.9 KB (426946 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:005c87f821c1ed02e21c7619477eb986c19a149e06364daf0e40c462d268341a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.1` - windows version 10.0.20348.6016; amd64
+### `haxe:4.1` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:b336986970690196a4055d72fe487addde8357eaacae6d8d7ff2b69c6b38346f
+$ docker pull haxe@sha256:3cc637517e20139eb7845c36c44414af5036c6c3945c7930627c224a75ce0c89
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285863973 bytes)**  
+-	Total Size: **2.3 GB (2286025691 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c492c02f2cc90017fa0611224abd820bc295d667882dd7edd4bcd8ff46c0ee8a`
+-	Image ID: `sha256:9b051e3ace4045287a12dbc1aa036b90a1806ea3b6850b8cb509629f84319269`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:01 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:03 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:05 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:39 GMT
+# Fri, 11 Dec 2026 01:00:07 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:44 GMT
+# Fri, 11 Dec 2026 01:00:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:23:00 GMT
+# Fri, 11 Dec 2026 01:00:57 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:05 GMT
+# Fri, 11 Dec 2026 01:01:05 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:06 GMT
+# Fri, 11 Dec 2026 01:01:06 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:16 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:17 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:23:55 GMT
+# Fri, 11 Dec 2026 01:02:06 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:24:00 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:24:01 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:06 GMT
+# Fri, 11 Dec 2026 01:02:22 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:28 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:29 GMT
 CMD ["haxe"]
 ```
 
@@ -2049,148 +2049,148 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9a977404e9bafdd38ab28cddd1c30f8f6cf271ee7c47342caabf6584badf0e3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.4 KB (1351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1cdf27707c6972daa9648ce04986739387384048acd55b98e3e39bcc4910b0ae`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
+	-	`sha256:26562bea98459752505c4873c3111b93586ac7509abeb84005aa5196dc1a0f00`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:388fc447f822e06022b78f0502f8ec28e28f91e2492d7a9020ce4c2a21452ab5`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:49fd0a7719bc68d4a8d8881582d10689f7d5bff557883a2e2bf904e0b75d9153`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
 		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ade3c215385fb8534bae7e0e8d3b9ce893f9b97777393e7e5a8051cd52d853d4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:c28c2af8e7e93188f905138cb6e9ba631246e57861bb79a85413c5214242fc9c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c8be3dcb46b6d84462cb5155bb085b361ffb4cf6b8d4fe35081f2878098cf1fd`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 1.3 KB (1324 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:849d9a82b7e5adcd01e642356f8fff9b35198dacff72d10b1c09ea52d0d2e5ea`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1307 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dae6389f94b643418e79ac516ec54a005be35c7012dad66dc1ce731669da9909`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d303e1f31097c46896081b8c1422a479ede587c92d5b1ad8f3ddd34a1d52dea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 343.2 KB (343203 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8d05055468caa9b4e6f47d5b4027f3d4b1b3e5658c1aa0d7c977d9daabcbdbc2`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 12.9 MB (12909428 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d36a1cde5d94415dffe0b9d37d3f74af6abe2f341bc09459468c9169f81063b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 356.1 KB (356124 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7168fee61c23031db97197a2e50fbbc99722530ccb5dcf5801d3cea15be5ea2a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
+	-	`sha256:64cf5747cca5aa822bbf8db250442bf5a3972da910ff189c3b66e7b3bac3c270`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
 		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:63c3ca7543dd9704ff256d13cda0e83546be83440ac76ea1495d469495ae0b51`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 2.2 MB (2187033 bytes)  
+	-	`sha256:eb8a229f61d136cad608c7f0cb04dc2f2c57c075333fc0383de54ae03acc1eeb`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 343.4 KB (343364 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de845c44fe34a0a9af8551d1095f98f57e7a781b5b074fa56a35bb28894cd90b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:efb6ab43be5460152694fc89fe881a2f3e4e6abf7091330a6df22601d2dc6e35`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 12.9 MB (12924588 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:66bf02a58b81b4a8bd455474391dec8bd1c67296ac00dd4c5d16c5093a22fc03`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 7.7 MB (7689901 bytes)  
+	-	`sha256:8250746e1e67fc356fbe39d1c1c3f84a83b43ca93a43e748c07430375cd0dcb3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 352.7 KB (352667 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c90c6241b27be7d20fa69567f8f182215b7434c559b596c410802bede47ee49a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 351.8 KB (351795 bytes)  
+	-	`sha256:18d3b7cddf905f739d2ef079567d9a0205e8ad31638fdb78448e017c2161d894`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e4937e655f88279950ee7f92bca72dca7a312aa67d968926f665710454a45526`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:1898eee90f1d5206f4520645261f3f2a99daa68ac9fa25d8ce26cd4b291ceb3e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 2.2 MB (2184735 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:beda42d3cfebe3e0cfb0d49537fa39b1b94231a0067eb053051b304429440fa3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5196fd430da2f65d5dde94e18b730519aab2c9d0378c5bd3cec582d8559d480f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:41 GMT  
+		Size: 7.7 MB (7687528 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:703d19ab99fbf14a4fc92f9af2a13ed02a357b0ba33f499491a9dd109249293d`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 362.1 KB (362062 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1858ddeb85a7c7f8f425b4f674c00b5f7d206fcdd83b227e324736c97b78cdc1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57d61f7bdbb26887374d5bab851cc3f127f3eed741178d4e460c62220f9dc8b6`  
+		Last Modified: Fri, 11 Dec 2026 01:02:34 GMT  
+		Size: 388.2 KB (388189 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:04657b6dcbda435dedcfd861a47acd75dc8385601cd72eb5918a77c778c8c06c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 406.5 KB (406452 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7c6c47a278b03ca08f2e5433bdadf0ae92e1eeef5de481bb0d61e9104919f162`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
 		Size: 1.3 KB (1291 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:65f4d6538d4694585b2bd04c43766df9a59d84fc36e9dfbc4e251bfcf5c0fa81`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 360.8 KB (360802 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4980aa73b6132ea7db26ab824831c9a6dddbe60332ca12c448e27472d0f7de40`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 374.5 KB (374525 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1268dff9ae79677d7fc13f82369302990f585f11888df2ca96472f98fa35778f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.1-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:0dc5c9fdefafb4ae00fd9d7fa0610cc18901b5115a1ab59987262dd9513421d5
+$ docker pull haxe@sha256:4bfd0db74e6f8130cd050a0755b0e7bc0c530995a04eda08936b81f81eaf4126
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.1-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:4.1-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:2bf6bb550db7052bcfe38110a2ecc1cf4b72f984da8ab3d40b1e4dd34891c49b
+$ docker pull haxe@sha256:ee2f07a134d1c1c8ae95b721275f8711312080fb26ff9d2a00f79a0c7d87143f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2442247876 bytes)**  
+-	Total Size: **2.4 GB (2442669384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8796c2d54f4793d9e8a4b15a2151775450969df7aeeb7f71d3504a7098b0299c`
+-	Image ID: `sha256:2920b098e98c6deb6d9c3071984f7f0190ddf7c9574b4b46aab29d3235d6fd40`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:18 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:13 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:19 GMT
+# Fri, 11 Dec 2026 00:43:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:45 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:44:51 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:44:58 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:44:59 GMT
 CMD ["haxe"]
 ```
 
@@ -2199,137 +2199,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:82e914418a67efff8bead82807b113b5e2b1002a930ef83a9f8882019c12ce8f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c4ff478b424949a22d7142f66cd775c66a8fe5c80dbf7a1cc4b4b302edaae59`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
+	-	`sha256:cea778c152da06a764253dc9f6986b1a7c8f0d8f65b2620343661e30b35fe5d1`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
 		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e2a85fd15df6599f330b090ccca085f944ae1f513dab5b46f52fc5fceac40b81`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:a9ab51f880fb1d23ada75e04e7a4b0c86787e40c8b005ceb42a4fcce29c61a72`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:670d25273e5cfc93724e256d99e2595b0f17e1dce36515113ee3cf0bbf3068b2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:243ceeeb7d33c1ea571968cb1be8c2a4923f16aad54e612925ba3d70a6abbfa8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e8c7fe98d04dd5dc5cbf617bb9f0451e286c1d106564bc8748a5ac0420c14a55`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e4d436740bfe7d7bc35276f8dfdc7e32d4fd084c092dd712fe7ba7334799f9a8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa479feac806febb38344a96a158c015dd2d16b7865c013cd598a3a6ca6e3c72`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:78dd42204e015f80c452ce2345614a80671afd9342fab9a00a1aaab0cb9d5b3b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 358.4 KB (358388 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab1a8c69445e9877ea30534a48850cfb88a66038241ca3681a713ecd586dd758`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12927264 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b14cb38646530e8f1df5721b19871bc0f91a7814aee33499f756b3d7f292b15b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 365.1 KB (365068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40ea276d2ce71a70709dd4f54b2b663837c0d24f22dd6b8945c9cbce5c087604`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5809bd449caab954158549358edd17878459b6718531a43aa4a073d8df75252`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 2.2 MB (2205834 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a2cb29391762a26efd30ee6f11b019b6d6220b7952a9c8314ddd10902bd33132`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+	-	`sha256:535091bd4d4002a06a820091d6536dfa640822a7684e2a25168a3e006c059ee4`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
 		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04ddfa9976170e170e170d048242110e6d9019ddd16516d8f8f8cbad3115d912`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 7.7 MB (7702178 bytes)  
+	-	`sha256:322bc29970ef53c93691e423430decb0f288522a1f7c7f7969ae5d561fb6b75b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:050175f0d971b52f695b5b2352a4b658950ec29d84429e72d66527ad9b11481c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 362.6 KB (362624 bytes)  
+	-	`sha256:aa67987018d125de906eddcdb4303b575bf4f28cbf3a640c325f2fba60bc65c9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 355.2 KB (355157 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ddce82f347e3401580f46e06f94b79703b8dd12b9061c762b3d56e85859902fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:6edea5f1fb356c3a7972a946feb01ac53851b848607483b757d83416ca1f4f6b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
+		Size: 12.9 MB (12925333 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1eb06136fda606dfbac073af9ddab9637043f3012dd8cb1a07dd76ba7dfdb55f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 369.8 KB (369792 bytes)  
+	-	`sha256:7048a35eca9284d6d05c84d72694c68751f1f9274f6cd967c802547f175bc082`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 363.8 KB (363833 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1dd7d2b459deed78d4529244415eaf88ab834a8eeb3f00ba8df312f6f2540679`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 387.4 KB (387434 bytes)  
+	-	`sha256:c739b456f6500bba2fb5897052d08788c12b879225f7d148dc5cc4fbdb478a1b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ec5fb0de9e4b81da2846b27ba8ae4f2d86670a61f60b67be5c6c17fd7352656d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:75a1c8b93781994daadab9c0fea33bd9beb54fa76681135b3d2f6f1b8b08c941`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 2.2 MB (2203983 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec68855b9c8804cff41ece6d5a41dd54d4cb6359edbc3056dd07df10e898dac5`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:78d19b4cf7f1c57d870b10b35f1f78841c3c42658de7c8b8fb37f7272d03fa5e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 7.7 MB (7700870 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1597ee4d7edb663eaafe2120802ce4e625b2868e4154677389dae7ae14262de9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 403.0 KB (403029 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:98feccc002c455f223f167d9e7b7be605b1d19e85e99740f1881ea1319eb6962`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0eba1bd66dce3cc36fec4c3c24b2f9d6682111e7e51318c88c3e5c36b8a28c22`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 408.2 KB (408169 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:12a7a69cdcd90c9811a28d19c2d6a4837f080a4c622e853b7a000d67c2cafd80`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 426.9 KB (426946 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:005c87f821c1ed02e21c7619477eb986c19a149e06364daf0e40c462d268341a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.1-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:4.1-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:b336986970690196a4055d72fe487addde8357eaacae6d8d7ff2b69c6b38346f
+$ docker pull haxe@sha256:3cc637517e20139eb7845c36c44414af5036c6c3945c7930627c224a75ce0c89
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285863973 bytes)**  
+-	Total Size: **2.3 GB (2286025691 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c492c02f2cc90017fa0611224abd820bc295d667882dd7edd4bcd8ff46c0ee8a`
+-	Image ID: `sha256:9b051e3ace4045287a12dbc1aa036b90a1806ea3b6850b8cb509629f84319269`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:01 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:03 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:05 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:39 GMT
+# Fri, 11 Dec 2026 01:00:07 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:44 GMT
+# Fri, 11 Dec 2026 01:00:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:23:00 GMT
+# Fri, 11 Dec 2026 01:00:57 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:05 GMT
+# Fri, 11 Dec 2026 01:01:05 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:06 GMT
+# Fri, 11 Dec 2026 01:01:06 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:16 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:17 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:23:55 GMT
+# Fri, 11 Dec 2026 01:02:06 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:24:00 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:24:01 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:06 GMT
+# Fri, 11 Dec 2026 01:02:22 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:28 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:29 GMT
 CMD ["haxe"]
 ```
 
@@ -2338,147 +2338,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9a977404e9bafdd38ab28cddd1c30f8f6cf271ee7c47342caabf6584badf0e3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.4 KB (1351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1cdf27707c6972daa9648ce04986739387384048acd55b98e3e39bcc4910b0ae`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
+	-	`sha256:26562bea98459752505c4873c3111b93586ac7509abeb84005aa5196dc1a0f00`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:388fc447f822e06022b78f0502f8ec28e28f91e2492d7a9020ce4c2a21452ab5`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:49fd0a7719bc68d4a8d8881582d10689f7d5bff557883a2e2bf904e0b75d9153`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
 		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ade3c215385fb8534bae7e0e8d3b9ce893f9b97777393e7e5a8051cd52d853d4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:c28c2af8e7e93188f905138cb6e9ba631246e57861bb79a85413c5214242fc9c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c8be3dcb46b6d84462cb5155bb085b361ffb4cf6b8d4fe35081f2878098cf1fd`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 1.3 KB (1324 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:849d9a82b7e5adcd01e642356f8fff9b35198dacff72d10b1c09ea52d0d2e5ea`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1307 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dae6389f94b643418e79ac516ec54a005be35c7012dad66dc1ce731669da9909`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d303e1f31097c46896081b8c1422a479ede587c92d5b1ad8f3ddd34a1d52dea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 343.2 KB (343203 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8d05055468caa9b4e6f47d5b4027f3d4b1b3e5658c1aa0d7c977d9daabcbdbc2`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 12.9 MB (12909428 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d36a1cde5d94415dffe0b9d37d3f74af6abe2f341bc09459468c9169f81063b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 356.1 KB (356124 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7168fee61c23031db97197a2e50fbbc99722530ccb5dcf5801d3cea15be5ea2a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
+	-	`sha256:64cf5747cca5aa822bbf8db250442bf5a3972da910ff189c3b66e7b3bac3c270`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
 		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:63c3ca7543dd9704ff256d13cda0e83546be83440ac76ea1495d469495ae0b51`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 2.2 MB (2187033 bytes)  
+	-	`sha256:eb8a229f61d136cad608c7f0cb04dc2f2c57c075333fc0383de54ae03acc1eeb`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 343.4 KB (343364 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de845c44fe34a0a9af8551d1095f98f57e7a781b5b074fa56a35bb28894cd90b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:efb6ab43be5460152694fc89fe881a2f3e4e6abf7091330a6df22601d2dc6e35`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 12.9 MB (12924588 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:66bf02a58b81b4a8bd455474391dec8bd1c67296ac00dd4c5d16c5093a22fc03`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 7.7 MB (7689901 bytes)  
+	-	`sha256:8250746e1e67fc356fbe39d1c1c3f84a83b43ca93a43e748c07430375cd0dcb3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 352.7 KB (352667 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c90c6241b27be7d20fa69567f8f182215b7434c559b596c410802bede47ee49a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 351.8 KB (351795 bytes)  
+	-	`sha256:18d3b7cddf905f739d2ef079567d9a0205e8ad31638fdb78448e017c2161d894`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e4937e655f88279950ee7f92bca72dca7a312aa67d968926f665710454a45526`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:1898eee90f1d5206f4520645261f3f2a99daa68ac9fa25d8ce26cd4b291ceb3e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 2.2 MB (2184735 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:beda42d3cfebe3e0cfb0d49537fa39b1b94231a0067eb053051b304429440fa3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5196fd430da2f65d5dde94e18b730519aab2c9d0378c5bd3cec582d8559d480f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:41 GMT  
+		Size: 7.7 MB (7687528 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:703d19ab99fbf14a4fc92f9af2a13ed02a357b0ba33f499491a9dd109249293d`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 362.1 KB (362062 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1858ddeb85a7c7f8f425b4f674c00b5f7d206fcdd83b227e324736c97b78cdc1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57d61f7bdbb26887374d5bab851cc3f127f3eed741178d4e460c62220f9dc8b6`  
+		Last Modified: Fri, 11 Dec 2026 01:02:34 GMT  
+		Size: 388.2 KB (388189 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:04657b6dcbda435dedcfd861a47acd75dc8385601cd72eb5918a77c778c8c06c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 406.5 KB (406452 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7c6c47a278b03ca08f2e5433bdadf0ae92e1eeef5de481bb0d61e9104919f162`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
 		Size: 1.3 KB (1291 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:65f4d6538d4694585b2bd04c43766df9a59d84fc36e9dfbc4e251bfcf5c0fa81`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 360.8 KB (360802 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4980aa73b6132ea7db26ab824831c9a6dddbe60332ca12c448e27472d0f7de40`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 374.5 KB (374525 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1268dff9ae79677d7fc13f82369302990f585f11888df2ca96472f98fa35778f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.1-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:88529ded42da8ae937af17a2a7082bedbf53a5ee2bdf7888d96b424f86580525
+$ docker pull haxe@sha256:23f91dbd9a6410eb641d4c40bc8c4baff18935e7c278853bd756906f11eb0330
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.1-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:4.1-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:b336986970690196a4055d72fe487addde8357eaacae6d8d7ff2b69c6b38346f
+$ docker pull haxe@sha256:3cc637517e20139eb7845c36c44414af5036c6c3945c7930627c224a75ce0c89
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285863973 bytes)**  
+-	Total Size: **2.3 GB (2286025691 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c492c02f2cc90017fa0611224abd820bc295d667882dd7edd4bcd8ff46c0ee8a`
+-	Image ID: `sha256:9b051e3ace4045287a12dbc1aa036b90a1806ea3b6850b8cb509629f84319269`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:01 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:03 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:05 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:39 GMT
+# Fri, 11 Dec 2026 01:00:07 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:44 GMT
+# Fri, 11 Dec 2026 01:00:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:23:00 GMT
+# Fri, 11 Dec 2026 01:00:57 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:05 GMT
+# Fri, 11 Dec 2026 01:01:05 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:06 GMT
+# Fri, 11 Dec 2026 01:01:06 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:16 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:17 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:23:55 GMT
+# Fri, 11 Dec 2026 01:02:06 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:24:00 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:24:01 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:06 GMT
+# Fri, 11 Dec 2026 01:02:22 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:28 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:29 GMT
 CMD ["haxe"]
 ```
 
@@ -2487,147 +2487,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9a977404e9bafdd38ab28cddd1c30f8f6cf271ee7c47342caabf6584badf0e3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.4 KB (1351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1cdf27707c6972daa9648ce04986739387384048acd55b98e3e39bcc4910b0ae`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
+	-	`sha256:26562bea98459752505c4873c3111b93586ac7509abeb84005aa5196dc1a0f00`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:388fc447f822e06022b78f0502f8ec28e28f91e2492d7a9020ce4c2a21452ab5`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:49fd0a7719bc68d4a8d8881582d10689f7d5bff557883a2e2bf904e0b75d9153`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
 		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ade3c215385fb8534bae7e0e8d3b9ce893f9b97777393e7e5a8051cd52d853d4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:c28c2af8e7e93188f905138cb6e9ba631246e57861bb79a85413c5214242fc9c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c8be3dcb46b6d84462cb5155bb085b361ffb4cf6b8d4fe35081f2878098cf1fd`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 1.3 KB (1324 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:849d9a82b7e5adcd01e642356f8fff9b35198dacff72d10b1c09ea52d0d2e5ea`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1307 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dae6389f94b643418e79ac516ec54a005be35c7012dad66dc1ce731669da9909`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d303e1f31097c46896081b8c1422a479ede587c92d5b1ad8f3ddd34a1d52dea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 343.2 KB (343203 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8d05055468caa9b4e6f47d5b4027f3d4b1b3e5658c1aa0d7c977d9daabcbdbc2`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 12.9 MB (12909428 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d36a1cde5d94415dffe0b9d37d3f74af6abe2f341bc09459468c9169f81063b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 356.1 KB (356124 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7168fee61c23031db97197a2e50fbbc99722530ccb5dcf5801d3cea15be5ea2a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
+	-	`sha256:64cf5747cca5aa822bbf8db250442bf5a3972da910ff189c3b66e7b3bac3c270`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
 		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:63c3ca7543dd9704ff256d13cda0e83546be83440ac76ea1495d469495ae0b51`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 2.2 MB (2187033 bytes)  
+	-	`sha256:eb8a229f61d136cad608c7f0cb04dc2f2c57c075333fc0383de54ae03acc1eeb`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 343.4 KB (343364 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de845c44fe34a0a9af8551d1095f98f57e7a781b5b074fa56a35bb28894cd90b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:efb6ab43be5460152694fc89fe881a2f3e4e6abf7091330a6df22601d2dc6e35`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 12.9 MB (12924588 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:66bf02a58b81b4a8bd455474391dec8bd1c67296ac00dd4c5d16c5093a22fc03`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 7.7 MB (7689901 bytes)  
+	-	`sha256:8250746e1e67fc356fbe39d1c1c3f84a83b43ca93a43e748c07430375cd0dcb3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 352.7 KB (352667 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c90c6241b27be7d20fa69567f8f182215b7434c559b596c410802bede47ee49a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 351.8 KB (351795 bytes)  
+	-	`sha256:18d3b7cddf905f739d2ef079567d9a0205e8ad31638fdb78448e017c2161d894`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e4937e655f88279950ee7f92bca72dca7a312aa67d968926f665710454a45526`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:1898eee90f1d5206f4520645261f3f2a99daa68ac9fa25d8ce26cd4b291ceb3e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 2.2 MB (2184735 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:beda42d3cfebe3e0cfb0d49537fa39b1b94231a0067eb053051b304429440fa3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5196fd430da2f65d5dde94e18b730519aab2c9d0378c5bd3cec582d8559d480f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:41 GMT  
+		Size: 7.7 MB (7687528 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:703d19ab99fbf14a4fc92f9af2a13ed02a357b0ba33f499491a9dd109249293d`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 362.1 KB (362062 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1858ddeb85a7c7f8f425b4f674c00b5f7d206fcdd83b227e324736c97b78cdc1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57d61f7bdbb26887374d5bab851cc3f127f3eed741178d4e460c62220f9dc8b6`  
+		Last Modified: Fri, 11 Dec 2026 01:02:34 GMT  
+		Size: 388.2 KB (388189 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:04657b6dcbda435dedcfd861a47acd75dc8385601cd72eb5918a77c778c8c06c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 406.5 KB (406452 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7c6c47a278b03ca08f2e5433bdadf0ae92e1eeef5de481bb0d61e9104919f162`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
 		Size: 1.3 KB (1291 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:65f4d6538d4694585b2bd04c43766df9a59d84fc36e9dfbc4e251bfcf5c0fa81`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 360.8 KB (360802 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4980aa73b6132ea7db26ab824831c9a6dddbe60332ca12c448e27472d0f7de40`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 374.5 KB (374525 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1268dff9ae79677d7fc13f82369302990f585f11888df2ca96472f98fa35778f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.1-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:77ac717119c64cfd1a5129aaa1a36c84163c17fab1fa86d3a0a2bab88361c79d
+$ docker pull haxe@sha256:b9a580dc4113fc530aff81f73fb7319adfdb48bc30a7f8ae0f232a3ee1dafcad
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:4.1-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:4.1-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:2bf6bb550db7052bcfe38110a2ecc1cf4b72f984da8ab3d40b1e4dd34891c49b
+$ docker pull haxe@sha256:ee2f07a134d1c1c8ae95b721275f8711312080fb26ff9d2a00f79a0c7d87143f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2442247876 bytes)**  
+-	Total Size: **2.4 GB (2442669384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8796c2d54f4793d9e8a4b15a2151775450969df7aeeb7f71d3504a7098b0299c`
+-	Image ID: `sha256:2920b098e98c6deb6d9c3071984f7f0190ddf7c9574b4b46aab29d3235d6fd40`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:18 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:13 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:19 GMT
+# Fri, 11 Dec 2026 00:43:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:45 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:44:51 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:44:58 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:44:59 GMT
 CMD ["haxe"]
 ```
 
@@ -2636,148 +2636,148 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:82e914418a67efff8bead82807b113b5e2b1002a930ef83a9f8882019c12ce8f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c4ff478b424949a22d7142f66cd775c66a8fe5c80dbf7a1cc4b4b302edaae59`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
+	-	`sha256:cea778c152da06a764253dc9f6986b1a7c8f0d8f65b2620343661e30b35fe5d1`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
 		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e2a85fd15df6599f330b090ccca085f944ae1f513dab5b46f52fc5fceac40b81`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:a9ab51f880fb1d23ada75e04e7a4b0c86787e40c8b005ceb42a4fcce29c61a72`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:670d25273e5cfc93724e256d99e2595b0f17e1dce36515113ee3cf0bbf3068b2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:243ceeeb7d33c1ea571968cb1be8c2a4923f16aad54e612925ba3d70a6abbfa8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e8c7fe98d04dd5dc5cbf617bb9f0451e286c1d106564bc8748a5ac0420c14a55`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e4d436740bfe7d7bc35276f8dfdc7e32d4fd084c092dd712fe7ba7334799f9a8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa479feac806febb38344a96a158c015dd2d16b7865c013cd598a3a6ca6e3c72`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:78dd42204e015f80c452ce2345614a80671afd9342fab9a00a1aaab0cb9d5b3b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 358.4 KB (358388 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab1a8c69445e9877ea30534a48850cfb88a66038241ca3681a713ecd586dd758`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12927264 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b14cb38646530e8f1df5721b19871bc0f91a7814aee33499f756b3d7f292b15b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 365.1 KB (365068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40ea276d2ce71a70709dd4f54b2b663837c0d24f22dd6b8945c9cbce5c087604`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5809bd449caab954158549358edd17878459b6718531a43aa4a073d8df75252`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 2.2 MB (2205834 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a2cb29391762a26efd30ee6f11b019b6d6220b7952a9c8314ddd10902bd33132`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+	-	`sha256:535091bd4d4002a06a820091d6536dfa640822a7684e2a25168a3e006c059ee4`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
 		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04ddfa9976170e170e170d048242110e6d9019ddd16516d8f8f8cbad3115d912`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 7.7 MB (7702178 bytes)  
+	-	`sha256:322bc29970ef53c93691e423430decb0f288522a1f7c7f7969ae5d561fb6b75b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:050175f0d971b52f695b5b2352a4b658950ec29d84429e72d66527ad9b11481c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 362.6 KB (362624 bytes)  
+	-	`sha256:aa67987018d125de906eddcdb4303b575bf4f28cbf3a640c325f2fba60bc65c9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 355.2 KB (355157 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ddce82f347e3401580f46e06f94b79703b8dd12b9061c762b3d56e85859902fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:6edea5f1fb356c3a7972a946feb01ac53851b848607483b757d83416ca1f4f6b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
+		Size: 12.9 MB (12925333 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1eb06136fda606dfbac073af9ddab9637043f3012dd8cb1a07dd76ba7dfdb55f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 369.8 KB (369792 bytes)  
+	-	`sha256:7048a35eca9284d6d05c84d72694c68751f1f9274f6cd967c802547f175bc082`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 363.8 KB (363833 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1dd7d2b459deed78d4529244415eaf88ab834a8eeb3f00ba8df312f6f2540679`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 387.4 KB (387434 bytes)  
+	-	`sha256:c739b456f6500bba2fb5897052d08788c12b879225f7d148dc5cc4fbdb478a1b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ec5fb0de9e4b81da2846b27ba8ae4f2d86670a61f60b67be5c6c17fd7352656d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:75a1c8b93781994daadab9c0fea33bd9beb54fa76681135b3d2f6f1b8b08c941`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 2.2 MB (2203983 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec68855b9c8804cff41ece6d5a41dd54d4cb6359edbc3056dd07df10e898dac5`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:78d19b4cf7f1c57d870b10b35f1f78841c3c42658de7c8b8fb37f7272d03fa5e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 7.7 MB (7700870 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1597ee4d7edb663eaafe2120802ce4e625b2868e4154677389dae7ae14262de9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 403.0 KB (403029 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:98feccc002c455f223f167d9e7b7be605b1d19e85e99740f1881ea1319eb6962`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0eba1bd66dce3cc36fec4c3c24b2f9d6682111e7e51318c88c3e5c36b8a28c22`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 408.2 KB (408169 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:12a7a69cdcd90c9811a28d19c2d6a4837f080a4c622e853b7a000d67c2cafd80`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 426.9 KB (426946 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:005c87f821c1ed02e21c7619477eb986c19a149e06364daf0e40c462d268341a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.1.5`
 
 ```console
-$ docker pull haxe@sha256:0dc5c9fdefafb4ae00fd9d7fa0610cc18901b5115a1ab59987262dd9513421d5
+$ docker pull haxe@sha256:4bfd0db74e6f8130cd050a0755b0e7bc0c530995a04eda08936b81f81eaf4126
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.1.5` - windows version 10.0.26100.34029; amd64
+### `haxe:4.1.5` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:2bf6bb550db7052bcfe38110a2ecc1cf4b72f984da8ab3d40b1e4dd34891c49b
+$ docker pull haxe@sha256:ee2f07a134d1c1c8ae95b721275f8711312080fb26ff9d2a00f79a0c7d87143f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2442247876 bytes)**  
+-	Total Size: **2.4 GB (2442669384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8796c2d54f4793d9e8a4b15a2151775450969df7aeeb7f71d3504a7098b0299c`
+-	Image ID: `sha256:2920b098e98c6deb6d9c3071984f7f0190ddf7c9574b4b46aab29d3235d6fd40`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:18 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:13 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:19 GMT
+# Fri, 11 Dec 2026 00:43:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:45 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:44:51 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:44:58 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:44:59 GMT
 CMD ["haxe"]
 ```
 
@@ -2786,137 +2786,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:82e914418a67efff8bead82807b113b5e2b1002a930ef83a9f8882019c12ce8f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c4ff478b424949a22d7142f66cd775c66a8fe5c80dbf7a1cc4b4b302edaae59`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
+	-	`sha256:cea778c152da06a764253dc9f6986b1a7c8f0d8f65b2620343661e30b35fe5d1`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
 		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e2a85fd15df6599f330b090ccca085f944ae1f513dab5b46f52fc5fceac40b81`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:a9ab51f880fb1d23ada75e04e7a4b0c86787e40c8b005ceb42a4fcce29c61a72`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:670d25273e5cfc93724e256d99e2595b0f17e1dce36515113ee3cf0bbf3068b2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:243ceeeb7d33c1ea571968cb1be8c2a4923f16aad54e612925ba3d70a6abbfa8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e8c7fe98d04dd5dc5cbf617bb9f0451e286c1d106564bc8748a5ac0420c14a55`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e4d436740bfe7d7bc35276f8dfdc7e32d4fd084c092dd712fe7ba7334799f9a8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa479feac806febb38344a96a158c015dd2d16b7865c013cd598a3a6ca6e3c72`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:78dd42204e015f80c452ce2345614a80671afd9342fab9a00a1aaab0cb9d5b3b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 358.4 KB (358388 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab1a8c69445e9877ea30534a48850cfb88a66038241ca3681a713ecd586dd758`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12927264 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b14cb38646530e8f1df5721b19871bc0f91a7814aee33499f756b3d7f292b15b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 365.1 KB (365068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40ea276d2ce71a70709dd4f54b2b663837c0d24f22dd6b8945c9cbce5c087604`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5809bd449caab954158549358edd17878459b6718531a43aa4a073d8df75252`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 2.2 MB (2205834 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a2cb29391762a26efd30ee6f11b019b6d6220b7952a9c8314ddd10902bd33132`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+	-	`sha256:535091bd4d4002a06a820091d6536dfa640822a7684e2a25168a3e006c059ee4`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
 		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04ddfa9976170e170e170d048242110e6d9019ddd16516d8f8f8cbad3115d912`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 7.7 MB (7702178 bytes)  
+	-	`sha256:322bc29970ef53c93691e423430decb0f288522a1f7c7f7969ae5d561fb6b75b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:050175f0d971b52f695b5b2352a4b658950ec29d84429e72d66527ad9b11481c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 362.6 KB (362624 bytes)  
+	-	`sha256:aa67987018d125de906eddcdb4303b575bf4f28cbf3a640c325f2fba60bc65c9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 355.2 KB (355157 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ddce82f347e3401580f46e06f94b79703b8dd12b9061c762b3d56e85859902fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:6edea5f1fb356c3a7972a946feb01ac53851b848607483b757d83416ca1f4f6b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
+		Size: 12.9 MB (12925333 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1eb06136fda606dfbac073af9ddab9637043f3012dd8cb1a07dd76ba7dfdb55f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 369.8 KB (369792 bytes)  
+	-	`sha256:7048a35eca9284d6d05c84d72694c68751f1f9274f6cd967c802547f175bc082`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 363.8 KB (363833 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1dd7d2b459deed78d4529244415eaf88ab834a8eeb3f00ba8df312f6f2540679`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 387.4 KB (387434 bytes)  
+	-	`sha256:c739b456f6500bba2fb5897052d08788c12b879225f7d148dc5cc4fbdb478a1b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ec5fb0de9e4b81da2846b27ba8ae4f2d86670a61f60b67be5c6c17fd7352656d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:75a1c8b93781994daadab9c0fea33bd9beb54fa76681135b3d2f6f1b8b08c941`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 2.2 MB (2203983 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec68855b9c8804cff41ece6d5a41dd54d4cb6359edbc3056dd07df10e898dac5`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:78d19b4cf7f1c57d870b10b35f1f78841c3c42658de7c8b8fb37f7272d03fa5e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 7.7 MB (7700870 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1597ee4d7edb663eaafe2120802ce4e625b2868e4154677389dae7ae14262de9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 403.0 KB (403029 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:98feccc002c455f223f167d9e7b7be605b1d19e85e99740f1881ea1319eb6962`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0eba1bd66dce3cc36fec4c3c24b2f9d6682111e7e51318c88c3e5c36b8a28c22`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 408.2 KB (408169 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:12a7a69cdcd90c9811a28d19c2d6a4837f080a4c622e853b7a000d67c2cafd80`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 426.9 KB (426946 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:005c87f821c1ed02e21c7619477eb986c19a149e06364daf0e40c462d268341a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.1.5` - windows version 10.0.20348.6016; amd64
+### `haxe:4.1.5` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:b336986970690196a4055d72fe487addde8357eaacae6d8d7ff2b69c6b38346f
+$ docker pull haxe@sha256:3cc637517e20139eb7845c36c44414af5036c6c3945c7930627c224a75ce0c89
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285863973 bytes)**  
+-	Total Size: **2.3 GB (2286025691 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c492c02f2cc90017fa0611224abd820bc295d667882dd7edd4bcd8ff46c0ee8a`
+-	Image ID: `sha256:9b051e3ace4045287a12dbc1aa036b90a1806ea3b6850b8cb509629f84319269`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:01 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:03 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:05 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:39 GMT
+# Fri, 11 Dec 2026 01:00:07 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:44 GMT
+# Fri, 11 Dec 2026 01:00:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:23:00 GMT
+# Fri, 11 Dec 2026 01:00:57 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:05 GMT
+# Fri, 11 Dec 2026 01:01:05 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:06 GMT
+# Fri, 11 Dec 2026 01:01:06 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:16 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:17 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:23:55 GMT
+# Fri, 11 Dec 2026 01:02:06 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:24:00 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:24:01 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:06 GMT
+# Fri, 11 Dec 2026 01:02:22 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:28 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:29 GMT
 CMD ["haxe"]
 ```
 
@@ -2925,148 +2925,148 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9a977404e9bafdd38ab28cddd1c30f8f6cf271ee7c47342caabf6584badf0e3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.4 KB (1351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1cdf27707c6972daa9648ce04986739387384048acd55b98e3e39bcc4910b0ae`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
+	-	`sha256:26562bea98459752505c4873c3111b93586ac7509abeb84005aa5196dc1a0f00`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:388fc447f822e06022b78f0502f8ec28e28f91e2492d7a9020ce4c2a21452ab5`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:49fd0a7719bc68d4a8d8881582d10689f7d5bff557883a2e2bf904e0b75d9153`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
 		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ade3c215385fb8534bae7e0e8d3b9ce893f9b97777393e7e5a8051cd52d853d4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:c28c2af8e7e93188f905138cb6e9ba631246e57861bb79a85413c5214242fc9c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c8be3dcb46b6d84462cb5155bb085b361ffb4cf6b8d4fe35081f2878098cf1fd`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 1.3 KB (1324 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:849d9a82b7e5adcd01e642356f8fff9b35198dacff72d10b1c09ea52d0d2e5ea`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1307 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dae6389f94b643418e79ac516ec54a005be35c7012dad66dc1ce731669da9909`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d303e1f31097c46896081b8c1422a479ede587c92d5b1ad8f3ddd34a1d52dea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 343.2 KB (343203 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8d05055468caa9b4e6f47d5b4027f3d4b1b3e5658c1aa0d7c977d9daabcbdbc2`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 12.9 MB (12909428 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d36a1cde5d94415dffe0b9d37d3f74af6abe2f341bc09459468c9169f81063b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 356.1 KB (356124 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7168fee61c23031db97197a2e50fbbc99722530ccb5dcf5801d3cea15be5ea2a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
+	-	`sha256:64cf5747cca5aa822bbf8db250442bf5a3972da910ff189c3b66e7b3bac3c270`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
 		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:63c3ca7543dd9704ff256d13cda0e83546be83440ac76ea1495d469495ae0b51`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 2.2 MB (2187033 bytes)  
+	-	`sha256:eb8a229f61d136cad608c7f0cb04dc2f2c57c075333fc0383de54ae03acc1eeb`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 343.4 KB (343364 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de845c44fe34a0a9af8551d1095f98f57e7a781b5b074fa56a35bb28894cd90b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:efb6ab43be5460152694fc89fe881a2f3e4e6abf7091330a6df22601d2dc6e35`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 12.9 MB (12924588 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:66bf02a58b81b4a8bd455474391dec8bd1c67296ac00dd4c5d16c5093a22fc03`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 7.7 MB (7689901 bytes)  
+	-	`sha256:8250746e1e67fc356fbe39d1c1c3f84a83b43ca93a43e748c07430375cd0dcb3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 352.7 KB (352667 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c90c6241b27be7d20fa69567f8f182215b7434c559b596c410802bede47ee49a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 351.8 KB (351795 bytes)  
+	-	`sha256:18d3b7cddf905f739d2ef079567d9a0205e8ad31638fdb78448e017c2161d894`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e4937e655f88279950ee7f92bca72dca7a312aa67d968926f665710454a45526`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:1898eee90f1d5206f4520645261f3f2a99daa68ac9fa25d8ce26cd4b291ceb3e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 2.2 MB (2184735 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:beda42d3cfebe3e0cfb0d49537fa39b1b94231a0067eb053051b304429440fa3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5196fd430da2f65d5dde94e18b730519aab2c9d0378c5bd3cec582d8559d480f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:41 GMT  
+		Size: 7.7 MB (7687528 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:703d19ab99fbf14a4fc92f9af2a13ed02a357b0ba33f499491a9dd109249293d`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 362.1 KB (362062 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1858ddeb85a7c7f8f425b4f674c00b5f7d206fcdd83b227e324736c97b78cdc1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57d61f7bdbb26887374d5bab851cc3f127f3eed741178d4e460c62220f9dc8b6`  
+		Last Modified: Fri, 11 Dec 2026 01:02:34 GMT  
+		Size: 388.2 KB (388189 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:04657b6dcbda435dedcfd861a47acd75dc8385601cd72eb5918a77c778c8c06c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 406.5 KB (406452 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7c6c47a278b03ca08f2e5433bdadf0ae92e1eeef5de481bb0d61e9104919f162`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
 		Size: 1.3 KB (1291 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:65f4d6538d4694585b2bd04c43766df9a59d84fc36e9dfbc4e251bfcf5c0fa81`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 360.8 KB (360802 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4980aa73b6132ea7db26ab824831c9a6dddbe60332ca12c448e27472d0f7de40`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 374.5 KB (374525 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1268dff9ae79677d7fc13f82369302990f585f11888df2ca96472f98fa35778f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.1.5-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:0dc5c9fdefafb4ae00fd9d7fa0610cc18901b5115a1ab59987262dd9513421d5
+$ docker pull haxe@sha256:4bfd0db74e6f8130cd050a0755b0e7bc0c530995a04eda08936b81f81eaf4126
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.1.5-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:4.1.5-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:2bf6bb550db7052bcfe38110a2ecc1cf4b72f984da8ab3d40b1e4dd34891c49b
+$ docker pull haxe@sha256:ee2f07a134d1c1c8ae95b721275f8711312080fb26ff9d2a00f79a0c7d87143f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2442247876 bytes)**  
+-	Total Size: **2.4 GB (2442669384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8796c2d54f4793d9e8a4b15a2151775450969df7aeeb7f71d3504a7098b0299c`
+-	Image ID: `sha256:2920b098e98c6deb6d9c3071984f7f0190ddf7c9574b4b46aab29d3235d6fd40`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:18 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:13 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:19 GMT
+# Fri, 11 Dec 2026 00:43:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:45 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:44:51 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:44:58 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:44:59 GMT
 CMD ["haxe"]
 ```
 
@@ -3075,137 +3075,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:82e914418a67efff8bead82807b113b5e2b1002a930ef83a9f8882019c12ce8f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c4ff478b424949a22d7142f66cd775c66a8fe5c80dbf7a1cc4b4b302edaae59`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
+	-	`sha256:cea778c152da06a764253dc9f6986b1a7c8f0d8f65b2620343661e30b35fe5d1`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
 		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e2a85fd15df6599f330b090ccca085f944ae1f513dab5b46f52fc5fceac40b81`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:a9ab51f880fb1d23ada75e04e7a4b0c86787e40c8b005ceb42a4fcce29c61a72`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:670d25273e5cfc93724e256d99e2595b0f17e1dce36515113ee3cf0bbf3068b2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:243ceeeb7d33c1ea571968cb1be8c2a4923f16aad54e612925ba3d70a6abbfa8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e8c7fe98d04dd5dc5cbf617bb9f0451e286c1d106564bc8748a5ac0420c14a55`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e4d436740bfe7d7bc35276f8dfdc7e32d4fd084c092dd712fe7ba7334799f9a8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa479feac806febb38344a96a158c015dd2d16b7865c013cd598a3a6ca6e3c72`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:78dd42204e015f80c452ce2345614a80671afd9342fab9a00a1aaab0cb9d5b3b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 358.4 KB (358388 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab1a8c69445e9877ea30534a48850cfb88a66038241ca3681a713ecd586dd758`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12927264 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b14cb38646530e8f1df5721b19871bc0f91a7814aee33499f756b3d7f292b15b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 365.1 KB (365068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40ea276d2ce71a70709dd4f54b2b663837c0d24f22dd6b8945c9cbce5c087604`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5809bd449caab954158549358edd17878459b6718531a43aa4a073d8df75252`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 2.2 MB (2205834 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a2cb29391762a26efd30ee6f11b019b6d6220b7952a9c8314ddd10902bd33132`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+	-	`sha256:535091bd4d4002a06a820091d6536dfa640822a7684e2a25168a3e006c059ee4`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
 		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04ddfa9976170e170e170d048242110e6d9019ddd16516d8f8f8cbad3115d912`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 7.7 MB (7702178 bytes)  
+	-	`sha256:322bc29970ef53c93691e423430decb0f288522a1f7c7f7969ae5d561fb6b75b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:050175f0d971b52f695b5b2352a4b658950ec29d84429e72d66527ad9b11481c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 362.6 KB (362624 bytes)  
+	-	`sha256:aa67987018d125de906eddcdb4303b575bf4f28cbf3a640c325f2fba60bc65c9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 355.2 KB (355157 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ddce82f347e3401580f46e06f94b79703b8dd12b9061c762b3d56e85859902fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:6edea5f1fb356c3a7972a946feb01ac53851b848607483b757d83416ca1f4f6b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
+		Size: 12.9 MB (12925333 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1eb06136fda606dfbac073af9ddab9637043f3012dd8cb1a07dd76ba7dfdb55f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 369.8 KB (369792 bytes)  
+	-	`sha256:7048a35eca9284d6d05c84d72694c68751f1f9274f6cd967c802547f175bc082`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 363.8 KB (363833 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1dd7d2b459deed78d4529244415eaf88ab834a8eeb3f00ba8df312f6f2540679`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 387.4 KB (387434 bytes)  
+	-	`sha256:c739b456f6500bba2fb5897052d08788c12b879225f7d148dc5cc4fbdb478a1b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ec5fb0de9e4b81da2846b27ba8ae4f2d86670a61f60b67be5c6c17fd7352656d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:75a1c8b93781994daadab9c0fea33bd9beb54fa76681135b3d2f6f1b8b08c941`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 2.2 MB (2203983 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec68855b9c8804cff41ece6d5a41dd54d4cb6359edbc3056dd07df10e898dac5`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:78d19b4cf7f1c57d870b10b35f1f78841c3c42658de7c8b8fb37f7272d03fa5e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 7.7 MB (7700870 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1597ee4d7edb663eaafe2120802ce4e625b2868e4154677389dae7ae14262de9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 403.0 KB (403029 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:98feccc002c455f223f167d9e7b7be605b1d19e85e99740f1881ea1319eb6962`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0eba1bd66dce3cc36fec4c3c24b2f9d6682111e7e51318c88c3e5c36b8a28c22`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 408.2 KB (408169 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:12a7a69cdcd90c9811a28d19c2d6a4837f080a4c622e853b7a000d67c2cafd80`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 426.9 KB (426946 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:005c87f821c1ed02e21c7619477eb986c19a149e06364daf0e40c462d268341a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.1.5-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:4.1.5-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:b336986970690196a4055d72fe487addde8357eaacae6d8d7ff2b69c6b38346f
+$ docker pull haxe@sha256:3cc637517e20139eb7845c36c44414af5036c6c3945c7930627c224a75ce0c89
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285863973 bytes)**  
+-	Total Size: **2.3 GB (2286025691 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c492c02f2cc90017fa0611224abd820bc295d667882dd7edd4bcd8ff46c0ee8a`
+-	Image ID: `sha256:9b051e3ace4045287a12dbc1aa036b90a1806ea3b6850b8cb509629f84319269`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:01 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:03 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:05 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:39 GMT
+# Fri, 11 Dec 2026 01:00:07 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:44 GMT
+# Fri, 11 Dec 2026 01:00:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:23:00 GMT
+# Fri, 11 Dec 2026 01:00:57 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:05 GMT
+# Fri, 11 Dec 2026 01:01:05 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:06 GMT
+# Fri, 11 Dec 2026 01:01:06 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:16 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:17 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:23:55 GMT
+# Fri, 11 Dec 2026 01:02:06 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:24:00 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:24:01 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:06 GMT
+# Fri, 11 Dec 2026 01:02:22 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:28 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:29 GMT
 CMD ["haxe"]
 ```
 
@@ -3214,147 +3214,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9a977404e9bafdd38ab28cddd1c30f8f6cf271ee7c47342caabf6584badf0e3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.4 KB (1351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1cdf27707c6972daa9648ce04986739387384048acd55b98e3e39bcc4910b0ae`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
+	-	`sha256:26562bea98459752505c4873c3111b93586ac7509abeb84005aa5196dc1a0f00`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:388fc447f822e06022b78f0502f8ec28e28f91e2492d7a9020ce4c2a21452ab5`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:49fd0a7719bc68d4a8d8881582d10689f7d5bff557883a2e2bf904e0b75d9153`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
 		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ade3c215385fb8534bae7e0e8d3b9ce893f9b97777393e7e5a8051cd52d853d4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:c28c2af8e7e93188f905138cb6e9ba631246e57861bb79a85413c5214242fc9c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c8be3dcb46b6d84462cb5155bb085b361ffb4cf6b8d4fe35081f2878098cf1fd`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 1.3 KB (1324 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:849d9a82b7e5adcd01e642356f8fff9b35198dacff72d10b1c09ea52d0d2e5ea`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1307 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dae6389f94b643418e79ac516ec54a005be35c7012dad66dc1ce731669da9909`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d303e1f31097c46896081b8c1422a479ede587c92d5b1ad8f3ddd34a1d52dea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 343.2 KB (343203 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8d05055468caa9b4e6f47d5b4027f3d4b1b3e5658c1aa0d7c977d9daabcbdbc2`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 12.9 MB (12909428 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d36a1cde5d94415dffe0b9d37d3f74af6abe2f341bc09459468c9169f81063b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 356.1 KB (356124 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7168fee61c23031db97197a2e50fbbc99722530ccb5dcf5801d3cea15be5ea2a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
+	-	`sha256:64cf5747cca5aa822bbf8db250442bf5a3972da910ff189c3b66e7b3bac3c270`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
 		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:63c3ca7543dd9704ff256d13cda0e83546be83440ac76ea1495d469495ae0b51`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 2.2 MB (2187033 bytes)  
+	-	`sha256:eb8a229f61d136cad608c7f0cb04dc2f2c57c075333fc0383de54ae03acc1eeb`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 343.4 KB (343364 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de845c44fe34a0a9af8551d1095f98f57e7a781b5b074fa56a35bb28894cd90b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:efb6ab43be5460152694fc89fe881a2f3e4e6abf7091330a6df22601d2dc6e35`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 12.9 MB (12924588 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:66bf02a58b81b4a8bd455474391dec8bd1c67296ac00dd4c5d16c5093a22fc03`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 7.7 MB (7689901 bytes)  
+	-	`sha256:8250746e1e67fc356fbe39d1c1c3f84a83b43ca93a43e748c07430375cd0dcb3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 352.7 KB (352667 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c90c6241b27be7d20fa69567f8f182215b7434c559b596c410802bede47ee49a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 351.8 KB (351795 bytes)  
+	-	`sha256:18d3b7cddf905f739d2ef079567d9a0205e8ad31638fdb78448e017c2161d894`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e4937e655f88279950ee7f92bca72dca7a312aa67d968926f665710454a45526`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:1898eee90f1d5206f4520645261f3f2a99daa68ac9fa25d8ce26cd4b291ceb3e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 2.2 MB (2184735 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:beda42d3cfebe3e0cfb0d49537fa39b1b94231a0067eb053051b304429440fa3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5196fd430da2f65d5dde94e18b730519aab2c9d0378c5bd3cec582d8559d480f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:41 GMT  
+		Size: 7.7 MB (7687528 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:703d19ab99fbf14a4fc92f9af2a13ed02a357b0ba33f499491a9dd109249293d`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 362.1 KB (362062 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1858ddeb85a7c7f8f425b4f674c00b5f7d206fcdd83b227e324736c97b78cdc1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57d61f7bdbb26887374d5bab851cc3f127f3eed741178d4e460c62220f9dc8b6`  
+		Last Modified: Fri, 11 Dec 2026 01:02:34 GMT  
+		Size: 388.2 KB (388189 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:04657b6dcbda435dedcfd861a47acd75dc8385601cd72eb5918a77c778c8c06c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 406.5 KB (406452 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7c6c47a278b03ca08f2e5433bdadf0ae92e1eeef5de481bb0d61e9104919f162`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
 		Size: 1.3 KB (1291 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:65f4d6538d4694585b2bd04c43766df9a59d84fc36e9dfbc4e251bfcf5c0fa81`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 360.8 KB (360802 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4980aa73b6132ea7db26ab824831c9a6dddbe60332ca12c448e27472d0f7de40`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 374.5 KB (374525 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1268dff9ae79677d7fc13f82369302990f585f11888df2ca96472f98fa35778f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.1.5-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:88529ded42da8ae937af17a2a7082bedbf53a5ee2bdf7888d96b424f86580525
+$ docker pull haxe@sha256:23f91dbd9a6410eb641d4c40bc8c4baff18935e7c278853bd756906f11eb0330
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.1.5-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:4.1.5-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:b336986970690196a4055d72fe487addde8357eaacae6d8d7ff2b69c6b38346f
+$ docker pull haxe@sha256:3cc637517e20139eb7845c36c44414af5036c6c3945c7930627c224a75ce0c89
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2285863973 bytes)**  
+-	Total Size: **2.3 GB (2286025691 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c492c02f2cc90017fa0611224abd820bc295d667882dd7edd4bcd8ff46c0ee8a`
+-	Image ID: `sha256:9b051e3ace4045287a12dbc1aa036b90a1806ea3b6850b8cb509629f84319269`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:01 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:37 GMT
+# Fri, 11 Dec 2026 01:00:03 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:05 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:38 GMT
+# Fri, 11 Dec 2026 01:00:06 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:39 GMT
+# Fri, 11 Dec 2026 01:00:07 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:44 GMT
+# Fri, 11 Dec 2026 01:00:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:23:00 GMT
+# Fri, 11 Dec 2026 01:00:57 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:05 GMT
+# Fri, 11 Dec 2026 01:01:05 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:06 GMT
+# Fri, 11 Dec 2026 01:01:06 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:16 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:14 GMT
+# Fri, 11 Dec 2026 01:01:17 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:23:55 GMT
+# Fri, 11 Dec 2026 01:02:06 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:24:00 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:24:01 GMT
+# Fri, 11 Dec 2026 01:02:13 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:06 GMT
+# Fri, 11 Dec 2026 01:02:22 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:28 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:13 GMT
+# Fri, 11 Dec 2026 01:02:29 GMT
 CMD ["haxe"]
 ```
 
@@ -3363,147 +3363,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:67768822a8b3992b80cd1d7f9acab12a6c2480954846da197b32c6360e03ad2d`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9a977404e9bafdd38ab28cddd1c30f8f6cf271ee7c47342caabf6584badf0e3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.4 KB (1351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1cdf27707c6972daa9648ce04986739387384048acd55b98e3e39bcc4910b0ae`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
+	-	`sha256:26562bea98459752505c4873c3111b93586ac7509abeb84005aa5196dc1a0f00`  
+		Last Modified: Fri, 11 Dec 2026 01:02:40 GMT  
+		Size: 1.3 KB (1325 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:388fc447f822e06022b78f0502f8ec28e28f91e2492d7a9020ce4c2a21452ab5`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
+		Size: 1.3 KB (1319 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:49fd0a7719bc68d4a8d8881582d10689f7d5bff557883a2e2bf904e0b75d9153`  
+		Last Modified: Fri, 11 Dec 2026 01:02:39 GMT  
 		Size: 1.3 KB (1332 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ade3c215385fb8534bae7e0e8d3b9ce893f9b97777393e7e5a8051cd52d853d4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:23 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:c28c2af8e7e93188f905138cb6e9ba631246e57861bb79a85413c5214242fc9c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c8be3dcb46b6d84462cb5155bb085b361ffb4cf6b8d4fe35081f2878098cf1fd`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 1.3 KB (1324 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:849d9a82b7e5adcd01e642356f8fff9b35198dacff72d10b1c09ea52d0d2e5ea`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1307 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dae6389f94b643418e79ac516ec54a005be35c7012dad66dc1ce731669da9909`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d303e1f31097c46896081b8c1422a479ede587c92d5b1ad8f3ddd34a1d52dea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 343.2 KB (343203 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8d05055468caa9b4e6f47d5b4027f3d4b1b3e5658c1aa0d7c977d9daabcbdbc2`  
-		Last Modified: Tue, 08 Dec 2026 22:24:22 GMT  
-		Size: 12.9 MB (12909428 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9d36a1cde5d94415dffe0b9d37d3f74af6abe2f341bc09459468c9169f81063b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 356.1 KB (356124 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7168fee61c23031db97197a2e50fbbc99722530ccb5dcf5801d3cea15be5ea2a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
+	-	`sha256:64cf5747cca5aa822bbf8db250442bf5a3972da910ff189c3b66e7b3bac3c270`  
+		Last Modified: Fri, 11 Dec 2026 01:02:37 GMT  
 		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:63c3ca7543dd9704ff256d13cda0e83546be83440ac76ea1495d469495ae0b51`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 2.2 MB (2187033 bytes)  
+	-	`sha256:eb8a229f61d136cad608c7f0cb04dc2f2c57c075333fc0383de54ae03acc1eeb`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 343.4 KB (343364 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de845c44fe34a0a9af8551d1095f98f57e7a781b5b074fa56a35bb28894cd90b`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:efb6ab43be5460152694fc89fe881a2f3e4e6abf7091330a6df22601d2dc6e35`  
+		Last Modified: Fri, 11 Dec 2026 01:02:38 GMT  
+		Size: 12.9 MB (12924588 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:66bf02a58b81b4a8bd455474391dec8bd1c67296ac00dd4c5d16c5093a22fc03`  
-		Last Modified: Tue, 08 Dec 2026 22:24:21 GMT  
-		Size: 7.7 MB (7689901 bytes)  
+	-	`sha256:8250746e1e67fc356fbe39d1c1c3f84a83b43ca93a43e748c07430375cd0dcb3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 352.7 KB (352667 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c90c6241b27be7d20fa69567f8f182215b7434c559b596c410802bede47ee49a`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 351.8 KB (351795 bytes)  
+	-	`sha256:18d3b7cddf905f739d2ef079567d9a0205e8ad31638fdb78448e017c2161d894`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e4937e655f88279950ee7f92bca72dca7a312aa67d968926f665710454a45526`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:1898eee90f1d5206f4520645261f3f2a99daa68ac9fa25d8ce26cd4b291ceb3e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:36 GMT  
+		Size: 2.2 MB (2184735 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:beda42d3cfebe3e0cfb0d49537fa39b1b94231a0067eb053051b304429440fa3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:35 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5196fd430da2f65d5dde94e18b730519aab2c9d0378c5bd3cec582d8559d480f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:41 GMT  
+		Size: 7.7 MB (7687528 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:703d19ab99fbf14a4fc92f9af2a13ed02a357b0ba33f499491a9dd109249293d`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 362.1 KB (362062 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1858ddeb85a7c7f8f425b4f674c00b5f7d206fcdd83b227e324736c97b78cdc1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:57d61f7bdbb26887374d5bab851cc3f127f3eed741178d4e460c62220f9dc8b6`  
+		Last Modified: Fri, 11 Dec 2026 01:02:34 GMT  
+		Size: 388.2 KB (388189 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:04657b6dcbda435dedcfd861a47acd75dc8385601cd72eb5918a77c778c8c06c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
+		Size: 406.5 KB (406452 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7c6c47a278b03ca08f2e5433bdadf0ae92e1eeef5de481bb0d61e9104919f162`  
+		Last Modified: Fri, 11 Dec 2026 01:02:33 GMT  
 		Size: 1.3 KB (1291 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:65f4d6538d4694585b2bd04c43766df9a59d84fc36e9dfbc4e251bfcf5c0fa81`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 360.8 KB (360802 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4980aa73b6132ea7db26ab824831c9a6dddbe60332ca12c448e27472d0f7de40`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 374.5 KB (374525 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1268dff9ae79677d7fc13f82369302990f585f11888df2ca96472f98fa35778f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.1.5-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:77ac717119c64cfd1a5129aaa1a36c84163c17fab1fa86d3a0a2bab88361c79d
+$ docker pull haxe@sha256:b9a580dc4113fc530aff81f73fb7319adfdb48bc30a7f8ae0f232a3ee1dafcad
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:4.1.5-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:4.1.5-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:2bf6bb550db7052bcfe38110a2ecc1cf4b72f984da8ab3d40b1e4dd34891c49b
+$ docker pull haxe@sha256:ee2f07a134d1c1c8ae95b721275f8711312080fb26ff9d2a00f79a0c7d87143f
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2442247876 bytes)**  
+-	Total Size: **2.4 GB (2442669384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8796c2d54f4793d9e8a4b15a2151775450969df7aeeb7f71d3504a7098b0299c`
+-	Image ID: `sha256:2920b098e98c6deb6d9c3071984f7f0190ddf7c9574b4b46aab29d3235d6fd40`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:10 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:18 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:11 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:12 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:13 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:19 GMT
+# Fri, 11 Dec 2026 00:43:27 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:42 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:40 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:57 GMT
 ENV HAXE_VERSION=4.1.5
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.1.5/haxe-4.1.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'ce4134cdf49814f8f8694648408d006116bd171b957a37be74c79cf403db9633') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:45 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:44:51 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:49 GMT
+# Fri, 11 Dec 2026 00:44:58 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:50 GMT
+# Fri, 11 Dec 2026 00:44:59 GMT
 CMD ["haxe"]
 ```
 
@@ -3512,87 +3512,87 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:82e914418a67efff8bead82807b113b5e2b1002a930ef83a9f8882019c12ce8f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7c4ff478b424949a22d7142f66cd775c66a8fe5c80dbf7a1cc4b4b302edaae59`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
+	-	`sha256:cea778c152da06a764253dc9f6986b1a7c8f0d8f65b2620343661e30b35fe5d1`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
 		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e2a85fd15df6599f330b090ccca085f944ae1f513dab5b46f52fc5fceac40b81`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1304 bytes)  
+	-	`sha256:a9ab51f880fb1d23ada75e04e7a4b0c86787e40c8b005ceb42a4fcce29c61a72`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:670d25273e5cfc93724e256d99e2595b0f17e1dce36515113ee3cf0bbf3068b2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1286 bytes)  
+	-	`sha256:243ceeeb7d33c1ea571968cb1be8c2a4923f16aad54e612925ba3d70a6abbfa8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e8c7fe98d04dd5dc5cbf617bb9f0451e286c1d106564bc8748a5ac0420c14a55`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:e4d436740bfe7d7bc35276f8dfdc7e32d4fd084c092dd712fe7ba7334799f9a8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:09 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:aa479feac806febb38344a96a158c015dd2d16b7865c013cd598a3a6ca6e3c72`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 1.3 KB (1282 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:78dd42204e015f80c452ce2345614a80671afd9342fab9a00a1aaab0cb9d5b3b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
-		Size: 358.4 KB (358388 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab1a8c69445e9877ea30534a48850cfb88a66038241ca3681a713ecd586dd758`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 12.9 MB (12927264 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b14cb38646530e8f1df5721b19871bc0f91a7814aee33499f756b3d7f292b15b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 365.1 KB (365068 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:40ea276d2ce71a70709dd4f54b2b663837c0d24f22dd6b8945c9cbce5c087604`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e5809bd449caab954158549358edd17878459b6718531a43aa4a073d8df75252`  
-		Last Modified: Tue, 08 Dec 2026 22:20:56 GMT  
-		Size: 2.2 MB (2205834 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a2cb29391762a26efd30ee6f11b019b6d6220b7952a9c8314ddd10902bd33132`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
+	-	`sha256:535091bd4d4002a06a820091d6536dfa640822a7684e2a25168a3e006c059ee4`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
 		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04ddfa9976170e170e170d048242110e6d9019ddd16516d8f8f8cbad3115d912`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 7.7 MB (7702178 bytes)  
+	-	`sha256:322bc29970ef53c93691e423430decb0f288522a1f7c7f7969ae5d561fb6b75b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:050175f0d971b52f695b5b2352a4b658950ec29d84429e72d66527ad9b11481c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 362.6 KB (362624 bytes)  
+	-	`sha256:aa67987018d125de906eddcdb4303b575bf4f28cbf3a640c325f2fba60bc65c9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 355.2 KB (355157 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ddce82f347e3401580f46e06f94b79703b8dd12b9061c762b3d56e85859902fe`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:6edea5f1fb356c3a7972a946feb01ac53851b848607483b757d83416ca1f4f6b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:08 GMT  
+		Size: 12.9 MB (12925333 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1eb06136fda606dfbac073af9ddab9637043f3012dd8cb1a07dd76ba7dfdb55f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 369.8 KB (369792 bytes)  
+	-	`sha256:7048a35eca9284d6d05c84d72694c68751f1f9274f6cd967c802547f175bc082`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 363.8 KB (363833 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1dd7d2b459deed78d4529244415eaf88ab834a8eeb3f00ba8df312f6f2540679`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 387.4 KB (387434 bytes)  
+	-	`sha256:c739b456f6500bba2fb5897052d08788c12b879225f7d148dc5cc4fbdb478a1b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ec5fb0de9e4b81da2846b27ba8ae4f2d86670a61f60b67be5c6c17fd7352656d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:75a1c8b93781994daadab9c0fea33bd9beb54fa76681135b3d2f6f1b8b08c941`  
+		Last Modified: Fri, 11 Dec 2026 00:45:06 GMT  
+		Size: 2.2 MB (2203983 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ec68855b9c8804cff41ece6d5a41dd54d4cb6359edbc3056dd07df10e898dac5`  
+		Last Modified: Fri, 11 Dec 2026 00:45:05 GMT  
+		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:78d19b4cf7f1c57d870b10b35f1f78841c3c42658de7c8b8fb37f7272d03fa5e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:07 GMT  
+		Size: 7.7 MB (7700870 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1597ee4d7edb663eaafe2120802ce4e625b2868e4154677389dae7ae14262de9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 403.0 KB (403029 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:98feccc002c455f223f167d9e7b7be605b1d19e85e99740f1881ea1319eb6962`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0eba1bd66dce3cc36fec4c3c24b2f9d6682111e7e51318c88c3e5c36b8a28c22`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 408.2 KB (408169 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:12a7a69cdcd90c9811a28d19c2d6a4837f080a4c622e853b7a000d67c2cafd80`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 426.9 KB (426946 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:005c87f821c1ed02e21c7619477eb986c19a149e06364daf0e40c462d268341a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1282 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.2`
 
 ```console
-$ docker pull haxe@sha256:8b9196650fd856fc2ca6e269714908113c7a4817b1b08a314394fdd6aa93ecb3
+$ docker pull haxe@sha256:77c8819b2b238580d4b93da469ae8089492f544cc23aeb1346edc1e72ab5a5d0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3603,8 +3603,8 @@ $ docker pull haxe@sha256:8b9196650fd856fc2ca6e269714908113c7a4817b1b08a314394fd
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `haxe:4.2` - linux; amd64
 
@@ -3855,60 +3855,60 @@ $ docker pull haxe@sha256:f94e2dbfa79329530bc42c1effd0ba38a2102b4addcc76fb07b634
 		Size: 19.4 KB (19429 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `haxe:4.2` - windows version 10.0.26100.34029; amd64
+### `haxe:4.2` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:1adabe70d8331786d5b6e349e71f863d9daee1cc77fc313b81c208c060ecee4f
+$ docker pull haxe@sha256:b6b377cf4ddf6b9453861b2185adf74c3f81c4d08fba8afe47b1f1c10b58e1e8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2443786808 bytes)**  
+-	Total Size: **2.4 GB (2444201683 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffd68ee23f85426d18498c77a92cb98429cf3cebef5ada3ea805eb004274dcc3`
+-	Image ID: `sha256:a7e49078f930e53fa91585022b97b1bfa802ee32b84b6e5c39e012b8a7231bc4`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:18 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:25 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:30 GMT
+# Fri, 11 Dec 2026 00:43:39 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:44 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:45 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:53 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:54 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:20:26 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -3917,137 +3917,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bb6be4d480af56df294524d95d32bbf11de29506d747de3867b7f9de6e7c89`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:92cc241a040be9837d95dec2c40e6397f675b029836f7b30241b053cfaddc3e8`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1310 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c320b2f672114d5386c866d2d4efa782bb168ff285fcd98d2c874f54d13e8acb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1262 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de6f78d6aa194c90a8cb38f1bfdf67f2d4f2602dc88ad5953fb2afea83195235`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5c0a6161e69401e1fe939d706acd4d6fde4a5909c709873fba10c9a3599dda77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628ad5580e9fd33a009b5d25d2f3c13a9b78b74304be65109f53c4d51a85b3a2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 351.9 KB (351923 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b06b9ae350c4a785d2aacc34612e27570fd47e8e86442d24ab8aa78c689e09`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 12.9 MB (12924339 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:678859fb08064633c65bb6afe797ed8a8b0d6120bde2bca7680a7b245333c1d9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 364.3 KB (364332 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b4cafdd5f7f2064c403b6ca8825b83dc6a38f37e6bce9bb1d17de279a8948d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1286 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7955ca6748661cb61f33c8a3cb7ad64c5bc5a37bda066b8a6441a2f0ef7b089`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 2.2 MB (2205265 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd357ca9b3175bdb12b6af3d5a000f9d977eb971ec8c01bc04a88965e0c4cc08`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:621269c6b111de209dd324e026b3dbb3619768a4c603ac6b20fdf1b2d86e6800`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 9.3 MB (9252491 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3115df0740ea1956ece57cc0567b5dc62d84d11af20109f18baafc2ba522f8ca`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 362.8 KB (362764 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:497e2043aa708a9eed244b8267627bfea36b3e76f7c0a96ead0e332312f93c65`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db329ddd659051cb4083b0c65a8f8242151cd42ded713a76512541d52146214e`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 369.4 KB (369378 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:adacf4fcfb58972615fcbe766d010f6b49d2c95127d4743a0f0d6b2a8380cc97`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 387.0 KB (387017 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3b3d4c58ebb14be73f732f83ae357da92b891d1bf956184d2009a187cc27d907`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45b51e30d8a4a7937e8c905db5748f309c5d93ecc720931a3ae470e5f205fbeb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1263 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffa548b5cca10c3c4df03d9c49f58fa91f2dee2ea1be5c1cba985e92340b6201`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5b0f4da027ae5659b9869d0eab82185ac759059db96bea460171efe1f5709166`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d31679c64f43f1665844523322326d882d86b86590b412667355c8e538341dc`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c068cb29d376359dcb0ed4ebba83be72228de43605350815500b4e66da67cfe3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:64a8eb2b27a3d1f7825608b3463ca3d7e36834d1aef5d28cf55bd59562f20280`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.1 KB (348129 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4c65fc7aae4acd4c272b73373790b11747522ffa8e6742946d57ea6b7785d6db`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12920884 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:94707880cb0a0193462a75a99364b16a1ea61c9adadbf8a9d6b506b08839e7f8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.1 KB (362121 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e985546e48beb4e0441b6f46af91110d2d21f0b13e370bbbee500f98781a1855`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d22a84bd5928b667a9fdf4383a6ae6dae8e8a618192a2855f96768b3d14688a2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 2.2 MB (2202427 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8199035490a2c13491787ff1d7299ac43deb60432cc5c1049fb933f0bc8cfbd0`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1283 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8148052876f359cbece36f9e3852db677f7de6b428a530159c31ffaaf3bf2183`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 9.3 MB (9251401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:acce62e68c279609f0f3b206a4cfe95d786e5212777f3ce3a93eb72017e52e6f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 402.3 KB (402313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:067e3e738879e33a7b0c72279f7267188235144f3580e828d4501e11ef116c44`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7cf6773fce038fadb6f64c39ed8b63195d501c1ee7446bd916f96045dd98959a`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 407.2 KB (407234 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:224732be74088735766d58e8924fca50b61f9a24831eaa913c6f39be646e16c8`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 425.1 KB (425099 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a26f2b2b638f4702730e27e43fc272cb0791e2ee7d8eb70f919455c391a090db`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1336 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.2` - windows version 10.0.20348.6016; amd64
+### `haxe:4.2` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:bf076c10b7e082044a9e0213e56260cbe9074e081d77d637130b3addd2ef1ffd
+$ docker pull haxe@sha256:b674d54d463ecc9622e59a48ab3fe1a40043453135c9744710964b012618ca86
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2287408105 bytes)**  
+-	Total Size: **2.3 GB (2287499540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a0727987701cb515d7eba989704e3b04db3e57758cdb7a9648968f5383b2866`
+-	Image ID: `sha256:588de57b6f77f566561a7a4e8f3dc31121c5ac5a4c77bf132402124c71da51de`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:47 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:33 GMT
+# Fri, 11 Dec 2026 00:59:49 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:51 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:52 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:35 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Fri, 11 Dec 2026 00:59:55 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 01:00:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:57 GMT
+# Fri, 11 Dec 2026 01:00:45 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 01:00:52 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 01:00:53 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:11 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:12 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 01:01:54 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:57 GMT
+# Fri, 11 Dec 2026 01:02:00 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 01:02:01 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:03 GMT
+# Fri, 11 Dec 2026 01:02:09 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:10 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 CMD ["haxe"]
 ```
 
@@ -4056,81 +4056,81 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:b9e8ce7a46b85d75a0a1f826067172496ae892b0a2bbc58a266bd8d5bd891893`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3362673ef759b60469ab75c656cb3f11b60a52de26bc465f4d5cad3c70955aac`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:521a19a60d42e0fb51f38fc51526f9ca808ac44d36964f79047b71f7c3b8f184`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:803b163abcebf7bc988f0902397b7df7be9bae7d8aa3a4d8ce08721a12bc4c1f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
+	-	`sha256:e92844770e5f542affb99fd52306404e3f6a15eddeeb727f543dfe3354ed1258`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:09080b921a95dc1c8b0d090e2603c83d0a3a88ee8db5d5ad62b612d3b3ec8dbe`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1339 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c79203998cc4013a1e308cc7b9f23a1f3b5ad764a53855d4984d2a137f704046`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1329 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:757beb5f0a114f63d36427c41d64deb09dac3d2951b3898d4951de23334eeb3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:595cbc244a3d623a6ade41ad64f03df37736bf0fde87537134b39301300a63cf`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 342.9 KB (342945 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f30a6d80c4bb04544e219554d3cbd0fefe42c644682e00b99564bcf96fee0740`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 12.9 MB (12924723 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dbfb996659743d44b88a80d5e13d3a44171f567744dfbe958afdebedc16cfcf3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 355.4 KB (355396 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:439345fc2730e24bd4da1f4da03c5547d22751710bd851fffd2c8ea76a3a3a6c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 1.3 KB (1307 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c4685da58601ac4f2d4af1a95fbf11bad141b36e81a3972b309f8f38b3cbd16c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:24 GMT  
+		Size: 2.2 MB (2184738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a2c84eb5e60c0c9a3e6bcd5ea9850cca12a191428fd3b1601c6dd13b6dac20e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:22c702579df01c66d7b05e51ccb230d3b7bcb3e93b52772d352b852f643a3c34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:a0af8142f6a93e4bb35672c9ce861a9db95e03c0bc4d5179744e5c0b521207b7`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 9.2 MB (9231737 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:31fb23f2cb21e2c11b08664e0de3c1e41b97fa2832480b8802b6a6519338f8f4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:2cf981092cdac7135b51f0fc068b2e5c27ffb2211cf34513449007ce9bafad94`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 350.6 KB (350637 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:039915cb057a96be59376dd6745028fdd87731287117f9340eaaa46019b3f2e0`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:f63c3e03bcfe54a0253d7fd403fde1faaab6f1e1735eb04e6a0d5475103518d1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c54487ee861bea634b3ab08933bdcd25e43c7a1d3b4dd01c78ab9cbaaf15a288`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 342.9 KB (342946 bytes)  
+	-	`sha256:9f387ad026da2b44fe01aeb34c7463b9ba50ad593b2315b7ec49ce7c581fb46b`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 359.7 KB (359728 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:32fbaed9cb841f2dd759e70cd8c914aa2fbe326b9c7260dd27bdfc62d4d45988`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 12.9 MB (12908529 bytes)  
+	-	`sha256:e10064fa3997efeb70b3590968b680bb9c674624b04a1dda30cc0b4019354ac4`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 373.6 KB (373589 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8bd121f0ef28217f42cae4c41a39b180679fa977de122847c88d14384eec205`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 355.7 KB (355652 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f982b07933fe1d1c6a3e9b841e9b6c1761899577bb0df7b43a5b43b2892ffb79`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:5c7717aa79158a152fbba3389fdc6edfcf7c512fc9c7a0216be954e0ff3ff44c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
 		Size: 1.3 KB (1330 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a685156d239d049a5425d458f0cc3a16996523557653fab31470e36b7295240`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 2.2 MB (2186220 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fdb513ff190b4bb1c9f0a7a42a6e6bd93e7c27ad319ccc285a2c0649513f4ea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:71062cb379d991b56060259f22dbe4327b7786f4a2f4777929c2fddb4350831c`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 9.2 MB (9238774 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4f852bde97090b4a69a31f0287a2f0ac90742768ac7ce0d270e46a151453c856`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 351.2 KB (351195 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7c7c840f89e9c0299f1575266153064bb82100ddb0761da1c254104283f8500`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1916965a33b38a8232306fb76f96f2a59a0bb93f08b414afc67aa41d914846a6`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 360.2 KB (360164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:844e6b59ede5c0a78c2500d2e7c2270a2694faaf1c94203dcd0a1cb5d43d09d8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 373.5 KB (373497 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db34d9cd06b380ded8f705d030e85482dfdb8d61640acec79b73f7d4e13d4663`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1314 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.2-bookworm`
@@ -4400,68 +4400,68 @@ $ docker pull haxe@sha256:f94e2dbfa79329530bc42c1effd0ba38a2102b4addcc76fb07b634
 ## `haxe:4.2-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:a90528fc3f40d99cc9779131a8aacea9011b7d3bf8db9f03a4132da06b443088
+$ docker pull haxe@sha256:ee9d48169afc97dbc8a743c8aa55eb54847c2f61294c1a1754e6a7849d45579f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.2-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:4.2-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:1adabe70d8331786d5b6e349e71f863d9daee1cc77fc313b81c208c060ecee4f
+$ docker pull haxe@sha256:b6b377cf4ddf6b9453861b2185adf74c3f81c4d08fba8afe47b1f1c10b58e1e8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2443786808 bytes)**  
+-	Total Size: **2.4 GB (2444201683 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffd68ee23f85426d18498c77a92cb98429cf3cebef5ada3ea805eb004274dcc3`
+-	Image ID: `sha256:a7e49078f930e53fa91585022b97b1bfa802ee32b84b6e5c39e012b8a7231bc4`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:18 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:25 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:30 GMT
+# Fri, 11 Dec 2026 00:43:39 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:44 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:45 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:53 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:54 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:20:26 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -4470,137 +4470,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bb6be4d480af56df294524d95d32bbf11de29506d747de3867b7f9de6e7c89`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:92cc241a040be9837d95dec2c40e6397f675b029836f7b30241b053cfaddc3e8`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1310 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c320b2f672114d5386c866d2d4efa782bb168ff285fcd98d2c874f54d13e8acb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1262 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de6f78d6aa194c90a8cb38f1bfdf67f2d4f2602dc88ad5953fb2afea83195235`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5c0a6161e69401e1fe939d706acd4d6fde4a5909c709873fba10c9a3599dda77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628ad5580e9fd33a009b5d25d2f3c13a9b78b74304be65109f53c4d51a85b3a2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 351.9 KB (351923 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b06b9ae350c4a785d2aacc34612e27570fd47e8e86442d24ab8aa78c689e09`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 12.9 MB (12924339 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:678859fb08064633c65bb6afe797ed8a8b0d6120bde2bca7680a7b245333c1d9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 364.3 KB (364332 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b4cafdd5f7f2064c403b6ca8825b83dc6a38f37e6bce9bb1d17de279a8948d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1286 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7955ca6748661cb61f33c8a3cb7ad64c5bc5a37bda066b8a6441a2f0ef7b089`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 2.2 MB (2205265 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd357ca9b3175bdb12b6af3d5a000f9d977eb971ec8c01bc04a88965e0c4cc08`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:621269c6b111de209dd324e026b3dbb3619768a4c603ac6b20fdf1b2d86e6800`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 9.3 MB (9252491 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3115df0740ea1956ece57cc0567b5dc62d84d11af20109f18baafc2ba522f8ca`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 362.8 KB (362764 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:497e2043aa708a9eed244b8267627bfea36b3e76f7c0a96ead0e332312f93c65`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db329ddd659051cb4083b0c65a8f8242151cd42ded713a76512541d52146214e`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 369.4 KB (369378 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:adacf4fcfb58972615fcbe766d010f6b49d2c95127d4743a0f0d6b2a8380cc97`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 387.0 KB (387017 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3b3d4c58ebb14be73f732f83ae357da92b891d1bf956184d2009a187cc27d907`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45b51e30d8a4a7937e8c905db5748f309c5d93ecc720931a3ae470e5f205fbeb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1263 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffa548b5cca10c3c4df03d9c49f58fa91f2dee2ea1be5c1cba985e92340b6201`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5b0f4da027ae5659b9869d0eab82185ac759059db96bea460171efe1f5709166`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d31679c64f43f1665844523322326d882d86b86590b412667355c8e538341dc`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c068cb29d376359dcb0ed4ebba83be72228de43605350815500b4e66da67cfe3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:64a8eb2b27a3d1f7825608b3463ca3d7e36834d1aef5d28cf55bd59562f20280`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.1 KB (348129 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4c65fc7aae4acd4c272b73373790b11747522ffa8e6742946d57ea6b7785d6db`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12920884 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:94707880cb0a0193462a75a99364b16a1ea61c9adadbf8a9d6b506b08839e7f8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.1 KB (362121 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e985546e48beb4e0441b6f46af91110d2d21f0b13e370bbbee500f98781a1855`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d22a84bd5928b667a9fdf4383a6ae6dae8e8a618192a2855f96768b3d14688a2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 2.2 MB (2202427 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8199035490a2c13491787ff1d7299ac43deb60432cc5c1049fb933f0bc8cfbd0`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1283 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8148052876f359cbece36f9e3852db677f7de6b428a530159c31ffaaf3bf2183`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 9.3 MB (9251401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:acce62e68c279609f0f3b206a4cfe95d786e5212777f3ce3a93eb72017e52e6f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 402.3 KB (402313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:067e3e738879e33a7b0c72279f7267188235144f3580e828d4501e11ef116c44`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7cf6773fce038fadb6f64c39ed8b63195d501c1ee7446bd916f96045dd98959a`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 407.2 KB (407234 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:224732be74088735766d58e8924fca50b61f9a24831eaa913c6f39be646e16c8`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 425.1 KB (425099 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a26f2b2b638f4702730e27e43fc272cb0791e2ee7d8eb70f919455c391a090db`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1336 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.2-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:4.2-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:bf076c10b7e082044a9e0213e56260cbe9074e081d77d637130b3addd2ef1ffd
+$ docker pull haxe@sha256:b674d54d463ecc9622e59a48ab3fe1a40043453135c9744710964b012618ca86
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2287408105 bytes)**  
+-	Total Size: **2.3 GB (2287499540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a0727987701cb515d7eba989704e3b04db3e57758cdb7a9648968f5383b2866`
+-	Image ID: `sha256:588de57b6f77f566561a7a4e8f3dc31121c5ac5a4c77bf132402124c71da51de`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:47 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:33 GMT
+# Fri, 11 Dec 2026 00:59:49 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:51 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:52 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:35 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Fri, 11 Dec 2026 00:59:55 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 01:00:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:57 GMT
+# Fri, 11 Dec 2026 01:00:45 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 01:00:52 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 01:00:53 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:11 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:12 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 01:01:54 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:57 GMT
+# Fri, 11 Dec 2026 01:02:00 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 01:02:01 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:03 GMT
+# Fri, 11 Dec 2026 01:02:09 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:10 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 CMD ["haxe"]
 ```
 
@@ -4609,147 +4609,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:b9e8ce7a46b85d75a0a1f826067172496ae892b0a2bbc58a266bd8d5bd891893`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3362673ef759b60469ab75c656cb3f11b60a52de26bc465f4d5cad3c70955aac`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:521a19a60d42e0fb51f38fc51526f9ca808ac44d36964f79047b71f7c3b8f184`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:803b163abcebf7bc988f0902397b7df7be9bae7d8aa3a4d8ce08721a12bc4c1f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
+	-	`sha256:e92844770e5f542affb99fd52306404e3f6a15eddeeb727f543dfe3354ed1258`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:09080b921a95dc1c8b0d090e2603c83d0a3a88ee8db5d5ad62b612d3b3ec8dbe`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1339 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c79203998cc4013a1e308cc7b9f23a1f3b5ad764a53855d4984d2a137f704046`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1329 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:757beb5f0a114f63d36427c41d64deb09dac3d2951b3898d4951de23334eeb3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:595cbc244a3d623a6ade41ad64f03df37736bf0fde87537134b39301300a63cf`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 342.9 KB (342945 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f30a6d80c4bb04544e219554d3cbd0fefe42c644682e00b99564bcf96fee0740`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 12.9 MB (12924723 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dbfb996659743d44b88a80d5e13d3a44171f567744dfbe958afdebedc16cfcf3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 355.4 KB (355396 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:439345fc2730e24bd4da1f4da03c5547d22751710bd851fffd2c8ea76a3a3a6c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 1.3 KB (1307 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c4685da58601ac4f2d4af1a95fbf11bad141b36e81a3972b309f8f38b3cbd16c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:24 GMT  
+		Size: 2.2 MB (2184738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a2c84eb5e60c0c9a3e6bcd5ea9850cca12a191428fd3b1601c6dd13b6dac20e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:22c702579df01c66d7b05e51ccb230d3b7bcb3e93b52772d352b852f643a3c34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:a0af8142f6a93e4bb35672c9ce861a9db95e03c0bc4d5179744e5c0b521207b7`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 9.2 MB (9231737 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:31fb23f2cb21e2c11b08664e0de3c1e41b97fa2832480b8802b6a6519338f8f4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:2cf981092cdac7135b51f0fc068b2e5c27ffb2211cf34513449007ce9bafad94`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 350.6 KB (350637 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:039915cb057a96be59376dd6745028fdd87731287117f9340eaaa46019b3f2e0`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:f63c3e03bcfe54a0253d7fd403fde1faaab6f1e1735eb04e6a0d5475103518d1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c54487ee861bea634b3ab08933bdcd25e43c7a1d3b4dd01c78ab9cbaaf15a288`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 342.9 KB (342946 bytes)  
+	-	`sha256:9f387ad026da2b44fe01aeb34c7463b9ba50ad593b2315b7ec49ce7c581fb46b`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 359.7 KB (359728 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:32fbaed9cb841f2dd759e70cd8c914aa2fbe326b9c7260dd27bdfc62d4d45988`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 12.9 MB (12908529 bytes)  
+	-	`sha256:e10064fa3997efeb70b3590968b680bb9c674624b04a1dda30cc0b4019354ac4`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 373.6 KB (373589 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8bd121f0ef28217f42cae4c41a39b180679fa977de122847c88d14384eec205`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 355.7 KB (355652 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f982b07933fe1d1c6a3e9b841e9b6c1761899577bb0df7b43a5b43b2892ffb79`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:5c7717aa79158a152fbba3389fdc6edfcf7c512fc9c7a0216be954e0ff3ff44c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
 		Size: 1.3 KB (1330 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a685156d239d049a5425d458f0cc3a16996523557653fab31470e36b7295240`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 2.2 MB (2186220 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fdb513ff190b4bb1c9f0a7a42a6e6bd93e7c27ad319ccc285a2c0649513f4ea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:71062cb379d991b56060259f22dbe4327b7786f4a2f4777929c2fddb4350831c`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 9.2 MB (9238774 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4f852bde97090b4a69a31f0287a2f0ac90742768ac7ce0d270e46a151453c856`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 351.2 KB (351195 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7c7c840f89e9c0299f1575266153064bb82100ddb0761da1c254104283f8500`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1916965a33b38a8232306fb76f96f2a59a0bb93f08b414afc67aa41d914846a6`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 360.2 KB (360164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:844e6b59ede5c0a78c2500d2e7c2270a2694faaf1c94203dcd0a1cb5d43d09d8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 373.5 KB (373497 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db34d9cd06b380ded8f705d030e85482dfdb8d61640acec79b73f7d4e13d4663`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1314 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.2-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:bbbf2516a877ae9da18e75522121ddf9d0b3626d9fbb92544600facff339f917
+$ docker pull haxe@sha256:edecd717bb3d8f1e22dd1de3318a2b05ae0c21416a9e7f095e26aa3e06422725
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.2-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:4.2-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:bf076c10b7e082044a9e0213e56260cbe9074e081d77d637130b3addd2ef1ffd
+$ docker pull haxe@sha256:b674d54d463ecc9622e59a48ab3fe1a40043453135c9744710964b012618ca86
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2287408105 bytes)**  
+-	Total Size: **2.3 GB (2287499540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a0727987701cb515d7eba989704e3b04db3e57758cdb7a9648968f5383b2866`
+-	Image ID: `sha256:588de57b6f77f566561a7a4e8f3dc31121c5ac5a4c77bf132402124c71da51de`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:47 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:33 GMT
+# Fri, 11 Dec 2026 00:59:49 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:51 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:52 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:35 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Fri, 11 Dec 2026 00:59:55 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 01:00:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:57 GMT
+# Fri, 11 Dec 2026 01:00:45 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 01:00:52 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 01:00:53 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:11 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:12 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 01:01:54 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:57 GMT
+# Fri, 11 Dec 2026 01:02:00 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 01:02:01 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:03 GMT
+# Fri, 11 Dec 2026 01:02:09 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:10 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 CMD ["haxe"]
 ```
 
@@ -4758,147 +4758,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:b9e8ce7a46b85d75a0a1f826067172496ae892b0a2bbc58a266bd8d5bd891893`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3362673ef759b60469ab75c656cb3f11b60a52de26bc465f4d5cad3c70955aac`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:521a19a60d42e0fb51f38fc51526f9ca808ac44d36964f79047b71f7c3b8f184`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:803b163abcebf7bc988f0902397b7df7be9bae7d8aa3a4d8ce08721a12bc4c1f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
+	-	`sha256:e92844770e5f542affb99fd52306404e3f6a15eddeeb727f543dfe3354ed1258`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:09080b921a95dc1c8b0d090e2603c83d0a3a88ee8db5d5ad62b612d3b3ec8dbe`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1339 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c79203998cc4013a1e308cc7b9f23a1f3b5ad764a53855d4984d2a137f704046`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1329 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:757beb5f0a114f63d36427c41d64deb09dac3d2951b3898d4951de23334eeb3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:595cbc244a3d623a6ade41ad64f03df37736bf0fde87537134b39301300a63cf`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 342.9 KB (342945 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f30a6d80c4bb04544e219554d3cbd0fefe42c644682e00b99564bcf96fee0740`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 12.9 MB (12924723 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dbfb996659743d44b88a80d5e13d3a44171f567744dfbe958afdebedc16cfcf3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 355.4 KB (355396 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:439345fc2730e24bd4da1f4da03c5547d22751710bd851fffd2c8ea76a3a3a6c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 1.3 KB (1307 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c4685da58601ac4f2d4af1a95fbf11bad141b36e81a3972b309f8f38b3cbd16c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:24 GMT  
+		Size: 2.2 MB (2184738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a2c84eb5e60c0c9a3e6bcd5ea9850cca12a191428fd3b1601c6dd13b6dac20e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:22c702579df01c66d7b05e51ccb230d3b7bcb3e93b52772d352b852f643a3c34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:a0af8142f6a93e4bb35672c9ce861a9db95e03c0bc4d5179744e5c0b521207b7`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 9.2 MB (9231737 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:31fb23f2cb21e2c11b08664e0de3c1e41b97fa2832480b8802b6a6519338f8f4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:2cf981092cdac7135b51f0fc068b2e5c27ffb2211cf34513449007ce9bafad94`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 350.6 KB (350637 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:039915cb057a96be59376dd6745028fdd87731287117f9340eaaa46019b3f2e0`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:f63c3e03bcfe54a0253d7fd403fde1faaab6f1e1735eb04e6a0d5475103518d1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c54487ee861bea634b3ab08933bdcd25e43c7a1d3b4dd01c78ab9cbaaf15a288`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 342.9 KB (342946 bytes)  
+	-	`sha256:9f387ad026da2b44fe01aeb34c7463b9ba50ad593b2315b7ec49ce7c581fb46b`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 359.7 KB (359728 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:32fbaed9cb841f2dd759e70cd8c914aa2fbe326b9c7260dd27bdfc62d4d45988`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 12.9 MB (12908529 bytes)  
+	-	`sha256:e10064fa3997efeb70b3590968b680bb9c674624b04a1dda30cc0b4019354ac4`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 373.6 KB (373589 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8bd121f0ef28217f42cae4c41a39b180679fa977de122847c88d14384eec205`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 355.7 KB (355652 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f982b07933fe1d1c6a3e9b841e9b6c1761899577bb0df7b43a5b43b2892ffb79`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:5c7717aa79158a152fbba3389fdc6edfcf7c512fc9c7a0216be954e0ff3ff44c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
 		Size: 1.3 KB (1330 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a685156d239d049a5425d458f0cc3a16996523557653fab31470e36b7295240`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 2.2 MB (2186220 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fdb513ff190b4bb1c9f0a7a42a6e6bd93e7c27ad319ccc285a2c0649513f4ea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:71062cb379d991b56060259f22dbe4327b7786f4a2f4777929c2fddb4350831c`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 9.2 MB (9238774 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4f852bde97090b4a69a31f0287a2f0ac90742768ac7ce0d270e46a151453c856`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 351.2 KB (351195 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7c7c840f89e9c0299f1575266153064bb82100ddb0761da1c254104283f8500`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1916965a33b38a8232306fb76f96f2a59a0bb93f08b414afc67aa41d914846a6`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 360.2 KB (360164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:844e6b59ede5c0a78c2500d2e7c2270a2694faaf1c94203dcd0a1cb5d43d09d8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 373.5 KB (373497 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db34d9cd06b380ded8f705d030e85482dfdb8d61640acec79b73f7d4e13d4663`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1314 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.2-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:80b54c2b2cfe1788ad3827d48d4eb67135120990934dd24b73d4c6c800d17b4e
+$ docker pull haxe@sha256:b209be0babc66cc7e63ffb0a4ca05b5d4b718854c088b0157368c33cdc75a2e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:4.2-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:4.2-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:1adabe70d8331786d5b6e349e71f863d9daee1cc77fc313b81c208c060ecee4f
+$ docker pull haxe@sha256:b6b377cf4ddf6b9453861b2185adf74c3f81c4d08fba8afe47b1f1c10b58e1e8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2443786808 bytes)**  
+-	Total Size: **2.4 GB (2444201683 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffd68ee23f85426d18498c77a92cb98429cf3cebef5ada3ea805eb004274dcc3`
+-	Image ID: `sha256:a7e49078f930e53fa91585022b97b1bfa802ee32b84b6e5c39e012b8a7231bc4`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:18 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:25 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:30 GMT
+# Fri, 11 Dec 2026 00:43:39 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:44 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:45 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:53 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:54 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:20:26 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -4907,87 +4907,87 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bb6be4d480af56df294524d95d32bbf11de29506d747de3867b7f9de6e7c89`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:45b51e30d8a4a7937e8c905db5748f309c5d93ecc720931a3ae470e5f205fbeb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1263 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:92cc241a040be9837d95dec2c40e6397f675b029836f7b30241b053cfaddc3e8`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1310 bytes)  
+	-	`sha256:ffa548b5cca10c3c4df03d9c49f58fa91f2dee2ea1be5c1cba985e92340b6201`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c320b2f672114d5386c866d2d4efa782bb168ff285fcd98d2c874f54d13e8acb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1262 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de6f78d6aa194c90a8cb38f1bfdf67f2d4f2602dc88ad5953fb2afea83195235`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5c0a6161e69401e1fe939d706acd4d6fde4a5909c709873fba10c9a3599dda77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628ad5580e9fd33a009b5d25d2f3c13a9b78b74304be65109f53c4d51a85b3a2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 351.9 KB (351923 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b06b9ae350c4a785d2aacc34612e27570fd47e8e86442d24ab8aa78c689e09`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 12.9 MB (12924339 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:678859fb08064633c65bb6afe797ed8a8b0d6120bde2bca7680a7b245333c1d9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 364.3 KB (364332 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b4cafdd5f7f2064c403b6ca8825b83dc6a38f37e6bce9bb1d17de279a8948d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1286 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7955ca6748661cb61f33c8a3cb7ad64c5bc5a37bda066b8a6441a2f0ef7b089`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 2.2 MB (2205265 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd357ca9b3175bdb12b6af3d5a000f9d977eb971ec8c01bc04a88965e0c4cc08`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:621269c6b111de209dd324e026b3dbb3619768a4c603ac6b20fdf1b2d86e6800`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 9.3 MB (9252491 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3115df0740ea1956ece57cc0567b5dc62d84d11af20109f18baafc2ba522f8ca`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 362.8 KB (362764 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:497e2043aa708a9eed244b8267627bfea36b3e76f7c0a96ead0e332312f93c65`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
+	-	`sha256:5b0f4da027ae5659b9869d0eab82185ac759059db96bea460171efe1f5709166`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
 		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db329ddd659051cb4083b0c65a8f8242151cd42ded713a76512541d52146214e`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 369.4 KB (369378 bytes)  
+	-	`sha256:7d31679c64f43f1665844523322326d882d86b86590b412667355c8e538341dc`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:adacf4fcfb58972615fcbe766d010f6b49d2c95127d4743a0f0d6b2a8380cc97`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 387.0 KB (387017 bytes)  
+	-	`sha256:c068cb29d376359dcb0ed4ebba83be72228de43605350815500b4e66da67cfe3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3b3d4c58ebb14be73f732f83ae357da92b891d1bf956184d2009a187cc27d907`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:64a8eb2b27a3d1f7825608b3463ca3d7e36834d1aef5d28cf55bd59562f20280`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.1 KB (348129 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4c65fc7aae4acd4c272b73373790b11747522ffa8e6742946d57ea6b7785d6db`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12920884 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:94707880cb0a0193462a75a99364b16a1ea61c9adadbf8a9d6b506b08839e7f8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.1 KB (362121 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e985546e48beb4e0441b6f46af91110d2d21f0b13e370bbbee500f98781a1855`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d22a84bd5928b667a9fdf4383a6ae6dae8e8a618192a2855f96768b3d14688a2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 2.2 MB (2202427 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8199035490a2c13491787ff1d7299ac43deb60432cc5c1049fb933f0bc8cfbd0`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1283 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8148052876f359cbece36f9e3852db677f7de6b428a530159c31ffaaf3bf2183`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 9.3 MB (9251401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:acce62e68c279609f0f3b206a4cfe95d786e5212777f3ce3a93eb72017e52e6f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 402.3 KB (402313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:067e3e738879e33a7b0c72279f7267188235144f3580e828d4501e11ef116c44`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7cf6773fce038fadb6f64c39ed8b63195d501c1ee7446bd916f96045dd98959a`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 407.2 KB (407234 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:224732be74088735766d58e8924fca50b61f9a24831eaa913c6f39be646e16c8`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 425.1 KB (425099 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a26f2b2b638f4702730e27e43fc272cb0791e2ee7d8eb70f919455c391a090db`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.2.5`
 
 ```console
-$ docker pull haxe@sha256:8b9196650fd856fc2ca6e269714908113c7a4817b1b08a314394fdd6aa93ecb3
+$ docker pull haxe@sha256:77c8819b2b238580d4b93da469ae8089492f544cc23aeb1346edc1e72ab5a5d0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4998,8 +4998,8 @@ $ docker pull haxe@sha256:8b9196650fd856fc2ca6e269714908113c7a4817b1b08a314394fd
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `haxe:4.2.5` - linux; amd64
 
@@ -5250,60 +5250,60 @@ $ docker pull haxe@sha256:f94e2dbfa79329530bc42c1effd0ba38a2102b4addcc76fb07b634
 		Size: 19.4 KB (19429 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `haxe:4.2.5` - windows version 10.0.26100.34029; amd64
+### `haxe:4.2.5` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:1adabe70d8331786d5b6e349e71f863d9daee1cc77fc313b81c208c060ecee4f
+$ docker pull haxe@sha256:b6b377cf4ddf6b9453861b2185adf74c3f81c4d08fba8afe47b1f1c10b58e1e8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2443786808 bytes)**  
+-	Total Size: **2.4 GB (2444201683 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffd68ee23f85426d18498c77a92cb98429cf3cebef5ada3ea805eb004274dcc3`
+-	Image ID: `sha256:a7e49078f930e53fa91585022b97b1bfa802ee32b84b6e5c39e012b8a7231bc4`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:18 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:25 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:30 GMT
+# Fri, 11 Dec 2026 00:43:39 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:44 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:45 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:53 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:54 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:20:26 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -5312,137 +5312,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bb6be4d480af56df294524d95d32bbf11de29506d747de3867b7f9de6e7c89`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:92cc241a040be9837d95dec2c40e6397f675b029836f7b30241b053cfaddc3e8`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1310 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c320b2f672114d5386c866d2d4efa782bb168ff285fcd98d2c874f54d13e8acb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1262 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de6f78d6aa194c90a8cb38f1bfdf67f2d4f2602dc88ad5953fb2afea83195235`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5c0a6161e69401e1fe939d706acd4d6fde4a5909c709873fba10c9a3599dda77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628ad5580e9fd33a009b5d25d2f3c13a9b78b74304be65109f53c4d51a85b3a2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 351.9 KB (351923 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b06b9ae350c4a785d2aacc34612e27570fd47e8e86442d24ab8aa78c689e09`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 12.9 MB (12924339 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:678859fb08064633c65bb6afe797ed8a8b0d6120bde2bca7680a7b245333c1d9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 364.3 KB (364332 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b4cafdd5f7f2064c403b6ca8825b83dc6a38f37e6bce9bb1d17de279a8948d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1286 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7955ca6748661cb61f33c8a3cb7ad64c5bc5a37bda066b8a6441a2f0ef7b089`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 2.2 MB (2205265 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd357ca9b3175bdb12b6af3d5a000f9d977eb971ec8c01bc04a88965e0c4cc08`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:621269c6b111de209dd324e026b3dbb3619768a4c603ac6b20fdf1b2d86e6800`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 9.3 MB (9252491 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3115df0740ea1956ece57cc0567b5dc62d84d11af20109f18baafc2ba522f8ca`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 362.8 KB (362764 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:497e2043aa708a9eed244b8267627bfea36b3e76f7c0a96ead0e332312f93c65`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db329ddd659051cb4083b0c65a8f8242151cd42ded713a76512541d52146214e`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 369.4 KB (369378 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:adacf4fcfb58972615fcbe766d010f6b49d2c95127d4743a0f0d6b2a8380cc97`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 387.0 KB (387017 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3b3d4c58ebb14be73f732f83ae357da92b891d1bf956184d2009a187cc27d907`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45b51e30d8a4a7937e8c905db5748f309c5d93ecc720931a3ae470e5f205fbeb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1263 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffa548b5cca10c3c4df03d9c49f58fa91f2dee2ea1be5c1cba985e92340b6201`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5b0f4da027ae5659b9869d0eab82185ac759059db96bea460171efe1f5709166`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d31679c64f43f1665844523322326d882d86b86590b412667355c8e538341dc`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c068cb29d376359dcb0ed4ebba83be72228de43605350815500b4e66da67cfe3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:64a8eb2b27a3d1f7825608b3463ca3d7e36834d1aef5d28cf55bd59562f20280`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.1 KB (348129 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4c65fc7aae4acd4c272b73373790b11747522ffa8e6742946d57ea6b7785d6db`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12920884 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:94707880cb0a0193462a75a99364b16a1ea61c9adadbf8a9d6b506b08839e7f8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.1 KB (362121 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e985546e48beb4e0441b6f46af91110d2d21f0b13e370bbbee500f98781a1855`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d22a84bd5928b667a9fdf4383a6ae6dae8e8a618192a2855f96768b3d14688a2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 2.2 MB (2202427 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8199035490a2c13491787ff1d7299ac43deb60432cc5c1049fb933f0bc8cfbd0`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1283 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8148052876f359cbece36f9e3852db677f7de6b428a530159c31ffaaf3bf2183`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 9.3 MB (9251401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:acce62e68c279609f0f3b206a4cfe95d786e5212777f3ce3a93eb72017e52e6f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 402.3 KB (402313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:067e3e738879e33a7b0c72279f7267188235144f3580e828d4501e11ef116c44`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7cf6773fce038fadb6f64c39ed8b63195d501c1ee7446bd916f96045dd98959a`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 407.2 KB (407234 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:224732be74088735766d58e8924fca50b61f9a24831eaa913c6f39be646e16c8`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 425.1 KB (425099 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a26f2b2b638f4702730e27e43fc272cb0791e2ee7d8eb70f919455c391a090db`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1336 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.2.5` - windows version 10.0.20348.6016; amd64
+### `haxe:4.2.5` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:bf076c10b7e082044a9e0213e56260cbe9074e081d77d637130b3addd2ef1ffd
+$ docker pull haxe@sha256:b674d54d463ecc9622e59a48ab3fe1a40043453135c9744710964b012618ca86
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2287408105 bytes)**  
+-	Total Size: **2.3 GB (2287499540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a0727987701cb515d7eba989704e3b04db3e57758cdb7a9648968f5383b2866`
+-	Image ID: `sha256:588de57b6f77f566561a7a4e8f3dc31121c5ac5a4c77bf132402124c71da51de`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:47 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:33 GMT
+# Fri, 11 Dec 2026 00:59:49 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:51 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:52 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:35 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Fri, 11 Dec 2026 00:59:55 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 01:00:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:57 GMT
+# Fri, 11 Dec 2026 01:00:45 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 01:00:52 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 01:00:53 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:11 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:12 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 01:01:54 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:57 GMT
+# Fri, 11 Dec 2026 01:02:00 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 01:02:01 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:03 GMT
+# Fri, 11 Dec 2026 01:02:09 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:10 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 CMD ["haxe"]
 ```
 
@@ -5451,81 +5451,81 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:b9e8ce7a46b85d75a0a1f826067172496ae892b0a2bbc58a266bd8d5bd891893`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3362673ef759b60469ab75c656cb3f11b60a52de26bc465f4d5cad3c70955aac`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:521a19a60d42e0fb51f38fc51526f9ca808ac44d36964f79047b71f7c3b8f184`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:803b163abcebf7bc988f0902397b7df7be9bae7d8aa3a4d8ce08721a12bc4c1f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
+	-	`sha256:e92844770e5f542affb99fd52306404e3f6a15eddeeb727f543dfe3354ed1258`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:09080b921a95dc1c8b0d090e2603c83d0a3a88ee8db5d5ad62b612d3b3ec8dbe`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1339 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c79203998cc4013a1e308cc7b9f23a1f3b5ad764a53855d4984d2a137f704046`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1329 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:757beb5f0a114f63d36427c41d64deb09dac3d2951b3898d4951de23334eeb3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:595cbc244a3d623a6ade41ad64f03df37736bf0fde87537134b39301300a63cf`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 342.9 KB (342945 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f30a6d80c4bb04544e219554d3cbd0fefe42c644682e00b99564bcf96fee0740`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 12.9 MB (12924723 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dbfb996659743d44b88a80d5e13d3a44171f567744dfbe958afdebedc16cfcf3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 355.4 KB (355396 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:439345fc2730e24bd4da1f4da03c5547d22751710bd851fffd2c8ea76a3a3a6c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 1.3 KB (1307 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c4685da58601ac4f2d4af1a95fbf11bad141b36e81a3972b309f8f38b3cbd16c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:24 GMT  
+		Size: 2.2 MB (2184738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a2c84eb5e60c0c9a3e6bcd5ea9850cca12a191428fd3b1601c6dd13b6dac20e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:22c702579df01c66d7b05e51ccb230d3b7bcb3e93b52772d352b852f643a3c34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:a0af8142f6a93e4bb35672c9ce861a9db95e03c0bc4d5179744e5c0b521207b7`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 9.2 MB (9231737 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:31fb23f2cb21e2c11b08664e0de3c1e41b97fa2832480b8802b6a6519338f8f4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:2cf981092cdac7135b51f0fc068b2e5c27ffb2211cf34513449007ce9bafad94`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 350.6 KB (350637 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:039915cb057a96be59376dd6745028fdd87731287117f9340eaaa46019b3f2e0`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:f63c3e03bcfe54a0253d7fd403fde1faaab6f1e1735eb04e6a0d5475103518d1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c54487ee861bea634b3ab08933bdcd25e43c7a1d3b4dd01c78ab9cbaaf15a288`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 342.9 KB (342946 bytes)  
+	-	`sha256:9f387ad026da2b44fe01aeb34c7463b9ba50ad593b2315b7ec49ce7c581fb46b`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 359.7 KB (359728 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:32fbaed9cb841f2dd759e70cd8c914aa2fbe326b9c7260dd27bdfc62d4d45988`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 12.9 MB (12908529 bytes)  
+	-	`sha256:e10064fa3997efeb70b3590968b680bb9c674624b04a1dda30cc0b4019354ac4`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 373.6 KB (373589 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8bd121f0ef28217f42cae4c41a39b180679fa977de122847c88d14384eec205`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 355.7 KB (355652 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f982b07933fe1d1c6a3e9b841e9b6c1761899577bb0df7b43a5b43b2892ffb79`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:5c7717aa79158a152fbba3389fdc6edfcf7c512fc9c7a0216be954e0ff3ff44c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
 		Size: 1.3 KB (1330 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a685156d239d049a5425d458f0cc3a16996523557653fab31470e36b7295240`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 2.2 MB (2186220 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fdb513ff190b4bb1c9f0a7a42a6e6bd93e7c27ad319ccc285a2c0649513f4ea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:71062cb379d991b56060259f22dbe4327b7786f4a2f4777929c2fddb4350831c`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 9.2 MB (9238774 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4f852bde97090b4a69a31f0287a2f0ac90742768ac7ce0d270e46a151453c856`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 351.2 KB (351195 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7c7c840f89e9c0299f1575266153064bb82100ddb0761da1c254104283f8500`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1916965a33b38a8232306fb76f96f2a59a0bb93f08b414afc67aa41d914846a6`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 360.2 KB (360164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:844e6b59ede5c0a78c2500d2e7c2270a2694faaf1c94203dcd0a1cb5d43d09d8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 373.5 KB (373497 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db34d9cd06b380ded8f705d030e85482dfdb8d61640acec79b73f7d4e13d4663`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1314 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.2.5-bookworm`
@@ -5795,68 +5795,68 @@ $ docker pull haxe@sha256:f94e2dbfa79329530bc42c1effd0ba38a2102b4addcc76fb07b634
 ## `haxe:4.2.5-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:a90528fc3f40d99cc9779131a8aacea9011b7d3bf8db9f03a4132da06b443088
+$ docker pull haxe@sha256:ee9d48169afc97dbc8a743c8aa55eb54847c2f61294c1a1754e6a7849d45579f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.2.5-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:4.2.5-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:1adabe70d8331786d5b6e349e71f863d9daee1cc77fc313b81c208c060ecee4f
+$ docker pull haxe@sha256:b6b377cf4ddf6b9453861b2185adf74c3f81c4d08fba8afe47b1f1c10b58e1e8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2443786808 bytes)**  
+-	Total Size: **2.4 GB (2444201683 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffd68ee23f85426d18498c77a92cb98429cf3cebef5ada3ea805eb004274dcc3`
+-	Image ID: `sha256:a7e49078f930e53fa91585022b97b1bfa802ee32b84b6e5c39e012b8a7231bc4`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:18 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:25 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:30 GMT
+# Fri, 11 Dec 2026 00:43:39 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:44 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:45 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:53 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:54 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:20:26 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -5865,137 +5865,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bb6be4d480af56df294524d95d32bbf11de29506d747de3867b7f9de6e7c89`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:92cc241a040be9837d95dec2c40e6397f675b029836f7b30241b053cfaddc3e8`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1310 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c320b2f672114d5386c866d2d4efa782bb168ff285fcd98d2c874f54d13e8acb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1262 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de6f78d6aa194c90a8cb38f1bfdf67f2d4f2602dc88ad5953fb2afea83195235`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5c0a6161e69401e1fe939d706acd4d6fde4a5909c709873fba10c9a3599dda77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628ad5580e9fd33a009b5d25d2f3c13a9b78b74304be65109f53c4d51a85b3a2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 351.9 KB (351923 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b06b9ae350c4a785d2aacc34612e27570fd47e8e86442d24ab8aa78c689e09`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 12.9 MB (12924339 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:678859fb08064633c65bb6afe797ed8a8b0d6120bde2bca7680a7b245333c1d9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 364.3 KB (364332 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b4cafdd5f7f2064c403b6ca8825b83dc6a38f37e6bce9bb1d17de279a8948d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1286 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7955ca6748661cb61f33c8a3cb7ad64c5bc5a37bda066b8a6441a2f0ef7b089`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 2.2 MB (2205265 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd357ca9b3175bdb12b6af3d5a000f9d977eb971ec8c01bc04a88965e0c4cc08`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:621269c6b111de209dd324e026b3dbb3619768a4c603ac6b20fdf1b2d86e6800`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 9.3 MB (9252491 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3115df0740ea1956ece57cc0567b5dc62d84d11af20109f18baafc2ba522f8ca`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 362.8 KB (362764 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:497e2043aa708a9eed244b8267627bfea36b3e76f7c0a96ead0e332312f93c65`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
-		Size: 1.3 KB (1288 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db329ddd659051cb4083b0c65a8f8242151cd42ded713a76512541d52146214e`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 369.4 KB (369378 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:adacf4fcfb58972615fcbe766d010f6b49d2c95127d4743a0f0d6b2a8380cc97`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 387.0 KB (387017 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3b3d4c58ebb14be73f732f83ae357da92b891d1bf956184d2009a187cc27d907`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
 		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45b51e30d8a4a7937e8c905db5748f309c5d93ecc720931a3ae470e5f205fbeb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1263 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ffa548b5cca10c3c4df03d9c49f58fa91f2dee2ea1be5c1cba985e92340b6201`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1264 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:5b0f4da027ae5659b9869d0eab82185ac759059db96bea460171efe1f5709166`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d31679c64f43f1665844523322326d882d86b86590b412667355c8e538341dc`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c068cb29d376359dcb0ed4ebba83be72228de43605350815500b4e66da67cfe3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:64a8eb2b27a3d1f7825608b3463ca3d7e36834d1aef5d28cf55bd59562f20280`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.1 KB (348129 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4c65fc7aae4acd4c272b73373790b11747522ffa8e6742946d57ea6b7785d6db`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12920884 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:94707880cb0a0193462a75a99364b16a1ea61c9adadbf8a9d6b506b08839e7f8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.1 KB (362121 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e985546e48beb4e0441b6f46af91110d2d21f0b13e370bbbee500f98781a1855`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d22a84bd5928b667a9fdf4383a6ae6dae8e8a618192a2855f96768b3d14688a2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 2.2 MB (2202427 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8199035490a2c13491787ff1d7299ac43deb60432cc5c1049fb933f0bc8cfbd0`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1283 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8148052876f359cbece36f9e3852db677f7de6b428a530159c31ffaaf3bf2183`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 9.3 MB (9251401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:acce62e68c279609f0f3b206a4cfe95d786e5212777f3ce3a93eb72017e52e6f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 402.3 KB (402313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:067e3e738879e33a7b0c72279f7267188235144f3580e828d4501e11ef116c44`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7cf6773fce038fadb6f64c39ed8b63195d501c1ee7446bd916f96045dd98959a`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 407.2 KB (407234 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:224732be74088735766d58e8924fca50b61f9a24831eaa913c6f39be646e16c8`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 425.1 KB (425099 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a26f2b2b638f4702730e27e43fc272cb0791e2ee7d8eb70f919455c391a090db`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1336 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.2.5-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:4.2.5-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:bf076c10b7e082044a9e0213e56260cbe9074e081d77d637130b3addd2ef1ffd
+$ docker pull haxe@sha256:b674d54d463ecc9622e59a48ab3fe1a40043453135c9744710964b012618ca86
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2287408105 bytes)**  
+-	Total Size: **2.3 GB (2287499540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a0727987701cb515d7eba989704e3b04db3e57758cdb7a9648968f5383b2866`
+-	Image ID: `sha256:588de57b6f77f566561a7a4e8f3dc31121c5ac5a4c77bf132402124c71da51de`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:47 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:33 GMT
+# Fri, 11 Dec 2026 00:59:49 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:51 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:52 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:35 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Fri, 11 Dec 2026 00:59:55 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 01:00:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:57 GMT
+# Fri, 11 Dec 2026 01:00:45 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 01:00:52 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 01:00:53 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:11 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:12 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 01:01:54 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:57 GMT
+# Fri, 11 Dec 2026 01:02:00 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 01:02:01 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:03 GMT
+# Fri, 11 Dec 2026 01:02:09 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:10 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 CMD ["haxe"]
 ```
 
@@ -6004,147 +6004,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:b9e8ce7a46b85d75a0a1f826067172496ae892b0a2bbc58a266bd8d5bd891893`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3362673ef759b60469ab75c656cb3f11b60a52de26bc465f4d5cad3c70955aac`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:521a19a60d42e0fb51f38fc51526f9ca808ac44d36964f79047b71f7c3b8f184`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:803b163abcebf7bc988f0902397b7df7be9bae7d8aa3a4d8ce08721a12bc4c1f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
+	-	`sha256:e92844770e5f542affb99fd52306404e3f6a15eddeeb727f543dfe3354ed1258`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:09080b921a95dc1c8b0d090e2603c83d0a3a88ee8db5d5ad62b612d3b3ec8dbe`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1339 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c79203998cc4013a1e308cc7b9f23a1f3b5ad764a53855d4984d2a137f704046`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1329 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:757beb5f0a114f63d36427c41d64deb09dac3d2951b3898d4951de23334eeb3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:595cbc244a3d623a6ade41ad64f03df37736bf0fde87537134b39301300a63cf`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 342.9 KB (342945 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f30a6d80c4bb04544e219554d3cbd0fefe42c644682e00b99564bcf96fee0740`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 12.9 MB (12924723 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dbfb996659743d44b88a80d5e13d3a44171f567744dfbe958afdebedc16cfcf3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 355.4 KB (355396 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:439345fc2730e24bd4da1f4da03c5547d22751710bd851fffd2c8ea76a3a3a6c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 1.3 KB (1307 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c4685da58601ac4f2d4af1a95fbf11bad141b36e81a3972b309f8f38b3cbd16c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:24 GMT  
+		Size: 2.2 MB (2184738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a2c84eb5e60c0c9a3e6bcd5ea9850cca12a191428fd3b1601c6dd13b6dac20e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:22c702579df01c66d7b05e51ccb230d3b7bcb3e93b52772d352b852f643a3c34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:a0af8142f6a93e4bb35672c9ce861a9db95e03c0bc4d5179744e5c0b521207b7`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 9.2 MB (9231737 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:31fb23f2cb21e2c11b08664e0de3c1e41b97fa2832480b8802b6a6519338f8f4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:2cf981092cdac7135b51f0fc068b2e5c27ffb2211cf34513449007ce9bafad94`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 350.6 KB (350637 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:039915cb057a96be59376dd6745028fdd87731287117f9340eaaa46019b3f2e0`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:f63c3e03bcfe54a0253d7fd403fde1faaab6f1e1735eb04e6a0d5475103518d1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c54487ee861bea634b3ab08933bdcd25e43c7a1d3b4dd01c78ab9cbaaf15a288`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 342.9 KB (342946 bytes)  
+	-	`sha256:9f387ad026da2b44fe01aeb34c7463b9ba50ad593b2315b7ec49ce7c581fb46b`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 359.7 KB (359728 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:32fbaed9cb841f2dd759e70cd8c914aa2fbe326b9c7260dd27bdfc62d4d45988`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 12.9 MB (12908529 bytes)  
+	-	`sha256:e10064fa3997efeb70b3590968b680bb9c674624b04a1dda30cc0b4019354ac4`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 373.6 KB (373589 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8bd121f0ef28217f42cae4c41a39b180679fa977de122847c88d14384eec205`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 355.7 KB (355652 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f982b07933fe1d1c6a3e9b841e9b6c1761899577bb0df7b43a5b43b2892ffb79`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:5c7717aa79158a152fbba3389fdc6edfcf7c512fc9c7a0216be954e0ff3ff44c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
 		Size: 1.3 KB (1330 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a685156d239d049a5425d458f0cc3a16996523557653fab31470e36b7295240`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 2.2 MB (2186220 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fdb513ff190b4bb1c9f0a7a42a6e6bd93e7c27ad319ccc285a2c0649513f4ea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:71062cb379d991b56060259f22dbe4327b7786f4a2f4777929c2fddb4350831c`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 9.2 MB (9238774 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4f852bde97090b4a69a31f0287a2f0ac90742768ac7ce0d270e46a151453c856`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 351.2 KB (351195 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7c7c840f89e9c0299f1575266153064bb82100ddb0761da1c254104283f8500`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1916965a33b38a8232306fb76f96f2a59a0bb93f08b414afc67aa41d914846a6`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 360.2 KB (360164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:844e6b59ede5c0a78c2500d2e7c2270a2694faaf1c94203dcd0a1cb5d43d09d8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 373.5 KB (373497 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db34d9cd06b380ded8f705d030e85482dfdb8d61640acec79b73f7d4e13d4663`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1314 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.2.5-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:bbbf2516a877ae9da18e75522121ddf9d0b3626d9fbb92544600facff339f917
+$ docker pull haxe@sha256:edecd717bb3d8f1e22dd1de3318a2b05ae0c21416a9e7f095e26aa3e06422725
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.2.5-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:4.2.5-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:bf076c10b7e082044a9e0213e56260cbe9074e081d77d637130b3addd2ef1ffd
+$ docker pull haxe@sha256:b674d54d463ecc9622e59a48ab3fe1a40043453135c9744710964b012618ca86
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2287408105 bytes)**  
+-	Total Size: **2.3 GB (2287499540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a0727987701cb515d7eba989704e3b04db3e57758cdb7a9648968f5383b2866`
+-	Image ID: `sha256:588de57b6f77f566561a7a4e8f3dc31121c5ac5a4c77bf132402124c71da51de`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:09:19 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:59:47 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:22:33 GMT
+# Fri, 11 Dec 2026 00:59:49 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:51 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:59:52 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:22:35 GMT
+# Fri, 11 Dec 2026 00:59:54 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:22:36 GMT
+# Fri, 11 Dec 2026 00:59:55 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:22:41 GMT
+# Fri, 11 Dec 2026 01:00:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:57 GMT
+# Fri, 11 Dec 2026 01:00:45 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:02 GMT
+# Fri, 11 Dec 2026 01:00:52 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:23:03 GMT
+# Fri, 11 Dec 2026 01:00:53 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:23:11 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:12 GMT
+# Fri, 11 Dec 2026 01:01:03 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:23:52 GMT
+# Fri, 11 Dec 2026 01:01:54 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:23:57 GMT
+# Fri, 11 Dec 2026 01:02:00 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:23:58 GMT
+# Fri, 11 Dec 2026 01:02:01 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:24:03 GMT
+# Fri, 11 Dec 2026 01:02:09 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:24:10 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:24:11 GMT
+# Fri, 11 Dec 2026 01:02:16 GMT
 CMD ["haxe"]
 ```
 
@@ -6153,147 +6153,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5670ba3fd5a04498be0a3a482c46cceae9bc9cf61af7fc6fc9ac032df07c3a9`  
-		Last Modified: Tue, 08 Dec 2026 22:09:52 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:b9e8ce7a46b85d75a0a1f826067172496ae892b0a2bbc58a266bd8d5bd891893`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 1.3 KB (1329 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3362673ef759b60469ab75c656cb3f11b60a52de26bc465f4d5cad3c70955aac`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:521a19a60d42e0fb51f38fc51526f9ca808ac44d36964f79047b71f7c3b8f184`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1297 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:803b163abcebf7bc988f0902397b7df7be9bae7d8aa3a4d8ce08721a12bc4c1f`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
+	-	`sha256:e92844770e5f542affb99fd52306404e3f6a15eddeeb727f543dfe3354ed1258`  
+		Last Modified: Fri, 11 Dec 2026 01:02:27 GMT  
+		Size: 1.3 KB (1318 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:09080b921a95dc1c8b0d090e2603c83d0a3a88ee8db5d5ad62b612d3b3ec8dbe`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1339 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c79203998cc4013a1e308cc7b9f23a1f3b5ad764a53855d4984d2a137f704046`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 1.3 KB (1329 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:757beb5f0a114f63d36427c41d64deb09dac3d2951b3898d4951de23334eeb3f`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:595cbc244a3d623a6ade41ad64f03df37736bf0fde87537134b39301300a63cf`  
+		Last Modified: Fri, 11 Dec 2026 01:02:25 GMT  
+		Size: 342.9 KB (342945 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f30a6d80c4bb04544e219554d3cbd0fefe42c644682e00b99564bcf96fee0740`  
+		Last Modified: Fri, 11 Dec 2026 01:02:26 GMT  
+		Size: 12.9 MB (12924723 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:dbfb996659743d44b88a80d5e13d3a44171f567744dfbe958afdebedc16cfcf3`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 355.4 KB (355396 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:439345fc2730e24bd4da1f4da03c5547d22751710bd851fffd2c8ea76a3a3a6c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
+		Size: 1.3 KB (1307 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:c4685da58601ac4f2d4af1a95fbf11bad141b36e81a3972b309f8f38b3cbd16c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:24 GMT  
+		Size: 2.2 MB (2184738 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2a2c84eb5e60c0c9a3e6bcd5ea9850cca12a191428fd3b1601c6dd13b6dac20e`  
+		Last Modified: Fri, 11 Dec 2026 01:02:23 GMT  
 		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:22c702579df01c66d7b05e51ccb230d3b7bcb3e93b52772d352b852f643a3c34`  
-		Last Modified: Tue, 08 Dec 2026 22:24:20 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:a0af8142f6a93e4bb35672c9ce861a9db95e03c0bc4d5179744e5c0b521207b7`  
+		Last Modified: Fri, 11 Dec 2026 01:02:28 GMT  
+		Size: 9.2 MB (9231737 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:31fb23f2cb21e2c11b08664e0de3c1e41b97fa2832480b8802b6a6519338f8f4`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:2cf981092cdac7135b51f0fc068b2e5c27ffb2211cf34513449007ce9bafad94`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 350.6 KB (350637 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:039915cb057a96be59376dd6745028fdd87731287117f9340eaaa46019b3f2e0`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 1.3 KB (1317 bytes)  
+	-	`sha256:f63c3e03bcfe54a0253d7fd403fde1faaab6f1e1735eb04e6a0d5475103518d1`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c54487ee861bea634b3ab08933bdcd25e43c7a1d3b4dd01c78ab9cbaaf15a288`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 342.9 KB (342946 bytes)  
+	-	`sha256:9f387ad026da2b44fe01aeb34c7463b9ba50ad593b2315b7ec49ce7c581fb46b`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 359.7 KB (359728 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:32fbaed9cb841f2dd759e70cd8c914aa2fbe326b9c7260dd27bdfc62d4d45988`  
-		Last Modified: Tue, 08 Dec 2026 22:24:19 GMT  
-		Size: 12.9 MB (12908529 bytes)  
+	-	`sha256:e10064fa3997efeb70b3590968b680bb9c674624b04a1dda30cc0b4019354ac4`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
+		Size: 373.6 KB (373589 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8bd121f0ef28217f42cae4c41a39b180679fa977de122847c88d14384eec205`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 355.7 KB (355652 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f982b07933fe1d1c6a3e9b841e9b6c1761899577bb0df7b43a5b43b2892ffb79`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
+	-	`sha256:5c7717aa79158a152fbba3389fdc6edfcf7c512fc9c7a0216be954e0ff3ff44c`  
+		Last Modified: Fri, 11 Dec 2026 01:02:21 GMT  
 		Size: 1.3 KB (1330 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a685156d239d049a5425d458f0cc3a16996523557653fab31470e36b7295240`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 2.2 MB (2186220 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fdb513ff190b4bb1c9f0a7a42a6e6bd93e7c27ad319ccc285a2c0649513f4ea8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:17 GMT  
-		Size: 1.3 KB (1316 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:71062cb379d991b56060259f22dbe4327b7786f4a2f4777929c2fddb4350831c`  
-		Last Modified: Tue, 08 Dec 2026 22:24:18 GMT  
-		Size: 9.2 MB (9238774 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4f852bde97090b4a69a31f0287a2f0ac90742768ac7ce0d270e46a151453c856`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 351.2 KB (351195 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7c7c840f89e9c0299f1575266153064bb82100ddb0761da1c254104283f8500`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1292 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1916965a33b38a8232306fb76f96f2a59a0bb93f08b414afc67aa41d914846a6`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 360.2 KB (360164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:844e6b59ede5c0a78c2500d2e7c2270a2694faaf1c94203dcd0a1cb5d43d09d8`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 373.5 KB (373497 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db34d9cd06b380ded8f705d030e85482dfdb8d61640acec79b73f7d4e13d4663`  
-		Last Modified: Tue, 08 Dec 2026 22:24:15 GMT  
-		Size: 1.3 KB (1314 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.2.5-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:80b54c2b2cfe1788ad3827d48d4eb67135120990934dd24b73d4c6c800d17b4e
+$ docker pull haxe@sha256:b209be0babc66cc7e63ffb0a4ca05b5d4b718854c088b0157368c33cdc75a2e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:4.2.5-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:4.2.5-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:1adabe70d8331786d5b6e349e71f863d9daee1cc77fc313b81c208c060ecee4f
+$ docker pull haxe@sha256:b6b377cf4ddf6b9453861b2185adf74c3f81c4d08fba8afe47b1f1c10b58e1e8
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2443786808 bytes)**  
+-	Total Size: **2.4 GB (2444201683 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffd68ee23f85426d18498c77a92cb98429cf3cebef5ada3ea805eb004274dcc3`
+-	Image ID: `sha256:a7e49078f930e53fa91585022b97b1bfa802ee32b84b6e5c39e012b8a7231bc4`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:16 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:18 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:19 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:20 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:25 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:30 GMT
+# Fri, 11 Dec 2026 00:43:39 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:44 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:45 GMT
 ENV NEKO_VERSION=2.3.0
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:53 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-3-0/neko-2.3.0-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (d09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne 'd09fdf362cd2e3274f6c8528be7211663260c3a5323ce893b7637c2818995f0b') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:44 GMT
+# Fri, 11 Dec 2026 00:43:54 GMT
 ENV HAXE_VERSION=4.2.5
-# Tue, 08 Dec 2026 22:20:26 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.2.5/haxe-4.2.5-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '9e7913999eb3693d540926219b45107b3dc249feb44204c0378fcdc6a74a9132') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:31 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -6302,87 +6302,87 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8f508bf7791eeb7e055a13c750f45b59699d3ba7d6e5663c6d92a9e696e91ef9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:c31752d540ef097f50c15b07d33fc38c33afff2846471e08e7502dd0093e1b38`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bb6be4d480af56df294524d95d32bbf11de29506d747de3867b7f9de6e7c89`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:45b51e30d8a4a7937e8c905db5748f309c5d93ecc720931a3ae470e5f205fbeb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1263 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:92cc241a040be9837d95dec2c40e6397f675b029836f7b30241b053cfaddc3e8`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1310 bytes)  
+	-	`sha256:ffa548b5cca10c3c4df03d9c49f58fa91f2dee2ea1be5c1cba985e92340b6201`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c320b2f672114d5386c866d2d4efa782bb168ff285fcd98d2c874f54d13e8acb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 1.3 KB (1262 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:de6f78d6aa194c90a8cb38f1bfdf67f2d4f2602dc88ad5953fb2afea83195235`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1290 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5c0a6161e69401e1fe939d706acd4d6fde4a5909c709873fba10c9a3599dda77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 1.3 KB (1284 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:628ad5580e9fd33a009b5d25d2f3c13a9b78b74304be65109f53c4d51a85b3a2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 351.9 KB (351923 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b06b9ae350c4a785d2aacc34612e27570fd47e8e86442d24ab8aa78c689e09`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 12.9 MB (12924339 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:678859fb08064633c65bb6afe797ed8a8b0d6120bde2bca7680a7b245333c1d9`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 364.3 KB (364332 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:21b4cafdd5f7f2064c403b6ca8825b83dc6a38f37e6bce9bb1d17de279a8948d`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1286 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c7955ca6748661cb61f33c8a3cb7ad64c5bc5a37bda066b8a6441a2f0ef7b089`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 2.2 MB (2205265 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd357ca9b3175bdb12b6af3d5a000f9d977eb971ec8c01bc04a88965e0c4cc08`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:621269c6b111de209dd324e026b3dbb3619768a4c603ac6b20fdf1b2d86e6800`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 9.3 MB (9252491 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3115df0740ea1956ece57cc0567b5dc62d84d11af20109f18baafc2ba522f8ca`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 362.8 KB (362764 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:497e2043aa708a9eed244b8267627bfea36b3e76f7c0a96ead0e332312f93c65`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
+	-	`sha256:5b0f4da027ae5659b9869d0eab82185ac759059db96bea460171efe1f5709166`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
 		Size: 1.3 KB (1288 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db329ddd659051cb4083b0c65a8f8242151cd42ded713a76512541d52146214e`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 369.4 KB (369378 bytes)  
+	-	`sha256:7d31679c64f43f1665844523322326d882d86b86590b412667355c8e538341dc`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1285 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:adacf4fcfb58972615fcbe766d010f6b49d2c95127d4743a0f0d6b2a8380cc97`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 387.0 KB (387017 bytes)  
+	-	`sha256:c068cb29d376359dcb0ed4ebba83be72228de43605350815500b4e66da67cfe3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3b3d4c58ebb14be73f732f83ae357da92b891d1bf956184d2009a187cc27d907`  
-		Last Modified: Tue, 08 Dec 2026 22:20:48 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:64a8eb2b27a3d1f7825608b3463ca3d7e36834d1aef5d28cf55bd59562f20280`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.1 KB (348129 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4c65fc7aae4acd4c272b73373790b11747522ffa8e6742946d57ea6b7785d6db`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12920884 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:94707880cb0a0193462a75a99364b16a1ea61c9adadbf8a9d6b506b08839e7f8`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.1 KB (362121 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e985546e48beb4e0441b6f46af91110d2d21f0b13e370bbbee500f98781a1855`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 1.3 KB (1285 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d22a84bd5928b667a9fdf4383a6ae6dae8e8a618192a2855f96768b3d14688a2`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 2.2 MB (2202427 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8199035490a2c13491787ff1d7299ac43deb60432cc5c1049fb933f0bc8cfbd0`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1283 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:8148052876f359cbece36f9e3852db677f7de6b428a530159c31ffaaf3bf2183`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 9.3 MB (9251401 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:acce62e68c279609f0f3b206a4cfe95d786e5212777f3ce3a93eb72017e52e6f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 402.3 KB (402313 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:067e3e738879e33a7b0c72279f7267188235144f3580e828d4501e11ef116c44`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7cf6773fce038fadb6f64c39ed8b63195d501c1ee7446bd916f96045dd98959a`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 407.2 KB (407234 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:224732be74088735766d58e8924fca50b61f9a24831eaa913c6f39be646e16c8`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 425.1 KB (425099 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a26f2b2b638f4702730e27e43fc272cb0791e2ee7d8eb70f919455c391a090db`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.3`
 
 ```console
-$ docker pull haxe@sha256:daf2ce56e1639ee84acaae5d0b4d726395032f49883c86bf345dc4351e97c4a3
+$ docker pull haxe@sha256:bba68cba459a4ae28eb3cdf750d6a3af6236e3aaa2c8d66e8c2e5bb3e26c0bb0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6393,8 +6393,8 @@ $ docker pull haxe@sha256:daf2ce56e1639ee84acaae5d0b4d726395032f49883c86bf345dc4
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `haxe:4.3` - linux; amd64
 
@@ -6645,60 +6645,60 @@ $ docker pull haxe@sha256:23f64286ce11c94d9dbbe3e8837832ca52015288ae95954ddb828a
 		Size: 19.2 KB (19198 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `haxe:4.3` - windows version 10.0.26100.34029; amd64
+### `haxe:4.3` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:65013b953d06ed9e08be3360f942d9802547561f8feb5da3f3977c8f394ffa6c
+$ docker pull haxe@sha256:bee9dbf95503fbe6fbc399af1f6a864e84350316d06428f3e18f0b5dc392df9d
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447565265 bytes)**  
+-	Total Size: **2.4 GB (2447852293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03725631a8df526446de0ffe6a3a828e67d23801764a7743824220d62b9c8d7e`
+-	Image ID: `sha256:4aaf746cf2ca693ff4e6f87373c3661bb2bf11d0cc7b93920722b64ad74bec27`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:08 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:09 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:10 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:43:31 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:37 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:43:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:20:34 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:46 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:52 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:53 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -6707,137 +6707,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d7eff75c7ac2340c4de0b5d1927c6ec08091cff8e0133adeaf5d828f7968a2f1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c80d49d7a1b0f3c6a6c9313f976e1b5c20d93f2c09cc30d5230b93e40899863c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9daf173b4f90e1c991b65f226a20c0f952e7359ad61759350e34a50c7d55171e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:216a49887211a5ab125a96a195eb1e920c9d4c837face88a0e9f52dc4ad2a95d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:aba459b81f9cf88ed34be8c01333364f35635d7432552fc33581257f8ff6370b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3379ff3338503a88196831ed29dd0d8cf86dfcb65bfdb59a16254ad927cfe7f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
+	-	`sha256:ed61ffe99ac4554407f95ae04e5f279ef72806c49f9a687acef22f72f6091f78`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6ebc3b57bc65c847aedc3b3337fbb37c3ea0d0c45fd96c96303fd2e28a39b8ed`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:84dc8f61d11c30dac56a42ed7ede872173e690a1e7285bd9d071e44de1f11e7a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+	-	`sha256:8daef555caf3f01a1a12af0b6eb0f1556092cfacaf380483e0747b09fb2f356a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:648a346a7478586d9d17327c0c7d1125de1d31523ee2b7298cb8f0ce5a4561ba`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4f09806aea4bf8dab22fe783eaadd535cc7d399e568b85de3f5098e509e6f5f7`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.6 KB (348601 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e42bd5b3f52992780805304a908b44ab35ffc35767687b00055da91c65d57d6f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 358.1 KB (358114 bytes)  
+	-	`sha256:8ea0eafe5050db934e128d699cfac5ecc9ea8bde3c7e0aeee4e55b74a9d9bc42`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12921581 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e343a1d8e4772aa9a4cd4ef6a520d29b6016e6c04b0726b1d5ad23edac4d65d7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 12.9 MB (12927008 bytes)  
+	-	`sha256:4d77f8915b3e0d88519310e088d988aa8c90c2a5563fb56c710e9bae6fa3f468`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.8 KB (362806 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8691d6c7e4d1deacac7b262130b46f495aed6d4d8da6fd6494e607f5b13a5c4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 364.3 KB (364257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373481928661f897831f611cd991317d18c560b9c55dc96c9f5ade3a4be1c0fd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f6e920993d71d39cadd8df2405dbe5a0480d25ab27a3ac5a567169c2ac00470`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 4.4 MB (4391398 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8781aedeecd73a84b28d09de320cd2e4e7a47d46a5b290383eeead8f162515c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:2c2094b40e3bb755a6573800377bad0bb66e2ae08e326ef5cd76a59f0ea12075`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:845cf4d1976e1d95da630ddf33a552720c14ad1263105cb59cd574c5130d07ce`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 10.8 MB (10837176 bytes)  
+	-	`sha256:aec725475e2baa52e3abe7908eb2345d9b57b63aec8431cbbd0eddc8077f0719`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389407 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e0fd341cbfdbe3cce6db999e50ad6139b31a5d19459567e113085742d78b9179`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 362.1 KB (362131 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52bf801e14fce2f2282f88ab45244074311b33cc118626d38416a6901912e989`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:8132d372093770f38136398e9337e960eb04a1015c5abd3259fd7a9a49e271fe`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:88aba5047346386ba0e4189dcd01bf0ab73d103391a3a82542e627c41d76cfeb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 369.1 KB (369101 bytes)  
+	-	`sha256:65578637af8c69c4d224c71e09bf11d08ca4aca465fa5fba6b29830a480f170c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 10.8 MB (10835798 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bc97e154629e64a95990f210a4d1744784a8920f0de8982a665652d697e4973`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 386.8 KB (386838 bytes)  
+	-	`sha256:8f7d15e69e9e4cbdbe92f0d3e249bdb48d17377e6afd0f37fe38d33df4bcf8c3`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 360.1 KB (360064 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b25014e308c1e34db64860bb2eefb5678d86174938470f44e036b991f96f482`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 1.3 KB (1260 bytes)  
+	-	`sha256:7843506034f37028eb1099d43e16a2ea2955a32e1f0c9a3606a2a445b8afe8e1`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a7d5c91e8e2f5515dda154e333af7d87f6c38273dddd2757cdd2d6630759d73`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 366.7 KB (366703 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e58c5baa29c480c2ea6a0439a3886b9e2089458de50eb56dc4501d0410d6ff75`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 385.2 KB (385249 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:635dad955cd49344f1f9be1df236117dceb7272e720f72f6bc889236f066cf8d`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.3` - windows version 10.0.20348.6016; amd64
+### `haxe:4.3` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:72b6582a17979b18535e0e7a5700d1c8e779bc8f12fadd309ff3da4fe21c9b8c
+$ docker pull haxe@sha256:f34ba0d6ae7cfa8d48172d4cae7456b9c8f57150d2c8a0fbecd4959e2714ffd1
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291194089 bytes)**  
+-	Total Size: **2.3 GB (2291274505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49b4adfcceb762f5f2a58aaa7e23ea68301a57bd4a99f3fa47e1d06d7a96e8f6`
+-	Image ID: `sha256:36f9c573eae4c2fba1f5e3f0c648e820b99d0c85242def654cc03b82b51a7e3f`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:56:37 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:39 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:40 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:56:46 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:19 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:22:06 GMT
+# Fri, 11 Dec 2026 00:58:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:12 GMT
+# Fri, 11 Dec 2026 00:58:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:13 GMT
+# Fri, 11 Dec 2026 00:58:09 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:19 GMT
+# Fri, 11 Dec 2026 00:58:14 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:26 GMT
+# Fri, 11 Dec 2026 00:58:20 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:21 GMT
 CMD ["haxe"]
 ```
 
@@ -6846,81 +6846,81 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:6bf57b23bd9917ea93fd4e778fb06e0c154d3decb0fe2557184d48dc35ce6555`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3542a6d3fc9f9566768f0f2c6791b5d7a68c0a48544d6d530058a2f20d00e126`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2fe5b8917577a172c2453238af41daaaf0da2500dc83452ac98309e14e5dc847`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10e3217adf00e0bbdea03448378b9469b96d79637420687629941973af121fce`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0e971d6056e8d282a4c3df012595f2ae6100a85194544c44d8e9455398e54eab`  
+		Last Modified: Fri, 11 Dec 2026 00:58:28 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:117e850bebe24e51dd9d58f4efbe19d9c38483574baf7f35a964db00cac15953`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 343.6 KB (343565 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:535c97381ecc3dff4a6f519131a5438ac02b9480ad66f82c19c9e0dbec533aff`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 12.9 MB (12910279 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:aadd9c555c40096512e5ec4ba24a08402cf36f39a80ec7729040faba9798a3f6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 356.4 KB (356419 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f52cc5d6bca748aee60d3b1ef3b7ada9753d331ad65bb865f9c45f8cd14366f8`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:830be96b5f77db8666aad2648c5765f5505429c1ed15038de39a743fbf09b832`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 4.4 MB (4376270 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d51417543121a4ad7db40980d073df7d3a3520ab3c413db87902e8cc5a8b1022`  
+		Last Modified: Fri, 11 Dec 2026 00:58:26 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1182e248009268cdd38b7fb63a850a6c24aedfecaa8fdcd4011ded98980af81b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:32 GMT  
+		Size: 10.8 MB (10823461 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:60ea8da32e20725879952e103fad8ec2af0a54b5aa7c522611ca8ffa5f59d603`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 352.1 KB (352065 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d45d34671444ce89b2f64df6688ae222e678daf5d0cd5642aef0e1c8dd9f956`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:f83d91941fe327b4881214ca60716f703234eee3732a2adab29a6c31cc1bda14`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 361.2 KB (361197 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:89c9e7729d4457ae16eae3ca7fd4b6cb51fedf0e3277c140aa5b13c7a2f03b68`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 375.2 KB (375219 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4185c915d151f8e19a07441a25cff79c1184ba9d6b4a8d8b839a4f20f31931f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b2bd51932ae4191c996f661377f5924709016a3ec8755e352daeb68a8f3eaf9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:34 GMT  
-		Size: 4.4 MB (4375435 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5c4624093dcceeb5070dcd528e1682a439b12478d0e016c0aee2c407b5c9742`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:877f174809d5f57be5f91b2eef057f14d7bf3463d984d94ea407b73a76a93739`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 10.8 MB (10832894 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e0ff2d8bfc77151a39097e2558bfee676a61987800349f6f2366bae719a995c`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 351.5 KB (351463 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab7a2fae65d4d326b524b488a1b3f0c12b032dc85a3fad4605a4c6d49b2fab03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1331 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b0649b3b395d4d17672e8af9b4083666dca1e3944021f65f16203b61b95f45f3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 360.4 KB (360410 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e50f8d0a40ff4299a04eecee9f05001fc48f70b0edf8d2878fd9f3f11c8a6e3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 374.2 KB (374188 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c10f22becfc1ad6daabddec9e42e21be23013b3dcda2216f0975ccfb845e68b`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:fc63794dc8665caafc000350164915f7b7b92317fad5c10d46acc146269c51f1`  
+		Last Modified: Fri, 11 Dec 2026 00:58:24 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.3-alpine`
@@ -8189,68 +8189,68 @@ $ docker pull haxe@sha256:23f64286ce11c94d9dbbe3e8837832ca52015288ae95954ddb828a
 ## `haxe:4.3-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:6a55e3ded7bb08d13d9ee70513b57c51b759ed2b319c9bc16b33a62f6ce9c812
+$ docker pull haxe@sha256:15df0f8f1267f32d0dfde67c2b55143996f4b79121588abbca8e5265374b4487
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.3-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:4.3-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:65013b953d06ed9e08be3360f942d9802547561f8feb5da3f3977c8f394ffa6c
+$ docker pull haxe@sha256:bee9dbf95503fbe6fbc399af1f6a864e84350316d06428f3e18f0b5dc392df9d
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447565265 bytes)**  
+-	Total Size: **2.4 GB (2447852293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03725631a8df526446de0ffe6a3a828e67d23801764a7743824220d62b9c8d7e`
+-	Image ID: `sha256:4aaf746cf2ca693ff4e6f87373c3661bb2bf11d0cc7b93920722b64ad74bec27`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:08 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:09 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:10 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:43:31 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:37 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:43:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:20:34 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:46 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:52 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:53 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -8259,137 +8259,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d7eff75c7ac2340c4de0b5d1927c6ec08091cff8e0133adeaf5d828f7968a2f1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c80d49d7a1b0f3c6a6c9313f976e1b5c20d93f2c09cc30d5230b93e40899863c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9daf173b4f90e1c991b65f226a20c0f952e7359ad61759350e34a50c7d55171e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:216a49887211a5ab125a96a195eb1e920c9d4c837face88a0e9f52dc4ad2a95d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:aba459b81f9cf88ed34be8c01333364f35635d7432552fc33581257f8ff6370b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3379ff3338503a88196831ed29dd0d8cf86dfcb65bfdb59a16254ad927cfe7f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
+	-	`sha256:ed61ffe99ac4554407f95ae04e5f279ef72806c49f9a687acef22f72f6091f78`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6ebc3b57bc65c847aedc3b3337fbb37c3ea0d0c45fd96c96303fd2e28a39b8ed`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:84dc8f61d11c30dac56a42ed7ede872173e690a1e7285bd9d071e44de1f11e7a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+	-	`sha256:8daef555caf3f01a1a12af0b6eb0f1556092cfacaf380483e0747b09fb2f356a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:648a346a7478586d9d17327c0c7d1125de1d31523ee2b7298cb8f0ce5a4561ba`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4f09806aea4bf8dab22fe783eaadd535cc7d399e568b85de3f5098e509e6f5f7`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.6 KB (348601 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e42bd5b3f52992780805304a908b44ab35ffc35767687b00055da91c65d57d6f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 358.1 KB (358114 bytes)  
+	-	`sha256:8ea0eafe5050db934e128d699cfac5ecc9ea8bde3c7e0aeee4e55b74a9d9bc42`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12921581 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e343a1d8e4772aa9a4cd4ef6a520d29b6016e6c04b0726b1d5ad23edac4d65d7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 12.9 MB (12927008 bytes)  
+	-	`sha256:4d77f8915b3e0d88519310e088d988aa8c90c2a5563fb56c710e9bae6fa3f468`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.8 KB (362806 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8691d6c7e4d1deacac7b262130b46f495aed6d4d8da6fd6494e607f5b13a5c4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 364.3 KB (364257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373481928661f897831f611cd991317d18c560b9c55dc96c9f5ade3a4be1c0fd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f6e920993d71d39cadd8df2405dbe5a0480d25ab27a3ac5a567169c2ac00470`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 4.4 MB (4391398 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8781aedeecd73a84b28d09de320cd2e4e7a47d46a5b290383eeead8f162515c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:2c2094b40e3bb755a6573800377bad0bb66e2ae08e326ef5cd76a59f0ea12075`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:845cf4d1976e1d95da630ddf33a552720c14ad1263105cb59cd574c5130d07ce`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 10.8 MB (10837176 bytes)  
+	-	`sha256:aec725475e2baa52e3abe7908eb2345d9b57b63aec8431cbbd0eddc8077f0719`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389407 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e0fd341cbfdbe3cce6db999e50ad6139b31a5d19459567e113085742d78b9179`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 362.1 KB (362131 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52bf801e14fce2f2282f88ab45244074311b33cc118626d38416a6901912e989`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:8132d372093770f38136398e9337e960eb04a1015c5abd3259fd7a9a49e271fe`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:88aba5047346386ba0e4189dcd01bf0ab73d103391a3a82542e627c41d76cfeb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 369.1 KB (369101 bytes)  
+	-	`sha256:65578637af8c69c4d224c71e09bf11d08ca4aca465fa5fba6b29830a480f170c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 10.8 MB (10835798 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bc97e154629e64a95990f210a4d1744784a8920f0de8982a665652d697e4973`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 386.8 KB (386838 bytes)  
+	-	`sha256:8f7d15e69e9e4cbdbe92f0d3e249bdb48d17377e6afd0f37fe38d33df4bcf8c3`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 360.1 KB (360064 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b25014e308c1e34db64860bb2eefb5678d86174938470f44e036b991f96f482`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 1.3 KB (1260 bytes)  
+	-	`sha256:7843506034f37028eb1099d43e16a2ea2955a32e1f0c9a3606a2a445b8afe8e1`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a7d5c91e8e2f5515dda154e333af7d87f6c38273dddd2757cdd2d6630759d73`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 366.7 KB (366703 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e58c5baa29c480c2ea6a0439a3886b9e2089458de50eb56dc4501d0410d6ff75`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 385.2 KB (385249 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:635dad955cd49344f1f9be1df236117dceb7272e720f72f6bc889236f066cf8d`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.3-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:4.3-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:72b6582a17979b18535e0e7a5700d1c8e779bc8f12fadd309ff3da4fe21c9b8c
+$ docker pull haxe@sha256:f34ba0d6ae7cfa8d48172d4cae7456b9c8f57150d2c8a0fbecd4959e2714ffd1
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291194089 bytes)**  
+-	Total Size: **2.3 GB (2291274505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49b4adfcceb762f5f2a58aaa7e23ea68301a57bd4a99f3fa47e1d06d7a96e8f6`
+-	Image ID: `sha256:36f9c573eae4c2fba1f5e3f0c648e820b99d0c85242def654cc03b82b51a7e3f`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:56:37 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:39 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:40 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:56:46 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:19 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:22:06 GMT
+# Fri, 11 Dec 2026 00:58:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:12 GMT
+# Fri, 11 Dec 2026 00:58:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:13 GMT
+# Fri, 11 Dec 2026 00:58:09 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:19 GMT
+# Fri, 11 Dec 2026 00:58:14 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:26 GMT
+# Fri, 11 Dec 2026 00:58:20 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:21 GMT
 CMD ["haxe"]
 ```
 
@@ -8398,147 +8398,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:6bf57b23bd9917ea93fd4e778fb06e0c154d3decb0fe2557184d48dc35ce6555`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3542a6d3fc9f9566768f0f2c6791b5d7a68c0a48544d6d530058a2f20d00e126`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2fe5b8917577a172c2453238af41daaaf0da2500dc83452ac98309e14e5dc847`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10e3217adf00e0bbdea03448378b9469b96d79637420687629941973af121fce`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0e971d6056e8d282a4c3df012595f2ae6100a85194544c44d8e9455398e54eab`  
+		Last Modified: Fri, 11 Dec 2026 00:58:28 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:117e850bebe24e51dd9d58f4efbe19d9c38483574baf7f35a964db00cac15953`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 343.6 KB (343565 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:535c97381ecc3dff4a6f519131a5438ac02b9480ad66f82c19c9e0dbec533aff`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 12.9 MB (12910279 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:aadd9c555c40096512e5ec4ba24a08402cf36f39a80ec7729040faba9798a3f6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 356.4 KB (356419 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f52cc5d6bca748aee60d3b1ef3b7ada9753d331ad65bb865f9c45f8cd14366f8`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:830be96b5f77db8666aad2648c5765f5505429c1ed15038de39a743fbf09b832`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 4.4 MB (4376270 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d51417543121a4ad7db40980d073df7d3a3520ab3c413db87902e8cc5a8b1022`  
+		Last Modified: Fri, 11 Dec 2026 00:58:26 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1182e248009268cdd38b7fb63a850a6c24aedfecaa8fdcd4011ded98980af81b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:32 GMT  
+		Size: 10.8 MB (10823461 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:60ea8da32e20725879952e103fad8ec2af0a54b5aa7c522611ca8ffa5f59d603`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 352.1 KB (352065 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d45d34671444ce89b2f64df6688ae222e678daf5d0cd5642aef0e1c8dd9f956`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:f83d91941fe327b4881214ca60716f703234eee3732a2adab29a6c31cc1bda14`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 361.2 KB (361197 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:89c9e7729d4457ae16eae3ca7fd4b6cb51fedf0e3277c140aa5b13c7a2f03b68`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 375.2 KB (375219 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4185c915d151f8e19a07441a25cff79c1184ba9d6b4a8d8b839a4f20f31931f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b2bd51932ae4191c996f661377f5924709016a3ec8755e352daeb68a8f3eaf9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:34 GMT  
-		Size: 4.4 MB (4375435 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5c4624093dcceeb5070dcd528e1682a439b12478d0e016c0aee2c407b5c9742`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:877f174809d5f57be5f91b2eef057f14d7bf3463d984d94ea407b73a76a93739`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 10.8 MB (10832894 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e0ff2d8bfc77151a39097e2558bfee676a61987800349f6f2366bae719a995c`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 351.5 KB (351463 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab7a2fae65d4d326b524b488a1b3f0c12b032dc85a3fad4605a4c6d49b2fab03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1331 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b0649b3b395d4d17672e8af9b4083666dca1e3944021f65f16203b61b95f45f3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 360.4 KB (360410 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e50f8d0a40ff4299a04eecee9f05001fc48f70b0edf8d2878fd9f3f11c8a6e3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 374.2 KB (374188 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c10f22becfc1ad6daabddec9e42e21be23013b3dcda2216f0975ccfb845e68b`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:fc63794dc8665caafc000350164915f7b7b92317fad5c10d46acc146269c51f1`  
+		Last Modified: Fri, 11 Dec 2026 00:58:24 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:31ce219d7c4569df4b60f37f5a3375dffd18048cfa17c5e70b83538986416b48
+$ docker pull haxe@sha256:5d0aea9f077cdbedc00ce85470d566a4b170bfec63e4959fd781e591d21b7233
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:4.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:72b6582a17979b18535e0e7a5700d1c8e779bc8f12fadd309ff3da4fe21c9b8c
+$ docker pull haxe@sha256:f34ba0d6ae7cfa8d48172d4cae7456b9c8f57150d2c8a0fbecd4959e2714ffd1
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291194089 bytes)**  
+-	Total Size: **2.3 GB (2291274505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49b4adfcceb762f5f2a58aaa7e23ea68301a57bd4a99f3fa47e1d06d7a96e8f6`
+-	Image ID: `sha256:36f9c573eae4c2fba1f5e3f0c648e820b99d0c85242def654cc03b82b51a7e3f`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:56:37 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:39 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:40 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:56:46 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:19 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:22:06 GMT
+# Fri, 11 Dec 2026 00:58:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:12 GMT
+# Fri, 11 Dec 2026 00:58:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:13 GMT
+# Fri, 11 Dec 2026 00:58:09 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:19 GMT
+# Fri, 11 Dec 2026 00:58:14 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:26 GMT
+# Fri, 11 Dec 2026 00:58:20 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:21 GMT
 CMD ["haxe"]
 ```
 
@@ -8547,147 +8547,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:6bf57b23bd9917ea93fd4e778fb06e0c154d3decb0fe2557184d48dc35ce6555`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3542a6d3fc9f9566768f0f2c6791b5d7a68c0a48544d6d530058a2f20d00e126`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2fe5b8917577a172c2453238af41daaaf0da2500dc83452ac98309e14e5dc847`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10e3217adf00e0bbdea03448378b9469b96d79637420687629941973af121fce`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0e971d6056e8d282a4c3df012595f2ae6100a85194544c44d8e9455398e54eab`  
+		Last Modified: Fri, 11 Dec 2026 00:58:28 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:117e850bebe24e51dd9d58f4efbe19d9c38483574baf7f35a964db00cac15953`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 343.6 KB (343565 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:535c97381ecc3dff4a6f519131a5438ac02b9480ad66f82c19c9e0dbec533aff`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 12.9 MB (12910279 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:aadd9c555c40096512e5ec4ba24a08402cf36f39a80ec7729040faba9798a3f6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 356.4 KB (356419 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f52cc5d6bca748aee60d3b1ef3b7ada9753d331ad65bb865f9c45f8cd14366f8`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:830be96b5f77db8666aad2648c5765f5505429c1ed15038de39a743fbf09b832`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 4.4 MB (4376270 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d51417543121a4ad7db40980d073df7d3a3520ab3c413db87902e8cc5a8b1022`  
+		Last Modified: Fri, 11 Dec 2026 00:58:26 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1182e248009268cdd38b7fb63a850a6c24aedfecaa8fdcd4011ded98980af81b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:32 GMT  
+		Size: 10.8 MB (10823461 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:60ea8da32e20725879952e103fad8ec2af0a54b5aa7c522611ca8ffa5f59d603`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 352.1 KB (352065 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d45d34671444ce89b2f64df6688ae222e678daf5d0cd5642aef0e1c8dd9f956`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:f83d91941fe327b4881214ca60716f703234eee3732a2adab29a6c31cc1bda14`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 361.2 KB (361197 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:89c9e7729d4457ae16eae3ca7fd4b6cb51fedf0e3277c140aa5b13c7a2f03b68`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 375.2 KB (375219 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4185c915d151f8e19a07441a25cff79c1184ba9d6b4a8d8b839a4f20f31931f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b2bd51932ae4191c996f661377f5924709016a3ec8755e352daeb68a8f3eaf9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:34 GMT  
-		Size: 4.4 MB (4375435 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5c4624093dcceeb5070dcd528e1682a439b12478d0e016c0aee2c407b5c9742`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:877f174809d5f57be5f91b2eef057f14d7bf3463d984d94ea407b73a76a93739`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 10.8 MB (10832894 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e0ff2d8bfc77151a39097e2558bfee676a61987800349f6f2366bae719a995c`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 351.5 KB (351463 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab7a2fae65d4d326b524b488a1b3f0c12b032dc85a3fad4605a4c6d49b2fab03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1331 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b0649b3b395d4d17672e8af9b4083666dca1e3944021f65f16203b61b95f45f3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 360.4 KB (360410 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e50f8d0a40ff4299a04eecee9f05001fc48f70b0edf8d2878fd9f3f11c8a6e3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 374.2 KB (374188 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c10f22becfc1ad6daabddec9e42e21be23013b3dcda2216f0975ccfb845e68b`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:fc63794dc8665caafc000350164915f7b7b92317fad5c10d46acc146269c51f1`  
+		Last Modified: Fri, 11 Dec 2026 00:58:24 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.3-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:2313ae198880e122338eccaa56332fe5c99cd6be15e9c43eb7880bc4dd88bbe2
+$ docker pull haxe@sha256:c087e9796052b0d237cf49d2ff7ccc0b3f60b28375f54e5480044a0a96cb020e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:4.3-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:4.3-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:65013b953d06ed9e08be3360f942d9802547561f8feb5da3f3977c8f394ffa6c
+$ docker pull haxe@sha256:bee9dbf95503fbe6fbc399af1f6a864e84350316d06428f3e18f0b5dc392df9d
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447565265 bytes)**  
+-	Total Size: **2.4 GB (2447852293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03725631a8df526446de0ffe6a3a828e67d23801764a7743824220d62b9c8d7e`
+-	Image ID: `sha256:4aaf746cf2ca693ff4e6f87373c3661bb2bf11d0cc7b93920722b64ad74bec27`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:08 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:09 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:10 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:43:31 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:37 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:43:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:20:34 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:46 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:52 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:53 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -8696,87 +8696,87 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d7eff75c7ac2340c4de0b5d1927c6ec08091cff8e0133adeaf5d828f7968a2f1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c80d49d7a1b0f3c6a6c9313f976e1b5c20d93f2c09cc30d5230b93e40899863c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9daf173b4f90e1c991b65f226a20c0f952e7359ad61759350e34a50c7d55171e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:216a49887211a5ab125a96a195eb1e920c9d4c837face88a0e9f52dc4ad2a95d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:aba459b81f9cf88ed34be8c01333364f35635d7432552fc33581257f8ff6370b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3379ff3338503a88196831ed29dd0d8cf86dfcb65bfdb59a16254ad927cfe7f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
+	-	`sha256:ed61ffe99ac4554407f95ae04e5f279ef72806c49f9a687acef22f72f6091f78`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6ebc3b57bc65c847aedc3b3337fbb37c3ea0d0c45fd96c96303fd2e28a39b8ed`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:84dc8f61d11c30dac56a42ed7ede872173e690a1e7285bd9d071e44de1f11e7a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+	-	`sha256:8daef555caf3f01a1a12af0b6eb0f1556092cfacaf380483e0747b09fb2f356a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:648a346a7478586d9d17327c0c7d1125de1d31523ee2b7298cb8f0ce5a4561ba`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4f09806aea4bf8dab22fe783eaadd535cc7d399e568b85de3f5098e509e6f5f7`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.6 KB (348601 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e42bd5b3f52992780805304a908b44ab35ffc35767687b00055da91c65d57d6f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 358.1 KB (358114 bytes)  
+	-	`sha256:8ea0eafe5050db934e128d699cfac5ecc9ea8bde3c7e0aeee4e55b74a9d9bc42`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12921581 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e343a1d8e4772aa9a4cd4ef6a520d29b6016e6c04b0726b1d5ad23edac4d65d7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 12.9 MB (12927008 bytes)  
+	-	`sha256:4d77f8915b3e0d88519310e088d988aa8c90c2a5563fb56c710e9bae6fa3f468`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.8 KB (362806 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8691d6c7e4d1deacac7b262130b46f495aed6d4d8da6fd6494e607f5b13a5c4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 364.3 KB (364257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373481928661f897831f611cd991317d18c560b9c55dc96c9f5ade3a4be1c0fd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f6e920993d71d39cadd8df2405dbe5a0480d25ab27a3ac5a567169c2ac00470`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 4.4 MB (4391398 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8781aedeecd73a84b28d09de320cd2e4e7a47d46a5b290383eeead8f162515c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:2c2094b40e3bb755a6573800377bad0bb66e2ae08e326ef5cd76a59f0ea12075`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:845cf4d1976e1d95da630ddf33a552720c14ad1263105cb59cd574c5130d07ce`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 10.8 MB (10837176 bytes)  
+	-	`sha256:aec725475e2baa52e3abe7908eb2345d9b57b63aec8431cbbd0eddc8077f0719`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389407 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e0fd341cbfdbe3cce6db999e50ad6139b31a5d19459567e113085742d78b9179`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 362.1 KB (362131 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52bf801e14fce2f2282f88ab45244074311b33cc118626d38416a6901912e989`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:8132d372093770f38136398e9337e960eb04a1015c5abd3259fd7a9a49e271fe`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:88aba5047346386ba0e4189dcd01bf0ab73d103391a3a82542e627c41d76cfeb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 369.1 KB (369101 bytes)  
+	-	`sha256:65578637af8c69c4d224c71e09bf11d08ca4aca465fa5fba6b29830a480f170c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 10.8 MB (10835798 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bc97e154629e64a95990f210a4d1744784a8920f0de8982a665652d697e4973`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 386.8 KB (386838 bytes)  
+	-	`sha256:8f7d15e69e9e4cbdbe92f0d3e249bdb48d17377e6afd0f37fe38d33df4bcf8c3`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 360.1 KB (360064 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b25014e308c1e34db64860bb2eefb5678d86174938470f44e036b991f96f482`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 1.3 KB (1260 bytes)  
+	-	`sha256:7843506034f37028eb1099d43e16a2ea2955a32e1f0c9a3606a2a445b8afe8e1`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a7d5c91e8e2f5515dda154e333af7d87f6c38273dddd2757cdd2d6630759d73`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 366.7 KB (366703 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e58c5baa29c480c2ea6a0439a3886b9e2089458de50eb56dc4501d0410d6ff75`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 385.2 KB (385249 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:635dad955cd49344f1f9be1df236117dceb7272e720f72f6bc889236f066cf8d`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.3.7`
 
 ```console
-$ docker pull haxe@sha256:daf2ce56e1639ee84acaae5d0b4d726395032f49883c86bf345dc4351e97c4a3
+$ docker pull haxe@sha256:bba68cba459a4ae28eb3cdf750d6a3af6236e3aaa2c8d66e8c2e5bb3e26c0bb0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8787,8 +8787,8 @@ $ docker pull haxe@sha256:daf2ce56e1639ee84acaae5d0b4d726395032f49883c86bf345dc4
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `haxe:4.3.7` - linux; amd64
 
@@ -9039,60 +9039,60 @@ $ docker pull haxe@sha256:23f64286ce11c94d9dbbe3e8837832ca52015288ae95954ddb828a
 		Size: 19.2 KB (19198 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `haxe:4.3.7` - windows version 10.0.26100.34029; amd64
+### `haxe:4.3.7` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:65013b953d06ed9e08be3360f942d9802547561f8feb5da3f3977c8f394ffa6c
+$ docker pull haxe@sha256:bee9dbf95503fbe6fbc399af1f6a864e84350316d06428f3e18f0b5dc392df9d
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447565265 bytes)**  
+-	Total Size: **2.4 GB (2447852293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03725631a8df526446de0ffe6a3a828e67d23801764a7743824220d62b9c8d7e`
+-	Image ID: `sha256:4aaf746cf2ca693ff4e6f87373c3661bb2bf11d0cc7b93920722b64ad74bec27`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:08 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:09 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:10 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:43:31 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:37 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:43:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:20:34 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:46 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:52 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:53 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -9101,137 +9101,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d7eff75c7ac2340c4de0b5d1927c6ec08091cff8e0133adeaf5d828f7968a2f1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c80d49d7a1b0f3c6a6c9313f976e1b5c20d93f2c09cc30d5230b93e40899863c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9daf173b4f90e1c991b65f226a20c0f952e7359ad61759350e34a50c7d55171e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:216a49887211a5ab125a96a195eb1e920c9d4c837face88a0e9f52dc4ad2a95d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:aba459b81f9cf88ed34be8c01333364f35635d7432552fc33581257f8ff6370b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3379ff3338503a88196831ed29dd0d8cf86dfcb65bfdb59a16254ad927cfe7f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
+	-	`sha256:ed61ffe99ac4554407f95ae04e5f279ef72806c49f9a687acef22f72f6091f78`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6ebc3b57bc65c847aedc3b3337fbb37c3ea0d0c45fd96c96303fd2e28a39b8ed`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:84dc8f61d11c30dac56a42ed7ede872173e690a1e7285bd9d071e44de1f11e7a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+	-	`sha256:8daef555caf3f01a1a12af0b6eb0f1556092cfacaf380483e0747b09fb2f356a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:648a346a7478586d9d17327c0c7d1125de1d31523ee2b7298cb8f0ce5a4561ba`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4f09806aea4bf8dab22fe783eaadd535cc7d399e568b85de3f5098e509e6f5f7`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.6 KB (348601 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e42bd5b3f52992780805304a908b44ab35ffc35767687b00055da91c65d57d6f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 358.1 KB (358114 bytes)  
+	-	`sha256:8ea0eafe5050db934e128d699cfac5ecc9ea8bde3c7e0aeee4e55b74a9d9bc42`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12921581 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e343a1d8e4772aa9a4cd4ef6a520d29b6016e6c04b0726b1d5ad23edac4d65d7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 12.9 MB (12927008 bytes)  
+	-	`sha256:4d77f8915b3e0d88519310e088d988aa8c90c2a5563fb56c710e9bae6fa3f468`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.8 KB (362806 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8691d6c7e4d1deacac7b262130b46f495aed6d4d8da6fd6494e607f5b13a5c4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 364.3 KB (364257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373481928661f897831f611cd991317d18c560b9c55dc96c9f5ade3a4be1c0fd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f6e920993d71d39cadd8df2405dbe5a0480d25ab27a3ac5a567169c2ac00470`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 4.4 MB (4391398 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8781aedeecd73a84b28d09de320cd2e4e7a47d46a5b290383eeead8f162515c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:2c2094b40e3bb755a6573800377bad0bb66e2ae08e326ef5cd76a59f0ea12075`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:845cf4d1976e1d95da630ddf33a552720c14ad1263105cb59cd574c5130d07ce`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 10.8 MB (10837176 bytes)  
+	-	`sha256:aec725475e2baa52e3abe7908eb2345d9b57b63aec8431cbbd0eddc8077f0719`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389407 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e0fd341cbfdbe3cce6db999e50ad6139b31a5d19459567e113085742d78b9179`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 362.1 KB (362131 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52bf801e14fce2f2282f88ab45244074311b33cc118626d38416a6901912e989`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:8132d372093770f38136398e9337e960eb04a1015c5abd3259fd7a9a49e271fe`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:88aba5047346386ba0e4189dcd01bf0ab73d103391a3a82542e627c41d76cfeb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 369.1 KB (369101 bytes)  
+	-	`sha256:65578637af8c69c4d224c71e09bf11d08ca4aca465fa5fba6b29830a480f170c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 10.8 MB (10835798 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bc97e154629e64a95990f210a4d1744784a8920f0de8982a665652d697e4973`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 386.8 KB (386838 bytes)  
+	-	`sha256:8f7d15e69e9e4cbdbe92f0d3e249bdb48d17377e6afd0f37fe38d33df4bcf8c3`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 360.1 KB (360064 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b25014e308c1e34db64860bb2eefb5678d86174938470f44e036b991f96f482`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 1.3 KB (1260 bytes)  
+	-	`sha256:7843506034f37028eb1099d43e16a2ea2955a32e1f0c9a3606a2a445b8afe8e1`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a7d5c91e8e2f5515dda154e333af7d87f6c38273dddd2757cdd2d6630759d73`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 366.7 KB (366703 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e58c5baa29c480c2ea6a0439a3886b9e2089458de50eb56dc4501d0410d6ff75`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 385.2 KB (385249 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:635dad955cd49344f1f9be1df236117dceb7272e720f72f6bc889236f066cf8d`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.3.7` - windows version 10.0.20348.6016; amd64
+### `haxe:4.3.7` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:72b6582a17979b18535e0e7a5700d1c8e779bc8f12fadd309ff3da4fe21c9b8c
+$ docker pull haxe@sha256:f34ba0d6ae7cfa8d48172d4cae7456b9c8f57150d2c8a0fbecd4959e2714ffd1
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291194089 bytes)**  
+-	Total Size: **2.3 GB (2291274505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49b4adfcceb762f5f2a58aaa7e23ea68301a57bd4a99f3fa47e1d06d7a96e8f6`
+-	Image ID: `sha256:36f9c573eae4c2fba1f5e3f0c648e820b99d0c85242def654cc03b82b51a7e3f`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:56:37 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:39 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:40 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:56:46 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:19 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:22:06 GMT
+# Fri, 11 Dec 2026 00:58:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:12 GMT
+# Fri, 11 Dec 2026 00:58:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:13 GMT
+# Fri, 11 Dec 2026 00:58:09 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:19 GMT
+# Fri, 11 Dec 2026 00:58:14 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:26 GMT
+# Fri, 11 Dec 2026 00:58:20 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:21 GMT
 CMD ["haxe"]
 ```
 
@@ -9240,81 +9240,81 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:6bf57b23bd9917ea93fd4e778fb06e0c154d3decb0fe2557184d48dc35ce6555`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3542a6d3fc9f9566768f0f2c6791b5d7a68c0a48544d6d530058a2f20d00e126`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2fe5b8917577a172c2453238af41daaaf0da2500dc83452ac98309e14e5dc847`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10e3217adf00e0bbdea03448378b9469b96d79637420687629941973af121fce`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0e971d6056e8d282a4c3df012595f2ae6100a85194544c44d8e9455398e54eab`  
+		Last Modified: Fri, 11 Dec 2026 00:58:28 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:117e850bebe24e51dd9d58f4efbe19d9c38483574baf7f35a964db00cac15953`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 343.6 KB (343565 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:535c97381ecc3dff4a6f519131a5438ac02b9480ad66f82c19c9e0dbec533aff`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 12.9 MB (12910279 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:aadd9c555c40096512e5ec4ba24a08402cf36f39a80ec7729040faba9798a3f6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 356.4 KB (356419 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f52cc5d6bca748aee60d3b1ef3b7ada9753d331ad65bb865f9c45f8cd14366f8`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:830be96b5f77db8666aad2648c5765f5505429c1ed15038de39a743fbf09b832`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 4.4 MB (4376270 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d51417543121a4ad7db40980d073df7d3a3520ab3c413db87902e8cc5a8b1022`  
+		Last Modified: Fri, 11 Dec 2026 00:58:26 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1182e248009268cdd38b7fb63a850a6c24aedfecaa8fdcd4011ded98980af81b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:32 GMT  
+		Size: 10.8 MB (10823461 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:60ea8da32e20725879952e103fad8ec2af0a54b5aa7c522611ca8ffa5f59d603`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 352.1 KB (352065 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d45d34671444ce89b2f64df6688ae222e678daf5d0cd5642aef0e1c8dd9f956`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:f83d91941fe327b4881214ca60716f703234eee3732a2adab29a6c31cc1bda14`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 361.2 KB (361197 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:89c9e7729d4457ae16eae3ca7fd4b6cb51fedf0e3277c140aa5b13c7a2f03b68`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 375.2 KB (375219 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4185c915d151f8e19a07441a25cff79c1184ba9d6b4a8d8b839a4f20f31931f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b2bd51932ae4191c996f661377f5924709016a3ec8755e352daeb68a8f3eaf9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:34 GMT  
-		Size: 4.4 MB (4375435 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5c4624093dcceeb5070dcd528e1682a439b12478d0e016c0aee2c407b5c9742`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:877f174809d5f57be5f91b2eef057f14d7bf3463d984d94ea407b73a76a93739`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 10.8 MB (10832894 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e0ff2d8bfc77151a39097e2558bfee676a61987800349f6f2366bae719a995c`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 351.5 KB (351463 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab7a2fae65d4d326b524b488a1b3f0c12b032dc85a3fad4605a4c6d49b2fab03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1331 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b0649b3b395d4d17672e8af9b4083666dca1e3944021f65f16203b61b95f45f3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 360.4 KB (360410 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e50f8d0a40ff4299a04eecee9f05001fc48f70b0edf8d2878fd9f3f11c8a6e3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 374.2 KB (374188 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c10f22becfc1ad6daabddec9e42e21be23013b3dcda2216f0975ccfb845e68b`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:fc63794dc8665caafc000350164915f7b7b92317fad5c10d46acc146269c51f1`  
+		Last Modified: Fri, 11 Dec 2026 00:58:24 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.3.7-alpine`
@@ -10583,68 +10583,68 @@ $ docker pull haxe@sha256:23f64286ce11c94d9dbbe3e8837832ca52015288ae95954ddb828a
 ## `haxe:4.3.7-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:6a55e3ded7bb08d13d9ee70513b57c51b759ed2b319c9bc16b33a62f6ce9c812
+$ docker pull haxe@sha256:15df0f8f1267f32d0dfde67c2b55143996f4b79121588abbca8e5265374b4487
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.3.7-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:4.3.7-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:65013b953d06ed9e08be3360f942d9802547561f8feb5da3f3977c8f394ffa6c
+$ docker pull haxe@sha256:bee9dbf95503fbe6fbc399af1f6a864e84350316d06428f3e18f0b5dc392df9d
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447565265 bytes)**  
+-	Total Size: **2.4 GB (2447852293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03725631a8df526446de0ffe6a3a828e67d23801764a7743824220d62b9c8d7e`
+-	Image ID: `sha256:4aaf746cf2ca693ff4e6f87373c3661bb2bf11d0cc7b93920722b64ad74bec27`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:08 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:09 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:10 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:43:31 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:37 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:43:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:20:34 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:46 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:52 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:53 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -10653,137 +10653,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d7eff75c7ac2340c4de0b5d1927c6ec08091cff8e0133adeaf5d828f7968a2f1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c80d49d7a1b0f3c6a6c9313f976e1b5c20d93f2c09cc30d5230b93e40899863c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9daf173b4f90e1c991b65f226a20c0f952e7359ad61759350e34a50c7d55171e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:216a49887211a5ab125a96a195eb1e920c9d4c837face88a0e9f52dc4ad2a95d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:aba459b81f9cf88ed34be8c01333364f35635d7432552fc33581257f8ff6370b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3379ff3338503a88196831ed29dd0d8cf86dfcb65bfdb59a16254ad927cfe7f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
+	-	`sha256:ed61ffe99ac4554407f95ae04e5f279ef72806c49f9a687acef22f72f6091f78`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6ebc3b57bc65c847aedc3b3337fbb37c3ea0d0c45fd96c96303fd2e28a39b8ed`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:84dc8f61d11c30dac56a42ed7ede872173e690a1e7285bd9d071e44de1f11e7a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+	-	`sha256:8daef555caf3f01a1a12af0b6eb0f1556092cfacaf380483e0747b09fb2f356a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:648a346a7478586d9d17327c0c7d1125de1d31523ee2b7298cb8f0ce5a4561ba`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4f09806aea4bf8dab22fe783eaadd535cc7d399e568b85de3f5098e509e6f5f7`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.6 KB (348601 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e42bd5b3f52992780805304a908b44ab35ffc35767687b00055da91c65d57d6f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 358.1 KB (358114 bytes)  
+	-	`sha256:8ea0eafe5050db934e128d699cfac5ecc9ea8bde3c7e0aeee4e55b74a9d9bc42`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12921581 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e343a1d8e4772aa9a4cd4ef6a520d29b6016e6c04b0726b1d5ad23edac4d65d7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 12.9 MB (12927008 bytes)  
+	-	`sha256:4d77f8915b3e0d88519310e088d988aa8c90c2a5563fb56c710e9bae6fa3f468`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.8 KB (362806 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8691d6c7e4d1deacac7b262130b46f495aed6d4d8da6fd6494e607f5b13a5c4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 364.3 KB (364257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373481928661f897831f611cd991317d18c560b9c55dc96c9f5ade3a4be1c0fd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f6e920993d71d39cadd8df2405dbe5a0480d25ab27a3ac5a567169c2ac00470`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 4.4 MB (4391398 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8781aedeecd73a84b28d09de320cd2e4e7a47d46a5b290383eeead8f162515c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:2c2094b40e3bb755a6573800377bad0bb66e2ae08e326ef5cd76a59f0ea12075`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:845cf4d1976e1d95da630ddf33a552720c14ad1263105cb59cd574c5130d07ce`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 10.8 MB (10837176 bytes)  
+	-	`sha256:aec725475e2baa52e3abe7908eb2345d9b57b63aec8431cbbd0eddc8077f0719`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389407 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e0fd341cbfdbe3cce6db999e50ad6139b31a5d19459567e113085742d78b9179`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 362.1 KB (362131 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52bf801e14fce2f2282f88ab45244074311b33cc118626d38416a6901912e989`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:8132d372093770f38136398e9337e960eb04a1015c5abd3259fd7a9a49e271fe`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:88aba5047346386ba0e4189dcd01bf0ab73d103391a3a82542e627c41d76cfeb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 369.1 KB (369101 bytes)  
+	-	`sha256:65578637af8c69c4d224c71e09bf11d08ca4aca465fa5fba6b29830a480f170c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 10.8 MB (10835798 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bc97e154629e64a95990f210a4d1744784a8920f0de8982a665652d697e4973`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 386.8 KB (386838 bytes)  
+	-	`sha256:8f7d15e69e9e4cbdbe92f0d3e249bdb48d17377e6afd0f37fe38d33df4bcf8c3`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 360.1 KB (360064 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b25014e308c1e34db64860bb2eefb5678d86174938470f44e036b991f96f482`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 1.3 KB (1260 bytes)  
+	-	`sha256:7843506034f37028eb1099d43e16a2ea2955a32e1f0c9a3606a2a445b8afe8e1`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a7d5c91e8e2f5515dda154e333af7d87f6c38273dddd2757cdd2d6630759d73`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 366.7 KB (366703 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e58c5baa29c480c2ea6a0439a3886b9e2089458de50eb56dc4501d0410d6ff75`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 385.2 KB (385249 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:635dad955cd49344f1f9be1df236117dceb7272e720f72f6bc889236f066cf8d`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:4.3.7-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:4.3.7-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:72b6582a17979b18535e0e7a5700d1c8e779bc8f12fadd309ff3da4fe21c9b8c
+$ docker pull haxe@sha256:f34ba0d6ae7cfa8d48172d4cae7456b9c8f57150d2c8a0fbecd4959e2714ffd1
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291194089 bytes)**  
+-	Total Size: **2.3 GB (2291274505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49b4adfcceb762f5f2a58aaa7e23ea68301a57bd4a99f3fa47e1d06d7a96e8f6`
+-	Image ID: `sha256:36f9c573eae4c2fba1f5e3f0c648e820b99d0c85242def654cc03b82b51a7e3f`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:56:37 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:39 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:40 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:56:46 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:19 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:22:06 GMT
+# Fri, 11 Dec 2026 00:58:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:12 GMT
+# Fri, 11 Dec 2026 00:58:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:13 GMT
+# Fri, 11 Dec 2026 00:58:09 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:19 GMT
+# Fri, 11 Dec 2026 00:58:14 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:26 GMT
+# Fri, 11 Dec 2026 00:58:20 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:21 GMT
 CMD ["haxe"]
 ```
 
@@ -10792,147 +10792,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:6bf57b23bd9917ea93fd4e778fb06e0c154d3decb0fe2557184d48dc35ce6555`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3542a6d3fc9f9566768f0f2c6791b5d7a68c0a48544d6d530058a2f20d00e126`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2fe5b8917577a172c2453238af41daaaf0da2500dc83452ac98309e14e5dc847`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10e3217adf00e0bbdea03448378b9469b96d79637420687629941973af121fce`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0e971d6056e8d282a4c3df012595f2ae6100a85194544c44d8e9455398e54eab`  
+		Last Modified: Fri, 11 Dec 2026 00:58:28 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:117e850bebe24e51dd9d58f4efbe19d9c38483574baf7f35a964db00cac15953`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 343.6 KB (343565 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:535c97381ecc3dff4a6f519131a5438ac02b9480ad66f82c19c9e0dbec533aff`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 12.9 MB (12910279 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:aadd9c555c40096512e5ec4ba24a08402cf36f39a80ec7729040faba9798a3f6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 356.4 KB (356419 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f52cc5d6bca748aee60d3b1ef3b7ada9753d331ad65bb865f9c45f8cd14366f8`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:830be96b5f77db8666aad2648c5765f5505429c1ed15038de39a743fbf09b832`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 4.4 MB (4376270 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d51417543121a4ad7db40980d073df7d3a3520ab3c413db87902e8cc5a8b1022`  
+		Last Modified: Fri, 11 Dec 2026 00:58:26 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1182e248009268cdd38b7fb63a850a6c24aedfecaa8fdcd4011ded98980af81b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:32 GMT  
+		Size: 10.8 MB (10823461 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:60ea8da32e20725879952e103fad8ec2af0a54b5aa7c522611ca8ffa5f59d603`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 352.1 KB (352065 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d45d34671444ce89b2f64df6688ae222e678daf5d0cd5642aef0e1c8dd9f956`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:f83d91941fe327b4881214ca60716f703234eee3732a2adab29a6c31cc1bda14`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 361.2 KB (361197 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:89c9e7729d4457ae16eae3ca7fd4b6cb51fedf0e3277c140aa5b13c7a2f03b68`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 375.2 KB (375219 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4185c915d151f8e19a07441a25cff79c1184ba9d6b4a8d8b839a4f20f31931f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b2bd51932ae4191c996f661377f5924709016a3ec8755e352daeb68a8f3eaf9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:34 GMT  
-		Size: 4.4 MB (4375435 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5c4624093dcceeb5070dcd528e1682a439b12478d0e016c0aee2c407b5c9742`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:877f174809d5f57be5f91b2eef057f14d7bf3463d984d94ea407b73a76a93739`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 10.8 MB (10832894 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e0ff2d8bfc77151a39097e2558bfee676a61987800349f6f2366bae719a995c`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 351.5 KB (351463 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab7a2fae65d4d326b524b488a1b3f0c12b032dc85a3fad4605a4c6d49b2fab03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1331 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b0649b3b395d4d17672e8af9b4083666dca1e3944021f65f16203b61b95f45f3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 360.4 KB (360410 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e50f8d0a40ff4299a04eecee9f05001fc48f70b0edf8d2878fd9f3f11c8a6e3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 374.2 KB (374188 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c10f22becfc1ad6daabddec9e42e21be23013b3dcda2216f0975ccfb845e68b`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:fc63794dc8665caafc000350164915f7b7b92317fad5c10d46acc146269c51f1`  
+		Last Modified: Fri, 11 Dec 2026 00:58:24 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.3.7-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:31ce219d7c4569df4b60f37f5a3375dffd18048cfa17c5e70b83538986416b48
+$ docker pull haxe@sha256:5d0aea9f077cdbedc00ce85470d566a4b170bfec63e4959fd781e591d21b7233
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:4.3.7-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:4.3.7-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:72b6582a17979b18535e0e7a5700d1c8e779bc8f12fadd309ff3da4fe21c9b8c
+$ docker pull haxe@sha256:f34ba0d6ae7cfa8d48172d4cae7456b9c8f57150d2c8a0fbecd4959e2714ffd1
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291194089 bytes)**  
+-	Total Size: **2.3 GB (2291274505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49b4adfcceb762f5f2a58aaa7e23ea68301a57bd4a99f3fa47e1d06d7a96e8f6`
+-	Image ID: `sha256:36f9c573eae4c2fba1f5e3f0c648e820b99d0c85242def654cc03b82b51a7e3f`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:56:37 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:39 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:40 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:56:46 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:19 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:22:06 GMT
+# Fri, 11 Dec 2026 00:58:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:12 GMT
+# Fri, 11 Dec 2026 00:58:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:13 GMT
+# Fri, 11 Dec 2026 00:58:09 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:19 GMT
+# Fri, 11 Dec 2026 00:58:14 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:26 GMT
+# Fri, 11 Dec 2026 00:58:20 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:21 GMT
 CMD ["haxe"]
 ```
 
@@ -10941,147 +10941,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:6bf57b23bd9917ea93fd4e778fb06e0c154d3decb0fe2557184d48dc35ce6555`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3542a6d3fc9f9566768f0f2c6791b5d7a68c0a48544d6d530058a2f20d00e126`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2fe5b8917577a172c2453238af41daaaf0da2500dc83452ac98309e14e5dc847`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10e3217adf00e0bbdea03448378b9469b96d79637420687629941973af121fce`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0e971d6056e8d282a4c3df012595f2ae6100a85194544c44d8e9455398e54eab`  
+		Last Modified: Fri, 11 Dec 2026 00:58:28 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:117e850bebe24e51dd9d58f4efbe19d9c38483574baf7f35a964db00cac15953`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 343.6 KB (343565 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:535c97381ecc3dff4a6f519131a5438ac02b9480ad66f82c19c9e0dbec533aff`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 12.9 MB (12910279 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:aadd9c555c40096512e5ec4ba24a08402cf36f39a80ec7729040faba9798a3f6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 356.4 KB (356419 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f52cc5d6bca748aee60d3b1ef3b7ada9753d331ad65bb865f9c45f8cd14366f8`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:830be96b5f77db8666aad2648c5765f5505429c1ed15038de39a743fbf09b832`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 4.4 MB (4376270 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d51417543121a4ad7db40980d073df7d3a3520ab3c413db87902e8cc5a8b1022`  
+		Last Modified: Fri, 11 Dec 2026 00:58:26 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1182e248009268cdd38b7fb63a850a6c24aedfecaa8fdcd4011ded98980af81b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:32 GMT  
+		Size: 10.8 MB (10823461 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:60ea8da32e20725879952e103fad8ec2af0a54b5aa7c522611ca8ffa5f59d603`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 352.1 KB (352065 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d45d34671444ce89b2f64df6688ae222e678daf5d0cd5642aef0e1c8dd9f956`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:f83d91941fe327b4881214ca60716f703234eee3732a2adab29a6c31cc1bda14`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 361.2 KB (361197 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:89c9e7729d4457ae16eae3ca7fd4b6cb51fedf0e3277c140aa5b13c7a2f03b68`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 375.2 KB (375219 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4185c915d151f8e19a07441a25cff79c1184ba9d6b4a8d8b839a4f20f31931f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b2bd51932ae4191c996f661377f5924709016a3ec8755e352daeb68a8f3eaf9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:34 GMT  
-		Size: 4.4 MB (4375435 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5c4624093dcceeb5070dcd528e1682a439b12478d0e016c0aee2c407b5c9742`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:877f174809d5f57be5f91b2eef057f14d7bf3463d984d94ea407b73a76a93739`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 10.8 MB (10832894 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e0ff2d8bfc77151a39097e2558bfee676a61987800349f6f2366bae719a995c`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 351.5 KB (351463 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab7a2fae65d4d326b524b488a1b3f0c12b032dc85a3fad4605a4c6d49b2fab03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1331 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b0649b3b395d4d17672e8af9b4083666dca1e3944021f65f16203b61b95f45f3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 360.4 KB (360410 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e50f8d0a40ff4299a04eecee9f05001fc48f70b0edf8d2878fd9f3f11c8a6e3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 374.2 KB (374188 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c10f22becfc1ad6daabddec9e42e21be23013b3dcda2216f0975ccfb845e68b`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:fc63794dc8665caafc000350164915f7b7b92317fad5c10d46acc146269c51f1`  
+		Last Modified: Fri, 11 Dec 2026 00:58:24 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:4.3.7-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:2313ae198880e122338eccaa56332fe5c99cd6be15e9c43eb7880bc4dd88bbe2
+$ docker pull haxe@sha256:c087e9796052b0d237cf49d2ff7ccc0b3f60b28375f54e5480044a0a96cb020e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:4.3.7-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:4.3.7-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:65013b953d06ed9e08be3360f942d9802547561f8feb5da3f3977c8f394ffa6c
+$ docker pull haxe@sha256:bee9dbf95503fbe6fbc399af1f6a864e84350316d06428f3e18f0b5dc392df9d
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447565265 bytes)**  
+-	Total Size: **2.4 GB (2447852293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03725631a8df526446de0ffe6a3a828e67d23801764a7743824220d62b9c8d7e`
+-	Image ID: `sha256:4aaf746cf2ca693ff4e6f87373c3661bb2bf11d0cc7b93920722b64ad74bec27`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:08 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:09 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:10 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:43:31 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:37 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:43:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:20:34 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:46 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:52 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:53 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -11090,87 +11090,87 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d7eff75c7ac2340c4de0b5d1927c6ec08091cff8e0133adeaf5d828f7968a2f1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c80d49d7a1b0f3c6a6c9313f976e1b5c20d93f2c09cc30d5230b93e40899863c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9daf173b4f90e1c991b65f226a20c0f952e7359ad61759350e34a50c7d55171e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:216a49887211a5ab125a96a195eb1e920c9d4c837face88a0e9f52dc4ad2a95d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:aba459b81f9cf88ed34be8c01333364f35635d7432552fc33581257f8ff6370b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3379ff3338503a88196831ed29dd0d8cf86dfcb65bfdb59a16254ad927cfe7f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
+	-	`sha256:ed61ffe99ac4554407f95ae04e5f279ef72806c49f9a687acef22f72f6091f78`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6ebc3b57bc65c847aedc3b3337fbb37c3ea0d0c45fd96c96303fd2e28a39b8ed`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:84dc8f61d11c30dac56a42ed7ede872173e690a1e7285bd9d071e44de1f11e7a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+	-	`sha256:8daef555caf3f01a1a12af0b6eb0f1556092cfacaf380483e0747b09fb2f356a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:648a346a7478586d9d17327c0c7d1125de1d31523ee2b7298cb8f0ce5a4561ba`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4f09806aea4bf8dab22fe783eaadd535cc7d399e568b85de3f5098e509e6f5f7`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.6 KB (348601 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e42bd5b3f52992780805304a908b44ab35ffc35767687b00055da91c65d57d6f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 358.1 KB (358114 bytes)  
+	-	`sha256:8ea0eafe5050db934e128d699cfac5ecc9ea8bde3c7e0aeee4e55b74a9d9bc42`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12921581 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e343a1d8e4772aa9a4cd4ef6a520d29b6016e6c04b0726b1d5ad23edac4d65d7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 12.9 MB (12927008 bytes)  
+	-	`sha256:4d77f8915b3e0d88519310e088d988aa8c90c2a5563fb56c710e9bae6fa3f468`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.8 KB (362806 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8691d6c7e4d1deacac7b262130b46f495aed6d4d8da6fd6494e607f5b13a5c4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 364.3 KB (364257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373481928661f897831f611cd991317d18c560b9c55dc96c9f5ade3a4be1c0fd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f6e920993d71d39cadd8df2405dbe5a0480d25ab27a3ac5a567169c2ac00470`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 4.4 MB (4391398 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8781aedeecd73a84b28d09de320cd2e4e7a47d46a5b290383eeead8f162515c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:2c2094b40e3bb755a6573800377bad0bb66e2ae08e326ef5cd76a59f0ea12075`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:845cf4d1976e1d95da630ddf33a552720c14ad1263105cb59cd574c5130d07ce`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 10.8 MB (10837176 bytes)  
+	-	`sha256:aec725475e2baa52e3abe7908eb2345d9b57b63aec8431cbbd0eddc8077f0719`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389407 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e0fd341cbfdbe3cce6db999e50ad6139b31a5d19459567e113085742d78b9179`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 362.1 KB (362131 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52bf801e14fce2f2282f88ab45244074311b33cc118626d38416a6901912e989`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:8132d372093770f38136398e9337e960eb04a1015c5abd3259fd7a9a49e271fe`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:88aba5047346386ba0e4189dcd01bf0ab73d103391a3a82542e627c41d76cfeb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 369.1 KB (369101 bytes)  
+	-	`sha256:65578637af8c69c4d224c71e09bf11d08ca4aca465fa5fba6b29830a480f170c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 10.8 MB (10835798 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bc97e154629e64a95990f210a4d1744784a8920f0de8982a665652d697e4973`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 386.8 KB (386838 bytes)  
+	-	`sha256:8f7d15e69e9e4cbdbe92f0d3e249bdb48d17377e6afd0f37fe38d33df4bcf8c3`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 360.1 KB (360064 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b25014e308c1e34db64860bb2eefb5678d86174938470f44e036b991f96f482`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 1.3 KB (1260 bytes)  
+	-	`sha256:7843506034f37028eb1099d43e16a2ea2955a32e1f0c9a3606a2a445b8afe8e1`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a7d5c91e8e2f5515dda154e333af7d87f6c38273dddd2757cdd2d6630759d73`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 366.7 KB (366703 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e58c5baa29c480c2ea6a0439a3886b9e2089458de50eb56dc4501d0410d6ff75`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 385.2 KB (385249 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:635dad955cd49344f1f9be1df236117dceb7272e720f72f6bc889236f066cf8d`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0`
 
 ```console
-$ docker pull haxe@sha256:cb2e56ca7ae11df8bebad49362082fdd3c3622c7fab1c4b62e647c4ff408bd1d
+$ docker pull haxe@sha256:8d2e6df10ac1501e072c22ebd6d726773f7c98af6b20c2ea671fbd85355f64af
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11181,8 +11181,8 @@ $ docker pull haxe@sha256:cb2e56ca7ae11df8bebad49362082fdd3c3622c7fab1c4b62e647c
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `haxe:5.0` - linux; amd64
 
@@ -11433,60 +11433,60 @@ $ docker pull haxe@sha256:66cbda7f53e89ad0e243d8ce0876e54decc228e619847acd69c6e9
 		Size: 19.4 KB (19401 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `haxe:5.0` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -11495,137 +11495,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:5.0` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -11634,81 +11634,81 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0-alpine`
@@ -12977,68 +12977,68 @@ $ docker pull haxe@sha256:66cbda7f53e89ad0e243d8ce0876e54decc228e619847acd69c6e9
 ## `haxe:5.0-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:c619c4c46f8b257820486228aa86b87afe450b3ef99ff427679ac5515e3d54b5
+$ docker pull haxe@sha256:c10ddf9f5b72b97df808854552f59d16a982bbf4ddfa4efd0c9c6b15b19d9e32
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:5.0-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -13047,137 +13047,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:5.0-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -13186,147 +13186,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:97f832d3ce1dd201c78ecc3425dcd5477496b427d19842f5fa8a2ed886762d03
+$ docker pull haxe@sha256:69c95a6ceaab00db11042468c66357e78b3d926d0b27969748ade528e290f1d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:5.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -13335,147 +13335,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:6d968ac5f782edf53255a3ee66612e51bdbaac1e8464269bbc7c81dab6e7b11e
+$ docker pull haxe@sha256:d9dc08f17757bf04797701ffab148cc68a65db047f0780d108de5ca3b863664d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:5.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -13484,87 +13484,87 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0.0`
 
 ```console
-$ docker pull haxe@sha256:cb2e56ca7ae11df8bebad49362082fdd3c3622c7fab1c4b62e647c4ff408bd1d
+$ docker pull haxe@sha256:8d2e6df10ac1501e072c22ebd6d726773f7c98af6b20c2ea671fbd85355f64af
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13575,8 +13575,8 @@ $ docker pull haxe@sha256:cb2e56ca7ae11df8bebad49362082fdd3c3622c7fab1c4b62e647c
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `haxe:5.0.0` - linux; amd64
 
@@ -13827,60 +13827,60 @@ $ docker pull haxe@sha256:66cbda7f53e89ad0e243d8ce0876e54decc228e619847acd69c6e9
 		Size: 19.4 KB (19401 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `haxe:5.0.0` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0.0` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -13889,137 +13889,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:5.0.0` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0.0` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -14028,81 +14028,81 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0.0-alpine`
@@ -15107,7 +15107,7 @@ $ docker pull haxe@sha256:3c6cfdd6ddc23fbc058c0eb10d68389a533ce53b1266a64353f5d2
 ## `haxe:5.0.0-preview.1`
 
 ```console
-$ docker pull haxe@sha256:cb2e56ca7ae11df8bebad49362082fdd3c3622c7fab1c4b62e647c4ff408bd1d
+$ docker pull haxe@sha256:8d2e6df10ac1501e072c22ebd6d726773f7c98af6b20c2ea671fbd85355f64af
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15118,8 +15118,8 @@ $ docker pull haxe@sha256:cb2e56ca7ae11df8bebad49362082fdd3c3622c7fab1c4b62e647c
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `haxe:5.0.0-preview.1` - linux; amd64
 
@@ -15370,60 +15370,60 @@ $ docker pull haxe@sha256:66cbda7f53e89ad0e243d8ce0876e54decc228e619847acd69c6e9
 		Size: 19.4 KB (19401 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `haxe:5.0.0-preview.1` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0.0-preview.1` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -15432,137 +15432,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:5.0.0-preview.1` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0.0-preview.1` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -15571,81 +15571,81 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0.0-preview.1-alpine`
@@ -16914,68 +16914,68 @@ $ docker pull haxe@sha256:66cbda7f53e89ad0e243d8ce0876e54decc228e619847acd69c6e9
 ## `haxe:5.0.0-preview.1-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:c619c4c46f8b257820486228aa86b87afe450b3ef99ff427679ac5515e3d54b5
+$ docker pull haxe@sha256:c10ddf9f5b72b97df808854552f59d16a982bbf4ddfa4efd0c9c6b15b19d9e32
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:5.0.0-preview.1-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0.0-preview.1-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -16984,137 +16984,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:5.0.0-preview.1-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0.0-preview.1-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -17123,147 +17123,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0.0-preview.1-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:97f832d3ce1dd201c78ecc3425dcd5477496b427d19842f5fa8a2ed886762d03
+$ docker pull haxe@sha256:69c95a6ceaab00db11042468c66357e78b3d926d0b27969748ade528e290f1d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:5.0.0-preview.1-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0.0-preview.1-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -17272,147 +17272,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0.0-preview.1-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:6d968ac5f782edf53255a3ee66612e51bdbaac1e8464269bbc7c81dab6e7b11e
+$ docker pull haxe@sha256:d9dc08f17757bf04797701ffab148cc68a65db047f0780d108de5ca3b863664d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:5.0.0-preview.1-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0.0-preview.1-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -17421,81 +17421,81 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0.0-trixie`
@@ -17765,68 +17765,68 @@ $ docker pull haxe@sha256:66cbda7f53e89ad0e243d8ce0876e54decc228e619847acd69c6e9
 ## `haxe:5.0.0-windowsservercore`
 
 ```console
-$ docker pull haxe@sha256:c619c4c46f8b257820486228aa86b87afe450b3ef99ff427679ac5515e3d54b5
+$ docker pull haxe@sha256:c10ddf9f5b72b97df808854552f59d16a982bbf4ddfa4efd0c9c6b15b19d9e32
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:5.0.0-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0.0-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -17835,137 +17835,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:5.0.0-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0.0-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -17974,147 +17974,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0.0-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull haxe@sha256:97f832d3ce1dd201c78ecc3425dcd5477496b427d19842f5fa8a2ed886762d03
+$ docker pull haxe@sha256:69c95a6ceaab00db11042468c66357e78b3d926d0b27969748ade528e290f1d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `haxe:5.0.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `haxe:5.0.0-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:7d43caff94986407e674ddd4562957191ece4efb9d7d65901e5a115dfca5b949
+$ docker pull haxe@sha256:065a07c6bcb77329d7df8ecd13329529f4bc681223caf60ee617a363b2826d2e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291344793 bytes)**  
+-	Total Size: **2.3 GB (2291441784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0ffb608f6151deeb97f24e0fda9aef5b92a8247246e5486f458f550bdaed62a`
+-	Image ID: `sha256:8ef4cc861f42f98cbdeffef6cbae143f8275278bafa61f76a9a99cd301e9aece`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:42 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:43 GMT
+# Fri, 11 Dec 2026 00:57:00 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:01 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:51 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:26 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:14 GMT
+# Fri, 11 Dec 2026 00:57:31 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:42 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:57:43 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:22:15 GMT
+# Fri, 11 Dec 2026 00:58:26 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:31 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:21 GMT
+# Fri, 11 Dec 2026 00:58:33 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:38 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:45 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:34 GMT
+# Fri, 11 Dec 2026 00:58:46 GMT
 CMD ["haxe"]
 ```
 
@@ -18123,147 +18123,147 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:24c6f61a33c072677f33e6ffbbcca2b3e7ba203ed905a4584595810992ebf884`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:bf25cdaa93873e053757a3a286c59dbe6bb324c0e41eaac7ea858aec069f11d2`  
+		Last Modified: Fri, 11 Dec 2026 00:58:56 GMT  
+		Size: 1.3 KB (1298 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:299e59437c46b5632e101b999ab958b1e8898e8cf38783213e897be265d75fad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:afdc225f4260cd579b426ec86b281ab298137fbc567c45f9c1a11c1f695cc565`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1316 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9028c5deb7d496691cb589e558ca0f41367f51186316c53e0963a798855e5e3f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1325 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:075e20b61324dd7ade6f905447980eb9139745b7e98e507b8c83b84868704c16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:44 GMT  
-		Size: 1.3 KB (1289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9ebafd12acbe0030d678b294982f1406b4fe380e4dc8b1fd6375034e27e5bb6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 1.3 KB (1295 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:890060e887d271cea70628e871e392d1ba491934fd3017cfd170baa056197dc4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f16a703d9fbc31f81adbacb96b7850e70ce678ad72bacf6a5662858597a24ca6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 344.0 KB (343962 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:234f3f98b1c4b86bc4491f2b9a6b4ba53f0f5f1e270e87b0aa0fceb43453d27f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:43 GMT  
-		Size: 12.9 MB (12910106 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68395ff1a8240f63172b5bcbc8af4fad5fb0da04534fef2a307882eda75b5d93`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 356.7 KB (356709 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:cf62554b3d03e8d8b49ddf92b29eb465adce3e42f3a1a023e613839b1b816674`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1322 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4b3ae7dd50de26f4951491f3b59db30ca72163dd9dd936f7ec22a81e7759e68`  
-		Last Modified: Tue, 08 Dec 2026 22:22:41 GMT  
-		Size: 4.4 MB (4375999 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c33699289d4df679cd820b055319f71f3a62e0b53a112649a1496ca5b6900e22`  
-		Last Modified: Tue, 08 Dec 2026 22:22:40 GMT  
-		Size: 1.3 KB (1285 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5ff3535a46546a06b109af3c4005612be497579758f37e3b4f01a2bd53fad301`  
-		Last Modified: Tue, 08 Dec 2026 22:22:42 GMT  
-		Size: 11.0 MB (10977211 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:663f83d42e0f473284e07fbf9ba48e1d0dbbbf32884f8918f337950c8ef0d7d4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 352.4 KB (352374 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c9b43f0b756feb3b224f7ac7f1f9073e143c80e21dc62ded4b5468f8c60e5208`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
+	-	`sha256:c25430145cfc69d2630b7beca091c4100d144deffa0b0cf31ba2bcca02b4808a`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
 		Size: 1.3 KB (1294 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b4e43aded7cde8e69b32ee2d92ba20b548c91ce0a01a7c1d86829c03b563afad`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 361.6 KB (361620 bytes)  
+	-	`sha256:49656488ce20eaf9025b4e42dccff10544738ddf3800b08432aa7449054dabb3`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:db97fe9de4d784fc756086d93d28e61895f8059afce80e8c9cde0074a79021b6`  
-		Last Modified: Tue, 08 Dec 2026 22:22:39 GMT  
-		Size: 375.7 KB (375684 bytes)  
+	-	`sha256:e48945a77606aaedd69a4a4e12723890bf31939ad2d45b14e62c2a510702941b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e9f9dc868b56c0459961ab0926efa8e2696665bfabc9381638d0dd914506dcb8`  
-		Last Modified: Tue, 08 Dec 2026 22:22:38 GMT  
+	-	`sha256:9e98bb4a17c1cd23718d3c1a5fca9429cb8a9311fb706627875830cfc119f25f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10f96d688729914a545df113ef6ab52f377fd83f03d6ac36e1bb616708df530f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:54 GMT  
+		Size: 348.4 KB (348409 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:431958a25426e1fe61194d8a250583e94a54b064aeff5ac177a94eacb16100e6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:55 GMT  
+		Size: 12.9 MB (12911973 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:83cddc48db26f38d6b1b85179c9315625b7a0cd409762701563251dac8da9d54`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 356.5 KB (356519 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6899b253cd0b3d348d6ddf425c0f616e29526263e1d40879e3754aaf461e696f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1294 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f7b4aa67af9334591a7b98c49446e2a341a27fd6934d153430e1d7cbb960b4f5`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 4.4 MB (4376041 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:ac212e377483f26ffa230a760b0e36eb0595a5e471ad1f83210050b548856547`  
+		Last Modified: Fri, 11 Dec 2026 00:58:52 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:28894bc8e66f05f4c7c8a1f1786b5364725af67064a465d46e9abff8c7c5531d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:53 GMT  
+		Size: 11.0 MB (10984317 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:731822bd314725ca982c21b0fb2f985fe7f2fd4ed9f3476af0fb706c63bf430f`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 352.3 KB (352284 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:45de930a1f1e2a8660e1627704143a1520b2ecb43c7bb28751ebf20384c35368`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
 		Size: 1.3 KB (1296 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:811b8dc0b773f46f9ce080b3df91837bdcc3a0d0d7dbf4d1c11959a907eafc9d`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 361.4 KB (361387 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:11767a42d1c4007467c434ad5415aaf9b357544fce7c50f8f72dbc9e800b3def`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 374.9 KB (374906 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:fc13662ff32371735d1c37c334df5047064e0387c3c6610f7b7170a2a97a6896`  
+		Last Modified: Fri, 11 Dec 2026 00:58:50 GMT  
+		Size: 1.3 KB (1300 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:5.0.0-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull haxe@sha256:6d968ac5f782edf53255a3ee66612e51bdbaac1e8464269bbc7c81dab6e7b11e
+$ docker pull haxe@sha256:d9dc08f17757bf04797701ffab148cc68a65db047f0780d108de5ca3b863664d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `haxe:5.0.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `haxe:5.0.0-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:723da7819b1089bbdcbe441995523f5dea81304d5c05c7f61e3812b050467fe1
+$ docker pull haxe@sha256:c27548dd61c33ffb7e2a6996739ce44114a6b10c8b472fa5bcd501924acc84fa
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447702242 bytes)**  
+-	Total Size: **2.4 GB (2448012362 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d80e4ab8f4c9899f9be0a852ea3be654c7a5a6e41c8e090ae59c6c0e46554b`
+-	Image ID: `sha256:179582f3773fe734049104f2424bf18971f903982916b9d39afc0b6676e773f1`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:12 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:13 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:14 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:15 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:09 GMT
+# Fri, 11 Dec 2026 00:43:16 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:21 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:29 GMT
+# Fri, 11 Dec 2026 00:43:35 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:34 GMT
+# Fri, 11 Dec 2026 00:43:40 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:35 GMT
+# Fri, 11 Dec 2026 00:43:41 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:50 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:45 GMT
+# Fri, 11 Dec 2026 00:43:51 GMT
 ENV HAXE_VERSION=5.0.0-preview.1
-# Tue, 08 Dec 2026 22:20:27 GMT
+# Fri, 11 Dec 2026 00:44:32 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/5.0.0-preview.1/haxe-5.0.0-preview.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne 'c223025518c6a527c66bd6c9ca51b4eff848ffcac97fc6c1833d1338cef1622e') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:32 GMT
+# Fri, 11 Dec 2026 00:44:38 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:33 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:44:44 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:44:52 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:45 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 CMD ["haxe"]
 ```
 
@@ -18272,87 +18272,87 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:68a3a682b8f1a4cf379ba7bbb7214eea1e18112dc8fd675fd3a8f3d23b4f88a1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:a16e77fa1bbf52f9a49c50290f970cd7f22231c8f77b5b1a911bd17583f9a352`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b1de2b4c5d8e1e39480066d9d744a4ef3a17b39a3efead46ff4aef233da1206b`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1296 bytes)  
+	-	`sha256:51a4a1d6d4f898f0b1d9930f69919495da6d1984b96d3295e0eaca8f389789a3`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1295 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1825e5f993080af9613fb975293d249c04cd3b83d70afd89e3dfb20daed7bda2`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:7348cf1484eef8b615adb2e28f6bbc6758402e7b274515473c065d3056a1ea16`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:128a2db0fd44cb1c6a2dde1ddb2887514f85476cb13e7cbdb182bb5af82d1406`  
-		Last Modified: Tue, 08 Dec 2026 22:20:55 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:5dddef19b9025fc9932a1a4fca917235763e018a312c7f3c030a8d1d04e5534a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.4 KB (1357 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9253e2dd10f9ea6c980c0c846b7c486a90d3d1dbef0cfa34602b9c7da16eebaa`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:bb32f3379d3c117ec2859d57ffe5429fd0836d68402a1e0d5a102089cb93b0ae`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c4a9e638f5806c76ca1afc339ff16a993a09387dfd827bed9e34d9e4ed2220b1`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 1.3 KB (1284 bytes)  
+	-	`sha256:f9cc6e36a74ca450021149f1f00de4158cd733d1d0729b0cc6dcbd5fb306dc02`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 1.3 KB (1265 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f98c0bd18c203e89ee02151fc662c3dbef48a9509378c41f5be5a0fd49ccb643`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 351.4 KB (351409 bytes)  
+	-	`sha256:8e4f9b4f22b659fc9caa0310ceb831bbf9165bbf6973c8a8cff418f3b245515f`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 348.2 KB (348227 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d9330fb53be86d45b0da9671318ceeba014e55131d4e164521005c82e5aa5da3`  
-		Last Modified: Tue, 08 Dec 2026 22:20:54 GMT  
-		Size: 12.9 MB (12924085 bytes)  
+	-	`sha256:f63c057cdf0a45c6018c4cd877f002cf529195567d3313cbc2fb70291e805c00`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 12.9 MB (12921678 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:506889aeec68a5018ae767253b8e44e672f599d7f39c73b02a5accd584e0ca90`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 364.0 KB (364016 bytes)  
+	-	`sha256:64bc06ed13c82d4575e44c3f481034bfe766bffcac7768bf4246df197e887deb`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.2 KB (362155 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d153636d270312d589002295d435ec674f804899dde56ffa3a848faa0ba1f6b0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:48dbce8c913868d1ea86bfc334b7e21998d3b4c5fabfed32741bca0820451256`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b73a99b44b6f2e122fb8ecbc0f12fc37781cedde6a970bec7199f19d34d79c7f`  
-		Last Modified: Tue, 08 Dec 2026 22:20:52 GMT  
-		Size: 4.4 MB (4390491 bytes)  
+	-	`sha256:b0a489df02ae7d1a9472ed9ed3c3090319c2c4901c4cb3368d264af4be8be9e9`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389087 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dce91af48549f3fbc3ff897b5778979377227b7681190fac9bb105c03708d493`  
-		Last Modified: Tue, 08 Dec 2026 22:20:51 GMT  
-		Size: 1.3 KB (1259 bytes)  
+	-	`sha256:e80dda20fa00b74e97379b57cff2264c396df4d0b40c09d87a9c7e8bd9436f86`  
+		Last Modified: Fri, 11 Dec 2026 00:44:59 GMT  
+		Size: 1.3 KB (1293 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0db75c538634523894a462076708de1f4c1851c7ff05e776aaf600955772cd77`  
-		Last Modified: Tue, 08 Dec 2026 22:20:53 GMT  
-		Size: 11.0 MB (10987079 bytes)  
+	-	`sha256:0a4a4e251c255fe40e2dec68716d932416485f06a387bcd64975ebc72b29ef01`  
+		Last Modified: Fri, 11 Dec 2026 00:45:01 GMT  
+		Size: 11.0 MB (10993394 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d8d8106b00d153993a959c3ad02410b8b74c331fb0379d81d25afac7825683bd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 361.5 KB (361503 bytes)  
+	-	`sha256:ad05dadb34be15af88a20c5845082420d78a0ef9d0b1977efec256e4b063441f`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 361.9 KB (361852 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d4bc039466d9d05087071d35546ce44df713878e2bd2fc6cc0673d591c9d5e15`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 1.3 KB (1257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c1dab34034651439496216ad8ed5658e410b25f2f6f23119b86ee953b0f12445`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
-		Size: 368.4 KB (368438 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20b708f3d65fb130fd35daf24f6318a4ff673a1bc057b139dfcaa86c5a09d52c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:50 GMT  
-		Size: 385.9 KB (385910 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0defcd898376830a85f39472b69726df4fb0a9fb13666bdeda0df5eb300cb8d0`  
-		Last Modified: Tue, 08 Dec 2026 22:20:49 GMT  
+	-	`sha256:563000467f035b0050e02032e6b50b13f04bef51fdf090cfe552fe315d7a3ed9`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
 		Size: 1.3 KB (1286 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:92bc182a4c1448e8e73acdb03c95345c9e3dd1a4041f9fb567c48c2088e4eb69`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 367.8 KB (367802 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:9d865d8fb25c9e3261b7edc9acbdbb0d0c550367f364eb8404225f4ddbcb5c19`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 386.1 KB (386095 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f97fcda2152e373bd4ed3615c9b98836ae14f5e6e165f7bdd9ef8aaf9442d820`  
+		Last Modified: Fri, 11 Dec 2026 00:44:57 GMT  
+		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `haxe:latest`
 
 ```console
-$ docker pull haxe@sha256:daf2ce56e1639ee84acaae5d0b4d726395032f49883c86bf345dc4351e97c4a3
+$ docker pull haxe@sha256:bba68cba459a4ae28eb3cdf750d6a3af6236e3aaa2c8d66e8c2e5bb3e26c0bb0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18363,8 +18363,8 @@ $ docker pull haxe@sha256:daf2ce56e1639ee84acaae5d0b4d726395032f49883c86bf345dc4
 	-	unknown; unknown
 	-	linux; arm64 variant v8
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `haxe:latest` - linux; amd64
 
@@ -18615,60 +18615,60 @@ $ docker pull haxe@sha256:23f64286ce11c94d9dbbe3e8837832ca52015288ae95954ddb828a
 		Size: 19.2 KB (19198 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `haxe:latest` - windows version 10.0.26100.34029; amd64
+### `haxe:latest` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull haxe@sha256:65013b953d06ed9e08be3360f942d9802547561f8feb5da3f3977c8f394ffa6c
+$ docker pull haxe@sha256:bee9dbf95503fbe6fbc399af1f6a864e84350316d06428f3e18f0b5dc392df9d
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.4 GB (2447565265 bytes)**  
+-	Total Size: **2.4 GB (2447852293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:03725631a8df526446de0ffe6a3a828e67d23801764a7743824220d62b9c8d7e`
+-	Image ID: `sha256:4aaf746cf2ca693ff4e6f87373c3661bb2bf11d0cc7b93920722b64ad74bec27`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:43:08 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:19:06 GMT
+# Fri, 11 Dec 2026 00:43:08 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:09 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:19:07 GMT
+# Fri, 11 Dec 2026 00:43:10 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:19:08 GMT
+# Fri, 11 Dec 2026 00:43:11 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:19:14 GMT
+# Fri, 11 Dec 2026 00:43:17 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:19:32 GMT
+# Fri, 11 Dec 2026 00:43:31 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:37 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:19:38 GMT
+# Fri, 11 Dec 2026 00:43:37 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:19:48 GMT
+# Fri, 11 Dec 2026 00:43:47 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:19:49 GMT
+# Fri, 11 Dec 2026 00:43:48 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:20:34 GMT
+# Fri, 11 Dec 2026 00:44:34 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:39 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:20:40 GMT
+# Fri, 11 Dec 2026 00:44:40 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:20:46 GMT
+# Fri, 11 Dec 2026 00:44:46 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:20:52 GMT
+# Fri, 11 Dec 2026 00:44:53 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:20:53 GMT
+# Fri, 11 Dec 2026 00:44:54 GMT
 CMD ["haxe"]
 ```
 
@@ -18677,137 +18677,137 @@ CMD ["haxe"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d7eff75c7ac2340c4de0b5d1927c6ec08091cff8e0133adeaf5d828f7968a2f1`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1282 bytes)  
+	-	`sha256:6a227044ef9258e63816bfcd9758e4ab31d024aa9b5ebb81b004f7b542a8c66b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:04 GMT  
+		Size: 1.3 KB (1289 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c80d49d7a1b0f3c6a6c9313f976e1b5c20d93f2c09cc30d5230b93e40899863c`  
-		Last Modified: Tue, 08 Dec 2026 22:21:03 GMT  
-		Size: 1.3 KB (1262 bytes)  
+	-	`sha256:9daf173b4f90e1c991b65f226a20c0f952e7359ad61759350e34a50c7d55171e`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:216a49887211a5ab125a96a195eb1e920c9d4c837face88a0e9f52dc4ad2a95d`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:aba459b81f9cf88ed34be8c01333364f35635d7432552fc33581257f8ff6370b`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1303 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e3379ff3338503a88196831ed29dd0d8cf86dfcb65bfdb59a16254ad927cfe7f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
+	-	`sha256:ed61ffe99ac4554407f95ae04e5f279ef72806c49f9a687acef22f72f6091f78`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 1.3 KB (1288 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:6ebc3b57bc65c847aedc3b3337fbb37c3ea0d0c45fd96c96303fd2e28a39b8ed`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:84dc8f61d11c30dac56a42ed7ede872173e690a1e7285bd9d071e44de1f11e7a`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
+	-	`sha256:8daef555caf3f01a1a12af0b6eb0f1556092cfacaf380483e0747b09fb2f356a`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
 		Size: 1.3 KB (1264 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:648a346a7478586d9d17327c0c7d1125de1d31523ee2b7298cb8f0ce5a4561ba`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 1.3 KB (1290 bytes)  
+	-	`sha256:4f09806aea4bf8dab22fe783eaadd535cc7d399e568b85de3f5098e509e6f5f7`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 348.6 KB (348601 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e42bd5b3f52992780805304a908b44ab35ffc35767687b00055da91c65d57d6f`  
-		Last Modified: Tue, 08 Dec 2026 22:21:01 GMT  
-		Size: 358.1 KB (358114 bytes)  
+	-	`sha256:8ea0eafe5050db934e128d699cfac5ecc9ea8bde3c7e0aeee4e55b74a9d9bc42`  
+		Last Modified: Fri, 11 Dec 2026 00:45:03 GMT  
+		Size: 12.9 MB (12921581 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e343a1d8e4772aa9a4cd4ef6a520d29b6016e6c04b0726b1d5ad23edac4d65d7`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 12.9 MB (12927008 bytes)  
+	-	`sha256:4d77f8915b3e0d88519310e088d988aa8c90c2a5563fb56c710e9bae6fa3f468`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 362.8 KB (362806 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8691d6c7e4d1deacac7b262130b46f495aed6d4d8da6fd6494e607f5b13a5c4`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 364.3 KB (364257 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:373481928661f897831f611cd991317d18c560b9c55dc96c9f5ade3a4be1c0fd`  
-		Last Modified: Tue, 08 Dec 2026 22:20:59 GMT  
-		Size: 1.3 KB (1281 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7f6e920993d71d39cadd8df2405dbe5a0480d25ab27a3ac5a567169c2ac00470`  
-		Last Modified: Tue, 08 Dec 2026 22:21:00 GMT  
-		Size: 4.4 MB (4391398 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a8781aedeecd73a84b28d09de320cd2e4e7a47d46a5b290383eeead8f162515c`  
-		Last Modified: Tue, 08 Dec 2026 22:20:58 GMT  
+	-	`sha256:2c2094b40e3bb755a6573800377bad0bb66e2ae08e326ef5cd76a59f0ea12075`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1286 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:845cf4d1976e1d95da630ddf33a552720c14ad1263105cb59cd574c5130d07ce`  
-		Last Modified: Tue, 08 Dec 2026 22:21:02 GMT  
-		Size: 10.8 MB (10837176 bytes)  
+	-	`sha256:aec725475e2baa52e3abe7908eb2345d9b57b63aec8431cbbd0eddc8077f0719`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
+		Size: 4.4 MB (4389407 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e0fd341cbfdbe3cce6db999e50ad6139b31a5d19459567e113085742d78b9179`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 362.1 KB (362131 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:52bf801e14fce2f2282f88ab45244074311b33cc118626d38416a6901912e989`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
+	-	`sha256:8132d372093770f38136398e9337e960eb04a1015c5abd3259fd7a9a49e271fe`  
+		Last Modified: Fri, 11 Dec 2026 00:45:00 GMT  
 		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:88aba5047346386ba0e4189dcd01bf0ab73d103391a3a82542e627c41d76cfeb`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 369.1 KB (369101 bytes)  
+	-	`sha256:65578637af8c69c4d224c71e09bf11d08ca4aca465fa5fba6b29830a480f170c`  
+		Last Modified: Fri, 11 Dec 2026 00:45:02 GMT  
+		Size: 10.8 MB (10835798 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0bc97e154629e64a95990f210a4d1744784a8920f0de8982a665652d697e4973`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 386.8 KB (386838 bytes)  
+	-	`sha256:8f7d15e69e9e4cbdbe92f0d3e249bdb48d17377e6afd0f37fe38d33df4bcf8c3`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 360.1 KB (360064 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1b25014e308c1e34db64860bb2eefb5678d86174938470f44e036b991f96f482`  
-		Last Modified: Tue, 08 Dec 2026 22:20:57 GMT  
-		Size: 1.3 KB (1260 bytes)  
+	-	`sha256:7843506034f37028eb1099d43e16a2ea2955a32e1f0c9a3606a2a445b8afe8e1`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1310 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7a7d5c91e8e2f5515dda154e333af7d87f6c38273dddd2757cdd2d6630759d73`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 366.7 KB (366703 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:e58c5baa29c480c2ea6a0439a3886b9e2089458de50eb56dc4501d0410d6ff75`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 385.2 KB (385249 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:635dad955cd49344f1f9be1df236117dceb7272e720f72f6bc889236f066cf8d`  
+		Last Modified: Fri, 11 Dec 2026 00:44:58 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `haxe:latest` - windows version 10.0.20348.6016; amd64
+### `haxe:latest` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull haxe@sha256:72b6582a17979b18535e0e7a5700d1c8e779bc8f12fadd309ff3da4fe21c9b8c
+$ docker pull haxe@sha256:f34ba0d6ae7cfa8d48172d4cae7456b9c8f57150d2c8a0fbecd4959e2714ffd1
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2291194089 bytes)**  
+-	Total Size: **2.3 GB (2291274505 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:49b4adfcceb762f5f2a58aaa7e23ea68301a57bd4a99f3fa47e1d06d7a96e8f6`
+-	Image ID: `sha256:36f9c573eae4c2fba1f5e3f0c648e820b99d0c85242def654cc03b82b51a7e3f`
 -	Default Command: `["haxe"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:56:37 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop';]
-# Tue, 08 Dec 2026 22:20:35 GMT
+# Fri, 11 Dec 2026 00:56:37 GMT
 ENV HAXETOOLKIT_PATH=C:\HaxeToolkit
-# Tue, 08 Dec 2026 22:20:36 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV NEKOPATH=C:\HaxeToolkit\neko
-# Tue, 08 Dec 2026 22:20:37 GMT
+# Fri, 11 Dec 2026 00:56:38 GMT
 ENV HAXEPATH=C:\HaxeToolkit\haxe
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:39 GMT
 ENV HAXE_STD_PATH=C:\HaxeToolkit\haxe\std
-# Tue, 08 Dec 2026 22:20:38 GMT
+# Fri, 11 Dec 2026 00:56:40 GMT
 ENV HAXELIB_PATH=C:\HaxeToolkit\haxe\lib
-# Tue, 08 Dec 2026 22:20:44 GMT
+# Fri, 11 Dec 2026 00:56:46 GMT
 RUN $newPath = ('{0};{1};{2}' -f $env:HAXEPATH, $env:NEKOPATH, $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:21:02 GMT
+# Fri, 11 Dec 2026 00:57:02 GMT
 RUN $url = 'https://download.microsoft.com/download/0/5/6/056dcda9-d667-4e27-8001-8a0c6971d6b1/vcredist_x86.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'vcredist_x86.exe'; 		Write-Host 'Verifying sha256 (89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17) ...'; 	if ((Get-FileHash vcredist_x86.exe -Algorithm sha256).Hash -ne '89f4e593ea5541d1c53f983923124f9fd061a1c0c967339109e375c661573c17') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	Start-Process -FilePath "vcredist_x86.exe" -ArgumentList "/Q" -Wait; 		Write-Host 'Removing installer...'; 	Remove-Item .\vcredist_x86.exe; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:08 GMT
+# Fri, 11 Dec 2026 00:57:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXETOOLKIT_PATH;
-# Tue, 08 Dec 2026 22:21:09 GMT
+# Fri, 11 Dec 2026 00:57:09 GMT
 ENV NEKO_VERSION=2.4.1
-# Tue, 08 Dec 2026 22:21:19 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 RUN $url = 'https://github.com/HaxeFoundation/neko/releases/download/v2-4-1/neko-2.4.1-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'neko.zip'; 		Write-Host 'Verifying sha256 (3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9) ...'; 	if ((Get-FileHash neko.zip -Algorithm sha256).Hash -ne '3902933da42320e8bc04dbee07959ee9ff09a7848e9af48072396400cc3618c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path neko.zip -DestinationPath tmp; 	if (Test-Path tmp\neko.exe) { Move-Item tmp $env:NEKOPATH } 	else { Move-Item (Resolve-Path tmp\neko* | Select -ExpandProperty Path) $env:NEKOPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path neko.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  neko -version'; neko -version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:21:20 GMT
+# Fri, 11 Dec 2026 00:57:19 GMT
 ENV HAXE_VERSION=4.3.7
-# Tue, 08 Dec 2026 22:22:06 GMT
+# Fri, 11 Dec 2026 00:58:03 GMT
 RUN $url = 'https://github.com/HaxeFoundation/haxe/releases/download/4.3.7/haxe-4.3.7-win64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile haxe.zip; 		Write-Host 'Verifying sha256 (29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9) ...'; 	if ((Get-FileHash haxe.zip -Algorithm sha256).Hash -ne '29f7acb0fb9fc66a2b9f6bd9453af3474ccb14ebd9fd0142f351d7311c4010c9') { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	New-Item -ItemType directory -Path tmp; 	Expand-Archive -Path haxe.zip -DestinationPath tmp; 	if (Test-Path tmp\haxe.exe) { Move-Item tmp $env:HAXEPATH } 	else { Move-Item (Resolve-Path tmp\haxe* | Select -ExpandProperty Path) $env:HAXEPATH }; 		Write-Host 'Removing ...'; 	Remove-Item -Path haxe.zip, tmp -Force -Recurse -ErrorAction Ignore; 		Write-Host 'Verifying install ...'; 	Write-Host '  haxe -version'; haxe -version; 	Write-Host '  haxelib version'; haxelib version; 		Write-Host 'Complete.';
-# Tue, 08 Dec 2026 22:22:12 GMT
+# Fri, 11 Dec 2026 00:58:08 GMT
 RUN New-Item -ItemType directory -Path $env:HAXELIB_PATH;
-# Tue, 08 Dec 2026 22:22:13 GMT
+# Fri, 11 Dec 2026 00:58:09 GMT
 ENV HOMEDRIVE=C:
-# Tue, 08 Dec 2026 22:22:19 GMT
+# Fri, 11 Dec 2026 00:58:14 GMT
 RUN $newPath = ('{0}\Users\{1}' -f $env:HOMEDRIVE, $env:USERNAME); 	Write-Host ('Updating HOMEPATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('HOMEPATH', $newPath, [EnvironmentVariableTarget]::Machine);
-# Tue, 08 Dec 2026 22:22:26 GMT
+# Fri, 11 Dec 2026 00:58:20 GMT
 RUN (New-Object System.Net.WebClient).DownloadString('https://lib.haxe.org/p/hxcpp/4.2.1/download/') >$null
-# Tue, 08 Dec 2026 22:22:27 GMT
+# Fri, 11 Dec 2026 00:58:21 GMT
 CMD ["haxe"]
 ```
 
@@ -18816,79 +18816,79 @@ CMD ["haxe"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:843860d43d00fe12426c6fecbb5f9b0191074cc448bd7927b8324afce63701d9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:d58ccd7e8f8ff4f962c1c99f0ccf85d07e4a80988e1646fca840345828a5300c`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1336 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a3ad22cbdd0062e57cb7d9a66a32cdd6a2a5bc863f42c6abfecbd1d5e2672703`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
+	-	`sha256:6bf57b23bd9917ea93fd4e778fb06e0c154d3decb0fe2557184d48dc35ce6555`  
+		Last Modified: Fri, 11 Dec 2026 00:58:31 GMT  
+		Size: 1.3 KB (1298 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3542a6d3fc9f9566768f0f2c6791b5d7a68c0a48544d6d530058a2f20d00e126`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1320 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:2fe5b8917577a172c2453238af41daaaf0da2500dc83452ac98309e14e5dc847`  
+		Last Modified: Fri, 11 Dec 2026 00:58:30 GMT  
+		Size: 1.3 KB (1292 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:10e3217adf00e0bbdea03448378b9469b96d79637420687629941973af121fce`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 1.3 KB (1322 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:0e971d6056e8d282a4c3df012595f2ae6100a85194544c44d8e9455398e54eab`  
+		Last Modified: Fri, 11 Dec 2026 00:58:28 GMT  
+		Size: 1.3 KB (1293 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:117e850bebe24e51dd9d58f4efbe19d9c38483574baf7f35a964db00cac15953`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 343.6 KB (343565 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:535c97381ecc3dff4a6f519131a5438ac02b9480ad66f82c19c9e0dbec533aff`  
+		Last Modified: Fri, 11 Dec 2026 00:58:29 GMT  
+		Size: 12.9 MB (12910279 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:aadd9c555c40096512e5ec4ba24a08402cf36f39a80ec7729040faba9798a3f6`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 356.4 KB (356419 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:f52cc5d6bca748aee60d3b1ef3b7ada9753d331ad65bb865f9c45f8cd14366f8`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 1.3 KB (1300 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:830be96b5f77db8666aad2648c5765f5505429c1ed15038de39a743fbf09b832`  
+		Last Modified: Fri, 11 Dec 2026 00:58:27 GMT  
+		Size: 4.4 MB (4376270 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:d51417543121a4ad7db40980d073df7d3a3520ab3c413db87902e8cc5a8b1022`  
+		Last Modified: Fri, 11 Dec 2026 00:58:26 GMT  
+		Size: 1.3 KB (1335 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:1182e248009268cdd38b7fb63a850a6c24aedfecaa8fdcd4011ded98980af81b`  
+		Last Modified: Fri, 11 Dec 2026 00:58:32 GMT  
+		Size: 10.8 MB (10823461 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:60ea8da32e20725879952e103fad8ec2af0a54b5aa7c522611ca8ffa5f59d603`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 352.1 KB (352065 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:7d45d34671444ce89b2f64df6688ae222e678daf5d0cd5642aef0e1c8dd9f956`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
 		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a6bc4de209d5535cffaca326bc84d8f374304627b78ba2f2411d5cbcea5eff16`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:f83d91941fe327b4881214ca60716f703234eee3732a2adab29a6c31cc1bda14`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 361.2 KB (361197 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6c6c74d91e772d4aafbb9832421c06469515ed604fda2beb5a4193e0149ca7c0`  
-		Last Modified: Tue, 08 Dec 2026 22:22:37 GMT  
-		Size: 1.3 KB (1319 bytes)  
+	-	`sha256:89c9e7729d4457ae16eae3ca7fd4b6cb51fedf0e3277c140aa5b13c7a2f03b68`  
+		Last Modified: Fri, 11 Dec 2026 00:58:25 GMT  
+		Size: 375.2 KB (375219 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8059a1fd3a1cb9c07634a008c839a37a7dc5b15e99a476b91fdcc262e47af8e2`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 1.3 KB (1328 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:15c64b04c85da77da468036c18d7d8657b9e21d5b95b5fd3178dcf6467c44fcd`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 1.3 KB (1294 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:03ff232f9ffb99b149558b68aaeac6608e2ec0df576ed19ff915cf0e06a555a5`  
-		Last Modified: Tue, 08 Dec 2026 22:22:35 GMT  
-		Size: 343.1 KB (343055 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a9cbbce70a633e1217e48d1de9f988c39bd5db40cbde43bd8930ce3fac829c44`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 12.9 MB (12909289 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d78ae54e9637f2f0a8e2ca921f52e02b62f592cc44058872c326cb7a5b36437d`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 356.2 KB (356164 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4185c915d151f8e19a07441a25cff79c1184ba9d6b4a8d8b839a4f20f31931f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b2bd51932ae4191c996f661377f5924709016a3ec8755e352daeb68a8f3eaf9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:34 GMT  
-		Size: 4.4 MB (4375435 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a5c4624093dcceeb5070dcd528e1682a439b12478d0e016c0aee2c407b5c9742`  
-		Last Modified: Tue, 08 Dec 2026 22:22:33 GMT  
-		Size: 1.3 KB (1315 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:877f174809d5f57be5f91b2eef057f14d7bf3463d984d94ea407b73a76a93739`  
-		Last Modified: Tue, 08 Dec 2026 22:22:36 GMT  
-		Size: 10.8 MB (10832894 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4e0ff2d8bfc77151a39097e2558bfee676a61987800349f6f2366bae719a995c`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 351.5 KB (351463 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ab7a2fae65d4d326b524b488a1b3f0c12b032dc85a3fad4605a4c6d49b2fab03`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1331 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b0649b3b395d4d17672e8af9b4083666dca1e3944021f65f16203b61b95f45f3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 360.4 KB (360410 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:0e50f8d0a40ff4299a04eecee9f05001fc48f70b0edf8d2878fd9f3f11c8a6e3`  
-		Last Modified: Tue, 08 Dec 2026 22:22:32 GMT  
-		Size: 374.2 KB (374188 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8c10f22becfc1ad6daabddec9e42e21be23013b3dcda2216f0975ccfb845e68b`  
-		Last Modified: Tue, 08 Dec 2026 22:22:31 GMT  
-		Size: 1.3 KB (1295 bytes)  
+	-	`sha256:fc63794dc8665caafc000350164915f7b7b92317fad5c10d46acc146269c51f1`  
+		Last Modified: Fri, 11 Dec 2026 00:58:24 GMT  
+		Size: 1.3 KB (1322 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
