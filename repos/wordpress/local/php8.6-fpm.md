@@ -1,10 +1,10 @@
-# `wordpress:7.1.5-php8.6-fpm`
+# `wordpress:7.2.0-php8.6-fpm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:5c2d774483029eca1e08201358d207cee97d4734b2ec920f021560da6249b9cd`
-- Created: `2026-11-24T05:19:24.949343493Z`
-- Virtual Size: ~ 780.67 Mb  
+- Image ID: `sha256:b857c68f22a87ff891ca2e6a50c69f203316a5ff5ebdc14ee046e29376478d33`
+- Created: `2026-12-08T21:48:25.357132443Z`
+- Virtual Size: ~ 808.04 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -773,11 +773,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/db5.3/5.3.28+dfsg2-9/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/db5.3/5.3.28+dfsg2-9/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `dbus=1.16.2-2`
+### `dpkg` source package: `dbus=1.16.6-0+deb13u1`
 
 Binary Packages:
 
-- `libdbus-1-3:amd64=1.16.2-2`
+- `libdbus-1-3:amd64=1.16.6-0+deb13u1`
 
 Licenses: (parsed from: `/usr/share/doc/libdbus-1-3/copyright`)
 
@@ -796,18 +796,18 @@ Licenses: (parsed from: `/usr/share/doc/libdbus-1-3/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris dbus=1.16.2-2
-'http://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.2-2.dsc' dbus_1.16.2-2.dsc 3712 SHA256:4bc35ba286891589d8ed9368da3d81db2a4d387144919850e4ea8e9ae2cf0364
-'http://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.2.orig.tar.xz' dbus_1.16.2.orig.tar.xz 1115644 SHA256:0ba2a1a4b16afe7bceb2c07e9ce99a8c2c3508e5dec290dbb643384bd6beb7e2
-'http://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.2.orig.tar.xz.asc' dbus_1.16.2.orig.tar.xz.asc 833 SHA256:108723e6bb2b0655abcb8ec7b06d27918bd7ac215f835ba086b45f9780cb529b
-'http://deb.debian.org/debian/pool/main/d/dbus/dbus_1.16.2-2.debian.tar.xz' dbus_1.16.2-2.debian.tar.xz 66364 SHA256:f774fe3bd1ac24265e17c70999bfa26a92a15f2fb72e1fb8c64fa5d436fb9119
+$ apt-get source -qq --print-uris dbus=1.16.6-0+deb13u1
+'http://deb.debian.org/debian-security/pool/updates/main/d/dbus/dbus_1.16.6-0%2bdeb13u1.dsc' dbus_1.16.6-0+deb13u1.dsc 3650 SHA256:ba415c8d4bfa92559bba448270003d841d2a0c7a513179a633ac95ca6130e056
+'http://deb.debian.org/debian-security/pool/updates/main/d/dbus/dbus_1.16.6.orig.tar.xz' dbus_1.16.6.orig.tar.xz 1126320 SHA256:b22886548ec21a2a8347b47f32f0b97ec911c4cac86c421dc1e9ac52ed4d354a
+'http://deb.debian.org/debian-security/pool/updates/main/d/dbus/dbus_1.16.6.orig.tar.xz.asc' dbus_1.16.6.orig.tar.xz.asc 833 SHA256:d0a6e4cbeaef381d8b56f78aa942679d63b3f3c4051d1c48fde2557fe60c818d
+'http://deb.debian.org/debian-security/pool/updates/main/d/dbus/dbus_1.16.6-0%2bdeb13u1.debian.tar.xz' dbus_1.16.6-0+deb13u1.debian.tar.xz 67436 SHA256:f219a7cf012eba82aad1ab020e8f20978da38000dd2e625c6f17dd7f4ffaf7a1
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/dbus/1.16.2-2/ (for browsing the source)
-- https://sources.debian.net/src/dbus/1.16.2-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/dbus/1.16.2-2/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/dbus/1.16.6-0+deb13u1/ (for browsing the source)
+- https://sources.debian.net/src/dbus/1.16.6-0+deb13u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/dbus/1.16.6-0+deb13u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `debconf=1.5.91`
 
@@ -2007,36 +2007,36 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libcap2/1:2.75-10+deb13u1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libcap2/1:2.75-10+deb13u1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libde265=1.0.15-1+deb13u2`
+### `dpkg` source package: `libde265=1.1.3-0+deb13u1`
 
 Binary Packages:
 
-- `libde265-0:amd64=1.0.15-1+deb13u2`
+- `libde265-0:amd64=1.1.3-0+deb13u1`
 
 Licenses: (parsed from: `/usr/share/doc/libde265-0/copyright`)
 
-- `BSD-4-clause`
-- `GPL-3`
-- `GPL-3+`
+- `BSD-4-clause-UC`
+- `Expat`
+- `LGPL-2.1+`
 - `LGPL-3`
 - `LGPL-3+`
 - `other-1`
-- `public-domain-1`
+- `public-domain`
 
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libde265=1.0.15-1+deb13u2
-'http://deb.debian.org/debian/pool/main/libd/libde265/libde265_1.0.15-1%2bdeb13u2.dsc' libde265_1.0.15-1+deb13u2.dsc 2249 SHA256:d85412b00d6e52e12ca5ecb5003dfd3cd48da5f26a0f7a8ee63336289ecf6393
-'http://deb.debian.org/debian/pool/main/libd/libde265/libde265_1.0.15.orig.tar.gz' libde265_1.0.15.orig.tar.gz 846016 SHA256:00251986c29d34d3af7117ed05874950c875dd9292d016be29d3b3762666511d
-'http://deb.debian.org/debian/pool/main/libd/libde265/libde265_1.0.15-1%2bdeb13u2.debian.tar.xz' libde265_1.0.15-1+deb13u2.debian.tar.xz 145468 SHA256:108b5d4d71243554110e2899e20d3f409c8368573bfddc98473eb1637b902ba9
+$ apt-get source -qq --print-uris libde265=1.1.3-0+deb13u1
+'http://deb.debian.org/debian-security/pool/updates/main/libd/libde265/libde265_1.1.3-0%2bdeb13u1.dsc' libde265_1.1.3-0+deb13u1.dsc 2249 SHA256:0885916c4bed46b9acfa9c06bc16fff59c0571b45da1a3672a020a41704dd114
+'http://deb.debian.org/debian-security/pool/updates/main/libd/libde265/libde265_1.1.3.orig.tar.gz' libde265_1.1.3.orig.tar.gz 324452 SHA256:554228bd17788c99a7e63b37ab5634722190e6e2bf60c1dcb01cef328e133905
+'http://deb.debian.org/debian-security/pool/updates/main/libd/libde265/libde265_1.1.3-0%2bdeb13u1.debian.tar.xz' libde265_1.1.3-0+deb13u1.debian.tar.xz 136508 SHA256:338458f35b310577dd691f092ca59cc1115686131f78ccdc440aec2e0a97c13d
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/libde265/1.0.15-1+deb13u2/ (for browsing the source)
-- https://sources.debian.net/src/libde265/1.0.15-1+deb13u2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libde265/1.0.15-1+deb13u2/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/libde265/1.1.3-0+deb13u1/ (for browsing the source)
+- https://sources.debian.net/src/libde265/1.1.3-0+deb13u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libde265/1.1.3-0+deb13u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libdeflate=1.23-2`
 
