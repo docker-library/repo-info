@@ -1,17 +1,17 @@
-# `nginx:1.31.10-alpine-slim`
+# `nginx:1.31.11-alpine-slim`
 
 ## Docker Metadata
 
-- Image ID: `sha256:411c6ce10191ba9e4ef53a83d61ba2b2ff7cee548c0872e85c0e09fec70dd88a`
-- Created: `2026-11-23T19:53:30.019802931Z`
-- Virtual Size: ~ 18.93 Mb  
+- Image ID: `sha256:ccca2048b6a281ce764e44156075ae39342842beeca5d2bb04c705b85b610037`
+- Created: `2026-12-09T21:14:51.371978847Z`
+- Virtual Size: ~ 18.94 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
 - Command: `["nginx","-g","daemon off;"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `NGINX_VERSION=1.31.10`
+  - `NGINX_VERSION=1.31.11`
   - `PKG_RELEASE=1`
   - `DYNPKG_RELEASE=1`
 - Labels:
@@ -192,16 +192,16 @@ GPL-2.0-only
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r1 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r1 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r1 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r1 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -226,16 +226,16 @@ LGPL-2.1-or-later
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r1 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r1 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r1 installed size:
-827 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r1 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -277,16 +277,16 @@ MIT AND BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `nginx`
 
 ```console
-nginx-1.31.10-r1 description:
+nginx-1.31.11-r1 description:
 High performance web server
 
-nginx-1.31.10-r1 webpage:
+nginx-1.31.11-r1 webpage:
 https://nginx.org/
 
-nginx-1.31.10-r1 installed size:
-2861 KiB
+nginx-1.31.11-r1 installed size:
+2865 KiB
 
-nginx-1.31.10-r1 license:
+nginx-1.31.11-r1 license:
 2-clause BSD-like license
 
 ```

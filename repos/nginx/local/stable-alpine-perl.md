@@ -1,17 +1,17 @@
-# `nginx:1.30.8-alpine-perl`
+# `nginx:1.30.9-alpine-perl`
 
 ## Docker Metadata
 
-- Image ID: `sha256:47ede6d3372479b8c84e90767b074b1dab306afac64750fab0c5c962c6c20c2d`
-- Created: `2026-11-23T20:14:21.363329647Z`
-- Virtual Size: ~ 108.97 Mb  
+- Image ID: `sha256:62a5ed7d4211bfb6f98e1c4c67f052c37ab0753e35cafd35a38bd158bb9e51d7`
+- Created: `2026-12-09T21:27:49.714420082Z`
+- Virtual Size: ~ 108.95 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
 - Command: `["nginx","-g","daemon off;"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `NGINX_VERSION=1.30.8`
+  - `NGINX_VERSION=1.30.9`
   - `PKG_RELEASE=1`
   - `DYNPKG_RELEASE=1`
   - `NJS_VERSION=1.0.2`
@@ -382,16 +382,16 @@ bzip2-1.0.6
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r1 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r1 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r1 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r1 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -450,16 +450,16 @@ BSD-3-Clause
 ### `apk` package: `libexpat`
 
 ```console
-libexpat-2.10.0-r0 description:
+libexpat-2.11.0-r0 description:
 XML Parser library written in C (libraries)
 
-libexpat-2.10.0-r0 webpage:
+libexpat-2.11.0-r0 webpage:
 https://libexpat.github.io/
 
-libexpat-2.10.0-r0 installed size:
-141 KiB
+libexpat-2.11.0-r0 installed size:
+145 KiB
 
-libexpat-2.10.0-r0 license:
+libexpat-2.11.0-r0 license:
 MIT
 
 ```
@@ -671,16 +671,16 @@ MIT
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r1 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r1 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r1 installed size:
-827 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r1 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -841,16 +841,16 @@ MIT
 ### `apk` package: `libxml2`
 
 ```console
-libxml2-2.13.9-r3 description:
+libxml2-2.13.9-r5 description:
 XML parsing library, version 2
 
-libxml2-2.13.9-r3 webpage:
+libxml2-2.13.9-r5 webpage:
 https://gitlab.gnome.org/GNOME/libxml2
 
-libxml2-2.13.9-r3 installed size:
-1046 KiB
+libxml2-2.13.9-r5 installed size:
+1050 KiB
 
-libxml2-2.13.9-r3 license:
+libxml2-2.13.9-r5 license:
 MIT
 
 ```
@@ -994,16 +994,16 @@ MIT
 ### `apk` package: `nginx`
 
 ```console
-nginx-1.30.8-r1 description:
+nginx-1.30.9-r1 description:
 High performance web server
 
-nginx-1.30.8-r1 webpage:
+nginx-1.30.9-r1 webpage:
 https://nginx.org/
 
-nginx-1.30.8-r1 installed size:
-2748 KiB
+nginx-1.30.9-r1 installed size:
+2752 KiB
 
-nginx-1.30.8-r1 license:
+nginx-1.30.9-r1 license:
 2-clause BSD-like license
 
 ```
@@ -1011,16 +1011,16 @@ nginx-1.30.8-r1 license:
 ### `apk` package: `nginx-module-acme`
 
 ```console
-nginx-module-acme-1.30.8.0.4.2-r1 description:
+nginx-module-acme-1.30.9.0.4.2-r1 description:
 nginx nginx-acme
 
-nginx-module-acme-1.30.8.0.4.2-r1 webpage:
+nginx-module-acme-1.30.9.0.4.2-r1 webpage:
 https://nginx.org/
 
-nginx-module-acme-1.30.8.0.4.2-r1 installed size:
+nginx-module-acme-1.30.9.0.4.2-r1 installed size:
 8027 KiB
 
-nginx-module-acme-1.30.8.0.4.2-r1 license:
+nginx-module-acme-1.30.9.0.4.2-r1 license:
 2-clause BSD-like license
 
 ```
@@ -1028,16 +1028,16 @@ nginx-module-acme-1.30.8.0.4.2-r1 license:
 ### `apk` package: `nginx-module-geoip`
 
 ```console
-nginx-module-geoip-1.30.8-r1 description:
+nginx-module-geoip-1.30.9-r1 description:
 nginx GeoIP dynamic modules
 
-nginx-module-geoip-1.30.8-r1 webpage:
+nginx-module-geoip-1.30.9-r1 webpage:
 https://nginx.org/
 
-nginx-module-geoip-1.30.8-r1 installed size:
+nginx-module-geoip-1.30.9-r1 installed size:
 62 KiB
 
-nginx-module-geoip-1.30.8-r1 license:
+nginx-module-geoip-1.30.9-r1 license:
 2-clause BSD-like license
 
 ```
@@ -1045,16 +1045,16 @@ nginx-module-geoip-1.30.8-r1 license:
 ### `apk` package: `nginx-module-image-filter`
 
 ```console
-nginx-module-image-filter-1.30.8-r1 description:
+nginx-module-image-filter-1.30.9-r1 description:
 nginx image filter dynamic module
 
-nginx-module-image-filter-1.30.8-r1 webpage:
+nginx-module-image-filter-1.30.9-r1 webpage:
 https://nginx.org/
 
-nginx-module-image-filter-1.30.8-r1 installed size:
+nginx-module-image-filter-1.30.9-r1 installed size:
 46 KiB
 
-nginx-module-image-filter-1.30.8-r1 license:
+nginx-module-image-filter-1.30.9-r1 license:
 2-clause BSD-like license
 
 ```
@@ -1062,16 +1062,16 @@ nginx-module-image-filter-1.30.8-r1 license:
 ### `apk` package: `nginx-module-njs`
 
 ```console
-nginx-module-njs-1.30.8.1.0.2-r1 description:
+nginx-module-njs-1.30.9.1.0.2-r1 description:
 nginx njs dynamic modules
 
-nginx-module-njs-1.30.8.1.0.2-r1 webpage:
+nginx-module-njs-1.30.9.1.0.2-r1 webpage:
 https://nginx.org/
 
-nginx-module-njs-1.30.8.1.0.2-r1 installed size:
+nginx-module-njs-1.30.9.1.0.2-r1 installed size:
 9476 KiB
 
-nginx-module-njs-1.30.8.1.0.2-r1 license:
+nginx-module-njs-1.30.9.1.0.2-r1 license:
 2-clause BSD-like license
 
 ```
@@ -1079,16 +1079,16 @@ nginx-module-njs-1.30.8.1.0.2-r1 license:
 ### `apk` package: `nginx-module-perl`
 
 ```console
-nginx-module-perl-1.30.8-r1 description:
+nginx-module-perl-1.30.9-r1 description:
 nginx Perl dynamic module
 
-nginx-module-perl-1.30.8-r1 webpage:
+nginx-module-perl-1.30.9-r1 webpage:
 https://nginx.org/
 
-nginx-module-perl-1.30.8-r1 installed size:
+nginx-module-perl-1.30.9-r1 installed size:
 85 KiB
 
-nginx-module-perl-1.30.8-r1 license:
+nginx-module-perl-1.30.9-r1 license:
 2-clause BSD-like license
 
 ```
@@ -1096,16 +1096,16 @@ nginx-module-perl-1.30.8-r1 license:
 ### `apk` package: `nginx-module-xslt`
 
 ```console
-nginx-module-xslt-1.30.8-r1 description:
+nginx-module-xslt-1.30.9-r1 description:
 nginx xslt dynamic module
 
-nginx-module-xslt-1.30.8-r1 webpage:
+nginx-module-xslt-1.30.9-r1 webpage:
 https://nginx.org/
 
-nginx-module-xslt-1.30.8-r1 installed size:
+nginx-module-xslt-1.30.9-r1 installed size:
 46 KiB
 
-nginx-module-xslt-1.30.8-r1 license:
+nginx-module-xslt-1.30.9-r1 license:
 2-clause BSD-like license
 
 ```
@@ -1215,16 +1215,16 @@ Public-Domain
 ### `apk` package: `xz-libs`
 
 ```console
-xz-libs-5.8.4-r0 description:
+xz-libs-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files (libraries)
 
-xz-libs-5.8.4-r0 webpage:
+xz-libs-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-libs-5.8.4-r0 installed size:
-221 KiB
+xz-libs-5.8.5-r0 installed size:
+229 KiB
 
-xz-libs-5.8.4-r0 license:
+xz-libs-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
@@ -1249,16 +1249,16 @@ Zlib
 ### `apk` package: `zstd-libs`
 
 ```console
-zstd-libs-1.5.7-r2 description:
+zstd-libs-1.6.0-r1 description:
 Zstandard - Fast real-time compression algorithm (libraries)
 
-zstd-libs-1.5.7-r2 webpage:
+zstd-libs-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
-zstd-libs-1.5.7-r2 installed size:
-697 KiB
+zstd-libs-1.6.0-r1 installed size:
+649 KiB
 
-zstd-libs-1.5.7-r2 license:
+zstd-libs-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
 
 ```

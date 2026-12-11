@@ -1,17 +1,17 @@
-# `nginx:1.30.8-alpine-slim`
+# `nginx:1.30.9-alpine-slim`
 
 ## Docker Metadata
 
-- Image ID: `sha256:e185c51142287f75d930a125b8c337f4eaefb14166568fb4aad16d02819ba69d`
-- Created: `2026-11-23T19:54:23.347333835Z`
-- Virtual Size: ~ 18.82 Mb  
+- Image ID: `sha256:7f06da7429268f5a332f84a8d09a4ecc8255e0fe7daadec6e6853f93be8b3576`
+- Created: `2026-12-09T21:15:42.865073457Z`
+- Virtual Size: ~ 18.83 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
 - Command: `["nginx","-g","daemon off;"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `NGINX_VERSION=1.30.8`
+  - `NGINX_VERSION=1.30.9`
   - `PKG_RELEASE=1`
   - `DYNPKG_RELEASE=1`
 - Labels:
@@ -192,16 +192,16 @@ GPL-2.0-only
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r1 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r1 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r1 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r1 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -226,16 +226,16 @@ LGPL-2.1-or-later
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r1 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r1 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r1 installed size:
-827 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r1 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -277,16 +277,16 @@ MIT AND BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `nginx`
 
 ```console
-nginx-1.30.8-r1 description:
+nginx-1.30.9-r1 description:
 High performance web server
 
-nginx-1.30.8-r1 webpage:
+nginx-1.30.9-r1 webpage:
 https://nginx.org/
 
-nginx-1.30.8-r1 installed size:
-2748 KiB
+nginx-1.30.9-r1 installed size:
+2752 KiB
 
-nginx-1.30.8-r1 license:
+nginx-1.30.9-r1 license:
 2-clause BSD-like license
 
 ```
