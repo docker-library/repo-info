@@ -1,7 +1,7 @@
 ## `nextcloud:stable`
 
 ```console
-$ docker pull nextcloud@sha256:143c5910670b7364debbbbe99a82924d96dfe0a5fcc00c2c8639b366ffc4916c
+$ docker pull nextcloud@sha256:894cc8727c7fcbfa49f538ed327ec1c795208f0be32a34bca979af33d382bc7b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26,13 +26,13 @@ $ docker pull nextcloud@sha256:143c5910670b7364debbbbe99a82924d96dfe0a5fcc00c2c8
 ### `nextcloud:stable` - linux; amd64
 
 ```console
-$ docker pull nextcloud@sha256:c384979ba712f583cbe603661e9e9c7582e11d272aa48ddbd738a074aa7adf2c
+$ docker pull nextcloud@sha256:8f6f90db7785e2c7698792ab17c2b5ce0b88fc05c491403dcb982e6d59359660
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **513.2 MB (513210454 bytes)**  
+-	Total Size: **520.8 MB (520833272 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:047448cc0a056b2fa9dcb1d4b54f8006ad69ab7b08a54539241adab9488bd386`
+-	Image ID: `sha256:c667b7ddd16f6ff934b8a402cbaf77b5f4275d23391d41c8d11935e2828ea66c`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -95,37 +95,37 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:21:38 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:32:59 GMT
+# Thu, 10 Dec 2026 22:59:59 GMT
 RUN set -ex;         apt-get update;     apt-get install -y --no-install-recommends         busybox-static         bzip2         libldap-common         libmagickcore-7.q16-10-extra         rsync     ;     apt-get dist-clean;         mkdir -p /var/spool/cron/crontabs;     echo '*/5 * * * * php -f /var/www/html/cron.php' > /var/spool/cron/crontabs/www-data # buildkit
-# Tue, 24 Nov 2026 05:35:15 GMT
+# Thu, 10 Dec 2026 23:02:23 GMT
 ENV PHP_MEMORY_LIMIT=512M
-# Tue, 24 Nov 2026 05:35:15 GMT
+# Thu, 10 Dec 2026 23:02:23 GMT
 ENV PHP_UPLOAD_LIMIT=512M
-# Tue, 24 Nov 2026 05:35:15 GMT
+# Thu, 10 Dec 2026 23:02:23 GMT
 ENV PHP_OPCACHE_MEMORY_CONSUMPTION=128
-# Tue, 24 Nov 2026 05:35:15 GMT
+# Thu, 10 Dec 2026 23:02:23 GMT
 RUN set -ex;         savedAptMark="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libcurl4-openssl-dev         libevent-dev         libfreetype6-dev         libgmp-dev         libicu-dev         libjpeg-dev         libldap2-dev         liblz4-dev         libmagickwand-dev         libmemcached-dev         libpng-dev         libpq-dev         libwebp-dev         libxml2-dev         libzip-dev     ;         debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)";     docker-php-ext-configure ftp --with-ftp-ssl;     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp;     docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch";     docker-php-ext-install -j "$(nproc)"         bcmath         exif         ftp         gd         gmp         intl         ldap         pcntl         pdo_mysql         pdo_pgsql         sysvsem         zip     ;         pecl install APCu-5.1.28;     pecl install igbinary-3.2.17RC1;     pecl install imagick-3.8.1;     pecl install --configureoptions 'enable-memcached-igbinary="yes"'         memcached-3.4.0;     pecl install --configureoptions 'enable-redis-igbinary="yes" enable-redis-zstd="yes" enable-redis-lz4="yes"'         redis-6.3.0;         docker-php-ext-enable         apcu         igbinary         imagick         memcached         redis     ;     rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark;     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so         | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'         | sort -u         | xargs -rt dpkg-query --search         | awk 'sub(":$", "", $1) { print $1 }'         | sort -u         | xargs -rt apt-mark manual;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:35:15 GMT
+# Thu, 10 Dec 2026 23:02:23 GMT
 RUN {         echo 'opcache.enable=1';         echo 'opcache.interned_strings_buffer=32';         echo 'opcache.max_accelerated_files=10000';         echo 'opcache.memory_consumption=${PHP_OPCACHE_MEMORY_CONSUMPTION}';         echo 'opcache.save_comments=1';         echo 'opcache.revalidate_freq=60';         echo 'opcache.jit=1255';         echo 'opcache.jit_buffer_size=8M';     } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini";         echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini";         {         echo 'apc.serializer=igbinary';         echo 'session.serialize_handler=igbinary';         echo 'session.upload_progress.enabled=0';     } >> "${PHP_INI_DIR}/conf.d/docker-php-ext-igbinary.ini";         {         echo 'memory_limit=${PHP_MEMORY_LIMIT}';         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}';         echo 'post_max_size=${PHP_UPLOAD_LIMIT}';     } > "${PHP_INI_DIR}/conf.d/nextcloud.ini";         mkdir /var/www/data;     mkdir -p /docker-entrypoint-hooks.d/pre-installation              /docker-entrypoint-hooks.d/post-installation              /docker-entrypoint-hooks.d/pre-upgrade              /docker-entrypoint-hooks.d/post-upgrade              /docker-entrypoint-hooks.d/before-starting;     chown -R www-data:root /var/www;     chmod -R g=u /var/www # buildkit
-# Tue, 24 Nov 2026 05:35:15 GMT
+# Thu, 10 Dec 2026 23:02:23 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:35:15 GMT
+# Thu, 10 Dec 2026 23:02:23 GMT
 RUN a2enmod headers rewrite remoteip ;     {      echo 'RemoteIPHeader X-Real-IP';      echo 'RemoteIPInternalProxy 10.0.0.0/8';      echo 'RemoteIPInternalProxy 172.16.0.0/12';      echo 'RemoteIPInternalProxy 192.168.0.0/16';     } > /etc/apache2/conf-available/remoteip.conf;     a2enconf remoteip # buildkit
-# Tue, 24 Nov 2026 05:35:15 GMT
+# Thu, 10 Dec 2026 23:02:23 GMT
 ENV APACHE_BODY_LIMIT=1073741824
-# Tue, 24 Nov 2026 05:35:16 GMT
+# Thu, 10 Dec 2026 23:02:24 GMT
 RUN {      echo 'LimitRequestBody ${APACHE_BODY_LIMIT}';     } > /etc/apache2/conf-available/apache-limits.conf;     a2enconf apache-limits # buildkit
-# Tue, 24 Nov 2026 05:35:16 GMT
-ENV NEXTCLOUD_VERSION=34.0.6
-# Tue, 24 Nov 2026 05:35:50 GMT
-RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:35:50 GMT
+# Thu, 10 Dec 2026 23:02:24 GMT
+ENV NEXTCLOUD_VERSION=35.0.4
+# Thu, 10 Dec 2026 23:03:00 GMT
+RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
+# Thu, 10 Dec 2026 23:03:00 GMT
 COPY *.sh upgrade.exclude / # buildkit
-# Tue, 24 Nov 2026 05:35:50 GMT
+# Thu, 10 Dec 2026 23:03:00 GMT
 COPY config/* /usr/src/nextcloud/config/ # buildkit
-# Tue, 24 Nov 2026 05:35:50 GMT
+# Thu, 10 Dec 2026 23:03:00 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:35:50 GMT
+# Thu, 10 Dec 2026 23:03:00 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -186,69 +186,69 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf7a384d808e329c8e3fe5cca2ed23a39387739c2ccaf40f6a9120f9d547a0b1`  
-		Last Modified: Tue, 24 Nov 2026 05:36:17 GMT  
-		Size: 21.5 MB (21510943 bytes)  
+	-	`sha256:595a887d0c22161ad9d689995aec0780ce3ae485f9c50359d4fc071ada6a91ca`  
+		Last Modified: Thu, 10 Dec 2026 23:03:28 GMT  
+		Size: 21.5 MB (21543144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:819810281aa1b39fa63b8beb95bcbd00d00225ddff31fcffc49e19f054319568`  
-		Last Modified: Tue, 24 Nov 2026 05:36:18 GMT  
-		Size: 37.0 MB (36951026 bytes)  
+	-	`sha256:cc15cc81fcc1f644ed04570a69b917861cc0fbecae3c8e02b7df15a7a6fce41b`  
+		Last Modified: Thu, 10 Dec 2026 23:03:29 GMT  
+		Size: 40.7 MB (40727528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:864c808514f8d9ac71b36ca026201659c6f26c9231d99786656480cf753a5355`  
-		Last Modified: Tue, 24 Nov 2026 05:36:16 GMT  
-		Size: 801.0 B  
+	-	`sha256:e9e43db640a8a711584db3746b7fea76e54b4acdfbe024d1a2de2225728ea3ce`  
+		Last Modified: Thu, 10 Dec 2026 23:03:27 GMT  
+		Size: 803.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b14e72774ac8930253673c6d1b24cdd5d7e275e3a78a6be4b81b10b6c08ec452`  
-		Last Modified: Tue, 24 Nov 2026 05:36:16 GMT  
+	-	`sha256:06e84fbfa741bd0f92f9efb9f7c424fcbd4d9e88f8d99adfabaa39291c234f0d`  
+		Last Modified: Thu, 10 Dec 2026 23:03:27 GMT  
 		Size: 574.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff8d5e34370390d382376b36c93248b6166fde794e8c795c49a65c72080f16b6`  
-		Last Modified: Tue, 24 Nov 2026 05:36:17 GMT  
-		Size: 402.0 B  
+	-	`sha256:6b31bd23ad2436d743c5f544cb87fa90e211ff20c63ed3707c1501278c95ca22`  
+		Last Modified: Thu, 10 Dec 2026 23:03:28 GMT  
+		Size: 403.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20c7119c3682e1023d7262b12f0473af9c46e3aea53dcf625946e38c1ff6855e`  
-		Last Modified: Tue, 24 Nov 2026 05:36:23 GMT  
-		Size: 272.8 MB (272788887 bytes)  
+	-	`sha256:a99b39a494ac2662f57ce071c9b8137b5c5f314da2b9d882a6b65a1ac5609b27`  
+		Last Modified: Thu, 10 Dec 2026 23:03:33 GMT  
+		Size: 276.6 MB (276603005 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de1f8713928920e303e458652aa7b77a2429a7517787fa317530cb22b34c5d5e`  
-		Last Modified: Tue, 24 Nov 2026 05:36:18 GMT  
+	-	`sha256:ce6f859dfda605062b1b65b14c9da0ca2ff78eb8e5f21c88f4e0a3e8be02871a`  
+		Last Modified: Thu, 10 Dec 2026 23:03:09 GMT  
 		Size: 4.2 KB (4151 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9920064e3482ff55346e4d43e79a52f14d3aa1b055ba27cb7827c671ac2b3ff1`  
-		Last Modified: Tue, 24 Nov 2026 05:36:18 GMT  
-		Size: 2.6 KB (2591 bytes)  
+	-	`sha256:944ce23c05cbdfd30bc8fcfb7935196b6d747025ee55a298c35164fd41b2e60a`  
+		Last Modified: Thu, 10 Dec 2026 23:03:30 GMT  
+		Size: 2.6 KB (2585 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nextcloud:stable` - unknown; unknown
 
 ```console
-$ docker pull nextcloud@sha256:21c3e6c1e900b489a20292f158321e20982db5d19484c56015321067cb5087c0
+$ docker pull nextcloud@sha256:c86cde82ba6de97a394e22a3595d79ae9cad6ee35491a82f7387e1b0daf9e3e9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.4 KB (62361 bytes)**  
+-	Total Size: **63.0 KB (62969 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fca9a31211dd50d7ad91a7455acd68fe61702e1c420107eb8861c2fb3dbb0a6c`
+-	Image ID: `sha256:be291baae99dad5b087d313b105b889fbe2a481c09593674961237b3f5c68d92`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4a0ae64a38e71c1dd161e1d491c9c7e5668837e2caced657bdf6f27edfa249b4`  
-		Last Modified: Tue, 24 Nov 2026 05:36:16 GMT  
-		Size: 62.4 KB (62361 bytes)  
+	-	`sha256:05b08b8d536ee9555198a38729240a744cd9d4fbc59a69d94ba8d32dce3fa365`  
+		Last Modified: Thu, 10 Dec 2026 23:03:27 GMT  
+		Size: 63.0 KB (62969 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nextcloud:stable` - linux; arm variant v5
 
 ```console
-$ docker pull nextcloud@sha256:3ab24dff46a2b9bcff897064e92728c581df7c465e183fb7c9931307d0c59a9d
+$ docker pull nextcloud@sha256:3567bc3667f0599aa1ca7a971f95dd7cfd097a47feda3520cf52226fc1eda94c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **483.5 MB (483507597 bytes)**  
+-	Total Size: **490.5 MB (490512812 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f0402f162c5b11859a1d9d77280d051ad45531ce46ef9b92f57aaa9e985eb337`
+-	Image ID: `sha256:0997fa3e31a3490e10a097d0ca687c3d9cb1bd818593538a12169174df9b1547`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -311,37 +311,37 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:21:45 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 06:14:48 GMT
+# Thu, 10 Dec 2026 23:03:25 GMT
 RUN set -ex;         apt-get update;     apt-get install -y --no-install-recommends         busybox-static         bzip2         libldap-common         libmagickcore-7.q16-10-extra         rsync     ;     apt-get dist-clean;         mkdir -p /var/spool/cron/crontabs;     echo '*/5 * * * * php -f /var/www/html/cron.php' > /var/spool/cron/crontabs/www-data # buildkit
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:05 GMT
 ENV PHP_MEMORY_LIMIT=512M
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:05 GMT
 ENV PHP_UPLOAD_LIMIT=512M
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:05 GMT
 ENV PHP_OPCACHE_MEMORY_CONSUMPTION=128
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:05 GMT
 RUN set -ex;         savedAptMark="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libcurl4-openssl-dev         libevent-dev         libfreetype6-dev         libgmp-dev         libicu-dev         libjpeg-dev         libldap2-dev         liblz4-dev         libmagickwand-dev         libmemcached-dev         libpng-dev         libpq-dev         libwebp-dev         libxml2-dev         libzip-dev     ;         debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)";     docker-php-ext-configure ftp --with-ftp-ssl;     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp;     docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch";     docker-php-ext-install -j "$(nproc)"         bcmath         exif         ftp         gd         gmp         intl         ldap         pcntl         pdo_mysql         pdo_pgsql         sysvsem         zip     ;         pecl install APCu-5.1.28;     pecl install igbinary-3.2.17RC1;     pecl install imagick-3.8.1;     pecl install --configureoptions 'enable-memcached-igbinary="yes"'         memcached-3.4.0;     pecl install --configureoptions 'enable-redis-igbinary="yes" enable-redis-zstd="yes" enable-redis-lz4="yes"'         redis-6.3.0;         docker-php-ext-enable         apcu         igbinary         imagick         memcached         redis     ;     rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark;     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so         | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'         | sort -u         | xargs -rt dpkg-query --search         | awk 'sub(":$", "", $1) { print $1 }'         | sort -u         | xargs -rt apt-mark manual;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:05 GMT
 RUN {         echo 'opcache.enable=1';         echo 'opcache.interned_strings_buffer=32';         echo 'opcache.max_accelerated_files=10000';         echo 'opcache.memory_consumption=${PHP_OPCACHE_MEMORY_CONSUMPTION}';         echo 'opcache.save_comments=1';         echo 'opcache.revalidate_freq=60';         echo 'opcache.jit=1255';         echo 'opcache.jit_buffer_size=8M';     } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini";         echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini";         {         echo 'apc.serializer=igbinary';         echo 'session.serialize_handler=igbinary';         echo 'session.upload_progress.enabled=0';     } >> "${PHP_INI_DIR}/conf.d/docker-php-ext-igbinary.ini";         {         echo 'memory_limit=${PHP_MEMORY_LIMIT}';         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}';         echo 'post_max_size=${PHP_UPLOAD_LIMIT}';     } > "${PHP_INI_DIR}/conf.d/nextcloud.ini";         mkdir /var/www/data;     mkdir -p /docker-entrypoint-hooks.d/pre-installation              /docker-entrypoint-hooks.d/post-installation              /docker-entrypoint-hooks.d/pre-upgrade              /docker-entrypoint-hooks.d/post-upgrade              /docker-entrypoint-hooks.d/before-starting;     chown -R www-data:root /var/www;     chmod -R g=u /var/www # buildkit
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:05 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:05 GMT
 RUN a2enmod headers rewrite remoteip ;     {      echo 'RemoteIPHeader X-Real-IP';      echo 'RemoteIPInternalProxy 10.0.0.0/8';      echo 'RemoteIPInternalProxy 172.16.0.0/12';      echo 'RemoteIPInternalProxy 192.168.0.0/16';     } > /etc/apache2/conf-available/remoteip.conf;     a2enconf remoteip # buildkit
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:05 GMT
 ENV APACHE_BODY_LIMIT=1073741824
-# Tue, 24 Nov 2026 06:18:34 GMT
+# Thu, 10 Dec 2026 23:07:06 GMT
 RUN {      echo 'LimitRequestBody ${APACHE_BODY_LIMIT}';     } > /etc/apache2/conf-available/apache-limits.conf;     a2enconf apache-limits # buildkit
-# Tue, 24 Nov 2026 06:18:34 GMT
-ENV NEXTCLOUD_VERSION=34.0.6
-# Tue, 24 Nov 2026 06:19:27 GMT
-RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:19:27 GMT
+# Thu, 10 Dec 2026 23:07:06 GMT
+ENV NEXTCLOUD_VERSION=35.0.4
+# Thu, 10 Dec 2026 23:07:56 GMT
+RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
+# Thu, 10 Dec 2026 23:07:56 GMT
 COPY *.sh upgrade.exclude / # buildkit
-# Tue, 24 Nov 2026 06:19:27 GMT
+# Thu, 10 Dec 2026 23:07:56 GMT
 COPY config/* /usr/src/nextcloud/config/ # buildkit
-# Tue, 24 Nov 2026 06:19:27 GMT
+# Thu, 10 Dec 2026 23:07:56 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 06:19:27 GMT
+# Thu, 10 Dec 2026 23:07:56 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -402,69 +402,69 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b4d2d3004a96ac1e35718b0ab8288a77da3f538acda0997bf8956234be141ca`  
-		Last Modified: Tue, 24 Nov 2026 06:19:59 GMT  
-		Size: 20.6 MB (20557014 bytes)  
+	-	`sha256:42daaf0fc6a751315e1beff63958703e55585d0ccdafafa2fd5ee83e61896b43`  
+		Last Modified: Thu, 10 Dec 2026 23:08:27 GMT  
+		Size: 20.6 MB (20576901 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7129a0e1a2dab160c628cab619911a86bc58296f133c164d7d8dc76f2f2bdf4a`  
-		Last Modified: Tue, 24 Nov 2026 06:19:59 GMT  
-		Size: 35.1 MB (35081134 bytes)  
+	-	`sha256:2c2177030e946ee84e7fc964fd70b39792e28662e7609b391a405df0dc4624df`  
+		Last Modified: Thu, 10 Dec 2026 23:08:28 GMT  
+		Size: 38.3 MB (38251721 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:255b6371632d5958f0195c4f18ee46752996ffff9ca3d83aaf9bd0d47f20949b`  
-		Last Modified: Tue, 24 Nov 2026 06:19:58 GMT  
+	-	`sha256:478375bdb8c98ca89e89b9caece4bd7b94f401c934202871584cb78bd9106aa4`  
+		Last Modified: Thu, 10 Dec 2026 23:08:26 GMT  
 		Size: 804.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4ef15ee1440e25b7b9c05c2d0fd7990dbefc3023cc1f66fa244e42a593b757c6`  
-		Last Modified: Tue, 24 Nov 2026 06:19:58 GMT  
+	-	`sha256:62fe8f971fce8a7e48de8e2f4a18a2fb76e0a59cc316ad5d4c5f73bb1597cc39`  
+		Last Modified: Thu, 10 Dec 2026 23:08:26 GMT  
 		Size: 576.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8b7adfdc2ac39140550e8a732a9005a3b14855365440be1fb9cd2ffab139654`  
-		Last Modified: Tue, 24 Nov 2026 06:19:59 GMT  
-		Size: 403.0 B  
+	-	`sha256:51772d891cba6b4206c252c0c08afb381ffc2d43f757ddaa707bcf29cbc5c472`  
+		Last Modified: Thu, 10 Dec 2026 23:08:28 GMT  
+		Size: 406.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e25fd5ae74dd263a19f27de003ad454bbcf05cd572cb73ffe5e5d3e42aa729b1`  
-		Last Modified: Tue, 24 Nov 2026 06:20:05 GMT  
-		Size: 272.8 MB (272784819 bytes)  
+	-	`sha256:578c61e00b59a145ed76e3d367c461dcbd73dd8879bb299d1f5a6ba016b8b715`  
+		Last Modified: Thu, 10 Dec 2026 23:08:33 GMT  
+		Size: 276.6 MB (276599556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:764e4a626bb8c01578cfd75a910239ca38f737e463c6e2561e93b579497ded97`  
-		Last Modified: Tue, 24 Nov 2026 06:20:00 GMT  
-		Size: 4.2 KB (4150 bytes)  
+	-	`sha256:b396557197e23cf1ce437479003090242a1774f14303baab8896108ad53bce66`  
+		Last Modified: Thu, 10 Dec 2026 23:08:29 GMT  
+		Size: 4.2 KB (4151 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6a3224500a1614494a0ead79811e576e4be2959322ba411ffcce3539257d320`  
-		Last Modified: Tue, 24 Nov 2026 06:20:00 GMT  
+	-	`sha256:613f7c7fd665844e6c4371433397dff124b0f5386bd2001eedfb526f524448c0`  
+		Last Modified: Thu, 10 Dec 2026 23:08:29 GMT  
 		Size: 2.6 KB (2591 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nextcloud:stable` - unknown; unknown
 
 ```console
-$ docker pull nextcloud@sha256:389b322df347ff222bb3e756f3b2c79dfe0e95073c947697b407b74520c1590a
+$ docker pull nextcloud@sha256:2b71149224407346a9bb32a8a6b67aaf51ce32988cc716e992c5a97347957e38
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.5 KB (62543 bytes)**  
+-	Total Size: **63.2 KB (63169 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4366a34fbd92b370e58c03b2234974986905998651a4ed42090eab162b4a608f`
+-	Image ID: `sha256:7b3d62731c2ede5660dd19381ee462dcc9ec850ac1a85337cbe06e03f92fc1be`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6ce17ef9b5c8487bc135ddfab21609af65a02d4d15c5a4f8a6dc1b502abccb76`  
-		Last Modified: Tue, 24 Nov 2026 06:19:57 GMT  
-		Size: 62.5 KB (62543 bytes)  
+	-	`sha256:c644e8cc15a50b56954278304c4bacbfe9066f246c49d4694f9d2466102a7c53`  
+		Last Modified: Thu, 10 Dec 2026 23:08:26 GMT  
+		Size: 63.2 KB (63169 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nextcloud:stable` - linux; arm variant v7
 
 ```console
-$ docker pull nextcloud@sha256:5359c160cf87a81f5e46bb3c130f3f77f548049ea04ce6fa4fd07daf7068e3b2
+$ docker pull nextcloud@sha256:d1c6af23a91005feb67c0aeaa2f8248d636cdab983fc78cb4f0cee45003ee686
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **469.6 MB (469645052 bytes)**  
+-	Total Size: **476.4 MB (476406606 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2f06e865384c9a33468f5a8fc7e8d1ea87abca63aab3dbef1591131a310c893`
+-	Image ID: `sha256:9ec4024f0e55abf9fa90662dfe3644215adf22b0f7135d5331a94d895ca64d08`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -527,37 +527,37 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:32:26 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 06:35:54 GMT
+# Thu, 10 Dec 2026 23:03:59 GMT
 RUN set -ex;         apt-get update;     apt-get install -y --no-install-recommends         busybox-static         bzip2         libldap-common         libmagickcore-7.q16-10-extra         rsync     ;     apt-get dist-clean;         mkdir -p /var/spool/cron/crontabs;     echo '*/5 * * * * php -f /var/www/html/cron.php' > /var/spool/cron/crontabs/www-data # buildkit
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 ENV PHP_MEMORY_LIMIT=512M
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 ENV PHP_UPLOAD_LIMIT=512M
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 ENV PHP_OPCACHE_MEMORY_CONSUMPTION=128
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 RUN set -ex;         savedAptMark="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libcurl4-openssl-dev         libevent-dev         libfreetype6-dev         libgmp-dev         libicu-dev         libjpeg-dev         libldap2-dev         liblz4-dev         libmagickwand-dev         libmemcached-dev         libpng-dev         libpq-dev         libwebp-dev         libxml2-dev         libzip-dev     ;         debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)";     docker-php-ext-configure ftp --with-ftp-ssl;     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp;     docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch";     docker-php-ext-install -j "$(nproc)"         bcmath         exif         ftp         gd         gmp         intl         ldap         pcntl         pdo_mysql         pdo_pgsql         sysvsem         zip     ;         pecl install APCu-5.1.28;     pecl install igbinary-3.2.17RC1;     pecl install imagick-3.8.1;     pecl install --configureoptions 'enable-memcached-igbinary="yes"'         memcached-3.4.0;     pecl install --configureoptions 'enable-redis-igbinary="yes" enable-redis-zstd="yes" enable-redis-lz4="yes"'         redis-6.3.0;         docker-php-ext-enable         apcu         igbinary         imagick         memcached         redis     ;     rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark;     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so         | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'         | sort -u         | xargs -rt dpkg-query --search         | awk 'sub(":$", "", $1) { print $1 }'         | sort -u         | xargs -rt apt-mark manual;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 RUN {         echo 'opcache.enable=1';         echo 'opcache.interned_strings_buffer=32';         echo 'opcache.max_accelerated_files=10000';         echo 'opcache.memory_consumption=${PHP_OPCACHE_MEMORY_CONSUMPTION}';         echo 'opcache.save_comments=1';         echo 'opcache.revalidate_freq=60';         echo 'opcache.jit=1255';         echo 'opcache.jit_buffer_size=8M';     } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini";         echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini";         {         echo 'apc.serializer=igbinary';         echo 'session.serialize_handler=igbinary';         echo 'session.upload_progress.enabled=0';     } >> "${PHP_INI_DIR}/conf.d/docker-php-ext-igbinary.ini";         {         echo 'memory_limit=${PHP_MEMORY_LIMIT}';         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}';         echo 'post_max_size=${PHP_UPLOAD_LIMIT}';     } > "${PHP_INI_DIR}/conf.d/nextcloud.ini";         mkdir /var/www/data;     mkdir -p /docker-entrypoint-hooks.d/pre-installation              /docker-entrypoint-hooks.d/post-installation              /docker-entrypoint-hooks.d/pre-upgrade              /docker-entrypoint-hooks.d/post-upgrade              /docker-entrypoint-hooks.d/before-starting;     chown -R www-data:root /var/www;     chmod -R g=u /var/www # buildkit
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 RUN a2enmod headers rewrite remoteip ;     {      echo 'RemoteIPHeader X-Real-IP';      echo 'RemoteIPInternalProxy 10.0.0.0/8';      echo 'RemoteIPInternalProxy 172.16.0.0/12';      echo 'RemoteIPInternalProxy 192.168.0.0/16';     } > /etc/apache2/conf-available/remoteip.conf;     a2enconf remoteip # buildkit
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 ENV APACHE_BODY_LIMIT=1073741824
-# Tue, 24 Nov 2026 06:39:17 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
 RUN {      echo 'LimitRequestBody ${APACHE_BODY_LIMIT}';     } > /etc/apache2/conf-available/apache-limits.conf;     a2enconf apache-limits # buildkit
-# Tue, 24 Nov 2026 06:39:17 GMT
-ENV NEXTCLOUD_VERSION=34.0.6
-# Tue, 24 Nov 2026 06:40:05 GMT
-RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:40:06 GMT
+# Thu, 10 Dec 2026 23:07:18 GMT
+ENV NEXTCLOUD_VERSION=35.0.4
+# Thu, 10 Dec 2026 23:08:08 GMT
+RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
+# Thu, 10 Dec 2026 23:08:08 GMT
 COPY *.sh upgrade.exclude / # buildkit
-# Tue, 24 Nov 2026 06:40:06 GMT
+# Thu, 10 Dec 2026 23:08:08 GMT
 COPY config/* /usr/src/nextcloud/config/ # buildkit
-# Tue, 24 Nov 2026 06:40:06 GMT
+# Thu, 10 Dec 2026 23:08:08 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 06:40:06 GMT
+# Thu, 10 Dec 2026 23:08:08 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -618,69 +618,69 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:01a876ad27d503eaf272e3b8b61af2ac2bd8104044fe54baa6e464e7ff7997fc`  
-		Last Modified: Tue, 24 Nov 2026 06:40:37 GMT  
-		Size: 18.4 MB (18443370 bytes)  
+	-	`sha256:5ece25acf1c56bc86b18d0cf679888e10416e90795256ba4563b47db451cbb2c`  
+		Last Modified: Thu, 10 Dec 2026 23:08:40 GMT  
+		Size: 18.5 MB (18462329 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b05f76ed54d60c5c2d13208adcfd8ae4eac30d7b3ef8ae6df256053501cb7fef`  
-		Last Modified: Tue, 24 Nov 2026 06:40:37 GMT  
-		Size: 34.7 MB (34665703 bytes)  
+	-	`sha256:c1cde9cbec11ea76c56c5c2f38c3df9450d020403989bbdeff4e8cedf50271b3`  
+		Last Modified: Thu, 10 Dec 2026 23:08:41 GMT  
+		Size: 37.6 MB (37592853 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:85b53a7fdc70f985008fab5cfc311c34b0b123c836adedfa8c0d3a218bb54c51`  
-		Last Modified: Tue, 24 Nov 2026 06:40:36 GMT  
+	-	`sha256:61b8eb5c987d42a7964c5157030aab41c0af91cad8568e86e067d31bed621360`  
+		Last Modified: Thu, 10 Dec 2026 23:08:39 GMT  
 		Size: 803.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d72fb0b97ba078024a54afeb65e0e4f4fdeed11d5576736e0f03d762ab5c593c`  
-		Last Modified: Tue, 24 Nov 2026 06:40:36 GMT  
-		Size: 574.0 B  
+	-	`sha256:0352875651c2bb06412b5b5d57d76588f0bce212285270b94782fa53c33f572f`  
+		Last Modified: Thu, 10 Dec 2026 23:08:39 GMT  
+		Size: 571.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30d6208f8144ce8d123c5ff6712a66b5a4bf2a1e7732eac7f84a29b405c43ed3`  
-		Last Modified: Tue, 24 Nov 2026 06:40:37 GMT  
+	-	`sha256:8d2fe3c4a41369bc486e756ec61bb00948c740e325c99c81c14bc81a7d3ebcb7`  
+		Last Modified: Thu, 10 Dec 2026 23:08:40 GMT  
 		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1912d3f80bd84902ab25e73983cf23165a28322853c57281a3fd6358d964f2bc`  
-		Last Modified: Tue, 24 Nov 2026 06:40:42 GMT  
-		Size: 272.8 MB (272784893 bytes)  
+	-	`sha256:330023d137a1ada211f2a29d4b46a4d0b92a65f57de4f2fa05a53d1232924274`  
+		Last Modified: Thu, 10 Dec 2026 23:08:46 GMT  
+		Size: 276.6 MB (276600342 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa33dd1dc6ccdb8f27bd8d886b2bef4cbbc728f282bcb323c44a793dbf378329`  
-		Last Modified: Tue, 24 Nov 2026 06:40:38 GMT  
-		Size: 4.2 KB (4150 bytes)  
+	-	`sha256:ba065166285a0f406a0798bce36c71929e5996e254bc33945a6777d7721b124a`  
+		Last Modified: Thu, 10 Dec 2026 23:08:42 GMT  
+		Size: 4.1 KB (4149 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a979af144bf6b5b2fa1c41c277f2672ed64b55460801d3256552425cb0a54155`  
-		Last Modified: Tue, 24 Nov 2026 06:40:38 GMT  
+	-	`sha256:847a2234ef4408a1781c19a384fcf130d28f3abe402e92825f8144c806bd8e2c`  
+		Last Modified: Thu, 10 Dec 2026 23:08:42 GMT  
 		Size: 2.6 KB (2586 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nextcloud:stable` - unknown; unknown
 
 ```console
-$ docker pull nextcloud@sha256:307c14924bc1570b6989fae95ce6019455d8ab8c661c0aee40a386964bd78ae0
+$ docker pull nextcloud@sha256:37f69b090b2355c6ec2387e719d2914b7d540d047bf2c4a90cd3b26588cd6890
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.5 KB (62545 bytes)**  
+-	Total Size: **63.2 KB (63169 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:79201f69e2f077cc287b08fcc3523b2d830ccaaf91131b50d81c2ab166bba4ca`
+-	Image ID: `sha256:3b6388a8a3d1f068abf9fbdae1837dadb5d362e752b64ea5352ffb58c1ce4ac4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9dfa0765473b630452ef25c4e9040b75203030a3df3132850ca1b05aed87c3d0`  
-		Last Modified: Tue, 24 Nov 2026 06:40:35 GMT  
-		Size: 62.5 KB (62545 bytes)  
+	-	`sha256:0519672c62d6bc8d3dcbe540858023d94977111102a1fe27bcdea3a2b1b5bb80`  
+		Last Modified: Thu, 10 Dec 2026 23:08:39 GMT  
+		Size: 63.2 KB (63169 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nextcloud:stable` - linux; arm64 variant v8
 
 ```console
-$ docker pull nextcloud@sha256:c6f43737a81c4b26afaf15acb02845759d866b5766ab0668808a3f5ed7ea5f3c
+$ docker pull nextcloud@sha256:7b598b57b95b516e101691070a89dc784804a52bcb1b997fa16fc5dd1b9c63b1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **504.1 MB (504120626 bytes)**  
+-	Total Size: **512.1 MB (512061770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:95cc8ae578147f4307eef43bd5b72238fb523e4ba3b4a052860b8cafa3c45183`
+-	Image ID: `sha256:f9cf01db7a13cefd2e65a1617d2ec9b5e2e81c9e59f896edff7c680a97af5f20`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -743,37 +743,37 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:24:11 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:46:07 GMT
+# Thu, 10 Dec 2026 22:59:50 GMT
 RUN set -ex;         apt-get update;     apt-get install -y --no-install-recommends         busybox-static         bzip2         libldap-common         libmagickcore-7.q16-10-extra         rsync     ;     apt-get dist-clean;         mkdir -p /var/spool/cron/crontabs;     echo '*/5 * * * * php -f /var/www/html/cron.php' > /var/spool/cron/crontabs/www-data # buildkit
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 ENV PHP_MEMORY_LIMIT=512M
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 ENV PHP_UPLOAD_LIMIT=512M
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 ENV PHP_OPCACHE_MEMORY_CONSUMPTION=128
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 RUN set -ex;         savedAptMark="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libcurl4-openssl-dev         libevent-dev         libfreetype6-dev         libgmp-dev         libicu-dev         libjpeg-dev         libldap2-dev         liblz4-dev         libmagickwand-dev         libmemcached-dev         libpng-dev         libpq-dev         libwebp-dev         libxml2-dev         libzip-dev     ;         debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)";     docker-php-ext-configure ftp --with-ftp-ssl;     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp;     docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch";     docker-php-ext-install -j "$(nproc)"         bcmath         exif         ftp         gd         gmp         intl         ldap         pcntl         pdo_mysql         pdo_pgsql         sysvsem         zip     ;         pecl install APCu-5.1.28;     pecl install igbinary-3.2.17RC1;     pecl install imagick-3.8.1;     pecl install --configureoptions 'enable-memcached-igbinary="yes"'         memcached-3.4.0;     pecl install --configureoptions 'enable-redis-igbinary="yes" enable-redis-zstd="yes" enable-redis-lz4="yes"'         redis-6.3.0;         docker-php-ext-enable         apcu         igbinary         imagick         memcached         redis     ;     rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark;     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so         | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'         | sort -u         | xargs -rt dpkg-query --search         | awk 'sub(":$", "", $1) { print $1 }'         | sort -u         | xargs -rt apt-mark manual;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 RUN {         echo 'opcache.enable=1';         echo 'opcache.interned_strings_buffer=32';         echo 'opcache.max_accelerated_files=10000';         echo 'opcache.memory_consumption=${PHP_OPCACHE_MEMORY_CONSUMPTION}';         echo 'opcache.save_comments=1';         echo 'opcache.revalidate_freq=60';         echo 'opcache.jit=1255';         echo 'opcache.jit_buffer_size=8M';     } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini";         echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini";         {         echo 'apc.serializer=igbinary';         echo 'session.serialize_handler=igbinary';         echo 'session.upload_progress.enabled=0';     } >> "${PHP_INI_DIR}/conf.d/docker-php-ext-igbinary.ini";         {         echo 'memory_limit=${PHP_MEMORY_LIMIT}';         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}';         echo 'post_max_size=${PHP_UPLOAD_LIMIT}';     } > "${PHP_INI_DIR}/conf.d/nextcloud.ini";         mkdir /var/www/data;     mkdir -p /docker-entrypoint-hooks.d/pre-installation              /docker-entrypoint-hooks.d/post-installation              /docker-entrypoint-hooks.d/pre-upgrade              /docker-entrypoint-hooks.d/post-upgrade              /docker-entrypoint-hooks.d/before-starting;     chown -R www-data:root /var/www;     chmod -R g=u /var/www # buildkit
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 RUN a2enmod headers rewrite remoteip ;     {      echo 'RemoteIPHeader X-Real-IP';      echo 'RemoteIPInternalProxy 10.0.0.0/8';      echo 'RemoteIPInternalProxy 172.16.0.0/12';      echo 'RemoteIPInternalProxy 192.168.0.0/16';     } > /etc/apache2/conf-available/remoteip.conf;     a2enconf remoteip # buildkit
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 ENV APACHE_BODY_LIMIT=1073741824
-# Tue, 24 Nov 2026 05:49:01 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
 RUN {      echo 'LimitRequestBody ${APACHE_BODY_LIMIT}';     } > /etc/apache2/conf-available/apache-limits.conf;     a2enconf apache-limits # buildkit
-# Tue, 24 Nov 2026 05:49:01 GMT
-ENV NEXTCLOUD_VERSION=34.0.6
-# Tue, 24 Nov 2026 05:49:39 GMT
-RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:49:39 GMT
+# Thu, 10 Dec 2026 23:02:47 GMT
+ENV NEXTCLOUD_VERSION=35.0.4
+# Thu, 10 Dec 2026 23:03:26 GMT
+RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
+# Thu, 10 Dec 2026 23:03:26 GMT
 COPY *.sh upgrade.exclude / # buildkit
-# Tue, 24 Nov 2026 05:49:40 GMT
+# Thu, 10 Dec 2026 23:03:26 GMT
 COPY config/* /usr/src/nextcloud/config/ # buildkit
-# Tue, 24 Nov 2026 05:49:40 GMT
+# Thu, 10 Dec 2026 23:03:26 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:49:40 GMT
+# Thu, 10 Dec 2026 23:03:26 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -834,69 +834,69 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f2002f403f9faa83d8e4f0da2e70937bcc52cdd095cf76874b88fe376d03145`  
-		Last Modified: Tue, 24 Nov 2026 05:50:11 GMT  
-		Size: 20.2 MB (20190375 bytes)  
+	-	`sha256:2c2d614ee131b2c38063d3a2bbd06b221dbc878f9a40d7dbea88bffa6fc928aa`  
+		Last Modified: Thu, 10 Dec 2026 23:03:58 GMT  
+		Size: 20.2 MB (20209811 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b61055907a9fe1767025c89f6ffb8c56681986b640fb23598cdc7acba5206586`  
-		Last Modified: Tue, 24 Nov 2026 05:50:11 GMT  
-		Size: 36.8 MB (36839849 bytes)  
+	-	`sha256:e2cb39f133c9d81dc23af5eddc16cf68c9ffdfe6516ada06328803d1858c42f8`  
+		Last Modified: Thu, 10 Dec 2026 23:03:59 GMT  
+		Size: 40.9 MB (40946571 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:418c8daf09179f4abf1a9a766b0d84f42ad09d8f47c6c7f49ec7aa2bcc12c945`  
-		Last Modified: Tue, 24 Nov 2026 05:50:10 GMT  
+	-	`sha256:64c946495f17645718c80b1d29ca4f46de1d73e1ecc06bb24ddfce65da6d1e34`  
+		Last Modified: Thu, 10 Dec 2026 23:03:57 GMT  
 		Size: 804.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d894b34e879c7de7e4eec2cbcb52656396f73903322bfc9886f1eee5c5343a14`  
-		Last Modified: Tue, 24 Nov 2026 05:50:10 GMT  
-		Size: 568.0 B  
+	-	`sha256:545560cf9914f744ce291dde9df1321d7fe7bfd2cf526aa0a76abd2b198386c0`  
+		Last Modified: Thu, 10 Dec 2026 23:03:57 GMT  
+		Size: 573.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:367b7c86e5e31841ccc8e61ae6a87ec62a6ef3e650c1c322ced71faac2addd15`  
-		Last Modified: Tue, 24 Nov 2026 05:50:11 GMT  
-		Size: 397.0 B  
+	-	`sha256:b7755328e4c7969d14f86089332bc535886e5fcf311cc9fad67d7c7af4cabb89`  
+		Last Modified: Thu, 10 Dec 2026 23:03:59 GMT  
+		Size: 402.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3aafb2aa9edc7353d53bfae89e9991b22fdd410b0cb1318500f467e8793db51b`  
-		Last Modified: Tue, 24 Nov 2026 05:50:16 GMT  
-		Size: 272.8 MB (272788084 bytes)  
+	-	`sha256:df016b59b3e9d8c12bd77d021744df6a3b249167f4bf9a5d0f1d4df88b4b1b6c`  
+		Last Modified: Thu, 10 Dec 2026 23:04:04 GMT  
+		Size: 276.6 MB (276603066 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b9918a70dcde3c0a940ff1d4a842f326a7d36be85ce8a77dfbac9476c0b9775`  
-		Last Modified: Tue, 24 Nov 2026 05:50:12 GMT  
-		Size: 4.2 KB (4150 bytes)  
+	-	`sha256:986c3022cc155bf16b805a4a046b62965e118b3398e34f8028123d035dc3dfdc`  
+		Last Modified: Thu, 10 Dec 2026 23:03:59 GMT  
+		Size: 4.2 KB (4151 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f67dae79e2bb7f97afcb5e0e4f4ecdfc03ebec4d6758d6ad46ae771c46ca3b60`  
-		Last Modified: Tue, 24 Nov 2026 05:50:12 GMT  
-		Size: 2.6 KB (2590 bytes)  
+	-	`sha256:358be301ecd04cd2762fcfd8e89728c147157b66d91250af0f7bcc7ef6680794`  
+		Last Modified: Thu, 10 Dec 2026 23:04:00 GMT  
+		Size: 2.6 KB (2583 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nextcloud:stable` - unknown; unknown
 
 ```console
-$ docker pull nextcloud@sha256:d15c8b6316019aec89764693b3b898c96ffb33c1ac7ea658861c24b34f647c62
+$ docker pull nextcloud@sha256:2ee70b56d64b85fadfe042c0ea94ca3a97e2a7932cbde28bcef374278b316b95
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.6 KB (62612 bytes)**  
+-	Total Size: **63.2 KB (63243 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3c3831582816636b3f02adcc1b0525b6418883bb4cc7d56988c5cfd1e28e72b`
+-	Image ID: `sha256:f564f7cfd753966ef4b46f340d2797e29d35fbe5fd283d036466046c0364d106`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:107960ef110f89c39dd0f67bd8b48e35d36d3044ffa211d53aa7c33da93a45a1`  
-		Last Modified: Tue, 24 Nov 2026 05:50:09 GMT  
-		Size: 62.6 KB (62612 bytes)  
+	-	`sha256:b3ef607496e32c02071a4238eb7af6a73dd43e3b2e157508d60836a37a756786`  
+		Last Modified: Thu, 10 Dec 2026 23:03:57 GMT  
+		Size: 63.2 KB (63243 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nextcloud:stable` - linux; 386
 
 ```console
-$ docker pull nextcloud@sha256:54a924299e89b217039a74fdbb3192a684a7cc15d3f67f39dff9ae8c769ade70
+$ docker pull nextcloud@sha256:49c6076411299cdd4acff12c7f36873502743aa7c7464fd085c90f90f2449740
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **514.4 MB (514419801 bytes)**  
+-	Total Size: **522.0 MB (521984069 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22b6bf37c1a824fd32083930a4aa5d1c878d7347d39660893ec690e5b8680e96`
+-	Image ID: `sha256:92b818595e6eec6e25cdec3d38ccdb522d73ee35dd7d4f9458e6e674618f402f`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -959,37 +959,37 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:22:31 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:36:48 GMT
+# Thu, 10 Dec 2026 23:00:18 GMT
 RUN set -ex;         apt-get update;     apt-get install -y --no-install-recommends         busybox-static         bzip2         libldap-common         libmagickcore-7.q16-10-extra         rsync     ;     apt-get dist-clean;         mkdir -p /var/spool/cron/crontabs;     echo '*/5 * * * * php -f /var/www/html/cron.php' > /var/spool/cron/crontabs/www-data # buildkit
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:55 GMT
 ENV PHP_MEMORY_LIMIT=512M
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:55 GMT
 ENV PHP_UPLOAD_LIMIT=512M
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:55 GMT
 ENV PHP_OPCACHE_MEMORY_CONSUMPTION=128
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:55 GMT
 RUN set -ex;         savedAptMark="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libcurl4-openssl-dev         libevent-dev         libfreetype6-dev         libgmp-dev         libicu-dev         libjpeg-dev         libldap2-dev         liblz4-dev         libmagickwand-dev         libmemcached-dev         libpng-dev         libpq-dev         libwebp-dev         libxml2-dev         libzip-dev     ;         debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)";     docker-php-ext-configure ftp --with-ftp-ssl;     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp;     docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch";     docker-php-ext-install -j "$(nproc)"         bcmath         exif         ftp         gd         gmp         intl         ldap         pcntl         pdo_mysql         pdo_pgsql         sysvsem         zip     ;         pecl install APCu-5.1.28;     pecl install igbinary-3.2.17RC1;     pecl install imagick-3.8.1;     pecl install --configureoptions 'enable-memcached-igbinary="yes"'         memcached-3.4.0;     pecl install --configureoptions 'enable-redis-igbinary="yes" enable-redis-zstd="yes" enable-redis-lz4="yes"'         redis-6.3.0;         docker-php-ext-enable         apcu         igbinary         imagick         memcached         redis     ;     rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark;     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so         | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'         | sort -u         | xargs -rt dpkg-query --search         | awk 'sub(":$", "", $1) { print $1 }'         | sort -u         | xargs -rt apt-mark manual;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:56 GMT
 RUN {         echo 'opcache.enable=1';         echo 'opcache.interned_strings_buffer=32';         echo 'opcache.max_accelerated_files=10000';         echo 'opcache.memory_consumption=${PHP_OPCACHE_MEMORY_CONSUMPTION}';         echo 'opcache.save_comments=1';         echo 'opcache.revalidate_freq=60';         echo 'opcache.jit=1255';         echo 'opcache.jit_buffer_size=8M';     } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini";         echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini";         {         echo 'apc.serializer=igbinary';         echo 'session.serialize_handler=igbinary';         echo 'session.upload_progress.enabled=0';     } >> "${PHP_INI_DIR}/conf.d/docker-php-ext-igbinary.ini";         {         echo 'memory_limit=${PHP_MEMORY_LIMIT}';         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}';         echo 'post_max_size=${PHP_UPLOAD_LIMIT}';     } > "${PHP_INI_DIR}/conf.d/nextcloud.ini";         mkdir /var/www/data;     mkdir -p /docker-entrypoint-hooks.d/pre-installation              /docker-entrypoint-hooks.d/post-installation              /docker-entrypoint-hooks.d/pre-upgrade              /docker-entrypoint-hooks.d/post-upgrade              /docker-entrypoint-hooks.d/before-starting;     chown -R www-data:root /var/www;     chmod -R g=u /var/www # buildkit
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:56 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:56 GMT
 RUN a2enmod headers rewrite remoteip ;     {      echo 'RemoteIPHeader X-Real-IP';      echo 'RemoteIPInternalProxy 10.0.0.0/8';      echo 'RemoteIPInternalProxy 172.16.0.0/12';      echo 'RemoteIPInternalProxy 192.168.0.0/16';     } > /etc/apache2/conf-available/remoteip.conf;     a2enconf remoteip # buildkit
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:56 GMT
 ENV APACHE_BODY_LIMIT=1073741824
-# Tue, 24 Nov 2026 05:39:06 GMT
+# Thu, 10 Dec 2026 23:02:56 GMT
 RUN {      echo 'LimitRequestBody ${APACHE_BODY_LIMIT}';     } > /etc/apache2/conf-available/apache-limits.conf;     a2enconf apache-limits # buildkit
-# Tue, 24 Nov 2026 05:39:06 GMT
-ENV NEXTCLOUD_VERSION=34.0.6
-# Tue, 24 Nov 2026 05:39:43 GMT
-RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:39:43 GMT
+# Thu, 10 Dec 2026 23:02:56 GMT
+ENV NEXTCLOUD_VERSION=35.0.4
+# Thu, 10 Dec 2026 23:03:33 GMT
+RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
+# Thu, 10 Dec 2026 23:03:33 GMT
 COPY *.sh upgrade.exclude / # buildkit
-# Tue, 24 Nov 2026 05:39:43 GMT
+# Thu, 10 Dec 2026 23:03:33 GMT
 COPY config/* /usr/src/nextcloud/config/ # buildkit
-# Tue, 24 Nov 2026 05:39:43 GMT
+# Thu, 10 Dec 2026 23:03:33 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:39:43 GMT
+# Thu, 10 Dec 2026 23:03:33 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -1050,69 +1050,69 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8e00dff6621a4f652af49837ad1481e46d3a2f7d0e58c15207f8867f72ae3b62`  
-		Last Modified: Tue, 24 Nov 2026 05:40:11 GMT  
-		Size: 21.8 MB (21818704 bytes)  
+	-	`sha256:9a7a38b584a48f2f1043fcf43650a12eb8a3bc599c6a2f793115569823718172`  
+		Last Modified: Thu, 10 Dec 2026 23:04:05 GMT  
+		Size: 21.8 MB (21843062 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:91e2c9c1f911dcd1a5b186bde8b0dab60bb12e4ecd76f2e01e64ce904b3c27a4`  
-		Last Modified: Tue, 24 Nov 2026 05:40:11 GMT  
-		Size: 37.4 MB (37358814 bytes)  
+	-	`sha256:9074b5602539c6e72213c7313b229d6a718e3e854acdac49d3b3421ccedc2bb6`  
+		Last Modified: Thu, 10 Dec 2026 23:04:06 GMT  
+		Size: 41.1 MB (41083465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fbd2779e8ac7c7ee3aa2c5c69f5cb43521f303fdef71b2847ed11feb3b14f09`  
-		Last Modified: Tue, 24 Nov 2026 05:40:10 GMT  
-		Size: 805.0 B  
+	-	`sha256:47cac0cd85bd8dea7a705b15ace7be862ee6cdb163285d08b32db2d8f92ee364`  
+		Last Modified: Thu, 10 Dec 2026 23:04:04 GMT  
+		Size: 804.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2602750b49e0bb228c985f65291358a1d0b72af9391987320124dd523fb00e7f`  
-		Last Modified: Tue, 24 Nov 2026 05:40:10 GMT  
+	-	`sha256:3970eeefcb78f80235fd53ffe01b72a09a442a1ec17d79b697a15f1f4c3f7400`  
+		Last Modified: Thu, 10 Dec 2026 23:04:04 GMT  
 		Size: 572.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dbb7b8ad2962d18057d59356f89435bfeed19cc9043ac468fe23dd9a79f3ec4f`  
-		Last Modified: Tue, 24 Nov 2026 05:40:11 GMT  
-		Size: 399.0 B  
+	-	`sha256:38ec12c37af81ef0e112bd014e9a259e5dbe89a1ab1fe3cbe536906d3a946554`  
+		Last Modified: Thu, 10 Dec 2026 23:04:05 GMT  
+		Size: 402.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef084812bde57bd0bd86d67984576afaa37fa75ef181bcb5810071256d008950`  
-		Last Modified: Tue, 24 Nov 2026 05:40:16 GMT  
-		Size: 272.8 MB (272786638 bytes)  
+	-	`sha256:2150021fdbca9ad7d0b8a45024922abf383254f52a2972040d84cbfdbdf52c8d`  
+		Last Modified: Thu, 10 Dec 2026 23:04:11 GMT  
+		Size: 276.6 MB (276601901 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2182cb5ace2a885a5033afe8fd376f952f7fd1b7b90ea28f09faf7686102eda2`  
-		Last Modified: Tue, 24 Nov 2026 05:40:12 GMT  
-		Size: 4.2 KB (4150 bytes)  
+	-	`sha256:8e9be495f358f5a814c0aeb911d45335ce06bb3912749cf0836ee65d386cfa5f`  
+		Last Modified: Thu, 10 Dec 2026 23:04:06 GMT  
+		Size: 4.2 KB (4151 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca01eb6a725bd659baa83255fb9398280d3944ed31d09f4832931eb592ebf867`  
-		Last Modified: Tue, 24 Nov 2026 05:40:12 GMT  
-		Size: 2.6 KB (2588 bytes)  
+	-	`sha256:ee85a5509e467d1c04007c7bfd3d5eec71cd475774850267ea645d441656591b`  
+		Last Modified: Thu, 10 Dec 2026 23:04:06 GMT  
+		Size: 2.6 KB (2581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nextcloud:stable` - unknown; unknown
 
 ```console
-$ docker pull nextcloud@sha256:3cf1f808bb4a7f5340dc98070c987dcf775f4ca387c11a004488b3dde8482d85
+$ docker pull nextcloud@sha256:35d30765498dedd6f913037f32527061833e1604e16372e335b780c7789b8d35
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.3 KB (62289 bytes)**  
+-	Total Size: **62.9 KB (62887 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e0a55b6d30961b9c28e7bf84b541dedb8321131506ab113f8adb7b644513c80`
+-	Image ID: `sha256:ee57c222ff80dce009d802b5329e12dade9eeeaac4e99d2a3724a6a09eaf353d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6c558cc557607a594b35e45daceb24f963d554bf77e9767592f0a4e67139b216`  
-		Last Modified: Tue, 24 Nov 2026 05:40:09 GMT  
-		Size: 62.3 KB (62289 bytes)  
+	-	`sha256:6d28e7eacae962050fbca3cfa41ac3c9298f469df17c3dc5c899816c75db2747`  
+		Last Modified: Thu, 10 Dec 2026 23:04:04 GMT  
+		Size: 62.9 KB (62887 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nextcloud:stable` - linux; ppc64le
 
 ```console
-$ docker pull nextcloud@sha256:1690588dad9afaad4bfe3970cc4af18224d7534b8b99299d098f992cc8688fd7
+$ docker pull nextcloud@sha256:c03369fc48bb25e2213d3880a6095e680ec4265bfb97175b91d832962c5c2cee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **512.2 MB (512246632 bytes)**  
+-	Total Size: **520.2 MB (520184906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ecd41f4d37ce7da024c58a2c1fb0e12f8a5f3694bfbfd2274cbd79de0f70232`
+-	Image ID: `sha256:970e40e932610af7923b77a838c379db0f6f2951a8c3aeec6323b5c0092189ce`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -1175,37 +1175,37 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 05:08:16 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 16:09:27 GMT
+# Thu, 10 Dec 2026 23:11:25 GMT
 RUN set -ex;         apt-get update;     apt-get install -y --no-install-recommends         busybox-static         bzip2         libldap-common         libmagickcore-7.q16-10-extra         rsync     ;     apt-get dist-clean;         mkdir -p /var/spool/cron/crontabs;     echo '*/5 * * * * php -f /var/www/html/cron.php' > /var/spool/cron/crontabs/www-data # buildkit
-# Tue, 24 Nov 2026 16:15:25 GMT
+# Thu, 10 Dec 2026 23:17:42 GMT
 ENV PHP_MEMORY_LIMIT=512M
-# Tue, 24 Nov 2026 16:15:25 GMT
+# Thu, 10 Dec 2026 23:17:42 GMT
 ENV PHP_UPLOAD_LIMIT=512M
-# Tue, 24 Nov 2026 16:15:25 GMT
+# Thu, 10 Dec 2026 23:17:42 GMT
 ENV PHP_OPCACHE_MEMORY_CONSUMPTION=128
-# Tue, 24 Nov 2026 16:15:25 GMT
+# Thu, 10 Dec 2026 23:17:42 GMT
 RUN set -ex;         savedAptMark="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libcurl4-openssl-dev         libevent-dev         libfreetype6-dev         libgmp-dev         libicu-dev         libjpeg-dev         libldap2-dev         liblz4-dev         libmagickwand-dev         libmemcached-dev         libpng-dev         libpq-dev         libwebp-dev         libxml2-dev         libzip-dev     ;         debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)";     docker-php-ext-configure ftp --with-ftp-ssl;     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp;     docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch";     docker-php-ext-install -j "$(nproc)"         bcmath         exif         ftp         gd         gmp         intl         ldap         pcntl         pdo_mysql         pdo_pgsql         sysvsem         zip     ;         pecl install APCu-5.1.28;     pecl install igbinary-3.2.17RC1;     pecl install imagick-3.8.1;     pecl install --configureoptions 'enable-memcached-igbinary="yes"'         memcached-3.4.0;     pecl install --configureoptions 'enable-redis-igbinary="yes" enable-redis-zstd="yes" enable-redis-lz4="yes"'         redis-6.3.0;         docker-php-ext-enable         apcu         igbinary         imagick         memcached         redis     ;     rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark;     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so         | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'         | sort -u         | xargs -rt dpkg-query --search         | awk 'sub(":$", "", $1) { print $1 }'         | sort -u         | xargs -rt apt-mark manual;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 16:15:25 GMT
+# Thu, 10 Dec 2026 23:17:43 GMT
 RUN {         echo 'opcache.enable=1';         echo 'opcache.interned_strings_buffer=32';         echo 'opcache.max_accelerated_files=10000';         echo 'opcache.memory_consumption=${PHP_OPCACHE_MEMORY_CONSUMPTION}';         echo 'opcache.save_comments=1';         echo 'opcache.revalidate_freq=60';         echo 'opcache.jit=1255';         echo 'opcache.jit_buffer_size=8M';     } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini";         echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini";         {         echo 'apc.serializer=igbinary';         echo 'session.serialize_handler=igbinary';         echo 'session.upload_progress.enabled=0';     } >> "${PHP_INI_DIR}/conf.d/docker-php-ext-igbinary.ini";         {         echo 'memory_limit=${PHP_MEMORY_LIMIT}';         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}';         echo 'post_max_size=${PHP_UPLOAD_LIMIT}';     } > "${PHP_INI_DIR}/conf.d/nextcloud.ini";         mkdir /var/www/data;     mkdir -p /docker-entrypoint-hooks.d/pre-installation              /docker-entrypoint-hooks.d/post-installation              /docker-entrypoint-hooks.d/pre-upgrade              /docker-entrypoint-hooks.d/post-upgrade              /docker-entrypoint-hooks.d/before-starting;     chown -R www-data:root /var/www;     chmod -R g=u /var/www # buildkit
-# Tue, 24 Nov 2026 16:15:25 GMT
+# Thu, 10 Dec 2026 23:17:43 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 16:15:26 GMT
+# Thu, 10 Dec 2026 23:17:43 GMT
 RUN a2enmod headers rewrite remoteip ;     {      echo 'RemoteIPHeader X-Real-IP';      echo 'RemoteIPInternalProxy 10.0.0.0/8';      echo 'RemoteIPInternalProxy 172.16.0.0/12';      echo 'RemoteIPInternalProxy 192.168.0.0/16';     } > /etc/apache2/conf-available/remoteip.conf;     a2enconf remoteip # buildkit
-# Tue, 24 Nov 2026 16:15:26 GMT
+# Thu, 10 Dec 2026 23:17:43 GMT
 ENV APACHE_BODY_LIMIT=1073741824
-# Tue, 24 Nov 2026 16:15:26 GMT
+# Thu, 10 Dec 2026 23:17:44 GMT
 RUN {      echo 'LimitRequestBody ${APACHE_BODY_LIMIT}';     } > /etc/apache2/conf-available/apache-limits.conf;     a2enconf apache-limits # buildkit
-# Tue, 24 Nov 2026 16:15:26 GMT
-ENV NEXTCLOUD_VERSION=34.0.6
-# Tue, 24 Nov 2026 16:16:40 GMT
-RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 16:16:40 GMT
+# Thu, 10 Dec 2026 23:17:44 GMT
+ENV NEXTCLOUD_VERSION=35.0.4
+# Thu, 10 Dec 2026 23:21:16 GMT
+RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
+# Thu, 10 Dec 2026 23:21:17 GMT
 COPY *.sh upgrade.exclude / # buildkit
-# Tue, 24 Nov 2026 16:16:40 GMT
+# Thu, 10 Dec 2026 23:21:18 GMT
 COPY config/* /usr/src/nextcloud/config/ # buildkit
-# Tue, 24 Nov 2026 16:16:40 GMT
+# Thu, 10 Dec 2026 23:21:18 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 16:16:40 GMT
+# Thu, 10 Dec 2026 23:21:18 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -1266,57 +1266,57 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e8894e6bddfd86209fb4b7a9d5062f1b81e336ab0006e8e97b1cd39220c627f`  
-		Last Modified: Tue, 24 Nov 2026 16:17:38 GMT  
-		Size: 22.6 MB (22636484 bytes)  
+	-	`sha256:c2c7b8b9847ff522b2b06cb4a378dbe34b6d039cf7481eff27b25b4034192ee1`  
+		Last Modified: Thu, 10 Dec 2026 23:19:52 GMT  
+		Size: 22.6 MB (22645524 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce02e36bdef089dff9b10a9ec5cf3a176dbd5bd5ce8dbfa58b887449027631f1`  
-		Last Modified: Tue, 24 Nov 2026 16:17:38 GMT  
-		Size: 38.6 MB (38626910 bytes)  
+	-	`sha256:dfce4dd1b599f99234a0664b741ceaf94c702f3d60d1962f15a4d7634f1ca15f`  
+		Last Modified: Thu, 10 Dec 2026 23:19:53 GMT  
+		Size: 42.7 MB (42741814 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e1437257a389f37c442ad7ebc667d7391d93239110425fdedea2196e414db2a`  
-		Last Modified: Tue, 24 Nov 2026 16:17:37 GMT  
-		Size: 805.0 B  
+	-	`sha256:5e8fd115df566b7dab460bf1d8638a9f07938d352fe64dbb708dee3f3a5d6bcf`  
+		Last Modified: Thu, 10 Dec 2026 23:19:51 GMT  
+		Size: 807.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0ba8035fcaf35412fbb8e9f6728e1fa23b4feff64d1c5bcb7d80e4134f265607`  
-		Last Modified: Tue, 24 Nov 2026 16:17:37 GMT  
-		Size: 577.0 B  
+	-	`sha256:380edaebd0451e57606f4958aaacfca0725d9c78a1d7b21a5bc97df075839cd2`  
+		Last Modified: Thu, 10 Dec 2026 23:19:51 GMT  
+		Size: 572.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcda146ccb84f1b3571248a13f90844ad665280205ca7c38acb63495920ac3ef`  
-		Last Modified: Tue, 24 Nov 2026 16:17:38 GMT  
+	-	`sha256:45fc22b824ead08e89f7bf0d965bed2f27801d783f32816576a6ea95e332d7ae`  
+		Last Modified: Thu, 10 Dec 2026 23:19:52 GMT  
 		Size: 402.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a356d992ff5ca6cd6dc0200542323a2098aedfd3adfb62debabc3f3adb4c2f55`  
-		Last Modified: Tue, 24 Nov 2026 16:17:44 GMT  
-		Size: 272.8 MB (272788338 bytes)  
+	-	`sha256:18b05505b8dcce58933ef3ea4a9fd29a7b86185e2d6b87d29b7c68e009850ad8`  
+		Last Modified: Thu, 10 Dec 2026 23:22:29 GMT  
+		Size: 276.6 MB (276602674 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3dc907924ab3d6d9524d2c137497a8322a49c289cf4c8fdea35d13965bf79e1`  
-		Last Modified: Tue, 24 Nov 2026 16:17:39 GMT  
+	-	`sha256:8258c8b0f5425d0999e0d981e9b3df8231741285d7539edeec715174d1b7f1a0`  
+		Last Modified: Thu, 10 Dec 2026 23:22:23 GMT  
 		Size: 4.2 KB (4151 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f8fdcd1dfc390b51b1620cb5adfe6b5ac7b1a1ae57e602b578cdec795ea10cc`  
-		Last Modified: Tue, 24 Nov 2026 16:17:39 GMT  
-		Size: 2.6 KB (2591 bytes)  
+	-	`sha256:b8078a761fb11bf4dceeca2c6ae42fab4049d518d3192e78f4d940d71c98e09d`  
+		Last Modified: Thu, 10 Dec 2026 23:22:23 GMT  
+		Size: 2.6 KB (2588 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nextcloud:stable` - unknown; unknown
 
 ```console
-$ docker pull nextcloud@sha256:1aacfe74a729d5aefdd2ea1c7090933cd3ebd3d4fd0228cff92d5863db704aa6
+$ docker pull nextcloud@sha256:d0b0d5e366543e3d9789f1058e12bcaaa4e5e7f6fa3c9a0ee219af01f7150a89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.5 KB (62451 bytes)**  
+-	Total Size: **63.1 KB (63071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e20956a7f80fcfa0507437cb2fcbe054901eeae59a1c746c1cb3ace4a343ed06`
+-	Image ID: `sha256:35de0142fe32449ddda83a022aafdfc2c85aa85506ac2e392bb3ba72a2224157`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8bcef43a0ea97269a39ef8d5f2c799ec76187fb66fcb46dcf76a8bcbf75a3aac`  
-		Last Modified: Tue, 24 Nov 2026 16:17:36 GMT  
-		Size: 62.5 KB (62451 bytes)  
+	-	`sha256:2bf5c563e52cb56ba79ee731832649df62c1909ba42c59b4878e7fec1f0e5ac6`  
+		Last Modified: Thu, 10 Dec 2026 23:22:22 GMT  
+		Size: 63.1 KB (63071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nextcloud:stable` - linux; riscv64
@@ -1538,13 +1538,13 @@ $ docker pull nextcloud@sha256:6ff4d18d7359cdaa7a31844de3ae20eab54894de3638fc2fb
 ### `nextcloud:stable` - linux; s390x
 
 ```console
-$ docker pull nextcloud@sha256:791dbc146c92d063b8c9202bbf6b4690684e5b23175f7391012ce5dc0f00ae20
+$ docker pull nextcloud@sha256:a5e11b92c723f1862bbca1bb3189266b32f48d3424b4c4b80e6b549a666c2bcf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **486.8 MB (486837093 bytes)**  
+-	Total Size: **494.2 MB (494186852 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bbdd2255641872cf4816445af58af44ca92cf9d02b4a12fd9d6ee682c4775fb4`
+-	Image ID: `sha256:7a6fe8797e4b925c18381f95d50a0d86eef29f9faca0b5cbbcb3b98b4abde439`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -1607,37 +1607,37 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:25:41 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 06:02:59 GMT
+# Thu, 10 Dec 2026 23:33:38 GMT
 RUN set -ex;         apt-get update;     apt-get install -y --no-install-recommends         busybox-static         bzip2         libldap-common         libmagickcore-7.q16-10-extra         rsync     ;     apt-get dist-clean;         mkdir -p /var/spool/cron/crontabs;     echo '*/5 * * * * php -f /var/www/html/cron.php' > /var/spool/cron/crontabs/www-data # buildkit
-# Tue, 24 Nov 2026 06:05:14 GMT
+# Thu, 10 Dec 2026 23:41:23 GMT
 ENV PHP_MEMORY_LIMIT=512M
-# Tue, 24 Nov 2026 06:05:14 GMT
+# Thu, 10 Dec 2026 23:41:23 GMT
 ENV PHP_UPLOAD_LIMIT=512M
-# Tue, 24 Nov 2026 06:05:14 GMT
+# Thu, 10 Dec 2026 23:41:23 GMT
 ENV PHP_OPCACHE_MEMORY_CONSUMPTION=128
-# Tue, 24 Nov 2026 06:05:14 GMT
+# Thu, 10 Dec 2026 23:41:23 GMT
 RUN set -ex;         savedAptMark="$(apt-mark showmanual)";         apt-get update;     apt-get install -y --no-install-recommends         libcurl4-openssl-dev         libevent-dev         libfreetype6-dev         libgmp-dev         libicu-dev         libjpeg-dev         libldap2-dev         liblz4-dev         libmagickwand-dev         libmemcached-dev         libpng-dev         libpq-dev         libwebp-dev         libxml2-dev         libzip-dev     ;         debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)";     docker-php-ext-configure ftp --with-ftp-ssl;     docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp;     docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch";     docker-php-ext-install -j "$(nproc)"         bcmath         exif         ftp         gd         gmp         intl         ldap         pcntl         pdo_mysql         pdo_pgsql         sysvsem         zip     ;         pecl install APCu-5.1.28;     pecl install igbinary-3.2.17RC1;     pecl install imagick-3.8.1;     pecl install --configureoptions 'enable-memcached-igbinary="yes"'         memcached-3.4.0;     pecl install --configureoptions 'enable-redis-igbinary="yes" enable-redis-zstd="yes" enable-redis-lz4="yes"'         redis-6.3.0;         docker-php-ext-enable         apcu         igbinary         imagick         memcached         redis     ;     rm -r /tmp/pear;         apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark;     ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so         | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'         | sort -u         | xargs -rt dpkg-query --search         | awk 'sub(":$", "", $1) { print $1 }'         | sort -u         | xargs -rt apt-mark manual;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:05:14 GMT
+# Thu, 10 Dec 2026 23:41:24 GMT
 RUN {         echo 'opcache.enable=1';         echo 'opcache.interned_strings_buffer=32';         echo 'opcache.max_accelerated_files=10000';         echo 'opcache.memory_consumption=${PHP_OPCACHE_MEMORY_CONSUMPTION}';         echo 'opcache.save_comments=1';         echo 'opcache.revalidate_freq=60';         echo 'opcache.jit=1255';         echo 'opcache.jit_buffer_size=8M';     } > "${PHP_INI_DIR}/conf.d/opcache-recommended.ini";         echo 'apc.enable_cli=1' >> "${PHP_INI_DIR}/conf.d/docker-php-ext-apcu.ini";         {         echo 'apc.serializer=igbinary';         echo 'session.serialize_handler=igbinary';         echo 'session.upload_progress.enabled=0';     } >> "${PHP_INI_DIR}/conf.d/docker-php-ext-igbinary.ini";         {         echo 'memory_limit=${PHP_MEMORY_LIMIT}';         echo 'upload_max_filesize=${PHP_UPLOAD_LIMIT}';         echo 'post_max_size=${PHP_UPLOAD_LIMIT}';     } > "${PHP_INI_DIR}/conf.d/nextcloud.ini";         mkdir /var/www/data;     mkdir -p /docker-entrypoint-hooks.d/pre-installation              /docker-entrypoint-hooks.d/post-installation              /docker-entrypoint-hooks.d/pre-upgrade              /docker-entrypoint-hooks.d/post-upgrade              /docker-entrypoint-hooks.d/before-starting;     chown -R www-data:root /var/www;     chmod -R g=u /var/www # buildkit
-# Tue, 24 Nov 2026 06:05:14 GMT
+# Thu, 10 Dec 2026 23:41:24 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 06:05:14 GMT
+# Thu, 10 Dec 2026 23:41:25 GMT
 RUN a2enmod headers rewrite remoteip ;     {      echo 'RemoteIPHeader X-Real-IP';      echo 'RemoteIPInternalProxy 10.0.0.0/8';      echo 'RemoteIPInternalProxy 172.16.0.0/12';      echo 'RemoteIPInternalProxy 192.168.0.0/16';     } > /etc/apache2/conf-available/remoteip.conf;     a2enconf remoteip # buildkit
-# Tue, 24 Nov 2026 06:05:14 GMT
+# Thu, 10 Dec 2026 23:41:25 GMT
 ENV APACHE_BODY_LIMIT=1073741824
-# Tue, 24 Nov 2026 06:05:15 GMT
+# Thu, 10 Dec 2026 23:41:26 GMT
 RUN {      echo 'LimitRequestBody ${APACHE_BODY_LIMIT}';     } > /etc/apache2/conf-available/apache-limits.conf;     a2enconf apache-limits # buildkit
-# Tue, 24 Nov 2026 06:05:15 GMT
-ENV NEXTCLOUD_VERSION=34.0.6
-# Tue, 24 Nov 2026 06:05:46 GMT
-RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v34.0.6/nextcloud-34.0.6.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:05:46 GMT
+# Thu, 10 Dec 2026 23:41:26 GMT
+ENV NEXTCLOUD_VERSION=35.0.4
+# Thu, 10 Dec 2026 23:42:27 GMT
+RUN set -ex;     fetchDeps="         gnupg         dirmngr     ";     apt-get update;     apt-get install -y --no-install-recommends $fetchDeps;         curl -fsSL -o nextcloud.tar.bz2 "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2";     curl -fsSL -o nextcloud.tar.bz2.asc "https://github.com/nextcloud-releases/server/releases/download/v35.0.4/nextcloud-35.0.4.tar.bz2.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 28806A878AE423A28372792ED75899B9A724937A;     gpg --batch --verify nextcloud.tar.bz2.asc nextcloud.tar.bz2;     tar -xjf nextcloud.tar.bz2 -C /usr/src/;     gpgconf --kill all;     rm nextcloud.tar.bz2.asc nextcloud.tar.bz2;     rm -rf "$GNUPGHOME" /usr/src/nextcloud/updater;     mkdir -p /usr/src/nextcloud/data;     mkdir -p /usr/src/nextcloud/custom_apps;     chmod +x /usr/src/nextcloud/occ;         apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps;     apt-get dist-clean # buildkit
+# Thu, 10 Dec 2026 23:42:28 GMT
 COPY *.sh upgrade.exclude / # buildkit
-# Tue, 24 Nov 2026 06:05:46 GMT
+# Thu, 10 Dec 2026 23:42:29 GMT
 COPY config/* /usr/src/nextcloud/config/ # buildkit
-# Tue, 24 Nov 2026 06:05:46 GMT
+# Thu, 10 Dec 2026 23:42:29 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 06:05:46 GMT
+# Thu, 10 Dec 2026 23:42:29 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -1698,55 +1698,55 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0ea370a8cf810d01f8e3a03c844e0af9ffdde7b47efcaa83dbe1017027dc5f21`  
-		Last Modified: Tue, 24 Nov 2026 06:06:24 GMT  
-		Size: 20.8 MB (20826640 bytes)  
+	-	`sha256:7ec4f47b9a724245ed4bb4b22d700e7edb3b2884e1fd9772165453b628b8c854`  
+		Last Modified: Thu, 10 Dec 2026 23:43:23 GMT  
+		Size: 20.9 MB (20850370 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bfa05ef41f7402cc2fff1951567aab68a0501f133d554431a27c9d061ddb91`  
-		Last Modified: Tue, 24 Nov 2026 06:06:25 GMT  
-		Size: 37.1 MB (37095714 bytes)  
+	-	`sha256:ddd63ce5ec35f41c9ec0d0c0b7917ce0a191ea20bbe78b67135be6b5c27260ff`  
+		Last Modified: Thu, 10 Dec 2026 23:43:24 GMT  
+		Size: 40.6 MB (40604174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce12c8d940bee0c44cb0c5d5a1a213c00b44cf31fadd7971e3941425f3828dcc`  
-		Last Modified: Tue, 24 Nov 2026 06:06:22 GMT  
-		Size: 802.0 B  
+	-	`sha256:165d10aa1fb2d1d4a5c2643ad756fcdd8cf9053ba2bc346c0c3dda4b1256afa3`  
+		Last Modified: Thu, 10 Dec 2026 23:43:22 GMT  
+		Size: 808.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b0d4e1a951495222f9c78a0e752b6118cb867584ce1835ba47d984c0f081f861`  
-		Last Modified: Tue, 24 Nov 2026 06:06:22 GMT  
-		Size: 570.0 B  
+	-	`sha256:9c7cfa79296cffbd6d9ed040edca283634327bc7e2bc4c08eb28fc246eb6685b`  
+		Last Modified: Thu, 10 Dec 2026 23:43:22 GMT  
+		Size: 572.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95e20a63b105b3a1b89672d6f45a08d2f85f8eb0ad1ebbae492a02e3af5e4680`  
-		Last Modified: Tue, 24 Nov 2026 06:06:24 GMT  
+	-	`sha256:63bb19e28412379c918b55ae96327e0edf261cb6333c6b8ee24a918f712a1014`  
+		Last Modified: Thu, 10 Dec 2026 23:43:24 GMT  
 		Size: 399.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5296756c97df1935c8b7094d68aa435ddec4a91de3ae0fad3398e0bd2b4e8e73`  
-		Last Modified: Tue, 24 Nov 2026 06:06:29 GMT  
-		Size: 272.8 MB (272785384 bytes)  
+	-	`sha256:8608550d6b3f5f2c4afdea01eec659ff9009f4f0dbad238ee6dc57c7fcc26618`  
+		Last Modified: Thu, 10 Dec 2026 23:43:29 GMT  
+		Size: 276.6 MB (276602946 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b620a639c20f9b75847c432ca4c7ab0679d1797ab3d242251131298463607b41`  
-		Last Modified: Tue, 24 Nov 2026 06:06:25 GMT  
+	-	`sha256:22cdc699db93035875df0a7cefd5cb527361fc67674851087c8b4750ff9a9576`  
+		Last Modified: Thu, 10 Dec 2026 23:43:25 GMT  
 		Size: 4.2 KB (4150 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1f30292bc9067cb818f9786a3ac232db3b025a7be3329e56d344169bdd672cf`  
-		Last Modified: Tue, 24 Nov 2026 06:06:26 GMT  
-		Size: 2.6 KB (2590 bytes)  
+	-	`sha256:0e7fb11a1693fb84f64a3227ed2009f147485c7f5180058a30da3fdb5a80e975`  
+		Last Modified: Thu, 10 Dec 2026 23:43:25 GMT  
+		Size: 2.6 KB (2589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nextcloud:stable` - unknown; unknown
 
 ```console
-$ docker pull nextcloud@sha256:f5ae9370923aca27127da02d64944619068d937ba04fa5c0b7167658f95a64ae
+$ docker pull nextcloud@sha256:081a31f0901cddd952a7512ca7ccfbb6e796e2e95c48fc56899a809ddb60ce07
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.4 KB (62351 bytes)**  
+-	Total Size: **63.0 KB (62960 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c602c0b55ae3f4c4372e77f095687b42b69511160f9449c979df3608bd46ad59`
+-	Image ID: `sha256:8a96bd32d4ead48cd66520fd47d89e7aa74fb0cf6ddb445e9a4f64765f74685f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7c14ed93e8fb2d02e7001c8f4406b151b6aec7dae95474a3b1b4daf2c924c689`  
-		Last Modified: Tue, 24 Nov 2026 06:06:21 GMT  
-		Size: 62.4 KB (62351 bytes)  
+	-	`sha256:0a7e18ec4648d2b5e2b1bc1723f5be2b837f6bd5436e658e69500d0bc00cf3a9`  
+		Last Modified: Thu, 10 Dec 2026 23:43:22 GMT  
+		Size: 63.0 KB (62960 bytes)  
 		MIME: application/vnd.in-toto+json
