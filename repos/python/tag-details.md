@@ -152,7 +152,7 @@
 ## `python:3`
 
 ```console
-$ docker pull python@sha256:53c23e1694e2079144ccbbf3906a1a0738c9ee86afbd16cf82196aa4275f2a5e
+$ docker pull python@sha256:bdfdb96fcbc6b7c628ed3da5ff71be311ff4c80babe1a1c1099298380f53b836
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -173,8 +173,8 @@ $ docker pull python@sha256:53c23e1694e2079144ccbbf3906a1a0738c9ee86afbd16cf8219
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `python:3` - linux; amd64
 
@@ -920,36 +920,36 @@ $ docker pull python@sha256:3dff8f44a2ad0e5697e5a1848d5faad0a373badf373b0987e703
 		Size: 26.1 KB (26106 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `python:3` - windows version 10.0.26100.34029; amd64
+### `python:3` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -958,65 +958,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3` - windows version 10.0.20348.6016; amd64
+### `python:3` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -1025,33 +1025,33 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3-alpine`
@@ -5786,44 +5786,44 @@ $ docker pull python@sha256:3dff8f44a2ad0e5697e5a1848d5faad0a373badf373b0987e703
 ## `python:3-windowsservercore`
 
 ```console
-$ docker pull python@sha256:3db90e2f609784fb5002ee3a59f4a5b363040dc603219c80d46ec1e142444f13
+$ docker pull python@sha256:a5b0518a152b61a7115e98405f844572285acab54ba1f935c2e9fc34e4a27936
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `python:3-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -5832,65 +5832,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `python:3-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -5899,75 +5899,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull python@sha256:2bc7052a826c497fb8ef0c3b1e71a1323a92eb06a8798d05fb55c90422927e27
+$ docker pull python@sha256:6173744d550b1475b46bd3ae80b4ae52db404667cc80fd87e416fafae8a8fadc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `python:3-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -5976,75 +5976,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull python@sha256:181d4b2a22f1ee46dec88a2d3748c503e8b0805cdbf696a8866c7480271269b5
+$ docker pull python@sha256:8ee81de9a82b294ef5dd14e9359d6275c05658e43beaef63d03b6ef129ce6762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `python:3-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `python:3-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -6053,32 +6053,32 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
@@ -39853,7 +39853,7 @@ $ docker pull python@sha256:8189887bcaf76b0c5126816eb24d35c60df0341c3b2670960ae2
 ## `python:3.14`
 
 ```console
-$ docker pull python@sha256:a55eef5200ac42d0d597cc6fa82602d9f748a467f4bad33fdc8b2b7d7d0b2e4f
+$ docker pull python@sha256:6939d714e50ff3087aa6117493f6268148562de1f8d3cf93e82bb395e7e0e5a1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -39874,8 +39874,8 @@ $ docker pull python@sha256:a55eef5200ac42d0d597cc6fa82602d9f748a467f4bad33fdc8b
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `python:3.14` - linux; amd64
 
@@ -40621,36 +40621,36 @@ $ docker pull python@sha256:c797a96ef48304e1673441f3cff13c54bd477c40c30b73f4666c
 		Size: 24.8 KB (24844 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `python:3.14` - windows version 10.0.26100.34029; amd64
+### `python:3.14` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:36b15edcbed40359080bb42da673cf47dddb7e75acf8d6dc9af87d30e3312389
+$ docker pull python@sha256:95ac63b8c0b2336f191c93ee640ab74987e17a75e8eb93c45f9153c69e74e938
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2487798466 bytes)**  
+-	Total Size: **2.5 GB (2488124721 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27684376b6e6be26f09aaee6227634e73ac6784364eae6ea5c5826a4c0f49f71`
+-	Image ID: `sha256:b476db84db717f33fff802b8c7e27dba36e35b4e65848bddd07f366a043b7400`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:58 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:59 GMT
+# Fri, 11 Dec 2026 00:45:26 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:57:00 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:57:01 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:57:46 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:47 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 CMD ["python"]
 ```
 
@@ -40659,65 +40659,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dbeeb927a6bd78da96cee5bb1370e3ada75d11947ae2e7deda374e3e17083cf1`  
-		Last Modified: Tue, 08 Dec 2026 22:57:55 GMT  
-		Size: 1.3 KB (1280 bytes)  
+	-	`sha256:0eea699247c30696a855cee876cde2aa487918cc7515572d642892232abcc43f`  
+		Last Modified: Fri, 11 Dec 2026 00:36:38 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df4f025d6c593248ced30d5c1f9b5c79a4b20b4376ab0424e0d94268219a93d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:d8d687b948155e095a98f9ceefd71c5ac96c9a564e8489e3201b6af02675fd54`  
+		Last Modified: Fri, 11 Dec 2026 00:46:19 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991a7ec0dc7523c4a1a0a8080dd4fce612320a8ade6e4677c6cf14c324d5233d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:39cce10cbb3402a8354810953773048021dfa5b23717561560328d9ebab6498e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f3fa332846b4212ac4a0ba46d4ccb52d14cd5f3f4032366fdc3b5d794680ce6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:440dfdcf712017e982aa95c81220b6501b7de4ce63f77f7929f1c099fee05035`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e1def17ef217cce06e594895fd5551d845499406a3466b28f3d3d2213d95ade6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:59 GMT  
-		Size: 70.2 MB (70235575 bytes)  
+	-	`sha256:5b62e675f526975082cb87b770add72a5e13465248a083d9b8b36ac30b1393dd`  
+		Last Modified: Fri, 11 Dec 2026 00:47:17 GMT  
+		Size: 70.2 MB (70249108 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a0badbeab21a6ba99750647a587ba17aed7047d78659a097c636d5a1cd273b0`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:f3abc6f8cc240c09c243049bcfd4f11680ff099551b6d96eb80d33b051a09e31`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1263 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.14` - windows version 10.0.20348.6016; amd64
+### `python:3.14` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:88c23db8ece94bbeb8186ed34273520990930058c549619f0ef65ce0f4a4dde4
+$ docker pull python@sha256:50107567c6a6d5d5dc4571f4e0440d74d8868b08baabed4d8ea958b851baa701
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2331382874 bytes)**  
+-	Total Size: **2.3 GB (2331484044 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ca76c9c3388debdb068ecdd1571682c5c0208a2f3df931f9034743e8ec78ad0`
+-	Image ID: `sha256:85d7987349d49044219bfc794610120f70cd1adf4727409b6906afcf2259c5ea`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:03:41 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:36:26 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:51:03 GMT
+# Fri, 11 Dec 2026 01:04:02 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:51:04 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:51:05 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:51:38 GMT
+# Fri, 11 Dec 2026 01:04:39 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:39 GMT
+# Fri, 11 Dec 2026 01:04:40 GMT
 CMD ["python"]
 ```
 
@@ -40726,33 +40726,33 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
-		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:b6ceaf2e713f8a49d81aba527b9c749d072f005530b8c79a5b7baf4d489be805`  
+		Last Modified: Fri, 11 Dec 2026 00:40:52 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:629872b9f2ec35618c0245a3b62e436c959e23d918887cd4d64dddcce3f73154`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:b12d46779e314d0e7b9f9101f23de566ddde34b9bb75d56c136bbaca09d170dd`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1db83b4406be736d2315e311172f95de65deaad3d1e16ec202b6c8fe52e6873b`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:0ba82a26e65e179436577a68503dbe7663550e0764aa8f249f2345dd94a7b363`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:46327848c985d9fb4ea967a788f77ed7f211ccf19e777397d6ce3e62f32fc656`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:14355c98a30f26a9df9a1c1e1e1961037d6c87ff191ba8a1c5a151b8b6852d5a`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10bfb5d4bd7737a9cb1811e4ae7eb23295d6bfdb505cb5540891e7ac28941efc`  
-		Last Modified: Tue, 08 Dec 2026 22:51:48 GMT  
-		Size: 70.1 MB (70098324 bytes)  
+	-	`sha256:c5a2f2c68df8d41e090f65e4fc0d47f1e182f457587c263ed1259958029d9e6d`  
+		Last Modified: Fri, 11 Dec 2026 01:04:50 GMT  
+		Size: 70.1 MB (70114557 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8de36c85f39e2953a46c343dd72e12e3c9b3fff45307675cad0d7897bd3e2703`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9d41b555084b2bc75c4d167ab6ee3ae9d63c2bc23f2c15f90b5588ac5fabf4d9`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.14-alpine`
@@ -45487,44 +45487,44 @@ $ docker pull python@sha256:c797a96ef48304e1673441f3cff13c54bd477c40c30b73f4666c
 ## `python:3.14-windowsservercore`
 
 ```console
-$ docker pull python@sha256:841f299e35cddf294be566551012a37db4039249409ab3a45a751886ed38a8d5
+$ docker pull python@sha256:7296c165731e89038d87f79d7abb7b9122716fcdee2913ba1ed9769e1f8b4a07
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.14-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `python:3.14-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:36b15edcbed40359080bb42da673cf47dddb7e75acf8d6dc9af87d30e3312389
+$ docker pull python@sha256:95ac63b8c0b2336f191c93ee640ab74987e17a75e8eb93c45f9153c69e74e938
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2487798466 bytes)**  
+-	Total Size: **2.5 GB (2488124721 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27684376b6e6be26f09aaee6227634e73ac6784364eae6ea5c5826a4c0f49f71`
+-	Image ID: `sha256:b476db84db717f33fff802b8c7e27dba36e35b4e65848bddd07f366a043b7400`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:58 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:59 GMT
+# Fri, 11 Dec 2026 00:45:26 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:57:00 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:57:01 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:57:46 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:47 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 CMD ["python"]
 ```
 
@@ -45533,65 +45533,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dbeeb927a6bd78da96cee5bb1370e3ada75d11947ae2e7deda374e3e17083cf1`  
-		Last Modified: Tue, 08 Dec 2026 22:57:55 GMT  
-		Size: 1.3 KB (1280 bytes)  
+	-	`sha256:0eea699247c30696a855cee876cde2aa487918cc7515572d642892232abcc43f`  
+		Last Modified: Fri, 11 Dec 2026 00:36:38 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df4f025d6c593248ced30d5c1f9b5c79a4b20b4376ab0424e0d94268219a93d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:d8d687b948155e095a98f9ceefd71c5ac96c9a564e8489e3201b6af02675fd54`  
+		Last Modified: Fri, 11 Dec 2026 00:46:19 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991a7ec0dc7523c4a1a0a8080dd4fce612320a8ade6e4677c6cf14c324d5233d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:39cce10cbb3402a8354810953773048021dfa5b23717561560328d9ebab6498e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f3fa332846b4212ac4a0ba46d4ccb52d14cd5f3f4032366fdc3b5d794680ce6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:440dfdcf712017e982aa95c81220b6501b7de4ce63f77f7929f1c099fee05035`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e1def17ef217cce06e594895fd5551d845499406a3466b28f3d3d2213d95ade6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:59 GMT  
-		Size: 70.2 MB (70235575 bytes)  
+	-	`sha256:5b62e675f526975082cb87b770add72a5e13465248a083d9b8b36ac30b1393dd`  
+		Last Modified: Fri, 11 Dec 2026 00:47:17 GMT  
+		Size: 70.2 MB (70249108 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a0badbeab21a6ba99750647a587ba17aed7047d78659a097c636d5a1cd273b0`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:f3abc6f8cc240c09c243049bcfd4f11680ff099551b6d96eb80d33b051a09e31`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1263 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.14-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `python:3.14-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:88c23db8ece94bbeb8186ed34273520990930058c549619f0ef65ce0f4a4dde4
+$ docker pull python@sha256:50107567c6a6d5d5dc4571f4e0440d74d8868b08baabed4d8ea958b851baa701
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2331382874 bytes)**  
+-	Total Size: **2.3 GB (2331484044 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ca76c9c3388debdb068ecdd1571682c5c0208a2f3df931f9034743e8ec78ad0`
+-	Image ID: `sha256:85d7987349d49044219bfc794610120f70cd1adf4727409b6906afcf2259c5ea`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:03:41 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:36:26 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:51:03 GMT
+# Fri, 11 Dec 2026 01:04:02 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:51:04 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:51:05 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:51:38 GMT
+# Fri, 11 Dec 2026 01:04:39 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:39 GMT
+# Fri, 11 Dec 2026 01:04:40 GMT
 CMD ["python"]
 ```
 
@@ -45600,75 +45600,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
-		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:b6ceaf2e713f8a49d81aba527b9c749d072f005530b8c79a5b7baf4d489be805`  
+		Last Modified: Fri, 11 Dec 2026 00:40:52 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:629872b9f2ec35618c0245a3b62e436c959e23d918887cd4d64dddcce3f73154`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:b12d46779e314d0e7b9f9101f23de566ddde34b9bb75d56c136bbaca09d170dd`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1db83b4406be736d2315e311172f95de65deaad3d1e16ec202b6c8fe52e6873b`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:0ba82a26e65e179436577a68503dbe7663550e0764aa8f249f2345dd94a7b363`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:46327848c985d9fb4ea967a788f77ed7f211ccf19e777397d6ce3e62f32fc656`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:14355c98a30f26a9df9a1c1e1e1961037d6c87ff191ba8a1c5a151b8b6852d5a`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10bfb5d4bd7737a9cb1811e4ae7eb23295d6bfdb505cb5540891e7ac28941efc`  
-		Last Modified: Tue, 08 Dec 2026 22:51:48 GMT  
-		Size: 70.1 MB (70098324 bytes)  
+	-	`sha256:c5a2f2c68df8d41e090f65e4fc0d47f1e182f457587c263ed1259958029d9e6d`  
+		Last Modified: Fri, 11 Dec 2026 01:04:50 GMT  
+		Size: 70.1 MB (70114557 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8de36c85f39e2953a46c343dd72e12e3c9b3fff45307675cad0d7897bd3e2703`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9d41b555084b2bc75c4d167ab6ee3ae9d63c2bc23f2c15f90b5588ac5fabf4d9`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.14-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull python@sha256:e5991c50eecc4bbc299ec15472c06fb13a19a74e0ad79e7be14825d458150e01
+$ docker pull python@sha256:eb44a08908bfe9d675eb762a21c87a96724e45dccd1aa238829b663aea471411
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.14-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `python:3.14-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:88c23db8ece94bbeb8186ed34273520990930058c549619f0ef65ce0f4a4dde4
+$ docker pull python@sha256:50107567c6a6d5d5dc4571f4e0440d74d8868b08baabed4d8ea958b851baa701
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2331382874 bytes)**  
+-	Total Size: **2.3 GB (2331484044 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ca76c9c3388debdb068ecdd1571682c5c0208a2f3df931f9034743e8ec78ad0`
+-	Image ID: `sha256:85d7987349d49044219bfc794610120f70cd1adf4727409b6906afcf2259c5ea`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:03:41 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:36:26 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:51:03 GMT
+# Fri, 11 Dec 2026 01:04:02 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:51:04 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:51:05 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:51:38 GMT
+# Fri, 11 Dec 2026 01:04:39 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:39 GMT
+# Fri, 11 Dec 2026 01:04:40 GMT
 CMD ["python"]
 ```
 
@@ -45677,75 +45677,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
-		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:b6ceaf2e713f8a49d81aba527b9c749d072f005530b8c79a5b7baf4d489be805`  
+		Last Modified: Fri, 11 Dec 2026 00:40:52 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:629872b9f2ec35618c0245a3b62e436c959e23d918887cd4d64dddcce3f73154`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:b12d46779e314d0e7b9f9101f23de566ddde34b9bb75d56c136bbaca09d170dd`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1db83b4406be736d2315e311172f95de65deaad3d1e16ec202b6c8fe52e6873b`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:0ba82a26e65e179436577a68503dbe7663550e0764aa8f249f2345dd94a7b363`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:46327848c985d9fb4ea967a788f77ed7f211ccf19e777397d6ce3e62f32fc656`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:14355c98a30f26a9df9a1c1e1e1961037d6c87ff191ba8a1c5a151b8b6852d5a`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10bfb5d4bd7737a9cb1811e4ae7eb23295d6bfdb505cb5540891e7ac28941efc`  
-		Last Modified: Tue, 08 Dec 2026 22:51:48 GMT  
-		Size: 70.1 MB (70098324 bytes)  
+	-	`sha256:c5a2f2c68df8d41e090f65e4fc0d47f1e182f457587c263ed1259958029d9e6d`  
+		Last Modified: Fri, 11 Dec 2026 01:04:50 GMT  
+		Size: 70.1 MB (70114557 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8de36c85f39e2953a46c343dd72e12e3c9b3fff45307675cad0d7897bd3e2703`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9d41b555084b2bc75c4d167ab6ee3ae9d63c2bc23f2c15f90b5588ac5fabf4d9`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.14-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull python@sha256:cc3b201552ada6b864cbc41a0dbc1c2ad8115da1d5cc42678cd5f3395c142ef9
+$ docker pull python@sha256:9a5463dcfdf05120a8c1f5052008ae08c977fa25a4367ba778c78520b752cc3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `python:3.14-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `python:3.14-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:36b15edcbed40359080bb42da673cf47dddb7e75acf8d6dc9af87d30e3312389
+$ docker pull python@sha256:95ac63b8c0b2336f191c93ee640ab74987e17a75e8eb93c45f9153c69e74e938
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2487798466 bytes)**  
+-	Total Size: **2.5 GB (2488124721 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27684376b6e6be26f09aaee6227634e73ac6784364eae6ea5c5826a4c0f49f71`
+-	Image ID: `sha256:b476db84db717f33fff802b8c7e27dba36e35b4e65848bddd07f366a043b7400`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:58 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:59 GMT
+# Fri, 11 Dec 2026 00:45:26 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:57:00 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:57:01 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:57:46 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:47 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 CMD ["python"]
 ```
 
@@ -45754,39 +45754,39 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dbeeb927a6bd78da96cee5bb1370e3ada75d11947ae2e7deda374e3e17083cf1`  
-		Last Modified: Tue, 08 Dec 2026 22:57:55 GMT  
-		Size: 1.3 KB (1280 bytes)  
+	-	`sha256:0eea699247c30696a855cee876cde2aa487918cc7515572d642892232abcc43f`  
+		Last Modified: Fri, 11 Dec 2026 00:36:38 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df4f025d6c593248ced30d5c1f9b5c79a4b20b4376ab0424e0d94268219a93d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:d8d687b948155e095a98f9ceefd71c5ac96c9a564e8489e3201b6af02675fd54`  
+		Last Modified: Fri, 11 Dec 2026 00:46:19 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991a7ec0dc7523c4a1a0a8080dd4fce612320a8ade6e4677c6cf14c324d5233d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:39cce10cbb3402a8354810953773048021dfa5b23717561560328d9ebab6498e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f3fa332846b4212ac4a0ba46d4ccb52d14cd5f3f4032366fdc3b5d794680ce6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:440dfdcf712017e982aa95c81220b6501b7de4ce63f77f7929f1c099fee05035`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e1def17ef217cce06e594895fd5551d845499406a3466b28f3d3d2213d95ade6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:59 GMT  
-		Size: 70.2 MB (70235575 bytes)  
+	-	`sha256:5b62e675f526975082cb87b770add72a5e13465248a083d9b8b36ac30b1393dd`  
+		Last Modified: Fri, 11 Dec 2026 00:47:17 GMT  
+		Size: 70.2 MB (70249108 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a0badbeab21a6ba99750647a587ba17aed7047d78659a097c636d5a1cd273b0`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:f3abc6f8cc240c09c243049bcfd4f11680ff099551b6d96eb80d33b051a09e31`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1263 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.14.11`
 
 ```console
-$ docker pull python@sha256:38299adf50ec9b8cc70f7578c1f18c17d151c41a527915db0a4f338a16cad465
+$ docker pull python@sha256:33893cf47c9e3574b69179c932f3b2cf1fd5faa5d92384b0feb5c8b60960ea55
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -45805,8 +45805,8 @@ $ docker pull python@sha256:38299adf50ec9b8cc70f7578c1f18c17d151c41a527915db0a4f
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `python:3.14.11` - linux; amd64
 
@@ -46459,36 +46459,36 @@ $ docker pull python@sha256:c797a96ef48304e1673441f3cff13c54bd477c40c30b73f4666c
 		Size: 24.8 KB (24844 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `python:3.14.11` - windows version 10.0.26100.34029; amd64
+### `python:3.14.11` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:36b15edcbed40359080bb42da673cf47dddb7e75acf8d6dc9af87d30e3312389
+$ docker pull python@sha256:95ac63b8c0b2336f191c93ee640ab74987e17a75e8eb93c45f9153c69e74e938
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2487798466 bytes)**  
+-	Total Size: **2.5 GB (2488124721 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27684376b6e6be26f09aaee6227634e73ac6784364eae6ea5c5826a4c0f49f71`
+-	Image ID: `sha256:b476db84db717f33fff802b8c7e27dba36e35b4e65848bddd07f366a043b7400`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:58 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:59 GMT
+# Fri, 11 Dec 2026 00:45:26 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:57:00 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:57:01 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:57:46 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:47 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 CMD ["python"]
 ```
 
@@ -46497,65 +46497,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dbeeb927a6bd78da96cee5bb1370e3ada75d11947ae2e7deda374e3e17083cf1`  
-		Last Modified: Tue, 08 Dec 2026 22:57:55 GMT  
-		Size: 1.3 KB (1280 bytes)  
+	-	`sha256:0eea699247c30696a855cee876cde2aa487918cc7515572d642892232abcc43f`  
+		Last Modified: Fri, 11 Dec 2026 00:36:38 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df4f025d6c593248ced30d5c1f9b5c79a4b20b4376ab0424e0d94268219a93d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:d8d687b948155e095a98f9ceefd71c5ac96c9a564e8489e3201b6af02675fd54`  
+		Last Modified: Fri, 11 Dec 2026 00:46:19 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991a7ec0dc7523c4a1a0a8080dd4fce612320a8ade6e4677c6cf14c324d5233d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:39cce10cbb3402a8354810953773048021dfa5b23717561560328d9ebab6498e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f3fa332846b4212ac4a0ba46d4ccb52d14cd5f3f4032366fdc3b5d794680ce6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:440dfdcf712017e982aa95c81220b6501b7de4ce63f77f7929f1c099fee05035`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e1def17ef217cce06e594895fd5551d845499406a3466b28f3d3d2213d95ade6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:59 GMT  
-		Size: 70.2 MB (70235575 bytes)  
+	-	`sha256:5b62e675f526975082cb87b770add72a5e13465248a083d9b8b36ac30b1393dd`  
+		Last Modified: Fri, 11 Dec 2026 00:47:17 GMT  
+		Size: 70.2 MB (70249108 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a0badbeab21a6ba99750647a587ba17aed7047d78659a097c636d5a1cd273b0`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:f3abc6f8cc240c09c243049bcfd4f11680ff099551b6d96eb80d33b051a09e31`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1263 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.14.11` - windows version 10.0.20348.6016; amd64
+### `python:3.14.11` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:88c23db8ece94bbeb8186ed34273520990930058c549619f0ef65ce0f4a4dde4
+$ docker pull python@sha256:50107567c6a6d5d5dc4571f4e0440d74d8868b08baabed4d8ea958b851baa701
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2331382874 bytes)**  
+-	Total Size: **2.3 GB (2331484044 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ca76c9c3388debdb068ecdd1571682c5c0208a2f3df931f9034743e8ec78ad0`
+-	Image ID: `sha256:85d7987349d49044219bfc794610120f70cd1adf4727409b6906afcf2259c5ea`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:03:41 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:36:26 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:51:03 GMT
+# Fri, 11 Dec 2026 01:04:02 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:51:04 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:51:05 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:51:38 GMT
+# Fri, 11 Dec 2026 01:04:39 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:39 GMT
+# Fri, 11 Dec 2026 01:04:40 GMT
 CMD ["python"]
 ```
 
@@ -46564,33 +46564,33 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
-		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:b6ceaf2e713f8a49d81aba527b9c749d072f005530b8c79a5b7baf4d489be805`  
+		Last Modified: Fri, 11 Dec 2026 00:40:52 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:629872b9f2ec35618c0245a3b62e436c959e23d918887cd4d64dddcce3f73154`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:b12d46779e314d0e7b9f9101f23de566ddde34b9bb75d56c136bbaca09d170dd`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1db83b4406be736d2315e311172f95de65deaad3d1e16ec202b6c8fe52e6873b`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:0ba82a26e65e179436577a68503dbe7663550e0764aa8f249f2345dd94a7b363`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:46327848c985d9fb4ea967a788f77ed7f211ccf19e777397d6ce3e62f32fc656`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:14355c98a30f26a9df9a1c1e1e1961037d6c87ff191ba8a1c5a151b8b6852d5a`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10bfb5d4bd7737a9cb1811e4ae7eb23295d6bfdb505cb5540891e7ac28941efc`  
-		Last Modified: Tue, 08 Dec 2026 22:51:48 GMT  
-		Size: 70.1 MB (70098324 bytes)  
+	-	`sha256:c5a2f2c68df8d41e090f65e4fc0d47f1e182f457587c263ed1259958029d9e6d`  
+		Last Modified: Fri, 11 Dec 2026 01:04:50 GMT  
+		Size: 70.1 MB (70114557 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8de36c85f39e2953a46c343dd72e12e3c9b3fff45307675cad0d7897bd3e2703`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9d41b555084b2bc75c4d167ab6ee3ae9d63c2bc23f2c15f90b5588ac5fabf4d9`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.14.11-alpine`
@@ -50918,44 +50918,44 @@ $ docker pull python@sha256:c797a96ef48304e1673441f3cff13c54bd477c40c30b73f4666c
 ## `python:3.14.11-windowsservercore`
 
 ```console
-$ docker pull python@sha256:841f299e35cddf294be566551012a37db4039249409ab3a45a751886ed38a8d5
+$ docker pull python@sha256:7296c165731e89038d87f79d7abb7b9122716fcdee2913ba1ed9769e1f8b4a07
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.14.11-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `python:3.14.11-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:36b15edcbed40359080bb42da673cf47dddb7e75acf8d6dc9af87d30e3312389
+$ docker pull python@sha256:95ac63b8c0b2336f191c93ee640ab74987e17a75e8eb93c45f9153c69e74e938
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2487798466 bytes)**  
+-	Total Size: **2.5 GB (2488124721 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27684376b6e6be26f09aaee6227634e73ac6784364eae6ea5c5826a4c0f49f71`
+-	Image ID: `sha256:b476db84db717f33fff802b8c7e27dba36e35b4e65848bddd07f366a043b7400`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:58 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:59 GMT
+# Fri, 11 Dec 2026 00:45:26 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:57:00 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:57:01 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:57:46 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:47 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 CMD ["python"]
 ```
 
@@ -50964,65 +50964,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dbeeb927a6bd78da96cee5bb1370e3ada75d11947ae2e7deda374e3e17083cf1`  
-		Last Modified: Tue, 08 Dec 2026 22:57:55 GMT  
-		Size: 1.3 KB (1280 bytes)  
+	-	`sha256:0eea699247c30696a855cee876cde2aa487918cc7515572d642892232abcc43f`  
+		Last Modified: Fri, 11 Dec 2026 00:36:38 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df4f025d6c593248ced30d5c1f9b5c79a4b20b4376ab0424e0d94268219a93d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:d8d687b948155e095a98f9ceefd71c5ac96c9a564e8489e3201b6af02675fd54`  
+		Last Modified: Fri, 11 Dec 2026 00:46:19 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991a7ec0dc7523c4a1a0a8080dd4fce612320a8ade6e4677c6cf14c324d5233d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:39cce10cbb3402a8354810953773048021dfa5b23717561560328d9ebab6498e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f3fa332846b4212ac4a0ba46d4ccb52d14cd5f3f4032366fdc3b5d794680ce6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:440dfdcf712017e982aa95c81220b6501b7de4ce63f77f7929f1c099fee05035`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e1def17ef217cce06e594895fd5551d845499406a3466b28f3d3d2213d95ade6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:59 GMT  
-		Size: 70.2 MB (70235575 bytes)  
+	-	`sha256:5b62e675f526975082cb87b770add72a5e13465248a083d9b8b36ac30b1393dd`  
+		Last Modified: Fri, 11 Dec 2026 00:47:17 GMT  
+		Size: 70.2 MB (70249108 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a0badbeab21a6ba99750647a587ba17aed7047d78659a097c636d5a1cd273b0`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:f3abc6f8cc240c09c243049bcfd4f11680ff099551b6d96eb80d33b051a09e31`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1263 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.14.11-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `python:3.14.11-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:88c23db8ece94bbeb8186ed34273520990930058c549619f0ef65ce0f4a4dde4
+$ docker pull python@sha256:50107567c6a6d5d5dc4571f4e0440d74d8868b08baabed4d8ea958b851baa701
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2331382874 bytes)**  
+-	Total Size: **2.3 GB (2331484044 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ca76c9c3388debdb068ecdd1571682c5c0208a2f3df931f9034743e8ec78ad0`
+-	Image ID: `sha256:85d7987349d49044219bfc794610120f70cd1adf4727409b6906afcf2259c5ea`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:03:41 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:36:26 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:51:03 GMT
+# Fri, 11 Dec 2026 01:04:02 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:51:04 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:51:05 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:51:38 GMT
+# Fri, 11 Dec 2026 01:04:39 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:39 GMT
+# Fri, 11 Dec 2026 01:04:40 GMT
 CMD ["python"]
 ```
 
@@ -51031,75 +51031,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
-		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:b6ceaf2e713f8a49d81aba527b9c749d072f005530b8c79a5b7baf4d489be805`  
+		Last Modified: Fri, 11 Dec 2026 00:40:52 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:629872b9f2ec35618c0245a3b62e436c959e23d918887cd4d64dddcce3f73154`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:b12d46779e314d0e7b9f9101f23de566ddde34b9bb75d56c136bbaca09d170dd`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1db83b4406be736d2315e311172f95de65deaad3d1e16ec202b6c8fe52e6873b`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:0ba82a26e65e179436577a68503dbe7663550e0764aa8f249f2345dd94a7b363`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:46327848c985d9fb4ea967a788f77ed7f211ccf19e777397d6ce3e62f32fc656`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:14355c98a30f26a9df9a1c1e1e1961037d6c87ff191ba8a1c5a151b8b6852d5a`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10bfb5d4bd7737a9cb1811e4ae7eb23295d6bfdb505cb5540891e7ac28941efc`  
-		Last Modified: Tue, 08 Dec 2026 22:51:48 GMT  
-		Size: 70.1 MB (70098324 bytes)  
+	-	`sha256:c5a2f2c68df8d41e090f65e4fc0d47f1e182f457587c263ed1259958029d9e6d`  
+		Last Modified: Fri, 11 Dec 2026 01:04:50 GMT  
+		Size: 70.1 MB (70114557 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8de36c85f39e2953a46c343dd72e12e3c9b3fff45307675cad0d7897bd3e2703`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9d41b555084b2bc75c4d167ab6ee3ae9d63c2bc23f2c15f90b5588ac5fabf4d9`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.14.11-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull python@sha256:e5991c50eecc4bbc299ec15472c06fb13a19a74e0ad79e7be14825d458150e01
+$ docker pull python@sha256:eb44a08908bfe9d675eb762a21c87a96724e45dccd1aa238829b663aea471411
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.14.11-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `python:3.14.11-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:88c23db8ece94bbeb8186ed34273520990930058c549619f0ef65ce0f4a4dde4
+$ docker pull python@sha256:50107567c6a6d5d5dc4571f4e0440d74d8868b08baabed4d8ea958b851baa701
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2331382874 bytes)**  
+-	Total Size: **2.3 GB (2331484044 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ca76c9c3388debdb068ecdd1571682c5c0208a2f3df931f9034743e8ec78ad0`
+-	Image ID: `sha256:85d7987349d49044219bfc794610120f70cd1adf4727409b6906afcf2259c5ea`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:03:41 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:36:26 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:51:03 GMT
+# Fri, 11 Dec 2026 01:04:02 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:51:04 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:51:05 GMT
+# Fri, 11 Dec 2026 01:04:03 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:51:38 GMT
+# Fri, 11 Dec 2026 01:04:39 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:39 GMT
+# Fri, 11 Dec 2026 01:04:40 GMT
 CMD ["python"]
 ```
 
@@ -51108,75 +51108,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:655dcf0669aa4150f9ec604aaefa8753dea5f534103c1c794ed5bf58e35ec30a`  
-		Last Modified: Tue, 08 Dec 2026 22:04:41 GMT  
-		Size: 1.3 KB (1321 bytes)  
+	-	`sha256:b6ceaf2e713f8a49d81aba527b9c749d072f005530b8c79a5b7baf4d489be805`  
+		Last Modified: Fri, 11 Dec 2026 00:40:52 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:629872b9f2ec35618c0245a3b62e436c959e23d918887cd4d64dddcce3f73154`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:b12d46779e314d0e7b9f9101f23de566ddde34b9bb75d56c136bbaca09d170dd`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:1db83b4406be736d2315e311172f95de65deaad3d1e16ec202b6c8fe52e6873b`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1298 bytes)  
+	-	`sha256:0ba82a26e65e179436577a68503dbe7663550e0764aa8f249f2345dd94a7b363`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1315 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:46327848c985d9fb4ea967a788f77ed7f211ccf19e777397d6ce3e62f32fc656`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:14355c98a30f26a9df9a1c1e1e1961037d6c87ff191ba8a1c5a151b8b6852d5a`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:10bfb5d4bd7737a9cb1811e4ae7eb23295d6bfdb505cb5540891e7ac28941efc`  
-		Last Modified: Tue, 08 Dec 2026 22:51:48 GMT  
-		Size: 70.1 MB (70098324 bytes)  
+	-	`sha256:c5a2f2c68df8d41e090f65e4fc0d47f1e182f457587c263ed1259958029d9e6d`  
+		Last Modified: Fri, 11 Dec 2026 01:04:50 GMT  
+		Size: 70.1 MB (70114557 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:8de36c85f39e2953a46c343dd72e12e3c9b3fff45307675cad0d7897bd3e2703`  
-		Last Modified: Tue, 08 Dec 2026 22:51:43 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:9d41b555084b2bc75c4d167ab6ee3ae9d63c2bc23f2c15f90b5588ac5fabf4d9`  
+		Last Modified: Fri, 11 Dec 2026 01:04:44 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.14.11-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull python@sha256:cc3b201552ada6b864cbc41a0dbc1c2ad8115da1d5cc42678cd5f3395c142ef9
+$ docker pull python@sha256:9a5463dcfdf05120a8c1f5052008ae08c977fa25a4367ba778c78520b752cc3f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `python:3.14.11-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `python:3.14.11-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:36b15edcbed40359080bb42da673cf47dddb7e75acf8d6dc9af87d30e3312389
+$ docker pull python@sha256:95ac63b8c0b2336f191c93ee640ab74987e17a75e8eb93c45f9153c69e74e938
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2487798466 bytes)**  
+-	Total Size: **2.5 GB (2488124721 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27684376b6e6be26f09aaee6227634e73ac6784364eae6ea5c5826a4c0f49f71`
+-	Image ID: `sha256:b476db84db717f33fff802b8c7e27dba36e35b4e65848bddd07f366a043b7400`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:58 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:59 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:59 GMT
+# Fri, 11 Dec 2026 00:45:26 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:57:00 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_VERSION=3.14.11
-# Tue, 08 Dec 2026 22:57:01 GMT
+# Fri, 11 Dec 2026 00:46:36 GMT
 ENV PYTHON_SHA256=6151191bc5710e215e92edd214056313415330105e563c8028b78054539dabae
-# Tue, 08 Dec 2026 22:57:46 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.14.11/python-3.14.11-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:47 GMT
+# Fri, 11 Dec 2026 00:47:07 GMT
 CMD ["python"]
 ```
 
@@ -51185,39 +51185,39 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dbeeb927a6bd78da96cee5bb1370e3ada75d11947ae2e7deda374e3e17083cf1`  
-		Last Modified: Tue, 08 Dec 2026 22:57:55 GMT  
-		Size: 1.3 KB (1280 bytes)  
+	-	`sha256:0eea699247c30696a855cee876cde2aa487918cc7515572d642892232abcc43f`  
+		Last Modified: Fri, 11 Dec 2026 00:36:38 GMT  
+		Size: 1.3 KB (1287 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3df4f025d6c593248ced30d5c1f9b5c79a4b20b4376ab0424e0d94268219a93d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1301 bytes)  
+	-	`sha256:d8d687b948155e095a98f9ceefd71c5ac96c9a564e8489e3201b6af02675fd54`  
+		Last Modified: Fri, 11 Dec 2026 00:46:19 GMT  
+		Size: 1.3 KB (1283 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:991a7ec0dc7523c4a1a0a8080dd4fce612320a8ade6e4677c6cf14c324d5233d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:39cce10cbb3402a8354810953773048021dfa5b23717561560328d9ebab6498e`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f3fa332846b4212ac4a0ba46d4ccb52d14cd5f3f4032366fdc3b5d794680ce6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:440dfdcf712017e982aa95c81220b6501b7de4ce63f77f7929f1c099fee05035`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1310 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e1def17ef217cce06e594895fd5551d845499406a3466b28f3d3d2213d95ade6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:59 GMT  
-		Size: 70.2 MB (70235575 bytes)  
+	-	`sha256:5b62e675f526975082cb87b770add72a5e13465248a083d9b8b36ac30b1393dd`  
+		Last Modified: Fri, 11 Dec 2026 00:47:17 GMT  
+		Size: 70.2 MB (70249108 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a0badbeab21a6ba99750647a587ba17aed7047d78659a097c636d5a1cd273b0`  
-		Last Modified: Tue, 08 Dec 2026 22:57:53 GMT  
-		Size: 1.3 KB (1281 bytes)  
+	-	`sha256:f3abc6f8cc240c09c243049bcfd4f11680ff099551b6d96eb80d33b051a09e31`  
+		Last Modified: Fri, 11 Dec 2026 00:47:12 GMT  
+		Size: 1.3 KB (1263 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.15`
 
 ```console
-$ docker pull python@sha256:53c23e1694e2079144ccbbf3906a1a0738c9ee86afbd16cf82196aa4275f2a5e
+$ docker pull python@sha256:bdfdb96fcbc6b7c628ed3da5ff71be311ff4c80babe1a1c1099298380f53b836
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -51238,8 +51238,8 @@ $ docker pull python@sha256:53c23e1694e2079144ccbbf3906a1a0738c9ee86afbd16cf8219
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `python:3.15` - linux; amd64
 
@@ -51985,36 +51985,36 @@ $ docker pull python@sha256:3dff8f44a2ad0e5697e5a1848d5faad0a373badf373b0987e703
 		Size: 26.1 KB (26106 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `python:3.15` - windows version 10.0.26100.34029; amd64
+### `python:3.15` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -52023,65 +52023,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.15` - windows version 10.0.20348.6016; amd64
+### `python:3.15` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -52090,33 +52090,33 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.15-alpine`
@@ -56851,44 +56851,44 @@ $ docker pull python@sha256:3dff8f44a2ad0e5697e5a1848d5faad0a373badf373b0987e703
 ## `python:3.15-windowsservercore`
 
 ```console
-$ docker pull python@sha256:3db90e2f609784fb5002ee3a59f4a5b363040dc603219c80d46ec1e142444f13
+$ docker pull python@sha256:a5b0518a152b61a7115e98405f844572285acab54ba1f935c2e9fc34e4a27936
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.15-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `python:3.15-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -56897,65 +56897,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.15-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `python:3.15-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -56964,75 +56964,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.15-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull python@sha256:2bc7052a826c497fb8ef0c3b1e71a1323a92eb06a8798d05fb55c90422927e27
+$ docker pull python@sha256:6173744d550b1475b46bd3ae80b4ae52db404667cc80fd87e416fafae8a8fadc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.15-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `python:3.15-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -57041,75 +57041,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.15-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull python@sha256:181d4b2a22f1ee46dec88a2d3748c503e8b0805cdbf696a8866c7480271269b5
+$ docker pull python@sha256:8ee81de9a82b294ef5dd14e9359d6275c05658e43beaef63d03b6ef129ce6762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `python:3.15-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `python:3.15-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -57118,39 +57118,39 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.15.3`
 
 ```console
-$ docker pull python@sha256:b6e4f7ec6301241793b5e3da6502585b88552e385752842ca427f198d69f43d2
+$ docker pull python@sha256:e26024c8f50f44ffa46baeff13423da6a23f6e7ee658b38bafa00997770a2f70
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -57169,8 +57169,8 @@ $ docker pull python@sha256:b6e4f7ec6301241793b5e3da6502585b88552e385752842ca427
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `python:3.15.3` - linux; amd64
 
@@ -57823,36 +57823,36 @@ $ docker pull python@sha256:3dff8f44a2ad0e5697e5a1848d5faad0a373badf373b0987e703
 		Size: 26.1 KB (26106 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `python:3.15.3` - windows version 10.0.26100.34029; amd64
+### `python:3.15.3` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -57861,65 +57861,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.15.3` - windows version 10.0.20348.6016; amd64
+### `python:3.15.3` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -57928,33 +57928,33 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.15.3-alpine`
@@ -62282,44 +62282,44 @@ $ docker pull python@sha256:3dff8f44a2ad0e5697e5a1848d5faad0a373badf373b0987e703
 ## `python:3.15.3-windowsservercore`
 
 ```console
-$ docker pull python@sha256:3db90e2f609784fb5002ee3a59f4a5b363040dc603219c80d46ec1e142444f13
+$ docker pull python@sha256:a5b0518a152b61a7115e98405f844572285acab54ba1f935c2e9fc34e4a27936
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.15.3-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `python:3.15.3-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -62328,65 +62328,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.15.3-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `python:3.15.3-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -62395,75 +62395,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.15.3-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull python@sha256:2bc7052a826c497fb8ef0c3b1e71a1323a92eb06a8798d05fb55c90422927e27
+$ docker pull python@sha256:6173744d550b1475b46bd3ae80b4ae52db404667cc80fd87e416fafae8a8fadc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.15.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `python:3.15.3-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -62472,75 +62472,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.15.3-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull python@sha256:181d4b2a22f1ee46dec88a2d3748c503e8b0805cdbf696a8866c7480271269b5
+$ docker pull python@sha256:8ee81de9a82b294ef5dd14e9359d6275c05658e43beaef63d03b6ef129ce6762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `python:3.15.3-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `python:3.15.3-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -62549,39 +62549,39 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.16-rc`
 
 ```console
-$ docker pull python@sha256:21fab646d5b2492fc77630d1fe670df98d120877a43e662089affc34f4aa05f5
+$ docker pull python@sha256:fa7a074726f1ad81ba323e3fae078a2d96c041a25bfffdcf010931f2067a2e0d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -62602,8 +62602,8 @@ $ docker pull python@sha256:21fab646d5b2492fc77630d1fe670df98d120877a43e662089af
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `python:3.16-rc` - linux; amd64
 
@@ -63349,36 +63349,36 @@ $ docker pull python@sha256:5971476a5f4fc5654ec0713705882abdc680ff08823971a32692
 		Size: 25.0 KB (24955 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `python:3.16-rc` - windows version 10.0.26100.34029; amd64
+### `python:3.16-rc` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:39f298048e3ca559c2c6fecb8dc3b0cee459d37e588a857ab8c0802752a28b49
+$ docker pull python@sha256:b0cf50ed0ef86fe25e761a83ddb660481d9a60e52c2dabd9c68b7a72e45119fd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2462647804 bytes)**  
+-	Total Size: **2.5 GB (2462986011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffe411f7a26cb7815b35cd6269dad0625005b88cde1d4c5a7b490d116b133089`
+-	Image ID: `sha256:ea15600e96c9ad0beb5e2c1a46d1b41e34358d8dd7c7fac03b320567c68373ff`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:11:45 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:37:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:36 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:12 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -63387,65 +63387,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a6d173cd20b7c97555929c37b893fd1e140eb10695cd481c10b844b3794f4be`  
-		Last Modified: Tue, 08 Dec 2026 22:12:34 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:6022757717737efd79bac923ea8951ef12cb568cc6a22b1eba337414c7eb1d1c`  
+		Last Modified: Fri, 11 Dec 2026 00:39:29 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebb70ccaf4c49dece0163a27bbe384a1c76a43348fc075f255712ffd5fb2ec6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:03 GMT  
-		Size: 352.4 KB (352444 bytes)  
+	-	`sha256:49048006d7b88c837c2839b7e38463440c027a0eed02ebf0e63e2800d681eb4c`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 355.3 KB (355305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4ec7fe569e9e56e124bd79c7b9ead0541d7ad8018c0cd7c0f57b5453f98658b9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1283 bytes)  
+	-	`sha256:507da1f3170c3c4d896670c9f21f0bc7d5c79c398f5e5a0f84e3a729fd9badec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:654c8417639fbbf65b993723807dec1ffb7816ec0447d9b0c6399cbd5f53ca71`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:7028329e80d4106f35f2d2a51788eeb6a2a5bab06115c67eb4ef330f7c632eb2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58e3f213fe1d7e878ee14341982d879cd7b3382e368580f46e3f29f8bdf97279`  
-		Last Modified: Tue, 08 Dec 2026 22:22:08 GMT  
-		Size: 44.7 MB (44733747 bytes)  
+	-	`sha256:78099c43eb191159768d72e74679bad51f3d3b87fa12f75aac364e2a37391ef2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:24 GMT  
+		Size: 44.8 MB (44756344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58c1dc956ce287b67b97fe2af7b791d28306d5e5eb09cf7e6d54b99ff87970e4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1288 bytes)  
+	-	`sha256:210705ca709a530f0f1118268d1962f3bec2bd50daa8ef18b612e51332880d45`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.16-rc` - windows version 10.0.20348.6016; amd64
+### `python:3.16-rc` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:a99262eec60dfc5c5d826ff26143d10ce03068cb8135d70a3bdfea43e85711f0
+$ docker pull python@sha256:82c9424ed869f62837025a7ed86ef16ea2d563c9ce12c96b816663b8a04c4530
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2306222583 bytes)**  
+-	Total Size: **2.3 GB (2306323992 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7202b986dc740973d43562b1b58d70ea30c5c81682a797b1d58727e87b528166`
+-	Image ID: `sha256:f8971e9f971009a89e4c9b3e8faf3de8722ccb9259e9f272ffd2dccb59883034`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:47 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:31 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:52:39 GMT
+# Fri, 11 Dec 2026 01:03:17 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:53:10 GMT
+# Fri, 11 Dec 2026 01:03:47 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:53:11 GMT
+# Fri, 11 Dec 2026 01:03:48 GMT
 CMD ["python"]
 ```
 
@@ -63454,33 +63454,33 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f858d698ec269e8d8cb6d5f79a1b131c634098d830f642f45aa112e5fdeedaa5`  
-		Last Modified: Tue, 08 Dec 2026 22:11:24 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:979135006c52241c1fe4a37eacfe4e6831cb6c23c6c7051fd51e27aea2fa8801`  
+		Last Modified: Fri, 11 Dec 2026 00:39:04 GMT  
+		Size: 1.3 KB (1271 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ff5f300baeac49c26fb2518ddb6af3ef26cea47da6b0ef76a25ddb8ed1ee8bb2`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 348.5 KB (348533 bytes)  
+	-	`sha256:97d5d30a0852e532f68045acf058bac5e16803449182d546a3d7d95383920be4`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 348.6 KB (348633 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20c383617fdba68cd06944561c9446339780fe47e6be0a46bc2193e88b4c6292`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:7aa6ee91ba0df624b1ea65d237341452d1933dd499a95d7924b18cd97b78ba60`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a29b18e57bfcc51f126e081228efbb0683fe419daa27e770ca71377ccf8255ff`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c692bf1c9acf4f856b86b45d32b13b2de64b6955f634a27ecb740fb0c934baa1`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f5c6b2cad6d26b0dc70f6cc6fdc0b5bf00adbdfef9d4f5bf84ceb6193bc50a0`  
-		Last Modified: Tue, 08 Dec 2026 22:53:21 GMT  
-		Size: 44.6 MB (44590783 bytes)  
+	-	`sha256:aafff40b5d47ced20674c4e592e9684ce2b5c8b3577364a4255d7780972aa6fb`  
+		Last Modified: Fri, 11 Dec 2026 01:03:58 GMT  
+		Size: 44.6 MB (44607269 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:395622927e5a08388010f2c8e2f8d070485bdbaf9721b9148b90721aa461f68b`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:75bb611bcf5d8a59b49d4f88a7b68d78fda29ba944ff5a631db39e08c5c3b6b0`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.16-rc-alpine`
@@ -67337,44 +67337,44 @@ $ docker pull python@sha256:5971476a5f4fc5654ec0713705882abdc680ff08823971a32692
 ## `python:3.16-rc-windowsservercore`
 
 ```console
-$ docker pull python@sha256:2e4fd130b543e9166575399c2243b4d282970ba09d7ef24391d2564fc991898a
+$ docker pull python@sha256:025aeec12274205cc7af5ecb4b7ba61ad9500609fe3dc8f9dab6979c4a616023
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.16-rc-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `python:3.16-rc-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:39f298048e3ca559c2c6fecb8dc3b0cee459d37e588a857ab8c0802752a28b49
+$ docker pull python@sha256:b0cf50ed0ef86fe25e761a83ddb660481d9a60e52c2dabd9c68b7a72e45119fd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2462647804 bytes)**  
+-	Total Size: **2.5 GB (2462986011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffe411f7a26cb7815b35cd6269dad0625005b88cde1d4c5a7b490d116b133089`
+-	Image ID: `sha256:ea15600e96c9ad0beb5e2c1a46d1b41e34358d8dd7c7fac03b320567c68373ff`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:11:45 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:37:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:36 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:12 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -67383,65 +67383,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a6d173cd20b7c97555929c37b893fd1e140eb10695cd481c10b844b3794f4be`  
-		Last Modified: Tue, 08 Dec 2026 22:12:34 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:6022757717737efd79bac923ea8951ef12cb568cc6a22b1eba337414c7eb1d1c`  
+		Last Modified: Fri, 11 Dec 2026 00:39:29 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebb70ccaf4c49dece0163a27bbe384a1c76a43348fc075f255712ffd5fb2ec6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:03 GMT  
-		Size: 352.4 KB (352444 bytes)  
+	-	`sha256:49048006d7b88c837c2839b7e38463440c027a0eed02ebf0e63e2800d681eb4c`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 355.3 KB (355305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4ec7fe569e9e56e124bd79c7b9ead0541d7ad8018c0cd7c0f57b5453f98658b9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1283 bytes)  
+	-	`sha256:507da1f3170c3c4d896670c9f21f0bc7d5c79c398f5e5a0f84e3a729fd9badec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:654c8417639fbbf65b993723807dec1ffb7816ec0447d9b0c6399cbd5f53ca71`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:7028329e80d4106f35f2d2a51788eeb6a2a5bab06115c67eb4ef330f7c632eb2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58e3f213fe1d7e878ee14341982d879cd7b3382e368580f46e3f29f8bdf97279`  
-		Last Modified: Tue, 08 Dec 2026 22:22:08 GMT  
-		Size: 44.7 MB (44733747 bytes)  
+	-	`sha256:78099c43eb191159768d72e74679bad51f3d3b87fa12f75aac364e2a37391ef2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:24 GMT  
+		Size: 44.8 MB (44756344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58c1dc956ce287b67b97fe2af7b791d28306d5e5eb09cf7e6d54b99ff87970e4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1288 bytes)  
+	-	`sha256:210705ca709a530f0f1118268d1962f3bec2bd50daa8ef18b612e51332880d45`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.16-rc-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `python:3.16-rc-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:a99262eec60dfc5c5d826ff26143d10ce03068cb8135d70a3bdfea43e85711f0
+$ docker pull python@sha256:82c9424ed869f62837025a7ed86ef16ea2d563c9ce12c96b816663b8a04c4530
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2306222583 bytes)**  
+-	Total Size: **2.3 GB (2306323992 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7202b986dc740973d43562b1b58d70ea30c5c81682a797b1d58727e87b528166`
+-	Image ID: `sha256:f8971e9f971009a89e4c9b3e8faf3de8722ccb9259e9f272ffd2dccb59883034`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:47 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:31 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:52:39 GMT
+# Fri, 11 Dec 2026 01:03:17 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:53:10 GMT
+# Fri, 11 Dec 2026 01:03:47 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:53:11 GMT
+# Fri, 11 Dec 2026 01:03:48 GMT
 CMD ["python"]
 ```
 
@@ -67450,75 +67450,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f858d698ec269e8d8cb6d5f79a1b131c634098d830f642f45aa112e5fdeedaa5`  
-		Last Modified: Tue, 08 Dec 2026 22:11:24 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:979135006c52241c1fe4a37eacfe4e6831cb6c23c6c7051fd51e27aea2fa8801`  
+		Last Modified: Fri, 11 Dec 2026 00:39:04 GMT  
+		Size: 1.3 KB (1271 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ff5f300baeac49c26fb2518ddb6af3ef26cea47da6b0ef76a25ddb8ed1ee8bb2`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 348.5 KB (348533 bytes)  
+	-	`sha256:97d5d30a0852e532f68045acf058bac5e16803449182d546a3d7d95383920be4`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 348.6 KB (348633 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20c383617fdba68cd06944561c9446339780fe47e6be0a46bc2193e88b4c6292`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:7aa6ee91ba0df624b1ea65d237341452d1933dd499a95d7924b18cd97b78ba60`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a29b18e57bfcc51f126e081228efbb0683fe419daa27e770ca71377ccf8255ff`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c692bf1c9acf4f856b86b45d32b13b2de64b6955f634a27ecb740fb0c934baa1`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f5c6b2cad6d26b0dc70f6cc6fdc0b5bf00adbdfef9d4f5bf84ceb6193bc50a0`  
-		Last Modified: Tue, 08 Dec 2026 22:53:21 GMT  
-		Size: 44.6 MB (44590783 bytes)  
+	-	`sha256:aafff40b5d47ced20674c4e592e9684ce2b5c8b3577364a4255d7780972aa6fb`  
+		Last Modified: Fri, 11 Dec 2026 01:03:58 GMT  
+		Size: 44.6 MB (44607269 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:395622927e5a08388010f2c8e2f8d070485bdbaf9721b9148b90721aa461f68b`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:75bb611bcf5d8a59b49d4f88a7b68d78fda29ba944ff5a631db39e08c5c3b6b0`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.16-rc-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull python@sha256:1d8b33536cda4b5576d747dc1ecfcb5bd2b3ff0e0827e9b3cd4e7b81035f203a
+$ docker pull python@sha256:99e495012a82b523d9bd61036da0f07a7bae7a0936c845a641ea72c40239976c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.16-rc-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `python:3.16-rc-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:a99262eec60dfc5c5d826ff26143d10ce03068cb8135d70a3bdfea43e85711f0
+$ docker pull python@sha256:82c9424ed869f62837025a7ed86ef16ea2d563c9ce12c96b816663b8a04c4530
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2306222583 bytes)**  
+-	Total Size: **2.3 GB (2306323992 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7202b986dc740973d43562b1b58d70ea30c5c81682a797b1d58727e87b528166`
+-	Image ID: `sha256:f8971e9f971009a89e4c9b3e8faf3de8722ccb9259e9f272ffd2dccb59883034`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:47 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:31 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:52:39 GMT
+# Fri, 11 Dec 2026 01:03:17 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:53:10 GMT
+# Fri, 11 Dec 2026 01:03:47 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:53:11 GMT
+# Fri, 11 Dec 2026 01:03:48 GMT
 CMD ["python"]
 ```
 
@@ -67527,75 +67527,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f858d698ec269e8d8cb6d5f79a1b131c634098d830f642f45aa112e5fdeedaa5`  
-		Last Modified: Tue, 08 Dec 2026 22:11:24 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:979135006c52241c1fe4a37eacfe4e6831cb6c23c6c7051fd51e27aea2fa8801`  
+		Last Modified: Fri, 11 Dec 2026 00:39:04 GMT  
+		Size: 1.3 KB (1271 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ff5f300baeac49c26fb2518ddb6af3ef26cea47da6b0ef76a25ddb8ed1ee8bb2`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 348.5 KB (348533 bytes)  
+	-	`sha256:97d5d30a0852e532f68045acf058bac5e16803449182d546a3d7d95383920be4`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 348.6 KB (348633 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20c383617fdba68cd06944561c9446339780fe47e6be0a46bc2193e88b4c6292`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:7aa6ee91ba0df624b1ea65d237341452d1933dd499a95d7924b18cd97b78ba60`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a29b18e57bfcc51f126e081228efbb0683fe419daa27e770ca71377ccf8255ff`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c692bf1c9acf4f856b86b45d32b13b2de64b6955f634a27ecb740fb0c934baa1`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f5c6b2cad6d26b0dc70f6cc6fdc0b5bf00adbdfef9d4f5bf84ceb6193bc50a0`  
-		Last Modified: Tue, 08 Dec 2026 22:53:21 GMT  
-		Size: 44.6 MB (44590783 bytes)  
+	-	`sha256:aafff40b5d47ced20674c4e592e9684ce2b5c8b3577364a4255d7780972aa6fb`  
+		Last Modified: Fri, 11 Dec 2026 01:03:58 GMT  
+		Size: 44.6 MB (44607269 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:395622927e5a08388010f2c8e2f8d070485bdbaf9721b9148b90721aa461f68b`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:75bb611bcf5d8a59b49d4f88a7b68d78fda29ba944ff5a631db39e08c5c3b6b0`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.16-rc-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull python@sha256:9e501414eb465d87f67dfd295a893c0e3925faf7427498b63cec1316646df561
+$ docker pull python@sha256:b1ad63c11ee3a3d55c7b4843b65d3a8718aefce7d1b75692ca5aac133e9805c2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `python:3.16-rc-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `python:3.16-rc-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:39f298048e3ca559c2c6fecb8dc3b0cee459d37e588a857ab8c0802752a28b49
+$ docker pull python@sha256:b0cf50ed0ef86fe25e761a83ddb660481d9a60e52c2dabd9c68b7a72e45119fd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2462647804 bytes)**  
+-	Total Size: **2.5 GB (2462986011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffe411f7a26cb7815b35cd6269dad0625005b88cde1d4c5a7b490d116b133089`
+-	Image ID: `sha256:ea15600e96c9ad0beb5e2c1a46d1b41e34358d8dd7c7fac03b320567c68373ff`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:11:45 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:37:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:36 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:12 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -67604,39 +67604,39 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a6d173cd20b7c97555929c37b893fd1e140eb10695cd481c10b844b3794f4be`  
-		Last Modified: Tue, 08 Dec 2026 22:12:34 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:6022757717737efd79bac923ea8951ef12cb568cc6a22b1eba337414c7eb1d1c`  
+		Last Modified: Fri, 11 Dec 2026 00:39:29 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebb70ccaf4c49dece0163a27bbe384a1c76a43348fc075f255712ffd5fb2ec6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:03 GMT  
-		Size: 352.4 KB (352444 bytes)  
+	-	`sha256:49048006d7b88c837c2839b7e38463440c027a0eed02ebf0e63e2800d681eb4c`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 355.3 KB (355305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4ec7fe569e9e56e124bd79c7b9ead0541d7ad8018c0cd7c0f57b5453f98658b9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1283 bytes)  
+	-	`sha256:507da1f3170c3c4d896670c9f21f0bc7d5c79c398f5e5a0f84e3a729fd9badec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:654c8417639fbbf65b993723807dec1ffb7816ec0447d9b0c6399cbd5f53ca71`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:7028329e80d4106f35f2d2a51788eeb6a2a5bab06115c67eb4ef330f7c632eb2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58e3f213fe1d7e878ee14341982d879cd7b3382e368580f46e3f29f8bdf97279`  
-		Last Modified: Tue, 08 Dec 2026 22:22:08 GMT  
-		Size: 44.7 MB (44733747 bytes)  
+	-	`sha256:78099c43eb191159768d72e74679bad51f3d3b87fa12f75aac364e2a37391ef2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:24 GMT  
+		Size: 44.8 MB (44756344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58c1dc956ce287b67b97fe2af7b791d28306d5e5eb09cf7e6d54b99ff87970e4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1288 bytes)  
+	-	`sha256:210705ca709a530f0f1118268d1962f3bec2bd50daa8ef18b612e51332880d45`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.16.0a2`
 
 ```console
-$ docker pull python@sha256:21fab646d5b2492fc77630d1fe670df98d120877a43e662089affc34f4aa05f5
+$ docker pull python@sha256:fa7a074726f1ad81ba323e3fae078a2d96c041a25bfffdcf010931f2067a2e0d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -67657,8 +67657,8 @@ $ docker pull python@sha256:21fab646d5b2492fc77630d1fe670df98d120877a43e662089af
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `python:3.16.0a2` - linux; amd64
 
@@ -68404,36 +68404,36 @@ $ docker pull python@sha256:5971476a5f4fc5654ec0713705882abdc680ff08823971a32692
 		Size: 25.0 KB (24955 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `python:3.16.0a2` - windows version 10.0.26100.34029; amd64
+### `python:3.16.0a2` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:39f298048e3ca559c2c6fecb8dc3b0cee459d37e588a857ab8c0802752a28b49
+$ docker pull python@sha256:b0cf50ed0ef86fe25e761a83ddb660481d9a60e52c2dabd9c68b7a72e45119fd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2462647804 bytes)**  
+-	Total Size: **2.5 GB (2462986011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffe411f7a26cb7815b35cd6269dad0625005b88cde1d4c5a7b490d116b133089`
+-	Image ID: `sha256:ea15600e96c9ad0beb5e2c1a46d1b41e34358d8dd7c7fac03b320567c68373ff`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:11:45 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:37:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:36 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:12 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -68442,65 +68442,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a6d173cd20b7c97555929c37b893fd1e140eb10695cd481c10b844b3794f4be`  
-		Last Modified: Tue, 08 Dec 2026 22:12:34 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:6022757717737efd79bac923ea8951ef12cb568cc6a22b1eba337414c7eb1d1c`  
+		Last Modified: Fri, 11 Dec 2026 00:39:29 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebb70ccaf4c49dece0163a27bbe384a1c76a43348fc075f255712ffd5fb2ec6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:03 GMT  
-		Size: 352.4 KB (352444 bytes)  
+	-	`sha256:49048006d7b88c837c2839b7e38463440c027a0eed02ebf0e63e2800d681eb4c`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 355.3 KB (355305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4ec7fe569e9e56e124bd79c7b9ead0541d7ad8018c0cd7c0f57b5453f98658b9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1283 bytes)  
+	-	`sha256:507da1f3170c3c4d896670c9f21f0bc7d5c79c398f5e5a0f84e3a729fd9badec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:654c8417639fbbf65b993723807dec1ffb7816ec0447d9b0c6399cbd5f53ca71`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:7028329e80d4106f35f2d2a51788eeb6a2a5bab06115c67eb4ef330f7c632eb2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58e3f213fe1d7e878ee14341982d879cd7b3382e368580f46e3f29f8bdf97279`  
-		Last Modified: Tue, 08 Dec 2026 22:22:08 GMT  
-		Size: 44.7 MB (44733747 bytes)  
+	-	`sha256:78099c43eb191159768d72e74679bad51f3d3b87fa12f75aac364e2a37391ef2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:24 GMT  
+		Size: 44.8 MB (44756344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58c1dc956ce287b67b97fe2af7b791d28306d5e5eb09cf7e6d54b99ff87970e4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1288 bytes)  
+	-	`sha256:210705ca709a530f0f1118268d1962f3bec2bd50daa8ef18b612e51332880d45`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.16.0a2` - windows version 10.0.20348.6016; amd64
+### `python:3.16.0a2` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:a99262eec60dfc5c5d826ff26143d10ce03068cb8135d70a3bdfea43e85711f0
+$ docker pull python@sha256:82c9424ed869f62837025a7ed86ef16ea2d563c9ce12c96b816663b8a04c4530
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2306222583 bytes)**  
+-	Total Size: **2.3 GB (2306323992 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7202b986dc740973d43562b1b58d70ea30c5c81682a797b1d58727e87b528166`
+-	Image ID: `sha256:f8971e9f971009a89e4c9b3e8faf3de8722ccb9259e9f272ffd2dccb59883034`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:47 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:31 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:52:39 GMT
+# Fri, 11 Dec 2026 01:03:17 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:53:10 GMT
+# Fri, 11 Dec 2026 01:03:47 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:53:11 GMT
+# Fri, 11 Dec 2026 01:03:48 GMT
 CMD ["python"]
 ```
 
@@ -68509,33 +68509,33 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f858d698ec269e8d8cb6d5f79a1b131c634098d830f642f45aa112e5fdeedaa5`  
-		Last Modified: Tue, 08 Dec 2026 22:11:24 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:979135006c52241c1fe4a37eacfe4e6831cb6c23c6c7051fd51e27aea2fa8801`  
+		Last Modified: Fri, 11 Dec 2026 00:39:04 GMT  
+		Size: 1.3 KB (1271 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ff5f300baeac49c26fb2518ddb6af3ef26cea47da6b0ef76a25ddb8ed1ee8bb2`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 348.5 KB (348533 bytes)  
+	-	`sha256:97d5d30a0852e532f68045acf058bac5e16803449182d546a3d7d95383920be4`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 348.6 KB (348633 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20c383617fdba68cd06944561c9446339780fe47e6be0a46bc2193e88b4c6292`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:7aa6ee91ba0df624b1ea65d237341452d1933dd499a95d7924b18cd97b78ba60`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a29b18e57bfcc51f126e081228efbb0683fe419daa27e770ca71377ccf8255ff`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c692bf1c9acf4f856b86b45d32b13b2de64b6955f634a27ecb740fb0c934baa1`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f5c6b2cad6d26b0dc70f6cc6fdc0b5bf00adbdfef9d4f5bf84ceb6193bc50a0`  
-		Last Modified: Tue, 08 Dec 2026 22:53:21 GMT  
-		Size: 44.6 MB (44590783 bytes)  
+	-	`sha256:aafff40b5d47ced20674c4e592e9684ce2b5c8b3577364a4255d7780972aa6fb`  
+		Last Modified: Fri, 11 Dec 2026 01:03:58 GMT  
+		Size: 44.6 MB (44607269 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:395622927e5a08388010f2c8e2f8d070485bdbaf9721b9148b90721aa461f68b`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:75bb611bcf5d8a59b49d4f88a7b68d78fda29ba944ff5a631db39e08c5c3b6b0`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.16.0a2-alpine`
@@ -72392,44 +72392,44 @@ $ docker pull python@sha256:5971476a5f4fc5654ec0713705882abdc680ff08823971a32692
 ## `python:3.16.0a2-windowsservercore`
 
 ```console
-$ docker pull python@sha256:2e4fd130b543e9166575399c2243b4d282970ba09d7ef24391d2564fc991898a
+$ docker pull python@sha256:025aeec12274205cc7af5ecb4b7ba61ad9500609fe3dc8f9dab6979c4a616023
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.16.0a2-windowsservercore` - windows version 10.0.26100.34029; amd64
+### `python:3.16.0a2-windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:39f298048e3ca559c2c6fecb8dc3b0cee459d37e588a857ab8c0802752a28b49
+$ docker pull python@sha256:b0cf50ed0ef86fe25e761a83ddb660481d9a60e52c2dabd9c68b7a72e45119fd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2462647804 bytes)**  
+-	Total Size: **2.5 GB (2462986011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffe411f7a26cb7815b35cd6269dad0625005b88cde1d4c5a7b490d116b133089`
+-	Image ID: `sha256:ea15600e96c9ad0beb5e2c1a46d1b41e34358d8dd7c7fac03b320567c68373ff`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:11:45 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:37:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:36 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:12 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -72438,65 +72438,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a6d173cd20b7c97555929c37b893fd1e140eb10695cd481c10b844b3794f4be`  
-		Last Modified: Tue, 08 Dec 2026 22:12:34 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:6022757717737efd79bac923ea8951ef12cb568cc6a22b1eba337414c7eb1d1c`  
+		Last Modified: Fri, 11 Dec 2026 00:39:29 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebb70ccaf4c49dece0163a27bbe384a1c76a43348fc075f255712ffd5fb2ec6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:03 GMT  
-		Size: 352.4 KB (352444 bytes)  
+	-	`sha256:49048006d7b88c837c2839b7e38463440c027a0eed02ebf0e63e2800d681eb4c`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 355.3 KB (355305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4ec7fe569e9e56e124bd79c7b9ead0541d7ad8018c0cd7c0f57b5453f98658b9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1283 bytes)  
+	-	`sha256:507da1f3170c3c4d896670c9f21f0bc7d5c79c398f5e5a0f84e3a729fd9badec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:654c8417639fbbf65b993723807dec1ffb7816ec0447d9b0c6399cbd5f53ca71`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:7028329e80d4106f35f2d2a51788eeb6a2a5bab06115c67eb4ef330f7c632eb2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58e3f213fe1d7e878ee14341982d879cd7b3382e368580f46e3f29f8bdf97279`  
-		Last Modified: Tue, 08 Dec 2026 22:22:08 GMT  
-		Size: 44.7 MB (44733747 bytes)  
+	-	`sha256:78099c43eb191159768d72e74679bad51f3d3b87fa12f75aac364e2a37391ef2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:24 GMT  
+		Size: 44.8 MB (44756344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58c1dc956ce287b67b97fe2af7b791d28306d5e5eb09cf7e6d54b99ff87970e4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1288 bytes)  
+	-	`sha256:210705ca709a530f0f1118268d1962f3bec2bd50daa8ef18b612e51332880d45`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:3.16.0a2-windowsservercore` - windows version 10.0.20348.6016; amd64
+### `python:3.16.0a2-windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:a99262eec60dfc5c5d826ff26143d10ce03068cb8135d70a3bdfea43e85711f0
+$ docker pull python@sha256:82c9424ed869f62837025a7ed86ef16ea2d563c9ce12c96b816663b8a04c4530
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2306222583 bytes)**  
+-	Total Size: **2.3 GB (2306323992 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7202b986dc740973d43562b1b58d70ea30c5c81682a797b1d58727e87b528166`
+-	Image ID: `sha256:f8971e9f971009a89e4c9b3e8faf3de8722ccb9259e9f272ffd2dccb59883034`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:47 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:31 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:52:39 GMT
+# Fri, 11 Dec 2026 01:03:17 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:53:10 GMT
+# Fri, 11 Dec 2026 01:03:47 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:53:11 GMT
+# Fri, 11 Dec 2026 01:03:48 GMT
 CMD ["python"]
 ```
 
@@ -72505,75 +72505,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f858d698ec269e8d8cb6d5f79a1b131c634098d830f642f45aa112e5fdeedaa5`  
-		Last Modified: Tue, 08 Dec 2026 22:11:24 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:979135006c52241c1fe4a37eacfe4e6831cb6c23c6c7051fd51e27aea2fa8801`  
+		Last Modified: Fri, 11 Dec 2026 00:39:04 GMT  
+		Size: 1.3 KB (1271 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ff5f300baeac49c26fb2518ddb6af3ef26cea47da6b0ef76a25ddb8ed1ee8bb2`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 348.5 KB (348533 bytes)  
+	-	`sha256:97d5d30a0852e532f68045acf058bac5e16803449182d546a3d7d95383920be4`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 348.6 KB (348633 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20c383617fdba68cd06944561c9446339780fe47e6be0a46bc2193e88b4c6292`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:7aa6ee91ba0df624b1ea65d237341452d1933dd499a95d7924b18cd97b78ba60`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a29b18e57bfcc51f126e081228efbb0683fe419daa27e770ca71377ccf8255ff`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c692bf1c9acf4f856b86b45d32b13b2de64b6955f634a27ecb740fb0c934baa1`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f5c6b2cad6d26b0dc70f6cc6fdc0b5bf00adbdfef9d4f5bf84ceb6193bc50a0`  
-		Last Modified: Tue, 08 Dec 2026 22:53:21 GMT  
-		Size: 44.6 MB (44590783 bytes)  
+	-	`sha256:aafff40b5d47ced20674c4e592e9684ce2b5c8b3577364a4255d7780972aa6fb`  
+		Last Modified: Fri, 11 Dec 2026 01:03:58 GMT  
+		Size: 44.6 MB (44607269 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:395622927e5a08388010f2c8e2f8d070485bdbaf9721b9148b90721aa461f68b`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:75bb611bcf5d8a59b49d4f88a7b68d78fda29ba944ff5a631db39e08c5c3b6b0`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.16.0a2-windowsservercore-ltsc2022`
 
 ```console
-$ docker pull python@sha256:1d8b33536cda4b5576d747dc1ecfcb5bd2b3ff0e0827e9b3cd4e7b81035f203a
+$ docker pull python@sha256:99e495012a82b523d9bd61036da0f07a7bae7a0936c845a641ea72c40239976c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:3.16.0a2-windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `python:3.16.0a2-windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:a99262eec60dfc5c5d826ff26143d10ce03068cb8135d70a3bdfea43e85711f0
+$ docker pull python@sha256:82c9424ed869f62837025a7ed86ef16ea2d563c9ce12c96b816663b8a04c4530
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2306222583 bytes)**  
+-	Total Size: **2.3 GB (2306323992 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7202b986dc740973d43562b1b58d70ea30c5c81682a797b1d58727e87b528166`
+-	Image ID: `sha256:f8971e9f971009a89e4c9b3e8faf3de8722ccb9259e9f272ffd2dccb59883034`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:47 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:31 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:52:39 GMT
+# Fri, 11 Dec 2026 01:03:17 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:52:40 GMT
+# Fri, 11 Dec 2026 01:03:18 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:53:10 GMT
+# Fri, 11 Dec 2026 01:03:47 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:53:11 GMT
+# Fri, 11 Dec 2026 01:03:48 GMT
 CMD ["python"]
 ```
 
@@ -72582,75 +72582,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f858d698ec269e8d8cb6d5f79a1b131c634098d830f642f45aa112e5fdeedaa5`  
-		Last Modified: Tue, 08 Dec 2026 22:11:24 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:979135006c52241c1fe4a37eacfe4e6831cb6c23c6c7051fd51e27aea2fa8801`  
+		Last Modified: Fri, 11 Dec 2026 00:39:04 GMT  
+		Size: 1.3 KB (1271 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ff5f300baeac49c26fb2518ddb6af3ef26cea47da6b0ef76a25ddb8ed1ee8bb2`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 348.5 KB (348533 bytes)  
+	-	`sha256:97d5d30a0852e532f68045acf058bac5e16803449182d546a3d7d95383920be4`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 348.6 KB (348633 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:20c383617fdba68cd06944561c9446339780fe47e6be0a46bc2193e88b4c6292`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:7aa6ee91ba0df624b1ea65d237341452d1933dd499a95d7924b18cd97b78ba60`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1290 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a29b18e57bfcc51f126e081228efbb0683fe419daa27e770ca71377ccf8255ff`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1289 bytes)  
+	-	`sha256:c692bf1c9acf4f856b86b45d32b13b2de64b6955f634a27ecb740fb0c934baa1`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1317 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6f5c6b2cad6d26b0dc70f6cc6fdc0b5bf00adbdfef9d4f5bf84ceb6193bc50a0`  
-		Last Modified: Tue, 08 Dec 2026 22:53:21 GMT  
-		Size: 44.6 MB (44590783 bytes)  
+	-	`sha256:aafff40b5d47ced20674c4e592e9684ce2b5c8b3577364a4255d7780972aa6fb`  
+		Last Modified: Fri, 11 Dec 2026 01:03:58 GMT  
+		Size: 44.6 MB (44607269 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:395622927e5a08388010f2c8e2f8d070485bdbaf9721b9148b90721aa461f68b`  
-		Last Modified: Tue, 08 Dec 2026 22:53:15 GMT  
-		Size: 1.3 KB (1297 bytes)  
+	-	`sha256:75bb611bcf5d8a59b49d4f88a7b68d78fda29ba944ff5a631db39e08c5c3b6b0`  
+		Last Modified: Fri, 11 Dec 2026 01:03:52 GMT  
+		Size: 1.3 KB (1321 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:3.16.0a2-windowsservercore-ltsc2025`
 
 ```console
-$ docker pull python@sha256:9e501414eb465d87f67dfd295a893c0e3925faf7427498b63cec1316646df561
+$ docker pull python@sha256:b1ad63c11ee3a3d55c7b4843b65d3a8718aefce7d1b75692ca5aac133e9805c2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `python:3.16.0a2-windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `python:3.16.0a2-windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:39f298048e3ca559c2c6fecb8dc3b0cee459d37e588a857ab8c0802752a28b49
+$ docker pull python@sha256:b0cf50ed0ef86fe25e761a83ddb660481d9a60e52c2dabd9c68b7a72e45119fd
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2462647804 bytes)**  
+-	Total Size: **2.5 GB (2462986011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ffe411f7a26cb7815b35cd6269dad0625005b88cde1d4c5a7b490d116b133089`
+-	Image ID: `sha256:ea15600e96c9ad0beb5e2c1a46d1b41e34358d8dd7c7fac03b320567c68373ff`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:11:45 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:37:36 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:36 GMT
 RUN $newPath = ('C:\Python;C:\Python\Scripts;{0}' -f $env:PATH); 	Write-Host ('Updating PATH: {0}' -f $newPath); 	[Environment]::SetEnvironmentVariable('PATH', $newPath, [EnvironmentVariableTarget]::Machine); 	Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:24 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_VERSION=3.16.0a2
-# Tue, 08 Dec 2026 22:21:25 GMT
+# Fri, 11 Dec 2026 00:45:37 GMT
 ENV PYTHON_SHA256=e604493562d97593a3456cc4c7e8483448176bf0d4e49d7d74d388dd433f28c7
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:12 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.16.0/python-3.16.0a2-amd64.zip'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.zip'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.zip -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Expanding ...'; 	Expand-Archive python.zip -DestinationPath C:\Python\; 		Write-Host 'Removing ...'; 	Remove-Item python.zip -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Re-Installing pip ...'; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip; 	Remove-Item -Recurse C:\Python\Lib\site-packages\pip-*; 	python -m ensurepip --default-pip; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:21:56 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -72659,33 +72659,33 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:9a6d173cd20b7c97555929c37b893fd1e140eb10695cd481c10b844b3794f4be`  
-		Last Modified: Tue, 08 Dec 2026 22:12:34 GMT  
-		Size: 1.3 KB (1294 bytes)  
+	-	`sha256:6022757717737efd79bac923ea8951ef12cb568cc6a22b1eba337414c7eb1d1c`  
+		Last Modified: Fri, 11 Dec 2026 00:39:29 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:ebb70ccaf4c49dece0163a27bbe384a1c76a43348fc075f255712ffd5fb2ec6f`  
-		Last Modified: Tue, 08 Dec 2026 22:22:03 GMT  
-		Size: 352.4 KB (352444 bytes)  
+	-	`sha256:49048006d7b88c837c2839b7e38463440c027a0eed02ebf0e63e2800d681eb4c`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 355.3 KB (355305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:4ec7fe569e9e56e124bd79c7b9ead0541d7ad8018c0cd7c0f57b5453f98658b9`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1283 bytes)  
+	-	`sha256:507da1f3170c3c4d896670c9f21f0bc7d5c79c398f5e5a0f84e3a729fd9badec`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1262 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:654c8417639fbbf65b993723807dec1ffb7816ec0447d9b0c6399cbd5f53ca71`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1307 bytes)  
+	-	`sha256:7028329e80d4106f35f2d2a51788eeb6a2a5bab06115c67eb4ef330f7c632eb2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1291 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58e3f213fe1d7e878ee14341982d879cd7b3382e368580f46e3f29f8bdf97279`  
-		Last Modified: Tue, 08 Dec 2026 22:22:08 GMT  
-		Size: 44.7 MB (44733747 bytes)  
+	-	`sha256:78099c43eb191159768d72e74679bad51f3d3b87fa12f75aac364e2a37391ef2`  
+		Last Modified: Fri, 11 Dec 2026 00:46:24 GMT  
+		Size: 44.8 MB (44756344 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:58c1dc956ce287b67b97fe2af7b791d28306d5e5eb09cf7e6d54b99ff87970e4`  
-		Last Modified: Tue, 08 Dec 2026 22:22:02 GMT  
-		Size: 1.3 KB (1288 bytes)  
+	-	`sha256:210705ca709a530f0f1118268d1962f3bec2bd50daa8ef18b612e51332880d45`  
+		Last Modified: Fri, 11 Dec 2026 00:46:18 GMT  
+		Size: 1.3 KB (1302 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:alpine`
@@ -75007,7 +75007,7 @@ $ docker pull python@sha256:edfbb3127b7d896b1be814ffc09f4bff12804517f43fd131fb2c
 ## `python:latest`
 
 ```console
-$ docker pull python@sha256:53c23e1694e2079144ccbbf3906a1a0738c9ee86afbd16cf82196aa4275f2a5e
+$ docker pull python@sha256:bdfdb96fcbc6b7c628ed3da5ff71be311ff4c80babe1a1c1099298380f53b836
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -75028,8 +75028,8 @@ $ docker pull python@sha256:53c23e1694e2079144ccbbf3906a1a0738c9ee86afbd16cf8219
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
 ### `python:latest` - linux; amd64
 
@@ -75775,36 +75775,36 @@ $ docker pull python@sha256:3dff8f44a2ad0e5697e5a1848d5faad0a373badf373b0987e703
 		Size: 26.1 KB (26106 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `python:latest` - windows version 10.0.26100.34029; amd64
+### `python:latest` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -75813,65 +75813,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:latest` - windows version 10.0.20348.6016; amd64
+### `python:latest` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -75880,33 +75880,33 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:slim`
@@ -78325,44 +78325,44 @@ $ docker pull python@sha256:3dff8f44a2ad0e5697e5a1848d5faad0a373badf373b0987e703
 ## `python:windowsservercore`
 
 ```console
-$ docker pull python@sha256:3db90e2f609784fb5002ee3a59f4a5b363040dc603219c80d46ec1e142444f13
+$ docker pull python@sha256:a5b0518a152b61a7115e98405f844572285acab54ba1f935c2e9fc34e4a27936
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 2
-	-	windows version 10.0.26100.34029; amd64
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.26100.34034; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:windowsservercore` - windows version 10.0.26100.34029; amd64
+### `python:windowsservercore` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -78371,65 +78371,65 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
-### `python:windowsservercore` - windows version 10.0.20348.6016; amd64
+### `python:windowsservercore` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -78438,75 +78438,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:windowsservercore-ltsc2022`
 
 ```console
-$ docker pull python@sha256:2bc7052a826c497fb8ef0c3b1e71a1323a92eb06a8798d05fb55c90422927e27
+$ docker pull python@sha256:6173744d550b1475b46bd3ae80b4ae52db404667cc80fd87e416fafae8a8fadc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.20348.6016; amd64
+	-	windows version 10.0.20348.6019; amd64
 
-### `python:windowsservercore-ltsc2022` - windows version 10.0.20348.6016; amd64
+### `python:windowsservercore-ltsc2022` - windows version 10.0.20348.6019; amd64
 
 ```console
-$ docker pull python@sha256:e8556674bc7abd7b2b064d8af35011a5fc83e03516dddf3caa6e8d34e783658f
+$ docker pull python@sha256:48fa19d4960a82ea6f6f013a2718fed99bf721fba9d829f2062467e60c5207c3
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 GB (2334285509 bytes)**  
+-	Total Size: **2.3 GB (2334386653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c281962b6cb981ef87d133acda2867aa5a0c04b602635f29558c7f99c132062f`
+-	Image ID: `sha256:43deb236b7679f7ee43d8df18fa6e992e5ef80bd1926f42eac568bce50d8c489`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Thu, 09 Oct 2025 07:51:18 GMT
 RUN Apply image 10.0.20348.4294
-# Mon, 07 Dec 2026 01:50:05 GMT
-RUN Install update 10.0.20348.6016
-# Tue, 08 Dec 2026 22:08:43 GMT
+# Wed, 09 Dec 2026 16:36:11 GMT
+RUN Install update 10.0.20348.6019
+# Fri, 11 Dec 2026 00:35:03 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:33 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:50:44 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:50:45 GMT
+# Fri, 11 Dec 2026 01:03:34 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:17 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:51:23 GMT
+# Fri, 11 Dec 2026 01:04:18 GMT
 CMD ["python"]
 ```
 
@@ -78515,75 +78515,75 @@ CMD ["python"]
 		Last Modified: Tue, 14 Oct 2025 18:58:34 GMT  
 		Size: 1.5 GB (1489019076 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:59e1b28cb235d4a139933672e8845aaf1a3eb04e08fee3883654c068e747aff4`  
-		Last Modified: Tue, 08 Dec 2026 18:20:08 GMT  
-		Size: 772.3 MB (772258968 bytes)  
+	-	`sha256:781e36545d6f08e33a84789a6f358b9dfa4f7cef6f2a7b71e85cd631a86d24b6`  
+		Last Modified: Thu, 10 Dec 2026 19:19:15 GMT  
+		Size: 772.3 MB (772343815 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:61df3456e4ec0b59b139a3001a63d9434b7081558eeefec81c99bae3b3e32335`  
-		Last Modified: Tue, 08 Dec 2026 22:11:41 GMT  
-		Size: 1.3 KB (1315 bytes)  
+	-	`sha256:bf5792b8f92467f7c1346412e895eae6a03fd3389ce6e0d2ba6a7a1df84ebd7e`  
+		Last Modified: Fri, 11 Dec 2026 00:37:06 GMT  
+		Size: 1.3 KB (1323 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f7458f6dcd8c07a271cb76a608526f58e78f839276d785380603e75c036709c5`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1334 bytes)  
+	-	`sha256:84f375c92442aed2ac29e4e31716a4f286c60a1099da8fccc9a92d551cfd5b62`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1319 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e27b2194233947dcf02f0bb0d6d4dda8d9e32abc0d7bfc5b1aa590fe8a662a92`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1337 bytes)  
+	-	`sha256:b7579c2de8495c5d690477473652ca8cda883d9d25b34a7b4e1798c0b1250708`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1320 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f446ebec93aef48ddc27ad9a9634601ae547a297ccb7d9d348389a4c3deba221`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1292 bytes)  
+	-	`sha256:7a20613a695946fe9824ce332d385de609ddbb060ecce5fdad07611b74ba2a64`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1318 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c121e520fcd89da60543e666a5ff934e15ecda2b18f8da8d49165b369758f4af`  
-		Last Modified: Tue, 08 Dec 2026 22:51:34 GMT  
-		Size: 73.0 MB (73000856 bytes)  
+	-	`sha256:29389f034aaf849db98010b7756fa6691f1a4a34bde45be2e6e3e94be4a05267`  
+		Last Modified: Fri, 11 Dec 2026 01:04:27 GMT  
+		Size: 73.0 MB (73017183 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f5b2132553935efded9f08b91c630f6d1d8706901235530a54106d8f728af301`  
-		Last Modified: Tue, 08 Dec 2026 22:51:28 GMT  
-		Size: 1.3 KB (1331 bytes)  
+	-	`sha256:5a501831d783cd7930fc2bec8e589bfaee9e9a07aae8b328850909a4576009fa`  
+		Last Modified: Fri, 11 Dec 2026 01:04:22 GMT  
+		Size: 1.3 KB (1299 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
 
 ## `python:windowsservercore-ltsc2025`
 
 ```console
-$ docker pull python@sha256:181d4b2a22f1ee46dec88a2d3748c503e8b0805cdbf696a8866c7480271269b5
+$ docker pull python@sha256:8ee81de9a82b294ef5dd14e9359d6275c05658e43beaef63d03b6ef129ce6762
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `python:windowsservercore-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `python:windowsservercore-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull python@sha256:833cd01975d7ad5b76da84d1656120fa04b1c204dcd82b63603fee6144e5c05e
+$ docker pull python@sha256:93f394306ad5c41f2d7262bcd2be09e7ce5934e7df8638294f6e8823b156cc01
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 GB (2490697833 bytes)**  
+-	Total Size: **2.5 GB (2491031711 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bc28c073b62469ccaba04131b6a9dbfc1bbba8cd86a3772421347b9d4c3bd1fc`
+-	Image ID: `sha256:70a4d11dbbdb3d5982d89cdc270c87173bd8901cfbd75171540f13c3c1400d1e`
 -	Default Command: `["python"]`
 -	`SHELL`: `["powershell","-Command","$ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';"]`
 
 ```dockerfile
 # Sun, 11 Jan 2026 09:57:36 GMT
 RUN Apply image 10.0.26100.32230
-# Sat, 05 Dec 2026 21:01:55 GMT
-RUN Install update 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:29 GMT
+# Wed, 09 Dec 2026 20:38:12 GMT
+RUN Install update 10.0.26100.34034
+# Fri, 11 Dec 2026 00:35:23 GMT
 SHELL [powershell -Command $ErrorActionPreference = 'Stop'; $ProgressPreference = 'SilentlyContinue';]
-# Tue, 08 Dec 2026 22:56:30 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHONIOENCODING=UTF-8
-# Tue, 08 Dec 2026 22:56:31 GMT
+# Fri, 11 Dec 2026 00:45:40 GMT
 ENV PYTHON_VERSION=3.15.3
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Fri, 11 Dec 2026 00:45:41 GMT
 ENV PYTHON_SHA256=fe13ff24929b14629d05df373260205465162c847e940ecd00afe7a30b182403
-# Tue, 08 Dec 2026 22:57:15 GMT
+# Fri, 11 Dec 2026 00:46:11 GMT
 RUN $url = 'https://www.python.org/ftp/python/3.15.3/python-3.15.3-amd64.exe'; 	Write-Host ('Downloading {0} ...' -f $url); 	[Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12; 	Invoke-WebRequest -Uri $url -OutFile 'python.exe'; 		Write-Host ('Verifying sha256 ({0}) ...' -f $env:PYTHON_SHA256); 	if ((Get-FileHash python.exe -Algorithm sha256).Hash -ne $env:PYTHON_SHA256) { 		Write-Host 'FAILED!'; 		exit 1; 	}; 		Write-Host 'Installing ...'; 	$exitCode = (Start-Process python.exe -Wait -NoNewWindow -PassThru 		-ArgumentList @( 			'/quiet', 			'InstallAllUsers=1', 			'TargetDir=C:\Python', 			'PrependPath=1', 			'Shortcuts=0', 			'Include_doc=0', 			'Include_pip=1', 			'Include_test=0' 		) 	).ExitCode; 	if ($exitCode -ne 0) { 		Write-Host ('Running python installer failed with exit code: {0}' -f $exitCode); 		Get-ChildItem $env:TEMP | Sort-Object -Descending -Property LastWriteTime | Select-Object -First 1 | Get-Content; 		exit $exitCode; 	} 		$env:PATH = [Environment]::GetEnvironmentVariable('PATH', [EnvironmentVariableTarget]::Machine); 		Write-Host 'Removing ...'; 	Remove-Item python.exe -Force; 	Remove-Item $env:TEMP/Python*.log -Force; 		Write-Host 'Verifying install ("python --version") ...'; 	python --version; 		$env:PYTHONDONTWRITEBYTECODE = '1'; 		Write-Host 'Verifying pip install ...'; 	pip --version; 		Write-Host 'Complete.'
-# Tue, 08 Dec 2026 22:57:17 GMT
+# Fri, 11 Dec 2026 00:46:13 GMT
 CMD ["python"]
 ```
 
@@ -78592,31 +78592,31 @@ CMD ["python"]
 		Last Modified: Tue, 10 Feb 2026 18:56:17 GMT  
 		Size: 1.5 GB (1523059351 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:e16d773b740479fd6c8a2c9f30ce11d52ad7f5584944894ef1df8e0a8d978c71`  
-		Last Modified: Tue, 08 Dec 2026 18:59:56 GMT  
-		Size: 894.5 MB (894497090 bytes)  
+	-	`sha256:afaa0cf733bbf0f56db97f47c2740231c9f99d7656a0032313ea07650747bc3d`  
+		Last Modified: Thu, 10 Dec 2026 19:04:04 GMT  
+		Size: 894.8 MB (894809857 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bd66970a811d346d9b46c8b0d2e64ddae54fd96bd4f31c5ff334b1fed86a4f45`  
-		Last Modified: Tue, 08 Dec 2026 22:57:24 GMT  
-		Size: 1.3 KB (1293 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6befb1a147fb67aab38746ff3e6f975ada188538ad374507353b30e7680c0e58`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1259 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:bfeba49dd574cbafe4e9bde705beffc22fca0019bd9baf48e78bcec948222a41`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
-		Size: 1.3 KB (1258 bytes)  
-		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:7757db3506e3881ca31d6218a210b8b3a96f506ee677d5b04baee8e375f5a389`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:1162c5669f8e44c8552ba2e09a176465a0e1720cf81c257907046d1c499d3409`  
+		Last Modified: Fri, 11 Dec 2026 00:35:45 GMT  
 		Size: 1.3 KB (1292 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:04104a3563017da2603fe31d1399394bfe7a9fb6e6dccebe3b097d979e27a9dc`  
-		Last Modified: Tue, 08 Dec 2026 22:57:28 GMT  
-		Size: 73.1 MB (73135030 bytes)  
+	-	`sha256:ee9942a7ef1c512c213b7ae46d0ff21aba2d3384d4c136094f0d0cf9aa206960`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1305 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f6733a47092893df6b9a31d2a80b43bc716fa9d0219562a0ee91b444be1d7b8d`  
-		Last Modified: Tue, 08 Dec 2026 22:57:23 GMT  
+	-	`sha256:8ce371045a6a836f51842ca7173dc3bfabe2da9880c86347c28c1a3d9d418604`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1290 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:4d41a6306a43bf9468f0bcda30e0e22963f809740e01b2e246481f9fa2b03421`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
+		Size: 1.3 KB (1262 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:3f1d41edbb5d12d9c5e41c3169cba8a2abc088ced5f1963d893d882024339b5f`  
+		Last Modified: Fri, 11 Dec 2026 00:46:22 GMT  
+		Size: 73.2 MB (73156094 bytes)  
+		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
+	-	`sha256:a1bdb448718214fdbcead2f3c6160ff371ce6799fa51429c98b1cd09f1d7ed03`  
+		Last Modified: Fri, 11 Dec 2026 00:46:17 GMT  
 		Size: 1.3 KB (1260 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
