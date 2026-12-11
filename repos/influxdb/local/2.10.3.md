@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:65f6ad6fc47b59f3ec69b4204c9ab05db77b123c23333450deda3cfa15cc462d`
-- Created: `2026-11-24T04:40:23.735641057Z`
-- Virtual Size: ~ 278.87 Mb  
+- Image ID: `sha256:f66f331651156f22621d3d404cf3472a49077b9bf8da1854fc26fceb9a959356`
+- Created: `2026-12-08T21:04:48.862906242Z`
+- Virtual Size: ~ 279.22 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/entrypoint.sh"]`
 - Command: `["influxd"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `INFLUXDB_VERSION=2.10.1`
+  - `INFLUXDB_VERSION=2.10.3`
   - `INFLUX_CLI_VERSION=2.9.1`
   - `INFLUX_CONFIGS_PATH=/etc/influxdb2/influx-configs`
   - `INFLUXD_INIT_PORT=9999`
