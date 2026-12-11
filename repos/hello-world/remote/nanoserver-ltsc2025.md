@@ -1,45 +1,45 @@
 ## `hello-world:nanoserver-ltsc2025`
 
 ```console
-$ docker pull hello-world@sha256:87412c37f36bbb5757c60efdfe03d56092eff28e7f0d1e0a00e3918069df9557
+$ docker pull hello-world@sha256:15ace9bd4e77bc64ce9ec160546966521613bd20c52cdaf32fd36136d3f4ac62
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `hello-world:nanoserver-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `hello-world:nanoserver-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull hello-world@sha256:15d4a8ebe0b030049143689007a9bfde2295b9c41a107b395db92bb7b6d75a53
+$ docker pull hello-world@sha256:8225ae91a11fca616c62c2b72ca387067a9b889334188dacb95dba13e6545d94
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **200.5 MB (200483020 bytes)**  
+-	Total Size: **200.5 MB (200497320 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5473188c6e4138d5fee3ed35f296d208b42923cfa61023d35fac68eb6d63fd17`
+-	Image ID: `sha256:dc66c2d4f66f0bd1c94989532680d00a14fc1559cbca5ff002d5fc51dd185887`
 -	Default Command: `["cmd","\/C","type C:\\hello.txt"]`
 
 ```dockerfile
-# Sat, 05 Dec 2026 20:30:00 GMT
-RUN Apply image 10.0.26100.34029
-# Tue, 08 Dec 2026 22:07:53 GMT
+# Wed, 09 Dec 2026 20:17:49 GMT
+RUN Apply image 10.0.26100.34034
+# Fri, 11 Dec 2026 00:32:27 GMT
 RUN cmd /S /C #(nop) COPY file:22c7ae19fd4cf03d26e9cf1357869206bf69101c4233df05ad5f8fa29b73cde4 in C: 
-# Tue, 08 Dec 2026 22:07:54 GMT
+# Fri, 11 Dec 2026 00:32:30 GMT
 RUN cmd /S /C #(nop)  CMD ["cmd" "/C" "type C:\\hello.txt"]
 ```
 
 -	Layers:
-	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
-		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
-		Size: 200.5 MB (200480225 bytes)  
+	-	`sha256:c3a87e995b04a1c9a14d50d9ca3dad05d570e0f645c39141879cf0b2dd38c868`  
+		Last Modified: Thu, 10 Dec 2026 19:05:24 GMT  
+		Size: 200.5 MB (200494499 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:d08790e53cd1a5508375877b97dae3ed7fafa218747ed27e3610c78394d3e7c9`  
-		Last Modified: Tue, 08 Dec 2026 22:07:58 GMT  
-		Size: 1.8 KB (1750 bytes)  
+	-	`sha256:4f62ab55c052f94b758f1343ca3e518eaceece6d93e3e1cd8c2c4574d1d86bda`  
+		Last Modified: Fri, 11 Dec 2026 00:32:34 GMT  
+		Size: 1.8 KB (1782 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:6b6655835f89d1da4f4b90fa90ee7f22c975ed51ecc76f6f15edd4f4a4c479c3`  
-		Last Modified: Tue, 08 Dec 2026 22:07:58 GMT  
-		Size: 1.0 KB (1045 bytes)  
+	-	`sha256:cb3783a6aa033c12f05d37b80cadb27b281a0d115e2531ec14b390a51b2bb157`  
+		Last Modified: Fri, 11 Dec 2026 00:32:34 GMT  
+		Size: 1.0 KB (1039 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
