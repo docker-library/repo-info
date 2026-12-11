@@ -1,7 +1,7 @@
 ## `docker:29-cli`
 
 ```console
-$ docker pull docker@sha256:960ff7847fdf81be967b26b92fb38d89a2c887452d9c4e235e82b39737183967
+$ docker pull docker@sha256:eade43d42d61395f3378ab33afb671f8f31cdc1429a525341911346348173c35
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24,13 +24,13 @@ $ docker pull docker@sha256:960ff7847fdf81be967b26b92fb38d89a2c887452d9c4e235e82
 ### `docker:29-cli` - linux; amd64
 
 ```console
-$ docker pull docker@sha256:14a8837a8e1500cc9378a70c99e92bbbef03c78f15d192120fd703e947d1538d
+$ docker pull docker@sha256:8a0bb93ac708f0482389374ea8e7279fb61d4802238a2c90af5211abcdef8fb4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59593016 bytes)**  
+-	Total Size: **59.6 MB (59608291 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fd8b24075923311f98d1b4a102b15761ac116ac2bf16c66467eb633e650af1a`
+-	Image ID: `sha256:7fab471feeab19b180c407bbc383d9a2d5237a773516a38d4d2f2ae56b78c03d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["sh"]`
 
@@ -39,35 +39,35 @@ $ docker pull docker@sha256:14a8837a8e1500cc9378a70c99e92bbbef03c78f15d192120fd7
 ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
 # Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Tue, 08 Dec 2026 01:18:36 GMT
+# Fri, 11 Dec 2026 00:42:27 GMT
 RUN apk add --no-cache 		ca-certificates 		openssh-client 		git # buildkit
-# Tue, 08 Dec 2026 01:18:36 GMT
+# Fri, 11 Dec 2026 00:42:27 GMT
 RUN [ -e /etc/nsswitch.conf ] && grep '^hosts: files dns' /etc/nsswitch.conf # buildkit
-# Tue, 08 Dec 2026 01:18:36 GMT
+# Fri, 11 Dec 2026 00:42:27 GMT
 RUN set -eux; 	addgroup -g 2375 -S docker # buildkit
-# Tue, 08 Dec 2026 01:18:39 GMT
-ENV DOCKER_VERSION=29.10.1
-# Tue, 08 Dec 2026 01:18:39 GMT
-RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.1.tgz'; 			sha256='061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.1.tgz'; 			sha256='0a5d05059d3d82099a35ec7326120f4789f43b1b238ecc318242b178b986f09c'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.1.tgz'; 			sha256='64e904668b30def335d933d5318b6310927a90a68570073d81741af78e71b1fd'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.1.tgz'; 			sha256='a38c8a9ef6d17bce07499bfd3a3688542274769dc3b4f75c06ea2705fe65053e'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.1.tgz'; 			sha256='431f36bea426544239e95019e85a1d491b1b4817fd393fc5258fb2f000577791'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.1.tgz'; 			sha256='f30e9d9f642feaf4bc175d8c114f4b0bd4fa0032f2352ffbc1d3269592b9c6bf'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.1.tgz'; 			sha256='c161754580a9e74a8af85a78b9ee7c79a5971676c28113b88f117cafd8036728'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
-# Tue, 08 Dec 2026 01:18:39 GMT
+# Fri, 11 Dec 2026 00:42:30 GMT
+ENV DOCKER_VERSION=29.10.2
+# Fri, 11 Dec 2026 00:42:30 GMT
+RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz'; 			sha256='6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.2.tgz'; 			sha256='77f1e66698b68933c5202bfa2150f6f5303b655f1d8c8da83683dc8fccc3d662'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.2.tgz'; 			sha256='603a42fb2bd472ce862bef545405a16fc4474dffe81fe3554cfaa23a9183cd70'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz'; 			sha256='99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.2.tgz'; 			sha256='c54f7dde4a6e9cac31e0ebf3bf02e3d4082428a4b6e067b037084139be636b45'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.2.tgz'; 			sha256='6fc5fecbf1ecaca96985dc84f361ae58a52c971d56f8c2b3ac9418de599ea153'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.2.tgz'; 			sha256='6d30c8c1c221a0deb305c6958b7356c4c692cceb5a505345fd7f5f7fb3fd400b'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
+# Fri, 11 Dec 2026 00:42:30 GMT
 ENV DOCKER_BUILDX_VERSION=0.39.1
-# Tue, 08 Dec 2026 01:18:40 GMT
+# Fri, 11 Dec 2026 00:42:31 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64'; 			sha256='903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4'; 			;; 		'armhf') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v6'; 			sha256='3675402568ec1a5b96792d6bde9ebdafb9d29e9681b7ff747e97d54c2198a735'; 			;; 		'armv7') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v7'; 			sha256='e6c51234507ef11ea661a8f714412a5eb9abeba586da73dca82ad89410f03b13'; 			;; 		'aarch64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm64'; 			sha256='05c88e0f9152825e609a1cdb391faf14d5f94d23d071eaecb87bae69d98da8b8'; 			;; 		'ppc64le') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-ppc64le'; 			sha256='69713727c669ca87660c2197a5b97389cbad189120ee405f801986e8459ef83b'; 			;; 		'riscv64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-riscv64'; 			sha256='b0af9b8cf5e8e244ea4049b4ca897c77a0b8b0d78c1b1cd7b8324d451de71ed8'; 			;; 		's390x') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-s390x'; 			sha256='f611aa33cd5290ad1e2ca6d5357a06123541643698d729392d05a20d527e526e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-buildx' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-buildx' "$url"; 	echo "$sha256 *"'docker-buildx' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-buildx'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-buildx' "$plugin"; 	chmod +x "$plugin"; 		docker buildx version # buildkit
-# Tue, 08 Dec 2026 01:18:40 GMT
+# Fri, 11 Dec 2026 00:42:31 GMT
 ENV DOCKER_COMPOSE_VERSION=5.8.1
-# Tue, 08 Dec 2026 01:18:40 GMT
+# Fri, 11 Dec 2026 00:42:32 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64'; 			sha256='cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359'; 			;; 		'armhf') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6'; 			sha256='bcd23bb30aa1743fd88600b9536dd042395ec148aa19abb6752f91e93894a4a0'; 			;; 		'armv7') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7'; 			sha256='33e4ffe998e3aee4bedeac7d1a4546c8937ecf9d87aa377860efd1591c19245f'; 			;; 		'aarch64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64'; 			sha256='e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce'; 			;; 		'ppc64le') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-ppc64le'; 			sha256='fc16a478948229883ef48c46347dd34ccf5d27475744c42d39f3e08182dece8c'; 			;; 		'riscv64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-riscv64'; 			sha256='6b1021a5d4676ec4bc039926c1bfb4489fa986b74f385cf7d0baf76f71b5d2e2'; 			;; 		's390x') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-s390x'; 			sha256='79ae688c1275925fa8931a58912b7bd7c25953c0b7d0b2382b219f8e40d7b62e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-compose' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-compose' "$url"; 	echo "$sha256 *"'docker-compose' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-compose'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-compose' "$plugin"; 	chmod +x "$plugin"; 		ln -sv "$plugin" /usr/local/bin/; 	docker-compose --version; 	docker compose version # buildkit
-# Tue, 08 Dec 2026 01:18:40 GMT
+# Fri, 11 Dec 2026 00:42:32 GMT
 COPY modprobe.sh /usr/local/bin/modprobe # buildkit
-# Tue, 08 Dec 2026 01:18:40 GMT
+# Fri, 11 Dec 2026 00:42:32 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:18:40 GMT
+# Fri, 11 Dec 2026 00:42:32 GMT
 ENV DOCKER_TLS_CERTDIR=/certs
-# Tue, 08 Dec 2026 01:18:41 GMT
+# Fri, 11 Dec 2026 00:42:32 GMT
 RUN mkdir /certs /certs/client && chmod 1777 /certs /certs/client # buildkit
-# Tue, 08 Dec 2026 01:18:41 GMT
+# Fri, 11 Dec 2026 00:42:32 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:18:41 GMT
+# Fri, 11 Dec 2026 00:42:32 GMT
 CMD ["sh"]
 ```
 
@@ -76,73 +76,73 @@ CMD ["sh"]
 		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
 		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6362254fe883cba12f99290e8dc4882d7d2e22af783258d52b20b6d91933745d`  
-		Last Modified: Tue, 08 Dec 2026 01:18:47 GMT  
-		Size: 8.6 MB (8559053 bytes)  
+	-	`sha256:49839ed887724c58e64b9dc6bf615654a28cd8576fcd5ff59001b1e5784028b9`  
+		Last Modified: Fri, 11 Dec 2026 00:42:39 GMT  
+		Size: 8.6 MB (8559126 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a801c964d455b3860d926966dc9b1d220de782aca6a8afdad5fcc74f75fa1b0`  
-		Last Modified: Tue, 08 Dec 2026 01:18:46 GMT  
+	-	`sha256:a3f9df26c44764226f63d812164a73f2de8af6a509f3495c97160309c94cccbd`  
+		Last Modified: Fri, 11 Dec 2026 00:42:39 GMT  
 		Size: 463.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:04820dc33860da71fa5b2a631e10eb130a2808a61806edb8387f9b76283177ca`  
-		Last Modified: Tue, 08 Dec 2026 01:18:47 GMT  
-		Size: 11.3 MB (11260750 bytes)  
+	-	`sha256:c4526bb1805f94269c37378d615550b8e00562c7db3a50f46fd988b40abe1686`  
+		Last Modified: Fri, 11 Dec 2026 00:42:39 GMT  
+		Size: 11.3 MB (11275941 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5724428808329e88587024f26f1d8580965a946bd3f7cb979d908220e5e23225`  
-		Last Modified: Tue, 08 Dec 2026 01:18:48 GMT  
-		Size: 24.1 MB (24051286 bytes)  
+	-	`sha256:bc45478df7a45ba3facb3aebab87442b6fb4a630a3eba3498ecbbff403b4c322`  
+		Last Modified: Fri, 11 Dec 2026 00:42:39 GMT  
+		Size: 24.1 MB (24051291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a8db2ae23700323da255ebfb104ff6fce2167656226e2f4a6797615ee0ea4c9`  
-		Last Modified: Tue, 08 Dec 2026 01:18:48 GMT  
-		Size: 11.8 MB (11849681 bytes)  
+	-	`sha256:610257904c8efcf32afe8da2f0eeca9b98d234c367c4b3220013f592a98e6a52`  
+		Last Modified: Fri, 11 Dec 2026 00:42:40 GMT  
+		Size: 11.8 MB (11849689 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6754eb65f93f74daf71dcf7d8ca6aa8706a34892e9d14344345399149115a7e`  
-		Last Modified: Tue, 08 Dec 2026 01:18:48 GMT  
-		Size: 539.0 B  
+	-	`sha256:45a42b3a0eb4d3ae2261354b9799698971c70f97c1d78cc26f03b761e36870db`  
+		Last Modified: Fri, 11 Dec 2026 00:42:40 GMT  
+		Size: 537.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a3120ed173d2050a5c1492ae9d8054f935015da8020c7e66ea78ed56ac355ec`  
-		Last Modified: Tue, 08 Dec 2026 01:18:49 GMT  
+	-	`sha256:428d7f1655d3da3fb69175d122faab80c1194b72445bc7199b85ad4a95b8eae4`  
+		Last Modified: Fri, 11 Dec 2026 00:42:41 GMT  
 		Size: 1.0 KB (1012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e26ec9aece6a71487dd9b64e4fa44ab88098e55541ea121d45b975747c84b8c`  
-		Last Modified: Tue, 08 Dec 2026 01:18:49 GMT  
+	-	`sha256:dbc4dabc74a392b0463a1cc98a2b22fd89f524311f334e2c8d001afe36cf4c76`  
+		Last Modified: Fri, 11 Dec 2026 00:42:41 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `docker:29-cli` - unknown; unknown
 
 ```console
-$ docker pull docker@sha256:ddc600290e0ba495b443f58d368308c865d237b57cb1ee666ea67324c05a9cf7
+$ docker pull docker@sha256:e3d3d5b60c92d7a20b74a595a20aecd732e79f0e03609add05c84299678158f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **41.0 KB (40985 bytes)**  
+-	Total Size: **41.0 KB (40986 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:66b81c7e2b9ab0a63977f25461c72e82eb627dde0b318693635772df4f231b6d`
+-	Image ID: `sha256:776cb5000c652ca725433572815aa77c3ac058b294da31d7d483a096cd7005bd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6697e7f3527680e6c878ba4c24e2503403122c60d7fc3c874e4ecebdde40cd6`  
-		Last Modified: Tue, 08 Dec 2026 01:18:46 GMT  
-		Size: 41.0 KB (40985 bytes)  
+	-	`sha256:16957cc95613538f381c4faf8b4c3bc2c821dc44f1995c1a9abd276cec72763e`  
+		Last Modified: Fri, 11 Dec 2026 00:42:39 GMT  
+		Size: 41.0 KB (40986 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `docker:29-cli` - linux; arm variant v6
 
 ```console
-$ docker pull docker@sha256:521add8c256d1acad6728f597c2e91b3abc53512f7bd7462e17b2f200cd175fd
+$ docker pull docker@sha256:05909e6fc0068a5a643115d249b8f294d4ae37f26f84cc316f58ad84b5e3adf3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **56.6 MB (56649055 bytes)**  
+-	Total Size: **56.7 MB (56659890 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3b42c0b44ebea30b2990240e4c8d5add04b8b3c5f85cde775176b7568b498e5e`
+-	Image ID: `sha256:021bd8507bab871be43da6af1072248174200796fac68941ffeb0869e8a29e09`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["sh"]`
 
@@ -151,35 +151,35 @@ $ docker pull docker@sha256:521add8c256d1acad6728f597c2e91b3abc53512f7bd7462e17b
 ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
 # Fri, 04 Dec 2026 01:22:38 GMT
 CMD ["/bin/sh"]
-# Tue, 08 Dec 2026 01:32:17 GMT
+# Fri, 11 Dec 2026 00:30:02 GMT
 RUN apk add --no-cache 		ca-certificates 		openssh-client 		git # buildkit
-# Tue, 08 Dec 2026 01:32:18 GMT
+# Fri, 11 Dec 2026 00:30:02 GMT
 RUN [ -e /etc/nsswitch.conf ] && grep '^hosts: files dns' /etc/nsswitch.conf # buildkit
-# Tue, 08 Dec 2026 01:32:18 GMT
+# Fri, 11 Dec 2026 00:30:02 GMT
 RUN set -eux; 	addgroup -g 2375 -S docker # buildkit
-# Tue, 08 Dec 2026 01:32:22 GMT
-ENV DOCKER_VERSION=29.10.1
-# Tue, 08 Dec 2026 01:32:22 GMT
-RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.1.tgz'; 			sha256='061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.1.tgz'; 			sha256='0a5d05059d3d82099a35ec7326120f4789f43b1b238ecc318242b178b986f09c'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.1.tgz'; 			sha256='64e904668b30def335d933d5318b6310927a90a68570073d81741af78e71b1fd'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.1.tgz'; 			sha256='a38c8a9ef6d17bce07499bfd3a3688542274769dc3b4f75c06ea2705fe65053e'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.1.tgz'; 			sha256='431f36bea426544239e95019e85a1d491b1b4817fd393fc5258fb2f000577791'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.1.tgz'; 			sha256='f30e9d9f642feaf4bc175d8c114f4b0bd4fa0032f2352ffbc1d3269592b9c6bf'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.1.tgz'; 			sha256='c161754580a9e74a8af85a78b9ee7c79a5971676c28113b88f117cafd8036728'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
-# Tue, 08 Dec 2026 01:32:22 GMT
+# Fri, 11 Dec 2026 00:30:06 GMT
+ENV DOCKER_VERSION=29.10.2
+# Fri, 11 Dec 2026 00:30:06 GMT
+RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz'; 			sha256='6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.2.tgz'; 			sha256='77f1e66698b68933c5202bfa2150f6f5303b655f1d8c8da83683dc8fccc3d662'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.2.tgz'; 			sha256='603a42fb2bd472ce862bef545405a16fc4474dffe81fe3554cfaa23a9183cd70'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz'; 			sha256='99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.2.tgz'; 			sha256='c54f7dde4a6e9cac31e0ebf3bf02e3d4082428a4b6e067b037084139be636b45'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.2.tgz'; 			sha256='6fc5fecbf1ecaca96985dc84f361ae58a52c971d56f8c2b3ac9418de599ea153'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.2.tgz'; 			sha256='6d30c8c1c221a0deb305c6958b7356c4c692cceb5a505345fd7f5f7fb3fd400b'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
+# Fri, 11 Dec 2026 00:30:06 GMT
 ENV DOCKER_BUILDX_VERSION=0.39.1
-# Tue, 08 Dec 2026 01:32:25 GMT
+# Fri, 11 Dec 2026 00:30:08 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64'; 			sha256='903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4'; 			;; 		'armhf') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v6'; 			sha256='3675402568ec1a5b96792d6bde9ebdafb9d29e9681b7ff747e97d54c2198a735'; 			;; 		'armv7') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v7'; 			sha256='e6c51234507ef11ea661a8f714412a5eb9abeba586da73dca82ad89410f03b13'; 			;; 		'aarch64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm64'; 			sha256='05c88e0f9152825e609a1cdb391faf14d5f94d23d071eaecb87bae69d98da8b8'; 			;; 		'ppc64le') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-ppc64le'; 			sha256='69713727c669ca87660c2197a5b97389cbad189120ee405f801986e8459ef83b'; 			;; 		'riscv64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-riscv64'; 			sha256='b0af9b8cf5e8e244ea4049b4ca897c77a0b8b0d78c1b1cd7b8324d451de71ed8'; 			;; 		's390x') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-s390x'; 			sha256='f611aa33cd5290ad1e2ca6d5357a06123541643698d729392d05a20d527e526e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-buildx' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-buildx' "$url"; 	echo "$sha256 *"'docker-buildx' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-buildx'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-buildx' "$plugin"; 	chmod +x "$plugin"; 		docker buildx version # buildkit
-# Tue, 08 Dec 2026 01:32:25 GMT
+# Fri, 11 Dec 2026 00:30:08 GMT
 ENV DOCKER_COMPOSE_VERSION=5.8.1
-# Tue, 08 Dec 2026 01:32:27 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64'; 			sha256='cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359'; 			;; 		'armhf') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6'; 			sha256='bcd23bb30aa1743fd88600b9536dd042395ec148aa19abb6752f91e93894a4a0'; 			;; 		'armv7') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7'; 			sha256='33e4ffe998e3aee4bedeac7d1a4546c8937ecf9d87aa377860efd1591c19245f'; 			;; 		'aarch64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64'; 			sha256='e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce'; 			;; 		'ppc64le') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-ppc64le'; 			sha256='fc16a478948229883ef48c46347dd34ccf5d27475744c42d39f3e08182dece8c'; 			;; 		'riscv64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-riscv64'; 			sha256='6b1021a5d4676ec4bc039926c1bfb4489fa986b74f385cf7d0baf76f71b5d2e2'; 			;; 		's390x') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-s390x'; 			sha256='79ae688c1275925fa8931a58912b7bd7c25953c0b7d0b2382b219f8e40d7b62e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-compose' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-compose' "$url"; 	echo "$sha256 *"'docker-compose' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-compose'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-compose' "$plugin"; 	chmod +x "$plugin"; 		ln -sv "$plugin" /usr/local/bin/; 	docker-compose --version; 	docker compose version # buildkit
-# Tue, 08 Dec 2026 01:32:27 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 COPY modprobe.sh /usr/local/bin/modprobe # buildkit
-# Tue, 08 Dec 2026 01:32:27 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:32:27 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 ENV DOCKER_TLS_CERTDIR=/certs
-# Tue, 08 Dec 2026 01:32:27 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 RUN mkdir /certs /certs/client && chmod 1777 /certs /certs/client # buildkit
-# Tue, 08 Dec 2026 01:32:27 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:32:27 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 CMD ["sh"]
 ```
 
@@ -188,73 +188,73 @@ CMD ["sh"]
 		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
 		Size: 3.6 MB (3578204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ecc2d62ba18ed539fe7a187788a238407b29fec403b109bf7bcd7f77daf86e8`  
-		Last Modified: Tue, 08 Dec 2026 01:32:34 GMT  
-		Size: 8.5 MB (8483832 bytes)  
+	-	`sha256:53f41a6e7db0b133619d3a74913b2a0b58c8b66905f60c046bc5863770b97330`  
+		Last Modified: Fri, 11 Dec 2026 00:30:17 GMT  
+		Size: 8.5 MB (8483825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a35448dcb5b453c8099d51b22f17145d659ee2f976e37d1996863a82230504e`  
-		Last Modified: Tue, 08 Dec 2026 01:32:33 GMT  
-		Size: 463.0 B  
+	-	`sha256:c4f8519f7423ba709651e512c18c12f9b733ec6d122bb4bac2dc7938aec959e3`  
+		Last Modified: Fri, 11 Dec 2026 00:30:16 GMT  
+		Size: 464.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9e562841222eed1810c4598a97e38adb5a629758d2f0fb4c87cb9f86208359d1`  
-		Last Modified: Tue, 08 Dec 2026 01:32:34 GMT  
-		Size: 10.7 MB (10685013 bytes)  
+	-	`sha256:9acaabeb8c71e2936f03ec4372314b1abbe4555a64a2fbcfc49386482f88abf3`  
+		Last Modified: Fri, 11 Dec 2026 00:30:17 GMT  
+		Size: 10.7 MB (10695895 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad1bbd679a77aa1a530acb0718127b301685286951e91a0ad57c950f0ac67521`  
-		Last Modified: Tue, 08 Dec 2026 01:32:34 GMT  
-		Size: 22.7 MB (22652642 bytes)  
+	-	`sha256:ca09f1a0cafeb04a51c5136cd177fa480789842f10a551926188ad3d26cc917f`  
+		Last Modified: Fri, 11 Dec 2026 00:30:18 GMT  
+		Size: 22.7 MB (22652634 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d79ec501893b60cca46a5945ba59721fba1363790fe7d6bf1b67494fd0ceeb4d`  
-		Last Modified: Tue, 08 Dec 2026 01:32:35 GMT  
-		Size: 11.2 MB (11247205 bytes)  
+	-	`sha256:d6ee4dd401448ab61072f8ab5efa0ed30341333d48bb1e8a711796989e3f13ea`  
+		Last Modified: Fri, 11 Dec 2026 00:30:18 GMT  
+		Size: 11.2 MB (11247173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d79a38b122534bc1ee19caf38ec1724391e809dd85a70dd58e11d824468de3e0`  
-		Last Modified: Tue, 08 Dec 2026 01:32:35 GMT  
-		Size: 537.0 B  
+	-	`sha256:243c50614c2bf9c733296efa95c526610f27272ea03dcfbaaab3806499d14e7c`  
+		Last Modified: Fri, 11 Dec 2026 00:30:19 GMT  
+		Size: 536.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f36ffbe1fed822c43b1c8bb4a2814dc39a167fc6beb069cdd98744f9b1effbda`  
-		Last Modified: Tue, 08 Dec 2026 01:32:35 GMT  
+	-	`sha256:98cfe2b8b2e81db447902bff6353f784c3832696933811c946fb7d2ac2e2cd07`  
+		Last Modified: Fri, 11 Dec 2026 00:30:19 GMT  
 		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38b593dd0e5827e076733ec7546dfabec2e308e9dfff242a02a2f14acbbaed4d`  
-		Last Modified: Tue, 08 Dec 2026 01:32:36 GMT  
+	-	`sha256:63f3f1533a71dfb2300391586891d14145233240ee5b008290055a11622d0d89`  
+		Last Modified: Fri, 11 Dec 2026 00:30:19 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `docker:29-cli` - unknown; unknown
 
 ```console
-$ docker pull docker@sha256:b874eb3fca9a8c0729db00a9447418a747627c62f0a82344b3f36f8664b12f21
+$ docker pull docker@sha256:87cf0eb31223c40c568e2f63a47a7cf2e0d06f22a475ec327356662917e1ab41
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **41.2 KB (41152 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:132c312df66d61a639e50bceb329e16b3e53910e4a860cadb2767e2ac88c34fc`
+-	Image ID: `sha256:c9f06676ee864ba64b664ac2fb2cad357b87d4f378cb7ba33b181246b6aaf64e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf8de08d98992e8ddf4d06c35d71d3fef935ec67584f0a8aa74834defc663e3b`  
-		Last Modified: Tue, 08 Dec 2026 01:32:33 GMT  
+	-	`sha256:96522464a268a89cdba0d262c7f2e77be259c64c50ab9d5e754ae6e1751b997e`  
+		Last Modified: Fri, 11 Dec 2026 00:30:17 GMT  
 		Size: 41.2 KB (41152 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `docker:29-cli` - linux; arm variant v7
 
 ```console
-$ docker pull docker@sha256:aa0e7df28e00d297092bab1e5906546405c8909a3682bef1aea760a4b1bef6c1
+$ docker pull docker@sha256:36047ad1e1f1e91f97ce5c55123eac86473822b6a10c6eb08a2c19167df78c27
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **55.6 MB (55566890 bytes)**  
+-	Total Size: **55.6 MB (55578425 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f0b85aeed96a221d7f3783a1deff0d435bab98e0abec50a7cac048dbcfe32249`
+-	Image ID: `sha256:1813ee399c08a9066006501be79b27f66936aef2075c959e5a8f72ba61720e08`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["sh"]`
 
@@ -263,35 +263,35 @@ $ docker pull docker@sha256:aa0e7df28e00d297092bab1e5906546405c8909a3682bef1aea7
 ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
 # Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Tue, 08 Dec 2026 01:44:33 GMT
+# Fri, 11 Dec 2026 00:30:03 GMT
 RUN apk add --no-cache 		ca-certificates 		openssh-client 		git # buildkit
-# Tue, 08 Dec 2026 01:44:33 GMT
+# Fri, 11 Dec 2026 00:30:03 GMT
 RUN [ -e /etc/nsswitch.conf ] && grep '^hosts: files dns' /etc/nsswitch.conf # buildkit
-# Tue, 08 Dec 2026 01:44:34 GMT
+# Fri, 11 Dec 2026 00:30:03 GMT
 RUN set -eux; 	addgroup -g 2375 -S docker # buildkit
-# Tue, 08 Dec 2026 01:44:38 GMT
-ENV DOCKER_VERSION=29.10.1
-# Tue, 08 Dec 2026 01:44:38 GMT
-RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.1.tgz'; 			sha256='061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.1.tgz'; 			sha256='0a5d05059d3d82099a35ec7326120f4789f43b1b238ecc318242b178b986f09c'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.1.tgz'; 			sha256='64e904668b30def335d933d5318b6310927a90a68570073d81741af78e71b1fd'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.1.tgz'; 			sha256='a38c8a9ef6d17bce07499bfd3a3688542274769dc3b4f75c06ea2705fe65053e'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.1.tgz'; 			sha256='431f36bea426544239e95019e85a1d491b1b4817fd393fc5258fb2f000577791'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.1.tgz'; 			sha256='f30e9d9f642feaf4bc175d8c114f4b0bd4fa0032f2352ffbc1d3269592b9c6bf'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.1.tgz'; 			sha256='c161754580a9e74a8af85a78b9ee7c79a5971676c28113b88f117cafd8036728'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
-# Tue, 08 Dec 2026 01:44:38 GMT
+# Fri, 11 Dec 2026 00:30:06 GMT
+ENV DOCKER_VERSION=29.10.2
+# Fri, 11 Dec 2026 00:30:06 GMT
+RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz'; 			sha256='6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.2.tgz'; 			sha256='77f1e66698b68933c5202bfa2150f6f5303b655f1d8c8da83683dc8fccc3d662'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.2.tgz'; 			sha256='603a42fb2bd472ce862bef545405a16fc4474dffe81fe3554cfaa23a9183cd70'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz'; 			sha256='99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.2.tgz'; 			sha256='c54f7dde4a6e9cac31e0ebf3bf02e3d4082428a4b6e067b037084139be636b45'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.2.tgz'; 			sha256='6fc5fecbf1ecaca96985dc84f361ae58a52c971d56f8c2b3ac9418de599ea153'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.2.tgz'; 			sha256='6d30c8c1c221a0deb305c6958b7356c4c692cceb5a505345fd7f5f7fb3fd400b'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
+# Fri, 11 Dec 2026 00:30:06 GMT
 ENV DOCKER_BUILDX_VERSION=0.39.1
-# Tue, 08 Dec 2026 01:44:41 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64'; 			sha256='903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4'; 			;; 		'armhf') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v6'; 			sha256='3675402568ec1a5b96792d6bde9ebdafb9d29e9681b7ff747e97d54c2198a735'; 			;; 		'armv7') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v7'; 			sha256='e6c51234507ef11ea661a8f714412a5eb9abeba586da73dca82ad89410f03b13'; 			;; 		'aarch64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm64'; 			sha256='05c88e0f9152825e609a1cdb391faf14d5f94d23d071eaecb87bae69d98da8b8'; 			;; 		'ppc64le') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-ppc64le'; 			sha256='69713727c669ca87660c2197a5b97389cbad189120ee405f801986e8459ef83b'; 			;; 		'riscv64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-riscv64'; 			sha256='b0af9b8cf5e8e244ea4049b4ca897c77a0b8b0d78c1b1cd7b8324d451de71ed8'; 			;; 		's390x') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-s390x'; 			sha256='f611aa33cd5290ad1e2ca6d5357a06123541643698d729392d05a20d527e526e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-buildx' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-buildx' "$url"; 	echo "$sha256 *"'docker-buildx' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-buildx'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-buildx' "$plugin"; 	chmod +x "$plugin"; 		docker buildx version # buildkit
-# Tue, 08 Dec 2026 01:44:41 GMT
+# Fri, 11 Dec 2026 00:30:10 GMT
 ENV DOCKER_COMPOSE_VERSION=5.8.1
-# Tue, 08 Dec 2026 01:44:42 GMT
+# Fri, 11 Dec 2026 00:30:12 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64'; 			sha256='cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359'; 			;; 		'armhf') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6'; 			sha256='bcd23bb30aa1743fd88600b9536dd042395ec148aa19abb6752f91e93894a4a0'; 			;; 		'armv7') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7'; 			sha256='33e4ffe998e3aee4bedeac7d1a4546c8937ecf9d87aa377860efd1591c19245f'; 			;; 		'aarch64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64'; 			sha256='e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce'; 			;; 		'ppc64le') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-ppc64le'; 			sha256='fc16a478948229883ef48c46347dd34ccf5d27475744c42d39f3e08182dece8c'; 			;; 		'riscv64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-riscv64'; 			sha256='6b1021a5d4676ec4bc039926c1bfb4489fa986b74f385cf7d0baf76f71b5d2e2'; 			;; 		's390x') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-s390x'; 			sha256='79ae688c1275925fa8931a58912b7bd7c25953c0b7d0b2382b219f8e40d7b62e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-compose' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-compose' "$url"; 	echo "$sha256 *"'docker-compose' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-compose'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-compose' "$plugin"; 	chmod +x "$plugin"; 		ln -sv "$plugin" /usr/local/bin/; 	docker-compose --version; 	docker compose version # buildkit
-# Tue, 08 Dec 2026 01:44:42 GMT
+# Fri, 11 Dec 2026 00:30:12 GMT
 COPY modprobe.sh /usr/local/bin/modprobe # buildkit
-# Tue, 08 Dec 2026 01:44:42 GMT
+# Fri, 11 Dec 2026 00:30:12 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:44:42 GMT
+# Fri, 11 Dec 2026 00:30:12 GMT
 ENV DOCKER_TLS_CERTDIR=/certs
-# Tue, 08 Dec 2026 01:44:43 GMT
+# Fri, 11 Dec 2026 00:30:12 GMT
 RUN mkdir /certs /certs/client && chmod 1777 /certs /certs/client # buildkit
-# Tue, 08 Dec 2026 01:44:43 GMT
+# Fri, 11 Dec 2026 00:30:12 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:44:43 GMT
+# Fri, 11 Dec 2026 00:30:12 GMT
 CMD ["sh"]
 ```
 
@@ -300,73 +300,73 @@ CMD ["sh"]
 		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
 		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51c407290f9a978377882a8c498588c2932ba709eae57cbc59677db68907b4fa`  
-		Last Modified: Tue, 08 Dec 2026 01:44:49 GMT  
-		Size: 7.7 MB (7736982 bytes)  
+	-	`sha256:8f8118e468c84c415a5f4dd55812e1a089171e3123f35ec29d5ab37ed672f248`  
+		Last Modified: Fri, 11 Dec 2026 00:30:19 GMT  
+		Size: 7.7 MB (7736978 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05299f41ab536e10c89e60d47bbd2d5941b9e41f90aa8d4b86f2bfd7c68e2e71`  
-		Last Modified: Tue, 08 Dec 2026 01:44:48 GMT  
-		Size: 463.0 B  
+	-	`sha256:3ec8f9a0ff7ed619847653d3483c7fefd18b5b96f0d5ef5ea1285e490d84edda`  
+		Last Modified: Fri, 11 Dec 2026 00:30:18 GMT  
+		Size: 464.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a99f3f0ac0d2407a09791eb7d4ec682be94bfbe7d0e05eec5da607992fd6964b`  
-		Last Modified: Tue, 08 Dec 2026 01:44:49 GMT  
-		Size: 10.7 MB (10673831 bytes)  
+	-	`sha256:5bcd1f7b7edac4d3a562c5dab48c788f3b906a2399e2dfd7e975adf8dd1a2615`  
+		Last Modified: Fri, 11 Dec 2026 00:30:19 GMT  
+		Size: 10.7 MB (10685366 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fd55c8ff1a3771ae87726a1258624b9656faa84a8d83a459616261513ae8971a`  
-		Last Modified: Tue, 08 Dec 2026 01:44:49 GMT  
-		Size: 22.6 MB (22631742 bytes)  
+	-	`sha256:8f91df0dfb777f17f1833263ec2d44e8b34da01e73239dc0eb7ffa2b339ed3a3`  
+		Last Modified: Fri, 11 Dec 2026 00:30:19 GMT  
+		Size: 22.6 MB (22631750 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c71489986cba99b1a33f46440198da528caa9c8544e1bb8e0369219007f45e9`  
-		Last Modified: Tue, 08 Dec 2026 01:44:50 GMT  
-		Size: 11.2 MB (11236654 bytes)  
+	-	`sha256:55e5f31ac97ee38a89bdeb5a015e565466dfa0ba72f4d74b116fc677d946a0ce`  
+		Last Modified: Fri, 11 Dec 2026 00:30:20 GMT  
+		Size: 11.2 MB (11236655 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f9fbe4fe63cb1ba15c87cb8db1978d709c0d583eac617ec82bae6f68cc919b18`  
-		Last Modified: Tue, 08 Dec 2026 01:44:50 GMT  
-		Size: 540.0 B  
+	-	`sha256:f3629d16324c6e209a3eed62c02206905c5be1085c7281c0d71dbf1b54051f1e`  
+		Last Modified: Fri, 11 Dec 2026 00:30:20 GMT  
+		Size: 536.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca43a0912a664f40c522ae619fc45c8675ce9442cb4fa5527e494a9a0ac6ce31`  
-		Last Modified: Tue, 08 Dec 2026 01:44:50 GMT  
-		Size: 1.0 KB (1013 bytes)  
+	-	`sha256:01257a6dca16249aa742c69a43f1c98ea3315966447769f704ecb7490f03a49d`  
+		Last Modified: Fri, 11 Dec 2026 00:30:20 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b4ff4cb82b035d87425da2c1cd5da18e664dd97f34b35abea32abeaead448a9`  
-		Last Modified: Tue, 08 Dec 2026 01:44:51 GMT  
+	-	`sha256:48e3a8218bd2eb1f3c8b9a2a38fbd12dc7b1c5aec725a4bbff4584f7a6d65ec0`  
+		Last Modified: Fri, 11 Dec 2026 00:30:21 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `docker:29-cli` - unknown; unknown
 
 ```console
-$ docker pull docker@sha256:b9841ff74ba840eec0302defb775b6119f3f99e9661878c82715a852345b4ac2
+$ docker pull docker@sha256:c2e7711bce0e63869cb385c3fce309be225d89d60e771d5a03a4557d635196d6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **41.2 KB (41152 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9c37da65bb6bfc720859c1dcfa512d9582a97fea4bcf50145a4f472306656a14`
+-	Image ID: `sha256:cbf4f44242e9fc5709209e43d59644168c5da1ee88ca50d1115317f4d58f6217`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e806f6ee14c0988c95ec00799e9b229b55fa28be6f3c36df07c898b4954deab`  
-		Last Modified: Tue, 08 Dec 2026 01:44:48 GMT  
+	-	`sha256:cfe97f78b84ff6506df7d29f1a1c568560631969e90733c19bff1d1d5bd486bb`  
+		Last Modified: Fri, 11 Dec 2026 00:30:18 GMT  
 		Size: 41.2 KB (41152 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `docker:29-cli` - linux; arm64 variant v8
 
 ```console
-$ docker pull docker@sha256:f38331965693027dd0032ad9625ad2317bad1837dfe9b3835aade38950888f51
+$ docker pull docker@sha256:ae0c223da723a8015a2fa3a2c7da1d96a14d2f14c12c13e3d6c0b45dcda5e471
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **55.5 MB (55480312 bytes)**  
+-	Total Size: **55.5 MB (55490494 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c9ffc5a4adc2c7372cc7c2f285c25178d47207abb1cfcac50b8397674ab8709f`
+-	Image ID: `sha256:5fd6981310cf92f1a6fe429100b612e72c140a23b46f36d03b320de33c6b0276`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["sh"]`
 
@@ -375,35 +375,35 @@ $ docker pull docker@sha256:f38331965693027dd0032ad9625ad2317bad1837dfe9b3835aad
 ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
 # Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Tue, 08 Dec 2026 01:21:30 GMT
+# Fri, 11 Dec 2026 00:39:43 GMT
 RUN apk add --no-cache 		ca-certificates 		openssh-client 		git # buildkit
-# Tue, 08 Dec 2026 01:21:31 GMT
+# Fri, 11 Dec 2026 00:39:43 GMT
 RUN [ -e /etc/nsswitch.conf ] && grep '^hosts: files dns' /etc/nsswitch.conf # buildkit
-# Tue, 08 Dec 2026 01:21:31 GMT
+# Fri, 11 Dec 2026 00:39:43 GMT
 RUN set -eux; 	addgroup -g 2375 -S docker # buildkit
-# Tue, 08 Dec 2026 01:21:33 GMT
-ENV DOCKER_VERSION=29.10.1
-# Tue, 08 Dec 2026 01:21:33 GMT
-RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.1.tgz'; 			sha256='061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.1.tgz'; 			sha256='0a5d05059d3d82099a35ec7326120f4789f43b1b238ecc318242b178b986f09c'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.1.tgz'; 			sha256='64e904668b30def335d933d5318b6310927a90a68570073d81741af78e71b1fd'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.1.tgz'; 			sha256='a38c8a9ef6d17bce07499bfd3a3688542274769dc3b4f75c06ea2705fe65053e'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.1.tgz'; 			sha256='431f36bea426544239e95019e85a1d491b1b4817fd393fc5258fb2f000577791'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.1.tgz'; 			sha256='f30e9d9f642feaf4bc175d8c114f4b0bd4fa0032f2352ffbc1d3269592b9c6bf'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.1.tgz'; 			sha256='c161754580a9e74a8af85a78b9ee7c79a5971676c28113b88f117cafd8036728'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
-# Tue, 08 Dec 2026 01:21:33 GMT
+# Fri, 11 Dec 2026 00:39:45 GMT
+ENV DOCKER_VERSION=29.10.2
+# Fri, 11 Dec 2026 00:39:45 GMT
+RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz'; 			sha256='6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.2.tgz'; 			sha256='77f1e66698b68933c5202bfa2150f6f5303b655f1d8c8da83683dc8fccc3d662'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.2.tgz'; 			sha256='603a42fb2bd472ce862bef545405a16fc4474dffe81fe3554cfaa23a9183cd70'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz'; 			sha256='99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.2.tgz'; 			sha256='c54f7dde4a6e9cac31e0ebf3bf02e3d4082428a4b6e067b037084139be636b45'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.2.tgz'; 			sha256='6fc5fecbf1ecaca96985dc84f361ae58a52c971d56f8c2b3ac9418de599ea153'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.2.tgz'; 			sha256='6d30c8c1c221a0deb305c6958b7356c4c692cceb5a505345fd7f5f7fb3fd400b'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
+# Fri, 11 Dec 2026 00:39:45 GMT
 ENV DOCKER_BUILDX_VERSION=0.39.1
-# Tue, 08 Dec 2026 01:21:34 GMT
+# Fri, 11 Dec 2026 00:39:46 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64'; 			sha256='903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4'; 			;; 		'armhf') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v6'; 			sha256='3675402568ec1a5b96792d6bde9ebdafb9d29e9681b7ff747e97d54c2198a735'; 			;; 		'armv7') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v7'; 			sha256='e6c51234507ef11ea661a8f714412a5eb9abeba586da73dca82ad89410f03b13'; 			;; 		'aarch64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm64'; 			sha256='05c88e0f9152825e609a1cdb391faf14d5f94d23d071eaecb87bae69d98da8b8'; 			;; 		'ppc64le') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-ppc64le'; 			sha256='69713727c669ca87660c2197a5b97389cbad189120ee405f801986e8459ef83b'; 			;; 		'riscv64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-riscv64'; 			sha256='b0af9b8cf5e8e244ea4049b4ca897c77a0b8b0d78c1b1cd7b8324d451de71ed8'; 			;; 		's390x') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-s390x'; 			sha256='f611aa33cd5290ad1e2ca6d5357a06123541643698d729392d05a20d527e526e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-buildx' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-buildx' "$url"; 	echo "$sha256 *"'docker-buildx' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-buildx'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-buildx' "$plugin"; 	chmod +x "$plugin"; 		docker buildx version # buildkit
-# Tue, 08 Dec 2026 01:21:34 GMT
+# Fri, 11 Dec 2026 00:39:46 GMT
 ENV DOCKER_COMPOSE_VERSION=5.8.1
-# Tue, 08 Dec 2026 01:21:35 GMT
+# Fri, 11 Dec 2026 00:39:47 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64'; 			sha256='cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359'; 			;; 		'armhf') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6'; 			sha256='bcd23bb30aa1743fd88600b9536dd042395ec148aa19abb6752f91e93894a4a0'; 			;; 		'armv7') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7'; 			sha256='33e4ffe998e3aee4bedeac7d1a4546c8937ecf9d87aa377860efd1591c19245f'; 			;; 		'aarch64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64'; 			sha256='e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce'; 			;; 		'ppc64le') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-ppc64le'; 			sha256='fc16a478948229883ef48c46347dd34ccf5d27475744c42d39f3e08182dece8c'; 			;; 		'riscv64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-riscv64'; 			sha256='6b1021a5d4676ec4bc039926c1bfb4489fa986b74f385cf7d0baf76f71b5d2e2'; 			;; 		's390x') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-s390x'; 			sha256='79ae688c1275925fa8931a58912b7bd7c25953c0b7d0b2382b219f8e40d7b62e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-compose' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-compose' "$url"; 	echo "$sha256 *"'docker-compose' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-compose'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-compose' "$plugin"; 	chmod +x "$plugin"; 		ln -sv "$plugin" /usr/local/bin/; 	docker-compose --version; 	docker compose version # buildkit
-# Tue, 08 Dec 2026 01:21:35 GMT
+# Fri, 11 Dec 2026 00:39:47 GMT
 COPY modprobe.sh /usr/local/bin/modprobe # buildkit
-# Tue, 08 Dec 2026 01:21:35 GMT
+# Fri, 11 Dec 2026 00:39:47 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:21:35 GMT
+# Fri, 11 Dec 2026 00:39:47 GMT
 ENV DOCKER_TLS_CERTDIR=/certs
-# Tue, 08 Dec 2026 01:21:35 GMT
+# Fri, 11 Dec 2026 00:39:47 GMT
 RUN mkdir /certs /certs/client && chmod 1777 /certs /certs/client # buildkit
-# Tue, 08 Dec 2026 01:21:35 GMT
+# Fri, 11 Dec 2026 00:39:47 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:21:35 GMT
+# Fri, 11 Dec 2026 00:39:47 GMT
 CMD ["sh"]
 ```
 
@@ -412,73 +412,73 @@ CMD ["sh"]
 		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
 		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c2d3569f3acb49d295ee8c4582e5d96e738087a39715b183b76974589db00f6a`  
-		Last Modified: Tue, 08 Dec 2026 01:21:42 GMT  
-		Size: 8.6 MB (8622677 bytes)  
+	-	`sha256:911ec462be6c037c028e970d38cd2f3bec067270156e60221f90f5de196a3018`  
+		Last Modified: Fri, 11 Dec 2026 00:39:54 GMT  
+		Size: 8.6 MB (8622757 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:492840ea20aaf863089d5336e704c74c39a6fbc4fd417606c517349155e38d9c`  
-		Last Modified: Tue, 08 Dec 2026 01:21:41 GMT  
+	-	`sha256:2ef476445a0f43a0f58a21f807e2bba1ff08901822cb7d4e9faf6517ab2d6cc4`  
+		Last Modified: Fri, 11 Dec 2026 00:39:53 GMT  
 		Size: 463.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:688b2353ae53ee0ccf80a50b3503685a64f9ec6724071485f31f8da0a739c5eb`  
-		Last Modified: Tue, 08 Dec 2026 01:21:42 GMT  
-		Size: 10.2 MB (10170699 bytes)  
+	-	`sha256:7fc94eda7deb4f91cbdc2859b19d13ceed9073cf58c1cb38d50225fe66e5291d`  
+		Last Modified: Fri, 11 Dec 2026 00:39:54 GMT  
+		Size: 10.2 MB (10180781 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc8cf3cd2c219c43fa869feaa3f1e1ab8eaa2f94cb86e57afc73fac998cf7506`  
-		Last Modified: Tue, 08 Dec 2026 01:21:42 GMT  
-		Size: 21.7 MB (21735590 bytes)  
+	-	`sha256:51e34f8c024b710ea0203cdf5b5ddd5c582e3fd8c15f4cde0b0b8096b5c08ff2`  
+		Last Modified: Fri, 11 Dec 2026 00:39:54 GMT  
+		Size: 21.7 MB (21735605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1cacc4a01c756154c607582d5eab96a5091870f23eddb262ca594b0aaaece43`  
-		Last Modified: Tue, 08 Dec 2026 01:21:43 GMT  
-		Size: 10.7 MB (10743867 bytes)  
+	-	`sha256:5fa0c78eb920f85a6f354fb7f2f1b88bfdb473c3fdfc0b3f6edb82beb78b3851`  
+		Last Modified: Fri, 11 Dec 2026 00:39:54 GMT  
+		Size: 10.7 MB (10743868 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4201eab487191efd6b01d8c645f17668f3874ef235eb41197888db751cd4935`  
-		Last Modified: Tue, 08 Dec 2026 01:21:43 GMT  
-		Size: 537.0 B  
+	-	`sha256:7de7aa519ac3623b406b0b13e7d7f7c7c5785fa8a34560f43a210dec7ada2a89`  
+		Last Modified: Fri, 11 Dec 2026 00:39:55 GMT  
+		Size: 540.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad3f5f59b4d3e956cd012ac5157f19219bacd7f9b2566e6bbcc043ea6f0701cd`  
-		Last Modified: Tue, 08 Dec 2026 01:21:43 GMT  
-		Size: 1.0 KB (1011 bytes)  
+	-	`sha256:9e73108578ba94b3b3b9bf1cef295553a6e803514caddeaf3baee0d0aad30689`  
+		Last Modified: Fri, 11 Dec 2026 00:39:55 GMT  
+		Size: 1.0 KB (1012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cdfb4f270452a0116e9c8aa50b14b9e2195d15f5a8d7d5f5e3f7e26a3adc9579`  
-		Last Modified: Tue, 08 Dec 2026 01:21:44 GMT  
+	-	`sha256:6c7ef5342076f128289f7f3625ec91caa1dab820fd7a8bc12c2736a9d1cdca5a`  
+		Last Modified: Fri, 11 Dec 2026 00:39:56 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `docker:29-cli` - unknown; unknown
 
 ```console
-$ docker pull docker@sha256:cc8864dc552e08d16347f40ab18f0f9797073adef0347ca0a649edebfea6ec82
+$ docker pull docker@sha256:6f5f8353a78dd22f6b8be445fda751a08f5e88448059ad438cab3188e1f7d009
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **41.2 KB (41192 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d6b38f18e0788ad86fc0647e2594732b618443bfda4a9e2a15324211a1f67a35`
+-	Image ID: `sha256:0640fd430b3a3d7054a1cdfafe775ff4e8c780714b4c44efc659cef41a76568d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f1bfda4dfe4af87ce56a673915bf3b0af41ed30820718b39067ae845604bc8a2`  
-		Last Modified: Tue, 08 Dec 2026 01:21:41 GMT  
+	-	`sha256:77724f564b7e9c5e84d81307298f48d5a30525febf65cd3ad90825998c9f0d1a`  
+		Last Modified: Fri, 11 Dec 2026 00:39:53 GMT  
 		Size: 41.2 KB (41192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `docker:29-cli` - linux; ppc64le
 
 ```console
-$ docker pull docker@sha256:c996604d6ab3a172713182455c359dabf3939a7a0dad664f5f610717abe24eae
+$ docker pull docker@sha256:bcd8dd24392786093bf097cac1b8ad3d40cf083be7b3191c01b7e09768b2a171
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **55.6 MB (55642353 bytes)**  
+-	Total Size: **55.7 MB (55654376 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:83a60352d46e90e4d4aec1748cb2ac6974abcea5986c13e3077015350f70add4`
+-	Image ID: `sha256:5573a53dc1680e8cd119689d250dde236dc722390d21eea128d7fa55b2ca7199`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["sh"]`
 
@@ -487,35 +487,35 @@ $ docker pull docker@sha256:c996604d6ab3a172713182455c359dabf3939a7a0dad664f5f61
 ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
 # Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Tue, 08 Dec 2026 05:00:42 GMT
+# Fri, 11 Dec 2026 00:42:29 GMT
 RUN apk add --no-cache 		ca-certificates 		openssh-client 		git # buildkit
-# Tue, 08 Dec 2026 05:00:42 GMT
+# Fri, 11 Dec 2026 00:42:30 GMT
 RUN [ -e /etc/nsswitch.conf ] && grep '^hosts: files dns' /etc/nsswitch.conf # buildkit
-# Tue, 08 Dec 2026 05:00:43 GMT
+# Fri, 11 Dec 2026 00:42:30 GMT
 RUN set -eux; 	addgroup -g 2375 -S docker # buildkit
-# Tue, 08 Dec 2026 05:00:51 GMT
-ENV DOCKER_VERSION=29.10.1
-# Tue, 08 Dec 2026 05:00:51 GMT
-RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.1.tgz'; 			sha256='061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.1.tgz'; 			sha256='0a5d05059d3d82099a35ec7326120f4789f43b1b238ecc318242b178b986f09c'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.1.tgz'; 			sha256='64e904668b30def335d933d5318b6310927a90a68570073d81741af78e71b1fd'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.1.tgz'; 			sha256='a38c8a9ef6d17bce07499bfd3a3688542274769dc3b4f75c06ea2705fe65053e'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.1.tgz'; 			sha256='431f36bea426544239e95019e85a1d491b1b4817fd393fc5258fb2f000577791'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.1.tgz'; 			sha256='f30e9d9f642feaf4bc175d8c114f4b0bd4fa0032f2352ffbc1d3269592b9c6bf'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.1.tgz'; 			sha256='c161754580a9e74a8af85a78b9ee7c79a5971676c28113b88f117cafd8036728'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
-# Tue, 08 Dec 2026 05:00:51 GMT
+# Fri, 11 Dec 2026 00:42:35 GMT
+ENV DOCKER_VERSION=29.10.2
+# Fri, 11 Dec 2026 00:42:35 GMT
+RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz'; 			sha256='6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.2.tgz'; 			sha256='77f1e66698b68933c5202bfa2150f6f5303b655f1d8c8da83683dc8fccc3d662'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.2.tgz'; 			sha256='603a42fb2bd472ce862bef545405a16fc4474dffe81fe3554cfaa23a9183cd70'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz'; 			sha256='99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.2.tgz'; 			sha256='c54f7dde4a6e9cac31e0ebf3bf02e3d4082428a4b6e067b037084139be636b45'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.2.tgz'; 			sha256='6fc5fecbf1ecaca96985dc84f361ae58a52c971d56f8c2b3ac9418de599ea153'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.2.tgz'; 			sha256='6d30c8c1c221a0deb305c6958b7356c4c692cceb5a505345fd7f5f7fb3fd400b'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
+# Fri, 11 Dec 2026 00:42:35 GMT
 ENV DOCKER_BUILDX_VERSION=0.39.1
-# Tue, 08 Dec 2026 05:00:54 GMT
+# Fri, 11 Dec 2026 00:42:38 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64'; 			sha256='903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4'; 			;; 		'armhf') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v6'; 			sha256='3675402568ec1a5b96792d6bde9ebdafb9d29e9681b7ff747e97d54c2198a735'; 			;; 		'armv7') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v7'; 			sha256='e6c51234507ef11ea661a8f714412a5eb9abeba586da73dca82ad89410f03b13'; 			;; 		'aarch64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm64'; 			sha256='05c88e0f9152825e609a1cdb391faf14d5f94d23d071eaecb87bae69d98da8b8'; 			;; 		'ppc64le') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-ppc64le'; 			sha256='69713727c669ca87660c2197a5b97389cbad189120ee405f801986e8459ef83b'; 			;; 		'riscv64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-riscv64'; 			sha256='b0af9b8cf5e8e244ea4049b4ca897c77a0b8b0d78c1b1cd7b8324d451de71ed8'; 			;; 		's390x') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-s390x'; 			sha256='f611aa33cd5290ad1e2ca6d5357a06123541643698d729392d05a20d527e526e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-buildx' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-buildx' "$url"; 	echo "$sha256 *"'docker-buildx' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-buildx'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-buildx' "$plugin"; 	chmod +x "$plugin"; 		docker buildx version # buildkit
-# Tue, 08 Dec 2026 05:00:54 GMT
+# Fri, 11 Dec 2026 00:42:38 GMT
 ENV DOCKER_COMPOSE_VERSION=5.8.1
-# Tue, 08 Dec 2026 05:00:57 GMT
+# Fri, 11 Dec 2026 00:42:40 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64'; 			sha256='cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359'; 			;; 		'armhf') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6'; 			sha256='bcd23bb30aa1743fd88600b9536dd042395ec148aa19abb6752f91e93894a4a0'; 			;; 		'armv7') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7'; 			sha256='33e4ffe998e3aee4bedeac7d1a4546c8937ecf9d87aa377860efd1591c19245f'; 			;; 		'aarch64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64'; 			sha256='e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce'; 			;; 		'ppc64le') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-ppc64le'; 			sha256='fc16a478948229883ef48c46347dd34ccf5d27475744c42d39f3e08182dece8c'; 			;; 		'riscv64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-riscv64'; 			sha256='6b1021a5d4676ec4bc039926c1bfb4489fa986b74f385cf7d0baf76f71b5d2e2'; 			;; 		's390x') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-s390x'; 			sha256='79ae688c1275925fa8931a58912b7bd7c25953c0b7d0b2382b219f8e40d7b62e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-compose' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-compose' "$url"; 	echo "$sha256 *"'docker-compose' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-compose'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-compose' "$plugin"; 	chmod +x "$plugin"; 		ln -sv "$plugin" /usr/local/bin/; 	docker-compose --version; 	docker compose version # buildkit
-# Tue, 08 Dec 2026 05:00:57 GMT
+# Fri, 11 Dec 2026 00:42:40 GMT
 COPY modprobe.sh /usr/local/bin/modprobe # buildkit
-# Tue, 08 Dec 2026 05:00:57 GMT
+# Fri, 11 Dec 2026 00:42:41 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 05:00:57 GMT
+# Fri, 11 Dec 2026 00:42:41 GMT
 ENV DOCKER_TLS_CERTDIR=/certs
-# Tue, 08 Dec 2026 05:00:58 GMT
+# Fri, 11 Dec 2026 00:42:41 GMT
 RUN mkdir /certs /certs/client && chmod 1777 /certs /certs/client # buildkit
-# Tue, 08 Dec 2026 05:00:58 GMT
+# Fri, 11 Dec 2026 00:42:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 05:00:58 GMT
+# Fri, 11 Dec 2026 00:42:41 GMT
 CMD ["sh"]
 ```
 
@@ -524,61 +524,61 @@ CMD ["sh"]
 		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
 		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c7dc73384f6b76bed470333f171ff0bb2f0773f919e0d6e5dfd512c7f14ad26`  
-		Last Modified: Tue, 08 Dec 2026 05:01:10 GMT  
-		Size: 9.0 MB (9024100 bytes)  
+	-	`sha256:53cbb6d80ad49da74d013a033d89bebbbb7db39f6fad323d1bb9ce81474a8c00`  
+		Last Modified: Fri, 11 Dec 2026 00:42:51 GMT  
+		Size: 9.0 MB (9024098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:138db330333ab2cb7e79e466ae0fce449b1ff787bc95f9fe4d0ac03cf007e80b`  
-		Last Modified: Tue, 08 Dec 2026 05:01:09 GMT  
-		Size: 463.0 B  
+	-	`sha256:ffb40d16c42add3f34e0caf30874523573da6a43fe8cf5b31a2535cf04c4d628`  
+		Last Modified: Fri, 11 Dec 2026 00:42:51 GMT  
+		Size: 464.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:58c6ad77e0a365b71b9da7522a41fbec9f250a01941259a482261f2cef006b0f`  
-		Last Modified: Tue, 08 Dec 2026 05:01:10 GMT  
-		Size: 10.2 MB (10202494 bytes)  
+	-	`sha256:3a453b17e9ce1c529843e8e5bd79636bc92c136757451856cf9438a5e97fbda0`  
+		Last Modified: Fri, 11 Dec 2026 00:42:51 GMT  
+		Size: 10.2 MB (10214523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:029e8d62f16be52da7b1a78ab7ade6fc62df8f278ee9aeeaac4c89e24e8e4c5c`  
-		Last Modified: Tue, 08 Dec 2026 05:01:11 GMT  
-		Size: 21.8 MB (21776151 bytes)  
+	-	`sha256:0f06b3a07f9c7c403acdab89eca899bf3ff9512c7c074867f347aa2c22200c38`  
+		Last Modified: Fri, 11 Dec 2026 00:42:52 GMT  
+		Size: 21.8 MB (21776146 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:054f44d57bf2d07613a82718853166739cf60c07b866b18fe11d5a80fa265f89`  
-		Last Modified: Tue, 08 Dec 2026 05:01:11 GMT  
-		Size: 10.8 MB (10800224 bytes)  
+	-	`sha256:2511d8f6737c0392d72c32343519719cbb9c0801a864148d2a30020ac1007033`  
+		Last Modified: Fri, 11 Dec 2026 00:42:52 GMT  
+		Size: 10.8 MB (10800230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d860e4335c0eeb7a1e4235c31526d0b8ed293a0721d09846bd83a56ea59b557e`  
-		Last Modified: Tue, 08 Dec 2026 05:01:11 GMT  
-		Size: 541.0 B  
+	-	`sha256:326b5a23be46ff3f8c04771c29d740dce5de4e5b599eb481e6883156ae077f79`  
+		Last Modified: Fri, 11 Dec 2026 00:42:53 GMT  
+		Size: 539.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b38ac31e586977e8e9adabba3e4f70cfbc7c105f9b45fe8e60db60e034716b78`  
-		Last Modified: Tue, 08 Dec 2026 05:01:12 GMT  
-		Size: 1.0 KB (1015 bytes)  
+	-	`sha256:88ba5394470c704f15e145197c0b1b9aaf958ef8eb3be67ebd021fcb63fc141e`  
+		Last Modified: Fri, 11 Dec 2026 00:42:53 GMT  
+		Size: 1.0 KB (1011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8bf448acf7c8403296dffc68483fcfa436b71c9cc1800bb6758dedd6942306b9`  
-		Last Modified: Tue, 08 Dec 2026 05:01:12 GMT  
+	-	`sha256:f1ee30804672a576b24f356441526305d9d7fbbef9e2af120d77d07b261aef87`  
+		Last Modified: Fri, 11 Dec 2026 00:42:53 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `docker:29-cli` - unknown; unknown
 
 ```console
-$ docker pull docker@sha256:6b1544df5b273ccadc4332fd287967bdb370ec936f6ca4b0d303d8907422926e
+$ docker pull docker@sha256:860b46e31cd5cb501da8fe69277b82e3319cefaca5f690a66a32b671d86ee1b1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **41.0 KB (41047 bytes)**  
+-	Total Size: **41.0 KB (41048 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b0c5725888a84b6190ca6874780e8da844f505022010b245e9d521a9430209b9`
+-	Image ID: `sha256:e68087a0a9e74bdf68ddc2997879d7fb92f1af8af2bc81e2ecbccaa8a2d20f7e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d0257e55c67a60f6039d580eec51bdadb9b87d72008bf4ea859143aa98f50f21`  
-		Last Modified: Tue, 08 Dec 2026 05:01:09 GMT  
-		Size: 41.0 KB (41047 bytes)  
+	-	`sha256:7731be921fdd139f7d56a6a705fc1b01278f8bb7316d214af29d5737db8d1674`  
+		Last Modified: Fri, 11 Dec 2026 00:42:51 GMT  
+		Size: 41.0 KB (41048 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `docker:29-cli` - linux; riscv64
@@ -696,13 +696,13 @@ $ docker pull docker@sha256:d741cce2a9e17ac967b9ac4f5eb5a702915840fc49656b645077
 ### `docker:29-cli` - linux; s390x
 
 ```console
-$ docker pull docker@sha256:5c204d8491add9493c04c59b533a4766e8b03c0664767bac51ecec02bc541469
+$ docker pull docker@sha256:fb12de846aecfc8e756356ab8a6277b49b66184d220cdf65ad657e1e1fa767ff
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **58.1 MB (58100961 bytes)**  
+-	Total Size: **58.1 MB (58108029 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d6bc10271cbd86a4aa7714bfaf56c438fd6d7e13971e9dc3afe7efd377cb5d8`
+-	Image ID: `sha256:a804ace827391923a39877b29fb2bc41fbc8842ade56e652d445a600a904a122`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["sh"]`
 
@@ -711,35 +711,35 @@ $ docker pull docker@sha256:5c204d8491add9493c04c59b533a4766e8b03c0664767bac51ec
 ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
 # Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
-# Tue, 08 Dec 2026 01:57:11 GMT
+# Fri, 11 Dec 2026 00:55:57 GMT
 RUN apk add --no-cache 		ca-certificates 		openssh-client 		git # buildkit
-# Tue, 08 Dec 2026 01:57:11 GMT
+# Fri, 11 Dec 2026 00:55:57 GMT
 RUN [ -e /etc/nsswitch.conf ] && grep '^hosts: files dns' /etc/nsswitch.conf # buildkit
-# Tue, 08 Dec 2026 01:57:12 GMT
+# Fri, 11 Dec 2026 00:55:57 GMT
 RUN set -eux; 	addgroup -g 2375 -S docker # buildkit
-# Tue, 08 Dec 2026 01:57:18 GMT
-ENV DOCKER_VERSION=29.10.1
-# Tue, 08 Dec 2026 01:57:18 GMT
-RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.1.tgz'; 			sha256='061642059fa7f2ed9b2f04a327a951cff4249585cf04b2661c2a6539197c9962'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.1.tgz'; 			sha256='0a5d05059d3d82099a35ec7326120f4789f43b1b238ecc318242b178b986f09c'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.1.tgz'; 			sha256='64e904668b30def335d933d5318b6310927a90a68570073d81741af78e71b1fd'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.1.tgz'; 			sha256='a38c8a9ef6d17bce07499bfd3a3688542274769dc3b4f75c06ea2705fe65053e'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.1.tgz'; 			sha256='431f36bea426544239e95019e85a1d491b1b4817fd393fc5258fb2f000577791'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.1.tgz'; 			sha256='f30e9d9f642feaf4bc175d8c114f4b0bd4fa0032f2352ffbc1d3269592b9c6bf'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.1.tgz'; 			sha256='c161754580a9e74a8af85a78b9ee7c79a5971676c28113b88f117cafd8036728'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
-# Tue, 08 Dec 2026 01:57:18 GMT
+# Fri, 11 Dec 2026 00:56:02 GMT
+ENV DOCKER_VERSION=29.10.2
+# Fri, 11 Dec 2026 00:56:02 GMT
+RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://download.docker.com/linux/static/stable/x86_64/docker-29.10.2.tgz'; 			sha256='6813af07af22b513006ef8c5a06ce9de8e19342274fdd300999ebd11ef5501d9'; 			;; 		'armhf') 			url='https://download.docker.com/linux/static/stable/armel/docker-29.10.2.tgz'; 			sha256='77f1e66698b68933c5202bfa2150f6f5303b655f1d8c8da83683dc8fccc3d662'; 			;; 		'armv7') 			url='https://download.docker.com/linux/static/stable/armhf/docker-29.10.2.tgz'; 			sha256='603a42fb2bd472ce862bef545405a16fc4474dffe81fe3554cfaa23a9183cd70'; 			;; 		'aarch64') 			url='https://download.docker.com/linux/static/stable/aarch64/docker-29.10.2.tgz'; 			sha256='99b00c61e432feedd1c723fb95c9d8b639e7d46948d527346764f467611d205f'; 			;; 		'ppc64le') 			url='https://download.docker.com/linux/static/stable/ppc64le/docker-29.10.2.tgz'; 			sha256='c54f7dde4a6e9cac31e0ebf3bf02e3d4082428a4b6e067b037084139be636b45'; 			;; 		'riscv64') 			url='https://download.docker.com/linux/static/stable/riscv64/docker-29.10.2.tgz'; 			sha256='6fc5fecbf1ecaca96985dc84f361ae58a52c971d56f8c2b3ac9418de599ea153'; 			;; 		's390x') 			url='https://download.docker.com/linux/static/stable/s390x/docker-29.10.2.tgz'; 			sha256='6d30c8c1c221a0deb305c6958b7356c4c692cceb5a505345fd7f5f7fb3fd400b'; 			;; 		*) echo >&2 "error: unsupported 'docker.tgz' architecture ($apkArch)"; exit 1 ;; 	esac; 		wget -O 'docker.tgz' "$url"; 	echo "$sha256 *"'docker.tgz' | sha256sum -c -; 		tar --extract 		--file docker.tgz 		--strip-components 1 		--directory /usr/local/bin/ 		--no-same-owner 		'docker/docker' 	; 	rm docker.tgz; 		docker --version # buildkit
+# Fri, 11 Dec 2026 00:56:02 GMT
 ENV DOCKER_BUILDX_VERSION=0.39.1
-# Tue, 08 Dec 2026 01:57:22 GMT
+# Fri, 11 Dec 2026 00:56:03 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-amd64'; 			sha256='903090816da68f8bc1a2ff5346dd163a5adacfce4548d003c75df42cd47a9bf4'; 			;; 		'armhf') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v6'; 			sha256='3675402568ec1a5b96792d6bde9ebdafb9d29e9681b7ff747e97d54c2198a735'; 			;; 		'armv7') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm-v7'; 			sha256='e6c51234507ef11ea661a8f714412a5eb9abeba586da73dca82ad89410f03b13'; 			;; 		'aarch64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-arm64'; 			sha256='05c88e0f9152825e609a1cdb391faf14d5f94d23d071eaecb87bae69d98da8b8'; 			;; 		'ppc64le') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-ppc64le'; 			sha256='69713727c669ca87660c2197a5b97389cbad189120ee405f801986e8459ef83b'; 			;; 		'riscv64') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-riscv64'; 			sha256='b0af9b8cf5e8e244ea4049b4ca897c77a0b8b0d78c1b1cd7b8324d451de71ed8'; 			;; 		's390x') 			url='https://github.com/docker/buildx/releases/download/v0.39.1/buildx-v0.39.1.linux-s390x'; 			sha256='f611aa33cd5290ad1e2ca6d5357a06123541643698d729392d05a20d527e526e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-buildx' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-buildx' "$url"; 	echo "$sha256 *"'docker-buildx' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-buildx'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-buildx' "$plugin"; 	chmod +x "$plugin"; 		docker buildx version # buildkit
-# Tue, 08 Dec 2026 01:57:22 GMT
+# Fri, 11 Dec 2026 00:56:03 GMT
 ENV DOCKER_COMPOSE_VERSION=5.8.1
-# Tue, 08 Dec 2026 01:57:28 GMT
+# Fri, 11 Dec 2026 00:56:04 GMT
 RUN set -eux; 		apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-x86_64'; 			sha256='cf2713394ca63900da5d00e0be12045634cea93a504e1ab2f2ae24eed7f2d359'; 			;; 		'armhf') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv6'; 			sha256='bcd23bb30aa1743fd88600b9536dd042395ec148aa19abb6752f91e93894a4a0'; 			;; 		'armv7') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-armv7'; 			sha256='33e4ffe998e3aee4bedeac7d1a4546c8937ecf9d87aa377860efd1591c19245f'; 			;; 		'aarch64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-aarch64'; 			sha256='e169103deb35aa6633a78eca0a2a0658275d573dd689a33c839c71badfa00cce'; 			;; 		'ppc64le') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-ppc64le'; 			sha256='fc16a478948229883ef48c46347dd34ccf5d27475744c42d39f3e08182dece8c'; 			;; 		'riscv64') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-riscv64'; 			sha256='6b1021a5d4676ec4bc039926c1bfb4489fa986b74f385cf7d0baf76f71b5d2e2'; 			;; 		's390x') 			url='https://github.com/docker/compose/releases/download/v5.8.1/docker-compose-linux-s390x'; 			sha256='79ae688c1275925fa8931a58912b7bd7c25953c0b7d0b2382b219f8e40d7b62e'; 			;; 		*) echo >&2 "warning: unsupported 'docker-compose' architecture ($apkArch); skipping"; exit 0 ;; 	esac; 		wget -O 'docker-compose' "$url"; 	echo "$sha256 *"'docker-compose' | sha256sum -c -; 		plugin='/usr/local/libexec/docker/cli-plugins/docker-compose'; 	mkdir -p "$(dirname "$plugin")"; 	mv -vT 'docker-compose' "$plugin"; 	chmod +x "$plugin"; 		ln -sv "$plugin" /usr/local/bin/; 	docker-compose --version; 	docker compose version # buildkit
-# Tue, 08 Dec 2026 01:57:29 GMT
+# Fri, 11 Dec 2026 00:56:04 GMT
 COPY modprobe.sh /usr/local/bin/modprobe # buildkit
-# Tue, 08 Dec 2026 01:57:30 GMT
+# Fri, 11 Dec 2026 00:56:05 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 01:57:30 GMT
+# Fri, 11 Dec 2026 00:56:05 GMT
 ENV DOCKER_TLS_CERTDIR=/certs
-# Tue, 08 Dec 2026 01:57:32 GMT
+# Fri, 11 Dec 2026 00:56:05 GMT
 RUN mkdir /certs /certs/client && chmod 1777 /certs /certs/client # buildkit
-# Tue, 08 Dec 2026 01:57:32 GMT
+# Fri, 11 Dec 2026 00:56:05 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 08 Dec 2026 01:57:32 GMT
+# Fri, 11 Dec 2026 00:56:05 GMT
 CMD ["sh"]
 ```
 
@@ -748,59 +748,59 @@ CMD ["sh"]
 		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
 		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2d91606e45801594c3f4deb1ed32176618d124e954f0af25c7cbba26684f36bc`  
-		Last Modified: Tue, 08 Dec 2026 01:58:09 GMT  
-		Size: 8.9 MB (8862606 bytes)  
+	-	`sha256:1becd6877c64751c6990d7bb547f7e2131e32dfcbcdc89b8cd2498dcf6dae83b`  
+		Last Modified: Fri, 11 Dec 2026 00:56:15 GMT  
+		Size: 8.9 MB (8862634 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f819e1a5ce9bf5a8f0896226274f58f2aea1d8e18ae91c490ef0f7d24779feb`  
-		Last Modified: Tue, 08 Dec 2026 01:58:07 GMT  
+	-	`sha256:085df7dd470983720f89838bdffccfecae085357dde758f7762b2be8e58dddcb`  
+		Last Modified: Fri, 11 Dec 2026 00:56:14 GMT  
 		Size: 463.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54edc77f9af5443f84a677f6365a0244278c5d2c253bbd865d2444ec1392bbfb`  
-		Last Modified: Tue, 08 Dec 2026 01:58:09 GMT  
-		Size: 10.9 MB (10878835 bytes)  
+	-	`sha256:5ab77e7930a16fdac6c5db40935cd38ad9f46e0a703d979a5e1a032be4012f03`  
+		Last Modified: Fri, 11 Dec 2026 00:56:15 GMT  
+		Size: 10.9 MB (10885884 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67beb9d95a7fa48c59ffb3408fc9e4b9fc265ed8b92603fccb86fc5fa25d4f64`  
-		Last Modified: Tue, 08 Dec 2026 01:58:10 GMT  
-		Size: 23.2 MB (23166814 bytes)  
+	-	`sha256:c9dfd2a3b5bb150707bc8710479a71c363a94c69bed5f5b4614fb4d45cd04f59`  
+		Last Modified: Fri, 11 Dec 2026 00:56:15 GMT  
+		Size: 23.2 MB (23166810 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a895231d0bf341ebcd84272355426a507ad352e8fe4fec02f768c066e24ba785`  
-		Last Modified: Tue, 08 Dec 2026 01:58:10 GMT  
-		Size: 11.5 MB (11461135 bytes)  
+	-	`sha256:e66ad8c4ea1b7bf441b02453fb8e7f327e3943c527321c1e8a076e8e1d458558`  
+		Last Modified: Fri, 11 Dec 2026 00:56:16 GMT  
+		Size: 11.5 MB (11461131 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d01438bb82a06d8b115cee248876366e17c1fa8f98cdeddb9fc72ba03b19c2d`  
-		Last Modified: Tue, 08 Dec 2026 01:58:11 GMT  
+	-	`sha256:c06081f1593386f5fe8a5fc8b7c6708c17436ead76b39b26bb38036d8502ecaf`  
+		Last Modified: Fri, 11 Dec 2026 00:56:16 GMT  
 		Size: 538.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4545890707a8e47cce4e0dacd1da0419576287bc14d60d8bdc16f87607624862`  
-		Last Modified: Tue, 08 Dec 2026 01:58:11 GMT  
-		Size: 1.0 KB (1013 bytes)  
+	-	`sha256:f7bc231dfc2d96119fad1ce84d37f8415585df2e092580900e51916b3459616b`  
+		Last Modified: Fri, 11 Dec 2026 00:56:16 GMT  
+		Size: 1.0 KB (1012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07569a5b652588a3d857f400a651921ccbc729045e582f9747396919e94cb777`  
-		Last Modified: Tue, 08 Dec 2026 01:58:12 GMT  
+	-	`sha256:f3a3ea804c3ba30a9e3af1f27a14b19fd8e0f27d2e66eafe4f0e02164eccc1cc`  
+		Last Modified: Fri, 11 Dec 2026 00:56:16 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `docker:29-cli` - unknown; unknown
 
 ```console
-$ docker pull docker@sha256:99d6f3f3f83e23a2895e7de3c73f4965444f155093e927a94e57db2e234309df
+$ docker pull docker@sha256:09429e875c32d4b69d81b7d5ddd3e6f231a6e558c5b395c5135cdfae6d3b354e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **41.0 KB (40986 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8a43123371ee193fd2b395c016f9184d54dd80efe8ef1c434ffce2a9dba3b9dc`
+-	Image ID: `sha256:f9ea5ba8ad66d1250241b4ca4ff9e51cfbca658b21209fe888a93abcb1c00103`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:51b0121f663b41662fcea8f449976ac41416be7280084a9f4cc8472765c1dbe9`  
-		Last Modified: Tue, 08 Dec 2026 01:58:07 GMT  
+	-	`sha256:97bca16a846dcc209d44fc2e0511da7e58e5fe50f72dd895eb18c3d78cfd3858`  
+		Last Modified: Fri, 11 Dec 2026 00:56:14 GMT  
 		Size: 41.0 KB (40986 bytes)  
 		MIME: application/vnd.in-toto+json
