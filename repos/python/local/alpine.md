@@ -1,18 +1,18 @@
-# `python:3.15.2-alpine3.25`
+# `python:3.15.3-alpine3.25`
 
 ## Docker Metadata
 
-- Image ID: `sha256:c8763765fe630c00aa519e28d30c31e2e4b2f3b6363745d336fa6ebd4280353d`
-- Created: `2026-12-08T01:26:49.368836895Z`
-- Virtual Size: ~ 53.75 Mb  
+- Image ID: `sha256:fc33acb119b33109bc2376093e99abcbb84df5c0679558344ae2e442e01cefc2`
+- Created: `2026-12-08T22:10:59.125747511Z`
+- Virtual Size: ~ 54.47 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["python3"]`
 - Environment:
   - `PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `PYTHON_VERSION=3.15.2`
-  - `PYTHON_SHA256=8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de`
+  - `PYTHON_VERSION=3.15.3`
+  - `PYTHON_SHA256=56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8`
 
 ## `apk` (`.apk`-based packages)
 

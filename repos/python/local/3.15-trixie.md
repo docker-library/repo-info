@@ -1,9 +1,9 @@
-# `python:3.15.2-trixie`
+# `python:3.15.3-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:41d3ab8ecd70fe7b76d9124dea2826c8cbf90072ce38fcf39872934f9c6ab022`
-- Created: `2026-12-04T22:30:01.836899466Z`
+- Image ID: `sha256:ee137a62a4d87187bd70cd24200b85cd375dd55ef4af2c6ecc1488e3f78bf762`
+- Created: `2026-12-08T22:15:35.831256969Z`
 - Virtual Size: ~ 1.14 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -11,8 +11,8 @@
 - Environment:
   - `PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `PYTHON_VERSION=3.15.2`
-  - `PYTHON_SHA256=8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de`
+  - `PYTHON_VERSION=3.15.3`
+  - `PYTHON_SHA256=56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8`
 
 ## `dpkg` (`.deb`-based packages)
 

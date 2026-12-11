@@ -1,9 +1,9 @@
-# `python:3.15.2-bookworm`
+# `python:3.15.3-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:c926bee37e55bf175ec5d04dfeae61841282488000a7560479b266f5d8faab7c`
-- Created: `2026-12-04T22:48:31.340895846Z`
+- Image ID: `sha256:1fcf56b7d7704e7cfc956d210c97a55b22bf3da85f19e1ca6329ca323525e0d5`
+- Created: `2026-12-08T22:19:07.921457893Z`
 - Virtual Size: ~ 1.04 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -11,8 +11,8 @@
 - Environment:
   - `PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `LANG=C.UTF-8`
-  - `PYTHON_VERSION=3.15.2`
-  - `PYTHON_SHA256=8b5536d280142ecf6cdfe15d12a21ba1c65e300bbf7b28a8d0cdb849575797de`
+  - `PYTHON_VERSION=3.15.3`
+  - `PYTHON_SHA256=56662f9aa410e0477977b21dcda5f81884e5e0083c915e7259d2f4ccde4fb1a8`
 
 ## `dpkg` (`.deb`-based packages)
 
