@@ -895,20 +895,13 @@ Licenses: (parsed from: `/usr/share/doc/libdjvulibre-dev/copyright`, `/usr/share
 
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris djvulibre=3.5.30.1-2
-'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1-2.dsc' djvulibre_3.5.30.1-2.dsc 1797 SHA256:45e31478569f7b4ac14718ad8fd69c4aea58447e028a583ad9e0101f1ae34462
-'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1.orig.tar.xz' djvulibre_3.5.30.1.orig.tar.xz 2959780 SHA256:e38eae20427fa7b17787482f1dd00e88b173913d59f5f8bc5175ee40a02872f2
-'http://deb.debian.org/debian/pool/main/d/djvulibre/djvulibre_3.5.30.1-2.debian.tar.xz' djvulibre_3.5.30.1-2.debian.tar.xz 20132 SHA256:9eca179abc9cc3a6a004baa484b54df862a0d4274ce72590ed7e6325e50d675e
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/djvulibre/3.5.30.1-2/
 
-- https://sources.debian.net/src/djvulibre/3.5.30.1-2/ (for browsing the source)
-- https://sources.debian.net/src/djvulibre/3.5.30.1-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/djvulibre/3.5.30.1-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `dpkg=1.23.12`
 
@@ -1000,20 +993,13 @@ Licenses: (parsed from: `/usr/share/doc/libelf1t64/copyright`)
 - `LGPL-3`
 - `LGPL-3+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris elfutils=0.197-1
-'http://deb.debian.org/debian/pool/main/e/elfutils/elfutils_0.197-1.dsc' elfutils_0.197-1.dsc 3416 SHA256:3391c4357e4fce555849604ac72ef78b61ba501bb779e15228c0f806cc0b0648
-'http://deb.debian.org/debian/pool/main/e/elfutils/elfutils_0.197.orig.tar.bz2' elfutils_0.197.orig.tar.bz2 12225442 SHA256:1fdf525f22dcf796d99a99ba3ea00a1f7b1ae5421bc62e8443a708920b99b904
-'http://deb.debian.org/debian/pool/main/e/elfutils/elfutils_0.197-1.debian.tar.xz' elfutils_0.197-1.debian.tar.xz 44216 SHA256:786bd49b20d89fbf3e09b4f5ed5d13d23087b52f97cbb7f626291a76a2d83b93
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/elfutils/0.197-1/
 
-- https://sources.debian.net/src/elfutils/0.197-1/ (for browsing the source)
-- https://sources.debian.net/src/elfutils/0.197-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/elfutils/0.197-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `expat=2.11.0-1`
 
@@ -1550,20 +1536,13 @@ Licenses: (parsed from: `/usr/share/doc/libgmp-dev/copyright`, `/usr/share/doc/l
 - `LGPL-3`
 - `LGPL-3+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris gmp=2:6.3.0+dfsg-5
-'http://deb.debian.org/debian/pool/main/g/gmp/gmp_6.3.0%2bdfsg-5.dsc' gmp_6.3.0+dfsg-5.dsc 2230 SHA256:609cad99ebddece1d7028a9c3f0a728c68e5a5fbb15b879a2ea6107ea5b16168
-'http://deb.debian.org/debian/pool/main/g/gmp/gmp_6.3.0%2bdfsg.orig.tar.xz' gmp_6.3.0+dfsg.orig.tar.xz 1870556 SHA256:bd2966e6d277f79328e894a5a9f3ba3fbf2ed2be81def5f48623e30c23fb1572
-'http://deb.debian.org/debian/pool/main/g/gmp/gmp_6.3.0%2bdfsg-5.debian.tar.xz' gmp_6.3.0+dfsg-5.debian.tar.xz 20424 SHA256:9a41837b2e2678506c24c2791d3f551fdb61bb01cc5e79aaaf45c68a8f26089a
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/gmp/2:6.3.0+dfsg-5/
 
-- https://sources.debian.net/src/gmp/2:6.3.0+dfsg-5/ (for browsing the source)
-- https://sources.debian.net/src/gmp/2:6.3.0+dfsg-5/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/gmp/2:6.3.0+dfsg-5/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gnupg2=2.4.9-8`
 
@@ -2557,20 +2536,13 @@ Licenses: (parsed from: `/usr/share/doc/libffi-dev/copyright`, `/usr/share/doc/l
 - `X11`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libffi=3.8.2-1
-'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.2-1.dsc' libffi_3.8.2-1.dsc 2093 SHA256:2b85cb7ba89f78be6cb672ada7ccd558701c97e914acf275c9647c9db6ac6ff9
-'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.2.orig.tar.gz' libffi_3.8.2.orig.tar.gz 707042 SHA256:613aa7d9f09d1971d67377389a67f833328d5b2d9d9eed621a328e00e1d37df3
-'http://deb.debian.org/debian/pool/main/libf/libffi/libffi_3.8.2-1.debian.tar.xz' libffi_3.8.2-1.debian.tar.xz 11132 SHA256:ab32c46b51f9bdf255a4991bc299d490256574664310b13abe07519246cbfbe1
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libffi/3.8.2-1/
 
-- https://sources.debian.net/src/libffi/3.8.2-1/ (for browsing the source)
-- https://sources.debian.net/src/libffi/3.8.2-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libffi/3.8.2-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libfido2=1.17.0-2`
 
@@ -4871,20 +4843,13 @@ Licenses: (parsed from: `/usr/share/doc/libproc2-1/copyright`, `/usr/share/doc/p
 - `LGPL-2.1`
 - `LGPL-2.1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris procps=2:4.0.7-1.1
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.7-1.1.dsc' procps_4.0.7-1.1.dsc 2248 SHA256:5916f4b6291495f3574af6ebf2ea1fa2fc65764b0dcf0f5494fd56ac5996b852
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.7.orig.tar.xz' procps_4.0.7.orig.tar.xz 1585496 SHA256:36dd88bb129cbaad5c5481cddde6dd16ab533e677cf99c424f0bb63f555f7e47
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.7-1.1.debian.tar.xz' procps_4.0.7-1.1.debian.tar.xz 30020 SHA256:4b0dd1eab13d3c972539c06e3f89ad1a4959d1a97ea309f020cd8fbb63ddee58
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/procps/2:4.0.7-1.1/
 
-- https://sources.debian.net/src/procps/2:4.0.7-1.1/ (for browsing the source)
-- https://sources.debian.net/src/procps/2:4.0.7-1.1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/procps/2:4.0.7-1.1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `python-packaging=26.3-1`
 
@@ -5216,21 +5181,13 @@ Licenses: (parsed from: `/usr/share/doc/libsqlite3-0/copyright`, `/usr/share/doc
 - `GPL-2+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sqlite3=3.54.1-2
-'http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_3.54.1-2.dsc' sqlite3_3.54.1-2.dsc 2648 SHA256:4112cab5cabf3892c5ad01bf0768e7784ea204afe2249e564d30d994979443ef
-'http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_3.54.1.orig-www.tar.xz' sqlite3_3.54.1.orig-www.tar.xz 6403124 SHA256:67906ee141109bebe43cdcf197892806397dabc79f5cd7f05f1278f47b0c5e25
-'http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_3.54.1.orig.tar.xz' sqlite3_3.54.1.orig.tar.xz 8871620 SHA256:faeff7682200b3dd58c8f0f229892a7271c73c1fdabc86e7315eb31eb7cb6e83
-'http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_3.54.1-2.debian.tar.xz' sqlite3_3.54.1-2.debian.tar.xz 32344 SHA256:ec8e9bb58db16bd661c6f44426855536831f3a004ac1aa8292d24db2ac504999
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/sqlite3/3.54.1-2/
 
-- https://sources.debian.net/src/sqlite3/3.54.1-2/ (for browsing the source)
-- https://sources.debian.net/src/sqlite3/3.54.1-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/sqlite3/3.54.1-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `subversion=1.15.0-2`
 
@@ -5495,21 +5452,13 @@ Licenses: (parsed from: `/usr/share/doc/libunbound8/copyright`)
 - `ISC`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris unbound=1.26.2-1
-'http://deb.debian.org/debian/pool/main/u/unbound/unbound_1.26.2-1.dsc' unbound_1.26.2-1.dsc 3221 SHA256:e38ffe6d162c8efff86f02ba637f3e34e95688583d8a8f91ca420783bcc193e4
-'http://deb.debian.org/debian/pool/main/u/unbound/unbound_1.26.2.orig.tar.gz' unbound_1.26.2.orig.tar.gz 6949796 SHA256:d8ee7aa6bbb3ff1be7d9e57637d0d0ec2f18273a8efff1a0afe2c665858b96f7
-'http://deb.debian.org/debian/pool/main/u/unbound/unbound_1.26.2.orig.tar.gz.asc' unbound_1.26.2.orig.tar.gz.asc 659 SHA256:0f128cf96c9bd86be12a45082e6f518c5dc09d1c3bd93dccbdc53627e6c5cdf9
-'http://deb.debian.org/debian/pool/main/u/unbound/unbound_1.26.2-1.debian.tar.xz' unbound_1.26.2-1.debian.tar.xz 31760 SHA256:2cd9607c0888920302edc7ab37ebd5f050f89eb64381cf46df1b616836185658
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/unbound/1.26.2-1/
 
-- https://sources.debian.net/src/unbound/1.26.2-1/ (for browsing the source)
-- https://sources.debian.net/src/unbound/1.26.2-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/unbound/1.26.2-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `unzip=6.0-32`
 

@@ -131,8 +131,8 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris apt=3.3.3ubuntu0.1
-'http://archive.ubuntu.com/ubuntu/pool/main/a/apt/apt_3.3.3ubuntu0.1.tar.xz' apt_3.3.3ubuntu0.1.tar.xz 2531348 SHA512:477f21063034d87bb0fd4dfcc5baff10cb3a35066fb28a98ffa1760709d301984a10a5a8469a42be7b0a2f32445524bf153146ae68d05705857ccea786f8a8af
-'http://archive.ubuntu.com/ubuntu/pool/main/a/apt/apt_3.3.3ubuntu0.1.dsc' apt_3.3.3ubuntu0.1.dsc 3168 SHA512:e5bb5f6633fb71f6b094806b47d38f92e8667b4813def050cbd0fa7af3fb693a672927c52bc90c3745843cadb90ec4f5f308c198c1790307b09919c4c6fd9357
+'http://security.ubuntu.com/ubuntu/pool/main/a/apt/apt_3.3.3ubuntu0.1.tar.xz' apt_3.3.3ubuntu0.1.tar.xz 2531348 SHA512:477f21063034d87bb0fd4dfcc5baff10cb3a35066fb28a98ffa1760709d301984a10a5a8469a42be7b0a2f32445524bf153146ae68d05705857ccea786f8a8af
+'http://security.ubuntu.com/ubuntu/pool/main/a/apt/apt_3.3.3ubuntu0.1.dsc' apt_3.3.3ubuntu0.1.dsc 3168 SHA512:e5bb5f6633fb71f6b094806b47d38f92e8667b4813def050cbd0fa7af3fb693a672927c52bc90c3745843cadb90ec4f5f308c198c1790307b09919c4c6fd9357
 ```
 
 ### `dpkg` source package: `architecture-properties=0.2.6build1`
@@ -1300,15 +1300,9 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `Univ-Coimbra`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris glibc=2.44-1ubuntu2.1
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.44.orig.tar.xz' glibc_2.44.orig.tar.xz 20620544 SHA512:963dc0275f7738653379909b64ee32e28f13cca77440f2cf9bd0ab82cb183f6cd1f7376d25cc5442de69b972713bd81bf0e38dbcca9b2a4d6649843e76fd50a5
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.44.orig.tar.xz.asc' glibc_2.44.orig.tar.xz.asc 870 SHA512:e2034e369d2c233c9f9e155d6bc4b5e7472cace8a000253514a08b4dac3be6ed59cafe9aa6ceea2bdd07678291528c7937b358f43ab02a6f09422e7498837494
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.44-1ubuntu2.1.debian.tar.xz' glibc_2.44-1ubuntu2.1.debian.tar.xz 482200 SHA512:250394f465bde4b5e247e2c661abeb52fe6ae58055c222248c6f323e19480355dd9c74aa1584d22b30b014c9bfe450c51233d62abd8b449f57f5d30cd44735f5
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.44-1ubuntu2.1.dsc' glibc_2.44-1ubuntu2.1.dsc 9074 SHA512:bd62a57e721137ce1de6db64bd8918d8042fd92c0ccf76fa84e14bfa42a77302e5c6c63e0f94ebe041049904403b5a21945a1ebb929fe1b98f45c0a95f40b63b
-```
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-5ubuntu2`
 
@@ -3067,14 +3061,9 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris linux=7.3.0-11.12
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0.orig.tar.gz' linux_7.3.0.orig.tar.gz 264287646 SHA512:793e59c2b902729fd13dc2d38f148a89231763d5ffea7b2aa387c49fee89b9c9b4cac305a5d82e1dc5227165c351ee79656d095507854cb89f7070214bd064ae
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0-11.12.diff.gz' linux_7.3.0-11.12.diff.gz 969373 SHA512:48c6e1058201c554e0841ba8a55a613f3baca1054ee33bd78a93010a95530b535dbcb9c360732098df701906672cf68fcddd60e175049b88402978e1d3ff1176
-'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.3.0-11.12.dsc' linux_7.3.0-11.12.dsc 7839 SHA512:5bb5506d79498f2c31b2db2bc029121739d2ab07c340691b8725ae909a086aaf5d68194cc6918a37adb722c1ee610426d4eb0c53e0c4eeeaf89369082d798164
-```
 
 ### `dpkg` source package: `lto-disabled-list=84`
 
