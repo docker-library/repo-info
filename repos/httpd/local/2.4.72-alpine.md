@@ -1,18 +1,18 @@
-# `httpd:2.4.71-alpine`
+# `httpd:2.4.72-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:0de4941d4d8d1d46483dc4c6ad2cdfb35daaf34dc6ec57e950323ef2eb742df6`
-- Created: `2026-12-08T01:19:58.415984354Z`
-- Virtual Size: ~ 67.58 Mb  
+- Image ID: `sha256:b6310a2ef5721e02f01f1a3480986e2811c4ea1ca7cc9e5cc922e79d83a5e74a`
+- Created: `2026-12-09T21:35:17.897432453Z`
+- Virtual Size: ~ 67.64 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["httpd-foreground"]`
 - Environment:
   - `PATH=/usr/local/apache2/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `HTTPD_PREFIX=/usr/local/apache2`
-  - `HTTPD_VERSION=2.4.71`
-  - `HTTPD_SHA256=2bc5da5a33c247341de082717d4ebcb5cb49e8b73a05b7fddf7d5d6dc2f8de62`
+  - `HTTPD_VERSION=2.4.72`
+  - `HTTPD_SHA256=da1f6afbe82a8f4425a0b1990c7faf1f8dc0432e12ed540680c6d9054ec37051`
   - `HTTPD_PATCHES=`
 
 ## `apk` (`.apk`-based packages)
