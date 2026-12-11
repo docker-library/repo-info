@@ -1,88 +1,88 @@
 ## `eclipse-temurin:17-jdk-nanoserver-ltsc2025`
 
 ```console
-$ docker pull eclipse-temurin@sha256:3abfaaacbd6355ccd667bbfec5958bd15067a2266f197d0c3a9d467eee6ccf7a
+$ docker pull eclipse-temurin@sha256:d1077f14c1d5026a4deb5478e723e50b448c8a9002eaa75a39ef1a7abd39b262
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
 -	Platforms: 1
-	-	windows version 10.0.26100.34029; amd64
+	-	windows version 10.0.26100.34034; amd64
 
-### `eclipse-temurin:17-jdk-nanoserver-ltsc2025` - windows version 10.0.26100.34029; amd64
+### `eclipse-temurin:17-jdk-nanoserver-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull eclipse-temurin@sha256:a29a71f81dda16e8e947f1f87da7c7bbed98f2ebb815e55bd18a732ba7ca306d
+$ docker pull eclipse-temurin@sha256:b3175d02c1b2e032af5f1e3910ba156712a7414dc3835877def55d4988d6de6e
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **388.6 MB (388648997 bytes)**  
+-	Total Size: **388.7 MB (388653120 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a47c6f15e839378cbd511c49de80edf68e50dedfc802cb4efe9018fee7ae15e5`
+-	Image ID: `sha256:752576053f270cc1f9eb2c3efa31573eec917d9e07fd13a067428d4d6fb44db2`
 -	Default Command: `["jshell"]`
 -	`SHELL`: `["cmd","\/s","\/c"]`
 
 ```dockerfile
-# Sat, 05 Dec 2026 20:30:00 GMT
-RUN Apply image 10.0.26100.34029
-# Tue, 08 Dec 2026 22:56:32 GMT
+# Wed, 09 Dec 2026 20:17:49 GMT
+RUN Apply image 10.0.26100.34034
+# Fri, 11 Dec 2026 01:37:31 GMT
 SHELL [cmd /s /c]
-# Tue, 08 Dec 2026 22:56:33 GMT
+# Fri, 11 Dec 2026 01:37:32 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Tue, 08 Dec 2026 22:56:33 GMT
+# Fri, 11 Dec 2026 01:37:32 GMT
 ENV JAVA_HOME=C:\openjdk-17
-# Tue, 08 Dec 2026 22:56:34 GMT
+# Fri, 11 Dec 2026 01:37:34 GMT
 USER ContainerAdministrator
-# Tue, 08 Dec 2026 22:56:39 GMT
+# Fri, 11 Dec 2026 01:37:39 GMT
 RUN echo Updating PATH: %JAVA_HOME%\bin;%PATH%     && setx /M PATH %JAVA_HOME%\bin;%PATH%     && echo Complete.
-# Tue, 08 Dec 2026 22:56:39 GMT
+# Fri, 11 Dec 2026 01:37:39 GMT
 USER ContainerUser
-# Tue, 08 Dec 2026 22:56:59 GMT
+# Fri, 11 Dec 2026 01:37:58 GMT
 COPY dir:ce4f5a82791b09892736751511ac6b2ba1bbd40df1da7006682a8c44df702997 in C:\openjdk-17 
-# Tue, 08 Dec 2026 22:57:05 GMT
+# Fri, 11 Dec 2026 01:38:04 GMT
 RUN echo Verifying install ...     && echo javac --version && javac --version     && echo java --version && java --version     && echo Complete.
-# Tue, 08 Dec 2026 22:57:06 GMT
+# Fri, 11 Dec 2026 01:38:04 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:2f4bb0f36745013d9f150cc30c193fc12282f83c776d4dbbc6dbcab73a515e60`  
-		Last Modified: Tue, 08 Dec 2026 19:05:45 GMT  
-		Size: 200.5 MB (200480225 bytes)  
+	-	`sha256:c3a87e995b04a1c9a14d50d9ca3dad05d570e0f645c39141879cf0b2dd38c868`  
+		Last Modified: Thu, 10 Dec 2026 19:05:24 GMT  
+		Size: 200.5 MB (200494499 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b5891efebbc78bb63297b91cc5e5adc3fecc945683561bf73aba1f1bdc193329`  
-		Last Modified: Tue, 08 Dec 2026 22:57:12 GMT  
-		Size: 1.1 KB (1067 bytes)  
+	-	`sha256:3fb7e9baee7f5dba3271f010b1849c4a7fdba3c481c66416afd9ed2cfcd002b4`  
+		Last Modified: Fri, 11 Dec 2026 01:38:10 GMT  
+		Size: 1.0 KB (1045 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:eda606fb680e586a9072fd1af79238fb81f6befe637e0128a321c192add042ab`  
-		Last Modified: Tue, 08 Dec 2026 22:57:11 GMT  
-		Size: 1.0 KB (1033 bytes)  
+	-	`sha256:4a414342043ec4bb6532e1dda19c07cfdf611a84613895c75ac5ef70ba35b9c9`  
+		Last Modified: Fri, 11 Dec 2026 01:38:10 GMT  
+		Size: 1.0 KB (1046 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:b656e4e893c9a0ce4222e92401ae18d8cbecf80580ca8d31e4726dea2f301881`  
-		Last Modified: Tue, 08 Dec 2026 22:57:12 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:485c76914106774128644fcaa9fe7d870a23bca892ce5f60518d24e587cef4e3`  
+		Last Modified: Fri, 11 Dec 2026 01:38:10 GMT  
+		Size: 1.0 KB (1032 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:3f0890fde7a1d019c149552b7bca777a9a41bf1b6be23982c46495cde77b4c63`  
-		Last Modified: Tue, 08 Dec 2026 22:57:11 GMT  
-		Size: 1.0 KB (1034 bytes)  
+	-	`sha256:9b21c03ccb310157d87d9ab7f7f7c64261d12c5b0781a12542b134056874d387`  
+		Last Modified: Fri, 11 Dec 2026 01:38:10 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5bcde6d85f0abe8f4ea57ee2bd5b0fc159b2df239e8c8e8a2c244c492ffa4985`  
-		Last Modified: Tue, 08 Dec 2026 22:57:10 GMT  
-		Size: 72.2 KB (72182 bytes)  
+	-	`sha256:8e4b22508661db5057a43483d5889c29b7fc1d52b7d7d884e293c257d5a67c5a`  
+		Last Modified: Fri, 11 Dec 2026 01:38:08 GMT  
+		Size: 70.6 KB (70599 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:a935ec663263952f537598c397f523d33a98f9cce67285208e0538651a5149fe`  
-		Last Modified: Tue, 08 Dec 2026 22:57:10 GMT  
-		Size: 1.0 KB (1037 bytes)  
+	-	`sha256:4fadfc69eb5403113d2be6f2447b73b81bf194bb025852473330d233b6bcca99`  
+		Last Modified: Fri, 11 Dec 2026 01:38:08 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:91aeca9bbd6369f32c04e3e579c090637d9830661612cc7c96076d1cbbb3926c`  
-		Last Modified: Tue, 08 Dec 2026 22:57:21 GMT  
-		Size: 188.0 MB (187977968 bytes)  
+	-	`sha256:47f928e486f1ab31ef7301b9bfeded822107e070d3b4acc63f55f009f553bf21`  
+		Last Modified: Fri, 11 Dec 2026 01:38:19 GMT  
+		Size: 188.0 MB (187978270 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:91faf8eb4f8455691b2a4378eb2db06056e5d9db773892abe0fa7cad65e8c4d6`  
-		Last Modified: Tue, 08 Dec 2026 22:57:10 GMT  
-		Size: 112.4 KB (112377 bytes)  
+	-	`sha256:5faeab024561f5ca2938a00bf343e8ade733cb8027a0929766108eb1d13319a4`  
+		Last Modified: Fri, 11 Dec 2026 01:38:08 GMT  
+		Size: 103.5 KB (103495 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:f4327b550078f8f379f653fbffe78599848db7ab94b00a1f97654e4d9a957e4f`  
-		Last Modified: Tue, 08 Dec 2026 22:57:10 GMT  
-		Size: 1.0 KB (1040 bytes)  
+	-	`sha256:906f3555f263ad20ffc775806dbf9092f159218993824ebe05e1789174526557`  
+		Last Modified: Fri, 11 Dec 2026 01:38:08 GMT  
+		Size: 1.0 KB (1049 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
