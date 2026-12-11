@@ -1,11 +1,11 @@
 ## `golang:alpine3.25`
 
 ```console
-$ docker pull golang@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50a75589e45c8d
+$ docker pull golang@sha256:116c17d8c68fa18fe4d06e6701246279c4640780f2b45d91282fa33b3bc8e3b1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v6
@@ -17,6 +17,8 @@ $ docker pull golang@sha256:373193bcdbf03ded14f4fce730caddd5fd877bebf719d7829c50
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -500,6 +502,87 @@ $ docker pull golang@sha256:da1bda5b57ccc472ba562e7e2ef368d2d56f0a0aaaf68689b334
 		MIME: application/vnd.in-toto+json
 	-	`sha256:7f47e9cf8e0525ebd589e65f39a4f1bbdf57780bf24f82c8533d9b2f4125667e`  
 		Last Modified: Tue, 08 Dec 2026 18:31:15 GMT  
+		Size: 26.1 KB (26099 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `golang:alpine3.25` - linux; riscv64
+
+```console
+$ docker pull golang@sha256:94e123d5fbbaecec555bdd8b3cd1ba74e01fdbfff68e7cdbe6fc3dfc416a4345
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **73.2 MB (73173307 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ae4b5603d0bc333b8e6ac726d6d675cbc16e977efc3e5d1be6c7957306b40698`
+-	Default Command: `["\/bin\/sh"]`
+
+```dockerfile
+# Fri, 04 Dec 2026 03:17:46 GMT
+ADD alpine-minirootfs-3.25.0-riscv64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 03:17:46 GMT
+CMD ["/bin/sh"]
+# Fri, 11 Dec 2026 07:24:11 GMT
+RUN apk add --no-cache ca-certificates # buildkit
+# Fri, 11 Dec 2026 07:14:27 GMT
+ENV GOLANG_VERSION=1.27.5
+# Fri, 11 Dec 2026 07:14:27 GMT
+ENV GOTOOLCHAIN=local
+# Fri, 11 Dec 2026 07:14:27 GMT
+ENV GOPATH=/go
+# Fri, 11 Dec 2026 07:14:27 GMT
+ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Fri, 11 Dec 2026 07:14:27 GMT
+COPY /target/ / # buildkit
+# Fri, 11 Dec 2026 07:25:30 GMT
+RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
+# Fri, 11 Dec 2026 07:25:30 GMT
+WORKDIR /go
+```
+
+-	Layers:
+	-	`sha256:0d1701ffbb80f163afe2631dd823ed5785e7db0144464aaf85b3838326ae8d5b`  
+		Last Modified: Fri, 04 Dec 2026 03:18:21 GMT  
+		Size: 3.6 MB (3595988 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8cf3b60b82fc07f5f3182d3eb498b6ebf54ecd93db01bff1fd257d805f216e21`  
+		Last Modified: Fri, 11 Dec 2026 07:26:41 GMT  
+		Size: 244.9 KB (244893 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:17d21ab89b72fa31374e50d4101138108c3c772f7a630663d0cd8f49615d135e`  
+		Last Modified: Fri, 11 Dec 2026 07:23:28 GMT  
+		Size: 69.3 MB (69332267 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ef03ca096bfa2f991bc66a2d303125de84771f8ce8bf53c96ef569824b6e9ec7`  
+		Last Modified: Fri, 11 Dec 2026 07:26:40 GMT  
+		Size: 127.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `golang:alpine3.25` - unknown; unknown
+
+```console
+$ docker pull golang@sha256:180378ed8667d9d2b4881dddf3ee1621d3f3f044ad79ed4138925381535699aa
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **203.0 KB (203048 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:5a816993c1a42aaa0240ef47afe32ac7dfcf34730dacb50d8c711a6336c0c483`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:7aa5ad207e0bba4a900bb9ba7ee9c4f0055308144c33c653164d4fd28cd6da06`  
+		Last Modified: Fri, 11 Dec 2026 07:26:41 GMT  
+		Size: 176.9 KB (176949 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:a4b7fc2434d542e428af7856d4b5476cfd0a96cf9efc8f6b45b8f2ded8f514d9`  
+		Last Modified: Fri, 11 Dec 2026 07:26:40 GMT  
 		Size: 26.1 KB (26099 bytes)  
 		MIME: application/vnd.in-toto+json
 
