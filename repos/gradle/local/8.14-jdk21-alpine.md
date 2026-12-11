@@ -1,10 +1,10 @@
-# `gradle:8.14.8-jdk21-alpine`
+# `gradle:8.14.9-jdk21-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:18288ca7b79e1a147c1793886c9b39c5d6078f1d0c7928ac60ccb1bf7ff52cb9`
-- Created: `2026-11-20T20:04:02.607700834Z`
-- Virtual Size: ~ 643.37 Mb  
+- Image ID: `sha256:e2f0981c1a7357f080c31f02cb2cf40f5645f3f8cae8a4ca787ed51aa1928273`
+- Created: `2026-12-10T19:25:37.251743971Z`
+- Virtual Size: ~ 641.49 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -17,7 +17,7 @@
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-21.0.13.1+2`
   - `GRADLE_HOME=/opt/gradle`
-  - `GRADLE_VERSION=8.14.8`
+  - `GRADLE_VERSION=8.14.9`
 
 ## `apk` (`.apk`-based packages)
 
@@ -1248,16 +1248,16 @@ GPL-3.0-or-later
 ### `apk` package: `mercurial`
 
 ```console
-mercurial-7.2.4-r0 description:
+mercurial-7.2.6-r0 description:
 Scalable distributed SCM tool
 
-mercurial-7.2.4-r0 webpage:
+mercurial-7.2.6-r0 webpage:
 https://www.mercurial-scm.org/
 
-mercurial-7.2.4-r0 installed size:
+mercurial-7.2.6-r0 installed size:
 10 MiB
 
-mercurial-7.2.4-r0 license:
+mercurial-7.2.6-r0 license:
 GPL-2.0-or-later
 
 ```
@@ -1265,16 +1265,16 @@ GPL-2.0-or-later
 ### `apk` package: `mercurial-pyc`
 
 ```console
-mercurial-pyc-7.2.4-r0 description:
+mercurial-pyc-7.2.6-r0 description:
 Precompiled Python bytecode for mercurial
 
-mercurial-pyc-7.2.4-r0 webpage:
+mercurial-pyc-7.2.6-r0 webpage:
 https://www.mercurial-scm.org/
 
-mercurial-pyc-7.2.4-r0 installed size:
+mercurial-pyc-7.2.6-r0 installed size:
 10 MiB
 
-mercurial-pyc-7.2.4-r0 license:
+mercurial-pyc-7.2.6-r0 license:
 GPL-2.0-or-later
 
 ```
@@ -1877,16 +1877,16 @@ MIT
 ### `apk` package: `pyc`
 
 ```console
-pyc-3.14.10-r1 description:
+pyc-3.14.11-r0 description:
 Meta package for pulling in all -pyc packages
 
-pyc-3.14.10-r1 webpage:
+pyc-3.14.11-r0 webpage:
 https://www.python.org/
 
-pyc-3.14.10-r1 installed size:
+pyc-3.14.11-r0 installed size:
 0 B
 
-pyc-3.14.10-r1 license:
+pyc-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -1894,16 +1894,33 @@ PSF-2.0
 ### `apk` package: `python3`
 
 ```console
-python3-3.14.10-r1 description:
+python3-3.14.11-r0 description:
 High-level scripting language
 
-python3-3.14.10-r1 webpage:
+python3-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-3.14.10-r1 installed size:
+python3-3.14.11-r0 installed size:
 22 MiB
 
-python3-3.14.10-r1 license:
+python3-3.14.11-r0 license:
+PSF-2.0
+
+```
+
+### `apk` package: `python3-ndbm`
+
+```console
+python3-ndbm-3.14.11-r0 description:
+Python stdlib extension module _dbm (dbm.ndbm)
+
+python3-ndbm-3.14.11-r0 webpage:
+https://www.python.org/
+
+python3-ndbm-3.14.11-r0 installed size:
+18 KiB
+
+python3-ndbm-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -1911,16 +1928,16 @@ PSF-2.0
 ### `apk` package: `python3-pyc`
 
 ```console
-python3-pyc-3.14.10-r1 description:
+python3-pyc-3.14.11-r0 description:
 High-level scripting language (install .pyc cache files)
 
-python3-pyc-3.14.10-r1 webpage:
+python3-pyc-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-pyc-3.14.10-r1 installed size:
+python3-pyc-3.14.11-r0 installed size:
 0 B
 
-python3-pyc-3.14.10-r1 license:
+python3-pyc-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -1928,16 +1945,16 @@ PSF-2.0
 ### `apk` package: `python3-pycache-pyc0`
 
 ```console
-python3-pycache-pyc0-3.14.10-r1 description:
+python3-pycache-pyc0-3.14.11-r0 description:
 High-level scripting language (.pyc pycache files)
 
-python3-pycache-pyc0-3.14.10-r1 webpage:
+python3-pycache-pyc0-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-pycache-pyc0-3.14.10-r1 installed size:
+python3-pycache-pyc0-3.14.11-r0 installed size:
 11 MiB
 
-python3-pycache-pyc0-3.14.10-r1 license:
+python3-pycache-pyc0-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2149,16 +2166,16 @@ GPL-3.0-or-later WITH OpenSSL-Exception
 ### `apk` package: `xz-libs`
 
 ```console
-xz-libs-5.8.4-r0 description:
+xz-libs-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files (libraries)
 
-xz-libs-5.8.4-r0 webpage:
+xz-libs-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-libs-5.8.4-r0 installed size:
-221 KiB
+xz-libs-5.8.5-r0 installed size:
+229 KiB
 
-xz-libs-5.8.4-r0 license:
+xz-libs-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```

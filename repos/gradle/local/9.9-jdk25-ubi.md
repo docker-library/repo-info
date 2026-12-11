@@ -1,10 +1,10 @@
-# `gradle:9.9.3-jdk25-ubi`
+# `gradle:9.9.4-jdk25-ubi`
 
 ## Docker Metadata
 
-- Image ID: `sha256:ad64bba606580d4dd53e966c74e604d3c9e75e60c9c68e3ffb2fbe95c58ca0e1`
-- Created: `2026-12-02T20:09:54.483094466Z`
-- Virtual Size: ~ 724.5 Mb  
+- Image ID: `sha256:6bac4391bbbecbf64d94ddfa59ebad5d9a3758b3bcf8fcc921bbea536bd15a69`
+- Created: `2026-12-10T19:18:39.374078358Z`
+- Virtual Size: ~ 724.61 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -18,15 +18,17 @@
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-25.0.5.1+2`
   - `GRADLE_HOME=/opt/gradle`
-  - `GRADLE_VERSION=9.9.3`
+  - `GRADLE_VERSION=9.9.4`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-01T21:50:59Z`
+  - `build-date=2026-12-07T09:22:43Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
   - `description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `distribution-scope=public`
+  - `io.buildah.stage.base=scratch`
+  - `io.buildah.stage.name=1`
   - `io.buildah.version=1.45.0`
   - `io.k8s.description=The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly.`
   - `io.k8s.display-name=Red Hat Universal Base Image 10 Minimal`
@@ -34,12 +36,12 @@
   - `io.openshift.tags=minimal rhel10`
   - `maintainer=Red Hat, Inc.`
   - `name=ubi10/ubi-minimal`
-  - `org.opencontainers.image.created=2026-12-01T21:50:59Z`
-  - `org.opencontainers.image.revision=c458fd9f7f8471cc2c62318941d680e9dad2ee04`
-  - `release=1796161733`
+  - `org.opencontainers.image.created=2026-12-07T09:22:43Z`
+  - `org.opencontainers.image.revision=c23aef049208caae8fdcbeb287ce13dd728d7f8c`
+  - `release=1796634896`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=c458fd9f7f8471cc2c62318941d680e9dad2ee04`
+  - `vcs-ref=c23aef049208caae8fdcbeb287ce13dd728d7f8c`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`
@@ -1316,12 +1318,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url python3-rpm-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `python3-six-1.16.0-16.el10.noarch`
 
@@ -1388,34 +1385,19 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-build-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later OR LGPL-2.1-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-plugin-syslog-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-plugin-syslog-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-sequoia-1.10.2.3-1.el10.x86_64`
 
@@ -1432,12 +1414,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-sign-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rsyslog-8.2604.0-5.el10_3.4.x86_64`
 

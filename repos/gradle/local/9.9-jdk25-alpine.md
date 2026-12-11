@@ -1,10 +1,10 @@
-# `gradle:9.9.3-jdk25-alpine`
+# `gradle:9.9.4-jdk25-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:d3ddf076bdb0e0990f906ee09d07533440622ba858676fbbf4f47db0ba79d83d`
-- Created: `2026-11-30T21:39:57.068858452Z`
-- Virtual Size: ~ 585.02 Mb  
+- Image ID: `sha256:badef88fd6cc91d109a141ae6e3826308c09a478d00c7621ba0833ea8cfefd80`
+- Created: `2026-12-10T19:18:23.006609759Z`
+- Virtual Size: ~ 585.43 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -17,7 +17,7 @@
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk-25.0.5.1+2`
   - `GRADLE_HOME=/opt/gradle`
-  - `GRADLE_VERSION=9.9.3`
+  - `GRADLE_VERSION=9.9.4`
 
 ## `apk` (`.apk`-based packages)
 
@@ -942,16 +942,16 @@ GPL-3.0-or-later
 ### `apk` package: `mercurial`
 
 ```console
-mercurial-7.2.4-r0 description:
+mercurial-7.2.6-r0 description:
 Scalable distributed SCM tool
 
-mercurial-7.2.4-r0 webpage:
+mercurial-7.2.6-r0 webpage:
 https://www.mercurial-scm.org/
 
-mercurial-7.2.4-r0 installed size:
+mercurial-7.2.6-r0 installed size:
 10 MiB
 
-mercurial-7.2.4-r0 license:
+mercurial-7.2.6-r0 license:
 GPL-2.0-or-later
 
 ```
@@ -959,16 +959,16 @@ GPL-2.0-or-later
 ### `apk` package: `mercurial-pyc`
 
 ```console
-mercurial-pyc-7.2.4-r0 description:
+mercurial-pyc-7.2.6-r0 description:
 Precompiled Python bytecode for mercurial
 
-mercurial-pyc-7.2.4-r0 webpage:
+mercurial-pyc-7.2.6-r0 webpage:
 https://www.mercurial-scm.org/
 
-mercurial-pyc-7.2.4-r0 installed size:
+mercurial-pyc-7.2.6-r0 installed size:
 10 MiB
 
-mercurial-pyc-7.2.4-r0 license:
+mercurial-pyc-7.2.6-r0 license:
 GPL-2.0-or-later
 
 ```
@@ -1520,16 +1520,16 @@ MIT
 ### `apk` package: `pyc`
 
 ```console
-pyc-3.14.10-r2 description:
+pyc-3.14.11-r0 description:
 Meta package for pulling in all -pyc packages
 
-pyc-3.14.10-r2 webpage:
+pyc-3.14.11-r0 webpage:
 https://www.python.org/
 
-pyc-3.14.10-r2 installed size:
+pyc-3.14.11-r0 installed size:
 0 B
 
-pyc-3.14.10-r2 license:
+pyc-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -1537,16 +1537,16 @@ PSF-2.0
 ### `apk` package: `python3`
 
 ```console
-python3-3.14.10-r2 description:
+python3-3.14.11-r0 description:
 High-level scripting language
 
-python3-3.14.10-r2 webpage:
+python3-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-3.14.10-r2 installed size:
+python3-3.14.11-r0 installed size:
 22 MiB
 
-python3-3.14.10-r2 license:
+python3-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -1554,16 +1554,16 @@ PSF-2.0
 ### `apk` package: `python3-ndbm`
 
 ```console
-python3-ndbm-3.14.10-r3 description:
+python3-ndbm-3.14.11-r0 description:
 Python stdlib extension module _dbm (dbm.ndbm)
 
-python3-ndbm-3.14.10-r3 webpage:
+python3-ndbm-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-ndbm-3.14.10-r3 installed size:
+python3-ndbm-3.14.11-r0 installed size:
 18 KiB
 
-python3-ndbm-3.14.10-r3 license:
+python3-ndbm-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -1571,16 +1571,16 @@ PSF-2.0
 ### `apk` package: `python3-pyc`
 
 ```console
-python3-pyc-3.14.10-r2 description:
+python3-pyc-3.14.11-r0 description:
 High-level scripting language (install .pyc cache files)
 
-python3-pyc-3.14.10-r2 webpage:
+python3-pyc-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-pyc-3.14.10-r2 installed size:
+python3-pyc-3.14.11-r0 installed size:
 0 B
 
-python3-pyc-3.14.10-r2 license:
+python3-pyc-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -1588,16 +1588,16 @@ PSF-2.0
 ### `apk` package: `python3-pycache-pyc0`
 
 ```console
-python3-pycache-pyc0-3.14.10-r2 description:
+python3-pycache-pyc0-3.14.11-r0 description:
 High-level scripting language (.pyc pycache files)
 
-python3-pycache-pyc0-3.14.10-r2 webpage:
+python3-pycache-pyc0-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-pycache-pyc0-3.14.10-r2 installed size:
+python3-pycache-pyc0-3.14.11-r0 installed size:
 11 MiB
 
-python3-pycache-pyc0-3.14.10-r2 license:
+python3-pycache-pyc0-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -1673,16 +1673,16 @@ ISC
 ### `apk` package: `sqlite-libs`
 
 ```console
-sqlite-libs-3.53.4-r0 description:
+sqlite-libs-3.54.1-r0 description:
 C library that implements an SQL database engine (libraries)
 
-sqlite-libs-3.53.4-r0 webpage:
+sqlite-libs-3.54.1-r0 webpage:
 https://www.sqlite.org/
 
-sqlite-libs-3.53.4-r0 installed size:
-1602 KiB
+sqlite-libs-3.54.1-r0 installed size:
+1625 KiB
 
-sqlite-libs-3.53.4-r0 license:
+sqlite-libs-3.54.1-r0 license:
 blessing
 
 ```
@@ -1809,16 +1809,16 @@ GPL-3.0-or-later WITH OpenSSL-Exception
 ### `apk` package: `xz-libs`
 
 ```console
-xz-libs-5.8.4-r0 description:
+xz-libs-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files (libraries)
 
-xz-libs-5.8.4-r0 webpage:
+xz-libs-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-libs-5.8.4-r0 installed size:
-221 KiB
+xz-libs-5.8.5-r0 installed size:
+229 KiB
 
-xz-libs-5.8.4-r0 license:
+xz-libs-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
