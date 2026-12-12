@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:f589298e8bc9793c8c298e1a6edc6b9bbab5c34ff8e34be83273eaa636beb05a`
-- Created: `2026-12-01T00:19:38.279205112Z`
-- Virtual Size: ~ 248.59 Mb  
+- Image ID: `sha256:82d23574d08cd4c9c0679dd1332821a950861cc5e5f213dd076d9566b862a7a0`
+- Created: `2026-12-09T17:24:26.864212022Z`
+- Virtual Size: ~ 248.71 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["node"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `NODE_VERSION=26.14.0`
+  - `NODE_VERSION=26.15.0`
 
 ## `dpkg` (`.deb`-based packages)
 
