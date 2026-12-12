@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:3b7658e34433bbe9d4403ef7fd74db2303bfd702a9f1b57e428e5998bec8497d`
-- Created: `2026-12-08T17:58:05.190292173Z`
-- Virtual Size: ~ 531.03 Mb  
+- Image ID: `sha256:1c8f67f07845fd9419eff126ab452ea6ed38f77f19d709df56223de8a4187b61`
+- Created: `2026-12-11T00:31:32.196591169Z`
+- Virtual Size: ~ 539.32 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,7 +17,7 @@
   - `MARIADB_VERSION=12.3.4`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-07T09:22:43Z`
+  - `build-date=2026-12-10T14:04:01Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -34,11 +34,11 @@
   - `name=MariaDB Server`
   - `org.opencontainers.image.authors=MariaDB Community`
   - `org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal`
-  - `org.opencontainers.image.created=2026-12-07T09:22:43Z`
+  - `org.opencontainers.image.created=2026-12-10T14:04:01Z`
   - `org.opencontainers.image.description=MariaDB Database for relational SQL`
   - `org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/`
   - `org.opencontainers.image.licenses=GPL-2.0`
-  - `org.opencontainers.image.revision=c23aef049208caae8fdcbeb287ce13dd728d7f8c`
+  - `org.opencontainers.image.revision=2336a28ac561e696932b26acf927b27fed384a62`
   - `org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker`
   - `org.opencontainers.image.title=MariaDB Database`
   - `org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker`
@@ -47,7 +47,7 @@
   - `release=Refer to Annotations org.opencontainers.image.{revision,source}`
   - `summary=MariaDB Database`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=c23aef049208caae8fdcbeb287ce13dd728d7f8c`
+  - `vcs-ref=2336a28ac561e696932b26acf927b27fed384a62`
   - `vcs-type=git`
   - `vendor=MariaDB Community`
   - `version=12.3.4`
@@ -1324,12 +1324,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url python3-rpm-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `python3-six-1.16.0-16.el10.noarch`
 
@@ -1396,34 +1391,19 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-build-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later OR LGPL-2.1-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-plugin-syslog-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-plugin-syslog-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-sequoia-1.10.2.3-1.el10.x86_64`
 
@@ -1440,12 +1420,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-sign-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rsyslog-8.2604.0-5.el10_3.4.x86_64`
 
