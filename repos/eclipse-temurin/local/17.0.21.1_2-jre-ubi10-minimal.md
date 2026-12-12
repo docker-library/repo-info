@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:7835d6e33274eb46c579fd50f525f17891cccf9aad075c279b63bc6f87fe9f66`
-- Created: `2026-12-08T17:57:11.515703798Z`
-- Virtual Size: ~ 328.64 Mb  
+- Image ID: `sha256:47e7551078597a92264c0c8fe2fabceeb988e7a199ad10d41355a6005dc1436e`
+- Created: `2026-12-11T00:30:04.556107058Z`
+- Virtual Size: ~ 297.52 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -18,7 +18,7 @@
   - `JAVA_VERSION=jdk-17.0.21.1+2`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-07T09:22:43Z`
+  - `build-date=2026-12-10T14:04:01Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -33,12 +33,12 @@
   - `io.openshift.tags=minimal rhel10`
   - `maintainer=Red Hat, Inc.`
   - `name=ubi10/ubi-minimal`
-  - `org.opencontainers.image.created=2026-12-07T09:22:43Z`
-  - `org.opencontainers.image.revision=c23aef049208caae8fdcbeb287ce13dd728d7f8c`
-  - `release=1796634896`
+  - `org.opencontainers.image.created=2026-12-10T14:04:01Z`
+  - `org.opencontainers.image.revision=2336a28ac561e696932b26acf927b27fed384a62`
+  - `release=1796911023`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=c23aef049208caae8fdcbeb287ce13dd728d7f8c`
+  - `vcs-ref=2336a28ac561e696932b26acf927b27fed384a62`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`
@@ -1315,12 +1315,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url python3-rpm-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `python3-six-1.16.0-16.el10.noarch`
 
@@ -1387,34 +1382,19 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-build-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-libs-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later OR LGPL-2.1-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-plugin-syslog-4.19.1.1-29.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-plugin-syslog-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rpm-sequoia-1.10.2.3-1.el10.x86_64`
 
@@ -1431,12 +1411,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url rpm-sign-libs-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `rsyslog-8.2604.0-5.el10_3.4.x86_64`
 
