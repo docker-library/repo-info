@@ -1,7 +1,7 @@
 ## `gradle:9-jdk17-noble`
 
 ```console
-$ docker pull gradle@sha256:e7f2de58ff6d15fa8049d32f8a28ab25356d2b2fafe597c0eaebcb73720440fd
+$ docker pull gradle@sha256:1a9b15ad1edcf19a616db93798c05633a7b2d9617e582b66ead08152c80f4701
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -574,13 +574,13 @@ $ docker pull gradle@sha256:97baaa2635601d165eb7901caa2219a61514acb262427fc8b4fb
 ### `gradle:9-jdk17-noble` - linux; riscv64
 
 ```console
-$ docker pull gradle@sha256:79e13b7ec8d75943960d4e354dbe6f2c84a013dd845aa9a743f6c3f32d4cb50b
+$ docker pull gradle@sha256:e5f3463bb2641d32643d4a5893a08eae241859d4ecf9d79fb4eb49fcb6a345d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **403.0 MB (403020638 bytes)**  
+-	Total Size: **403.4 MB (403377666 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:132ae1b905b2df989be53c0a5e4bbee2836258d862a94ce98aa5aa4e31310f2f`
+-	Image ID: `sha256:c199dc26f91519ad5c8655e38ac2127ad3ee096daf856b6cc4a551c87c7495d0`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["gradle"]`
 
@@ -615,31 +615,31 @@ COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
 # Fri, 04 Dec 2026 03:30:15 GMT
 CMD ["jshell"]
-# Fri, 04 Dec 2026 20:41:47 GMT
+# Sat, 12 Dec 2026 19:54:29 GMT
 CMD ["gradle"]
-# Fri, 04 Dec 2026 20:41:47 GMT
+# Sat, 12 Dec 2026 19:54:29 GMT
 ENV GRADLE_HOME=/opt/gradle
-# Fri, 04 Dec 2026 20:41:47 GMT
+# Sat, 12 Dec 2026 19:54:29 GMT
 RUN set -o errexit -o nounset     && echo "Renaming ubuntu user and group to gradle"     && groupmod --new-name gradle ubuntu     && mkdir /home/gradle     && usermod --login gradle --home /home/gradle --groups gradle ubuntu     && chown gradle /home/gradle     && mkdir /home/gradle/.gradle     && chown --recursive gradle:gradle /home/gradle     && chmod --recursive o+rwx /home/gradle         && echo "Symlinking root Gradle cache to gradle Gradle cache"     && ln --symbolic /home/gradle/.gradle /root/.gradle # buildkit
-# Fri, 04 Dec 2026 20:41:47 GMT
+# Sat, 12 Dec 2026 19:54:29 GMT
 VOLUME [/home/gradle/.gradle]
-# Fri, 04 Dec 2026 20:41:48 GMT
+# Sat, 12 Dec 2026 19:54:29 GMT
 WORKDIR /home/gradle
-# Fri, 04 Dec 2026 20:44:40 GMT
+# Sat, 12 Dec 2026 19:57:15 GMT
 RUN set -o errexit -o nounset     && apt-get update     && apt-get install --yes --no-install-recommends         make         curl         wget         tar                 unzip                 brz         git         git-lfs         mercurial         openssh-client         subversion     && rm --recursive --force /var/lib/apt/lists/*         && echo "Testing common utilities"     && which awk     && which curl     && which cut     && which grep     && which gunzip     && which sha256sum     && which sed     && which tar     && which tr     && which unzip     && which wget         && echo "Testing VCSes"     && which brz     && which git     && which git-lfs     && which hg     && which svn # buildkit
-# Fri, 04 Dec 2026 20:44:40 GMT
-ENV GRADLE_VERSION=9.9.3
-# Fri, 04 Dec 2026 20:44:40 GMT
-ARG GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
-# Fri, 04 Dec 2026 20:45:09 GMT
-# ARGS: GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+# Sat, 12 Dec 2026 19:57:15 GMT
+ENV GRADLE_VERSION=9.9.4
+# Sat, 12 Dec 2026 19:57:15 GMT
+ARG GRADLE_DOWNLOAD_SHA256=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
+# Sat, 12 Dec 2026 19:57:41 GMT
+# ARGS: GRADLE_DOWNLOAD_SHA256=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
 RUN set -o errexit -o nounset     && echo "Downloading Gradle"     && wget --no-verbose --output-document=gradle.zip "https://services.gradle.org/distributions/gradle-${GRADLE_VERSION}-bin.zip"         && echo "Checking Gradle download hash"     && echo "${GRADLE_DOWNLOAD_SHA256} *gradle.zip" | sha256sum --check -         && echo "Installing Gradle"     && unzip gradle.zip     && rm gradle.zip     && mv "gradle-${GRADLE_VERSION}" "${GRADLE_HOME}/"     && ln --symbolic "${GRADLE_HOME}/bin/gradle" /usr/bin/gradle # buildkit
-# Fri, 04 Dec 2026 20:45:09 GMT
+# Sat, 12 Dec 2026 19:57:41 GMT
 USER gradle
-# Fri, 04 Dec 2026 20:45:16 GMT
-# ARGS: GRADLE_DOWNLOAD_SHA256=4f2135b741f272acc88c168a52202a0a63fceee0cd61ee753da79694cd2b1e4b
+# Sat, 12 Dec 2026 19:57:48 GMT
+# ARGS: GRADLE_DOWNLOAD_SHA256=b2e9488498a2495d12f499d55c9a16fc48b1961ef051d384e13276e333de9f9b
 RUN set -o errexit -o nounset     && echo "Testing Gradle installation"     && gradle --stacktrace --debug --version # buildkit
-# Fri, 04 Dec 2026 20:45:16 GMT
+# Sat, 12 Dec 2026 19:57:48 GMT
 USER root
 ```
 
@@ -664,48 +664,48 @@ USER root
 		Last Modified: Fri, 04 Dec 2026 03:34:08 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec4db8e8a77fc6e533009064ad94e1d3728fca741f4d8c3dbc7d046ffc83eb7c`  
-		Last Modified: Fri, 04 Dec 2026 20:50:58 GMT  
-		Size: 1.3 KB (1285 bytes)  
+	-	`sha256:a10d77ef1b41eb4b75ef3858c23e61c0a77900ac457fca0f18fa8cb49d3597a9`  
+		Last Modified: Sat, 12 Dec 2026 20:03:18 GMT  
+		Size: 1.3 KB (1284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2beb1916e425ca21ccc74f8d392e477e16acc8ef592fb744442861a89bc2af7c`  
-		Last Modified: Fri, 04 Dec 2026 20:51:20 GMT  
-		Size: 71.7 MB (71679228 bytes)  
+	-	`sha256:9217e6361b4a20e6cdceefafdedc72917638bdce01a8eaa71a6214d997f3c336`  
+		Last Modified: Sat, 12 Dec 2026 20:03:40 GMT  
+		Size: 71.9 MB (71935587 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce284f5c65332770366a222ba0b14595f4b467a3a284944d5f750b8a1d6c36bb`  
-		Last Modified: Fri, 04 Dec 2026 20:51:30 GMT  
-		Size: 134.9 MB (134870641 bytes)  
+	-	`sha256:50c647bf8b68e3c9aa88cbc64a8d25ef15c14e17619532fee14b96a7ded7755c`  
+		Last Modified: Sat, 12 Dec 2026 20:03:50 GMT  
+		Size: 135.0 MB (134971313 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8ccd4e1b67a03dd2d02d44eccae7861948913788568fc7f4f3b772d54b3d220`  
-		Last Modified: Fri, 04 Dec 2026 20:50:58 GMT  
-		Size: 510.0 B  
+	-	`sha256:339f53048c6285f9ab506f8f04904c4e2ac49cb677ba06346fabd3dd51fe49c4`  
+		Last Modified: Sat, 12 Dec 2026 20:03:18 GMT  
+		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `gradle:9-jdk17-noble` - unknown; unknown
 
 ```console
-$ docker pull gradle@sha256:3cac484cb6f323adc681abe203ac005d7ec76bc0cb2e1026949d7f52387af2f2
+$ docker pull gradle@sha256:689ec4a9fa06a56fc87e3e88d3a27909817a08cdf044cf63408071038078ac86
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.5 MB (7537222 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:492f9b81f0f1bccb0f760c2dcadb47bbe2ed04e3a4e30fa87030fc12448cdb17`
+-	Image ID: `sha256:c1ac8fd7aa55ad909e89c6f137df863fa5e6b6683dee0a42d947648d3265c511`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f609aa2feb0c1982583506b9d13f5a60d8260aeefe272a3c371a26a3048df941`  
-		Last Modified: Fri, 04 Dec 2026 20:51:01 GMT  
+	-	`sha256:f340cd5623510c84c32d9e20bf95d6bad64d224d52f37a19e6109fc298a7cff8`  
+		Last Modified: Sat, 12 Dec 2026 20:03:21 GMT  
 		Size: 7.5 MB (7513477 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e086e3325d81db2e017d4b4af46e13b114f4cc00fb9d927c8c2f39a49a65d516`  
-		Last Modified: Fri, 04 Dec 2026 20:50:58 GMT  
+	-	`sha256:864fd800c73c6a7bede76bc1e86974430360dec6825fc429168981962246bfeb`  
+		Last Modified: Sat, 12 Dec 2026 20:03:18 GMT  
 		Size: 23.7 KB (23745 bytes)  
 		MIME: application/vnd.in-toto+json
 
