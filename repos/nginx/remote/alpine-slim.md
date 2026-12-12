@@ -1,7 +1,7 @@
 ## `nginx:alpine-slim`
 
 ```console
-$ docker pull nginx@sha256:a97e53d8e908053968e414bc3ab19760710ece8bd5a509a93ba522ad22c6d81e
+$ docker pull nginx@sha256:16e1ee2677b0d3bd86f318c5d92e53e77fd84ee60a51313f712b805367059865
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -634,13 +634,13 @@ $ docker pull nginx@sha256:ec8cdfc3cafef775e945ab8260e3fd76fb676b3f7844651a3f90c
 ### `nginx:alpine-slim` - linux; riscv64
 
 ```console
-$ docker pull nginx@sha256:946affff5cbdf1edad2d1801799695b0afa6ca4501f9b6dcb95e97613f511a1b
+$ docker pull nginx@sha256:203de82984748816b159129cac84938a82547687ab745ede35f5ea4620d02d05
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.8 MB (7770166 bytes)**  
+-	Total Size: **7.8 MB (7773271 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:58250a8951373055d56c6f56474a386f11050cb2f8af328fba683a92d4dcb92e`
+-	Image ID: `sha256:ed4e4d770c044379d1b9ce75143f8cfca559873ec784178e03033fff10d8b059`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
@@ -649,33 +649,33 @@ $ docker pull nginx@sha256:946affff5cbdf1edad2d1801799695b0afa6ca4501f9b6dcb95e9
 ADD alpine-minirootfs-3.24.4-riscv64.tar.gz / # buildkit
 # Sun, 08 Nov 2026 12:33:46 GMT
 CMD ["/bin/sh"]
-# Tue, 24 Nov 2026 04:16:45 GMT
+# Sat, 12 Dec 2026 10:44:48 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Tue, 24 Nov 2026 04:16:45 GMT
-ENV NGINX_VERSION=1.31.10
-# Tue, 24 Nov 2026 04:16:45 GMT
+# Sat, 12 Dec 2026 10:44:48 GMT
+ENV NGINX_VERSION=1.31.11
+# Sat, 12 Dec 2026 10:44:48 GMT
 ENV PKG_RELEASE=1
-# Tue, 24 Nov 2026 04:16:45 GMT
+# Sat, 12 Dec 2026 10:44:48 GMT
 ENV DYNPKG_RELEASE=1
-# Tue, 24 Nov 2026 04:16:45 GMT
-RUN set -x     && addgroup -g 101 -S nginx     && adduser -S -D -H -u 101 -h /var/cache/nginx -s /sbin/nologin -G nginx -g nginx nginx     && apkArch="$(cat /etc/apk/arch)"     && nginxPackages="         nginx=${NGINX_VERSION}-r${PKG_RELEASE}     "     && apk add --no-cache --virtual .checksum-deps         openssl     && case "$apkArch" in         x86_64|aarch64)             set -x             && KEY_SHA512="e09fa32f0a0eab2b879ccbbc4d0e4fb9751486eedda75e35fac65802cc9faa266425edf83e261137a2f4d16281ce2c1a5f4502930fe75154723da014214f0655"             && wget -O /tmp/nginx_signing.rsa.pub https://nginx.org/keys/nginx_signing.rsa.pub             && if echo "$KEY_SHA512 */tmp/nginx_signing.rsa.pub" | sha512sum -c -; then                 echo "key verification succeeded!";                 mv /tmp/nginx_signing.rsa.pub /etc/apk/keys/;             else                 echo "key verification failed!";                 exit 1;             fi             && DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository "@nginxorg https://nginx.org/packages/mainline/alpine/v$(egrep -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main"                        ${nginxPackages/=/@nginxorg=})             && apk add --no-cache $DEPS             && apk add --repositories-file /dev/null -X "https://nginx.org/packages/mainline/alpine/v$(egrep -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" --no-cache $nginxPackages             ;;         *)             set -x             && tempDir="$(mktemp -d)"             && chown nobody:nobody $tempDir             && apk add --no-cache --virtual .build-deps                 gcc                 libc-dev                 make                 openssl-dev                 pcre2-dev                 zlib-dev                 linux-headers                 bash                 alpine-sdk                 findutils                 curl             && su nobody -s /bin/sh -c "                 export HOME=${tempDir}                 && cd ${tempDir}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 && PKGOSSCHECKSUM=\"7cb563d74d8b6574dff31fc1f09f8512ed6b7a4fbdafd209d01188d8cd1b3b7eb98ac1876ce49882efeb8385be14600fa24a95ef97c8f26200ee40f92c27bb2d *${NGINX_VERSION}-${PKG_RELEASE}.tar.gz\"                 && if [ \"\$(openssl sha512 -r ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz)\" = \"\$PKGOSSCHECKSUM\" ]; then                     echo \"pkg-oss tarball checksum verification succeeded!\";                 else                     echo \"pkg-oss tarball checksum verification failed!\";                     exit 1;                 fi                 && tar xzvf ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 && cd pkg-oss-${NGINX_VERSION}-${PKG_RELEASE}                 && cd alpine                 && make base                 && apk index --allow-untrusted -o ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz ${tempDir}/packages/alpine/${apkArch}/*.apk                 && abuild-sign -k ${tempDir}/.abuild/abuild-key.rsa ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz                 "             && cp ${tempDir}/.abuild/abuild-key.rsa.pub /etc/apk/keys/             && apk del --no-network .build-deps             && DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository "@nginxorg ${tempDir}/packages/alpine/"                        ${nginxPackages/=/@nginxorg=})             && apk add --no-cache $DEPS             && apk add --repositories-file /dev/null -X ${tempDir}/packages/alpine/ --no-cache $nginxPackages             ;;     esac     && apk del --no-network .checksum-deps     && if [ -n "$tempDir" ]; then rm -rf "$tempDir"; fi     && if [ -f "/etc/apk/keys/abuild-key.rsa.pub" ]; then rm -f /etc/apk/keys/abuild-key.rsa.pub; fi     && apk add --no-cache gettext-envsubst     && apk add --no-cache tzdata     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Tue, 24 Nov 2026 04:16:45 GMT
+# Sat, 12 Dec 2026 10:44:48 GMT
+RUN set -x     && addgroup -g 101 -S nginx     && adduser -S -D -H -u 101 -h /var/cache/nginx -s /sbin/nologin -G nginx -g nginx nginx     && apkArch="$(cat /etc/apk/arch)"     && nginxPackages="         nginx=${NGINX_VERSION}-r${PKG_RELEASE}     "     && apk add --no-cache --virtual .checksum-deps         openssl     && case "$apkArch" in         x86_64|aarch64)             set -x             && KEY_SHA512="e09fa32f0a0eab2b879ccbbc4d0e4fb9751486eedda75e35fac65802cc9faa266425edf83e261137a2f4d16281ce2c1a5f4502930fe75154723da014214f0655"             && wget -O /tmp/nginx_signing.rsa.pub https://nginx.org/keys/nginx_signing.rsa.pub             && if echo "$KEY_SHA512 */tmp/nginx_signing.rsa.pub" | sha512sum -c -; then                 echo "key verification succeeded!";                 mv /tmp/nginx_signing.rsa.pub /etc/apk/keys/;             else                 echo "key verification failed!";                 exit 1;             fi             && DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository "@nginxorg https://nginx.org/packages/mainline/alpine/v$(egrep -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main"                        ${nginxPackages/=/@nginxorg=})             && apk add --no-cache $DEPS             && apk add --repositories-file /dev/null -X "https://nginx.org/packages/mainline/alpine/v$(egrep -o '^[0-9]+\.[0-9]+' /etc/alpine-release)/main" --no-cache $nginxPackages             ;;         *)             set -x             && tempDir="$(mktemp -d)"             && chown nobody:nobody $tempDir             && apk add --no-cache --virtual .build-deps                 gcc                 libc-dev                 make                 openssl-dev                 pcre2-dev                 zlib-dev                 linux-headers                 bash                 alpine-sdk                 findutils                 curl             && su nobody -s /bin/sh -c "                 export HOME=${tempDir}                 && cd ${tempDir}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 && PKGOSSCHECKSUM=\"f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${NGINX_VERSION}-${PKG_RELEASE}.tar.gz\"                 && if [ \"\$(openssl sha512 -r ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz)\" = \"\$PKGOSSCHECKSUM\" ]; then                     echo \"pkg-oss tarball checksum verification succeeded!\";                 else                     echo \"pkg-oss tarball checksum verification failed!\";                     exit 1;                 fi                 && tar xzvf ${NGINX_VERSION}-${PKG_RELEASE}.tar.gz                 && cd pkg-oss-${NGINX_VERSION}-${PKG_RELEASE}                 && cd alpine                 && make base                 && apk index --allow-untrusted -o ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz ${tempDir}/packages/alpine/${apkArch}/*.apk                 && abuild-sign -k ${tempDir}/.abuild/abuild-key.rsa ${tempDir}/packages/alpine/${apkArch}/APKINDEX.tar.gz                 "             && cp ${tempDir}/.abuild/abuild-key.rsa.pub /etc/apk/keys/             && apk del --no-network .build-deps             && DEPS=$(apk query --summarize depends --recursive --no-cache                        --repository "@nginxorg ${tempDir}/packages/alpine/"                        ${nginxPackages/=/@nginxorg=})             && apk add --no-cache $DEPS             && apk add --repositories-file /dev/null -X ${tempDir}/packages/alpine/ --no-cache $nginxPackages             ;;     esac     && apk del --no-network .checksum-deps     && if [ -n "$tempDir" ]; then rm -rf "$tempDir"; fi     && if [ -f "/etc/apk/keys/abuild-key.rsa.pub" ]; then rm -f /etc/apk/keys/abuild-key.rsa.pub; fi     && apk add --no-cache gettext-envsubst     && apk add --no-cache tzdata     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
+# Sat, 12 Dec 2026 10:44:48 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Tue, 24 Nov 2026 04:16:45 GMT
+# Sat, 12 Dec 2026 10:44:48 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Tue, 24 Nov 2026 04:16:45 GMT
+# Sat, 12 Dec 2026 10:44:48 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Tue, 24 Nov 2026 04:16:46 GMT
+# Sat, 12 Dec 2026 10:44:48 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Tue, 24 Nov 2026 04:16:46 GMT
+# Sat, 12 Dec 2026 10:44:49 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Tue, 24 Nov 2026 04:16:46 GMT
+# Sat, 12 Dec 2026 10:44:49 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:16:46 GMT
+# Sat, 12 Dec 2026 10:44:49 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:16:46 GMT
+# Sat, 12 Dec 2026 10:44:49 GMT
 STOPSIGNAL SIGQUIT
-# Tue, 24 Nov 2026 04:16:46 GMT
+# Sat, 12 Dec 2026 10:44:49 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
@@ -684,52 +684,52 @@ CMD ["nginx" "-g" "daemon off;"]
 		Last Modified: Sun, 08 Nov 2026 12:34:20 GMT  
 		Size: 3.6 MB (3580610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2cbe34821ff35a53c45ec0e902bc7e9b16f98a0aad5a472845867a512237665a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:17 GMT  
-		Size: 4.2 MB (4184950 bytes)  
+	-	`sha256:cfaac5ef9640edba4c386f93bc67e3022d0d03e2ed053baa97331fc7ea86eac7`  
+		Last Modified: Sat, 12 Dec 2026 10:45:18 GMT  
+		Size: 4.2 MB (4188050 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b243ec27d5429e2542f40064cae3a8c2b22213b120503864e1571cd0bf665829`  
-		Last Modified: Tue, 24 Nov 2026 04:17:17 GMT  
-		Size: 626.0 B  
+	-	`sha256:53f14ed5014118f550295a4999bb4f66f68c1717d87aa6158e8ebc9e91798f4b`  
+		Last Modified: Sat, 12 Dec 2026 10:45:17 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b874115e3cc786a4e023a7a45f34d5a0ffce9500feed3863f716fb26c3b6f1d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:17 GMT  
-		Size: 965.0 B  
+	-	`sha256:6aac6f4361d15d0611b4b41ae6871ff758d7fbb0440209c20df559bc5eee8a9c`  
+		Last Modified: Sat, 12 Dec 2026 10:45:17 GMT  
+		Size: 966.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d26a535f09c579f020ddda6f106512ec1c21df32f95da113d9cb89b89c5cb552`  
-		Last Modified: Tue, 24 Nov 2026 04:17:17 GMT  
-		Size: 405.0 B  
+	-	`sha256:4287238f1a8c42b29696ba0551fe174fff265b5a74d97f0e4e48ace65ac2d083`  
+		Last Modified: Sat, 12 Dec 2026 10:45:17 GMT  
+		Size: 406.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51578b696f6dfa404e3b62d15e2ca5ce56b8683fa95d22cd463f25539966b976`  
-		Last Modified: Tue, 24 Nov 2026 04:17:18 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:cee75199b91a4e2b1c2d8dd0b96c8e4531a0fe3144d1a90f3221ca97ac8f3923`  
+		Last Modified: Sat, 12 Dec 2026 10:45:18 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abfe786500182d7744dca48d11ee252452cf16ddfb8ddfaa6aa7b5dad4bbf553`  
-		Last Modified: Tue, 24 Nov 2026 04:17:18 GMT  
+	-	`sha256:9049ca7d7d5b1d97085db68121e8c4f0e9316abda88c25fd2e8ebceff9787133`  
+		Last Modified: Sat, 12 Dec 2026 10:45:18 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:alpine-slim` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e2cf34cd80fb2c3cc13964090ee1e4dc869223f2d69ece8339f9eb27fc43005b
+$ docker pull nginx@sha256:c83ef8524c8c190aeb4967890ea284c079cb05089a91bb22392e835a5636fcfd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **505.7 KB (505689 bytes)**  
+-	Total Size: **505.7 KB (505695 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ea1a50e5ed02d5898f00ef4db21a35e44fac15eded7e4d4c2cea58b6c7120c2e`
+-	Image ID: `sha256:e1651b9a8009dc836ac7ec6a6370be9fbcdcde814ad4f0e406b1c8c44e3429b2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d7451bcb242bb832ae104f9b313bc8d8a70821d39ab03e7dc2ad3a12019e7680`  
-		Last Modified: Tue, 24 Nov 2026 04:17:17 GMT  
-		Size: 474.0 KB (474007 bytes)  
+	-	`sha256:03f493437450aa92f7c2e160ed3e74259eb64c1cda387fea53ca6e08162ff37f`  
+		Last Modified: Sat, 12 Dec 2026 10:45:17 GMT  
+		Size: 474.0 KB (474013 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3809116bc3daaa063bab78f4aec02df5e0e9675f07f53878fe927f308ed416fc`  
-		Last Modified: Tue, 24 Nov 2026 04:17:17 GMT  
+	-	`sha256:8e432e5534dba41d658476c3150e79b3fb99458b265eb5478f9da6228ecc4b1f`  
+		Last Modified: Sat, 12 Dec 2026 10:45:17 GMT  
 		Size: 31.7 KB (31682 bytes)  
 		MIME: application/vnd.in-toto+json
 
