@@ -1,7 +1,7 @@
 ## `drupal:fpm`
 
 ```console
-$ docker pull drupal@sha256:185284edab4e168b1e342961867b0b17d742d363b5e4fe2b1e0967b885fdbe81
+$ docker pull drupal@sha256:b8c4abbc52ca48032e60b7124ef9eaeb7eb8b4b6a712b0ad84ef5f438b016d74
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -874,13 +874,13 @@ $ docker pull drupal@sha256:ecfb27c7b81920c4adfdaab78ffe3eb958d75f04dc367d5dde5e
 ### `drupal:fpm` - linux; riscv64
 
 ```console
-$ docker pull drupal@sha256:8801c167b78dd1211a96b483bf5d0d56662bea539f54a19cbdfb319cbe3daede
+$ docker pull drupal@sha256:8783e7a7bf2bb1512bf953422f280130b5ce8adaa9f0f38af377a5673b8e76b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **236.1 MB (236083889 bytes)**  
+-	Total Size: **230.9 MB (230880056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b928858fb6b4e9c763817227d0b7437e25cc5d255b7ca742e07634584bce7074`
+-	Image ID: `sha256:ce85eaf14191cd8efa161ae28c024cb75d65a7683ea565d3f078206b880e88f1`
 -	Entrypoint: `["docker-php-entrypoint"]`
 -	Default Command: `["php-fpm"]`
 
@@ -940,14 +940,14 @@ RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_
 # Sun, 29 Nov 2026 14:55:44 GMT
 COPY /usr/bin/composer /usr/local/bin/ # buildkit
 # Sun, 29 Nov 2026 14:55:44 GMT
-ENV DRUPAL_VERSION=11.4.14
+ENV DRUPAL_VERSION=12.0.0
 # Sun, 29 Nov 2026 14:55:44 GMT
 ENV COMPOSER_ALLOW_SUPERUSER=1
 # Sun, 29 Nov 2026 14:55:44 GMT
 WORKDIR /opt/drupal
-# Sun, 29 Nov 2026 16:08:12 GMT
+# Sat, 12 Dec 2026 15:27:27 GMT
 RUN set -eux; 	export COMPOSER_HOME="$(mktemp -d)"; 	composer create-project --no-interaction "drupal/recommended-project:$DRUPAL_VERSION" ./; 	composer check-platform-reqs; 	chown -R www-data:www-data web/sites web/modules web/themes; 	rmdir /var/www/html; 	ln -sf /opt/drupal/web /var/www/html; 	rm -rf "$COMPOSER_HOME" # buildkit
-# Sun, 29 Nov 2026 16:08:12 GMT
+# Sat, 12 Dec 2026 15:27:27 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupal/vendor/bin
 ```
 
@@ -1012,33 +1012,33 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 		Last Modified: Sun, 29 Nov 2026 15:00:14 GMT  
 		Size: 114.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:890666988b18a843db9425f1a0f724bbfa13fcce075b2b7154ba5a31d8bb9867`  
-		Last Modified: Sun, 29 Nov 2026 16:13:23 GMT  
-		Size: 23.7 MB (23739582 bytes)  
+	-	`sha256:79eea179639e9e825e99ff607b95b88ff0ecbdff8f3bc8435bfbb922299ea4b2`  
+		Last Modified: Sat, 12 Dec 2026 15:31:29 GMT  
+		Size: 18.5 MB (18535749 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `drupal:fpm` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2fdd233494856f8c9007d79bcc8317e99651edca56d234ce00a35e00eeea51b7
+$ docker pull drupal@sha256:982e59ecd32ed60bc96126a8f3da79300cc185a46cf07774f501c9051badfc8c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7053370 bytes)**  
+-	Total Size: **7.0 MB (7048322 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:10d5401b1ee9b8361494e6c34935a56062ae767e24934698633790e705559079`
+-	Image ID: `sha256:5b4f0306a504fa6ee2fb6261de5b714bbbc2010633e34c6a7048f0bb47b066d6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:367409f4db37a710b85875c40890c49ee3d96faeb46647ba54ecebfc1a06f7fc`  
-		Last Modified: Sun, 29 Nov 2026 16:13:20 GMT  
-		Size: 7.0 MB (7015844 bytes)  
+	-	`sha256:da434993afd4b36072d86074af8747eb1dec5b39bbbe291fb0afb22b0c745510`  
+		Last Modified: Sat, 12 Dec 2026 15:31:26 GMT  
+		Size: 7.0 MB (7010805 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:baf952f3496eecd7f2127d6e5741a2878eed226dcdf68d4792bed7a370724660`  
-		Last Modified: Sun, 29 Nov 2026 16:13:18 GMT  
-		Size: 37.5 KB (37526 bytes)  
+	-	`sha256:64a8015efef246c6259a70da1a34bff4612bea24e2a15c45fb8736ff55625492`  
+		Last Modified: Sat, 12 Dec 2026 15:31:25 GMT  
+		Size: 37.5 KB (37517 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:fpm` - linux; s390x

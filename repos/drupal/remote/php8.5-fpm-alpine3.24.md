@@ -1,7 +1,7 @@
 ## `drupal:php8.5-fpm-alpine3.24`
 
 ```console
-$ docker pull drupal@sha256:2aaa851b6833d4ea36174d27047f68396c08c75c954c4fbe9205b4bd7cb16c94
+$ docker pull drupal@sha256:fdf3b71394820e01e9326b6457769248f22a8b8d75aa80d13f6567cd7d8512f6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1054,13 +1054,13 @@ $ docker pull drupal@sha256:269a70ef0f6a76db1be2f2b4c9a20266285aa807e7a296d8cf02
 ### `drupal:php8.5-fpm-alpine3.24` - linux; riscv64
 
 ```console
-$ docker pull drupal@sha256:a827a4cf9772d3276e2297284ef387da8df90a819302b4f3e657a1e02d44af34
+$ docker pull drupal@sha256:9bb0fc28f339f985929397b7d819b8500813cdebbb8e68bf7ad3992486f7b2a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.9 MB (69871639 bytes)**  
+-	Total Size: **64.7 MB (64672092 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3dad9ce526f31c65d8d8ba962f31c1d8449582e6b76b488cd475a3968c22f14`
+-	Image ID: `sha256:d357820c6c2ade29e1806251135fa22cb0898874f254899416ad39a0ee189b59`
 -	Entrypoint: `["docker-php-entrypoint"]`
 -	Default Command: `["php-fpm"]`
 
@@ -1122,14 +1122,14 @@ RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_
 # Sun, 29 Nov 2026 15:00:48 GMT
 COPY /usr/bin/composer /usr/local/bin/ # buildkit
 # Sun, 29 Nov 2026 15:00:48 GMT
-ENV DRUPAL_VERSION=11.4.14
+ENV DRUPAL_VERSION=12.0.0
 # Sun, 29 Nov 2026 15:00:48 GMT
 ENV COMPOSER_ALLOW_SUPERUSER=1
 # Sun, 29 Nov 2026 15:00:48 GMT
 WORKDIR /opt/drupal
-# Sun, 29 Nov 2026 16:14:39 GMT
+# Sat, 12 Dec 2026 15:40:51 GMT
 RUN set -eux; 	export COMPOSER_HOME="$(mktemp -d)"; 	composer create-project --no-interaction "drupal/recommended-project:$DRUPAL_VERSION" ./; 	composer check-platform-reqs; 	chown -R www-data:www-data web/sites web/modules web/themes; 	rmdir /var/www/html; 	ln -sf /opt/drupal/web /var/www/html; 	rm -rf "$COMPOSER_HOME" # buildkit
-# Sun, 29 Nov 2026 16:14:39 GMT
+# Sat, 12 Dec 2026 15:40:51 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupal/vendor/bin
 ```
 
@@ -1194,33 +1194,33 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 		Last Modified: Sun, 29 Nov 2026 15:03:06 GMT  
 		Size: 113.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6107039ece50682d4baaeecc0d1abe2dabaaa03022ce672e1885b3f577ccf695`  
-		Last Modified: Sun, 29 Nov 2026 16:17:34 GMT  
-		Size: 23.7 MB (23728680 bytes)  
+	-	`sha256:60766f99c73424e62f66fc77876606f64f89a3d48a171e7f2fb46ebef85fd068`  
+		Last Modified: Sat, 12 Dec 2026 15:42:46 GMT  
+		Size: 18.5 MB (18529133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `drupal:php8.5-fpm-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:8ed1569e6219c6e2b72e7163e2787d3d45c41d8b2bb34c18a9e5b6a95f66ec00
+$ docker pull drupal@sha256:71b788292cb2ab955e578e3df1af1ff517d201f4131faf75b0cfc1a618d8b5ae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **413.2 KB (413169 bytes)**  
+-	Total Size: **402.9 KB (402893 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cdfa22573f4e659a87be8b857283fcafb38c84fec5948f3581b484f7c442846c`
+-	Image ID: `sha256:34b731dbdcd6b3d8856de970cc81130f4fc5325adb7c05e112eeb8eb2d4ffe21`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a039a0075e1da1a5335c335cabd0025463ed7e02a862d269178525765947d1d4`  
-		Last Modified: Sun, 29 Nov 2026 16:17:30 GMT  
-		Size: 376.7 KB (376746 bytes)  
+	-	`sha256:2a52e1442c4c3276462b3783fc72df93b436faa9cff9ebae4339d1274da8a1fc`  
+		Last Modified: Sat, 12 Dec 2026 15:42:43 GMT  
+		Size: 369.1 KB (369095 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:31a6a61b9250e652dcea39e46acb913f0664d07cedb1264e69f5f2df4cc71690`  
-		Last Modified: Sun, 29 Nov 2026 16:17:30 GMT  
-		Size: 36.4 KB (36423 bytes)  
+	-	`sha256:4bb1c38b0cce6fee194213205a8027c6b30daa649c7f9272d850c06b2d89cfeb`  
+		Last Modified: Sat, 12 Dec 2026 15:42:43 GMT  
+		Size: 33.8 KB (33798 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-fpm-alpine3.24` - linux; s390x

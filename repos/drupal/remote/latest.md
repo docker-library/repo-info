@@ -1,7 +1,7 @@
 ## `drupal:latest`
 
 ```console
-$ docker pull drupal@sha256:71a7ed0b1707cb3f4cba6a70e8cf37f8939c09b162bbcdcae6b29b3c09c9ac48
+$ docker pull drupal@sha256:eb565ffb4449db2e5d2c21df6acc5de33c3c6dee74c3a2a4991467878d8c0d49
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1014,13 +1014,13 @@ $ docker pull drupal@sha256:f4db37a88975de7889bcb2a3e503d7619a9b894bad45a7a5355d
 ### `drupal:latest` - linux; riscv64
 
 ```console
-$ docker pull drupal@sha256:5eadfef5a0d5db9ac90bb3ec4b3c71a7948a4384e849dd0ea7cb5efd5ba66afb
+$ docker pull drupal@sha256:1442f41b6181e594784add7cde18488f556850e41aeaff4e0057e665eae0bf5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **240.0 MB (240033793 bytes)**  
+-	Total Size: **234.8 MB (234829811 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d5947a313f92f2844bc118a092a9478213c16b1c8f07c16b0ac4c4fa0eb1895`
+-	Image ID: `sha256:29530f2282acdb361dbecc2b9fdc6c57ca55cffee87825b71f911e9ea46e3981`
 -	Entrypoint: `["docker-php-entrypoint"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -1092,14 +1092,14 @@ RUN { 		echo 'output_buffering=true'; 	} > /usr/local/etc/php/conf.d/docker-php-
 # Sun, 29 Nov 2026 14:44:38 GMT
 COPY /usr/bin/composer /usr/local/bin/ # buildkit
 # Sun, 29 Nov 2026 14:44:38 GMT
-ENV DRUPAL_VERSION=11.4.14
+ENV DRUPAL_VERSION=12.0.0
 # Sun, 29 Nov 2026 14:44:38 GMT
 ENV COMPOSER_ALLOW_SUPERUSER=1
 # Sun, 29 Nov 2026 14:44:38 GMT
 WORKDIR /opt/drupal
-# Sun, 29 Nov 2026 16:01:31 GMT
+# Sat, 12 Dec 2026 15:22:15 GMT
 RUN set -eux; 	export COMPOSER_HOME="$(mktemp -d)"; 	composer create-project --no-interaction "drupal/recommended-project:$DRUPAL_VERSION" ./; 	composer check-platform-reqs; 	chown -R www-data:www-data web/sites web/modules web/themes; 	rmdir /var/www/html; 	ln -sf /opt/drupal/web /var/www/html; 	rm -rf "$COMPOSER_HOME" # buildkit
-# Sun, 29 Nov 2026 16:01:31 GMT
+# Sat, 12 Dec 2026 15:22:15 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupal/vendor/bin
 ```
 
@@ -1180,33 +1180,33 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 		Last Modified: Sun, 29 Nov 2026 14:49:22 GMT  
 		Size: 114.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e89eb69b0d6bad7039916ef09711d7384ffa5639c5fcd0511f6b42f7a8a7275`  
-		Last Modified: Sun, 29 Nov 2026 16:06:49 GMT  
-		Size: 23.7 MB (23739735 bytes)  
+	-	`sha256:01dc76039b5ee1d9ba04217c844f21fe593a3528c03bac9b0ad9739b45137825`  
+		Last Modified: Sat, 12 Dec 2026 15:26:26 GMT  
+		Size: 18.5 MB (18535753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `drupal:latest` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:7105a178d3da35c91826a107f8aa79c8dfb4a9e513a177d4600294bfc5a1a113
+$ docker pull drupal@sha256:1b0bcc9c534b67aad9519a42efab9d6fde0a47b0f74cda2b000ff965a898ebc9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.6 MB (7596053 bytes)**  
+-	Total Size: **7.6 MB (7590994 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b68972805ba27e638487af2baecb598090e446140fa514b59ee3286906ca4b2`
+-	Image ID: `sha256:d8da5c4b82a4808c9d7916d3eb5c86bdead2f33466e661fce14134cc5e2726c4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:21d3bb028c50cf88ad188459faecf08adb07ead25ae59ac5f4237c17ddd12c3d`  
-		Last Modified: Sun, 29 Nov 2026 16:06:46 GMT  
-		Size: 7.5 MB (7547996 bytes)  
+	-	`sha256:c4ef85af41b339f50e5f275b3c57ad5d26f1e8ab32e17ec35039e527daaf4900`  
+		Last Modified: Sat, 12 Dec 2026 15:26:24 GMT  
+		Size: 7.5 MB (7542953 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:eb90ce6226fcb5bc362b3730845eafc48aecd07bc15c1075542f53cf7366c6b6`  
-		Last Modified: Sun, 29 Nov 2026 16:06:44 GMT  
-		Size: 48.1 KB (48057 bytes)  
+	-	`sha256:83b9796c8f09084c5b9d95b2699de02c7c85e1859e24d97cf38d61f6ce4d447c`  
+		Last Modified: Sat, 12 Dec 2026 15:26:23 GMT  
+		Size: 48.0 KB (48041 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:latest` - linux; s390x
