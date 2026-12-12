@@ -1,7 +1,7 @@
 ## `tomcat:11-jdk21-temurin-noble`
 
 ```console
-$ docker pull tomcat@sha256:75306cb87e16b748da85cddd1f165a74e13865c867c682eb7ba30f674a3983a7
+$ docker pull tomcat@sha256:bcae2754cbeebef9b81cab8e75feaeedea11c2d22eda687e48e02cb8f5eda21c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -425,13 +425,13 @@ $ docker pull tomcat@sha256:6d6430bcc38d4b095e1ca669145fefb9a5b13c46268982acaf47
 ### `tomcat:11-jdk21-temurin-noble` - linux; riscv64
 
 ```console
-$ docker pull tomcat@sha256:33c9652a1f248fa2aac7e1ee16abc301e8427fe3c5121703ec1c7ead78fe591c
+$ docker pull tomcat@sha256:952eceaae455cb1fe8756f66478b812f0fc9c9bed00f0b84a640d4bebfcf567a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **229.4 MB (229444031 bytes)**  
+-	Total Size: **243.9 MB (243855814 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1e3dfa49dd4cd6546531c6a6bfb442ed02c4290e57890707ed6a7f912df3052`
+-	Image ID: `sha256:ae5c3218176ae05e418dd199f21683e3ac55b1fc3b98f2ff3a1b989e672193e0`
 -	Default Command: `["catalina.sh","run"]`
 
 ```dockerfile
@@ -480,18 +480,18 @@ ENV LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib
 # Fri, 04 Dec 2026 23:11:18 GMT
 ENV TOMCAT_MAJOR=11
 # Fri, 04 Dec 2026 23:11:18 GMT
-ENV TOMCAT_VERSION=11.0.29
+ENV TOMCAT_VERSION=11.0.30
 # Fri, 04 Dec 2026 23:11:18 GMT
-ENV TOMCAT_SHA512=be277ce58876a584653f980fd695c82e6708029f05fc7ad9fcfbdcede3836ae6ffa4f858eac26de6ff938f130f31158be8a54b5f546393ea1ad5da0cd202873c
-# Fri, 04 Dec 2026 23:15:22 GMT
+ENV TOMCAT_SHA512=52d494ecbae8359a086cca3cf5c378ca1fbecd226d1faa15df9d6c43947edbdaf392e56526ab14806628f97b014063f3849f11de6df61727c1a359eb5f2feec3
+# Sat, 12 Dec 2026 06:07:53 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 	; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local mvnFile="${1:-}"; 		local success=; 		local distUrl=; 		for distUrl in 			"https://dlcdn.apache.org/$distFile" 			"https://archive.apache.org/dist/$distFile" 			${mvnFile:+"https://repo1.maven.org/maven2/org/apache/tomcat/tomcat/$mvnFile"} 		; do 			if curl -fL -o "$f" "$distUrl" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'tomcat.tar.gz' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz"; 	echo "$TOMCAT_SHA512 *tomcat.tar.gz" | sha512sum --strict --check -; 	ddist 'tomcat.tar.gz.asc' "tomcat/tomcat-$TOMCAT_MAJOR/v$TOMCAT_VERSION/bin/apache-tomcat-$TOMCAT_VERSION.tar.gz.asc" "$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	curl -fL -o upstream-KEYS 'https://www.apache.org/dist/tomcat/tomcat-11/KEYS'; 	gpg --batch --import upstream-KEYS; 	printf '' > filtered-KEYS; 	for key in 		'A9C5DF4D22E99998D9875A5110C01C5A2F6059E7' 		'48F8E69F6390C9F25CFEDCD268248959359E722B' 	; do 		gpg --batch --fingerprint "$key"; 		gpg --batch --export --armor "$key" >> filtered-KEYS; 	done; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --import filtered-KEYS; 	gpg --batch --verify tomcat.tar.gz.asc tomcat.tar.gz; 	tar -xf tomcat.tar.gz --strip-components=1; 	rm bin/*.bat; 	rm tomcat.tar.gz*; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mv webapps webapps.dist; 	mkdir webapps; 		nativeBuildDir="$(mktemp -d)"; 	tar -xf bin/tomcat-native.tar.gz -C "$nativeBuildDir" --strip-components=1; 	apt-get install -y --no-install-recommends 		dpkg-dev 		gcc 		libapr1-dev 		libssl-dev 		make 	; 	( 		export CATALINA_HOME="$PWD"; 		cd "$nativeBuildDir/native"; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 		aprConfig="$(command -v apr-1-config)"; 		./configure 			--build="$gnuArch" 			--libdir="$TOMCAT_NATIVE_LIBDIR" 			--prefix="$CATALINA_HOME" 			--with-apr="$aprConfig" 			--with-java-home="$JAVA_HOME" 		; 		nproc="$(nproc)"; 		make -j "$nproc"; 		make install; 	); 	rm -rf "$nativeBuildDir"; 	rm bin/tomcat-native.tar.gz; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	find "$TOMCAT_NATIVE_LIBDIR" -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { print $(NF-1) }' 		| xargs -rt readlink -e 		| sort -u 		| xargs -rt dpkg-query --search 		| cut -d: -f1 		| sort -u 		| tee "$TOMCAT_NATIVE_LIBDIR/.dependencies.txt" 		| xargs -r apt-mark manual 	; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		find ./bin/ -name '*.sh' -exec sed -ri 's|^#!/bin/sh$|#!/usr/bin/env bash|' '{}' +; 		chmod -R +rX .; 	chmod 1777 logs temp work; 		catalina.sh version # buildkit
-# Fri, 04 Dec 2026 23:15:31 GMT
+# Sat, 12 Dec 2026 06:08:02 GMT
 RUN set -eux; 	nativeLines="$(catalina.sh configtest 2>&1)"; 	nativeLines="$(echo "$nativeLines" | grep 'Apache Tomcat Native')"; 	nativeLines="$(echo "$nativeLines" | sort -u)"; 	if ! echo "$nativeLines" | grep -E 'INFO: Loaded( APR based)? Apache Tomcat Native library' >&2; then 		echo >&2 "$nativeLines"; 		exit 1; 	fi # buildkit
-# Fri, 04 Dec 2026 23:15:31 GMT
+# Sat, 12 Dec 2026 06:08:02 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 04 Dec 2026 23:15:31 GMT
+# Sat, 12 Dec 2026 06:08:02 GMT
 ENTRYPOINT []
-# Fri, 04 Dec 2026 23:15:31 GMT
+# Sat, 12 Dec 2026 06:08:02 GMT
 CMD ["catalina.sh" "run"]
 ```
 
@@ -524,9 +524,9 @@ CMD ["catalina.sh" "run"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4878a00318de33e456116873307351cb4ac7625e2bdd323135086bf7617a91af`  
-		Last Modified: Fri, 04 Dec 2026 23:18:13 GMT  
-		Size: 18.4 MB (18406102 bytes)  
+	-	`sha256:fe5716dec22facb7e944e468656594dc5d4fbf7af8efa38004af31c5f8090329`  
+		Last Modified: Sat, 12 Dec 2026 06:10:55 GMT  
+		Size: 32.8 MB (32817885 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -536,24 +536,24 @@ CMD ["catalina.sh" "run"]
 ### `tomcat:11-jdk21-temurin-noble` - unknown; unknown
 
 ```console
-$ docker pull tomcat@sha256:a6db2db8f8fb7be80895de512b585bb34d1e81eb76d1cb90aa3c276d41b18993
+$ docker pull tomcat@sha256:0ca794b31309551bddbce30e0e4266f0b46b531f7bc46ad712b49840c81ab6bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.7 MB (3702269 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9e892fa46e2040fc6589936cc7c118f1fc6b989567d5a0f15b8f6b68241701b`
+-	Image ID: `sha256:1a2ee31ae3f50b153063d6ccd0c901d51c461afd9818176a8593d04d4167abdc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:107d8cb44f8d0d2a8d76c9db58202ec88e164e991b86bc402d8edcf680b58b65`  
-		Last Modified: Fri, 04 Dec 2026 23:18:11 GMT  
+	-	`sha256:ba4df035756c91b1ddd951aef937b949572e610946ae6f58fb6e68c7d760f189`  
+		Last Modified: Sat, 12 Dec 2026 06:10:50 GMT  
 		Size: 3.7 MB (3671802 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2c8508b7908620362b289707c6a840e826979440cac799d86244b3b95cd32e65`  
-		Last Modified: Fri, 04 Dec 2026 23:18:10 GMT  
+	-	`sha256:5c0cb78436a0d32a4c1ff56d661c69361b42c407aa1363ec4b6eaedef4780022`  
+		Last Modified: Sat, 12 Dec 2026 06:10:49 GMT  
 		Size: 30.5 KB (30467 bytes)  
 		MIME: application/vnd.in-toto+json
 
