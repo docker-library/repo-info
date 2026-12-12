@@ -1,7 +1,7 @@
 ## `golang:tip-alpine3.24`
 
 ```console
-$ docker pull golang@sha256:aa391a5c29cad262df8917359ec244833295053d58e9ea6eeb04ba6b6b73a59c
+$ docker pull golang@sha256:d67c9404ef41082c4b6a956b687970568d052284b01b59678fa357815ee9b833
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -496,13 +496,13 @@ $ docker pull golang@sha256:ab0d182b4fb0acab33dc8058c72023fb6aa5745b81438724a632
 ### `golang:tip-alpine3.24` - linux; riscv64
 
 ```console
-$ docker pull golang@sha256:79cab07de29aaf2d1b0a917844280c5a011f39825df00da4282fb0122e16a228
+$ docker pull golang@sha256:f20bdf5ada33ae495dbc57418d0ccb77eac15461c5703178982335ac92a61b7f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.5 MB (109472302 bytes)**  
+-	Total Size: **109.6 MB (109628152 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:40aa3f60368a5fc68f2dd84df5461c7e0ed5146363e6a10bcc619cc1bfb11728`
+-	Image ID: `sha256:d7152db899606055f356d313fefc7f31d8bd02554487be00c6829aec37e88061`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
@@ -512,17 +512,17 @@ ADD alpine-minirootfs-3.24.4-riscv64.tar.gz / # buildkit
 CMD ["/bin/sh"]
 # Sat, 28 Nov 2026 16:26:37 GMT
 RUN apk add --no-cache ca-certificates # buildkit
-# Thu, 03 Dec 2026 07:09:38 GMT
+# Sat, 12 Dec 2026 18:16:47 GMT
 ENV GOTOOLCHAIN=local
-# Thu, 03 Dec 2026 07:09:38 GMT
+# Sat, 12 Dec 2026 18:16:47 GMT
 ENV GOPATH=/go
-# Thu, 03 Dec 2026 07:09:38 GMT
+# Sat, 12 Dec 2026 18:16:47 GMT
 ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 03 Dec 2026 07:09:38 GMT
+# Sat, 12 Dec 2026 18:16:47 GMT
 COPY /target/ / # buildkit
-# Thu, 03 Dec 2026 07:51:51 GMT
+# Sat, 12 Dec 2026 19:32:35 GMT
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
-# Thu, 03 Dec 2026 07:51:52 GMT
+# Sat, 12 Dec 2026 19:32:35 GMT
 WORKDIR /go
 ```
 
@@ -535,13 +535,13 @@ WORKDIR /go
 		Last Modified: Sat, 28 Nov 2026 16:30:20 GMT  
 		Size: 244.9 KB (244879 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5d48f4d57bfc675b1d3cc8628ad1f12f431a76ff0094a8455c890bb337c39cf`  
-		Last Modified: Thu, 03 Dec 2026 07:17:21 GMT  
-		Size: 105.6 MB (105646655 bytes)  
+	-	`sha256:d54f94c67e9c8336b12b530d18b88424540ac68a088ead843e7525ef33425191`  
+		Last Modified: Sat, 12 Dec 2026 18:24:19 GMT  
+		Size: 105.8 MB (105802504 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:603fe311c334e482ff95b61524f89be51f80e1b92e30618abdab2be61ce8c193`  
-		Last Modified: Thu, 03 Dec 2026 07:53:27 GMT  
-		Size: 126.0 B  
+	-	`sha256:dfe2e3b80009327723907c0a9a4e126fd27f23da70926bff7562974353bb74c9`  
+		Last Modified: Sat, 12 Dec 2026 19:34:00 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -551,25 +551,25 @@ WORKDIR /go
 ### `golang:tip-alpine3.24` - unknown; unknown
 
 ```console
-$ docker pull golang@sha256:083b27a5e1dd4e6af6bb9001b89c0be904c89648316d5b1643366a629af58c60
+$ docker pull golang@sha256:da0fc16a98098421a644d5ebc261b190cc05d1a16538f41806d7443343b809e2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **202.1 KB (202143 bytes)**  
+-	Total Size: **200.9 KB (200859 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d8c8923b7b7f903fc5eb9422ba63b38e37d7acb1d3b878f0ca1241070b5b8287`
+-	Image ID: `sha256:02b373a80276630671e812a7e7f016bb7c3e811707e02f067a421f4dbef5b062`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4c028e48d7a32e6061a0945b1634142a5e1e3f5e2e42cd189f712afb0ed51690`  
-		Last Modified: Thu, 03 Dec 2026 07:53:27 GMT  
-		Size: 177.0 KB (176986 bytes)  
+	-	`sha256:2d45464255c4e4028d3635303dc90bbac816f46d0e705afd9850a34f8b25b4b3`  
+		Last Modified: Sat, 12 Dec 2026 19:34:00 GMT  
+		Size: 176.3 KB (176344 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:43956f990d8b3892d2ee195b1dbeddb897a25aa0b63c19601ff912af1ba36892`  
-		Last Modified: Thu, 03 Dec 2026 07:53:27 GMT  
-		Size: 25.2 KB (25157 bytes)  
+	-	`sha256:03e2c0b9cd3ae9a91342db957c1de6943fa4fefacfd6d3cc294ddad310c6ec06`  
+		Last Modified: Sat, 12 Dec 2026 19:34:00 GMT  
+		Size: 24.5 KB (24515 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `golang:tip-alpine3.24` - linux; s390x
