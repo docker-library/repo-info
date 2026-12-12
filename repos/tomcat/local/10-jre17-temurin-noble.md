@@ -1,10 +1,10 @@
-# `tomcat:10.1.62-jre17-temurin-noble`
+# `tomcat:10.1.63-jre17-temurin-noble`
 
 ## Docker Metadata
 
-- Image ID: `sha256:781daed6a9bb60bee48a0caff65f7e6a91ea4d2a071f5ed8b89211e26480cc1a`
-- Created: `2026-12-02T07:14:31.460675602Z`
-- Virtual Size: ~ 291.99 Mb  
+- Image ID: `sha256:826557405ab4cb6330ab6d46d1f3dbf170633bc9e118763365c6455b676a8ced`
+- Created: `2026-12-12T00:20:56.130067166Z`
+- Virtual Size: ~ 339.94 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["catalina.sh","run"]`
@@ -19,8 +19,8 @@
   - `TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib`
   - `LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib`
   - `TOMCAT_MAJOR=10`
-  - `TOMCAT_VERSION=10.1.62`
-  - `TOMCAT_SHA512=ca776bf4045d3eadc2ede1b9bb2c33fc52ce1d102b63ca635ec6c0e515140027c6be7a15b2c1e1d8d8692aeaf25a72de99ca0f14135c3e1d163eedaf3dac5a54`
+  - `TOMCAT_VERSION=10.1.63`
+  - `TOMCAT_SHA512=389f995f6b4abd81a5862b11ab3f239dcd22a158cd62ef97020aed6b1d6780a286f451a75db955d75495185217151373234970ddaf0de91ab3ed29cb0ded3ec3`
 - Labels:
   - `org.opencontainers.image.version=24.04`
 
@@ -735,13 +735,13 @@ $ apt-get source -qq --print-uris gcc-14=14.2.0-4ubuntu2~24.04.1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0-4ubuntu2%7e24.04.1.dsc' gcc-14_14.2.0-4ubuntu2~24.04.1.dsc 46930 SHA512:e73c3c31529bf34e4cc91360a18ceed91c752bcd8344da68a0b9e9a178b0981fac02e88f12861b4dc60b261fe51fe931b4b27955d39191bc2c84142d704f4d51
 ```
 
-### `dpkg` source package: `glibc=2.39-0ubuntu8.12`
+### `dpkg` source package: `glibc=2.39-0ubuntu8.13`
 
 Binary Packages:
 
-- `libc-bin=2.39-0ubuntu8.12`
-- `libc6:amd64=2.39-0ubuntu8.12`
-- `locales=2.39-0ubuntu8.12`
+- `libc-bin=2.39-0ubuntu8.13`
+- `libc6:amd64=2.39-0ubuntu8.13`
+- `locales=2.39-0ubuntu8.13`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/locales/copyright`)
 
@@ -749,9 +749,15 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `GPL-2`
 - `LGPL-2.1`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris glibc=2.39-0ubuntu8.13
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39.orig.tar.xz' glibc_2.39.orig.tar.xz 18520988 SHA512:818f58172a52815b4338ea9f2a69ecaa3335492b9f8f64cbf8afb24c0d737982341968ecd79631cae3d3074ab0ae4bc6056fc4ba3ffe790849dc374835cd57e2
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39.orig.tar.xz.asc' glibc_2.39.orig.tar.xz.asc 833 SHA512:5c054af523bbf5c2453363c023eadd1a75b6a5ff55c739011030115d3b117dbfc7d80cc74fbf157ea74a8d24aa14ff560c675374f875ec5c1ed3030e26a5ee07
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39-0ubuntu8.13.debian.tar.xz' glibc_2.39-0ubuntu8.13.debian.tar.xz 518964 SHA512:06074bb3f746d58b529d7ae867f111111f637c6af72c41469d2197c803cab396609e21d85c3a116dc5aa502db35d92d9465113f68dcf74497d1121c635599485
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39-0ubuntu8.13.dsc' glibc_2.39-0ubuntu8.13.dsc 9391 SHA512:0a1097aeff67999c4c5c7d3d7725b9d3c8aa62b4c29895779c2c05793920c7ba8e3ea2502d786d9cc314efc02ff22fe24b295b556b37dcdc49acd137775208b4
+```
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-2ubuntu6.1`
 
@@ -813,10 +819,10 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris gnupg2=2.4.4-2ubuntu17.6
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2' gnupg2_2.4.4.orig.tar.bz2 7886036 SHA512:3d1a3b08d1ce2319d238d8be96591e418ede1dc0b4ede33a4cc2fe40e9c56d5bbc27b1984736d8a786e7f292ddbc836846a8bdb4bf89f064e953c37cb54b94ef
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2.asc' gnupg2_2.4.4.orig.tar.bz2.asc 386 SHA512:abb44c8bfa59e589bdcd660f1d1a2e268bade8729d95b34263e3d3b5388d1d2276420313989777938f17f97739c554808f97a63257ca0f53d2122a346d70ec85
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.6.debian.tar.xz' gnupg2_2.4.4-2ubuntu17.6.debian.tar.xz 97820 SHA512:ab2e66a01292cb0f28ccd48831af88161219ba4e71427ade78a8445be3a3a1f93e54e9ab349947dc3594cb5f4e8bd30cf932a4d7e4476c1df1181342eb7029d6
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.6.dsc' gnupg2_2.4.4-2ubuntu17.6.dsc 3947 SHA512:17128352ee21dcd0751be26d115a7c225bcf0eeffadd52ecfb672f7fa467713a92ceb6bebece352a2c0659bb3eaaa1b2ad0dc3ddfa3df77520f5863c84537b35
+'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2' gnupg2_2.4.4.orig.tar.bz2 7886036 SHA512:3d1a3b08d1ce2319d238d8be96591e418ede1dc0b4ede33a4cc2fe40e9c56d5bbc27b1984736d8a786e7f292ddbc836846a8bdb4bf89f064e953c37cb54b94ef
+'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2.asc' gnupg2_2.4.4.orig.tar.bz2.asc 386 SHA512:abb44c8bfa59e589bdcd660f1d1a2e268bade8729d95b34263e3d3b5388d1d2276420313989777938f17f97739c554808f97a63257ca0f53d2122a346d70ec85
+'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.6.debian.tar.xz' gnupg2_2.4.4-2ubuntu17.6.debian.tar.xz 97820 SHA512:ab2e66a01292cb0f28ccd48831af88161219ba4e71427ade78a8445be3a3a1f93e54e9ab349947dc3594cb5f4e8bd30cf932a4d7e4476c1df1181342eb7029d6
+'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.6.dsc' gnupg2_2.4.4-2ubuntu17.6.dsc 3947 SHA512:17128352ee21dcd0751be26d115a7c225bcf0eeffadd52ecfb672f7fa467713a92ceb6bebece352a2c0659bb3eaaa1b2ad0dc3ddfa3df77520f5863c84537b35
 ```
 
 ### `dpkg` source package: `gnutls28=3.8.3-1.1ubuntu3.6`
@@ -1629,12 +1635,12 @@ $ apt-get source -qq --print-uris openldap=2.6.10+dfsg-0ubuntu0.24.04.1
 'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg-0ubuntu0.24.04.1.dsc' openldap_2.6.10+dfsg-0ubuntu0.24.04.1.dsc 3653 SHA512:828b648db337736f5560dd9a9a8d1b49cd3a6c642cb0891091879a48783fdd9a38a074e5b8b244524021a2c4949e93edaba4e712870c1da8614c647ab8603319
 ```
 
-### `dpkg` source package: `openssl=3.0.13-0ubuntu3.17`
+### `dpkg` source package: `openssl=3.0.13-0ubuntu3.18`
 
 Binary Packages:
 
-- `libssl3t64:amd64=3.0.13-0ubuntu3.17`
-- `openssl=3.0.13-0ubuntu3.17`
+- `libssl3t64:amd64=3.0.13-0ubuntu3.18`
+- `openssl=3.0.13-0ubuntu3.18`
 
 Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/openssl/copyright`)
 
@@ -1643,9 +1649,14 @@ Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/o
 - `GPL-1`
 - `GPL-1+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris openssl=3.0.13-0ubuntu3.18
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.13.orig.tar.gz' openssl_3.0.13.orig.tar.gz 15294843 SHA512:22f4096781f0b075f5bf81bd39a0f97e111760dfa73b6f858f6bb54968a7847944d74969ae10f9a51cc21a2f4af20d9a4c463649dc824f5e439e196d6764c4f9
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.18.debian.tar.xz' openssl_3.0.13-0ubuntu3.18.debian.tar.xz 230764 SHA512:d85e7dd5a89875fa0253e1c4903d4dd34bc823075df68797846c458759863fc666d60e04860c3936226e5bee903a9f49b9257c8ad66b7ece9a1201fdca9db2b9
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.13-0ubuntu3.18.dsc' openssl_3.0.13-0ubuntu3.18.dsc 2342 SHA512:c953985a6233d4b8e0cfc74f6c9d9b302843859cd30b4135869015d7918c9f8bbf8f6e9d41d1aa841e7eed3808268ad424a2e351959bb407d5bce26cd9195b23
+```
 
 ### `dpkg` source package: `p11-kit=0.25.3-4ubuntu2.2`
 
@@ -2100,17 +2111,17 @@ $ apt-get source -qq --print-uris unminimize=0.2.1
 'http://archive.ubuntu.com/ubuntu/pool/main/u/unminimize/unminimize_0.2.1.dsc' unminimize_0.2.1.dsc 1554 SHA512:28b51904aaf6edb27c93d250e5b91caa1d39ff749e059be036be4bf8ff710ee9812b5080c678b155db45dfbbb01dd30ea7908728aa5d0129108aa630db1c2aef
 ```
 
-### `dpkg` source package: `util-linux=2.39.3-9ubuntu6.6`
+### `dpkg` source package: `util-linux=2.39.3-9ubuntu6.7`
 
 Binary Packages:
 
-- `bsdutils=1:2.39.3-9ubuntu6.6`
-- `libblkid1:amd64=2.39.3-9ubuntu6.6`
-- `libmount1:amd64=2.39.3-9ubuntu6.6`
-- `libsmartcols1:amd64=2.39.3-9ubuntu6.6`
-- `libuuid1:amd64=2.39.3-9ubuntu6.6`
-- `mount=2.39.3-9ubuntu6.6`
-- `util-linux=2.39.3-9ubuntu6.6`
+- `bsdutils=1:2.39.3-9ubuntu6.7`
+- `libblkid1:amd64=2.39.3-9ubuntu6.7`
+- `libmount1:amd64=2.39.3-9ubuntu6.7`
+- `libsmartcols1:amd64=2.39.3-9ubuntu6.7`
+- `libuuid1:amd64=2.39.3-9ubuntu6.7`
+- `mount=2.39.3-9ubuntu6.7`
+- `util-linux=2.39.3-9ubuntu6.7`
 
 Licenses: (parsed from: `/usr/share/doc/bsdutils/copyright`, `/usr/share/doc/libblkid1/copyright`, `/usr/share/doc/libmount1/copyright`, `/usr/share/doc/libsmartcols1/copyright`, `/usr/share/doc/libuuid1/copyright`, `/usr/share/doc/mount/copyright`, `/usr/share/doc/util-linux/copyright`)
 
@@ -2131,9 +2142,14 @@ Licenses: (parsed from: `/usr/share/doc/bsdutils/copyright`, `/usr/share/doc/lib
 - `MIT`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris util-linux=2.39.3-9ubuntu6.7
+'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.39.3.orig.tar.xz' util-linux_2.39.3.orig.tar.xz 8526168 SHA512:a2de1672f06ca5d2d431db1265a8499808770c3781019ec4a3a40170df4685826d8e3ca120841dcc5df4681ca8c935a993317bd0dc70465b21bf8e0efef65afa
+'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.39.3-9ubuntu6.7.debian.tar.xz' util-linux_2.39.3-9ubuntu6.7.debian.tar.xz 156488 SHA512:9bdc202417450015f58d86a6f2f885bef4f7372464cad04fdbc780d22e5463581675b28fd739eb18894ff0c4c7ecd6c11f27412b05d373c3864b29264f47de48
+'http://archive.ubuntu.com/ubuntu/pool/main/u/util-linux/util-linux_2.39.3-9ubuntu6.7.dsc' util-linux_2.39.3-9ubuntu6.7.dsc 4767 SHA512:e9c0f155d6a9691d88e62e9dd4646512f3acdae7e0d6c426c6bdab4c862b1eb281af507584744c4c1bddea44a433009e2303bd4d5556896bdfa60db993958a70
+```
 
 ### `dpkg` source package: `wget=1.21.4-1ubuntu4.5`
 

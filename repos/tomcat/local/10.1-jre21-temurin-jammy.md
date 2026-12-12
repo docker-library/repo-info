@@ -1,10 +1,10 @@
-# `tomcat:10.1.62-jre21-temurin-jammy`
+# `tomcat:10.1.63-jre21-temurin-jammy`
 
 ## Docker Metadata
 
-- Image ID: `sha256:bd6e8b4d73d15a55a5e9aab90b65a6b50c2d54467e550120b06edfa866634a20`
-- Created: `2026-11-30T20:24:14.78180338Z`
-- Virtual Size: ~ 308.27 Mb  
+- Image ID: `sha256:4fcfd232e04e3ea62edd8a6fa4b4ddeb5d226b20901e4432b01b6184856ecde1`
+- Created: `2026-12-12T00:20:48.762612596Z`
+- Virtual Size: ~ 315.85 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["catalina.sh","run"]`
@@ -19,8 +19,8 @@
   - `TOMCAT_NATIVE_LIBDIR=/usr/local/tomcat/native-jni-lib`
   - `LD_LIBRARY_PATH=/usr/local/tomcat/native-jni-lib`
   - `TOMCAT_MAJOR=10`
-  - `TOMCAT_VERSION=10.1.62`
-  - `TOMCAT_SHA512=ca776bf4045d3eadc2ede1b9bb2c33fc52ce1d102b63ca635ec6c0e515140027c6be7a15b2c1e1d8d8692aeaf25a72de99ca0f14135c3e1d163eedaf3dac5a54`
+  - `TOMCAT_VERSION=10.1.63`
+  - `TOMCAT_SHA512=389f995f6b4abd81a5862b11ab3f239dcd22a158cd62ef97020aed6b1d6780a286f451a75db955d75495185217151373234970ddaf0de91ab3ed29cb0ded3ec3`
 - Labels:
   - `org.opencontainers.image.version=22.04`
 
@@ -1540,10 +1540,9 @@ $ apt-get source -qq --print-uris openldap=2.5.20+dfsg-0ubuntu0.22.04.1
 
 Binary Packages:
 
-- `libssl3:amd64=3.0.2-0ubuntu1.30`
 - `openssl=3.0.2-0ubuntu1.30`
 
-Licenses: (parsed from: `/usr/share/doc/libssl3/copyright`, `/usr/share/doc/openssl/copyright`)
+Licenses: (parsed from: `/usr/share/doc/openssl/copyright`)
 
 - `Apache-2.0`
 - `Artistic`
@@ -1553,6 +1552,28 @@ Licenses: (parsed from: `/usr/share/doc/libssl3/copyright`, `/usr/share/doc/open
 **WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
 This is *usually* due to a new package version being released and the old version being removed.
 
+
+### `dpkg` source package: `openssl=3.0.2-0ubuntu1.31`
+
+Binary Packages:
+
+- `libssl3:amd64=3.0.2-0ubuntu1.31`
+
+Licenses: (parsed from: `/usr/share/doc/libssl3/copyright`)
+
+- `Apache-2.0`
+- `Artistic`
+- `GPL-1`
+- `GPL-1+`
+
+Source:
+
+```console
+$ apt-get source -qq --print-uris openssl=3.0.2-0ubuntu1.31
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2.orig.tar.gz' openssl_3.0.2.orig.tar.gz 15038141 SHA512:f986850d5be908b4d6b5fd7091bc4652d7378c9bccebfbc5becd7753843c04c1eb61a1749c432139d263dfac33df0b1f6c773664b485cad47542266823a4eb03
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.31.debian.tar.xz' openssl_3.0.2-0ubuntu1.31.debian.tar.xz 325712 SHA512:818713f3f654b99e6288b7f05524262fd115161e47f692a90732ec82a172151bd52b932606357e93f92868a6d0f50be5721c9bd5d1be629f62fcefadb9af3e73
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.31.dsc' openssl_3.0.2-0ubuntu1.31.dsc 2312 SHA512:35ca925c37bdef15f06038e4d946b3609ae9d4ae44f54d8aa1edcaaec28f1e396f11b4c450128be3c8c5c7be1c3034de9a0fa934f551d61ee2fa37967bdcb440
+```
 
 ### `dpkg` source package: `p11-kit=0.24.0-6ubuntu0.1`
 
