@@ -1,7 +1,7 @@
 ## `openjdk:29-ea-oraclelinux9`
 
 ```console
-$ docker pull openjdk@sha256:1e5e4cf08b9ca5fa5161b10611e550c8e661b35add880398dcbcb8ed106c5ae1
+$ docker pull openjdk@sha256:63db67aa1b58c443f17d94d50c33b698157fd57b651597c6a09940c3a8e7f89e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,13 +14,13 @@ $ docker pull openjdk@sha256:1e5e4cf08b9ca5fa5161b10611e550c8e661b35add880398dcb
 ### `openjdk:29-ea-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull openjdk@sha256:f76dd692f289ea75b11d5a6d91f13e5f868c413719318c0b3dd84c78e9b5e123
+$ docker pull openjdk@sha256:da8b57704de6033db7e8c4674985cbed9a6c48201a53e5449d0b58f2aca3b378
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **323.0 MB (322998956 bytes)**  
+-	Total Size: **322.9 MB (322948785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3abe8f3e2cf7df6c125fe24acd1f75eba376363c1ff0af77e7ab41534d28932d`
+-	Image ID: `sha256:00bb06d8b130fefd90cbc295167f4c0cf6c9308cd3ec13ac9f6c92e726982a60`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
@@ -28,19 +28,19 @@ $ docker pull openjdk@sha256:f76dd692f289ea75b11d5a6d91f13e5f868c413719318c0b3dd
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
 # Mon, 07 Dec 2026 22:32:20 GMT
 CMD ["/bin/bash"]
-# Tue, 08 Dec 2026 21:43:42 GMT
+# Sat, 12 Dec 2026 00:04:05 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Tue, 08 Dec 2026 21:43:55 GMT
+# Sat, 12 Dec 2026 00:04:16 GMT
 ENV JAVA_HOME=/usr/java/openjdk-29
-# Tue, 08 Dec 2026 21:43:55 GMT
+# Sat, 12 Dec 2026 00:04:16 GMT
 ENV PATH=/usr/java/openjdk-29/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 21:43:55 GMT
+# Sat, 12 Dec 2026 00:04:16 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 21:43:55 GMT
-ENV JAVA_VERSION=29-ea+1
-# Tue, 08 Dec 2026 21:43:55 GMT
-RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk29/1/GPL/openjdk-29-ea+1_linux-x64_bin.tar.gz'; 			downloadSha256='bc1c50e428f42f0547b8d5f9d7622d6ec9090a36f46af3bebf9d60dde4e0f193'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk29/1/GPL/openjdk-29-ea+1_linux-aarch64_bin.tar.gz'; 			downloadSha256='83adba45eda7ed133ef1214d9651ab4b01ff82cc3b87f7d7d892358945baefab'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Tue, 08 Dec 2026 21:43:55 GMT
+# Sat, 12 Dec 2026 00:04:16 GMT
+ENV JAVA_VERSION=29-ea+2
+# Sat, 12 Dec 2026 00:04:16 GMT
+RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk29/2/GPL/openjdk-29-ea+2_linux-x64_bin.tar.gz'; 			downloadSha256='deda6d29f123756691f9a0a11d358eb8dc1be37c53f76431c2ea2df32a58d542'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk29/2/GPL/openjdk-29-ea+2_linux-aarch64_bin.tar.gz'; 			downloadSha256='0cbd960777f7d44b87a9313df07985953989d92d90babbeae48579109771e8bd'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
+# Sat, 12 Dec 2026 00:04:16 GMT
 CMD ["jshell"]
 ```
 
@@ -49,49 +49,49 @@ CMD ["jshell"]
 		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
 		Size: 40.0 MB (39951927 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dbd9c6939598518d711cd73490f53a8cd2b2f9f84fd674222b172b2abf7021d3`  
-		Last Modified: Tue, 08 Dec 2026 21:44:20 GMT  
-		Size: 38.3 MB (38303388 bytes)  
+	-	`sha256:f887644325f494e276cee609964ca6a22600551bc58de3b44c2b98fe0b934744`  
+		Last Modified: Sat, 12 Dec 2026 00:04:41 GMT  
+		Size: 38.3 MB (38303177 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a59446238e3879303b0578917fef5d92c530ad30741b507be81370f25741f45`  
-		Last Modified: Tue, 08 Dec 2026 21:44:24 GMT  
-		Size: 244.7 MB (244743641 bytes)  
+	-	`sha256:649b4b57968c086996537fa859db7bbc9454387180f73b758c251e208eec3efe`  
+		Last Modified: Sat, 12 Dec 2026 00:04:45 GMT  
+		Size: 244.7 MB (244693681 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:29-ea-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:438c500c8a309bc327caba3118b5b1ef0a17f97fe27a66900b2173c3020c67ef
+$ docker pull openjdk@sha256:94865bcea49934156dfcd7b52ac1dbed9d8c00f9e37abed57abc96092720aec6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3654190 bytes)**  
+-	Total Size: **3.7 MB (3654192 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6fa86b9eeadfbc1e1c2ffb77abca5108ee9f8cf417fb017db55bd85ba9426ba8`
+-	Image ID: `sha256:aa4e71c803d1f3b6e0428a9fe86adcaacfd101cff8aae0095c8cd1e733ee2ba4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:deb8347a5e8986a83301900939b4e417d1d82d46532932543977c8cd8de25d65`  
-		Last Modified: Tue, 08 Dec 2026 21:44:18 GMT  
-		Size: 3.6 MB (3638864 bytes)  
+	-	`sha256:152006cf657d15efd9443599befd6e8f54dc4a5d6129f08d10aa3a4284a7a593`  
+		Last Modified: Sat, 12 Dec 2026 00:04:39 GMT  
+		Size: 3.6 MB (3638866 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1bc92b0cf1e34aa2b3a5d09db8607239518d1be79e51b90f28c5089fd95f5132`  
-		Last Modified: Tue, 08 Dec 2026 21:44:18 GMT  
+	-	`sha256:0eccdc57b3c8225d613dfa4addaddf27d7675b896ecb356cabcfc0012802892f`  
+		Last Modified: Sat, 12 Dec 2026 00:04:39 GMT  
 		Size: 15.3 KB (15326 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `openjdk:29-ea-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull openjdk@sha256:c534fcb27ae3f7d352f84e0c5de6b35ed68e0834a0bcd8c41c13673a755dfdcd
+$ docker pull openjdk@sha256:609d548e303ce547eb689d2337ea561847f4e8e2b1cccd58dae41b5ccfd95791
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 MB (319927893 bytes)**  
+-	Total Size: **319.9 MB (319895523 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c45ba5eded042ea51224c3e9dd1c9ec8b93fb39b3a1dc01f5826efd06cf34efb`
+-	Image ID: `sha256:f3bd0d7527b465c1e862b9db0d6832ccce104e1c4d60eac93cd915d9ed9b63f8`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
@@ -99,19 +99,19 @@ $ docker pull openjdk@sha256:c534fcb27ae3f7d352f84e0c5de6b35ed68e0834a0bcd8c41c1
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
 # Mon, 07 Dec 2026 22:32:08 GMT
 CMD ["/bin/bash"]
-# Tue, 08 Dec 2026 21:43:13 GMT
+# Sat, 12 Dec 2026 00:04:40 GMT
 RUN set -eux; 	microdnf install 		gzip 		tar 				binutils 		freetype fontconfig 	; 	microdnf clean all # buildkit
-# Tue, 08 Dec 2026 21:43:29 GMT
+# Sat, 12 Dec 2026 00:04:54 GMT
 ENV JAVA_HOME=/usr/java/openjdk-29
-# Tue, 08 Dec 2026 21:43:29 GMT
+# Sat, 12 Dec 2026 00:04:54 GMT
 ENV PATH=/usr/java/openjdk-29/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 21:43:29 GMT
+# Sat, 12 Dec 2026 00:04:54 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 21:43:29 GMT
-ENV JAVA_VERSION=29-ea+1
-# Tue, 08 Dec 2026 21:43:29 GMT
-RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk29/1/GPL/openjdk-29-ea+1_linux-x64_bin.tar.gz'; 			downloadSha256='bc1c50e428f42f0547b8d5f9d7622d6ec9090a36f46af3bebf9d60dde4e0f193'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk29/1/GPL/openjdk-29-ea+1_linux-aarch64_bin.tar.gz'; 			downloadSha256='83adba45eda7ed133ef1214d9651ab4b01ff82cc3b87f7d7d892358945baefab'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
-# Tue, 08 Dec 2026 21:43:29 GMT
+# Sat, 12 Dec 2026 00:04:54 GMT
+ENV JAVA_VERSION=29-ea+2
+# Sat, 12 Dec 2026 00:04:54 GMT
+RUN set -eux; 		arch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$arch" in 		'x86_64') 			downloadUrl='https://download.java.net/java/early_access/jdk29/2/GPL/openjdk-29-ea+2_linux-x64_bin.tar.gz'; 			downloadSha256='deda6d29f123756691f9a0a11d358eb8dc1be37c53f76431c2ea2df32a58d542'; 			;; 		'aarch64') 			downloadUrl='https://download.java.net/java/early_access/jdk29/2/GPL/openjdk-29-ea+2_linux-aarch64_bin.tar.gz'; 			downloadSha256='0cbd960777f7d44b87a9313df07985953989d92d90babbeae48579109771e8bd'; 			;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 		curl -fL -o openjdk.tgz "$downloadUrl"; 	echo "$downloadSha256 *openjdk.tgz" | sha256sum --strict --check -; 		mkdir -p "$JAVA_HOME"; 	tar --extract 		--file openjdk.tgz 		--directory "$JAVA_HOME" 		--strip-components 1 		--no-same-owner 	; 	rm openjdk.tgz*; 		rm -rf "$JAVA_HOME/lib/security/cacerts"; 	ln -sT /etc/pki/ca-trust/extracted/java/cacerts "$JAVA_HOME/lib/security/cacerts"; 		ln -sfT "$JAVA_HOME" /usr/java/default; 	ln -sfT "$JAVA_HOME" /usr/java/latest; 	for bin in "$JAVA_HOME/bin/"*; do 		base="$(basename "$bin")"; 		[ ! -e "/usr/bin/$base" ]; 		alternatives --install "/usr/bin/$base" "$base" "$bin" 20000; 	done; 		java -Xshare:dump; 		fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java; 	javac --version; 	java --version # buildkit
+# Sat, 12 Dec 2026 00:04:54 GMT
 CMD ["jshell"]
 ```
 
@@ -120,35 +120,35 @@ CMD ["jshell"]
 		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
 		Size: 38.5 MB (38487528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d59c05b0b925db7d7059971f65c258157aa0534d18209ad7410b74b47225501`  
-		Last Modified: Tue, 08 Dec 2026 21:43:55 GMT  
-		Size: 38.7 MB (38692413 bytes)  
+	-	`sha256:c0deb59b93d8bb4b1f4af9c8dde5473fbeb538202d597ace12b08bb6971c4732`  
+		Last Modified: Sat, 12 Dec 2026 00:05:20 GMT  
+		Size: 38.7 MB (38692500 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c28632c3f6deaf7f24e0b1dc0af4f21dcd4a658e346b9b68bb0b634dab525a05`  
-		Last Modified: Tue, 08 Dec 2026 21:43:58 GMT  
-		Size: 242.7 MB (242747952 bytes)  
+	-	`sha256:1897b41bbc99d62570fa629b5d99b5dd497e1d64790ed118a4d5713142f6c2fa`  
+		Last Modified: Sat, 12 Dec 2026 00:05:25 GMT  
+		Size: 242.7 MB (242715495 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `openjdk:29-ea-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull openjdk@sha256:506e7cae56b51520ba52a06586113e4285afb3dbc17ff97ba2a12c169209df6b
+$ docker pull openjdk@sha256:a5f9746f0e842134324e8b141b1cb92ab0418e3cf8354c7ae259e12c777641f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3651919 bytes)**  
+-	Total Size: **3.7 MB (3651921 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e58e8fa54a1a4e801d6620d18b066c7584fb11f2c60c3b87557aa9e0046b8f11`
+-	Image ID: `sha256:9b864591902d4fc1ba66d2fd965124c979c15c6aba62ab8684ee50c9ce121f1d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4af3a4b9d0f3f418c2a7d209f0f1137796ef0b901aaf4d9c691883b9f4340202`  
-		Last Modified: Tue, 08 Dec 2026 21:43:53 GMT  
-		Size: 3.6 MB (3636474 bytes)  
+	-	`sha256:dc8c476814e50e2d90a29a0384fb83a3a807c22d4dd24d6c1fc4f195799bb267`  
+		Last Modified: Sat, 12 Dec 2026 00:05:18 GMT  
+		Size: 3.6 MB (3636476 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:26a3caa771c1c2b12a9782fe54179d1a1a0394d0f5fd470530c55e2745b59f48`  
-		Last Modified: Tue, 08 Dec 2026 21:43:53 GMT  
+	-	`sha256:18c5809d1f6c6b8228b0524804a8386a725dba806b694db9708d6516abaeb802`  
+		Last Modified: Sat, 12 Dec 2026 00:05:18 GMT  
 		Size: 15.4 KB (15445 bytes)  
 		MIME: application/vnd.in-toto+json

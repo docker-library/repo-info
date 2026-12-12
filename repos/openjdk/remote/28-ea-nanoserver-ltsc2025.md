@@ -1,7 +1,7 @@
 ## `openjdk:28-ea-nanoserver-ltsc2025`
 
 ```console
-$ docker pull openjdk@sha256:a20ef87144e22d4abc3d7aad073abf571a23a99a2c4af77d1c23038c01d238ef
+$ docker pull openjdk@sha256:e1b068bed4a4c0a716c126e12ee3c5b9a3b9d732102fe49d3bb9f03bc9f2dd48
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.list.v2+json`
@@ -11,37 +11,37 @@ $ docker pull openjdk@sha256:a20ef87144e22d4abc3d7aad073abf571a23a99a2c4af77d1c2
 ### `openjdk:28-ea-nanoserver-ltsc2025` - windows version 10.0.26100.34034; amd64
 
 ```console
-$ docker pull openjdk@sha256:163ee1d3480a7ad98576e1536dfea33d7f84f488cd54d57107640e983c277142
+$ docker pull openjdk@sha256:26bc44520a67ecc59fe9cfc6e37a54abed0e84ed4f93cd4f95a7b0373bf8e761
 ```
 
 -	Docker Version: 23.0.6
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **441.5 MB (441541780 bytes)**  
+-	Total Size: **441.5 MB (441544601 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07b5b68953f8d66459dfd61a9431689b35cba66a15c324050560ff7dee662674`
+-	Image ID: `sha256:29bb1c2a12c41ccdb435e5c1c1dd0829aca01ac486fb251696fc715d8bc4aa3a`
 -	Default Command: `["jshell"]`
 -	`SHELL`: `["cmd","\/s","\/c"]`
 
 ```dockerfile
 # Wed, 09 Dec 2026 20:17:49 GMT
 RUN Apply image 10.0.26100.34034
-# Fri, 11 Dec 2026 01:38:09 GMT
+# Sat, 12 Dec 2026 00:15:44 GMT
 SHELL [cmd /s /c]
-# Fri, 11 Dec 2026 01:39:13 GMT
+# Sat, 12 Dec 2026 00:15:45 GMT
 ENV JAVA_HOME=C:\openjdk-28
-# Fri, 11 Dec 2026 01:39:14 GMT
+# Sat, 12 Dec 2026 00:15:45 GMT
 USER ContainerAdministrator
-# Fri, 11 Dec 2026 01:39:15 GMT
+# Sat, 12 Dec 2026 00:15:58 GMT
 RUN echo Updating PATH: %JAVA_HOME%\bin;%PATH% 	&& setx /M PATH %JAVA_HOME%\bin;%PATH% 	&& echo Complete.
-# Fri, 11 Dec 2026 01:39:16 GMT
+# Sat, 12 Dec 2026 00:15:59 GMT
 USER ContainerUser
-# Fri, 11 Dec 2026 01:39:16 GMT
-ENV JAVA_VERSION=28-ea+27
-# Fri, 11 Dec 2026 01:39:29 GMT
-COPY dir:d008ef3c2d059c9a5ef63cc6c1c2307ce476eb5a80dc1e29cb2a2f2b13ada626 in C:\openjdk-28 
-# Fri, 11 Dec 2026 01:39:34 GMT
+# Sat, 12 Dec 2026 00:15:59 GMT
+ENV JAVA_VERSION=28-ea+28
+# Sat, 12 Dec 2026 00:17:14 GMT
+COPY dir:06d29cca8fc8ee647e3df84eb83bb12461f20d7cb9f2e07877530b4c42b00cdc in C:\openjdk-28 
+# Sat, 12 Dec 2026 00:17:23 GMT
 RUN echo Verifying install ... 	&& echo   javac --version && javac --version 	&& echo   java --version && java --version 	&& echo Complete.
-# Fri, 11 Dec 2026 01:39:35 GMT
+# Sat, 12 Dec 2026 00:17:23 GMT
 CMD ["jshell"]
 ```
 
@@ -50,39 +50,39 @@ CMD ["jshell"]
 		Last Modified: Thu, 10 Dec 2026 19:05:24 GMT  
 		Size: 200.5 MB (200494499 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:437ac60b7aa58d083b462137f074ea28612ed3b919617b29befe93e5af24f920`  
-		Last Modified: Fri, 11 Dec 2026 01:38:40 GMT  
-		Size: 1.0 KB (1007 bytes)  
+	-	`sha256:48cb8c9f0da227febe3d3a8960f6b6d838ed154d09d77aaebd5422fff6641d45`  
+		Last Modified: Sat, 12 Dec 2026 00:17:29 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:63f6f7359d04eba68b0f17dbf1fd86600f3b956cba6b08411b4605f43facbff3`  
-		Last Modified: Fri, 11 Dec 2026 01:39:40 GMT  
-		Size: 1.0 KB (1039 bytes)  
+	-	`sha256:91763508c44b2eb9e340c834ed80974938b483fa510e5819e4a579bf07402afb`  
+		Last Modified: Sat, 12 Dec 2026 00:17:29 GMT  
+		Size: 1.0 KB (1047 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:c645c96f11098d79242b8ea6ff3cbbafa5170c6cf64411ef49076eb81e5a5432`  
-		Last Modified: Fri, 11 Dec 2026 01:39:40 GMT  
-		Size: 1.0 KB (1043 bytes)  
+	-	`sha256:ad66f76b2b11808e188da65332575ad1a049abd39531648ddc94b343dbd68f3f`  
+		Last Modified: Sat, 12 Dec 2026 00:17:29 GMT  
+		Size: 1.0 KB (1038 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:dd0c10fa4a891bc8d962b2f4b172ae182f9d34dab890fe3c62df9988a0790272`  
-		Last Modified: Fri, 11 Dec 2026 01:39:40 GMT  
-		Size: 72.5 KB (72464 bytes)  
+	-	`sha256:d7ac903573a41438ae3e45320f29e153b26cd725bec31859cf2570f9c7880ab8`  
+		Last Modified: Sat, 12 Dec 2026 00:17:29 GMT  
+		Size: 71.8 KB (71809 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:801b20e51eb825c22f7e645b05e333b320655c1aff7eda977e8b8eb573bff96c`  
-		Last Modified: Fri, 11 Dec 2026 01:39:39 GMT  
-		Size: 1.0 KB (1010 bytes)  
+	-	`sha256:743bbe82d168802fab5032334ff3bf01e9090e7df9a29251d4e7e173001aaa27`  
+		Last Modified: Sat, 12 Dec 2026 00:17:27 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:91e84e83c1f92d5bf02f46caf4a8250b984e70eea8914f42e06dfb722df80120`  
-		Last Modified: Fri, 11 Dec 2026 01:39:39 GMT  
-		Size: 1.0 KB (1011 bytes)  
+	-	`sha256:ca36050f27a37841845629319cc9d0cd28acc669eddee0f1f9efbcee676ef077`  
+		Last Modified: Sat, 12 Dec 2026 00:17:27 GMT  
+		Size: 1.0 KB (1013 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:fa7a4aedbb7a1ce44eeb1488313025472e10142eaa0d0220ddb013cb7c18cf74`  
-		Last Modified: Fri, 11 Dec 2026 01:39:57 GMT  
-		Size: 240.9 MB (240856328 bytes)  
+	-	`sha256:11f33387e3e961dc8e4638224ac98d83b0569a2b079f7e5b8efbe2295eff435a`  
+		Last Modified: Sat, 12 Dec 2026 00:17:42 GMT  
+		Size: 240.9 MB (240859606 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:5af31e983881f9c48304624dddbb0f358672953e8e213765610a443515999bbd`  
-		Last Modified: Fri, 11 Dec 2026 01:39:39 GMT  
-		Size: 112.4 KB (112370 bytes)  
+	-	`sha256:3edb66cca22dca0e888d6db9f2cb3acc03716a2bc3c9b969c79fdceacff4cdbb`  
+		Last Modified: Sat, 12 Dec 2026 00:17:27 GMT  
+		Size: 112.5 KB (112463 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
-	-	`sha256:553bfad05ca3ece4a55d9afb712f3fb863e61596527dff2ae78f8bc2139ea8c3`  
-		Last Modified: Fri, 11 Dec 2026 01:39:39 GMT  
-		Size: 1.0 KB (1009 bytes)  
+	-	`sha256:0f70573f9d99fc963ef17a681a6d07a8b0508d9c3c5bee438b9366399534bb96`  
+		Last Modified: Sat, 12 Dec 2026 00:17:27 GMT  
+		Size: 1.0 KB (1040 bytes)  
 		MIME: application/vnd.docker.image.rootfs.diff.tar.gzip
