@@ -1,7 +1,7 @@
 ## `drupal:php8.5-fpm-trixie`
 
 ```console
-$ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd427491cc8c1f3e
+$ docker pull drupal@sha256:863eb16238e4c676a792b550dfec641a6520ab6376d5252c058bb2c5db877033
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24,13 +24,13 @@ $ docker pull drupal@sha256:b5b8eeff243ecf37a469fef3c32cce709fa5ed1a5ada51eacd42
 ### `drupal:php8.5-fpm-trixie` - linux; amd64
 
 ```console
-$ docker pull drupal@sha256:244b5f8b9b41d3151f20b9291e299562a5650b9b2bf54d6102d95e1a01377139
+$ docker pull drupal@sha256:ff21433d655b9535e3c36c0d844fd57910d3b359f953780243b79e3d208685d5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **216.6 MB (216626436 bytes)**  
+-	Total Size: **211.4 MB (211422305 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f54acd5c9b414dfe7fd8e4733715afeefadc50f874ae200ea78f16b567941197`
+-	Image ID: `sha256:a99d903514d62e9478a0ae144493cf329d9ba1831d98fe73f0d4fa39c1b42ebc`
 -	Entrypoint: `["docker-php-entrypoint"]`
 -	Default Command: `["php-fpm"]`
 
@@ -83,21 +83,21 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:21:57 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 02:13:52 GMT
+# Sat, 12 Dec 2026 00:16:57 GMT
 RUN set -eux; 		if command -v a2enmod; then 		a2enmod expires rewrite; 	fi; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libavif-dev 		libfreetype6-dev 		libjpeg-dev 		libpng-dev 		libpq-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg=/usr 		--with-webp 	; 		docker-php-ext-install -j "$(nproc)" 		gd 		pdo_mysql 		pdo_pgsql 		zip 	; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 02:13:52 GMT
+# Sat, 12 Dec 2026 00:16:57 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=60'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 08 Dec 2026 02:13:52 GMT
+# Sat, 12 Dec 2026 00:16:57 GMT
 COPY /usr/bin/composer /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 02:13:52 GMT
-ENV DRUPAL_VERSION=11.4.14
-# Tue, 08 Dec 2026 02:13:52 GMT
+# Sat, 12 Dec 2026 00:16:57 GMT
+ENV DRUPAL_VERSION=12.0.0
+# Sat, 12 Dec 2026 00:16:57 GMT
 ENV COMPOSER_ALLOW_SUPERUSER=1
-# Tue, 08 Dec 2026 02:13:52 GMT
+# Sat, 12 Dec 2026 00:16:57 GMT
 WORKDIR /opt/drupal
-# Tue, 08 Dec 2026 02:13:58 GMT
+# Sat, 12 Dec 2026 00:17:01 GMT
 RUN set -eux; 	export COMPOSER_HOME="$(mktemp -d)"; 	composer create-project --no-interaction "drupal/recommended-project:$DRUPAL_VERSION" ./; 	composer check-platform-reqs; 	chown -R www-data:www-data web/sites web/modules web/themes; 	rmdir /var/www/html; 	ln -sf /opt/drupal/web /var/www/html; 	rm -rf "$COMPOSER_HOME" # buildkit
-# Tue, 08 Dec 2026 02:13:58 GMT
+# Sat, 12 Dec 2026 00:17:01 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupal/vendor/bin
 ```
 
@@ -146,61 +146,61 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 		Last Modified: Tue, 24 Nov 2026 04:22:20 GMT  
 		Size: 9.3 KB (9264 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:724691d874869c30e094b46ace6ce9a35f388fc1905fb3943e7c6082c4616512`  
-		Last Modified: Tue, 08 Dec 2026 02:14:15 GMT  
-		Size: 14.2 MB (14221190 bytes)  
+	-	`sha256:f8d103fd91371399590e47a376092969452c932c3b2c4b23d6c495996b33beac`  
+		Last Modified: Sat, 12 Dec 2026 00:17:18 GMT  
+		Size: 14.2 MB (14221184 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cff8ac009ab4327939add2a1e730cbed8652e32093b10b09c8294e1fbde968cc`  
-		Last Modified: Tue, 08 Dec 2026 02:14:14 GMT  
-		Size: 315.0 B  
+	-	`sha256:6cfd6c37584a83ce413576d06f40c964c44d507ef24c259968af1afc72e7f752`  
+		Last Modified: Sat, 12 Dec 2026 00:17:18 GMT  
+		Size: 316.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be5fbcd35218bc6f1e2c304ba0e31f7130a799ef8333d48edeb213745ec9daf5`  
-		Last Modified: Tue, 08 Dec 2026 02:14:14 GMT  
+	-	`sha256:4fdf60cb0cc3a377accfdca7e78b336d3c96456b516c51538a210553465d630f`  
+		Last Modified: Sat, 12 Dec 2026 00:17:18 GMT  
 		Size: 881.0 KB (880976 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b12a847bd166f5929475a9bf1824985f0cfe5a128b2585c7f559fc36ef6b2386`  
-		Last Modified: Tue, 08 Dec 2026 02:14:14 GMT  
+	-	`sha256:1a14244be2882558d9c00f17e4be5d3d9076bbe934cf121fd393a0ed7cb1f87e`  
+		Last Modified: Sat, 12 Dec 2026 00:17:18 GMT  
 		Size: 115.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:748b5355795c4a1c0f10ec95bc1981bf2866c9aa0ef84529cb19dcc0a9fb6809`  
-		Last Modified: Tue, 08 Dec 2026 02:14:16 GMT  
-		Size: 23.7 MB (23739765 bytes)  
+	-	`sha256:75d34ce001ae641e39007b17c01a633a841cefe4b931d231b6f5ac42eb7e7d0f`  
+		Last Modified: Sat, 12 Dec 2026 00:17:20 GMT  
+		Size: 18.5 MB (18535639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `drupal:php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:a9ddc8c7689830b6349256d1cb2590887c0a9ab7d4e8a25a67ce172d5c0abefe
+$ docker pull drupal@sha256:c6edef0f8553d53cde138cece5b3a92d7b19b3529f45a64581f333cfa6c9012b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6981239 bytes)**  
+-	Total Size: **7.0 MB (6976191 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1edc2e552954c62a2d22d852d18ea2b907d123dc7eab87d2f756ecca0461ba9`
+-	Image ID: `sha256:fe15f3561e8c1e98e6c9482082a52e4876022f66b8b2b4e0a413cd4d8b55eac7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:565d7bd491cb618b0b894fdc40155997ca9097abbafe4c06211c7a203135e118`  
-		Last Modified: Tue, 08 Dec 2026 02:14:14 GMT  
-		Size: 6.9 MB (6943838 bytes)  
+	-	`sha256:440716698de9a69618912d44384483f78fb550726e8e85f74129626965a7767e`  
+		Last Modified: Sat, 12 Dec 2026 00:17:18 GMT  
+		Size: 6.9 MB (6938799 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:99277af208e3e3ab74e706693cc5877b6c771cd52a28834d12f23513dd026738`  
-		Last Modified: Tue, 08 Dec 2026 02:14:14 GMT  
-		Size: 37.4 KB (37401 bytes)  
+	-	`sha256:b6c0c6d3d59b0d210277eb07b069d74998fd3d39b62902c27fe69ef0b3c37b5c`  
+		Last Modified: Sat, 12 Dec 2026 00:17:18 GMT  
+		Size: 37.4 KB (37392 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-fpm-trixie` - linux; arm variant v7
 
 ```console
-$ docker pull drupal@sha256:0d4c3c88eeb79db501e9e2e84c243e8716de6a5684d3ef13b7ea66f092f3ef1a
+$ docker pull drupal@sha256:0f2eceda75c771b6642107f44720a45025d22c66b2d1de8d4722d195a057d103
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.7 MB (173691554 bytes)**  
+-	Total Size: **168.5 MB (168487405 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3a69f84b1de26b6b906581e95ba553dabaa2a94c47daaae6ca07b7e9821e8d90`
+-	Image ID: `sha256:8595708af894d613e43d17a84866a456d9d2937eb1fd24e8f1804527f287dbd3`
 -	Entrypoint: `["docker-php-entrypoint"]`
 -	Default Command: `["php-fpm"]`
 
@@ -253,21 +253,21 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:32:03 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 03:12:04 GMT
+# Sat, 12 Dec 2026 00:16:11 GMT
 RUN set -eux; 		if command -v a2enmod; then 		a2enmod expires rewrite; 	fi; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libavif-dev 		libfreetype6-dev 		libjpeg-dev 		libpng-dev 		libpq-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg=/usr 		--with-webp 	; 		docker-php-ext-install -j "$(nproc)" 		gd 		pdo_mysql 		pdo_pgsql 		zip 	; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 03:12:04 GMT
+# Sat, 12 Dec 2026 00:16:11 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=60'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 08 Dec 2026 03:12:04 GMT
+# Sat, 12 Dec 2026 00:16:11 GMT
 COPY /usr/bin/composer /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 03:12:04 GMT
-ENV DRUPAL_VERSION=11.4.14
-# Tue, 08 Dec 2026 03:12:04 GMT
+# Sat, 12 Dec 2026 00:16:11 GMT
+ENV DRUPAL_VERSION=12.0.0
+# Sat, 12 Dec 2026 00:16:11 GMT
 ENV COMPOSER_ALLOW_SUPERUSER=1
-# Tue, 08 Dec 2026 03:12:04 GMT
+# Sat, 12 Dec 2026 00:16:11 GMT
 WORKDIR /opt/drupal
-# Tue, 08 Dec 2026 03:12:11 GMT
+# Sat, 12 Dec 2026 00:16:19 GMT
 RUN set -eux; 	export COMPOSER_HOME="$(mktemp -d)"; 	composer create-project --no-interaction "drupal/recommended-project:$DRUPAL_VERSION" ./; 	composer check-platform-reqs; 	chown -R www-data:www-data web/sites web/modules web/themes; 	rmdir /var/www/html; 	ln -sf /opt/drupal/web /var/www/html; 	rm -rf "$COMPOSER_HOME" # buildkit
-# Tue, 08 Dec 2026 03:12:11 GMT
+# Sat, 12 Dec 2026 00:16:19 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupal/vendor/bin
 ```
 
@@ -316,61 +316,61 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 		Last Modified: Tue, 24 Nov 2026 04:32:22 GMT  
 		Size: 9.3 KB (9264 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:31b83ebbdc942ae41696438735867fd5f50e7b620befd0896f3121eec653458a`  
-		Last Modified: Tue, 08 Dec 2026 03:12:28 GMT  
-		Size: 9.2 MB (9198447 bytes)  
+	-	`sha256:00527603554cf9310157e88074cedabba6f38aba6cf746ff6e947c141dd2415c`  
+		Last Modified: Sat, 12 Dec 2026 00:16:33 GMT  
+		Size: 9.2 MB (9198425 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7157909b2ef5fedb72ac287c749eeef61eff8751bb10fee39b6e3211b9d7444`  
-		Last Modified: Tue, 08 Dec 2026 03:12:28 GMT  
-		Size: 317.0 B  
+	-	`sha256:33c0ef6d54ec0f954bf62ef92254665a39a1b9ba644e1e67a4406a8350ca8919`  
+		Last Modified: Sat, 12 Dec 2026 00:16:33 GMT  
+		Size: 314.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:983baccccb2aafb5486f0aab771f0c263f298625a4b95bc31fcac6b7b2e7c03d`  
-		Last Modified: Tue, 08 Dec 2026 03:12:28 GMT  
+	-	`sha256:4def17b577e81cd426923b23d7f6991a83c1db07deb0f5a810e02356e1411b19`  
+		Last Modified: Sat, 12 Dec 2026 00:16:33 GMT  
 		Size: 881.0 KB (880976 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca86cb626a9e83c0888399ac64768f293e85d7659b14174e9f19ba2baa93cfd9`  
-		Last Modified: Tue, 08 Dec 2026 03:12:28 GMT  
-		Size: 115.0 B  
+	-	`sha256:5b3288fbde79c61db1035f8f94c314c33c3296a4487d3477cc948455f7ec02c3`  
+		Last Modified: Sat, 12 Dec 2026 00:16:33 GMT  
+		Size: 112.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f9099d193d3814aae781a4c2f5630f8db117330c67e3a3397a957c0b331487d`  
-		Last Modified: Tue, 08 Dec 2026 03:12:30 GMT  
-		Size: 23.7 MB (23739581 bytes)  
+	-	`sha256:8b30a34dce51082b3f8867e4c99eb06eb477e137d6f07e4768df00306c8ad1aa`  
+		Last Modified: Sat, 12 Dec 2026 00:16:35 GMT  
+		Size: 18.5 MB (18535460 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `drupal:php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:3e601f8ef511d770bf6f246782f9bc308ff0f14d973b483fb0dd7dfa601eb438
+$ docker pull drupal@sha256:027c5eafa4d958f3280cc63b3578793933ffe06459c3b33238e224d306c7de28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.8 MB (6785643 bytes)**  
+-	Total Size: **6.8 MB (6780595 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8bcc77949e7ddb4ac794834cf510dad86d40fc59049404a3dbffd46448c6535`
+-	Image ID: `sha256:217e6ca657130a4b0e4ec3eb5e3dcb66bd8bf13ed88c07e43565b745bb1badd5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:64231ec3aa223bb2f8a1b341ea1e3cce2c746e0a7a06800cc8edf3c83f94883f`  
-		Last Modified: Tue, 08 Dec 2026 03:12:28 GMT  
-		Size: 6.7 MB (6748029 bytes)  
+	-	`sha256:2f06478a4722d1b6a5020beb101970a36d2727b49c3ba377aea05481197669ec`  
+		Last Modified: Sat, 12 Dec 2026 00:16:33 GMT  
+		Size: 6.7 MB (6742990 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:734fd990d549edc8209ffd484dca336a06b097d74cf37e7672ceaa786613fb5e`  
-		Last Modified: Tue, 08 Dec 2026 03:12:28 GMT  
-		Size: 37.6 KB (37614 bytes)  
+	-	`sha256:d0fb63346bb367d840406be803420a0c075ad3fb3c93b97bb357254bf375028d`  
+		Last Modified: Sat, 12 Dec 2026 00:16:33 GMT  
+		Size: 37.6 KB (37605 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-fpm-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull drupal@sha256:f0e28d5f6c2ef9eab4a27406fd7bdce34834e9ae99a42588399445907284a991
+$ docker pull drupal@sha256:ca7c6a13765fd98bdc5ae64da137703d4a962b819f2e5e99230429511deb13a5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **207.8 MB (207755929 bytes)**  
+-	Total Size: **202.6 MB (202551984 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d9b51605ff03519328e92f9712ee9642d4bb24e783a4d875a4e53f3106dc93ed`
+-	Image ID: `sha256:cddc9b3c3ddbcbf1d71580577a821f5de607b80e1b27efc5b010c8651d41901e`
 -	Entrypoint: `["docker-php-entrypoint"]`
 -	Default Command: `["php-fpm"]`
 
@@ -423,21 +423,21 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:24:03 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 02:12:19 GMT
+# Sat, 12 Dec 2026 00:17:42 GMT
 RUN set -eux; 		if command -v a2enmod; then 		a2enmod expires rewrite; 	fi; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libavif-dev 		libfreetype6-dev 		libjpeg-dev 		libpng-dev 		libpq-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg=/usr 		--with-webp 	; 		docker-php-ext-install -j "$(nproc)" 		gd 		pdo_mysql 		pdo_pgsql 		zip 	; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 02:12:19 GMT
+# Sat, 12 Dec 2026 00:17:42 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=60'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 08 Dec 2026 02:12:20 GMT
+# Sat, 12 Dec 2026 00:17:42 GMT
 COPY /usr/bin/composer /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 02:12:20 GMT
-ENV DRUPAL_VERSION=11.4.14
-# Tue, 08 Dec 2026 02:12:20 GMT
+# Sat, 12 Dec 2026 00:17:42 GMT
+ENV DRUPAL_VERSION=12.0.0
+# Sat, 12 Dec 2026 00:17:42 GMT
 ENV COMPOSER_ALLOW_SUPERUSER=1
-# Tue, 08 Dec 2026 02:12:20 GMT
+# Sat, 12 Dec 2026 00:17:42 GMT
 WORKDIR /opt/drupal
-# Tue, 08 Dec 2026 02:14:31 GMT
+# Sat, 12 Dec 2026 00:17:47 GMT
 RUN set -eux; 	export COMPOSER_HOME="$(mktemp -d)"; 	composer create-project --no-interaction "drupal/recommended-project:$DRUPAL_VERSION" ./; 	composer check-platform-reqs; 	chown -R www-data:www-data web/sites web/modules web/themes; 	rmdir /var/www/html; 	ln -sf /opt/drupal/web /var/www/html; 	rm -rf "$COMPOSER_HOME" # buildkit
-# Tue, 08 Dec 2026 02:14:31 GMT
+# Sat, 12 Dec 2026 00:17:47 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupal/vendor/bin
 ```
 
@@ -486,61 +486,61 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 		Last Modified: Tue, 24 Nov 2026 04:24:27 GMT  
 		Size: 9.3 KB (9263 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d2e7b9d589af721eff87bd1319fc33804d5ec1f496709d3a4df5d63814e9f2b5`  
-		Last Modified: Tue, 08 Dec 2026 02:12:48 GMT  
-		Size: 13.1 MB (13079376 bytes)  
+	-	`sha256:40b0e425e2b4be2c7f43d0c48a92c93eac82cc9784eb78bbf8cc429df1204054`  
+		Last Modified: Sat, 12 Dec 2026 00:18:03 GMT  
+		Size: 13.1 MB (13079275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c0d40d88f11be4426cde4f2e738bcd3774595c5e7a5ec1256c0a7e785faf4f4`  
-		Last Modified: Tue, 08 Dec 2026 02:12:48 GMT  
-		Size: 315.0 B  
+	-	`sha256:b87acf455cedbf5504df2316fee2b83b6da280ba66b06edb3c5e55dee5b9582e`  
+		Last Modified: Sat, 12 Dec 2026 00:18:02 GMT  
+		Size: 316.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b9d4679a632bafbd49bb581e69f57722c2c87b67de283f99a83b462bfb3444e`  
-		Last Modified: Tue, 08 Dec 2026 02:12:48 GMT  
-		Size: 881.0 KB (880976 bytes)  
+	-	`sha256:9d6e77a726188bc05fd6e928902789475a5394baa53e321815ed27124ff5a9a0`  
+		Last Modified: Sat, 12 Dec 2026 00:18:02 GMT  
+		Size: 881.0 KB (880978 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d97f0af91bac36fd57a4ce019aa12bbe53a2e5ddd97f9e966bf1891a4c0e08b`  
-		Last Modified: Tue, 08 Dec 2026 02:12:48 GMT  
-		Size: 114.0 B  
+	-	`sha256:c9ec675204b5d4d4de19958f88a6e8d001c84fbad6220d218f9a1f11afce6766`  
+		Last Modified: Sat, 12 Dec 2026 00:18:03 GMT  
+		Size: 115.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:11493dbfeb047dac566b1d95002560f7aafcbc37fa8d2462a135479f3c12594e`  
-		Last Modified: Tue, 08 Dec 2026 02:14:48 GMT  
-		Size: 23.7 MB (23739390 bytes)  
+	-	`sha256:0f9b99cfc7c4597114d83774299b5e874c90452081b8bee8148d89c763ad2824`  
+		Last Modified: Sat, 12 Dec 2026 00:18:04 GMT  
+		Size: 18.5 MB (18535542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `drupal:php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:f2b13b5650a9eceda08ea81e361da840f47673af6d4bc56f3917894f2036cb2f
+$ docker pull drupal@sha256:db79384d72b24c8086a5e8198c9dae55ce7654b23b42a0d57e732bc7c63e2d53
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7079063 bytes)**  
+-	Total Size: **7.1 MB (7074015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:492df319898e480e1c3a89b2decbd2ca466a27d30b7ea8ca845ce1ea1ba49252`
+-	Image ID: `sha256:b4ea0d8656e623f9d587fcb34b7aeb2e866ff9dd8e08fe43c7c7f561b709ff12`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1704ee8548da02ac495e6ce78d82441a34dccdefae76c46e6128622af24c3b51`  
-		Last Modified: Tue, 08 Dec 2026 02:14:47 GMT  
-		Size: 7.0 MB (7041358 bytes)  
+	-	`sha256:52cab58275b38c5d63511d2968321239b88d7c37f46998cfa56644cc4b4b6b64`  
+		Last Modified: Sat, 12 Dec 2026 00:18:02 GMT  
+		Size: 7.0 MB (7036319 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1e2831d906a8d65a74dcf39da5c10ec5f83b29556f661503779a1cb83de39865`  
-		Last Modified: Tue, 08 Dec 2026 02:14:47 GMT  
-		Size: 37.7 KB (37705 bytes)  
+	-	`sha256:ec1786e7ece54ef9b53eca1e1a8472867a78a886094e69596765e09555eb1b05`  
+		Last Modified: Sat, 12 Dec 2026 00:18:02 GMT  
+		Size: 37.7 KB (37696 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-fpm-trixie` - linux; 386
 
 ```console
-$ docker pull drupal@sha256:1ba7e8ac39e4d9a0eff7f8cc6a42e46f6e3e290eb12f79557ed2717fe3980d3c
+$ docker pull drupal@sha256:a9b2860449c38bbdd961e72037565d05d7d291e2603dd5eb69963f95359c2798
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **214.5 MB (214453075 bytes)**  
+-	Total Size: **209.2 MB (209249160 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be2791988adc92cdca673b7c42408f18272a0f63e07f69783dc69229a0df57e1`
+-	Image ID: `sha256:a52d54bec412d63a39a103b44a6f4fbc96343523bd2fb3b77ea33ed248e90162`
 -	Entrypoint: `["docker-php-entrypoint"]`
 -	Default Command: `["php-fpm"]`
 
@@ -593,21 +593,21 @@ STOPSIGNAL SIGQUIT
 EXPOSE map[9000/tcp:{}]
 # Tue, 24 Nov 2026 04:22:50 GMT
 CMD ["php-fpm"]
-# Tue, 08 Dec 2026 02:14:17 GMT
+# Sat, 12 Dec 2026 00:17:57 GMT
 RUN set -eux; 		if command -v a2enmod; then 		a2enmod expires rewrite; 	fi; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libavif-dev 		libfreetype6-dev 		libjpeg-dev 		libpng-dev 		libpq-dev 		libwebp-dev 		libzip-dev 	; 		docker-php-ext-configure gd 		--with-avif 		--with-freetype 		--with-jpeg=/usr 		--with-webp 	; 		docker-php-ext-install -j "$(nproc)" 		gd 		pdo_mysql 		pdo_pgsql 		zip 	; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query -S 		| cut -d: -f1 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 02:14:17 GMT
+# Sat, 12 Dec 2026 00:17:57 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=60'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 08 Dec 2026 02:14:17 GMT
+# Sat, 12 Dec 2026 00:17:57 GMT
 COPY /usr/bin/composer /usr/local/bin/ # buildkit
-# Tue, 08 Dec 2026 02:14:17 GMT
-ENV DRUPAL_VERSION=11.4.14
-# Tue, 08 Dec 2026 02:14:17 GMT
+# Sat, 12 Dec 2026 00:17:57 GMT
+ENV DRUPAL_VERSION=12.0.0
+# Sat, 12 Dec 2026 00:17:57 GMT
 ENV COMPOSER_ALLOW_SUPERUSER=1
-# Tue, 08 Dec 2026 02:14:17 GMT
+# Sat, 12 Dec 2026 00:17:57 GMT
 WORKDIR /opt/drupal
-# Tue, 08 Dec 2026 02:14:54 GMT
+# Sat, 12 Dec 2026 00:18:02 GMT
 RUN set -eux; 	export COMPOSER_HOME="$(mktemp -d)"; 	composer create-project --no-interaction "drupal/recommended-project:$DRUPAL_VERSION" ./; 	composer check-platform-reqs; 	chown -R www-data:www-data web/sites web/modules web/themes; 	rmdir /var/www/html; 	ln -sf /opt/drupal/web /var/www/html; 	rm -rf "$COMPOSER_HOME" # buildkit
-# Tue, 08 Dec 2026 02:14:54 GMT
+# Sat, 12 Dec 2026 00:18:02 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupal/vendor/bin
 ```
 
@@ -656,49 +656,49 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 		Last Modified: Tue, 24 Nov 2026 04:23:13 GMT  
 		Size: 9.3 KB (9266 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed26473c9f97ba1ae9bec6a10a87cfd9692c057227664ad0b80f09a55387c7dd`  
-		Last Modified: Tue, 08 Dec 2026 02:14:41 GMT  
-		Size: 11.8 MB (11815567 bytes)  
+	-	`sha256:3a1192c6297a95bed60a01a3d98d792a82b07f5513435862295e920387d4d3b7`  
+		Last Modified: Sat, 12 Dec 2026 00:18:18 GMT  
+		Size: 11.8 MB (11815531 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8adae34f7740ec4f8614944392d49fff06cdd2dd470d9f22129078226f354923`  
-		Last Modified: Tue, 08 Dec 2026 02:14:41 GMT  
+	-	`sha256:050af34baa4d796e64bb2dba95e931605306d01d29a80927f927945178b2c157`  
+		Last Modified: Sat, 12 Dec 2026 00:18:17 GMT  
 		Size: 315.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a28703b2769df51b83fa3a155ddf80919f4aab63a19f0c4c951c03aeefedb84`  
-		Last Modified: Tue, 08 Dec 2026 02:14:41 GMT  
-		Size: 881.0 KB (880976 bytes)  
+	-	`sha256:403062338ccea9a46cca2f0a4198b125eef1b793770ac169f6bed7922127f366`  
+		Last Modified: Sat, 12 Dec 2026 00:18:18 GMT  
+		Size: 881.0 KB (880981 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:75ebeeebbfacfcaf1c424dd5d6f5eae159762780d9b9bc18374002e905e24884`  
-		Last Modified: Tue, 08 Dec 2026 02:14:36 GMT  
-		Size: 115.0 B  
+	-	`sha256:447bca87a9a97129d22bc09e8ade3ed2b12fb5143eaeb8609b7222ff799d2fed`  
+		Last Modified: Sat, 12 Dec 2026 00:18:17 GMT  
+		Size: 114.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4f6cb94d46066ad9ac1a912eadd422fb4117356805bb8148cd49a2a65d3a770`  
-		Last Modified: Tue, 08 Dec 2026 02:15:10 GMT  
-		Size: 23.7 MB (23739429 bytes)  
+	-	`sha256:de62bc7f73d000d27315b4e959754a0e6c2c4e2cbed425e67f95dd9cbf6e6993`  
+		Last Modified: Sat, 12 Dec 2026 00:18:19 GMT  
+		Size: 18.5 MB (18535546 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `drupal:php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:2dd45ed66548bac82bf63c83a78852bd8374406c8b0cf017970182190d886e30
+$ docker pull drupal@sha256:1f542f649e7142e5a1512fbf9f7889734bf1b1e388c79789bfb4e1a76d72d277
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.0 MB (6954764 bytes)**  
+-	Total Size: **6.9 MB (6949716 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:993f7b280a5ed079a0f19bbf1464cf9584af67eb1264f809fa59fbb14b38941f`
+-	Image ID: `sha256:033ab16f48c669112918711743adf5c1e985f8ec909b2dcc758d4ce903203237`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d919525193856a228791abbd31f411f00bd8b11ba4375be16991a0f6536427c2`  
-		Last Modified: Tue, 08 Dec 2026 02:15:10 GMT  
-		Size: 6.9 MB (6917466 bytes)  
+	-	`sha256:6a52f99ae75c1f823b2ca7b10a5bff834fe81a134d4a72d1cd1f88008b5ac6de`  
+		Last Modified: Sat, 12 Dec 2026 00:18:18 GMT  
+		Size: 6.9 MB (6912427 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5613bcdef6cb71e760e736591924599ec982265d1d241eaccd550b7b6ebb3f8d`  
-		Last Modified: Tue, 08 Dec 2026 02:15:09 GMT  
-		Size: 37.3 KB (37298 bytes)  
+	-	`sha256:065b767245db052e896410432a7265f69b0ba2c4a889732763485ad74e84fd9a`  
+		Last Modified: Sat, 12 Dec 2026 00:18:17 GMT  
+		Size: 37.3 KB (37289 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `drupal:php8.5-fpm-trixie` - linux; ppc64le
@@ -1044,13 +1044,13 @@ $ docker pull drupal@sha256:2fdd233494856f8c9007d79bcc8317e99651edca56d234ce00a3
 ### `drupal:php8.5-fpm-trixie` - linux; s390x
 
 ```console
-$ docker pull drupal@sha256:44949a96683cddb3de25a546e8cc6e0e094f4690a9524b4e8f640b417fa4226b
+$ docker pull drupal@sha256:cf63f262a3d88fad514f6dc195609006be24f75f7dcf40a29ecefabfde5be506
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **183.8 MB (183845345 bytes)**  
+-	Total Size: **178.6 MB (178642229 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1f0a7ffeb584e25e45bad7b41a7d5c01dd91fa6d4842b1291b19c2aa3c5b00ed`
+-	Image ID: `sha256:bd676dfbf98ab401e366be4d180b8f2ab35ada1d1318f81841319562ebdb6dfd`
 -	Entrypoint: `["docker-php-entrypoint"]`
 -	Default Command: `["php-fpm"]`
 
@@ -1110,14 +1110,14 @@ RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_
 # Thu, 26 Nov 2026 02:05:28 GMT
 COPY /usr/bin/composer /usr/local/bin/ # buildkit
 # Thu, 26 Nov 2026 02:05:28 GMT
-ENV DRUPAL_VERSION=11.4.14
+ENV DRUPAL_VERSION=12.0.0
 # Thu, 26 Nov 2026 02:05:28 GMT
 ENV COMPOSER_ALLOW_SUPERUSER=1
 # Thu, 26 Nov 2026 02:05:28 GMT
 WORKDIR /opt/drupal
-# Thu, 26 Nov 2026 02:05:35 GMT
+# Sat, 12 Dec 2026 00:20:23 GMT
 RUN set -eux; 	export COMPOSER_HOME="$(mktemp -d)"; 	composer create-project --no-interaction "drupal/recommended-project:$DRUPAL_VERSION" ./; 	composer check-platform-reqs; 	chown -R www-data:www-data web/sites web/modules web/themes; 	rmdir /var/www/html; 	ln -sf /opt/drupal/web /var/www/html; 	rm -rf "$COMPOSER_HOME" # buildkit
-# Thu, 26 Nov 2026 02:05:35 GMT
+# Sat, 12 Dec 2026 00:20:23 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupal/vendor/bin
 ```
 
@@ -1182,31 +1182,31 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 		Last Modified: Thu, 26 Nov 2026 02:05:58 GMT  
 		Size: 115.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9685a98d159c3d06efda8b4ca1edbf1fb0f67052efb2336162ff9c548ffb2201`  
-		Last Modified: Thu, 26 Nov 2026 02:05:58 GMT  
-		Size: 23.7 MB (23738718 bytes)  
+	-	`sha256:7230b53098892764897d1f78d535369bc1472195fdd621d71a7b24f489e8f1c0`  
+		Last Modified: Sat, 12 Dec 2026 00:21:41 GMT  
+		Size: 18.5 MB (18535602 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `drupal:php8.5-fpm-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:e4a32f515268e862859262193bd65f8358826c51492087eb24f98c8deb21eafd
+$ docker pull drupal@sha256:9e26ccdc3e0220b25ecd7dff0ebabfb55a300740d0fea8b6875f17f976c6bb4d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6711261 bytes)**  
+-	Total Size: **6.7 MB (6706213 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:43b836903f15a885eae55b2d8bf55fd037ac5214ea79f9935637be2a1d64eaea`
+-	Image ID: `sha256:d779aab724e9b580fc2633786eba66cffbe17598dfe771ff8b07ff3ef671fcbc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fd0c4086c61e0c10e1cc1c1871ea0b4d38f7735961e3844ddbf63a39e4b656cf`  
-		Last Modified: Tue, 08 Dec 2026 03:15:16 GMT  
-		Size: 6.7 MB (6676070 bytes)  
+	-	`sha256:dadb9bf9adb664b6ef12714a1b0f538def596caf3f1deac99a22aab1f413051b`  
+		Last Modified: Sat, 12 Dec 2026 00:21:40 GMT  
+		Size: 6.7 MB (6671031 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8f371c9493f5a77acb726f177679ceb6933157c7deb74fd956e8ffd4184e86bb`  
-		Last Modified: Tue, 08 Dec 2026 03:15:15 GMT  
-		Size: 35.2 KB (35191 bytes)  
+	-	`sha256:d747d94c6cdc81a4bda42217487def2a66ef5f1d299ca74f282fb40692fd449b`  
+		Last Modified: Sat, 12 Dec 2026 00:21:39 GMT  
+		Size: 35.2 KB (35182 bytes)  
 		MIME: application/vnd.in-toto+json
