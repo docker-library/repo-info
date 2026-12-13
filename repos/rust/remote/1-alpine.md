@@ -1,7 +1,7 @@
 ## `rust:1-alpine`
 
 ```console
-$ docker pull rust@sha256:5c7584b1eeb97b488e5124358520a0d1b00925a0a54c53b00d1175b1947430ef
+$ docker pull rust@sha256:2f8c15e04967a212aa08ed42123f793030e0db65b3d5da840b54cc48ef4bd51b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -213,64 +213,64 @@ $ docker pull rust@sha256:ce994e24e3e030968e3db424512d14f17cec11dd200c4cb7473cf3
 ### `rust:1-alpine` - linux; riscv64
 
 ```console
-$ docker pull rust@sha256:eb4f97c453ce5efa5221a40316374284e43eb80cab122e59dd69ca880276450b
+$ docker pull rust@sha256:dcb80d2a06e055fb283c10ee8d38d27ece8d33c8b9d124e9c9ca893874f7adbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **361.1 MB (361124910 bytes)**  
+-	Total Size: **361.1 MB (361136756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14c55df734fca0a7fa96e4d0073115a3fdacaed74e5b0ce59880423bec0b6035`
+-	Image ID: `sha256:ab87e41a0b6bf116e6680d4127784db6599ebb1101bcc88fe81558a4bcc8b7f7`
 -	Default Command: `["\/bin\/sh"]`
 
 ```dockerfile
-# Sun, 08 Nov 2026 12:33:46 GMT
-ADD alpine-minirootfs-3.24.4-riscv64.tar.gz / # buildkit
-# Sun, 08 Nov 2026 12:33:46 GMT
+# Fri, 04 Dec 2026 03:17:46 GMT
+ADD alpine-minirootfs-3.25.0-riscv64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 03:17:46 GMT
 CMD ["/bin/sh"]
-# Tue, 01 Dec 2026 01:31:57 GMT
+# Sun, 13 Dec 2026 11:04:09 GMT
 LABEL org.opencontainers.image.source=https://github.com/rust-lang/docker-rust
-# Tue, 01 Dec 2026 01:31:57 GMT
+# Sun, 13 Dec 2026 11:04:09 GMT
 RUN apk add --no-cache         ca-certificates         musl-dev         gcc # buildkit
-# Tue, 01 Dec 2026 01:31:57 GMT
+# Sun, 13 Dec 2026 11:04:09 GMT
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_VERSION=1.100.1
-# Tue, 01 Dec 2026 01:33:01 GMT
+# Sun, 13 Dec 2026 11:05:14 GMT
 RUN set -eux;         arch="$(apk --print-arch)";     case "$arch" in         'x86_64')             rustArch='x86_64-unknown-linux-musl';             rustupSha256='1552169aba2836777136ccff7a381e95c17233b5d8250cd5e10ae3cb971bfcfc';             ;;         'aarch64')             rustArch='aarch64-unknown-linux-musl';             rustupSha256='956deacdc27ab82ae7ac821d5d3e9e95e4795d476d17efe99743bb8531ca1031';             ;;         'ppc64le')             rustArch='powerpc64le-unknown-linux-musl';             rustupSha256='334e1e79626a20a31f5cbc4d16e0386b280cc77e46da90bf5db68045b2012a74';             ;;         'riscv64')             rustArch='riscv64gc-unknown-linux-musl';             rustupSha256='3d87288288b166938b770e86a96f412b21413465b093ebee1efa71c6b9efd294';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.3/${rustArch}/rustup-init";     wget "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         rustup --version;     cargo --version;     rustc --version; # buildkit
 ```
 
 -	Layers:
-	-	`sha256:248497acdc975d47d1d576f068cfa311688b2fc870a859b6631b3538b043c70e`  
-		Last Modified: Sun, 08 Nov 2026 12:34:20 GMT  
-		Size: 3.6 MB (3580610 bytes)  
+	-	`sha256:0d1701ffbb80f163afe2631dd823ed5785e7db0144464aaf85b3838326ae8d5b`  
+		Last Modified: Fri, 04 Dec 2026 03:18:21 GMT  
+		Size: 3.6 MB (3595988 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3aa0f704cca7455fbc6e162e80bdfd809a8946fe5b84b87752edc039a0bb90c0`  
-		Last Modified: Tue, 01 Dec 2026 01:41:36 GMT  
-		Size: 82.7 MB (82708300 bytes)  
+	-	`sha256:799dace31beecb65c27a2998f45b90d8e26e1292f504d37d4582e5b4280a2bd9`  
+		Last Modified: Sun, 13 Dec 2026 11:13:46 GMT  
+		Size: 82.7 MB (82704930 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e85779e1b718310aeda9f51ac02080a9c7d9568f4de6397c58fb8d779728a2b9`  
-		Last Modified: Tue, 01 Dec 2026 01:42:03 GMT  
-		Size: 274.8 MB (274836000 bytes)  
+	-	`sha256:fb41fefb88811c23de84ba854a7d4d42ff3d626961a272098b6a2bd7b917988d`  
+		Last Modified: Sun, 13 Dec 2026 11:14:14 GMT  
+		Size: 274.8 MB (274835838 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `rust:1-alpine` - unknown; unknown
 
 ```console
-$ docker pull rust@sha256:28f0b6f228749255e1820ef4f58b59495cb650425ab55e605c6fa4eaeaa20848
+$ docker pull rust@sha256:0e9a8daa519cc5985ba63341fa6f7870500fcd542a5669170db37f9c847463c9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 MB (1050387 bytes)**  
+-	Total Size: **1.1 MB (1050559 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fff057ada9669fdbbce3c8fc354eab87c5e9ac2159290f97f68012c3617aee45`
+-	Image ID: `sha256:174d7dd3d4049a4bf3fea3b6d0f7ca896ba2678e63583a155e64dc7826be673e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d8d557015557f106c1cf21939ce02b97a92faa8c24692c1471dbe58abda3222b`  
-		Last Modified: Tue, 01 Dec 2026 01:41:12 GMT  
-		Size: 1.0 MB (1036326 bytes)  
+	-	`sha256:1864924a4bab18589cb22fdd53428930074a806e306051e551ce42fa7de41b19`  
+		Last Modified: Sun, 13 Dec 2026 11:13:22 GMT  
+		Size: 1.0 MB (1036496 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:73b3a2559dace312de497f7376572a0287abddc35004c19400047d4d3de58e21`  
-		Last Modified: Tue, 01 Dec 2026 01:41:12 GMT  
-		Size: 14.1 KB (14061 bytes)  
+	-	`sha256:0f27a3374dff7adbdf5016bfce7faaf41ce1517ba0d4117181829c4408132c64`  
+		Last Modified: Sun, 13 Dec 2026 11:13:22 GMT  
+		Size: 14.1 KB (14063 bytes)  
 		MIME: application/vnd.in-toto+json
