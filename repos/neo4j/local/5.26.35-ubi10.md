@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:f156350ede86ab510ff50ce2889c216ad066f19d7c0ac35c648cbfc676738faa`
-- Created: `2026-12-08T20:59:50.40221618Z`
-- Virtual Size: ~ 499.92 Mb  
+- Image ID: `sha256:83098af961ede9a50effbe1d0b51ec6736209d188a13d24f2b9ea1d544d1e54f`
+- Created: `2026-12-11T00:32:36.958177329Z`
+- Virtual Size: ~ 499.9 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["tini","-g","--","/startup/docker-entrypoint.sh"]`
@@ -19,7 +19,7 @@
   - `LANG=C.UTF-8`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-07T09:22:43Z`
+  - `build-date=2026-12-10T14:04:01Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -34,12 +34,12 @@
   - `io.openshift.tags=minimal rhel10`
   - `maintainer=Red Hat, Inc.`
   - `name=ubi10/ubi-minimal`
-  - `org.opencontainers.image.created=2026-12-07T09:22:43Z`
-  - `org.opencontainers.image.revision=c23aef049208caae8fdcbeb287ce13dd728d7f8c`
-  - `release=1796634896`
+  - `org.opencontainers.image.created=2026-12-10T14:04:01Z`
+  - `org.opencontainers.image.revision=2336a28ac561e696932b26acf927b27fed384a62`
+  - `release=1796911023`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=c23aef049208caae8fdcbeb287ce13dd728d7f8c`
+  - `vcs-ref=2336a28ac561e696932b26acf927b27fed384a62`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`
@@ -207,12 +207,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): (AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url dbus-1.14.10-6.el10
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/d/dbus-1.14.10-6.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `dbus-broker-36-5.el10_3.x86_64`
 
@@ -229,23 +224,13 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): (AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url dbus-common-1.14.10-6.el10.noarch
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/d/dbus-1.14.10-6.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `dbus-libs-1.14.10-6.el10.x86_64`
 
 Licenses (from `rpm --query`): (AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url dbus-libs-1.14.10-6.el10
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/d/dbus-1.14.10-6.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `diffutils-3.10-8.el10.x86_64`
 
