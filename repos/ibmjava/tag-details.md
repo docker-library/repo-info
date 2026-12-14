@@ -14,7 +14,7 @@
 ## `ibmjava:8`
 
 ```console
-$ docker pull ibmjava@sha256:3ee3d404bef5bcd9754bed09d98ca8ad5b811fec6a517212c7d4aed027dcad84
+$ docker pull ibmjava@sha256:23b83e2c65fe081caacb1cd7322b0a6e3e65804013f85c28583fd49cf97f98fd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29,13 +29,13 @@ $ docker pull ibmjava@sha256:3ee3d404bef5bcd9754bed09d98ca8ad5b811fec6a517212c7d
 ### `ibmjava:8` - linux; amd64
 
 ```console
-$ docker pull ibmjava@sha256:7d5ef7f3b57eb6444b70e35afd73b4ea2fb84e83378ce54470c15bd0ec88a01e
+$ docker pull ibmjava@sha256:571a10c7fa7903e833562ea4fc27064151495a51b838f0ab803c36a00f75b4cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.4 MB (168444248 bytes)**  
+-	Total Size: **168.4 MB (168402767 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9c9e41a9f73b52ab36d049c7632da2305128103dee71e89d1d08ca985a6e7f5`
+-	Image ID: `sha256:b24c0f5f55cdbc66698e0b28a4ca0ce2c569fbbfb614d9f91cc62120f65db7a9`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -49,15 +49,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:22:34 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:22:34 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:22:34 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:23:20 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:23:20 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:56 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:56 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -66,49 +66,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf405ae1942b7b86241724c571cfee3c9a71d0ac1e4a342d5e28b1e15f9aaa45`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
-		Size: 1.4 MB (1407565 bytes)  
+	-	`sha256:342d5ff1fa5e3f6540d09d0bb45db4dd2975b9d04c83325f416b90f916409293`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
+		Size: 1.4 MB (1388796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b7e6cb78cc44e8001fdd5381be7ab9034c452104c6c2867f36011477a056ec49`  
-		Last Modified: Fri, 20 Nov 2026 03:23:36 GMT  
-		Size: 137.0 MB (136966868 bytes)  
+	-	`sha256:59d9081f93fd388eebb8bfe9ae63c2309128bbbb233f7e94fd5f350a59637c62`  
+		Last Modified: Mon, 14 Dec 2026 19:56:12 GMT  
+		Size: 136.9 MB (136944156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:51e2e31e142c9aa538ce96e5f57b14477595e716738c86c33ec7c5756a4827c9
+$ docker pull ibmjava@sha256:2829cc9147634be31e7138d6deb336555a358681f7dcb771b4032c9616cb2314
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2171116 bytes)**  
+-	Total Size: **2.2 MB (2167862 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f6b35eb4a6c816ea171a417a4c0d8fd91101740bbdcf734c699836edb18fda9d`
+-	Image ID: `sha256:ee361dbdce4da782fb5eee62049fd657977575929cdd9bd5534b7338dd922cac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:73780d5f3c30fa3ec3afbc733d0597bd2778eea8124e6d49100d0a02affe5b9a`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
-		Size: 2.2 MB (2157924 bytes)  
+	-	`sha256:589473bb257c560a0fbc178b607a457c6adf580ade124b111befdd0b88d1b6b7`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
+		Size: 2.2 MB (2154670 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:36b475dc7bd99e858a3abcf384023f104093b2518de98c0d191f503d52a21e1e`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
+	-	`sha256:72c733b6488f2f70b277dc31bf9d6663f782e056b3dbeec6ac0f1f0df1752922`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
 		Size: 13.2 KB (13192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:8` - linux; ppc64le
 
 ```console
-$ docker pull ibmjava@sha256:6c43318e9413a0eea0b921d2843796c00c319eb6127f1929ada40a52b5d96f0e
+$ docker pull ibmjava@sha256:d2d0aca5973c4d2747d077de67c402b6d5f644f16063eb83666182f2a02cbb97
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **174.1 MB (174069745 bytes)**  
+-	Total Size: **174.0 MB (174026983 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2845bf1a7716c1e34bc430b36868b2a6bfa78dd30e3ed51c9d3ff9c4ccdf82e0`
+-	Image ID: `sha256:f601de38db82311ed7ff8263ba4f4e3042abf754b0e07bfdc302da5aec3a7535`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -122,15 +122,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
 # Tue, 17 Nov 2026 09:20:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:58:04 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 04:58:49 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 04:58:49 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:55 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:55 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -139,49 +139,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
 		Size: 35.0 MB (35021662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52a5d6ea847aed2dbf4bd37029efb52dbaffaa908214b522a8f2e1c185778987`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 1.5 MB (1493708 bytes)  
+	-	`sha256:3b48a33baebe13e2819e3924b6f179bf6567a8cecac29e58653a740b392a4e16`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 1.5 MB (1475560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a13b5dbdfccae28a91fd593cedb3aad0e04bcb136596c15ed6b42ded664a8e23`  
-		Last Modified: Fri, 20 Nov 2026 04:59:24 GMT  
-		Size: 137.6 MB (137554375 bytes)  
+	-	`sha256:731223746c31bda90b93f4522e8f1ae25f2ed04dd221d2a2ab991f40a6827766`  
+		Last Modified: Mon, 14 Dec 2026 19:56:27 GMT  
+		Size: 137.5 MB (137529761 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:40b441fe7622d933efa20d38af199385c6cfe6a1e69c6c24e4e255028694c1f8
+$ docker pull ibmjava@sha256:00fa6455b370647c32d34c1c73547b2cd716db14e5be3b83007989960503c491
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2174451 bytes)**  
+-	Total Size: **2.2 MB (2171198 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d1a081f30b624dbb0b2df32a08f9b31d6b629cbbe535ded9a13e5d1cf20b2051`
+-	Image ID: `sha256:efa9841c8be5da057636225610fef15e0e58d2ce611e7b84aa29f5266a426029`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df11fffaee8ef31a8b32b1625619887632dbee18addc796877d3defab5b6d01b`  
-		Last Modified: Fri, 20 Nov 2026 04:59:21 GMT  
-		Size: 2.2 MB (2161214 bytes)  
+	-	`sha256:a21c87bfcb7275d5a15859ff69ce905e342c5bf93148320d3bc9ed0e8f935760`  
+		Last Modified: Mon, 14 Dec 2026 19:56:23 GMT  
+		Size: 2.2 MB (2157960 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:095a369d06c2af70258adb5ca1017af50108c818388ff9450f18d961c880b0c2`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 13.2 KB (13237 bytes)  
+	-	`sha256:b36c9f87bec5b1c0b15e52be042f5e108b69f04755b55cbcbf49de9f41552b42`  
+		Last Modified: Mon, 14 Dec 2026 19:56:23 GMT  
+		Size: 13.2 KB (13238 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:8` - linux; s390x
 
 ```console
-$ docker pull ibmjava@sha256:6a9ab08340afda39c13299ccd903748bca48b456e496d4ee77ab3c587955f87f
+$ docker pull ibmjava@sha256:5ab4631d6707c42c51459428e483636fc6490c13feceb2052dd5b80d0b45ead2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.2 MB (168227860 bytes)**  
+-	Total Size: **168.2 MB (168186271 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:419cc0d6a31eb2ab1d27e2faa4a22135b7457c5cdc3475e4252f1744a6996e3d`
+-	Image ID: `sha256:444b9d3be5c1839155573ac3ab7e3cc46c8b3efb5a0535dadbf24fd13851cfa7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -195,15 +195,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
 # Tue, 17 Nov 2026 09:18:36 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:20:49 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:20:49 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:20:49 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:21:31 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:21:31 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:06 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:06 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -212,43 +212,43 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
 		Size: 28.5 MB (28539018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d4f46bebcb3142d91165d9904d09861bdd09dba04ec5c5da3021a21af0957af`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 1.4 MB (1410425 bytes)  
+	-	`sha256:559c8da2113e3722766d9c54742e90cbb6bd0b70413994e2729dc762bb08c2e2`  
+		Last Modified: Mon, 14 Dec 2026 19:56:44 GMT  
+		Size: 1.4 MB (1394487 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b446bb69fcae234b1c1a105c2220753ca7aa7027faec8b956e76bd502a7485e8`  
-		Last Modified: Fri, 20 Nov 2026 03:22:01 GMT  
-		Size: 138.3 MB (138278417 bytes)  
+	-	`sha256:f2091d9a59f2c8338f83cbb4ffaaa8900f5448435a0fafe05bf45e5030fc07e1`  
+		Last Modified: Mon, 14 Dec 2026 19:56:48 GMT  
+		Size: 138.3 MB (138252766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:79da2ec95b51e51211fad3ba6b548c238429c088caad3229c4ab1777fdedaf5c
+$ docker pull ibmjava@sha256:a1bdb0eef668ffe75c6c2895323da1ae4ef76c9b8cf45ffc87d5feca205377d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2171063 bytes)**  
+-	Total Size: **2.2 MB (2167809 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dd31b690285a22c2287b1ac0f052eb04d0b59f6cdc40f26c462604bec49fd53`
+-	Image ID: `sha256:2dce0bc255ea8b2683a948c2b58d72693e2066595edb9ea1d3891989423215bc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:08e4a8935555fd5c9c2c93d427799a880c07ac57c9d8daab7815f918ed211b77`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 2.2 MB (2157871 bytes)  
+	-	`sha256:bab2d06d417e9f2adce2968a57e00eba13a28cd79b18554af326d051ad4b0cfc`  
+		Last Modified: Mon, 14 Dec 2026 19:56:44 GMT  
+		Size: 2.2 MB (2154617 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c4c6fa433e92898b6eb44c0e4d914bcaf493c601f71289237e7971519c057c4e`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
+	-	`sha256:a8692bdb76ee5dd36d5b05bf9153d23bddaca0c41eaaa039cd16e4a24c52562a`  
+		Last Modified: Mon, 14 Dec 2026 19:56:43 GMT  
 		Size: 13.2 KB (13192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ibmjava:8-jre`
 
 ```console
-$ docker pull ibmjava@sha256:3ee3d404bef5bcd9754bed09d98ca8ad5b811fec6a517212c7d4aed027dcad84
+$ docker pull ibmjava@sha256:23b83e2c65fe081caacb1cd7322b0a6e3e65804013f85c28583fd49cf97f98fd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -263,13 +263,13 @@ $ docker pull ibmjava@sha256:3ee3d404bef5bcd9754bed09d98ca8ad5b811fec6a517212c7d
 ### `ibmjava:8-jre` - linux; amd64
 
 ```console
-$ docker pull ibmjava@sha256:7d5ef7f3b57eb6444b70e35afd73b4ea2fb84e83378ce54470c15bd0ec88a01e
+$ docker pull ibmjava@sha256:571a10c7fa7903e833562ea4fc27064151495a51b838f0ab803c36a00f75b4cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.4 MB (168444248 bytes)**  
+-	Total Size: **168.4 MB (168402767 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9c9e41a9f73b52ab36d049c7632da2305128103dee71e89d1d08ca985a6e7f5`
+-	Image ID: `sha256:b24c0f5f55cdbc66698e0b28a4ca0ce2c569fbbfb614d9f91cc62120f65db7a9`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -283,15 +283,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:22:34 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:22:34 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:22:34 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:23:20 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:23:20 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:56 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:56 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -300,49 +300,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf405ae1942b7b86241724c571cfee3c9a71d0ac1e4a342d5e28b1e15f9aaa45`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
-		Size: 1.4 MB (1407565 bytes)  
+	-	`sha256:342d5ff1fa5e3f6540d09d0bb45db4dd2975b9d04c83325f416b90f916409293`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
+		Size: 1.4 MB (1388796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b7e6cb78cc44e8001fdd5381be7ab9034c452104c6c2867f36011477a056ec49`  
-		Last Modified: Fri, 20 Nov 2026 03:23:36 GMT  
-		Size: 137.0 MB (136966868 bytes)  
+	-	`sha256:59d9081f93fd388eebb8bfe9ae63c2309128bbbb233f7e94fd5f350a59637c62`  
+		Last Modified: Mon, 14 Dec 2026 19:56:12 GMT  
+		Size: 136.9 MB (136944156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-jre` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:51e2e31e142c9aa538ce96e5f57b14477595e716738c86c33ec7c5756a4827c9
+$ docker pull ibmjava@sha256:2829cc9147634be31e7138d6deb336555a358681f7dcb771b4032c9616cb2314
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2171116 bytes)**  
+-	Total Size: **2.2 MB (2167862 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f6b35eb4a6c816ea171a417a4c0d8fd91101740bbdcf734c699836edb18fda9d`
+-	Image ID: `sha256:ee361dbdce4da782fb5eee62049fd657977575929cdd9bd5534b7338dd922cac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:73780d5f3c30fa3ec3afbc733d0597bd2778eea8124e6d49100d0a02affe5b9a`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
-		Size: 2.2 MB (2157924 bytes)  
+	-	`sha256:589473bb257c560a0fbc178b607a457c6adf580ade124b111befdd0b88d1b6b7`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
+		Size: 2.2 MB (2154670 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:36b475dc7bd99e858a3abcf384023f104093b2518de98c0d191f503d52a21e1e`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
+	-	`sha256:72c733b6488f2f70b277dc31bf9d6663f782e056b3dbeec6ac0f1f0df1752922`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
 		Size: 13.2 KB (13192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:8-jre` - linux; ppc64le
 
 ```console
-$ docker pull ibmjava@sha256:6c43318e9413a0eea0b921d2843796c00c319eb6127f1929ada40a52b5d96f0e
+$ docker pull ibmjava@sha256:d2d0aca5973c4d2747d077de67c402b6d5f644f16063eb83666182f2a02cbb97
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **174.1 MB (174069745 bytes)**  
+-	Total Size: **174.0 MB (174026983 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2845bf1a7716c1e34bc430b36868b2a6bfa78dd30e3ed51c9d3ff9c4ccdf82e0`
+-	Image ID: `sha256:f601de38db82311ed7ff8263ba4f4e3042abf754b0e07bfdc302da5aec3a7535`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -356,15 +356,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
 # Tue, 17 Nov 2026 09:20:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:58:04 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 04:58:49 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 04:58:49 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:55 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:55 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -373,49 +373,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
 		Size: 35.0 MB (35021662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52a5d6ea847aed2dbf4bd37029efb52dbaffaa908214b522a8f2e1c185778987`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 1.5 MB (1493708 bytes)  
+	-	`sha256:3b48a33baebe13e2819e3924b6f179bf6567a8cecac29e58653a740b392a4e16`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 1.5 MB (1475560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a13b5dbdfccae28a91fd593cedb3aad0e04bcb136596c15ed6b42ded664a8e23`  
-		Last Modified: Fri, 20 Nov 2026 04:59:24 GMT  
-		Size: 137.6 MB (137554375 bytes)  
+	-	`sha256:731223746c31bda90b93f4522e8f1ae25f2ed04dd221d2a2ab991f40a6827766`  
+		Last Modified: Mon, 14 Dec 2026 19:56:27 GMT  
+		Size: 137.5 MB (137529761 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-jre` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:40b441fe7622d933efa20d38af199385c6cfe6a1e69c6c24e4e255028694c1f8
+$ docker pull ibmjava@sha256:00fa6455b370647c32d34c1c73547b2cd716db14e5be3b83007989960503c491
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2174451 bytes)**  
+-	Total Size: **2.2 MB (2171198 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d1a081f30b624dbb0b2df32a08f9b31d6b629cbbe535ded9a13e5d1cf20b2051`
+-	Image ID: `sha256:efa9841c8be5da057636225610fef15e0e58d2ce611e7b84aa29f5266a426029`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df11fffaee8ef31a8b32b1625619887632dbee18addc796877d3defab5b6d01b`  
-		Last Modified: Fri, 20 Nov 2026 04:59:21 GMT  
-		Size: 2.2 MB (2161214 bytes)  
+	-	`sha256:a21c87bfcb7275d5a15859ff69ce905e342c5bf93148320d3bc9ed0e8f935760`  
+		Last Modified: Mon, 14 Dec 2026 19:56:23 GMT  
+		Size: 2.2 MB (2157960 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:095a369d06c2af70258adb5ca1017af50108c818388ff9450f18d961c880b0c2`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 13.2 KB (13237 bytes)  
+	-	`sha256:b36c9f87bec5b1c0b15e52be042f5e108b69f04755b55cbcbf49de9f41552b42`  
+		Last Modified: Mon, 14 Dec 2026 19:56:23 GMT  
+		Size: 13.2 KB (13238 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:8-jre` - linux; s390x
 
 ```console
-$ docker pull ibmjava@sha256:6a9ab08340afda39c13299ccd903748bca48b456e496d4ee77ab3c587955f87f
+$ docker pull ibmjava@sha256:5ab4631d6707c42c51459428e483636fc6490c13feceb2052dd5b80d0b45ead2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.2 MB (168227860 bytes)**  
+-	Total Size: **168.2 MB (168186271 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:419cc0d6a31eb2ab1d27e2faa4a22135b7457c5cdc3475e4252f1744a6996e3d`
+-	Image ID: `sha256:444b9d3be5c1839155573ac3ab7e3cc46c8b3efb5a0535dadbf24fd13851cfa7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -429,15 +429,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
 # Tue, 17 Nov 2026 09:18:36 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:20:49 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:20:49 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:20:49 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:21:31 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:21:31 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:06 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:06 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -446,43 +446,43 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
 		Size: 28.5 MB (28539018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d4f46bebcb3142d91165d9904d09861bdd09dba04ec5c5da3021a21af0957af`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 1.4 MB (1410425 bytes)  
+	-	`sha256:559c8da2113e3722766d9c54742e90cbb6bd0b70413994e2729dc762bb08c2e2`  
+		Last Modified: Mon, 14 Dec 2026 19:56:44 GMT  
+		Size: 1.4 MB (1394487 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b446bb69fcae234b1c1a105c2220753ca7aa7027faec8b956e76bd502a7485e8`  
-		Last Modified: Fri, 20 Nov 2026 03:22:01 GMT  
-		Size: 138.3 MB (138278417 bytes)  
+	-	`sha256:f2091d9a59f2c8338f83cbb4ffaaa8900f5448435a0fafe05bf45e5030fc07e1`  
+		Last Modified: Mon, 14 Dec 2026 19:56:48 GMT  
+		Size: 138.3 MB (138252766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-jre` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:79da2ec95b51e51211fad3ba6b548c238429c088caad3229c4ab1777fdedaf5c
+$ docker pull ibmjava@sha256:a1bdb0eef668ffe75c6c2895323da1ae4ef76c9b8cf45ffc87d5feca205377d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2171063 bytes)**  
+-	Total Size: **2.2 MB (2167809 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dd31b690285a22c2287b1ac0f052eb04d0b59f6cdc40f26c462604bec49fd53`
+-	Image ID: `sha256:2dce0bc255ea8b2683a948c2b58d72693e2066595edb9ea1d3891989423215bc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:08e4a8935555fd5c9c2c93d427799a880c07ac57c9d8daab7815f918ed211b77`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 2.2 MB (2157871 bytes)  
+	-	`sha256:bab2d06d417e9f2adce2968a57e00eba13a28cd79b18554af326d051ad4b0cfc`  
+		Last Modified: Mon, 14 Dec 2026 19:56:44 GMT  
+		Size: 2.2 MB (2154617 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c4c6fa433e92898b6eb44c0e4d914bcaf493c601f71289237e7971519c057c4e`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
+	-	`sha256:a8692bdb76ee5dd36d5b05bf9153d23bddaca0c41eaaa039cd16e4a24c52562a`  
+		Last Modified: Mon, 14 Dec 2026 19:56:43 GMT  
 		Size: 13.2 KB (13192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ibmjava:8-sdk`
 
 ```console
-$ docker pull ibmjava@sha256:5341df408109ceb36c4283c8ab16237678dcbade94439c3570dd80d6a521c33c
+$ docker pull ibmjava@sha256:35bc001c44d6a29a074e372e57e16f9e2c500ccb1ff52bc28b9ca015fd01a8e3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -497,13 +497,13 @@ $ docker pull ibmjava@sha256:5341df408109ceb36c4283c8ab16237678dcbade94439c3570d
 ### `ibmjava:8-sdk` - linux; amd64
 
 ```console
-$ docker pull ibmjava@sha256:26d49759c52afbe90e3afbaed42d74d9b97d44dd766afecc5a5c3de2b380953d
+$ docker pull ibmjava@sha256:d939d4b65d5e9b808dd128d74988744bb898c75c97aca0259d5964ea41614d0b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **205.7 MB (205725085 bytes)**  
+-	Total Size: **205.7 MB (205686332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:19fc9c7d4d3b7d7423f085dccf9d8322e9ef4061babda03bd4cd79d14514811f`
+-	Image ID: `sha256:4f7d544fd35e94baf2a593dde1c33b7ee1081b5719cd69dd5bf58e0b4eb84369`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -517,15 +517,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:22:48 GMT
+# Mon, 14 Dec 2026 19:55:07 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:22:48 GMT
+# Mon, 14 Dec 2026 19:55:07 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:22:48 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:23:42 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='7ddf47ef27fe053cdf1de74bd6777c52e8d5c2999362daabaed66b6204d74b4b';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='a0180d27a3ea65e768cc982c5face20d7a68cbeda30abac74b16a31b33744add';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='dcd950995ee2d046c743382eae742ff3e80d08a65fc3a267003290d732c84d9b';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:23:42 GMT
+# Mon, 14 Dec 2026 19:55:07 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fbd9e50f46e3dd51374fa55394ef6e46469a57a2700a73056ba134a3fe6a1348';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='76c3ec1437c5362e44f2ba33745fcb3309b2c18fbdf5b838a6db4d50f7124495';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='b123a5b81896cad28071beb422f3f7d467a9a403097db4525187c2020063b9ee';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:59 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -534,49 +534,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/loca
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b9a6502ac2e0260c92004941250d488dfa21b0cad772448a472bc40a2593461`  
-		Last Modified: Fri, 20 Nov 2026 03:23:56 GMT  
-		Size: 1.4 MB (1407524 bytes)  
+	-	`sha256:7b2e3a48c794932b188ee54a6eb2e5ab81cd08edcddeee1e1c33590cff62fec2`  
+		Last Modified: Mon, 14 Dec 2026 19:56:15 GMT  
+		Size: 1.4 MB (1388741 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:153007822adbfc5aaccb2debbdd68751dbd657f6c6553c2c5df8ebb8ed09b4bb`  
-		Last Modified: Fri, 20 Nov 2026 03:24:00 GMT  
-		Size: 174.2 MB (174247746 bytes)  
+	-	`sha256:52cc9548ec55e0ce8805bec6a8d8e805875aa162347c9af2c313a89a7a9e5ec6`  
+		Last Modified: Mon, 14 Dec 2026 19:56:20 GMT  
+		Size: 174.2 MB (174227776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-sdk` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:6245327a01fd8013b8e2969829c13f3a054e87ebc7ec3500fc9c4894479777ab
+$ docker pull ibmjava@sha256:59595a3f86775ea8daaab6cde35fb8858abd041f949366ee4741166c185aac1d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3080850 bytes)**  
+-	Total Size: **3.1 MB (3077596 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:43f6f9294f08ebf6f3fd520ec1560a86f347927b096997f7ef7dbe03c8d3e5f4`
+-	Image ID: `sha256:375c71b1e5fae06f51c3638c94e95cfc658923699253d4502907ac4a7398e41c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ede93a6c2f7bb00cda49da314911ca47bb53d0de6dde606b83463ffe8512a27a`  
-		Last Modified: Fri, 20 Nov 2026 03:23:56 GMT  
-		Size: 3.1 MB (3068252 bytes)  
+	-	`sha256:ecdee929309956fe651090705414c9d94050e20f27cc15be3424c6fd72ca58a7`  
+		Last Modified: Mon, 14 Dec 2026 19:56:15 GMT  
+		Size: 3.1 MB (3064998 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e9c82473f6eb2edbc227f1c87e1cc9d2b30f624c80270d1fa7c9bb698b935968`  
-		Last Modified: Fri, 20 Nov 2026 03:23:56 GMT  
+	-	`sha256:0d0d152a87eb1cd45d3887e0ef58887fc4f217dfc9c527ff5416c3165dcbc63a`  
+		Last Modified: Mon, 14 Dec 2026 19:56:15 GMT  
 		Size: 12.6 KB (12598 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:8-sdk` - linux; ppc64le
 
 ```console
-$ docker pull ibmjava@sha256:616f1dc4af127db53e06a69d9e2f2105947548259227d0e441caf37dfaeafd9a
+$ docker pull ibmjava@sha256:d0e0afff61a4bc98f409dd7f83905c52596d3e430de21c2a58e54b92586bad2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **211.6 MB (211566643 bytes)**  
+-	Total Size: **211.5 MB (211523033 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aece8c6a8c66a9d7eaf9506ba7761fa47798889fd70838c1c1077d8da09f3f49`
+-	Image ID: `sha256:083fd620c6d7d9f5d72aef1cd46c45170897b43f2be20be796fef180d0f960c0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -590,15 +590,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
 # Tue, 17 Nov 2026 09:20:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:58:04 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 05:00:42 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='7ddf47ef27fe053cdf1de74bd6777c52e8d5c2999362daabaed66b6204d74b4b';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='a0180d27a3ea65e768cc982c5face20d7a68cbeda30abac74b16a31b33744add';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='dcd950995ee2d046c743382eae742ff3e80d08a65fc3a267003290d732c84d9b';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 05:00:42 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:57 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fbd9e50f46e3dd51374fa55394ef6e46469a57a2700a73056ba134a3fe6a1348';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='76c3ec1437c5362e44f2ba33745fcb3309b2c18fbdf5b838a6db4d50f7124495';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='b123a5b81896cad28071beb422f3f7d467a9a403097db4525187c2020063b9ee';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:57 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -607,49 +607,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/loca
 		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
 		Size: 35.0 MB (35021662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52a5d6ea847aed2dbf4bd37029efb52dbaffaa908214b522a8f2e1c185778987`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 1.5 MB (1493708 bytes)  
+	-	`sha256:3b48a33baebe13e2819e3924b6f179bf6567a8cecac29e58653a740b392a4e16`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 1.5 MB (1475560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9fa24d0c381118205b5dbfd48627b100e149220c336d3ea71f6353ade57fd594`  
-		Last Modified: Fri, 20 Nov 2026 05:01:29 GMT  
-		Size: 175.1 MB (175051273 bytes)  
+	-	`sha256:2f5c7ec7b5128e5e51829205ded2142bf728cc3019facde165e6052fc53a3122`  
+		Last Modified: Mon, 14 Dec 2026 19:57:34 GMT  
+		Size: 175.0 MB (175025811 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-sdk` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:9fa548d11b625d50295efd0389f420996396ed4ee91c91d99452a0aa02548535
+$ docker pull ibmjava@sha256:bd9a361b71a3f0c80ab664ebc256fdb8c813a6429241fb62a9ac78443d629aa0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3066833 bytes)**  
+-	Total Size: **3.1 MB (3063579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf855af9edd718714489b13db8e215f2d45de7deeed28eceef277cdb037916f8`
+-	Image ID: `sha256:505133f0a1c5d516d9bfc182d9c4fcc50bc40e84c3cee8b2d7f4c2bb7340721c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:15860c4f904d4e5bfc4a03b925743f5b341f5097856439fcf13b374c0cecaae2`  
-		Last Modified: Fri, 20 Nov 2026 05:01:22 GMT  
-		Size: 3.1 MB (3054201 bytes)  
+	-	`sha256:754ada6539bcac92fe6a30cb6248f6249426693990a4e60feafe83db504113f6`  
+		Last Modified: Mon, 14 Dec 2026 19:57:30 GMT  
+		Size: 3.1 MB (3050947 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d45d2dfb886920917093749d2cfe58e2a83b79ac6066ca6fa72618cc26b6aa3`  
-		Last Modified: Fri, 20 Nov 2026 05:01:21 GMT  
+	-	`sha256:82eb72d124cc53bcbd42aa18205c7ac07a0b6ffc31c8c1d0ad70727625967b77`  
+		Last Modified: Mon, 14 Dec 2026 19:57:29 GMT  
 		Size: 12.6 KB (12632 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:8-sdk` - linux; s390x
 
 ```console
-$ docker pull ibmjava@sha256:6b1a487950482eacea949254a851b7463c0ca7573e4750720991a6c6dea193dc
+$ docker pull ibmjava@sha256:39447fb67f3b494ff7a96fa05d6597f4549b50bd1df113b07bcd243c0a1358ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **198.8 MB (198779173 bytes)**  
+-	Total Size: **198.7 MB (198735503 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a91362cd9f8680af0fc97a618b7c3eac669e2f6704a184e9186b43da5affe3d`
+-	Image ID: `sha256:b2c88eecd2df3ecd8e7732a0157b572b481ba9cf130fd5003379d09ec2ea3de5`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -663,15 +663,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
 # Tue, 17 Nov 2026 09:18:36 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:21:30 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:21:30 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:21:30 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:22:43 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='7ddf47ef27fe053cdf1de74bd6777c52e8d5c2999362daabaed66b6204d74b4b';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='a0180d27a3ea65e768cc982c5face20d7a68cbeda30abac74b16a31b33744add';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='dcd950995ee2d046c743382eae742ff3e80d08a65fc3a267003290d732c84d9b';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:22:43 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:33 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fbd9e50f46e3dd51374fa55394ef6e46469a57a2700a73056ba134a3fe6a1348';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='76c3ec1437c5362e44f2ba33745fcb3309b2c18fbdf5b838a6db4d50f7124495';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='b123a5b81896cad28071beb422f3f7d467a9a403097db4525187c2020063b9ee';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:33 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -680,43 +680,43 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/loca
 		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
 		Size: 28.5 MB (28539018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a5afb9a53ffbb2b161b75df1a9232c049854075a90e16e65671be6893224f0`  
-		Last Modified: Fri, 20 Nov 2026 03:22:28 GMT  
-		Size: 1.4 MB (1410498 bytes)  
+	-	`sha256:24dc60da0c1bd51eb96d2071803451a4c903eb21552a04dda5e58da313cf1dfe`  
+		Last Modified: Mon, 14 Dec 2026 19:56:32 GMT  
+		Size: 1.4 MB (1394446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ac1748395b5d979a17729eb7de1d1dd09c3437c1f66363a40500574bbfd57cc`  
-		Last Modified: Fri, 20 Nov 2026 03:23:11 GMT  
-		Size: 168.8 MB (168829657 bytes)  
+	-	`sha256:698e08a6c0e094344692ebc794894563df3ed565a69c2cd4a39ec9e2b683f1c2`  
+		Last Modified: Mon, 14 Dec 2026 19:57:35 GMT  
+		Size: 168.8 MB (168802039 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-sdk` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:66d102decdfc0edd4a9fac4fda485a740b830e5590052677a249c232a26bb012
+$ docker pull ibmjava@sha256:5c89d3032875f409461cbc9d094413462c69a3450fdf70da33c7419a23def146
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.8 MB (2754150 bytes)**  
+-	Total Size: **2.8 MB (2750898 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a0c97bb3d47774631af4c37cc988e88d5c1b9779ad5f499c76332852e585423b`
+-	Image ID: `sha256:cdd31708ca8993c99a34faf364e723bcdec370a4f48a66353ab08ca40d4a9180`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f6b6a52d07e90ed891abb7399b99a4275fc3dcfa6fc015126a9ad8e08a8c2905`  
-		Last Modified: Fri, 20 Nov 2026 03:23:08 GMT  
-		Size: 2.7 MB (2741554 bytes)  
+	-	`sha256:7e3a08fdab443e5dbf580b56a3bda93c829a43719e3e168c9cfe377f1baf7240`  
+		Last Modified: Mon, 14 Dec 2026 19:57:16 GMT  
+		Size: 2.7 MB (2738300 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f7d43be411a69da3fb32d4c6731c8f91f1d1b91a35f1bec2eb84973455c16b34`  
-		Last Modified: Fri, 20 Nov 2026 03:23:08 GMT  
-		Size: 12.6 KB (12596 bytes)  
+	-	`sha256:7f38b47dd250bdc5c4bee5e22f90819a9315c3518a1ca7f5191438163564bb40`  
+		Last Modified: Mon, 14 Dec 2026 19:57:15 GMT  
+		Size: 12.6 KB (12598 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ibmjava:8-sfj`
 
 ```console
-$ docker pull ibmjava@sha256:a01c974b8e96976a3a66b723127ef6234b2e5dcc74e14b8b69d77328fd90f164
+$ docker pull ibmjava@sha256:dcbeb4f96b5255a8560b675fb1b80dbd40b6df9c4b23ea173b2677dd0cca9a64
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -731,13 +731,13 @@ $ docker pull ibmjava@sha256:a01c974b8e96976a3a66b723127ef6234b2e5dcc74e14b8b69d
 ### `ibmjava:8-sfj` - linux; amd64
 
 ```console
-$ docker pull ibmjava@sha256:df769d16d40eaa8bde10f99a577264147a469812575b57dc54274426dc16bfe0
+$ docker pull ibmjava@sha256:c54ec9ffccf32c0b676239c27a652127f654b0535dc0d35506e7d5f636a1f884
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **103.0 MB (103046145 bytes)**  
+-	Total Size: **103.0 MB (102998597 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4b2745fd8e1e55d28e1698a7e24e78df4241275adba8245cd701b45659f7cd1c`
+-	Image ID: `sha256:3686f0e16c1c16a94d9ef5372b8927a4ba94b1a839bba82cf270ca7be0d5c4be`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -751,15 +751,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:22:35 GMT
+# Mon, 14 Dec 2026 19:55:04 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:22:35 GMT
+# Mon, 14 Dec 2026 19:55:04 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:22:35 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:23:03 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='971af27360c3646fa27513c7859e6e8876426f93ae0cab72dd7081e3b4145d2b';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e1eb53cd2883942123e5dd74f3364059ec81f1e93d01969b0661ec7094787914';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='acd0a33e5c06df4a4f6f9dce7eed9e7a023f0c940618acd31c02b1ead22fe566';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:23:03 GMT
+# Mon, 14 Dec 2026 19:55:04 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:25 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='1f8768840eb992a1de5644a5033f97426947c6d76f56c1887d3445f3fad632a4';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='f208ce0dde657eb47ec1c5c315d1287822f09e7d1726c9b9b76202e22014fbd9';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='211c5ae1dda85c4d7a765af66f2813c2f59fdfdf43aab2a101c5732d8c066b15';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:25 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -768,49 +768,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6f68f4b7bf1d2209be0c28dfaf8fc7464006bcd468aa325de5cdef6c423ce4f`  
-		Last Modified: Fri, 20 Nov 2026 03:23:13 GMT  
-		Size: 1.4 MB (1407564 bytes)  
+	-	`sha256:a6b7c7a11dbc19a35d01741153123de9474ff4708612a1a668cf9af17739566a`  
+		Last Modified: Mon, 14 Dec 2026 19:55:35 GMT  
+		Size: 1.4 MB (1388757 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01233767f01e22db97d191faf33004e0705fbac5a2582022867a1be88b9a65`  
-		Last Modified: Fri, 20 Nov 2026 03:23:15 GMT  
-		Size: 71.6 MB (71568766 bytes)  
+	-	`sha256:8bfb3698395a6628677945abfef0b3f9291aab923f2ffeeba90274aed4157836`  
+		Last Modified: Mon, 14 Dec 2026 19:55:37 GMT  
+		Size: 71.5 MB (71540025 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-sfj` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:89632e3012972a4983befc3f1feaf3a50f58a8f9c82abef65d3cd1075a4ac55b
+$ docker pull ibmjava@sha256:7cf851bad2da69ad71b8fac0f8352fe0aadf9c3c71dfb89e5c92d3733a3e6496
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2152958 bytes)**  
+-	Total Size: **2.1 MB (2149704 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ac3ec6e2854489272c6ce43451164bf0efa3277b2d18cbff1e262277bd9b748`
+-	Image ID: `sha256:fc4eb17d4a3e4dff42efe63ee80029c8615591a809be823f5684aafdb4554d92`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48a71e317763ad7d07422a8e09bbb5a5b966482f27937f6f09a56108ffdbb52d`  
-		Last Modified: Fri, 20 Nov 2026 03:23:13 GMT  
-		Size: 2.1 MB (2140357 bytes)  
+	-	`sha256:cf4813b574cf010d5c080a27f199f2421fe87bcb82f6fce1104c0f8adcd4a583`  
+		Last Modified: Mon, 14 Dec 2026 19:55:35 GMT  
+		Size: 2.1 MB (2137103 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:152e7d2d4aff4bc5763b7204e3ee9dc1ef61f2b9e26b977bc444ddf9cb42f1a2`  
-		Last Modified: Fri, 20 Nov 2026 03:23:13 GMT  
+	-	`sha256:eb761ab7058fe7b76f943fcc274290dc614fc5dba7cdb83476bdbb6f782d43e0`  
+		Last Modified: Mon, 14 Dec 2026 19:55:35 GMT  
 		Size: 12.6 KB (12601 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:8-sfj` - linux; ppc64le
 
 ```console
-$ docker pull ibmjava@sha256:de7beed12d6547ca0cef2c017f53a44b3cb5c0983716e327d2a4a18165aa7100
+$ docker pull ibmjava@sha256:2464c108bc975e4ba19e20114bfdb252ab0d75032a3183f6701765e5ff254993
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **110.4 MB (110386114 bytes)**  
+-	Total Size: **108.8 MB (108811788 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dd8e83de50dd19951c4e80c322fa753ba06050bb70f0b0ebe71ee95739dd2d8`
+-	Image ID: `sha256:5df98145a0910487eb20db1b614356ce87f6d78545e9a04ddb53999ecb3e4b1f`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -824,15 +824,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
 # Tue, 17 Nov 2026 09:20:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:58:04 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 04:59:06 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='971af27360c3646fa27513c7859e6e8876426f93ae0cab72dd7081e3b4145d2b';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e1eb53cd2883942123e5dd74f3364059ec81f1e93d01969b0661ec7094787914';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='acd0a33e5c06df4a4f6f9dce7eed9e7a023f0c940618acd31c02b1ead22fe566';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 04:59:06 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='1f8768840eb992a1de5644a5033f97426947c6d76f56c1887d3445f3fad632a4';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='f208ce0dde657eb47ec1c5c315d1287822f09e7d1726c9b9b76202e22014fbd9';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='211c5ae1dda85c4d7a765af66f2813c2f59fdfdf43aab2a101c5732d8c066b15';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:34 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -841,49 +841,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
 		Size: 35.0 MB (35021662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52a5d6ea847aed2dbf4bd37029efb52dbaffaa908214b522a8f2e1c185778987`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 1.5 MB (1493708 bytes)  
+	-	`sha256:3b48a33baebe13e2819e3924b6f179bf6567a8cecac29e58653a740b392a4e16`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 1.5 MB (1475560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2bcbd2d5d49ac2b6a21365d32cc177518907aba7404ac3a314cfeb66c0d46fb6`  
-		Last Modified: Fri, 20 Nov 2026 04:59:29 GMT  
-		Size: 73.9 MB (73870744 bytes)  
+	-	`sha256:b1f7de29c9791fd4a33fbbafd3fe4b90723e8fc9854bda679d2ef32070548d1a`  
+		Last Modified: Mon, 14 Dec 2026 19:55:56 GMT  
+		Size: 72.3 MB (72314566 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-sfj` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:5685ac8f8d4f94be64e8608f09fe194d4982531ef562a09ee16b8de5514c9014
+$ docker pull ibmjava@sha256:4733d1e5c5075bad5e75abbd85a2b551a55e4a261fbc3fbb58fb17a87ba76da8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2157492 bytes)**  
+-	Total Size: **2.2 MB (2154239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a0d070b864698fad8b55d0373dd6fcab14aa46d9ed821225668f398d9d831f55`
+-	Image ID: `sha256:44a1519f0d14308061991809ec942e30cb007b0820bb08f48c30ce0d7454c6b0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca5f858ebddc2fb7e90e0750e676b4d824bf35b4c8a42c0b187918a382cf47e2`  
-		Last Modified: Fri, 20 Nov 2026 04:59:27 GMT  
-		Size: 2.1 MB (2144858 bytes)  
+	-	`sha256:f12444a7382cc28ca08f07565aaa1f4a6e327d705f570653e4bedc3f83f614f1`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 2.1 MB (2141604 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f360406998bfb426b9362c937a78a35397c37745db800e413cd6ee4b018adfab`  
-		Last Modified: Fri, 20 Nov 2026 04:59:27 GMT  
-		Size: 12.6 KB (12634 bytes)  
+	-	`sha256:fd64e46634dccb78f405f286a0fd81c9d875377179322f44215f7fcbde2618bf`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 12.6 KB (12635 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:8-sfj` - linux; s390x
 
 ```console
-$ docker pull ibmjava@sha256:315b46a1a2a94ae8ddccc7dbc479bd8f9cbdabdc515f3f0826332ff1c8f4db62
+$ docker pull ibmjava@sha256:a8ff6f1ca2edc294d1ae849b8df37e909838c60567177f4cd19376bc13d142b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **105.0 MB (105035910 bytes)**  
+-	Total Size: **105.0 MB (104988833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e1a2fd63f397dad0c1559af4970418ced5585e6cfe98b659d98498ca8107700f`
+-	Image ID: `sha256:c747f5f1008a2a0461ca8353b6f1cd9f1918b1891d97f5f465654de2273c3a8c`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -897,15 +897,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
 # Tue, 17 Nov 2026 09:18:36 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:21:30 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:21:30 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:21:30 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:22:11 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='971af27360c3646fa27513c7859e6e8876426f93ae0cab72dd7081e3b4145d2b';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e1eb53cd2883942123e5dd74f3364059ec81f1e93d01969b0661ec7094787914';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='acd0a33e5c06df4a4f6f9dce7eed9e7a023f0c940618acd31c02b1ead22fe566';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:22:11 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:02 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='1f8768840eb992a1de5644a5033f97426947c6d76f56c1887d3445f3fad632a4';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='f208ce0dde657eb47ec1c5c315d1287822f09e7d1726c9b9b76202e22014fbd9';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='211c5ae1dda85c4d7a765af66f2813c2f59fdfdf43aab2a101c5732d8c066b15';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:02 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -914,43 +914,43 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
 		Size: 28.5 MB (28539018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a5afb9a53ffbb2b161b75df1a9232c049854075a90e16e65671be6893224f0`  
-		Last Modified: Fri, 20 Nov 2026 03:22:28 GMT  
-		Size: 1.4 MB (1410498 bytes)  
+	-	`sha256:24dc60da0c1bd51eb96d2071803451a4c903eb21552a04dda5e58da313cf1dfe`  
+		Last Modified: Mon, 14 Dec 2026 19:56:32 GMT  
+		Size: 1.4 MB (1394446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cc949da72a71a652d0f12b43801dbb01c901b04821a2cbf9b7aa54e2dad7a27`  
-		Last Modified: Fri, 20 Nov 2026 03:22:30 GMT  
-		Size: 75.1 MB (75086394 bytes)  
+	-	`sha256:bb2419e7362e0bd047e57dc0bd2cc9bdaf2295f213d1e45e6466758e2e8c2caf`  
+		Last Modified: Mon, 14 Dec 2026 19:56:35 GMT  
+		Size: 75.1 MB (75055369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:8-sfj` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:b0048df210ee5011647c0a0eefee6d581cda871b8e7f9f5df5a6eec007332b3e
+$ docker pull ibmjava@sha256:b844d4e22251e10bb8163da8a1958a24b64c1237fa0fa8bad41b9ac2c2d78c41
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2156579 bytes)**  
+-	Total Size: **2.2 MB (2153326 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6d54ea61e37d13bbacbb3fcf13754a27da639235058bc8361b11bbcd58603507`
+-	Image ID: `sha256:1c0a2f4e0ec1e9d22c88fa41ed95a4057f23aee396f96fdf71b49f54096434dc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0da8dd72c2da0670ce423705e490e0731496cfd66cbf205beecd877f9dd393c2`  
-		Last Modified: Fri, 20 Nov 2026 03:22:28 GMT  
-		Size: 2.1 MB (2143979 bytes)  
+	-	`sha256:e5bf99bce63405aa968decf08bbc6aba3f04287a4f5f4198b8ea4a49a5bbc820`  
+		Last Modified: Mon, 14 Dec 2026 19:56:33 GMT  
+		Size: 2.1 MB (2140725 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5e0a5b2218d3fe4f95e582cd66b0a7c928c33ad6a878957d7dc67cea828090bf`  
-		Last Modified: Fri, 20 Nov 2026 03:22:28 GMT  
-		Size: 12.6 KB (12600 bytes)  
+	-	`sha256:391759794d1353746007496b982ed2a2c1bf8499c90a24eaa6d4fb90afe68362`  
+		Last Modified: Mon, 14 Dec 2026 19:56:32 GMT  
+		Size: 12.6 KB (12601 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ibmjava:jre`
 
 ```console
-$ docker pull ibmjava@sha256:3ee3d404bef5bcd9754bed09d98ca8ad5b811fec6a517212c7d4aed027dcad84
+$ docker pull ibmjava@sha256:23b83e2c65fe081caacb1cd7322b0a6e3e65804013f85c28583fd49cf97f98fd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -965,13 +965,13 @@ $ docker pull ibmjava@sha256:3ee3d404bef5bcd9754bed09d98ca8ad5b811fec6a517212c7d
 ### `ibmjava:jre` - linux; amd64
 
 ```console
-$ docker pull ibmjava@sha256:7d5ef7f3b57eb6444b70e35afd73b4ea2fb84e83378ce54470c15bd0ec88a01e
+$ docker pull ibmjava@sha256:571a10c7fa7903e833562ea4fc27064151495a51b838f0ab803c36a00f75b4cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.4 MB (168444248 bytes)**  
+-	Total Size: **168.4 MB (168402767 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9c9e41a9f73b52ab36d049c7632da2305128103dee71e89d1d08ca985a6e7f5`
+-	Image ID: `sha256:b24c0f5f55cdbc66698e0b28a4ca0ce2c569fbbfb614d9f91cc62120f65db7a9`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -985,15 +985,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:22:34 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:22:34 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:22:34 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:23:20 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:23:20 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:56 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:56 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1002,49 +1002,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf405ae1942b7b86241724c571cfee3c9a71d0ac1e4a342d5e28b1e15f9aaa45`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
-		Size: 1.4 MB (1407565 bytes)  
+	-	`sha256:342d5ff1fa5e3f6540d09d0bb45db4dd2975b9d04c83325f416b90f916409293`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
+		Size: 1.4 MB (1388796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b7e6cb78cc44e8001fdd5381be7ab9034c452104c6c2867f36011477a056ec49`  
-		Last Modified: Fri, 20 Nov 2026 03:23:36 GMT  
-		Size: 137.0 MB (136966868 bytes)  
+	-	`sha256:59d9081f93fd388eebb8bfe9ae63c2309128bbbb233f7e94fd5f350a59637c62`  
+		Last Modified: Mon, 14 Dec 2026 19:56:12 GMT  
+		Size: 136.9 MB (136944156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:jre` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:51e2e31e142c9aa538ce96e5f57b14477595e716738c86c33ec7c5756a4827c9
+$ docker pull ibmjava@sha256:2829cc9147634be31e7138d6deb336555a358681f7dcb771b4032c9616cb2314
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2171116 bytes)**  
+-	Total Size: **2.2 MB (2167862 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f6b35eb4a6c816ea171a417a4c0d8fd91101740bbdcf734c699836edb18fda9d`
+-	Image ID: `sha256:ee361dbdce4da782fb5eee62049fd657977575929cdd9bd5534b7338dd922cac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:73780d5f3c30fa3ec3afbc733d0597bd2778eea8124e6d49100d0a02affe5b9a`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
-		Size: 2.2 MB (2157924 bytes)  
+	-	`sha256:589473bb257c560a0fbc178b607a457c6adf580ade124b111befdd0b88d1b6b7`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
+		Size: 2.2 MB (2154670 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:36b475dc7bd99e858a3abcf384023f104093b2518de98c0d191f503d52a21e1e`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
+	-	`sha256:72c733b6488f2f70b277dc31bf9d6663f782e056b3dbeec6ac0f1f0df1752922`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
 		Size: 13.2 KB (13192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:jre` - linux; ppc64le
 
 ```console
-$ docker pull ibmjava@sha256:6c43318e9413a0eea0b921d2843796c00c319eb6127f1929ada40a52b5d96f0e
+$ docker pull ibmjava@sha256:d2d0aca5973c4d2747d077de67c402b6d5f644f16063eb83666182f2a02cbb97
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **174.1 MB (174069745 bytes)**  
+-	Total Size: **174.0 MB (174026983 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2845bf1a7716c1e34bc430b36868b2a6bfa78dd30e3ed51c9d3ff9c4ccdf82e0`
+-	Image ID: `sha256:f601de38db82311ed7ff8263ba4f4e3042abf754b0e07bfdc302da5aec3a7535`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1058,15 +1058,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
 # Tue, 17 Nov 2026 09:20:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:58:04 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 04:58:49 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 04:58:49 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:55 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:55 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1075,49 +1075,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
 		Size: 35.0 MB (35021662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52a5d6ea847aed2dbf4bd37029efb52dbaffaa908214b522a8f2e1c185778987`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 1.5 MB (1493708 bytes)  
+	-	`sha256:3b48a33baebe13e2819e3924b6f179bf6567a8cecac29e58653a740b392a4e16`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 1.5 MB (1475560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a13b5dbdfccae28a91fd593cedb3aad0e04bcb136596c15ed6b42ded664a8e23`  
-		Last Modified: Fri, 20 Nov 2026 04:59:24 GMT  
-		Size: 137.6 MB (137554375 bytes)  
+	-	`sha256:731223746c31bda90b93f4522e8f1ae25f2ed04dd221d2a2ab991f40a6827766`  
+		Last Modified: Mon, 14 Dec 2026 19:56:27 GMT  
+		Size: 137.5 MB (137529761 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:jre` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:40b441fe7622d933efa20d38af199385c6cfe6a1e69c6c24e4e255028694c1f8
+$ docker pull ibmjava@sha256:00fa6455b370647c32d34c1c73547b2cd716db14e5be3b83007989960503c491
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2174451 bytes)**  
+-	Total Size: **2.2 MB (2171198 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d1a081f30b624dbb0b2df32a08f9b31d6b629cbbe535ded9a13e5d1cf20b2051`
+-	Image ID: `sha256:efa9841c8be5da057636225610fef15e0e58d2ce611e7b84aa29f5266a426029`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df11fffaee8ef31a8b32b1625619887632dbee18addc796877d3defab5b6d01b`  
-		Last Modified: Fri, 20 Nov 2026 04:59:21 GMT  
-		Size: 2.2 MB (2161214 bytes)  
+	-	`sha256:a21c87bfcb7275d5a15859ff69ce905e342c5bf93148320d3bc9ed0e8f935760`  
+		Last Modified: Mon, 14 Dec 2026 19:56:23 GMT  
+		Size: 2.2 MB (2157960 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:095a369d06c2af70258adb5ca1017af50108c818388ff9450f18d961c880b0c2`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 13.2 KB (13237 bytes)  
+	-	`sha256:b36c9f87bec5b1c0b15e52be042f5e108b69f04755b55cbcbf49de9f41552b42`  
+		Last Modified: Mon, 14 Dec 2026 19:56:23 GMT  
+		Size: 13.2 KB (13238 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:jre` - linux; s390x
 
 ```console
-$ docker pull ibmjava@sha256:6a9ab08340afda39c13299ccd903748bca48b456e496d4ee77ab3c587955f87f
+$ docker pull ibmjava@sha256:5ab4631d6707c42c51459428e483636fc6490c13feceb2052dd5b80d0b45ead2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.2 MB (168227860 bytes)**  
+-	Total Size: **168.2 MB (168186271 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:419cc0d6a31eb2ab1d27e2faa4a22135b7457c5cdc3475e4252f1744a6996e3d`
+-	Image ID: `sha256:444b9d3be5c1839155573ac3ab7e3cc46c8b3efb5a0535dadbf24fd13851cfa7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1131,15 +1131,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
 # Tue, 17 Nov 2026 09:18:36 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:20:49 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:20:49 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:20:49 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:21:31 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:21:31 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:06 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:06 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1148,43 +1148,43 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
 		Size: 28.5 MB (28539018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d4f46bebcb3142d91165d9904d09861bdd09dba04ec5c5da3021a21af0957af`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 1.4 MB (1410425 bytes)  
+	-	`sha256:559c8da2113e3722766d9c54742e90cbb6bd0b70413994e2729dc762bb08c2e2`  
+		Last Modified: Mon, 14 Dec 2026 19:56:44 GMT  
+		Size: 1.4 MB (1394487 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b446bb69fcae234b1c1a105c2220753ca7aa7027faec8b956e76bd502a7485e8`  
-		Last Modified: Fri, 20 Nov 2026 03:22:01 GMT  
-		Size: 138.3 MB (138278417 bytes)  
+	-	`sha256:f2091d9a59f2c8338f83cbb4ffaaa8900f5448435a0fafe05bf45e5030fc07e1`  
+		Last Modified: Mon, 14 Dec 2026 19:56:48 GMT  
+		Size: 138.3 MB (138252766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:jre` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:79da2ec95b51e51211fad3ba6b548c238429c088caad3229c4ab1777fdedaf5c
+$ docker pull ibmjava@sha256:a1bdb0eef668ffe75c6c2895323da1ae4ef76c9b8cf45ffc87d5feca205377d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2171063 bytes)**  
+-	Total Size: **2.2 MB (2167809 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dd31b690285a22c2287b1ac0f052eb04d0b59f6cdc40f26c462604bec49fd53`
+-	Image ID: `sha256:2dce0bc255ea8b2683a948c2b58d72693e2066595edb9ea1d3891989423215bc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:08e4a8935555fd5c9c2c93d427799a880c07ac57c9d8daab7815f918ed211b77`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 2.2 MB (2157871 bytes)  
+	-	`sha256:bab2d06d417e9f2adce2968a57e00eba13a28cd79b18554af326d051ad4b0cfc`  
+		Last Modified: Mon, 14 Dec 2026 19:56:44 GMT  
+		Size: 2.2 MB (2154617 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c4c6fa433e92898b6eb44c0e4d914bcaf493c601f71289237e7971519c057c4e`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
+	-	`sha256:a8692bdb76ee5dd36d5b05bf9153d23bddaca0c41eaaa039cd16e4a24c52562a`  
+		Last Modified: Mon, 14 Dec 2026 19:56:43 GMT  
 		Size: 13.2 KB (13192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ibmjava:latest`
 
 ```console
-$ docker pull ibmjava@sha256:3ee3d404bef5bcd9754bed09d98ca8ad5b811fec6a517212c7d4aed027dcad84
+$ docker pull ibmjava@sha256:23b83e2c65fe081caacb1cd7322b0a6e3e65804013f85c28583fd49cf97f98fd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1199,13 +1199,13 @@ $ docker pull ibmjava@sha256:3ee3d404bef5bcd9754bed09d98ca8ad5b811fec6a517212c7d
 ### `ibmjava:latest` - linux; amd64
 
 ```console
-$ docker pull ibmjava@sha256:7d5ef7f3b57eb6444b70e35afd73b4ea2fb84e83378ce54470c15bd0ec88a01e
+$ docker pull ibmjava@sha256:571a10c7fa7903e833562ea4fc27064151495a51b838f0ab803c36a00f75b4cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.4 MB (168444248 bytes)**  
+-	Total Size: **168.4 MB (168402767 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9c9e41a9f73b52ab36d049c7632da2305128103dee71e89d1d08ca985a6e7f5`
+-	Image ID: `sha256:b24c0f5f55cdbc66698e0b28a4ca0ce2c569fbbfb614d9f91cc62120f65db7a9`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1219,15 +1219,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:22:34 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:22:34 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:22:34 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:23:20 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:23:20 GMT
+# Mon, 14 Dec 2026 19:55:03 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:56 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:56 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1236,49 +1236,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf405ae1942b7b86241724c571cfee3c9a71d0ac1e4a342d5e28b1e15f9aaa45`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
-		Size: 1.4 MB (1407565 bytes)  
+	-	`sha256:342d5ff1fa5e3f6540d09d0bb45db4dd2975b9d04c83325f416b90f916409293`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
+		Size: 1.4 MB (1388796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b7e6cb78cc44e8001fdd5381be7ab9034c452104c6c2867f36011477a056ec49`  
-		Last Modified: Fri, 20 Nov 2026 03:23:36 GMT  
-		Size: 137.0 MB (136966868 bytes)  
+	-	`sha256:59d9081f93fd388eebb8bfe9ae63c2309128bbbb233f7e94fd5f350a59637c62`  
+		Last Modified: Mon, 14 Dec 2026 19:56:12 GMT  
+		Size: 136.9 MB (136944156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:latest` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:51e2e31e142c9aa538ce96e5f57b14477595e716738c86c33ec7c5756a4827c9
+$ docker pull ibmjava@sha256:2829cc9147634be31e7138d6deb336555a358681f7dcb771b4032c9616cb2314
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2171116 bytes)**  
+-	Total Size: **2.2 MB (2167862 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f6b35eb4a6c816ea171a417a4c0d8fd91101740bbdcf734c699836edb18fda9d`
+-	Image ID: `sha256:ee361dbdce4da782fb5eee62049fd657977575929cdd9bd5534b7338dd922cac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:73780d5f3c30fa3ec3afbc733d0597bd2778eea8124e6d49100d0a02affe5b9a`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
-		Size: 2.2 MB (2157924 bytes)  
+	-	`sha256:589473bb257c560a0fbc178b607a457c6adf580ade124b111befdd0b88d1b6b7`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
+		Size: 2.2 MB (2154670 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:36b475dc7bd99e858a3abcf384023f104093b2518de98c0d191f503d52a21e1e`  
-		Last Modified: Fri, 20 Nov 2026 03:23:33 GMT  
+	-	`sha256:72c733b6488f2f70b277dc31bf9d6663f782e056b3dbeec6ac0f1f0df1752922`  
+		Last Modified: Mon, 14 Dec 2026 19:56:09 GMT  
 		Size: 13.2 KB (13192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:latest` - linux; ppc64le
 
 ```console
-$ docker pull ibmjava@sha256:6c43318e9413a0eea0b921d2843796c00c319eb6127f1929ada40a52b5d96f0e
+$ docker pull ibmjava@sha256:d2d0aca5973c4d2747d077de67c402b6d5f644f16063eb83666182f2a02cbb97
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **174.1 MB (174069745 bytes)**  
+-	Total Size: **174.0 MB (174026983 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2845bf1a7716c1e34bc430b36868b2a6bfa78dd30e3ed51c9d3ff9c4ccdf82e0`
+-	Image ID: `sha256:f601de38db82311ed7ff8263ba4f4e3042abf754b0e07bfdc302da5aec3a7535`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1292,15 +1292,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
 # Tue, 17 Nov 2026 09:20:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:58:04 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 04:58:49 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 04:58:49 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:55 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:55 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1309,49 +1309,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
 		Size: 35.0 MB (35021662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52a5d6ea847aed2dbf4bd37029efb52dbaffaa908214b522a8f2e1c185778987`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 1.5 MB (1493708 bytes)  
+	-	`sha256:3b48a33baebe13e2819e3924b6f179bf6567a8cecac29e58653a740b392a4e16`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 1.5 MB (1475560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a13b5dbdfccae28a91fd593cedb3aad0e04bcb136596c15ed6b42ded664a8e23`  
-		Last Modified: Fri, 20 Nov 2026 04:59:24 GMT  
-		Size: 137.6 MB (137554375 bytes)  
+	-	`sha256:731223746c31bda90b93f4522e8f1ae25f2ed04dd221d2a2ab991f40a6827766`  
+		Last Modified: Mon, 14 Dec 2026 19:56:27 GMT  
+		Size: 137.5 MB (137529761 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:latest` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:40b441fe7622d933efa20d38af199385c6cfe6a1e69c6c24e4e255028694c1f8
+$ docker pull ibmjava@sha256:00fa6455b370647c32d34c1c73547b2cd716db14e5be3b83007989960503c491
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2174451 bytes)**  
+-	Total Size: **2.2 MB (2171198 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d1a081f30b624dbb0b2df32a08f9b31d6b629cbbe535ded9a13e5d1cf20b2051`
+-	Image ID: `sha256:efa9841c8be5da057636225610fef15e0e58d2ce611e7b84aa29f5266a426029`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df11fffaee8ef31a8b32b1625619887632dbee18addc796877d3defab5b6d01b`  
-		Last Modified: Fri, 20 Nov 2026 04:59:21 GMT  
-		Size: 2.2 MB (2161214 bytes)  
+	-	`sha256:a21c87bfcb7275d5a15859ff69ce905e342c5bf93148320d3bc9ed0e8f935760`  
+		Last Modified: Mon, 14 Dec 2026 19:56:23 GMT  
+		Size: 2.2 MB (2157960 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:095a369d06c2af70258adb5ca1017af50108c818388ff9450f18d961c880b0c2`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 13.2 KB (13237 bytes)  
+	-	`sha256:b36c9f87bec5b1c0b15e52be042f5e108b69f04755b55cbcbf49de9f41552b42`  
+		Last Modified: Mon, 14 Dec 2026 19:56:23 GMT  
+		Size: 13.2 KB (13238 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:latest` - linux; s390x
 
 ```console
-$ docker pull ibmjava@sha256:6a9ab08340afda39c13299ccd903748bca48b456e496d4ee77ab3c587955f87f
+$ docker pull ibmjava@sha256:5ab4631d6707c42c51459428e483636fc6490c13feceb2052dd5b80d0b45ead2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.2 MB (168227860 bytes)**  
+-	Total Size: **168.2 MB (168186271 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:419cc0d6a31eb2ab1d27e2faa4a22135b7457c5cdc3475e4252f1744a6996e3d`
+-	Image ID: `sha256:444b9d3be5c1839155573ac3ab7e3cc46c8b3efb5a0535dadbf24fd13851cfa7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1365,15 +1365,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
 # Tue, 17 Nov 2026 09:18:36 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:20:49 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:20:49 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:20:49 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:21:31 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fcdaa101b8609c520b49e481f4e370db3e6877dab9e78c8e9319da683f30b226';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e304f428c8a1aa9a5172dca1b1ece9e1a5d42f4809bfb6a45578003c0ed936f5';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='34824a6481cc2fa5c9bd7fae467026f89f802e37e67750993485008d6b7afdec';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:21:31 GMT
+# Mon, 14 Dec 2026 19:55:25 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:06 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='56d2942dc8d525ffb5ecf41a2e0994ea025b8b1c9ca200f636e19821b4d80368';          YML_FILE='8.0/jre/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='b3cbd250bbd5c5224bec54cf1e2d7b480456039a434b17aa1ba057a21802f9d6';          YML_FILE='8.0/jre/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='bc7441950030c7d4fc1045a6cc464a179e365990f8b8b293b7a0b936497563bc';          YML_FILE='8.0/jre/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:06 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1382,43 +1382,43 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
 		Size: 28.5 MB (28539018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d4f46bebcb3142d91165d9904d09861bdd09dba04ec5c5da3021a21af0957af`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 1.4 MB (1410425 bytes)  
+	-	`sha256:559c8da2113e3722766d9c54742e90cbb6bd0b70413994e2729dc762bb08c2e2`  
+		Last Modified: Mon, 14 Dec 2026 19:56:44 GMT  
+		Size: 1.4 MB (1394487 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b446bb69fcae234b1c1a105c2220753ca7aa7027faec8b956e76bd502a7485e8`  
-		Last Modified: Fri, 20 Nov 2026 03:22:01 GMT  
-		Size: 138.3 MB (138278417 bytes)  
+	-	`sha256:f2091d9a59f2c8338f83cbb4ffaaa8900f5448435a0fafe05bf45e5030fc07e1`  
+		Last Modified: Mon, 14 Dec 2026 19:56:48 GMT  
+		Size: 138.3 MB (138252766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:latest` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:79da2ec95b51e51211fad3ba6b548c238429c088caad3229c4ab1777fdedaf5c
+$ docker pull ibmjava@sha256:a1bdb0eef668ffe75c6c2895323da1ae4ef76c9b8cf45ffc87d5feca205377d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2171063 bytes)**  
+-	Total Size: **2.2 MB (2167809 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dd31b690285a22c2287b1ac0f052eb04d0b59f6cdc40f26c462604bec49fd53`
+-	Image ID: `sha256:2dce0bc255ea8b2683a948c2b58d72693e2066595edb9ea1d3891989423215bc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:08e4a8935555fd5c9c2c93d427799a880c07ac57c9d8daab7815f918ed211b77`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 2.2 MB (2157871 bytes)  
+	-	`sha256:bab2d06d417e9f2adce2968a57e00eba13a28cd79b18554af326d051ad4b0cfc`  
+		Last Modified: Mon, 14 Dec 2026 19:56:44 GMT  
+		Size: 2.2 MB (2154617 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c4c6fa433e92898b6eb44c0e4d914bcaf493c601f71289237e7971519c057c4e`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
+	-	`sha256:a8692bdb76ee5dd36d5b05bf9153d23bddaca0c41eaaa039cd16e4a24c52562a`  
+		Last Modified: Mon, 14 Dec 2026 19:56:43 GMT  
 		Size: 13.2 KB (13192 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ibmjava:sdk`
 
 ```console
-$ docker pull ibmjava@sha256:5341df408109ceb36c4283c8ab16237678dcbade94439c3570dd80d6a521c33c
+$ docker pull ibmjava@sha256:35bc001c44d6a29a074e372e57e16f9e2c500ccb1ff52bc28b9ca015fd01a8e3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1433,13 +1433,13 @@ $ docker pull ibmjava@sha256:5341df408109ceb36c4283c8ab16237678dcbade94439c3570d
 ### `ibmjava:sdk` - linux; amd64
 
 ```console
-$ docker pull ibmjava@sha256:26d49759c52afbe90e3afbaed42d74d9b97d44dd766afecc5a5c3de2b380953d
+$ docker pull ibmjava@sha256:d939d4b65d5e9b808dd128d74988744bb898c75c97aca0259d5964ea41614d0b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **205.7 MB (205725085 bytes)**  
+-	Total Size: **205.7 MB (205686332 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:19fc9c7d4d3b7d7423f085dccf9d8322e9ef4061babda03bd4cd79d14514811f`
+-	Image ID: `sha256:4f7d544fd35e94baf2a593dde1c33b7ee1081b5719cd69dd5bf58e0b4eb84369`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1453,15 +1453,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:22:48 GMT
+# Mon, 14 Dec 2026 19:55:07 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:22:48 GMT
+# Mon, 14 Dec 2026 19:55:07 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:22:48 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:23:42 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='7ddf47ef27fe053cdf1de74bd6777c52e8d5c2999362daabaed66b6204d74b4b';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='a0180d27a3ea65e768cc982c5face20d7a68cbeda30abac74b16a31b33744add';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='dcd950995ee2d046c743382eae742ff3e80d08a65fc3a267003290d732c84d9b';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:23:42 GMT
+# Mon, 14 Dec 2026 19:55:07 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:59 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fbd9e50f46e3dd51374fa55394ef6e46469a57a2700a73056ba134a3fe6a1348';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='76c3ec1437c5362e44f2ba33745fcb3309b2c18fbdf5b838a6db4d50f7124495';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='b123a5b81896cad28071beb422f3f7d467a9a403097db4525187c2020063b9ee';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:59 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1470,49 +1470,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/loca
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b9a6502ac2e0260c92004941250d488dfa21b0cad772448a472bc40a2593461`  
-		Last Modified: Fri, 20 Nov 2026 03:23:56 GMT  
-		Size: 1.4 MB (1407524 bytes)  
+	-	`sha256:7b2e3a48c794932b188ee54a6eb2e5ab81cd08edcddeee1e1c33590cff62fec2`  
+		Last Modified: Mon, 14 Dec 2026 19:56:15 GMT  
+		Size: 1.4 MB (1388741 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:153007822adbfc5aaccb2debbdd68751dbd657f6c6553c2c5df8ebb8ed09b4bb`  
-		Last Modified: Fri, 20 Nov 2026 03:24:00 GMT  
-		Size: 174.2 MB (174247746 bytes)  
+	-	`sha256:52cc9548ec55e0ce8805bec6a8d8e805875aa162347c9af2c313a89a7a9e5ec6`  
+		Last Modified: Mon, 14 Dec 2026 19:56:20 GMT  
+		Size: 174.2 MB (174227776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:sdk` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:6245327a01fd8013b8e2969829c13f3a054e87ebc7ec3500fc9c4894479777ab
+$ docker pull ibmjava@sha256:59595a3f86775ea8daaab6cde35fb8858abd041f949366ee4741166c185aac1d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3080850 bytes)**  
+-	Total Size: **3.1 MB (3077596 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:43f6f9294f08ebf6f3fd520ec1560a86f347927b096997f7ef7dbe03c8d3e5f4`
+-	Image ID: `sha256:375c71b1e5fae06f51c3638c94e95cfc658923699253d4502907ac4a7398e41c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ede93a6c2f7bb00cda49da314911ca47bb53d0de6dde606b83463ffe8512a27a`  
-		Last Modified: Fri, 20 Nov 2026 03:23:56 GMT  
-		Size: 3.1 MB (3068252 bytes)  
+	-	`sha256:ecdee929309956fe651090705414c9d94050e20f27cc15be3424c6fd72ca58a7`  
+		Last Modified: Mon, 14 Dec 2026 19:56:15 GMT  
+		Size: 3.1 MB (3064998 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e9c82473f6eb2edbc227f1c87e1cc9d2b30f624c80270d1fa7c9bb698b935968`  
-		Last Modified: Fri, 20 Nov 2026 03:23:56 GMT  
+	-	`sha256:0d0d152a87eb1cd45d3887e0ef58887fc4f217dfc9c527ff5416c3165dcbc63a`  
+		Last Modified: Mon, 14 Dec 2026 19:56:15 GMT  
 		Size: 12.6 KB (12598 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:sdk` - linux; ppc64le
 
 ```console
-$ docker pull ibmjava@sha256:616f1dc4af127db53e06a69d9e2f2105947548259227d0e441caf37dfaeafd9a
+$ docker pull ibmjava@sha256:d0e0afff61a4bc98f409dd7f83905c52596d3e430de21c2a58e54b92586bad2f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **211.6 MB (211566643 bytes)**  
+-	Total Size: **211.5 MB (211523033 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aece8c6a8c66a9d7eaf9506ba7761fa47798889fd70838c1c1077d8da09f3f49`
+-	Image ID: `sha256:083fd620c6d7d9f5d72aef1cd46c45170897b43f2be20be796fef180d0f960c0`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1526,15 +1526,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
 # Tue, 17 Nov 2026 09:20:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:58:04 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 05:00:42 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='7ddf47ef27fe053cdf1de74bd6777c52e8d5c2999362daabaed66b6204d74b4b';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='a0180d27a3ea65e768cc982c5face20d7a68cbeda30abac74b16a31b33744add';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='dcd950995ee2d046c743382eae742ff3e80d08a65fc3a267003290d732c84d9b';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 05:00:42 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:57 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fbd9e50f46e3dd51374fa55394ef6e46469a57a2700a73056ba134a3fe6a1348';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='76c3ec1437c5362e44f2ba33745fcb3309b2c18fbdf5b838a6db4d50f7124495';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='b123a5b81896cad28071beb422f3f7d467a9a403097db4525187c2020063b9ee';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:57 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1543,49 +1543,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/loca
 		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
 		Size: 35.0 MB (35021662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52a5d6ea847aed2dbf4bd37029efb52dbaffaa908214b522a8f2e1c185778987`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 1.5 MB (1493708 bytes)  
+	-	`sha256:3b48a33baebe13e2819e3924b6f179bf6567a8cecac29e58653a740b392a4e16`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 1.5 MB (1475560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9fa24d0c381118205b5dbfd48627b100e149220c336d3ea71f6353ade57fd594`  
-		Last Modified: Fri, 20 Nov 2026 05:01:29 GMT  
-		Size: 175.1 MB (175051273 bytes)  
+	-	`sha256:2f5c7ec7b5128e5e51829205ded2142bf728cc3019facde165e6052fc53a3122`  
+		Last Modified: Mon, 14 Dec 2026 19:57:34 GMT  
+		Size: 175.0 MB (175025811 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:sdk` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:9fa548d11b625d50295efd0389f420996396ed4ee91c91d99452a0aa02548535
+$ docker pull ibmjava@sha256:bd9a361b71a3f0c80ab664ebc256fdb8c813a6429241fb62a9ac78443d629aa0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3066833 bytes)**  
+-	Total Size: **3.1 MB (3063579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf855af9edd718714489b13db8e215f2d45de7deeed28eceef277cdb037916f8`
+-	Image ID: `sha256:505133f0a1c5d516d9bfc182d9c4fcc50bc40e84c3cee8b2d7f4c2bb7340721c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:15860c4f904d4e5bfc4a03b925743f5b341f5097856439fcf13b374c0cecaae2`  
-		Last Modified: Fri, 20 Nov 2026 05:01:22 GMT  
-		Size: 3.1 MB (3054201 bytes)  
+	-	`sha256:754ada6539bcac92fe6a30cb6248f6249426693990a4e60feafe83db504113f6`  
+		Last Modified: Mon, 14 Dec 2026 19:57:30 GMT  
+		Size: 3.1 MB (3050947 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d45d2dfb886920917093749d2cfe58e2a83b79ac6066ca6fa72618cc26b6aa3`  
-		Last Modified: Fri, 20 Nov 2026 05:01:21 GMT  
+	-	`sha256:82eb72d124cc53bcbd42aa18205c7ac07a0b6ffc31c8c1d0ad70727625967b77`  
+		Last Modified: Mon, 14 Dec 2026 19:57:29 GMT  
 		Size: 12.6 KB (12632 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:sdk` - linux; s390x
 
 ```console
-$ docker pull ibmjava@sha256:6b1a487950482eacea949254a851b7463c0ca7573e4750720991a6c6dea193dc
+$ docker pull ibmjava@sha256:39447fb67f3b494ff7a96fa05d6597f4549b50bd1df113b07bcd243c0a1358ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **198.8 MB (198779173 bytes)**  
+-	Total Size: **198.7 MB (198735503 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a91362cd9f8680af0fc97a618b7c3eac669e2f6704a184e9186b43da5affe3d`
+-	Image ID: `sha256:b2c88eecd2df3ecd8e7732a0157b572b481ba9cf130fd5003379d09ec2ea3de5`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1599,15 +1599,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
 # Tue, 17 Nov 2026 09:18:36 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:21:30 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:21:30 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:21:30 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:22:43 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='7ddf47ef27fe053cdf1de74bd6777c52e8d5c2999362daabaed66b6204d74b4b';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='a0180d27a3ea65e768cc982c5face20d7a68cbeda30abac74b16a31b33744add';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='dcd950995ee2d046c743382eae742ff3e80d08a65fc3a267003290d732c84d9b';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:22:43 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:33 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fbd9e50f46e3dd51374fa55394ef6e46469a57a2700a73056ba134a3fe6a1348';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='76c3ec1437c5362e44f2ba33745fcb3309b2c18fbdf5b838a6db4d50f7124495';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='b123a5b81896cad28071beb422f3f7d467a9a403097db4525187c2020063b9ee';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:33 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1616,43 +1616,43 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/loca
 		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
 		Size: 28.5 MB (28539018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a5afb9a53ffbb2b161b75df1a9232c049854075a90e16e65671be6893224f0`  
-		Last Modified: Fri, 20 Nov 2026 03:22:28 GMT  
-		Size: 1.4 MB (1410498 bytes)  
+	-	`sha256:24dc60da0c1bd51eb96d2071803451a4c903eb21552a04dda5e58da313cf1dfe`  
+		Last Modified: Mon, 14 Dec 2026 19:56:32 GMT  
+		Size: 1.4 MB (1394446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ac1748395b5d979a17729eb7de1d1dd09c3437c1f66363a40500574bbfd57cc`  
-		Last Modified: Fri, 20 Nov 2026 03:23:11 GMT  
-		Size: 168.8 MB (168829657 bytes)  
+	-	`sha256:698e08a6c0e094344692ebc794894563df3ed565a69c2cd4a39ec9e2b683f1c2`  
+		Last Modified: Mon, 14 Dec 2026 19:57:35 GMT  
+		Size: 168.8 MB (168802039 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:sdk` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:66d102decdfc0edd4a9fac4fda485a740b830e5590052677a249c232a26bb012
+$ docker pull ibmjava@sha256:5c89d3032875f409461cbc9d094413462c69a3450fdf70da33c7419a23def146
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.8 MB (2754150 bytes)**  
+-	Total Size: **2.8 MB (2750898 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a0c97bb3d47774631af4c37cc988e88d5c1b9779ad5f499c76332852e585423b`
+-	Image ID: `sha256:cdd31708ca8993c99a34faf364e723bcdec370a4f48a66353ab08ca40d4a9180`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f6b6a52d07e90ed891abb7399b99a4275fc3dcfa6fc015126a9ad8e08a8c2905`  
-		Last Modified: Fri, 20 Nov 2026 03:23:08 GMT  
-		Size: 2.7 MB (2741554 bytes)  
+	-	`sha256:7e3a08fdab443e5dbf580b56a3bda93c829a43719e3e168c9cfe377f1baf7240`  
+		Last Modified: Mon, 14 Dec 2026 19:57:16 GMT  
+		Size: 2.7 MB (2738300 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f7d43be411a69da3fb32d4c6731c8f91f1d1b91a35f1bec2eb84973455c16b34`  
-		Last Modified: Fri, 20 Nov 2026 03:23:08 GMT  
-		Size: 12.6 KB (12596 bytes)  
+	-	`sha256:7f38b47dd250bdc5c4bee5e22f90819a9315c3518a1ca7f5191438163564bb40`  
+		Last Modified: Mon, 14 Dec 2026 19:57:15 GMT  
+		Size: 12.6 KB (12598 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ibmjava:sfj`
 
 ```console
-$ docker pull ibmjava@sha256:a01c974b8e96976a3a66b723127ef6234b2e5dcc74e14b8b69d77328fd90f164
+$ docker pull ibmjava@sha256:dcbeb4f96b5255a8560b675fb1b80dbd40b6df9c4b23ea173b2677dd0cca9a64
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1667,13 +1667,13 @@ $ docker pull ibmjava@sha256:a01c974b8e96976a3a66b723127ef6234b2e5dcc74e14b8b69d
 ### `ibmjava:sfj` - linux; amd64
 
 ```console
-$ docker pull ibmjava@sha256:df769d16d40eaa8bde10f99a577264147a469812575b57dc54274426dc16bfe0
+$ docker pull ibmjava@sha256:c54ec9ffccf32c0b676239c27a652127f654b0535dc0d35506e7d5f636a1f884
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **103.0 MB (103046145 bytes)**  
+-	Total Size: **103.0 MB (102998597 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4b2745fd8e1e55d28e1698a7e24e78df4241275adba8245cd701b45659f7cd1c`
+-	Image ID: `sha256:3686f0e16c1c16a94d9ef5372b8927a4ba94b1a839bba82cf270ca7be0d5c4be`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1687,15 +1687,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
 # Tue, 17 Nov 2026 09:18:27 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:22:35 GMT
+# Mon, 14 Dec 2026 19:55:04 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:22:35 GMT
+# Mon, 14 Dec 2026 19:55:04 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:22:35 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:23:03 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='971af27360c3646fa27513c7859e6e8876426f93ae0cab72dd7081e3b4145d2b';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e1eb53cd2883942123e5dd74f3364059ec81f1e93d01969b0661ec7094787914';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='acd0a33e5c06df4a4f6f9dce7eed9e7a023f0c940618acd31c02b1ead22fe566';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:23:03 GMT
+# Mon, 14 Dec 2026 19:55:04 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:25 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='1f8768840eb992a1de5644a5033f97426947c6d76f56c1887d3445f3fad632a4';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='f208ce0dde657eb47ec1c5c315d1287822f09e7d1726c9b9b76202e22014fbd9';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='211c5ae1dda85c4d7a765af66f2813c2f59fdfdf43aab2a101c5732d8c066b15';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:25 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1704,49 +1704,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
 		Size: 30.1 MB (30069815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6f68f4b7bf1d2209be0c28dfaf8fc7464006bcd468aa325de5cdef6c423ce4f`  
-		Last Modified: Fri, 20 Nov 2026 03:23:13 GMT  
-		Size: 1.4 MB (1407564 bytes)  
+	-	`sha256:a6b7c7a11dbc19a35d01741153123de9474ff4708612a1a668cf9af17739566a`  
+		Last Modified: Mon, 14 Dec 2026 19:55:35 GMT  
+		Size: 1.4 MB (1388757 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed01233767f01e22db97d191faf33004e0705fbac5a2582022867a1be88b9a65`  
-		Last Modified: Fri, 20 Nov 2026 03:23:15 GMT  
-		Size: 71.6 MB (71568766 bytes)  
+	-	`sha256:8bfb3698395a6628677945abfef0b3f9291aab923f2ffeeba90274aed4157836`  
+		Last Modified: Mon, 14 Dec 2026 19:55:37 GMT  
+		Size: 71.5 MB (71540025 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:sfj` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:89632e3012972a4983befc3f1feaf3a50f58a8f9c82abef65d3cd1075a4ac55b
+$ docker pull ibmjava@sha256:7cf851bad2da69ad71b8fac0f8352fe0aadf9c3c71dfb89e5c92d3733a3e6496
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2152958 bytes)**  
+-	Total Size: **2.1 MB (2149704 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ac3ec6e2854489272c6ce43451164bf0efa3277b2d18cbff1e262277bd9b748`
+-	Image ID: `sha256:fc4eb17d4a3e4dff42efe63ee80029c8615591a809be823f5684aafdb4554d92`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48a71e317763ad7d07422a8e09bbb5a5b966482f27937f6f09a56108ffdbb52d`  
-		Last Modified: Fri, 20 Nov 2026 03:23:13 GMT  
-		Size: 2.1 MB (2140357 bytes)  
+	-	`sha256:cf4813b574cf010d5c080a27f199f2421fe87bcb82f6fce1104c0f8adcd4a583`  
+		Last Modified: Mon, 14 Dec 2026 19:55:35 GMT  
+		Size: 2.1 MB (2137103 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:152e7d2d4aff4bc5763b7204e3ee9dc1ef61f2b9e26b977bc444ddf9cb42f1a2`  
-		Last Modified: Fri, 20 Nov 2026 03:23:13 GMT  
+	-	`sha256:eb761ab7058fe7b76f943fcc274290dc614fc5dba7cdb83476bdbb6f782d43e0`  
+		Last Modified: Mon, 14 Dec 2026 19:55:35 GMT  
 		Size: 12.6 KB (12601 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:sfj` - linux; ppc64le
 
 ```console
-$ docker pull ibmjava@sha256:de7beed12d6547ca0cef2c017f53a44b3cb5c0983716e327d2a4a18165aa7100
+$ docker pull ibmjava@sha256:2464c108bc975e4ba19e20114bfdb252ab0d75032a3183f6701765e5ff254993
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **110.4 MB (110386114 bytes)**  
+-	Total Size: **108.8 MB (108811788 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3dd8e83de50dd19951c4e80c322fa753ba06050bb70f0b0ebe71ee95739dd2d8`
+-	Image ID: `sha256:5df98145a0910487eb20db1b614356ce87f6d78545e9a04ddb53999ecb3e4b1f`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1760,15 +1760,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
 # Tue, 17 Nov 2026 09:20:26 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 04:58:04 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:58:04 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 04:59:06 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='971af27360c3646fa27513c7859e6e8876426f93ae0cab72dd7081e3b4145d2b';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e1eb53cd2883942123e5dd74f3364059ec81f1e93d01969b0661ec7094787914';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='acd0a33e5c06df4a4f6f9dce7eed9e7a023f0c940618acd31c02b1ead22fe566';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 04:59:06 GMT
+# Mon, 14 Dec 2026 19:55:11 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:55:34 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='1f8768840eb992a1de5644a5033f97426947c6d76f56c1887d3445f3fad632a4';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='f208ce0dde657eb47ec1c5c315d1287822f09e7d1726c9b9b76202e22014fbd9';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='211c5ae1dda85c4d7a765af66f2813c2f59fdfdf43aab2a101c5732d8c066b15';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:55:34 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1777,49 +1777,49 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
 		Size: 35.0 MB (35021662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52a5d6ea847aed2dbf4bd37029efb52dbaffaa908214b522a8f2e1c185778987`  
-		Last Modified: Fri, 20 Nov 2026 04:59:20 GMT  
-		Size: 1.5 MB (1493708 bytes)  
+	-	`sha256:3b48a33baebe13e2819e3924b6f179bf6567a8cecac29e58653a740b392a4e16`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 1.5 MB (1475560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2bcbd2d5d49ac2b6a21365d32cc177518907aba7404ac3a314cfeb66c0d46fb6`  
-		Last Modified: Fri, 20 Nov 2026 04:59:29 GMT  
-		Size: 73.9 MB (73870744 bytes)  
+	-	`sha256:b1f7de29c9791fd4a33fbbafd3fe4b90723e8fc9854bda679d2ef32070548d1a`  
+		Last Modified: Mon, 14 Dec 2026 19:55:56 GMT  
+		Size: 72.3 MB (72314566 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:sfj` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:5685ac8f8d4f94be64e8608f09fe194d4982531ef562a09ee16b8de5514c9014
+$ docker pull ibmjava@sha256:4733d1e5c5075bad5e75abbd85a2b551a55e4a261fbc3fbb58fb17a87ba76da8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2157492 bytes)**  
+-	Total Size: **2.2 MB (2154239 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a0d070b864698fad8b55d0373dd6fcab14aa46d9ed821225668f398d9d831f55`
+-	Image ID: `sha256:44a1519f0d14308061991809ec942e30cb007b0820bb08f48c30ce0d7454c6b0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca5f858ebddc2fb7e90e0750e676b4d824bf35b4c8a42c0b187918a382cf47e2`  
-		Last Modified: Fri, 20 Nov 2026 04:59:27 GMT  
-		Size: 2.1 MB (2144858 bytes)  
+	-	`sha256:f12444a7382cc28ca08f07565aaa1f4a6e327d705f570653e4bedc3f83f614f1`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 2.1 MB (2141604 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f360406998bfb426b9362c937a78a35397c37745db800e413cd6ee4b018adfab`  
-		Last Modified: Fri, 20 Nov 2026 04:59:27 GMT  
-		Size: 12.6 KB (12634 bytes)  
+	-	`sha256:fd64e46634dccb78f405f286a0fd81c9d875377179322f44215f7fcbde2618bf`  
+		Last Modified: Mon, 14 Dec 2026 19:55:54 GMT  
+		Size: 12.6 KB (12635 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ibmjava:sfj` - linux; s390x
 
 ```console
-$ docker pull ibmjava@sha256:315b46a1a2a94ae8ddccc7dbc479bd8f9cbdabdc515f3f0826332ff1c8f4db62
+$ docker pull ibmjava@sha256:a8ff6f1ca2edc294d1ae849b8df37e909838c60567177f4cd19376bc13d142b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **105.0 MB (105035910 bytes)**  
+-	Total Size: **105.0 MB (104988833 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e1a2fd63f397dad0c1559af4970418ced5585e6cfe98b659d98498ca8107700f`
+-	Image ID: `sha256:c747f5f1008a2a0461ca8353b6f1cd9f1918b1891d97f5f465654de2273c3a8c`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
@@ -1833,15 +1833,15 @@ LABEL org.opencontainers.image.version=22.04
 ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
 # Tue, 17 Nov 2026 09:18:36 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:21:30 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
 MAINTAINER Jayashree Gopi <jayasg12@in.ibm.com> (@jayasg12)
-# Fri, 20 Nov 2026 03:21:30 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
 RUN apt-get update     && apt-get install -y --no-install-recommends wget ca-certificates     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:21:30 GMT
-ENV JAVA_VERSION=8.0.8.75
-# Fri, 20 Nov 2026 03:22:11 GMT
-RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='971af27360c3646fa27513c7859e6e8876426f93ae0cab72dd7081e3b4145d2b';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='e1eb53cd2883942123e5dd74f3364059ec81f1e93d01969b0661ec7094787914';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='acd0a33e5c06df4a4f6f9dce7eed9e7a023f0c940618acd31c02b1ead22fe566';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
-# Fri, 20 Nov 2026 03:22:11 GMT
+# Mon, 14 Dec 2026 19:55:34 GMT
+ENV JAVA_VERSION=8.0.8.76
+# Mon, 14 Dec 2026 19:56:02 GMT
+RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='1f8768840eb992a1de5644a5033f97426947c6d76f56c1887d3445f3fad632a4';          YML_FILE='8.0/sfj/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='f208ce0dde657eb47ec1c5c315d1287822f09e7d1726c9b9b76202e22014fbd9';          YML_FILE='8.0/sfj/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='211c5ae1dda85c4d7a765af66f2813c2f59fdfdf43aab2a101c5732d8c066b15';          YML_FILE='8.0/sfj/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
+# Mon, 14 Dec 2026 19:56:02 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 ```
 
@@ -1850,35 +1850,35 @@ ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/jre/bin:/usr/local/sbin:/usr/
 		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
 		Size: 28.5 MB (28539018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2a5afb9a53ffbb2b161b75df1a9232c049854075a90e16e65671be6893224f0`  
-		Last Modified: Fri, 20 Nov 2026 03:22:28 GMT  
-		Size: 1.4 MB (1410498 bytes)  
+	-	`sha256:24dc60da0c1bd51eb96d2071803451a4c903eb21552a04dda5e58da313cf1dfe`  
+		Last Modified: Mon, 14 Dec 2026 19:56:32 GMT  
+		Size: 1.4 MB (1394446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9cc949da72a71a652d0f12b43801dbb01c901b04821a2cbf9b7aa54e2dad7a27`  
-		Last Modified: Fri, 20 Nov 2026 03:22:30 GMT  
-		Size: 75.1 MB (75086394 bytes)  
+	-	`sha256:bb2419e7362e0bd047e57dc0bd2cc9bdaf2295f213d1e45e6466758e2e8c2caf`  
+		Last Modified: Mon, 14 Dec 2026 19:56:35 GMT  
+		Size: 75.1 MB (75055369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibmjava:sfj` - unknown; unknown
 
 ```console
-$ docker pull ibmjava@sha256:b0048df210ee5011647c0a0eefee6d581cda871b8e7f9f5df5a6eec007332b3e
+$ docker pull ibmjava@sha256:b844d4e22251e10bb8163da8a1958a24b64c1237fa0fa8bad41b9ac2c2d78c41
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2156579 bytes)**  
+-	Total Size: **2.2 MB (2153326 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6d54ea61e37d13bbacbb3fcf13754a27da639235058bc8361b11bbcd58603507`
+-	Image ID: `sha256:1c0a2f4e0ec1e9d22c88fa41ed95a4057f23aee396f96fdf71b49f54096434dc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0da8dd72c2da0670ce423705e490e0731496cfd66cbf205beecd877f9dd393c2`  
-		Last Modified: Fri, 20 Nov 2026 03:22:28 GMT  
-		Size: 2.1 MB (2143979 bytes)  
+	-	`sha256:e5bf99bce63405aa968decf08bbc6aba3f04287a4f5f4198b8ea4a49a5bbc820`  
+		Last Modified: Mon, 14 Dec 2026 19:56:33 GMT  
+		Size: 2.1 MB (2140725 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5e0a5b2218d3fe4f95e582cd66b0a7c928c33ad6a878957d7dc67cea828090bf`  
-		Last Modified: Fri, 20 Nov 2026 03:22:28 GMT  
-		Size: 12.6 KB (12600 bytes)  
+	-	`sha256:391759794d1353746007496b982ed2a2c1bf8499c90a24eaa6d4fb90afe68362`  
+		Last Modified: Mon, 14 Dec 2026 19:56:32 GMT  
+		Size: 12.6 KB (12601 bytes)  
 		MIME: application/vnd.in-toto+json
