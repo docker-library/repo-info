@@ -1,10 +1,10 @@
-# `drupal:11.4.14-php8.5-fpm-alpine3.24`
+# `drupal:12.0.0-php8.5-fpm-alpine3.24`
 
 ## Docker Metadata
 
-- Image ID: `sha256:08d16aa339f522e924ac8d6bf904ed0640471398e298ae83e5d80386de4a6af2`
-- Created: `2026-11-26T02:07:38.127091468Z`
-- Virtual Size: ~ 237.95 Mb  
+- Image ID: `sha256:3f743a14c81485b63207a60dcc34bb2ce15f165d198be843476048eb28363168`
+- Created: `2026-12-12T00:17:12.942171853Z`
+- Virtual Size: ~ 218.18 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-php-entrypoint"]`
@@ -21,7 +21,7 @@
   - `PHP_URL=https://www.php.net/distributions/php-8.5.13.tar.xz`
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.5.13.tar.xz.asc`
   - `PHP_SHA256=607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f`
-  - `DRUPAL_VERSION=11.4.14`
+  - `DRUPAL_VERSION=12.0.0`
   - `COMPOSER_ALLOW_SUPERUSER=1`
 
 ## `apk` (`.apk`-based packages)
@@ -369,16 +369,16 @@ bzip2-1.0.6
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r1 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r1 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r1 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r1 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -573,16 +573,16 @@ ISC
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r1 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r1 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r1 installed size:
-827 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r1 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -777,16 +777,16 @@ BSD-2-Clause
 ### `apk` package: `openssl`
 
 ```console
-openssl-3.5.9-r1 description:
+openssl-3.5.10-r0 description:
 Toolkit for Transport Layer Security (TLS)
 
-openssl-3.5.9-r1 webpage:
+openssl-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-openssl-3.5.9-r1 installed size:
+openssl-3.5.10-r0 installed size:
 801 KiB
 
-openssl-3.5.9-r1 license:
+openssl-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -879,16 +879,16 @@ GPL-3.0-or-later
 ### `apk` package: `xz`
 
 ```console
-xz-5.8.4-r0 description:
+xz-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files
 
-xz-5.8.4-r0 webpage:
+xz-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-5.8.4-r0 installed size:
+xz-5.8.5-r0 installed size:
 162 KiB
 
-xz-5.8.4-r0 license:
+xz-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
@@ -896,16 +896,16 @@ GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 ### `apk` package: `xz-libs`
 
 ```console
-xz-libs-5.8.4-r0 description:
+xz-libs-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files (libraries)
 
-xz-libs-5.8.4-r0 webpage:
+xz-libs-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-libs-5.8.4-r0 installed size:
-221 KiB
+xz-libs-5.8.5-r0 installed size:
+229 KiB
 
-xz-libs-5.8.4-r0 license:
+xz-libs-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
