@@ -1,7 +1,7 @@
 ## `busybox:unstable-musl`
 
 ```console
-$ docker pull busybox@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1924609decd6f6
+$ docker pull busybox@sha256:85e6d0ef3fa63059514f71dd0fb0b8f0a99f01a509f25b3bfdfa0bb43a2e97e5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25,18 +25,18 @@ $ docker pull busybox@sha256:80e38f9a1b39188b8bdb28879178edb322a4402b081a9aedda1
 ### `busybox:unstable-musl` - linux; amd64
 
 ```console
-$ docker pull busybox@sha256:c9ad541b61c139f331017a452efb032bfd31631602df83de77a73edcb59b0a41
+$ docker pull busybox@sha256:8e1583798af916163dec33ee7e85cbec10935e789245ae6a119fe944ad6457e3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **886.2 KB (886230 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf45b89a82faa51019b265765895a5d6c064b568a90c9a7ddd33ce704458da24`
+-	Image ID: `sha256:5b73c4977e02ae604be74fa33818c23cef034808ea8ec57d366f826b942c774c`
 -	Default Command: `["sh"]`
 
 ```dockerfile
 # Wed, 13 May 2026 02:21:49 GMT
-RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
+RUN BusyBox 1.38.0 (musl), Alpine 3.23.8
 ```
 
 -	Layers:
@@ -48,38 +48,38 @@ RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
 ### `busybox:unstable-musl` - unknown; unknown
 
 ```console
-$ docker pull busybox@sha256:276f92e5b426d36195fc6eca008ed505e78b71b9a667ad446f9c14d78913bd29
+$ docker pull busybox@sha256:0933a4c4616d4f8f5e21255b07172d854dc054e25d36488286bd8648cafc732f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.0 KB (2026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:990046201ed805a6d3c753f1aec1289920fdd20cf5de571cd43d8ead6c267f3d`
+-	Image ID: `sha256:8030fcaf1288cbf87af0d853a587f033aa2b624cb27e5760f9a8d4dee3eb570a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:356b8823f8f090f59f8f34c57d2d5c3f474261b96330c5b3e56a8aeed8c47622`  
-		Last Modified: Wed, 28 Oct 2026 19:07:02 GMT  
+	-	`sha256:696913cb283333f55fae614f182e2a49127de5716301aae0039a06ef75dc4ca9`  
+		Last Modified: Mon, 14 Dec 2026 21:29:32 GMT  
 		Size: 2.0 KB (2026 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `busybox:unstable-musl` - linux; arm variant v6
 
 ```console
-$ docker pull busybox@sha256:2e401f21b7a38aacd05b8e057739bc1d74a38e3e3f627d55a8a41ab9e3b2aeb8
+$ docker pull busybox@sha256:7967f0a7d66c569b9df10919127d10226104cd6ca1f0e3d278af55569d2afbee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **971.7 KB (971714 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:25377407c8750699e896f49311202e19e4b5773800f28a584f343a753fa09f30`
+-	Image ID: `sha256:6bafb674e11ca36e07d6ee326b2524801a218283d8436904f09cede95374a11f`
 -	Default Command: `["sh"]`
 
 ```dockerfile
 # Wed, 13 May 2026 02:21:49 GMT
-RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
+RUN BusyBox 1.38.0 (musl), Alpine 3.23.8
 ```
 
 -	Layers:
@@ -91,18 +91,18 @@ RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
 ### `busybox:unstable-musl` - linux; arm variant v7
 
 ```console
-$ docker pull busybox@sha256:3cac746cdc3ffcffa7c174578dba104df6640aee83d9c497104eb770312ac973
+$ docker pull busybox@sha256:0b18879d7dc23c1d909ecd247be2ed379d84aafc84908756a12f75811e5675ec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **866.5 KB (866457 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3750e22abff65beaf5324393d4f4b1437e77f2c8d0d6819a0ccb92eede8a4554`
+-	Image ID: `sha256:a65664d60ff7ae65933429fa0e5cac0936d4895367b93f2b6884a05b378b8635`
 -	Default Command: `["sh"]`
 
 ```dockerfile
 # Wed, 13 May 2026 02:21:49 GMT
-RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
+RUN BusyBox 1.38.0 (musl), Alpine 3.23.8
 ```
 
 -	Layers:
@@ -114,38 +114,38 @@ RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
 ### `busybox:unstable-musl` - unknown; unknown
 
 ```console
-$ docker pull busybox@sha256:7ed82cf94eb9d6e222502c3a05307fed3f75eb30894c8a253e67570cb07138da
+$ docker pull busybox@sha256:6c1df0f6f0de616fc8d7c4d5dd66d12a065c4584ed0f99eec1246d3ae6e01410
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.0 KB (2026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2818ab7cab02ec28a9b445c08f3d7ff07a80f3737f3d23ca101bea61ffc62316`
+-	Image ID: `sha256:800260774d2c03594fb776ca6e0bb7c3b499668d5a1b3f8663ed2b061f256077`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:af593b99e641cbf8188cc81fe9283310dc7851ebf2b3ffaff785745f44af9933`  
-		Last Modified: Wed, 28 Oct 2026 19:09:05 GMT  
+	-	`sha256:e075bcdf0d3000fa77e9acdd871591a977cbb25bb7604daac46237bd6c302361`  
+		Last Modified: Mon, 14 Dec 2026 21:31:09 GMT  
 		Size: 2.0 KB (2026 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `busybox:unstable-musl` - linux; arm64 variant v8
 
 ```console
-$ docker pull busybox@sha256:073a827450584440c2f4b4448bb72931f7fab97cf1369961ef4c701aabafdba8
+$ docker pull busybox@sha256:81532d323b8f9036ab1c304dbcfb9a1e1e3610115939e84badb1da5260cf428d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **915.7 KB (915652 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e955d95a1966777330e2281d0306baf41738bcce3c8d191c2894215baac57fab`
+-	Image ID: `sha256:b48de2664ac06f114ce32cb11f7d32ea46300eb81edc0b022f2baff2dddb110a`
 -	Default Command: `["sh"]`
 
 ```dockerfile
 # Wed, 13 May 2026 02:21:49 GMT
-RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
+RUN BusyBox 1.38.0 (musl), Alpine 3.23.8
 ```
 
 -	Layers:
@@ -157,38 +157,38 @@ RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
 ### `busybox:unstable-musl` - unknown; unknown
 
 ```console
-$ docker pull busybox@sha256:54be83315ae62ce38b6f4813b02231d462ba442aba9b2ad2a5593b4e535d186a
+$ docker pull busybox@sha256:03c002be39ab47464bbba856d229bdc0c7b896462d10e679767ea3dc8ab92b56
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.0 KB (2026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:522bb8625a5f05f4ea9099b71ca965fad8d46b283ac670cdbf56563a24274d15`
+-	Image ID: `sha256:61f61ea471e105954147255a77dbd54b56d624d89e53cf1a5fed20443e606957`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1d5a79e636c9aac8d1e908141859e5af2b68786e1718e359918cb09d2762028c`  
-		Last Modified: Wed, 28 Oct 2026 19:06:54 GMT  
+	-	`sha256:9c9591874c2ea4d89db9e405d0cfd0ca8220c9ad0544da1a992bd641d423a997`  
+		Last Modified: Mon, 14 Dec 2026 21:31:09 GMT  
 		Size: 2.0 KB (2026 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `busybox:unstable-musl` - linux; 386
 
 ```console
-$ docker pull busybox@sha256:1dbb9f1d0e3b3276d23e31c29197b411149bbefeb3c6549c32457ae87300f18f
+$ docker pull busybox@sha256:6270d1613df4d3be758e193aae3d12e40cd68eee901e133054524672ea89a4e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **873.9 KB (873930 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a1d0dc1ba59d7eb41dbcec1cce1f64b1a3e6c8da298c50d37e6a53c062c0a19b`
+-	Image ID: `sha256:4981fb6a737ebbec3bafbaf33af79caadf92e364af850f9a098d284d3fc6962f`
 -	Default Command: `["sh"]`
 
 ```dockerfile
 # Wed, 13 May 2026 02:21:49 GMT
-RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
+RUN BusyBox 1.38.0 (musl), Alpine 3.23.8
 ```
 
 -	Layers:
@@ -200,38 +200,38 @@ RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
 ### `busybox:unstable-musl` - unknown; unknown
 
 ```console
-$ docker pull busybox@sha256:03bb89135af0f7265606dd67fd6836a4260d16107d5501367632e597c49dff2d
+$ docker pull busybox@sha256:6deeeff7ad1ad20a9fdd3b69d40753c71fa8a06bf1c7b66f5282d2c6b9b14f9b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.0 KB (2026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9fc8e4602c3c535f4780094a2fd79cc7dcee975dfbc88ef9a7d736a84f2437b7`
+-	Image ID: `sha256:d8c98d4d65d2948acaa22cd35637e0e41377cd0c65192ef0e9721c567e5228e5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:17a84a8849fb14996b5fdf68c652058b4ef125c40ddc326ddeb4c4b345a65e36`  
-		Last Modified: Wed, 28 Oct 2026 19:09:36 GMT  
+	-	`sha256:45746cd5e6d816789f92e6935fda34de26261ee2e00e37913497e719815bd751`  
+		Last Modified: Mon, 14 Dec 2026 21:30:54 GMT  
 		Size: 2.0 KB (2026 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `busybox:unstable-musl` - linux; ppc64le
 
 ```console
-$ docker pull busybox@sha256:d50feb0bd876e513395bd68a21da960562fd657848f881673c7165040ffd634d
+$ docker pull busybox@sha256:7c0aa35b7e9a01edcf288487c044c0a45db0ee98273cb502e52dca633989a7b4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **991.4 KB (991369 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c06241bde2970d61aeecc7b69a84536aaf2893f01ad6fd2446d4606601529de5`
+-	Image ID: `sha256:808449b51608a6a3c2f97ec4f550b8fd327d01b06c4e564bb7cc066ae8e6d0f5`
 -	Default Command: `["sh"]`
 
 ```dockerfile
 # Wed, 13 May 2026 02:21:49 GMT
-RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
+RUN BusyBox 1.38.0 (musl), Alpine 3.23.8
 ```
 
 -	Layers:
@@ -243,20 +243,20 @@ RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
 ### `busybox:unstable-musl` - unknown; unknown
 
 ```console
-$ docker pull busybox@sha256:c6ee074dcffb4e5815a99b34b5cf506024c73f9cb82bc0ae5dc148cd1d312b34
+$ docker pull busybox@sha256:a8284db6f02b7373661dca7aa33d4e9a09c530ce112795ee16321a5ef5c2148e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **3.2 KB (3204 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:89b87e5992946e795fb07b514c9bd4473455424408b8fbf94acc9c239e42e3bd`
+-	Image ID: `sha256:e5c88ea00fa088039e665b26181fa5c628992cccfa3ca9764a4aaf69e0367faa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b9f29580033c992c0fee651121dc5ee5c15c069adcc3de6a335c4c98a5954762`  
-		Last Modified: Wed, 28 Oct 2026 20:16:31 GMT  
+	-	`sha256:363ecc8159c5d15f8683160ce4522458638a42538e9bf890492f79c1f8f90947`  
+		Last Modified: Mon, 14 Dec 2026 21:39:26 GMT  
 		Size: 3.2 KB (3204 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -306,18 +306,18 @@ $ docker pull busybox@sha256:e10826232c409bd3d9da55047d0c619f4db449084e352281b5e
 ### `busybox:unstable-musl` - linux; s390x
 
 ```console
-$ docker pull busybox@sha256:8f2bc5170fd3486412317796b172581cc6d8d14fcc749fa5141d051eb769f137
+$ docker pull busybox@sha256:e8db26f972988ab066f290d1e902f5f4e8b60fb503d2dd4d4439b4926b2e8cef
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **950.3 KB (950325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:392e026fb375b60018585509bc24e98203a42fa14be91a209b477ae1fd1ec633`
+-	Image ID: `sha256:34b5a292b142c030cf683ed4515d480bf2751ca9d24faccb9e7a05ea191f7d69`
 -	Default Command: `["sh"]`
 
 ```dockerfile
 # Wed, 13 May 2026 02:21:49 GMT
-RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
+RUN BusyBox 1.38.0 (musl), Alpine 3.23.8
 ```
 
 -	Layers:
@@ -329,19 +329,19 @@ RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
 ### `busybox:unstable-musl` - unknown; unknown
 
 ```console
-$ docker pull busybox@sha256:e0bd19b6f0d5ce078c36df02ce438f116f525e380653071d9f7340996c376c49
+$ docker pull busybox@sha256:d9acf679954cc5186f0d1eebf62468624128dfd7c6910eac20c429f6f1f6d3ff
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.0 KB (2026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9f355ce35863c38213774674750dae55ed8ea1e69c8420d2e7329ebf4e68e9ab`
+-	Image ID: `sha256:205db3b7412489cc69d5d6cca0e5c0037678ed503ce881204f3ca1f1c7c0e5ef`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ecbe3ed29f99a30037853d7ca8bf2bc4062bf1e26a45051c71171fd5397c18f1`  
-		Last Modified: Wed, 28 Oct 2026 19:08:07 GMT  
+	-	`sha256:5d18212cf95f6b8c0b84a1ae1356a6b8f09ab275698e87a4a26773a39b97fd38`  
+		Last Modified: Mon, 14 Dec 2026 21:36:42 GMT  
 		Size: 2.0 KB (2026 bytes)  
 		MIME: application/vnd.in-toto+json
