@@ -8,8 +8,8 @@
 -	[`orientdb:3.1.20-tp3`](#orientdb3120-tp3)
 -	[`orientdb:3.2`](#orientdb32)
 -	[`orientdb:3.2-tp3`](#orientdb32-tp3)
--	[`orientdb:3.2.58`](#orientdb3258)
--	[`orientdb:3.2.58-tp3`](#orientdb3258-tp3)
+-	[`orientdb:3.2.59`](#orientdb3259)
+-	[`orientdb:3.2.59-tp3`](#orientdb3259-tp3)
 -	[`orientdb:latest`](#orientdblatest)
 
 ## `orientdb:3.1`
@@ -683,7 +683,7 @@ $ docker pull orientdb@sha256:678d0550dba90fa9ffaeeb1e5d9efda082c5e60fc907e2e137
 ## `orientdb:3.2`
 
 ```console
-$ docker pull orientdb@sha256:64a212b2001e601c38d52cebf15d799def2a6fedd1666e96498704f6268ed1a0
+$ docker pull orientdb@sha256:3fd370323ee7abff95d7863ff9713ab4cae88ff452f33fc763370647f1ea89a4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -696,13 +696,13 @@ $ docker pull orientdb@sha256:64a212b2001e601c38d52cebf15d799def2a6fedd1666e9649
 ### `orientdb:3.2` - linux; amd64
 
 ```console
-$ docker pull orientdb@sha256:5616ae626809e23fe69ff32e4bb0bcda7ccf020368f24b266b61bf896145fea7
+$ docker pull orientdb@sha256:361a77a528f83ba8d1e1b032299b3b979cde6dac5815596b832ed1deddbbff57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **190.3 MB (190341223 bytes)**  
+-	Total Size: **190.4 MB (190444287 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:26643461b3a5075aa985c087214954f4284280583a8dfa954a8337f0531ba222`
+-	Image ID: `sha256:99fdedc49d0243fdfe6597500cf26d47a040de634d2bf902d16ad6c27ba39e23`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -751,35 +751,35 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=7f37e14768eff951f30ab6beb2509114
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=6f13f6df18bf581a6c741f61ca60d5e85147f69a
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-community/3.2.58/orientdb-community-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=ff504c24f862821058e304adef8d0d96
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=5e3b578e94edcac72e866d93866fdbd4e2c7ebf3
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-community/3.2.59/orientdb-community-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:36 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-community-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-community-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 CMD ["server.sh"]
 ```
 
@@ -812,9 +812,9 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6236dc87865006b69009d50bac72cb8273584116ca6aa56384d96919c02cc910`  
-		Last Modified: Wed, 02 Dec 2026 06:21:03 GMT  
-		Size: 72.8 MB (72820028 bytes)  
+	-	`sha256:10dae51f25c53d82ee293e76e3bffff67d4322c6a0e4813d5e04be2d73764201`  
+		Last Modified: Mon, 14 Dec 2026 19:52:56 GMT  
+		Size: 72.9 MB (72923092 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -824,37 +824,37 @@ CMD ["server.sh"]
 ### `orientdb:3.2` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:fd190f0ffb5eb3d9aaf31dfe02e5e167aa0f25408882e27d983dd5902df49fdb
+$ docker pull orientdb@sha256:87753af24f556ce08f747650a3148186a59ba4f3d4181c4c2f531cc5b5bbd76a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5441931 bytes)**  
+-	Total Size: **5.4 MB (5441936 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5758af634e712c3076d4da446d30a79155d56b05b9438f2a2115c9a497d7d49b`
+-	Image ID: `sha256:2aa848a4ec15ed13e20a5cdc751f25a6ca651bf7858287a5462a81a8292793dd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1431fc63d9bb20338a32761bef53f8efa82e457d5b44a0114804b994714e57fe`  
-		Last Modified: Wed, 02 Dec 2026 06:21:01 GMT  
+	-	`sha256:d98777be2721f884f0c08de598407fad74b59c513b957aee2b7fcfffbcbb74ec`  
+		Last Modified: Mon, 14 Dec 2026 19:52:55 GMT  
 		Size: 5.4 MB (5426844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:12d7b01c2cebbe1984d9095c4c60c5f8868b8296892a803a78c41e0a9e91996d`  
-		Last Modified: Wed, 02 Dec 2026 06:21:01 GMT  
-		Size: 15.1 KB (15087 bytes)  
+	-	`sha256:5c508a9dcdaeee1e71e49408f46a8c041ab34ba787e6a303f2ef08c07b5495bc`  
+		Last Modified: Mon, 14 Dec 2026 19:52:54 GMT  
+		Size: 15.1 KB (15092 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `orientdb:3.2` - linux; arm64 variant v8
 
 ```console
-$ docker pull orientdb@sha256:f8ac309ccfdd5d4a8034210a435778e766b7ddc5b23e7486fa51fff3ed990191
+$ docker pull orientdb@sha256:7ca19d126acdc5058e7dc31065d72d8117e381789e354793755eceb1b09e3592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **188.2 MB (188220189 bytes)**  
+-	Total Size: **188.3 MB (188323258 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a50a4f4db7e7f891dab0f7c547ea87d8c5919d37931d7e9d32926a150dfa05fb`
+-	Image ID: `sha256:3d32fb4fa66bc9255a982c6204bb035b2063fcce87bd9cc0c394937a229fa86f`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -903,35 +903,35 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=7f37e14768eff951f30ab6beb2509114
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=6f13f6df18bf581a6c741f61ca60d5e85147f69a
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-community/3.2.58/orientdb-community-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=ff504c24f862821058e304adef8d0d96
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=5e3b578e94edcac72e866d93866fdbd4e2c7ebf3
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-community/3.2.59/orientdb-community-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:42 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-community-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-community-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 CMD ["server.sh"]
 ```
 
@@ -964,9 +964,9 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aff8215fe43ca8a3bd196c14e9c244234eb17ff304273a718a9e21565d5a7a79`  
-		Last Modified: Wed, 02 Dec 2026 06:21:22 GMT  
-		Size: 72.8 MB (72820008 bytes)  
+	-	`sha256:8c6e17741d77d645d762272910699eff41206604157fc72babb11a4c50fd2f54`  
+		Last Modified: Mon, 14 Dec 2026 19:53:06 GMT  
+		Size: 72.9 MB (72923077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -976,31 +976,31 @@ CMD ["server.sh"]
 ### `orientdb:3.2` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:8c17b2572ed541aad84c8d3c01dcc72ed2bd8b32a79c34ebc0c09d679dc6866e
+$ docker pull orientdb@sha256:9825c9c6ede52a1dc0b6c83d2f1218d3f4eb6cbe614d384e4e6ed48df1e2a987
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5442395 bytes)**  
+-	Total Size: **5.4 MB (5442401 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7a02c056f73f851ec01c34bbd98178454274071e44dd73ee5b405cfef03aac98`
+-	Image ID: `sha256:e5f30d9c38b770f6882e457e407178674807dcc2efb36656289f4f2401246401`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2f4af9f00c6aaf3b11ef35b6ecb3c983a1df3142b72acc428f1123ea36f0d768`  
-		Last Modified: Wed, 02 Dec 2026 06:21:20 GMT  
+	-	`sha256:9616b95db5cbd8e3fc110d5441ccb2f0e7f9792ab8e40a95c3bb5f49474861aa`  
+		Last Modified: Mon, 14 Dec 2026 19:53:04 GMT  
 		Size: 5.4 MB (5427201 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bfeec73cd4e0f1d653a65bd2045a04e83db95d3046dafdb2686db93d2d9485a0`  
-		Last Modified: Wed, 02 Dec 2026 06:21:19 GMT  
-		Size: 15.2 KB (15194 bytes)  
+	-	`sha256:37aa154d213f3187ceba8068f60c3f7b4ac205bc10db61484cbe1a6fa883dfe4`  
+		Last Modified: Mon, 14 Dec 2026 19:53:03 GMT  
+		Size: 15.2 KB (15200 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `orientdb:3.2-tp3`
 
 ```console
-$ docker pull orientdb@sha256:53d3988cc6194d88b2375c5c0bbea26f57eff8a9df0f37839dfafeee604f9097
+$ docker pull orientdb@sha256:f99d012fd3c76dbfced4e33d0ddff9b533677b23febea23f99021b29a457da95
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1013,13 +1013,13 @@ $ docker pull orientdb@sha256:53d3988cc6194d88b2375c5c0bbea26f57eff8a9df0f37839d
 ### `orientdb:3.2-tp3` - linux; amd64
 
 ```console
-$ docker pull orientdb@sha256:6299df246cd6b2c7d19f3255ff64ec26169b74247d4c900215c668476e2c1492
+$ docker pull orientdb@sha256:d6c8321ca80448e8eca7162e55e5620aaaed1ac16ef644322b01c3054474a801
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **223.2 MB (223205289 bytes)**  
+-	Total Size: **223.3 MB (223270156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c7cd676ce692dadea620fcd1c8c59561456fe375870be317aba48782db08882b`
+-	Image ID: `sha256:64762f7e7e6f662bac02ed02aad16894c5efbb772768ffb929c901ee348ae43e`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -1068,39 +1068,39 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:20:49 GMT
+# Mon, 14 Dec 2026 19:52:37 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:20:49 GMT
+# Mon, 14 Dec 2026 19:52:37 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:20:49 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:20:49 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=fccbf9e9e5966d7f67031d216f189cde
-# Wed, 02 Dec 2026 06:20:49 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=23c1a23a4e9132490f3bac60ed58ee82e20db544
-# Wed, 02 Dec 2026 06:20:49 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-tp3/3.2.58/orientdb-tp3-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:20:49 GMT
+# Mon, 14 Dec 2026 19:52:37 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:37 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=c5f54969863e00fc6e5255830c09d2be
+# Mon, 14 Dec 2026 19:52:37 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=d7070cea71f0d265ccf0e98f4b2d047a8d9f45d9
+# Mon, 14 Dec 2026 19:52:37 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-tp3/3.2.59/orientdb-tp3-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:37 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-tp3-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-tp3-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-tp3-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-tp3-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 ADD gremlin-server.yaml /orientdb/config # buildkit
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 EXPOSE map[8182/tcp:{}]
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 CMD ["server.sh"]
 ```
 
@@ -1133,13 +1133,13 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8209c57fcaed8babd81001ee1d67c19e6f25e7b44a8061ba5a80dc249ea20bc`  
-		Last Modified: Wed, 02 Dec 2026 06:21:07 GMT  
-		Size: 105.7 MB (105682720 bytes)  
+	-	`sha256:481a6438f9ebafaf9f0fe2de812618b95e878f24ba3700c8565432cdd33a22aa`  
+		Last Modified: Mon, 14 Dec 2026 19:53:01 GMT  
+		Size: 105.7 MB (105747592 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a22f11f2dd65a3dab0ca2943df3b9020d030f0d6a3a2851f02e4917b925a4b2`  
-		Last Modified: Wed, 02 Dec 2026 06:21:05 GMT  
-		Size: 1.4 KB (1374 bytes)  
+	-	`sha256:8d31d04f99541503c3ac12264e0f2ae6366fe30c3066fc6f7979bd307d9b0f85`  
+		Last Modified: Mon, 14 Dec 2026 19:52:59 GMT  
+		Size: 1.4 KB (1369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -1149,37 +1149,37 @@ CMD ["server.sh"]
 ### `orientdb:3.2-tp3` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:4acbf6ed1c9d4386902b70fdf19d85f7e31a9c85b49da14f4ab85aef2e041b4f
+$ docker pull orientdb@sha256:fadcb5be361cadcd5676599c4992e816ab23188a0c2d49d3e88239389165fc39
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5583838 bytes)**  
+-	Total Size: **5.6 MB (5582528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:76cf3fb9f94c353b5dfd383c00723f88b9fa425a36ddf02c47c03232787b46be`
+-	Image ID: `sha256:6ecd6362e1781fc5ffedbf3a90c6e3fb976cd4fbec75859be76b3b7dcfbf52df`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df6d72b1bddaac404c740d9ef2555bba695a9acf866cb6d74c49e9d74616bccf`  
-		Last Modified: Wed, 02 Dec 2026 06:21:05 GMT  
-		Size: 5.6 MB (5566265 bytes)  
+	-	`sha256:260dd02c34458f575000b2fe2a998165b84f1f84150d48ced0f2944047ef02b1`  
+		Last Modified: Mon, 14 Dec 2026 19:52:59 GMT  
+		Size: 5.6 MB (5564953 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a5b8ff0c10827eb7e8ebbe73a3642f0d5811134a2ab5f8c33c443bf8d5da3b7f`  
-		Last Modified: Wed, 02 Dec 2026 06:21:04 GMT  
-		Size: 17.6 KB (17573 bytes)  
+	-	`sha256:2b9e05948042f87787d22e89d9fccceeaf619711785204983245bcdea74bca65`  
+		Last Modified: Mon, 14 Dec 2026 19:52:59 GMT  
+		Size: 17.6 KB (17575 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `orientdb:3.2-tp3` - linux; arm64 variant v8
 
 ```console
-$ docker pull orientdb@sha256:8da4678c3bf8396a50cca2e765d8a68bbad845adc408249df4212fef2242a6c1
+$ docker pull orientdb@sha256:173f1b40230df404e8ed947ccdd4f0c3a6f6853df8804c655a79cc33c487db36
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **221.1 MB (221084245 bytes)**  
+-	Total Size: **221.1 MB (221149137 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d46a19018d0603dff0670f7145730eecc2e59b6c94223a506a356f97107f1cb7`
+-	Image ID: `sha256:22f8cde6455c6c67b51ca34bea13373c344a6d271637a2e99ac4087dcf651d0c`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -1228,39 +1228,39 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:21:08 GMT
+# Mon, 14 Dec 2026 19:52:43 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:21:08 GMT
+# Mon, 14 Dec 2026 19:52:43 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:21:08 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:21:08 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=fccbf9e9e5966d7f67031d216f189cde
-# Wed, 02 Dec 2026 06:21:08 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=23c1a23a4e9132490f3bac60ed58ee82e20db544
-# Wed, 02 Dec 2026 06:21:08 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-tp3/3.2.58/orientdb-tp3-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:21:08 GMT
+# Mon, 14 Dec 2026 19:52:43 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:43 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=c5f54969863e00fc6e5255830c09d2be
+# Mon, 14 Dec 2026 19:52:43 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=d7070cea71f0d265ccf0e98f4b2d047a8d9f45d9
+# Mon, 14 Dec 2026 19:52:43 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-tp3/3.2.59/orientdb-tp3-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:43 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-tp3-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-tp3-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-tp3-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-tp3-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 ADD gremlin-server.yaml /orientdb/config # buildkit
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 EXPOSE map[8182/tcp:{}]
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 CMD ["server.sh"]
 ```
 
@@ -1293,13 +1293,13 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1385841b2f9d39588e34a93fa83e5e1c92fa4a55f9624704b888a80f4be0c356`  
-		Last Modified: Wed, 02 Dec 2026 06:21:28 GMT  
-		Size: 105.7 MB (105682696 bytes)  
+	-	`sha256:8f33ebdf3408bb05d6837ad919ed977c31ecbd495097e4c72c896a9db568e79c`  
+		Last Modified: Mon, 14 Dec 2026 19:53:09 GMT  
+		Size: 105.7 MB (105747583 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79ea020f401397b223d81be7a7a9537a6b2abc196099a61a583a92366bf99926`  
-		Last Modified: Wed, 02 Dec 2026 06:21:26 GMT  
-		Size: 1.4 KB (1368 bytes)  
+	-	`sha256:a9980b3375babc48fdbea1feea82ffc19dd7bd52c52b9cb250cf059011ea63cc`  
+		Last Modified: Mon, 14 Dec 2026 19:53:06 GMT  
+		Size: 1.4 KB (1373 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -1309,31 +1309,31 @@ CMD ["server.sh"]
 ### `orientdb:3.2-tp3` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:2b0cbffa2893dba680a18b4d2c25d2ac7d10dca0a8ece15cfd944c90cca47282
+$ docker pull orientdb@sha256:2471b833b0f7124f0beb96027c39f060c1eb4028238b943cd567e5850311c29a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5584276 bytes)**  
+-	Total Size: **5.6 MB (5582968 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9c75f390827b27bf5d152b5182d7265f535e9edcf93abcbe3b638bb3a32c9f71`
+-	Image ID: `sha256:1e554a15c39e53999beb79df69f3232109305e06b9c0e8b59b4e698e34ab4727`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7c7878c65dc78515b67b6c8b6008f3554138f431465ffb3402d8e9e415f7602b`  
-		Last Modified: Wed, 02 Dec 2026 06:21:26 GMT  
-		Size: 5.6 MB (5566610 bytes)  
+	-	`sha256:cedc40f28ea7748ed3a782607ea6119d97af819a43bb01c62098951b86177609`  
+		Last Modified: Mon, 14 Dec 2026 19:53:07 GMT  
+		Size: 5.6 MB (5565298 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57d71cb1fed14530343e8a53627c7156f8be177185b063980209740f49a6cd61`  
-		Last Modified: Wed, 02 Dec 2026 06:21:25 GMT  
-		Size: 17.7 KB (17666 bytes)  
+	-	`sha256:98c1f24ab4b843b68db594eefa449f25834c86d971ad84e9d55631cda1ee77c8`  
+		Last Modified: Mon, 14 Dec 2026 19:53:06 GMT  
+		Size: 17.7 KB (17670 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `orientdb:3.2.58`
+## `orientdb:3.2.59`
 
 ```console
-$ docker pull orientdb@sha256:64a212b2001e601c38d52cebf15d799def2a6fedd1666e96498704f6268ed1a0
+$ docker pull orientdb@sha256:3fd370323ee7abff95d7863ff9713ab4cae88ff452f33fc763370647f1ea89a4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1343,16 +1343,16 @@ $ docker pull orientdb@sha256:64a212b2001e601c38d52cebf15d799def2a6fedd1666e9649
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `orientdb:3.2.58` - linux; amd64
+### `orientdb:3.2.59` - linux; amd64
 
 ```console
-$ docker pull orientdb@sha256:5616ae626809e23fe69ff32e4bb0bcda7ccf020368f24b266b61bf896145fea7
+$ docker pull orientdb@sha256:361a77a528f83ba8d1e1b032299b3b979cde6dac5815596b832ed1deddbbff57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **190.3 MB (190341223 bytes)**  
+-	Total Size: **190.4 MB (190444287 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:26643461b3a5075aa985c087214954f4284280583a8dfa954a8337f0531ba222`
+-	Image ID: `sha256:99fdedc49d0243fdfe6597500cf26d47a040de634d2bf902d16ad6c27ba39e23`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -1401,35 +1401,35 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=7f37e14768eff951f30ab6beb2509114
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=6f13f6df18bf581a6c741f61ca60d5e85147f69a
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-community/3.2.58/orientdb-community-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=ff504c24f862821058e304adef8d0d96
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=5e3b578e94edcac72e866d93866fdbd4e2c7ebf3
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-community/3.2.59/orientdb-community-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:36 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-community-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-community-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 CMD ["server.sh"]
 ```
 
@@ -1462,49 +1462,49 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6236dc87865006b69009d50bac72cb8273584116ca6aa56384d96919c02cc910`  
-		Last Modified: Wed, 02 Dec 2026 06:21:03 GMT  
-		Size: 72.8 MB (72820028 bytes)  
+	-	`sha256:10dae51f25c53d82ee293e76e3bffff67d4322c6a0e4813d5e04be2d73764201`  
+		Last Modified: Mon, 14 Dec 2026 19:52:56 GMT  
+		Size: 72.9 MB (72923092 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `orientdb:3.2.58` - unknown; unknown
+### `orientdb:3.2.59` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:fd190f0ffb5eb3d9aaf31dfe02e5e167aa0f25408882e27d983dd5902df49fdb
+$ docker pull orientdb@sha256:87753af24f556ce08f747650a3148186a59ba4f3d4181c4c2f531cc5b5bbd76a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5441931 bytes)**  
+-	Total Size: **5.4 MB (5441936 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5758af634e712c3076d4da446d30a79155d56b05b9438f2a2115c9a497d7d49b`
+-	Image ID: `sha256:2aa848a4ec15ed13e20a5cdc751f25a6ca651bf7858287a5462a81a8292793dd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1431fc63d9bb20338a32761bef53f8efa82e457d5b44a0114804b994714e57fe`  
-		Last Modified: Wed, 02 Dec 2026 06:21:01 GMT  
+	-	`sha256:d98777be2721f884f0c08de598407fad74b59c513b957aee2b7fcfffbcbb74ec`  
+		Last Modified: Mon, 14 Dec 2026 19:52:55 GMT  
 		Size: 5.4 MB (5426844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:12d7b01c2cebbe1984d9095c4c60c5f8868b8296892a803a78c41e0a9e91996d`  
-		Last Modified: Wed, 02 Dec 2026 06:21:01 GMT  
-		Size: 15.1 KB (15087 bytes)  
+	-	`sha256:5c508a9dcdaeee1e71e49408f46a8c041ab34ba787e6a303f2ef08c07b5495bc`  
+		Last Modified: Mon, 14 Dec 2026 19:52:54 GMT  
+		Size: 15.1 KB (15092 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `orientdb:3.2.58` - linux; arm64 variant v8
+### `orientdb:3.2.59` - linux; arm64 variant v8
 
 ```console
-$ docker pull orientdb@sha256:f8ac309ccfdd5d4a8034210a435778e766b7ddc5b23e7486fa51fff3ed990191
+$ docker pull orientdb@sha256:7ca19d126acdc5058e7dc31065d72d8117e381789e354793755eceb1b09e3592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **188.2 MB (188220189 bytes)**  
+-	Total Size: **188.3 MB (188323258 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a50a4f4db7e7f891dab0f7c547ea87d8c5919d37931d7e9d32926a150dfa05fb`
+-	Image ID: `sha256:3d32fb4fa66bc9255a982c6204bb035b2063fcce87bd9cc0c394937a229fa86f`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -1553,35 +1553,35 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=7f37e14768eff951f30ab6beb2509114
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=6f13f6df18bf581a6c741f61ca60d5e85147f69a
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-community/3.2.58/orientdb-community-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=ff504c24f862821058e304adef8d0d96
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=5e3b578e94edcac72e866d93866fdbd4e2c7ebf3
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-community/3.2.59/orientdb-community-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:42 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-community-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-community-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 CMD ["server.sh"]
 ```
 
@@ -1614,43 +1614,43 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aff8215fe43ca8a3bd196c14e9c244234eb17ff304273a718a9e21565d5a7a79`  
-		Last Modified: Wed, 02 Dec 2026 06:21:22 GMT  
-		Size: 72.8 MB (72820008 bytes)  
+	-	`sha256:8c6e17741d77d645d762272910699eff41206604157fc72babb11a4c50fd2f54`  
+		Last Modified: Mon, 14 Dec 2026 19:53:06 GMT  
+		Size: 72.9 MB (72923077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `orientdb:3.2.58` - unknown; unknown
+### `orientdb:3.2.59` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:8c17b2572ed541aad84c8d3c01dcc72ed2bd8b32a79c34ebc0c09d679dc6866e
+$ docker pull orientdb@sha256:9825c9c6ede52a1dc0b6c83d2f1218d3f4eb6cbe614d384e4e6ed48df1e2a987
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5442395 bytes)**  
+-	Total Size: **5.4 MB (5442401 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7a02c056f73f851ec01c34bbd98178454274071e44dd73ee5b405cfef03aac98`
+-	Image ID: `sha256:e5f30d9c38b770f6882e457e407178674807dcc2efb36656289f4f2401246401`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2f4af9f00c6aaf3b11ef35b6ecb3c983a1df3142b72acc428f1123ea36f0d768`  
-		Last Modified: Wed, 02 Dec 2026 06:21:20 GMT  
+	-	`sha256:9616b95db5cbd8e3fc110d5441ccb2f0e7f9792ab8e40a95c3bb5f49474861aa`  
+		Last Modified: Mon, 14 Dec 2026 19:53:04 GMT  
 		Size: 5.4 MB (5427201 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bfeec73cd4e0f1d653a65bd2045a04e83db95d3046dafdb2686db93d2d9485a0`  
-		Last Modified: Wed, 02 Dec 2026 06:21:19 GMT  
-		Size: 15.2 KB (15194 bytes)  
+	-	`sha256:37aa154d213f3187ceba8068f60c3f7b4ac205bc10db61484cbe1a6fa883dfe4`  
+		Last Modified: Mon, 14 Dec 2026 19:53:03 GMT  
+		Size: 15.2 KB (15200 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `orientdb:3.2.58-tp3`
+## `orientdb:3.2.59-tp3`
 
 ```console
-$ docker pull orientdb@sha256:53d3988cc6194d88b2375c5c0bbea26f57eff8a9df0f37839dfafeee604f9097
+$ docker pull orientdb@sha256:f99d012fd3c76dbfced4e33d0ddff9b533677b23febea23f99021b29a457da95
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1660,16 +1660,16 @@ $ docker pull orientdb@sha256:53d3988cc6194d88b2375c5c0bbea26f57eff8a9df0f37839d
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `orientdb:3.2.58-tp3` - linux; amd64
+### `orientdb:3.2.59-tp3` - linux; amd64
 
 ```console
-$ docker pull orientdb@sha256:6299df246cd6b2c7d19f3255ff64ec26169b74247d4c900215c668476e2c1492
+$ docker pull orientdb@sha256:d6c8321ca80448e8eca7162e55e5620aaaed1ac16ef644322b01c3054474a801
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **223.2 MB (223205289 bytes)**  
+-	Total Size: **223.3 MB (223270156 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c7cd676ce692dadea620fcd1c8c59561456fe375870be317aba48782db08882b`
+-	Image ID: `sha256:64762f7e7e6f662bac02ed02aad16894c5efbb772768ffb929c901ee348ae43e`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -1718,39 +1718,39 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:20:49 GMT
+# Mon, 14 Dec 2026 19:52:37 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:20:49 GMT
+# Mon, 14 Dec 2026 19:52:37 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:20:49 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:20:49 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=fccbf9e9e5966d7f67031d216f189cde
-# Wed, 02 Dec 2026 06:20:49 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=23c1a23a4e9132490f3bac60ed58ee82e20db544
-# Wed, 02 Dec 2026 06:20:49 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-tp3/3.2.58/orientdb-tp3-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:20:49 GMT
+# Mon, 14 Dec 2026 19:52:37 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:37 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=c5f54969863e00fc6e5255830c09d2be
+# Mon, 14 Dec 2026 19:52:37 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=d7070cea71f0d265ccf0e98f4b2d047a8d9f45d9
+# Mon, 14 Dec 2026 19:52:37 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-tp3/3.2.59/orientdb-tp3-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:37 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-tp3-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-tp3-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-tp3-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-tp3-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 ADD gremlin-server.yaml /orientdb/config # buildkit
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 EXPOSE map[8182/tcp:{}]
-# Wed, 02 Dec 2026 06:20:51 GMT
+# Mon, 14 Dec 2026 19:52:44 GMT
 CMD ["server.sh"]
 ```
 
@@ -1783,53 +1783,53 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8209c57fcaed8babd81001ee1d67c19e6f25e7b44a8061ba5a80dc249ea20bc`  
-		Last Modified: Wed, 02 Dec 2026 06:21:07 GMT  
-		Size: 105.7 MB (105682720 bytes)  
+	-	`sha256:481a6438f9ebafaf9f0fe2de812618b95e878f24ba3700c8565432cdd33a22aa`  
+		Last Modified: Mon, 14 Dec 2026 19:53:01 GMT  
+		Size: 105.7 MB (105747592 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a22f11f2dd65a3dab0ca2943df3b9020d030f0d6a3a2851f02e4917b925a4b2`  
-		Last Modified: Wed, 02 Dec 2026 06:21:05 GMT  
-		Size: 1.4 KB (1374 bytes)  
+	-	`sha256:8d31d04f99541503c3ac12264e0f2ae6366fe30c3066fc6f7979bd307d9b0f85`  
+		Last Modified: Mon, 14 Dec 2026 19:52:59 GMT  
+		Size: 1.4 KB (1369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `orientdb:3.2.58-tp3` - unknown; unknown
+### `orientdb:3.2.59-tp3` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:4acbf6ed1c9d4386902b70fdf19d85f7e31a9c85b49da14f4ab85aef2e041b4f
+$ docker pull orientdb@sha256:fadcb5be361cadcd5676599c4992e816ab23188a0c2d49d3e88239389165fc39
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5583838 bytes)**  
+-	Total Size: **5.6 MB (5582528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:76cf3fb9f94c353b5dfd383c00723f88b9fa425a36ddf02c47c03232787b46be`
+-	Image ID: `sha256:6ecd6362e1781fc5ffedbf3a90c6e3fb976cd4fbec75859be76b3b7dcfbf52df`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df6d72b1bddaac404c740d9ef2555bba695a9acf866cb6d74c49e9d74616bccf`  
-		Last Modified: Wed, 02 Dec 2026 06:21:05 GMT  
-		Size: 5.6 MB (5566265 bytes)  
+	-	`sha256:260dd02c34458f575000b2fe2a998165b84f1f84150d48ced0f2944047ef02b1`  
+		Last Modified: Mon, 14 Dec 2026 19:52:59 GMT  
+		Size: 5.6 MB (5564953 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a5b8ff0c10827eb7e8ebbe73a3642f0d5811134a2ab5f8c33c443bf8d5da3b7f`  
-		Last Modified: Wed, 02 Dec 2026 06:21:04 GMT  
-		Size: 17.6 KB (17573 bytes)  
+	-	`sha256:2b9e05948042f87787d22e89d9fccceeaf619711785204983245bcdea74bca65`  
+		Last Modified: Mon, 14 Dec 2026 19:52:59 GMT  
+		Size: 17.6 KB (17575 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `orientdb:3.2.58-tp3` - linux; arm64 variant v8
+### `orientdb:3.2.59-tp3` - linux; arm64 variant v8
 
 ```console
-$ docker pull orientdb@sha256:8da4678c3bf8396a50cca2e765d8a68bbad845adc408249df4212fef2242a6c1
+$ docker pull orientdb@sha256:173f1b40230df404e8ed947ccdd4f0c3a6f6853df8804c655a79cc33c487db36
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **221.1 MB (221084245 bytes)**  
+-	Total Size: **221.1 MB (221149137 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d46a19018d0603dff0670f7145730eecc2e59b6c94223a506a356f97107f1cb7`
+-	Image ID: `sha256:22f8cde6455c6c67b51ca34bea13373c344a6d271637a2e99ac4087dcf651d0c`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -1878,39 +1878,39 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:21:08 GMT
+# Mon, 14 Dec 2026 19:52:43 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:21:08 GMT
+# Mon, 14 Dec 2026 19:52:43 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:21:08 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:21:08 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=fccbf9e9e5966d7f67031d216f189cde
-# Wed, 02 Dec 2026 06:21:08 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=23c1a23a4e9132490f3bac60ed58ee82e20db544
-# Wed, 02 Dec 2026 06:21:08 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-tp3/3.2.58/orientdb-tp3-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:21:08 GMT
+# Mon, 14 Dec 2026 19:52:43 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:43 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=c5f54969863e00fc6e5255830c09d2be
+# Mon, 14 Dec 2026 19:52:43 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=d7070cea71f0d265ccf0e98f4b2d047a8d9f45d9
+# Mon, 14 Dec 2026 19:52:43 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-tp3/3.2.59/orientdb-tp3-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:43 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-tp3-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-tp3-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-tp3-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-tp3-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 ADD gremlin-server.yaml /orientdb/config # buildkit
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 EXPOSE map[8182/tcp:{}]
-# Wed, 02 Dec 2026 06:21:10 GMT
+# Mon, 14 Dec 2026 19:52:51 GMT
 CMD ["server.sh"]
 ```
 
@@ -1943,47 +1943,47 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1385841b2f9d39588e34a93fa83e5e1c92fa4a55f9624704b888a80f4be0c356`  
-		Last Modified: Wed, 02 Dec 2026 06:21:28 GMT  
-		Size: 105.7 MB (105682696 bytes)  
+	-	`sha256:8f33ebdf3408bb05d6837ad919ed977c31ecbd495097e4c72c896a9db568e79c`  
+		Last Modified: Mon, 14 Dec 2026 19:53:09 GMT  
+		Size: 105.7 MB (105747583 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79ea020f401397b223d81be7a7a9537a6b2abc196099a61a583a92366bf99926`  
-		Last Modified: Wed, 02 Dec 2026 06:21:26 GMT  
-		Size: 1.4 KB (1368 bytes)  
+	-	`sha256:a9980b3375babc48fdbea1feea82ffc19dd7bd52c52b9cb250cf059011ea63cc`  
+		Last Modified: Mon, 14 Dec 2026 19:53:06 GMT  
+		Size: 1.4 KB (1373 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `orientdb:3.2.58-tp3` - unknown; unknown
+### `orientdb:3.2.59-tp3` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:2b0cbffa2893dba680a18b4d2c25d2ac7d10dca0a8ece15cfd944c90cca47282
+$ docker pull orientdb@sha256:2471b833b0f7124f0beb96027c39f060c1eb4028238b943cd567e5850311c29a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5584276 bytes)**  
+-	Total Size: **5.6 MB (5582968 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9c75f390827b27bf5d152b5182d7265f535e9edcf93abcbe3b638bb3a32c9f71`
+-	Image ID: `sha256:1e554a15c39e53999beb79df69f3232109305e06b9c0e8b59b4e698e34ab4727`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7c7878c65dc78515b67b6c8b6008f3554138f431465ffb3402d8e9e415f7602b`  
-		Last Modified: Wed, 02 Dec 2026 06:21:26 GMT  
-		Size: 5.6 MB (5566610 bytes)  
+	-	`sha256:cedc40f28ea7748ed3a782607ea6119d97af819a43bb01c62098951b86177609`  
+		Last Modified: Mon, 14 Dec 2026 19:53:07 GMT  
+		Size: 5.6 MB (5565298 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57d71cb1fed14530343e8a53627c7156f8be177185b063980209740f49a6cd61`  
-		Last Modified: Wed, 02 Dec 2026 06:21:25 GMT  
-		Size: 17.7 KB (17666 bytes)  
+	-	`sha256:98c1f24ab4b843b68db594eefa449f25834c86d971ad84e9d55631cda1ee77c8`  
+		Last Modified: Mon, 14 Dec 2026 19:53:06 GMT  
+		Size: 17.7 KB (17670 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `orientdb:latest`
 
 ```console
-$ docker pull orientdb@sha256:64a212b2001e601c38d52cebf15d799def2a6fedd1666e96498704f6268ed1a0
+$ docker pull orientdb@sha256:3fd370323ee7abff95d7863ff9713ab4cae88ff452f33fc763370647f1ea89a4
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1996,13 +1996,13 @@ $ docker pull orientdb@sha256:64a212b2001e601c38d52cebf15d799def2a6fedd1666e9649
 ### `orientdb:latest` - linux; amd64
 
 ```console
-$ docker pull orientdb@sha256:5616ae626809e23fe69ff32e4bb0bcda7ccf020368f24b266b61bf896145fea7
+$ docker pull orientdb@sha256:361a77a528f83ba8d1e1b032299b3b979cde6dac5815596b832ed1deddbbff57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **190.3 MB (190341223 bytes)**  
+-	Total Size: **190.4 MB (190444287 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:26643461b3a5075aa985c087214954f4284280583a8dfa954a8337f0531ba222`
+-	Image ID: `sha256:99fdedc49d0243fdfe6597500cf26d47a040de634d2bf902d16ad6c27ba39e23`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -2051,35 +2051,35 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:09:04 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=7f37e14768eff951f30ab6beb2509114
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=6f13f6df18bf581a6c741f61ca60d5e85147f69a
-# Wed, 02 Dec 2026 06:20:45 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-community/3.2.58/orientdb-community-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:20:45 GMT
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=ff504c24f862821058e304adef8d0d96
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=5e3b578e94edcac72e866d93866fdbd4e2c7ebf3
+# Mon, 14 Dec 2026 19:52:36 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-community/3.2.59/orientdb-community-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:36 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-community-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-community-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:20:47 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 CMD ["server.sh"]
 ```
 
@@ -2112,9 +2112,9 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6236dc87865006b69009d50bac72cb8273584116ca6aa56384d96919c02cc910`  
-		Last Modified: Wed, 02 Dec 2026 06:21:03 GMT  
-		Size: 72.8 MB (72820028 bytes)  
+	-	`sha256:10dae51f25c53d82ee293e76e3bffff67d4322c6a0e4813d5e04be2d73764201`  
+		Last Modified: Mon, 14 Dec 2026 19:52:56 GMT  
+		Size: 72.9 MB (72923092 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -2124,37 +2124,37 @@ CMD ["server.sh"]
 ### `orientdb:latest` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:fd190f0ffb5eb3d9aaf31dfe02e5e167aa0f25408882e27d983dd5902df49fdb
+$ docker pull orientdb@sha256:87753af24f556ce08f747650a3148186a59ba4f3d4181c4c2f531cc5b5bbd76a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5441931 bytes)**  
+-	Total Size: **5.4 MB (5441936 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5758af634e712c3076d4da446d30a79155d56b05b9438f2a2115c9a497d7d49b`
+-	Image ID: `sha256:2aa848a4ec15ed13e20a5cdc751f25a6ca651bf7858287a5462a81a8292793dd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1431fc63d9bb20338a32761bef53f8efa82e457d5b44a0114804b994714e57fe`  
-		Last Modified: Wed, 02 Dec 2026 06:21:01 GMT  
+	-	`sha256:d98777be2721f884f0c08de598407fad74b59c513b957aee2b7fcfffbcbb74ec`  
+		Last Modified: Mon, 14 Dec 2026 19:52:55 GMT  
 		Size: 5.4 MB (5426844 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:12d7b01c2cebbe1984d9095c4c60c5f8868b8296892a803a78c41e0a9e91996d`  
-		Last Modified: Wed, 02 Dec 2026 06:21:01 GMT  
-		Size: 15.1 KB (15087 bytes)  
+	-	`sha256:5c508a9dcdaeee1e71e49408f46a8c041ab34ba787e6a303f2ef08c07b5495bc`  
+		Last Modified: Mon, 14 Dec 2026 19:52:54 GMT  
+		Size: 15.1 KB (15092 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `orientdb:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull orientdb@sha256:f8ac309ccfdd5d4a8034210a435778e766b7ddc5b23e7486fa51fff3ed990191
+$ docker pull orientdb@sha256:7ca19d126acdc5058e7dc31065d72d8117e381789e354793755eceb1b09e3592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **188.2 MB (188220189 bytes)**  
+-	Total Size: **188.3 MB (188323258 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a50a4f4db7e7f891dab0f7c547ea87d8c5919d37931d7e9d32926a150dfa05fb`
+-	Image ID: `sha256:3d32fb4fa66bc9255a982c6204bb035b2063fcce87bd9cc0c394937a229fa86f`
 -	Entrypoint: `["\/__cacert_entrypoint.sh"]`
 -	Default Command: `["server.sh"]`
 
@@ -2203,35 +2203,35 @@ RUN set -eux;     echo "Verifying install ...";     echo "javac -version"; javac
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
 # Wed, 02 Dec 2026 05:08:58 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 MAINTAINER OrientDB LTD (info@orientdb.com)
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
 ARG ORIENTDB_DOWNLOAD_SERVER
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_VERSION=3.2.58
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_MD5=7f37e14768eff951f30ab6beb2509114
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_SHA1=6f13f6df18bf581a6c741f61ca60d5e85147f69a
-# Wed, 02 Dec 2026 06:21:03 GMT
-ENV ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-community/3.2.58/orientdb-community-3.2.58.tar.gz
-# Wed, 02 Dec 2026 06:21:03 GMT
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_VERSION=3.2.59
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_MD5=ff504c24f862821058e304adef8d0d96
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_SHA1=5e3b578e94edcac72e866d93866fdbd4e2c7ebf3
+# Mon, 14 Dec 2026 19:52:42 GMT
+ENV ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-community/3.2.59/orientdb-community-3.2.59.tar.gz
+# Mon, 14 Dec 2026 19:52:42 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN apt update     && apt install -y curl wget     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 # ARGS: ORIENTDB_DOWNLOAD_SERVER=
 RUN mkdir /orientdb &&   wget  $ORIENTDB_DOWNLOAD_URL   && echo "$ORIENTDB_DOWNLOAD_MD5 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | md5sum -c -   && echo "$ORIENTDB_DOWNLOAD_SHA1 *orientdb-community-$ORIENTDB_VERSION.tar.gz" | sha1sum -c -   && tar -xvzf orientdb-community-$ORIENTDB_VERSION.tar.gz -C /orientdb --strip-components=1   && rm orientdb-community-$ORIENTDB_VERSION.tar.gz   && rm -rf /orientdb/databases/* # buildkit
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 ENV PATH=/orientdb/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 VOLUME [/orientdb/backup /orientdb/databases /orientdb/config]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 WORKDIR /orientdb
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 EXPOSE map[2424/tcp:{}]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 EXPOSE map[2480/tcp:{}]
-# Wed, 02 Dec 2026 06:21:05 GMT
+# Mon, 14 Dec 2026 19:52:49 GMT
 CMD ["server.sh"]
 ```
 
@@ -2264,9 +2264,9 @@ CMD ["server.sh"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aff8215fe43ca8a3bd196c14e9c244234eb17ff304273a718a9e21565d5a7a79`  
-		Last Modified: Wed, 02 Dec 2026 06:21:22 GMT  
-		Size: 72.8 MB (72820008 bytes)  
+	-	`sha256:8c6e17741d77d645d762272910699eff41206604157fc72babb11a4c50fd2f54`  
+		Last Modified: Mon, 14 Dec 2026 19:53:06 GMT  
+		Size: 72.9 MB (72923077 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -2276,23 +2276,23 @@ CMD ["server.sh"]
 ### `orientdb:latest` - unknown; unknown
 
 ```console
-$ docker pull orientdb@sha256:8c17b2572ed541aad84c8d3c01dcc72ed2bd8b32a79c34ebc0c09d679dc6866e
+$ docker pull orientdb@sha256:9825c9c6ede52a1dc0b6c83d2f1218d3f4eb6cbe614d384e4e6ed48df1e2a987
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5442395 bytes)**  
+-	Total Size: **5.4 MB (5442401 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7a02c056f73f851ec01c34bbd98178454274071e44dd73ee5b405cfef03aac98`
+-	Image ID: `sha256:e5f30d9c38b770f6882e457e407178674807dcc2efb36656289f4f2401246401`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2f4af9f00c6aaf3b11ef35b6ecb3c983a1df3142b72acc428f1123ea36f0d768`  
-		Last Modified: Wed, 02 Dec 2026 06:21:20 GMT  
+	-	`sha256:9616b95db5cbd8e3fc110d5441ccb2f0e7f9792ab8e40a95c3bb5f49474861aa`  
+		Last Modified: Mon, 14 Dec 2026 19:53:04 GMT  
 		Size: 5.4 MB (5427201 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bfeec73cd4e0f1d653a65bd2045a04e83db95d3046dafdb2686db93d2d9485a0`  
-		Last Modified: Wed, 02 Dec 2026 06:21:19 GMT  
-		Size: 15.2 KB (15194 bytes)  
+	-	`sha256:37aa154d213f3187ceba8068f60c3f7b4ac205bc10db61484cbe1a6fa883dfe4`  
+		Last Modified: Mon, 14 Dec 2026 19:53:03 GMT  
+		Size: 15.2 KB (15200 bytes)  
 		MIME: application/vnd.in-toto+json
