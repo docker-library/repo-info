@@ -1,7 +1,7 @@
 ## `mariadb:lts-ubi10`
 
 ```console
-$ docker pull mariadb@sha256:33fb6221bad2c11377328ad3ba0a01aef18ade61400bd8af12b57a0b0ec91e12
+$ docker pull mariadb@sha256:46ecbdff3f95bacce714a4808bf42d2f4b653345b7c4ee553e9c0f7bde5ee426
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18,647 +18,647 @@ $ docker pull mariadb@sha256:33fb6221bad2c11377328ad3ba0a01aef18ade61400bd8af12b
 ### `mariadb:lts-ubi10` - linux; amd64
 
 ```console
-$ docker pull mariadb@sha256:488670ae2c42e5a5e3a2a1f320d7fb5927b3f3fe0c4a363c9532874bab03051f
+$ docker pull mariadb@sha256:0fc4300edf1e5c6a98f9eacf9efc2c876d48a5f0d2811f2752aaac4b41f91374
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **169.8 MB (169788984 bytes)**  
+-	Total Size: **166.4 MB (166397682 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c8f67f07845fd9419eff126ab452ea6ed38f77f19d709df56223de8a4187b61`
+-	Image ID: `sha256:2e6dd54dcf70e9910c2690dae9b1321bb6b861024f5eac7f9e0ddf4396736efd`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mariadbd"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 LABEL io.openshift.tags="minimal rhel10"
-# Thu, 10 Dec 2026 14:04:26 GMT
+# Mon, 14 Dec 2026 06:18:44 GMT
 ENV container oci
-# Thu, 10 Dec 2026 14:04:27 GMT
-COPY dir:ab458fa7272a8e61af80de09add69cf6bc84ecd4078a2cb54850b13e0010837b in /      
-# Thu, 10 Dec 2026 14:04:27 GMT
+# Mon, 14 Dec 2026 06:18:45 GMT
+COPY dir:7d3488795de00503d9f51bb40606c37087f3214cb49f84d4057a71c9c90dc15d in /      
+# Mon, 14 Dec 2026 06:18:45 GMT
 COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 14:04:27 GMT
+# Mon, 14 Dec 2026 06:18:45 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 14:04:27 GMT
-COPY dir:655ae7b17d3ac8812198d83545f1b7de6e25438837546329f04695037fddcafc in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 14:04:28 GMT
-COPY dir:655ae7b17d3ac8812198d83545f1b7de6e25438837546329f04695037fddcafc in /root/buildinfo/      
-# Thu, 10 Dec 2026 14:04:28 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T14:04:01Z" "org.opencontainers.image.revision"="2336a28ac561e696932b26acf927b27fed384a62" "build-date"="2026-12-10T14:04:01Z" "architecture"="x86_64" "vcs-ref"="2336a28ac561e696932b26acf927b27fed384a62" "vcs-type"="git" "release"="1796911023"org.opencontainers.image.created=2026-12-10T14:04:01Z,org.opencontainers.image.revision=2336a28ac561e696932b26acf927b27fed384a62
-# Fri, 11 Dec 2026 00:30:51 GMT
+# Mon, 14 Dec 2026 06:18:45 GMT
+COPY dir:d948bbd6fa8189f04e5959127b5382947afe6ba256eb206df37574d69e711881 in /usr/share/buildinfo/      
+# Mon, 14 Dec 2026 06:18:46 GMT
+COPY dir:d948bbd6fa8189f04e5959127b5382947afe6ba256eb206df37574d69e711881 in /root/buildinfo/      
+# Mon, 14 Dec 2026 06:18:46 GMT
+LABEL "org.opencontainers.image.created"="2026-12-14T06:18:20Z" "org.opencontainers.image.revision"="2898f2f2eda3cd80b14c14bb24929c1dc417f0d7" "build-date"="2026-12-14T06:18:20Z" "architecture"="x86_64" "vcs-ref"="2898f2f2eda3cd80b14c14bb24929c1dc417f0d7" "vcs-type"="git" "release"="1797228972"org.opencontainers.image.created=2026-12-14T06:18:20Z,org.opencontainers.image.revision=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7
+# Mon, 14 Dec 2026 21:43:46 GMT
 COPY openssl-fips.conf /etc/pki/tls/openssl-fips.cnf # buildkit
-# Fri, 11 Dec 2026 00:30:55 GMT
+# Mon, 14 Dec 2026 21:43:49 GMT
 ENV OPENSSL_CONF=/etc/pki/tls/openssl-fips.cnf
-# Fri, 11 Dec 2026 00:30:55 GMT
+# Mon, 14 Dec 2026 21:43:49 GMT
 RUN microdnf install -y shadow-utils && 	groupadd --gid 999 -r mysql && 	useradd -r -g mysql mysql --home-dir /var/lib/mysql --uid 999 && 	microdnf remove -y shadow-utils && 	microdnf clean all # buildkit
-# Fri, 11 Dec 2026 00:30:55 GMT
+# Mon, 14 Dec 2026 21:43:49 GMT
 ENV GOSU_VERSION=1.20
-# Fri, 11 Dec 2026 00:31:01 GMT
+# Mon, 14 Dec 2026 21:43:53 GMT
 RUN set -eux; 	rpmArch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$rpmArch" in 		aarch64) dpkgArch='arm64' ;; 		armv7*) dpkgArch='armhf' ;; 		i686) dpkgArch='i386' ;; 		ppc64le) dpkgArch='ppc64el' ;; 		s390x|riscv64) dpkgArch=$rpmArch ;; 		x86_64) dpkgArch='amd64' ;; 		*) echo >&2 "error: unknown/unsupported architecture '$rpmArch'"; exit 1 ;; 	esac; 	curl --fail --location --output /usr/local/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch} ; 	curl --fail --location --output /usr/local/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch}.asc; 	GNUPGHOME="$(mktemp -d)"; 	export GNUPGHOME; 	microdnf install -y gnupg2; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	chmod a+x /usr/local/bin/gosu; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	gosu --version; 	gosu nobody true # buildkit
-# Fri, 11 Dec 2026 00:31:02 GMT
+# Mon, 14 Dec 2026 21:43:53 GMT
 COPY --chmod=0644 docker.cnf /etc/my.cnf.d/ # buildkit
-# Fri, 11 Dec 2026 00:31:02 GMT
+# Mon, 14 Dec 2026 21:43:53 GMT
 COPY MariaDB.repo /etc/yum.repos.d/ # buildkit
-# Fri, 11 Dec 2026 00:31:02 GMT
+# Mon, 14 Dec 2026 21:43:53 GMT
 LABEL name=MariaDB Server vendor=MariaDB Community version=12.3.4 release=Refer to Annotations org.opencontainers.image.{revision,source} summary=MariaDB Database description=MariaDB Database for relational SQL
-# Fri, 11 Dec 2026 00:31:02 GMT
+# Mon, 14 Dec 2026 21:43:53 GMT
 LABEL org.opencontainers.image.authors=MariaDB Community org.opencontainers.image.title=MariaDB Database org.opencontainers.image.description=MariaDB Database for relational SQL org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/ org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal org.opencontainers.image.licenses=GPL-2.0 org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker org.opencontainers.image.vendor=MariaDB Community org.opencontainers.image.version=12.3.4 org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker
-# Fri, 11 Dec 2026 00:31:02 GMT
+# Mon, 14 Dec 2026 21:43:53 GMT
 ARG MARIADB_VERSION=12.3.4
-# Fri, 11 Dec 2026 00:31:02 GMT
+# Mon, 14 Dec 2026 21:43:53 GMT
 ENV MARIADB_VERSION=12.3.4
-# Fri, 11 Dec 2026 00:31:31 GMT
+# Mon, 14 Dec 2026 21:44:16 GMT
 # ARGS: MARIADB_VERSION=12.3.4
 RUN set -eux ; 	curl --fail https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10 --output /tmp/epelkey.txt ; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME ; 	gpg --batch --import /tmp/epelkey.txt ; 	gpg --batch --armor --export 7D8D15CBFC4E62688591FB2633D98517E37ED158 > /tmp/epelkey.txt ; 	rpmkeys --import /tmp/epelkey.txt ; 	curl --fail https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm --output /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -K /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -ivh /tmp/epel-release-latest-10.noarch.rpm ; 	rm /tmp/epelkey.txt /tmp/epel-release-latest-10.noarch.rpm ; 	curl --fail https://archive.mariadb.org/PublicKey --output /tmp/MariaDB-Server-GPG-KEY ; 	gpg --batch --import /tmp/MariaDB-Server-GPG-KEY; 	gpg --batch --armor --export 177F4010FE56CA3336300305F1656F24C74CD1D8 > /tmp/MariaDB-Server-GPG-KEY ; 	rpmkeys --import /tmp/MariaDB-Server-GPG-KEY ; 	rm -rf "$GNUPGHOME" /tmp/MariaDB-Server-GPG-KEY ; 	unset GNUPGHOME ; 	microdnf update -y ; 	microdnf install -y tzdata ; 	microdnf install --enablerepo=epel --disablerepo=mariadb --releasever=10.1 -y procps-ng zstd xz gzip tar jemalloc gperftools-libs pwgen pv util-linux-core ; 	mkdir -p /etc/mysql/conf.d /etc/mysql/mariadb.conf.d/ /var/lib/mysql/mysql /run/mariadb /usr/lib64/galera ; 	chmod ugo+rwx,o+t /run/mariadb ; 	microdnf install -y MariaDB-backup-${MARIADB_VERSION}  MariaDB-server-galera-${MARIADB_VERSION} ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib/libgalera_smm.so ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib64/galera/libgalera_smm.so ; 	openssl list -providers | awk '/^\s*fips/{f=1} f && /status: active/{print "FIPS is active"; found=1; exit 0} END { if (!found) { print "FIPS is not active"; exit 1} }'; 	microdnf clean all ; 	rmdir /var/lib/mysql/mysql ; 	chown -R mysql:mysql /var/lib/mysql /run/mariadb ; 	mkdir /licenses ; 	ln -s /usr/share/doc/MariaDB-server-${MARIADB_VERSION}/COPYING /licenses/GPL-2 ; 	ln -s /usr/share/licenses /licenses/package-licenses ; 	ln -s Apache-2.0-license /licenses/gosu # buildkit
-# Fri, 11 Dec 2026 00:31:31 GMT
+# Mon, 14 Dec 2026 21:44:16 GMT
 VOLUME [/var/lib/mysql]
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:44:17 GMT
 # ARGS: MARIADB_VERSION=12.3.4
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:44:17 GMT
 COPY healthcheck.sh /usr/local/bin/healthcheck.sh # buildkit
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:44:17 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:44:17 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:44:17 GMT
 USER mysql
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:44:17 GMT
 EXPOSE map[3306/tcp:{}]
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:44:17 GMT
 CMD ["mariadbd"]
 ```
 
 -	Layers:
-	-	`sha256:2c68a302c0fe515f22bf7e4d4c5cc9862dce15b12b76eaa8787c460e894e2462`  
-		Last Modified: Thu, 10 Dec 2026 15:06:44 GMT  
-		Size: 35.0 MB (34994334 bytes)  
+	-	`sha256:b2e3d6f312f235c6d2a70b54a5e47c3cca5817f8d5d23a250650bfa2b5593407`  
+		Last Modified: Mon, 14 Dec 2026 07:22:24 GMT  
+		Size: 35.0 MB (35001437 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7be6b3dd5b39384fbeb81e7ed5f25a9280ef45d9f14eda4a0fb40603c22b8652`  
-		Last Modified: Fri, 11 Dec 2026 00:31:53 GMT  
-		Size: 283.0 B  
+	-	`sha256:9253fb2caf50474ba198fb8187f29b5e218e4a9f17afe5216002b965f293790c`  
+		Last Modified: Mon, 14 Dec 2026 21:44:36 GMT  
+		Size: 282.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46a707fd088508e0109d629a2cb35ce2d977e273249cef612572ee9772e46f58`  
-		Last Modified: Fri, 11 Dec 2026 00:31:53 GMT  
-		Size: 2.3 MB (2324265 bytes)  
+	-	`sha256:74e060593e2e1fa86d87dfb1ca066191a0602c9d1c66059f9c533bcbb61d0e86`  
+		Last Modified: Mon, 14 Dec 2026 21:44:37 GMT  
+		Size: 2.3 MB (2322677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bea1ccfe1f5459cde2819f7dad316a6ca594a05f653cec16707f022f7a9566e6`  
-		Last Modified: Fri, 11 Dec 2026 00:31:53 GMT  
-		Size: 10.2 MB (10227878 bytes)  
+	-	`sha256:13a3c5716cfdae7cb64daa467f77072f439bc5f48b73fabccd3d38e324704ca6`  
+		Last Modified: Mon, 14 Dec 2026 21:44:37 GMT  
+		Size: 10.2 MB (10228953 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7afe054c7747f9b94e8feb88a084041051bb7ac320a25eddcb869cd913de0dc9`  
-		Last Modified: Fri, 11 Dec 2026 00:31:53 GMT  
-		Size: 301.0 B  
+	-	`sha256:ca5bb0ac211dbe3d3e18fd45e6121fe0c6c905cc482d6c93136b5923b8084ca8`  
+		Last Modified: Mon, 14 Dec 2026 21:44:37 GMT  
+		Size: 299.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:25315eb945da4d0be0db35c6a052883abe5365100aef08a69606daebfeaed4a8`  
-		Last Modified: Fri, 11 Dec 2026 00:31:54 GMT  
-		Size: 335.0 B  
+	-	`sha256:9e0ddfd29134d4c364c216d6c734ec9ac9106c41a55e324d591dba3be147efec`  
+		Last Modified: Mon, 14 Dec 2026 21:44:38 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d16c497d9c6808143244c3c668aeeb88dec2495876713bfeaa2aeae3a7c6929d`  
-		Last Modified: Fri, 11 Dec 2026 00:31:57 GMT  
-		Size: 122.2 MB (122228763 bytes)  
+	-	`sha256:51f2181cfe6f0d260bf609e76b09fc9407ec2d6666ee1beaecae8fca8603f6b3`  
+		Last Modified: Mon, 14 Dec 2026 21:44:40 GMT  
+		Size: 118.8 MB (118830883 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d069a2862644f7bd8f7801c5b6760862db4896b34a6433a13c0586f40cf7a0b1`  
-		Last Modified: Fri, 11 Dec 2026 00:31:54 GMT  
+	-	`sha256:475e7a76089cafae73934044bfae3615ffb07c8b884a0f26db00d1ac6789b1a2`  
+		Last Modified: Mon, 14 Dec 2026 21:44:38 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8e0e13257bcfdb54a0229ce9b4f92ac9f93121c74e26f3a6679a1a93e0fc898`  
-		Last Modified: Fri, 11 Dec 2026 00:31:55 GMT  
-		Size: 4.2 KB (4217 bytes)  
+	-	`sha256:7335eff28a7a0609dc16d2132826a9f3adc3660ac287f460da8680ec9ae9d004`  
+		Last Modified: Mon, 14 Dec 2026 21:44:38 GMT  
+		Size: 4.2 KB (4214 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:446bc034a4fef6f3403dd03ca2654352477ab041164d3629371a4f328af30938`  
-		Last Modified: Fri, 11 Dec 2026 00:31:55 GMT  
+	-	`sha256:25fa51db91fb3d74b43767f62d20ae34b65363a98c72e12f97cdea4a5dc7e350`  
+		Last Modified: Mon, 14 Dec 2026 21:44:39 GMT  
+		Size: 8.5 KB (8488 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `mariadb:lts-ubi10` - unknown; unknown
+
+```console
+$ docker pull mariadb@sha256:f6c876fd6b203b26774a68953cde04cf7a764447d5f9bd434b0812b08bc0e642
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **4.9 MB (4938853 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:108888be3d6e6e5696c8d8ebef099288ae34848aaa68285f97c8bf6530fef9ae`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:610e94d0f77355e96a4dd90f6b6cc5448dfe7a111ec1fae9bfc9c4044ac1d57d`  
+		Last Modified: Mon, 14 Dec 2026 21:44:37 GMT  
+		Size: 4.9 MB (4904481 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:63b333be16370f7c03d47318da65d80a51f499b1ff77d5c4c8438f56d39e10f5`  
+		Last Modified: Mon, 14 Dec 2026 21:44:36 GMT  
+		Size: 34.4 KB (34372 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `mariadb:lts-ubi10` - linux; arm64 variant v8
+
+```console
+$ docker pull mariadb@sha256:d7d1b878a977f7c83abb52b4a31fd13d0cf1dff76b4edfe521e08f807f4c51f4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **162.1 MB (162103416 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f6e9f212de8114467808cc2c894ea11106dbc8d78f5b2ad7013bd866de61f15c`
+-	Entrypoint: `["docker-entrypoint.sh"]`
+-	Default Command: `["mariadbd"]`
+
+```dockerfile
+# Mon, 14 Dec 2026 06:21:09 GMT
+LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
+# Mon, 14 Dec 2026 06:21:09 GMT
+LABEL maintainer="Red Hat, Inc."
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL vendor="Red Hat, Inc."
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL io.openshift.expose-services=""
+# Mon, 14 Dec 2026 06:21:10 GMT
+LABEL io.openshift.tags="minimal rhel10"
+# Mon, 14 Dec 2026 06:21:10 GMT
+ENV container oci
+# Mon, 14 Dec 2026 06:21:11 GMT
+COPY dir:35202a88aae820fd093a7f8151cc02c4e9fd1658524da28cb153bf1c4e2972a3 in /      
+# Mon, 14 Dec 2026 06:21:12 GMT
+COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
+# Mon, 14 Dec 2026 06:21:12 GMT
+CMD ["/bin/bash"]
+# Mon, 14 Dec 2026 06:21:12 GMT
+COPY dir:0b0c5be4271031b1ca24357573962a2d5c19b97adf660ead210f95883890ae7c in /usr/share/buildinfo/      
+# Mon, 14 Dec 2026 06:21:12 GMT
+COPY dir:0b0c5be4271031b1ca24357573962a2d5c19b97adf660ead210f95883890ae7c in /root/buildinfo/      
+# Mon, 14 Dec 2026 06:21:13 GMT
+LABEL "org.opencontainers.image.created"="2026-12-14T06:20:39Z" "org.opencontainers.image.revision"="2898f2f2eda3cd80b14c14bb24929c1dc417f0d7" "build-date"="2026-12-14T06:20:39Z" "architecture"="aarch64" "vcs-ref"="2898f2f2eda3cd80b14c14bb24929c1dc417f0d7" "vcs-type"="git" "release"="1797228972"org.opencontainers.image.created=2026-12-14T06:20:39Z,org.opencontainers.image.revision=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7
+# Mon, 14 Dec 2026 21:43:36 GMT
+COPY openssl-fips.conf /etc/pki/tls/openssl-fips.cnf # buildkit
+# Mon, 14 Dec 2026 21:43:39 GMT
+ENV OPENSSL_CONF=/etc/pki/tls/openssl-fips.cnf
+# Mon, 14 Dec 2026 21:43:39 GMT
+RUN microdnf install -y shadow-utils && 	groupadd --gid 999 -r mysql && 	useradd -r -g mysql mysql --home-dir /var/lib/mysql --uid 999 && 	microdnf remove -y shadow-utils && 	microdnf clean all # buildkit
+# Mon, 14 Dec 2026 21:43:39 GMT
+ENV GOSU_VERSION=1.20
+# Mon, 14 Dec 2026 21:43:44 GMT
+RUN set -eux; 	rpmArch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$rpmArch" in 		aarch64) dpkgArch='arm64' ;; 		armv7*) dpkgArch='armhf' ;; 		i686) dpkgArch='i386' ;; 		ppc64le) dpkgArch='ppc64el' ;; 		s390x|riscv64) dpkgArch=$rpmArch ;; 		x86_64) dpkgArch='amd64' ;; 		*) echo >&2 "error: unknown/unsupported architecture '$rpmArch'"; exit 1 ;; 	esac; 	curl --fail --location --output /usr/local/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch} ; 	curl --fail --location --output /usr/local/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch}.asc; 	GNUPGHOME="$(mktemp -d)"; 	export GNUPGHOME; 	microdnf install -y gnupg2; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	chmod a+x /usr/local/bin/gosu; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	gosu --version; 	gosu nobody true # buildkit
+# Mon, 14 Dec 2026 21:43:44 GMT
+COPY --chmod=0644 docker.cnf /etc/my.cnf.d/ # buildkit
+# Mon, 14 Dec 2026 21:43:44 GMT
+COPY MariaDB.repo /etc/yum.repos.d/ # buildkit
+# Mon, 14 Dec 2026 21:43:44 GMT
+LABEL name=MariaDB Server vendor=MariaDB Community version=12.3.4 release=Refer to Annotations org.opencontainers.image.{revision,source} summary=MariaDB Database description=MariaDB Database for relational SQL
+# Mon, 14 Dec 2026 21:43:44 GMT
+LABEL org.opencontainers.image.authors=MariaDB Community org.opencontainers.image.title=MariaDB Database org.opencontainers.image.description=MariaDB Database for relational SQL org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/ org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal org.opencontainers.image.licenses=GPL-2.0 org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker org.opencontainers.image.vendor=MariaDB Community org.opencontainers.image.version=12.3.4 org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker
+# Mon, 14 Dec 2026 21:43:44 GMT
+ARG MARIADB_VERSION=12.3.4
+# Mon, 14 Dec 2026 21:43:44 GMT
+ENV MARIADB_VERSION=12.3.4
+# Mon, 14 Dec 2026 21:44:09 GMT
+# ARGS: MARIADB_VERSION=12.3.4
+RUN set -eux ; 	curl --fail https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10 --output /tmp/epelkey.txt ; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME ; 	gpg --batch --import /tmp/epelkey.txt ; 	gpg --batch --armor --export 7D8D15CBFC4E62688591FB2633D98517E37ED158 > /tmp/epelkey.txt ; 	rpmkeys --import /tmp/epelkey.txt ; 	curl --fail https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm --output /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -K /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -ivh /tmp/epel-release-latest-10.noarch.rpm ; 	rm /tmp/epelkey.txt /tmp/epel-release-latest-10.noarch.rpm ; 	curl --fail https://archive.mariadb.org/PublicKey --output /tmp/MariaDB-Server-GPG-KEY ; 	gpg --batch --import /tmp/MariaDB-Server-GPG-KEY; 	gpg --batch --armor --export 177F4010FE56CA3336300305F1656F24C74CD1D8 > /tmp/MariaDB-Server-GPG-KEY ; 	rpmkeys --import /tmp/MariaDB-Server-GPG-KEY ; 	rm -rf "$GNUPGHOME" /tmp/MariaDB-Server-GPG-KEY ; 	unset GNUPGHOME ; 	microdnf update -y ; 	microdnf install -y tzdata ; 	microdnf install --enablerepo=epel --disablerepo=mariadb --releasever=10.1 -y procps-ng zstd xz gzip tar jemalloc gperftools-libs pwgen pv util-linux-core ; 	mkdir -p /etc/mysql/conf.d /etc/mysql/mariadb.conf.d/ /var/lib/mysql/mysql /run/mariadb /usr/lib64/galera ; 	chmod ugo+rwx,o+t /run/mariadb ; 	microdnf install -y MariaDB-backup-${MARIADB_VERSION}  MariaDB-server-galera-${MARIADB_VERSION} ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib/libgalera_smm.so ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib64/galera/libgalera_smm.so ; 	openssl list -providers | awk '/^\s*fips/{f=1} f && /status: active/{print "FIPS is active"; found=1; exit 0} END { if (!found) { print "FIPS is not active"; exit 1} }'; 	microdnf clean all ; 	rmdir /var/lib/mysql/mysql ; 	chown -R mysql:mysql /var/lib/mysql /run/mariadb ; 	mkdir /licenses ; 	ln -s /usr/share/doc/MariaDB-server-${MARIADB_VERSION}/COPYING /licenses/GPL-2 ; 	ln -s /usr/share/licenses /licenses/package-licenses ; 	ln -s Apache-2.0-license /licenses/gosu # buildkit
+# Mon, 14 Dec 2026 21:44:09 GMT
+VOLUME [/var/lib/mysql]
+# Mon, 14 Dec 2026 21:44:09 GMT
+# ARGS: MARIADB_VERSION=12.3.4
+RUN mkdir /docker-entrypoint-initdb.d # buildkit
+# Mon, 14 Dec 2026 21:44:09 GMT
+COPY healthcheck.sh /usr/local/bin/healthcheck.sh # buildkit
+# Mon, 14 Dec 2026 21:44:10 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Mon, 14 Dec 2026 21:44:10 GMT
+ENTRYPOINT ["docker-entrypoint.sh"]
+# Mon, 14 Dec 2026 21:44:10 GMT
+USER mysql
+# Mon, 14 Dec 2026 21:44:10 GMT
+EXPOSE map[3306/tcp:{}]
+# Mon, 14 Dec 2026 21:44:10 GMT
+CMD ["mariadbd"]
+```
+
+-	Layers:
+	-	`sha256:a25dd8333a96e96f02c442d3280df00a2c45e833bd5f95b565d3e949255003e4`  
+		Last Modified: Mon, 14 Dec 2026 07:22:27 GMT  
+		Size: 33.2 MB (33166438 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8c1b877af87bda3330b0d720eb5f79a11698e897459ae60ad8fa20e608d5faa4`  
+		Last Modified: Mon, 14 Dec 2026 21:44:31 GMT  
+		Size: 286.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4fe804d9f8c713e80fb0a0626589896ad68c8e1d791a8d57c0c1390fe078872b`  
+		Last Modified: Mon, 14 Dec 2026 21:44:31 GMT  
+		Size: 2.3 MB (2315588 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:26f29480e7d606c04463cbc574df32e5f9b5dd5015b8a356a4e65ead64c37ca3`  
+		Last Modified: Mon, 14 Dec 2026 21:44:31 GMT  
+		Size: 10.0 MB (10010170 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:45f6e2a4f4a10f4bc1c11ed9fd51bc51eb49d60c554d3031d8694a4cd96a55d0`  
+		Last Modified: Mon, 14 Dec 2026 21:44:31 GMT  
+		Size: 300.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b41b41bc428db3ec0e5d3f846529cffb30e68470943f42fa7504479463cbf3aa`  
+		Last Modified: Mon, 14 Dec 2026 21:44:32 GMT  
+		Size: 333.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:08d12bfc602d5c150b1a2e0aa245d4ee652a43f22ce9d9c21596d2b152faa58d`  
+		Last Modified: Mon, 14 Dec 2026 21:44:35 GMT  
+		Size: 116.6 MB (116597475 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:59a4f9d50ea32d9d2c3919851bac42d47d1d7404fd1d1583733d8010132008ab`  
+		Last Modified: Mon, 14 Dec 2026 21:44:32 GMT  
+		Size: 116.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a542d962063dce31b23daeda6c39ac6586348f91b8a6914ae0f5ae53eded05b0`  
+		Last Modified: Mon, 14 Dec 2026 21:44:33 GMT  
+		Size: 4.2 KB (4218 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:351ca6b9bc31700aceb14bcacee0b8c37aaafeeeeff1eb2f9c519dae949bae90`  
+		Last Modified: Mon, 14 Dec 2026 21:44:33 GMT  
 		Size: 8.5 KB (8492 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mariadb:lts-ubi10` - unknown; unknown
 
 ```console
-$ docker pull mariadb@sha256:1ca416355725d59b5ef19b395e7a327a744183c00b22344da4a19da60260f896
+$ docker pull mariadb@sha256:4a99872346661b36d21dc9214bc0e8dbd661c342a40531e68e7eebfb4160457f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.0 MB (4964797 bytes)**  
+-	Total Size: **4.9 MB (4939148 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bb15bfbd48c1d8d6556c3d1522571154ba11aaba9d6ccb0ff0fce44dd6de99ee`
+-	Image ID: `sha256:e6d78b574fb95f3a702c2946003b6470f6c4236d1c3ae11cbd23912e651984d6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:267272cbc3255bdf35c20e59c975fc69627860c5acc7a1f65182ed146ab098d9`  
-		Last Modified: Fri, 11 Dec 2026 00:31:53 GMT  
-		Size: 4.9 MB (4930426 bytes)  
+	-	`sha256:8a337f443fc39754fe8cfb5be48b67802de283f605caf568d241096e78c3a2df`  
+		Last Modified: Mon, 14 Dec 2026 21:44:31 GMT  
+		Size: 4.9 MB (4904586 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d9e38c9c5fbecf598ee1dc95965f6f8969eabfb50c7293cbed8b4619410cf9c6`  
-		Last Modified: Fri, 11 Dec 2026 00:31:53 GMT  
-		Size: 34.4 KB (34371 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `mariadb:lts-ubi10` - linux; arm64 variant v8
-
-```console
-$ docker pull mariadb@sha256:ed0e07823759a5e2048518b11c107db5b5c0727ab646512e4dff03a72346a92b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **164.7 MB (164705032 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54a31e5d4f4848573e52c284fb42b71723e6f8861bbeb739c7183997da874afa`
--	Entrypoint: `["docker-entrypoint.sh"]`
--	Default Command: `["mariadbd"]`
-
-```dockerfile
-# Thu, 10 Dec 2026 14:05:58 GMT
-LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 14:05:58 GMT
-LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 14:05:59 GMT
-LABEL io.openshift.tags="minimal rhel10"
-# Thu, 10 Dec 2026 14:05:59 GMT
-ENV container oci
-# Thu, 10 Dec 2026 14:06:00 GMT
-COPY dir:f6a69062686b3784d92d00aef1c5500ba52b0b0d60bd57fb6e24463ed2cfcbd4 in /      
-# Thu, 10 Dec 2026 14:06:01 GMT
-COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 14:06:01 GMT
-CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 14:06:01 GMT
-COPY dir:55ce3c3a7f8524a50a40b1ded2379a92669e3bee052b930d0a8ebe8ad7cab17a in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 14:06:02 GMT
-COPY dir:55ce3c3a7f8524a50a40b1ded2379a92669e3bee052b930d0a8ebe8ad7cab17a in /root/buildinfo/      
-# Thu, 10 Dec 2026 14:06:02 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T14:05:28Z" "org.opencontainers.image.revision"="2336a28ac561e696932b26acf927b27fed384a62" "build-date"="2026-12-10T14:05:28Z" "architecture"="aarch64" "vcs-ref"="2336a28ac561e696932b26acf927b27fed384a62" "vcs-type"="git" "release"="1796911023"org.opencontainers.image.created=2026-12-10T14:05:28Z,org.opencontainers.image.revision=2336a28ac561e696932b26acf927b27fed384a62
-# Fri, 11 Dec 2026 00:30:09 GMT
-COPY openssl-fips.conf /etc/pki/tls/openssl-fips.cnf # buildkit
-# Fri, 11 Dec 2026 00:30:15 GMT
-ENV OPENSSL_CONF=/etc/pki/tls/openssl-fips.cnf
-# Fri, 11 Dec 2026 00:30:15 GMT
-RUN microdnf install -y shadow-utils && 	groupadd --gid 999 -r mysql && 	useradd -r -g mysql mysql --home-dir /var/lib/mysql --uid 999 && 	microdnf remove -y shadow-utils && 	microdnf clean all # buildkit
-# Fri, 11 Dec 2026 00:30:15 GMT
-ENV GOSU_VERSION=1.20
-# Fri, 11 Dec 2026 00:30:22 GMT
-RUN set -eux; 	rpmArch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$rpmArch" in 		aarch64) dpkgArch='arm64' ;; 		armv7*) dpkgArch='armhf' ;; 		i686) dpkgArch='i386' ;; 		ppc64le) dpkgArch='ppc64el' ;; 		s390x|riscv64) dpkgArch=$rpmArch ;; 		x86_64) dpkgArch='amd64' ;; 		*) echo >&2 "error: unknown/unsupported architecture '$rpmArch'"; exit 1 ;; 	esac; 	curl --fail --location --output /usr/local/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch} ; 	curl --fail --location --output /usr/local/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch}.asc; 	GNUPGHOME="$(mktemp -d)"; 	export GNUPGHOME; 	microdnf install -y gnupg2; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	chmod a+x /usr/local/bin/gosu; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	gosu --version; 	gosu nobody true # buildkit
-# Fri, 11 Dec 2026 00:30:22 GMT
-COPY --chmod=0644 docker.cnf /etc/my.cnf.d/ # buildkit
-# Fri, 11 Dec 2026 00:30:22 GMT
-COPY MariaDB.repo /etc/yum.repos.d/ # buildkit
-# Fri, 11 Dec 2026 00:30:22 GMT
-LABEL name=MariaDB Server vendor=MariaDB Community version=12.3.4 release=Refer to Annotations org.opencontainers.image.{revision,source} summary=MariaDB Database description=MariaDB Database for relational SQL
-# Fri, 11 Dec 2026 00:30:22 GMT
-LABEL org.opencontainers.image.authors=MariaDB Community org.opencontainers.image.title=MariaDB Database org.opencontainers.image.description=MariaDB Database for relational SQL org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/ org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal org.opencontainers.image.licenses=GPL-2.0 org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker org.opencontainers.image.vendor=MariaDB Community org.opencontainers.image.version=12.3.4 org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker
-# Fri, 11 Dec 2026 00:30:22 GMT
-ARG MARIADB_VERSION=12.3.4
-# Fri, 11 Dec 2026 00:30:22 GMT
-ENV MARIADB_VERSION=12.3.4
-# Fri, 11 Dec 2026 00:30:59 GMT
-# ARGS: MARIADB_VERSION=12.3.4
-RUN set -eux ; 	curl --fail https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10 --output /tmp/epelkey.txt ; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME ; 	gpg --batch --import /tmp/epelkey.txt ; 	gpg --batch --armor --export 7D8D15CBFC4E62688591FB2633D98517E37ED158 > /tmp/epelkey.txt ; 	rpmkeys --import /tmp/epelkey.txt ; 	curl --fail https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm --output /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -K /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -ivh /tmp/epel-release-latest-10.noarch.rpm ; 	rm /tmp/epelkey.txt /tmp/epel-release-latest-10.noarch.rpm ; 	curl --fail https://archive.mariadb.org/PublicKey --output /tmp/MariaDB-Server-GPG-KEY ; 	gpg --batch --import /tmp/MariaDB-Server-GPG-KEY; 	gpg --batch --armor --export 177F4010FE56CA3336300305F1656F24C74CD1D8 > /tmp/MariaDB-Server-GPG-KEY ; 	rpmkeys --import /tmp/MariaDB-Server-GPG-KEY ; 	rm -rf "$GNUPGHOME" /tmp/MariaDB-Server-GPG-KEY ; 	unset GNUPGHOME ; 	microdnf update -y ; 	microdnf install -y tzdata ; 	microdnf install --enablerepo=epel --disablerepo=mariadb --releasever=10.1 -y procps-ng zstd xz gzip tar jemalloc gperftools-libs pwgen pv util-linux-core ; 	mkdir -p /etc/mysql/conf.d /etc/mysql/mariadb.conf.d/ /var/lib/mysql/mysql /run/mariadb /usr/lib64/galera ; 	chmod ugo+rwx,o+t /run/mariadb ; 	microdnf install -y MariaDB-backup-${MARIADB_VERSION}  MariaDB-server-galera-${MARIADB_VERSION} ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib/libgalera_smm.so ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib64/galera/libgalera_smm.so ; 	openssl list -providers | awk '/^\s*fips/{f=1} f && /status: active/{print "FIPS is active"; found=1; exit 0} END { if (!found) { print "FIPS is not active"; exit 1} }'; 	microdnf clean all ; 	rmdir /var/lib/mysql/mysql ; 	chown -R mysql:mysql /var/lib/mysql /run/mariadb ; 	mkdir /licenses ; 	ln -s /usr/share/doc/MariaDB-server-${MARIADB_VERSION}/COPYING /licenses/GPL-2 ; 	ln -s /usr/share/licenses /licenses/package-licenses ; 	ln -s Apache-2.0-license /licenses/gosu # buildkit
-# Fri, 11 Dec 2026 00:30:59 GMT
-VOLUME [/var/lib/mysql]
-# Fri, 11 Dec 2026 00:30:59 GMT
-# ARGS: MARIADB_VERSION=12.3.4
-RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Fri, 11 Dec 2026 00:30:59 GMT
-COPY healthcheck.sh /usr/local/bin/healthcheck.sh # buildkit
-# Fri, 11 Dec 2026 00:30:59 GMT
-COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Fri, 11 Dec 2026 00:30:59 GMT
-ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 11 Dec 2026 00:30:59 GMT
-USER mysql
-# Fri, 11 Dec 2026 00:30:59 GMT
-EXPOSE map[3306/tcp:{}]
-# Fri, 11 Dec 2026 00:30:59 GMT
-CMD ["mariadbd"]
-```
-
--	Layers:
-	-	`sha256:c2cc2fe3107620cb17274d83d52539859c2a438bf8a0791e75f2c316440f527b`  
-		Last Modified: Thu, 10 Dec 2026 15:06:44 GMT  
-		Size: 33.1 MB (33104225 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4495c50584dddf2720bfef18552d7ff08435db0c8b388737ae3bc4beacda0a8`  
-		Last Modified: Fri, 11 Dec 2026 00:31:20 GMT  
-		Size: 279.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62a428605988cc296ff9c650feae746584ca70b491133aa5ab194dc075c20554`  
-		Last Modified: Fri, 11 Dec 2026 00:31:21 GMT  
-		Size: 2.3 MB (2316543 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c819c69fa3501b3fd51f6352f7d162f3fe35fa54fe3007b2572cf9c8b687f5f`  
-		Last Modified: Fri, 11 Dec 2026 00:31:21 GMT  
-		Size: 10.0 MB (10015565 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5647e33ed7b181dd993588c1ead63fe32b4d1414de98714ffd72a081fde08c38`  
-		Last Modified: Fri, 11 Dec 2026 00:31:21 GMT  
-		Size: 301.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b1cd3d5211ce1a696851b52dfe3578f28e3044214a696462d4bbd24e38bdd26`  
-		Last Modified: Fri, 11 Dec 2026 00:31:22 GMT  
-		Size: 334.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0de8644c6e3e971a82e7c1416ce7470ea7427d4b190d1576b9bf8d5747139cc9`  
-		Last Modified: Fri, 11 Dec 2026 00:31:24 GMT  
-		Size: 119.3 MB (119254963 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3163a49a59191e688c60e5716c7d430029b0dc544686a22188f56245f1a81a87`  
-		Last Modified: Fri, 11 Dec 2026 00:31:22 GMT  
-		Size: 116.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0c26ae68afbb8efdd718d2cf37bd0787451205c707f242f0d2781755dd731f98`  
-		Last Modified: Fri, 11 Dec 2026 00:31:22 GMT  
-		Size: 4.2 KB (4216 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc466fb3dfde3c356504960feea54e024a00393897390cb870c1ac03574cb4d8`  
-		Last Modified: Fri, 11 Dec 2026 00:31:23 GMT  
-		Size: 8.5 KB (8490 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `mariadb:lts-ubi10` - unknown; unknown
-
-```console
-$ docker pull mariadb@sha256:ba8ff2900a405d9ea2c1bb4b36d5a3cf36c4b791e4027b00c831cb086d57c790
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.9 MB (4939131 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f6ebc4e4162231cfc8252f337a5a4a4a8794afc0124283b169b0755e3da15dd5`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:10f595978dcdc2e53fa6986bc83de2bb5e1c1f9f6117a4198b90ade97a01d396`  
-		Last Modified: Fri, 11 Dec 2026 00:31:21 GMT  
-		Size: 4.9 MB (4904568 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:0a6d6402d5ae255ef4d13141efa04d8e354a3c16fded84e43d540b66b6b925c4`  
-		Last Modified: Fri, 11 Dec 2026 00:31:20 GMT  
-		Size: 34.6 KB (34563 bytes)  
+	-	`sha256:32d13cd6e2b6af7b2671b96b1a8c7a1959e27a45bbdf75db3d2b408b820400e0`  
+		Last Modified: Mon, 14 Dec 2026 21:44:31 GMT  
+		Size: 34.6 KB (34562 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mariadb:lts-ubi10` - linux; ppc64le
 
 ```console
-$ docker pull mariadb@sha256:573ec0b7eef53f60a41393cbb43065f915e9fe5ec735c68a9ad475322533de2b
+$ docker pull mariadb@sha256:9bc3c28d6826a0f5f20835bf1c0c6ffb8d2e2be8ce660a35a8a23e40caf00736
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **180.7 MB (180658118 bytes)**  
+-	Total Size: **177.7 MB (177664024 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1f5506b5087015ee5877b88c208e19da48c017647e88287ad2eefc601fab20f9`
+-	Image ID: `sha256:69c5fe166ec5500f6a6d82750ee3ea902d0716d1f04391ad66ae8520e167e391`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mariadbd"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:13 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:13 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:13 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:13 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:13 GMT
 LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:14 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:14 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:14 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:14 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 14:07:56 GMT
+# Mon, 14 Dec 2026 06:25:14 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
-# Thu, 10 Dec 2026 14:07:57 GMT
+# Mon, 14 Dec 2026 06:25:14 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 14:07:57 GMT
+# Mon, 14 Dec 2026 06:25:14 GMT
 LABEL io.openshift.tags="minimal rhel10"
-# Thu, 10 Dec 2026 14:07:57 GMT
+# Mon, 14 Dec 2026 06:25:14 GMT
 ENV container oci
-# Thu, 10 Dec 2026 14:07:57 GMT
-COPY dir:b3fe07b3988ee2c21c834c317357250b9034601917336956900d28a11b23c9e0 in /      
-# Thu, 10 Dec 2026 14:07:58 GMT
+# Mon, 14 Dec 2026 06:25:15 GMT
+COPY dir:3f04abb6284f546ccadb416cda7c24f741ee8b182a7d1c20ac7827d4651c9d3c in /      
+# Mon, 14 Dec 2026 06:25:15 GMT
 COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 14:07:58 GMT
+# Mon, 14 Dec 2026 06:25:15 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 14:07:58 GMT
-COPY dir:e601d4114e94d9cb7fe71aec17ba8219620d8a64f5cffe2b3ef652ebe23b88a4 in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 14:07:58 GMT
-COPY dir:e601d4114e94d9cb7fe71aec17ba8219620d8a64f5cffe2b3ef652ebe23b88a4 in /root/buildinfo/      
-# Thu, 10 Dec 2026 14:07:59 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T14:06:52Z" "org.opencontainers.image.revision"="2336a28ac561e696932b26acf927b27fed384a62" "build-date"="2026-12-10T14:06:52Z" "architecture"="ppc64le" "vcs-ref"="2336a28ac561e696932b26acf927b27fed384a62" "vcs-type"="git" "release"="1796911023"org.opencontainers.image.created=2026-12-10T14:06:52Z,org.opencontainers.image.revision=2336a28ac561e696932b26acf927b27fed384a62
-# Fri, 11 Dec 2026 00:36:08 GMT
+# Mon, 14 Dec 2026 06:25:15 GMT
+COPY dir:a783daf9fcc3dd81664b0702c7ac23b6a965f8bf96d8cc0b612319aa480facde in /usr/share/buildinfo/      
+# Mon, 14 Dec 2026 06:25:15 GMT
+COPY dir:a783daf9fcc3dd81664b0702c7ac23b6a965f8bf96d8cc0b612319aa480facde in /root/buildinfo/      
+# Mon, 14 Dec 2026 06:25:16 GMT
+LABEL "org.opencontainers.image.created"="2026-12-14T06:21:10Z" "org.opencontainers.image.revision"="2898f2f2eda3cd80b14c14bb24929c1dc417f0d7" "build-date"="2026-12-14T06:21:10Z" "architecture"="ppc64le" "vcs-ref"="2898f2f2eda3cd80b14c14bb24929c1dc417f0d7" "vcs-type"="git" "release"="1797228972"org.opencontainers.image.created=2026-12-14T06:21:10Z,org.opencontainers.image.revision=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7
+# Mon, 14 Dec 2026 21:56:19 GMT
 COPY openssl-fips.conf /etc/pki/tls/openssl-fips.cnf # buildkit
-# Fri, 11 Dec 2026 00:36:16 GMT
+# Mon, 14 Dec 2026 21:56:24 GMT
 ENV OPENSSL_CONF=/etc/pki/tls/openssl-fips.cnf
-# Fri, 11 Dec 2026 00:36:16 GMT
+# Mon, 14 Dec 2026 21:56:24 GMT
 RUN microdnf install -y shadow-utils && 	groupadd --gid 999 -r mysql && 	useradd -r -g mysql mysql --home-dir /var/lib/mysql --uid 999 && 	microdnf remove -y shadow-utils && 	microdnf clean all # buildkit
-# Fri, 11 Dec 2026 00:36:16 GMT
+# Mon, 14 Dec 2026 21:56:24 GMT
 ENV GOSU_VERSION=1.20
-# Fri, 11 Dec 2026 00:36:26 GMT
+# Mon, 14 Dec 2026 21:56:33 GMT
 RUN set -eux; 	rpmArch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$rpmArch" in 		aarch64) dpkgArch='arm64' ;; 		armv7*) dpkgArch='armhf' ;; 		i686) dpkgArch='i386' ;; 		ppc64le) dpkgArch='ppc64el' ;; 		s390x|riscv64) dpkgArch=$rpmArch ;; 		x86_64) dpkgArch='amd64' ;; 		*) echo >&2 "error: unknown/unsupported architecture '$rpmArch'"; exit 1 ;; 	esac; 	curl --fail --location --output /usr/local/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch} ; 	curl --fail --location --output /usr/local/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch}.asc; 	GNUPGHOME="$(mktemp -d)"; 	export GNUPGHOME; 	microdnf install -y gnupg2; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	chmod a+x /usr/local/bin/gosu; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	gosu --version; 	gosu nobody true # buildkit
-# Fri, 11 Dec 2026 00:36:27 GMT
+# Mon, 14 Dec 2026 21:56:34 GMT
 COPY --chmod=0644 docker.cnf /etc/my.cnf.d/ # buildkit
-# Fri, 11 Dec 2026 00:38:22 GMT
+# Mon, 14 Dec 2026 21:58:39 GMT
 COPY MariaDB.repo /etc/yum.repos.d/ # buildkit
-# Fri, 11 Dec 2026 00:38:22 GMT
+# Mon, 14 Dec 2026 21:58:39 GMT
 LABEL name=MariaDB Server vendor=MariaDB Community version=12.3.4 release=Refer to Annotations org.opencontainers.image.{revision,source} summary=MariaDB Database description=MariaDB Database for relational SQL
-# Fri, 11 Dec 2026 00:38:22 GMT
+# Mon, 14 Dec 2026 21:58:39 GMT
 LABEL org.opencontainers.image.authors=MariaDB Community org.opencontainers.image.title=MariaDB Database org.opencontainers.image.description=MariaDB Database for relational SQL org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/ org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal org.opencontainers.image.licenses=GPL-2.0 org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker org.opencontainers.image.vendor=MariaDB Community org.opencontainers.image.version=12.3.4 org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker
-# Fri, 11 Dec 2026 00:38:22 GMT
+# Mon, 14 Dec 2026 21:58:39 GMT
 ARG MARIADB_VERSION=12.3.4
-# Fri, 11 Dec 2026 00:38:22 GMT
+# Mon, 14 Dec 2026 21:58:39 GMT
 ENV MARIADB_VERSION=12.3.4
-# Fri, 11 Dec 2026 00:39:09 GMT
+# Mon, 14 Dec 2026 21:59:18 GMT
 # ARGS: MARIADB_VERSION=12.3.4
 RUN set -eux ; 	curl --fail https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10 --output /tmp/epelkey.txt ; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME ; 	gpg --batch --import /tmp/epelkey.txt ; 	gpg --batch --armor --export 7D8D15CBFC4E62688591FB2633D98517E37ED158 > /tmp/epelkey.txt ; 	rpmkeys --import /tmp/epelkey.txt ; 	curl --fail https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm --output /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -K /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -ivh /tmp/epel-release-latest-10.noarch.rpm ; 	rm /tmp/epelkey.txt /tmp/epel-release-latest-10.noarch.rpm ; 	curl --fail https://archive.mariadb.org/PublicKey --output /tmp/MariaDB-Server-GPG-KEY ; 	gpg --batch --import /tmp/MariaDB-Server-GPG-KEY; 	gpg --batch --armor --export 177F4010FE56CA3336300305F1656F24C74CD1D8 > /tmp/MariaDB-Server-GPG-KEY ; 	rpmkeys --import /tmp/MariaDB-Server-GPG-KEY ; 	rm -rf "$GNUPGHOME" /tmp/MariaDB-Server-GPG-KEY ; 	unset GNUPGHOME ; 	microdnf update -y ; 	microdnf install -y tzdata ; 	microdnf install --enablerepo=epel --disablerepo=mariadb --releasever=10.1 -y procps-ng zstd xz gzip tar jemalloc gperftools-libs pwgen pv util-linux-core ; 	mkdir -p /etc/mysql/conf.d /etc/mysql/mariadb.conf.d/ /var/lib/mysql/mysql /run/mariadb /usr/lib64/galera ; 	chmod ugo+rwx,o+t /run/mariadb ; 	microdnf install -y MariaDB-backup-${MARIADB_VERSION}  MariaDB-server-galera-${MARIADB_VERSION} ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib/libgalera_smm.so ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib64/galera/libgalera_smm.so ; 	openssl list -providers | awk '/^\s*fips/{f=1} f && /status: active/{print "FIPS is active"; found=1; exit 0} END { if (!found) { print "FIPS is not active"; exit 1} }'; 	microdnf clean all ; 	rmdir /var/lib/mysql/mysql ; 	chown -R mysql:mysql /var/lib/mysql /run/mariadb ; 	mkdir /licenses ; 	ln -s /usr/share/doc/MariaDB-server-${MARIADB_VERSION}/COPYING /licenses/GPL-2 ; 	ln -s /usr/share/licenses /licenses/package-licenses ; 	ln -s Apache-2.0-license /licenses/gosu # buildkit
-# Fri, 11 Dec 2026 00:39:09 GMT
+# Mon, 14 Dec 2026 21:59:18 GMT
 VOLUME [/var/lib/mysql]
-# Fri, 11 Dec 2026 00:39:09 GMT
+# Mon, 14 Dec 2026 21:59:19 GMT
 # ARGS: MARIADB_VERSION=12.3.4
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Fri, 11 Dec 2026 00:39:10 GMT
+# Mon, 14 Dec 2026 21:59:19 GMT
 COPY healthcheck.sh /usr/local/bin/healthcheck.sh # buildkit
-# Fri, 11 Dec 2026 00:39:10 GMT
+# Mon, 14 Dec 2026 21:59:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Fri, 11 Dec 2026 00:39:10 GMT
+# Mon, 14 Dec 2026 21:59:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 11 Dec 2026 00:39:10 GMT
+# Mon, 14 Dec 2026 21:59:20 GMT
 USER mysql
-# Fri, 11 Dec 2026 00:39:10 GMT
+# Mon, 14 Dec 2026 21:59:20 GMT
 EXPOSE map[3306/tcp:{}]
-# Fri, 11 Dec 2026 00:39:10 GMT
+# Mon, 14 Dec 2026 21:59:20 GMT
 CMD ["mariadbd"]
 ```
 
 -	Layers:
-	-	`sha256:5e557fbbe7389c41069dbd464f496b002cbed41534f396857655c6ce016eda10`  
-		Last Modified: Thu, 10 Dec 2026 18:20:24 GMT  
-		Size: 39.1 MB (39112772 bytes)  
+	-	`sha256:113a624e29253b5dce1e5dddf6d4c023479bf3ebff192527572aa4f4af26771c`  
+		Last Modified: Mon, 14 Dec 2026 12:19:37 GMT  
+		Size: 39.1 MB (39138757 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6075eec60c8741c23c115145471854e6cfe374e88b3993c22be829864c25e86`  
-		Last Modified: Fri, 11 Dec 2026 00:38:06 GMT  
-		Size: 281.0 B  
+	-	`sha256:5307b19159dda8eec14b84bb4fd2a5d5864e35ab4e517882d0fb937988b2eebb`  
+		Last Modified: Mon, 14 Dec 2026 21:58:24 GMT  
+		Size: 284.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de25efe8a2b019a35a06c4251e5976621c3a062d0d9f746470faf5424e14bcde`  
-		Last Modified: Fri, 11 Dec 2026 00:38:07 GMT  
-		Size: 2.3 MB (2343341 bytes)  
+	-	`sha256:47cfbbf7a512472a2eebb5b3c89f55363f0f20fd428fccc02734c97a094beda5`  
+		Last Modified: Mon, 14 Dec 2026 21:58:23 GMT  
+		Size: 2.3 MB (2343369 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c560d763b125d4b26f510c9332faf965ca51eaabfe77c68a7f9127e3f8b9260d`  
-		Last Modified: Fri, 11 Dec 2026 00:38:07 GMT  
-		Size: 10.7 MB (10695945 bytes)  
+	-	`sha256:790c5eac920fed0cc78bbf1b3b1b65d460ee169b1b9e1a0640e5f31559a20960`  
+		Last Modified: Mon, 14 Dec 2026 21:58:24 GMT  
+		Size: 10.7 MB (10694438 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:34fac819cbbe36a72e0a3300122b5f1bc53f82d26cb7070fda9af5847dc703a1`  
-		Last Modified: Fri, 11 Dec 2026 00:38:06 GMT  
-		Size: 301.0 B  
+	-	`sha256:9f173b863c7087fcfb91037426ab0e62174e9112a98b1177906da4c440234f68`  
+		Last Modified: Mon, 14 Dec 2026 21:58:23 GMT  
+		Size: 297.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe6ebb1ce95013be0d2008c2993acca521a0ee788f1dd1ef6c895d3bcbf82420`  
-		Last Modified: Fri, 11 Dec 2026 00:39:58 GMT  
-		Size: 337.0 B  
+	-	`sha256:d40f00c6632d6577edebd4e6c199d1b0f2851a44dfe64b43173bc74e9bb093dc`  
+		Last Modified: Mon, 14 Dec 2026 22:00:11 GMT  
+		Size: 335.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e1fb6d74afb7df30068134a8d62d26fe1bfafb86612cdfb8271226974b25b706`  
-		Last Modified: Fri, 11 Dec 2026 00:40:01 GMT  
-		Size: 128.5 MB (128492314 bytes)  
+	-	`sha256:b4a6a7a808f98bdc4520c1308cc753f82b7452a83cc30527213f4e1204644507`  
+		Last Modified: Mon, 14 Dec 2026 22:00:16 GMT  
+		Size: 125.5 MB (125473717 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e6a098e6d621d483c5b6621394f34ea772fdeae286faf8a3bc2e4f14a8d14f3`  
-		Last Modified: Fri, 11 Dec 2026 00:39:58 GMT  
-		Size: 114.0 B  
+	-	`sha256:8aca4d86845d7b416305d2f2b1fb3beffe094a8fa342e1908cbc86e2d3e6cdb9`  
+		Last Modified: Mon, 14 Dec 2026 22:00:10 GMT  
+		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5dd41bc196c06f2a1885fe230ec3b99894a582c3989b0ffe161d59c0167acfe6`  
-		Last Modified: Fri, 11 Dec 2026 00:39:58 GMT  
+	-	`sha256:fbb905f497fcaafabed1c2453811c2bf564fb00ffe851dc57a76cd52a52d610d`  
+		Last Modified: Mon, 14 Dec 2026 22:00:12 GMT  
 		Size: 4.2 KB (4219 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ecd73c91f59552bb07f22b21cc1f76d6fee0673447f8a672ef577ec857c8162`  
-		Last Modified: Fri, 11 Dec 2026 00:39:59 GMT  
-		Size: 8.5 KB (8494 bytes)  
+	-	`sha256:edc1471775025e13023840f83e15ad0ce89a88fee2c0e8f071af9fec5a91d62c`  
+		Last Modified: Mon, 14 Dec 2026 22:00:14 GMT  
+		Size: 8.5 KB (8492 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mariadb:lts-ubi10` - unknown; unknown
 
 ```console
-$ docker pull mariadb@sha256:e3a470ffcab6fc3eeeaf2019af721c5b86c55eab09a2f253d1d5facf7e1ddaa0
+$ docker pull mariadb@sha256:7a44378862b1af67ad2af3a0e1e761476d3f22cbf7433be2c642b4cd2acb4801
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.9 MB (4928106 bytes)**  
+-	Total Size: **4.9 MB (4928124 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e411a06050e893f4b17cffeb50bbb0c9bb0e88a5c45f04753264af2c49868a2`
+-	Image ID: `sha256:bb607492e54a19a7f131c8180c9e15292613ef2756e6ac46fd66a7149b5f35b2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f5dd3f8e99bef309c1c06488e7bf012f98127e29ee175cd638441d0d1f4e90ab`  
-		Last Modified: Fri, 11 Dec 2026 00:39:58 GMT  
-		Size: 4.9 MB (4893666 bytes)  
+	-	`sha256:c884f9668eac66247e549a1d965921faa9a64c1b898e74d3c06f0f45cc13b4cf`  
+		Last Modified: Mon, 14 Dec 2026 22:00:12 GMT  
+		Size: 4.9 MB (4893684 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f679450c0c8dca784267e7ae1416565e9a58e80da69390e5dd1e01cecaa6ba6b`  
-		Last Modified: Fri, 11 Dec 2026 00:39:58 GMT  
+	-	`sha256:00ff128b865f4ab6944ea8871174013c5393fc48c64214514a7b16510ccb3464`  
+		Last Modified: Mon, 14 Dec 2026 22:00:09 GMT  
 		Size: 34.4 KB (34440 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mariadb:lts-ubi10` - linux; s390x
 
 ```console
-$ docker pull mariadb@sha256:409a99863d3994f78025d729aeac42b3c7b7bd16ddddc00302776753ee90b172
+$ docker pull mariadb@sha256:42c1192f1d532f3098a2953ad76afece4fc1456205c4463d4f2d0ff0af74e473
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **175.2 MB (175205485 bytes)**  
+-	Total Size: **172.5 MB (172525409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716b76a65272765a98d32f80e558dad175532fd2ee3ea5e24664af0110887d7d`
+-	Image ID: `sha256:e07b9a6b0176cfb905e8367f3a054ffb9f08f255903c425b4977f1f5e07ab1ed`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mariadbd"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 14:14:12 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL com.redhat.component="ubi10-minimal-container"       name="ubi10/ubi-minimal"       version="10.3"       cpe="cpe:/o:redhat:enterprise_linux:10.3"       distribution-scope="public"
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 10."
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:14 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 10 Minimal"
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:15 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:15 GMT
 LABEL io.openshift.tags="minimal rhel10"
-# Thu, 10 Dec 2026 14:14:13 GMT
+# Mon, 14 Dec 2026 06:41:15 GMT
 ENV container oci
-# Thu, 10 Dec 2026 14:14:14 GMT
-COPY dir:0f32bc9d40589e309d227245147f1ae6b143755b4129499d586ffc0f824605fc in /      
-# Thu, 10 Dec 2026 14:14:14 GMT
+# Mon, 14 Dec 2026 06:41:15 GMT
+COPY dir:d1cfa39bfb65720b56372c3ee31fc321cf94533f3ba73533c5b6188300c2c811 in /      
+# Mon, 14 Dec 2026 06:41:16 GMT
 COPY file:5de33b5fc08b00635bccf9134a18978dba13e2250aa51838f9969515a3957847 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 14:14:14 GMT
+# Mon, 14 Dec 2026 06:41:16 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 14:14:15 GMT
-COPY dir:ea3e18abe429c344c33b2225685d268cdfc4dd0a7ff2fa3e36e0a95e405bea67 in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 14:14:15 GMT
-COPY dir:ea3e18abe429c344c33b2225685d268cdfc4dd0a7ff2fa3e36e0a95e405bea67 in /root/buildinfo/      
-# Thu, 10 Dec 2026 14:14:15 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T14:13:08Z" "org.opencontainers.image.revision"="2336a28ac561e696932b26acf927b27fed384a62" "build-date"="2026-12-10T14:13:08Z" "architecture"="s390x" "vcs-ref"="2336a28ac561e696932b26acf927b27fed384a62" "vcs-type"="git" "release"="1796911023"org.opencontainers.image.created=2026-12-10T14:13:08Z,org.opencontainers.image.revision=2336a28ac561e696932b26acf927b27fed384a62
-# Fri, 11 Dec 2026 00:31:28 GMT
+# Mon, 14 Dec 2026 06:41:16 GMT
+COPY dir:539b88203493f305d11572376430385c8308fb88b7c7b864daf61cd78f076a33 in /usr/share/buildinfo/      
+# Mon, 14 Dec 2026 06:41:16 GMT
+COPY dir:539b88203493f305d11572376430385c8308fb88b7c7b864daf61cd78f076a33 in /root/buildinfo/      
+# Mon, 14 Dec 2026 06:41:17 GMT
+LABEL "org.opencontainers.image.created"="2026-12-14T06:40:01Z" "org.opencontainers.image.revision"="2898f2f2eda3cd80b14c14bb24929c1dc417f0d7" "build-date"="2026-12-14T06:40:01Z" "architecture"="s390x" "vcs-ref"="2898f2f2eda3cd80b14c14bb24929c1dc417f0d7" "vcs-type"="git" "release"="1797228972"org.opencontainers.image.created=2026-12-14T06:40:01Z,org.opencontainers.image.revision=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7
+# Mon, 14 Dec 2026 21:41:07 GMT
 COPY openssl-fips.conf /etc/pki/tls/openssl-fips.cnf # buildkit
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:41:10 GMT
 ENV OPENSSL_CONF=/etc/pki/tls/openssl-fips.cnf
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:41:10 GMT
 RUN microdnf install -y shadow-utils && 	groupadd --gid 999 -r mysql && 	useradd -r -g mysql mysql --home-dir /var/lib/mysql --uid 999 && 	microdnf remove -y shadow-utils && 	microdnf clean all # buildkit
-# Fri, 11 Dec 2026 00:31:32 GMT
+# Mon, 14 Dec 2026 21:41:10 GMT
 ENV GOSU_VERSION=1.20
-# Fri, 11 Dec 2026 00:31:37 GMT
+# Mon, 14 Dec 2026 21:41:15 GMT
 RUN set -eux; 	rpmArch="$(rpm --query --queryformat='%{ARCH}' rpm)"; 	case "$rpmArch" in 		aarch64) dpkgArch='arm64' ;; 		armv7*) dpkgArch='armhf' ;; 		i686) dpkgArch='i386' ;; 		ppc64le) dpkgArch='ppc64el' ;; 		s390x|riscv64) dpkgArch=$rpmArch ;; 		x86_64) dpkgArch='amd64' ;; 		*) echo >&2 "error: unknown/unsupported architecture '$rpmArch'"; exit 1 ;; 	esac; 	curl --fail --location --output /usr/local/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch} ; 	curl --fail --location --output /usr/local/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-${dpkgArch}.asc; 	GNUPGHOME="$(mktemp -d)"; 	export GNUPGHOME; 	microdnf install -y gnupg2; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	chmod a+x /usr/local/bin/gosu; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	gosu --version; 	gosu nobody true # buildkit
-# Fri, 11 Dec 2026 00:31:38 GMT
+# Mon, 14 Dec 2026 21:41:15 GMT
 COPY --chmod=0644 docker.cnf /etc/my.cnf.d/ # buildkit
-# Fri, 11 Dec 2026 00:31:38 GMT
+# Mon, 14 Dec 2026 21:43:27 GMT
 COPY MariaDB.repo /etc/yum.repos.d/ # buildkit
-# Fri, 11 Dec 2026 00:31:38 GMT
+# Mon, 14 Dec 2026 21:43:27 GMT
 LABEL name=MariaDB Server vendor=MariaDB Community version=12.3.4 release=Refer to Annotations org.opencontainers.image.{revision,source} summary=MariaDB Database description=MariaDB Database for relational SQL
-# Fri, 11 Dec 2026 00:31:38 GMT
+# Mon, 14 Dec 2026 21:43:27 GMT
 LABEL org.opencontainers.image.authors=MariaDB Community org.opencontainers.image.title=MariaDB Database org.opencontainers.image.description=MariaDB Database for relational SQL org.opencontainers.image.documentation=https://hub.docker.com/_/mariadb/ org.opencontainers.image.base.name=docker.io/redhat/ubi9-minimal org.opencontainers.image.licenses=GPL-2.0 org.opencontainers.image.source=https://github.com/MariaDB/mariadb-docker org.opencontainers.image.vendor=MariaDB Community org.opencontainers.image.version=12.3.4 org.opencontainers.image.url=https://github.com/MariaDB/mariadb-docker
-# Fri, 11 Dec 2026 00:31:38 GMT
+# Mon, 14 Dec 2026 21:43:27 GMT
 ARG MARIADB_VERSION=12.3.4
-# Fri, 11 Dec 2026 00:31:38 GMT
+# Mon, 14 Dec 2026 21:43:27 GMT
 ENV MARIADB_VERSION=12.3.4
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 # ARGS: MARIADB_VERSION=12.3.4
 RUN set -eux ; 	curl --fail https://dl.fedoraproject.org/pub/epel/RPM-GPG-KEY-EPEL-10 --output /tmp/epelkey.txt ; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME ; 	gpg --batch --import /tmp/epelkey.txt ; 	gpg --batch --armor --export 7D8D15CBFC4E62688591FB2633D98517E37ED158 > /tmp/epelkey.txt ; 	rpmkeys --import /tmp/epelkey.txt ; 	curl --fail https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm --output /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -K /tmp/epel-release-latest-10.noarch.rpm ; 	rpm -ivh /tmp/epel-release-latest-10.noarch.rpm ; 	rm /tmp/epelkey.txt /tmp/epel-release-latest-10.noarch.rpm ; 	curl --fail https://archive.mariadb.org/PublicKey --output /tmp/MariaDB-Server-GPG-KEY ; 	gpg --batch --import /tmp/MariaDB-Server-GPG-KEY; 	gpg --batch --armor --export 177F4010FE56CA3336300305F1656F24C74CD1D8 > /tmp/MariaDB-Server-GPG-KEY ; 	rpmkeys --import /tmp/MariaDB-Server-GPG-KEY ; 	rm -rf "$GNUPGHOME" /tmp/MariaDB-Server-GPG-KEY ; 	unset GNUPGHOME ; 	microdnf update -y ; 	microdnf install -y tzdata ; 	microdnf install --enablerepo=epel --disablerepo=mariadb --releasever=10.1 -y procps-ng zstd xz gzip tar jemalloc gperftools-libs pwgen pv util-linux-core ; 	mkdir -p /etc/mysql/conf.d /etc/mysql/mariadb.conf.d/ /var/lib/mysql/mysql /run/mariadb /usr/lib64/galera ; 	chmod ugo+rwx,o+t /run/mariadb ; 	microdnf install -y MariaDB-backup-${MARIADB_VERSION}  MariaDB-server-galera-${MARIADB_VERSION} ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib/libgalera_smm.so ; 	ln -s /usr/lib64/galera-4/libgalera_smm.so /usr/lib64/galera/libgalera_smm.so ; 	openssl list -providers | awk '/^\s*fips/{f=1} f && /status: active/{print "FIPS is active"; found=1; exit 0} END { if (!found) { print "FIPS is not active"; exit 1} }'; 	microdnf clean all ; 	rmdir /var/lib/mysql/mysql ; 	chown -R mysql:mysql /var/lib/mysql /run/mariadb ; 	mkdir /licenses ; 	ln -s /usr/share/doc/MariaDB-server-${MARIADB_VERSION}/COPYING /licenses/GPL-2 ; 	ln -s /usr/share/licenses /licenses/package-licenses ; 	ln -s Apache-2.0-license /licenses/gosu # buildkit
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 VOLUME [/var/lib/mysql]
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 # ARGS: MARIADB_VERSION=12.3.4
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 COPY healthcheck.sh /usr/local/bin/healthcheck.sh # buildkit
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 USER mysql
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 EXPOSE map[3306/tcp:{}]
-# Fri, 11 Dec 2026 00:49:39 GMT
+# Mon, 14 Dec 2026 21:43:48 GMT
 CMD ["mariadbd"]
 ```
 
 -	Layers:
-	-	`sha256:abb6f23c8f7094e3c5e3e2ffbbf68b70bc4e0f4bc5e3e27c7d40e9ca74ad0bac`  
-		Last Modified: Thu, 10 Dec 2026 18:20:07 GMT  
-		Size: 34.9 MB (34866537 bytes)  
+	-	`sha256:f478f555ab7537e2eaa1e425e2c28c64d7cca58f6a09dc10edf9e99ad3155d59`  
+		Last Modified: Mon, 14 Dec 2026 12:19:29 GMT  
+		Size: 34.8 MB (34830615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c6cad50b600e172386d8d70342e3608945ed6e1f3fcdf34b2341b759059a45a`  
-		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
-		Size: 282.0 B  
+	-	`sha256:ab035b39510045cf67f8c5485d96e30d5d20509784fc427c961fb095f453215b`  
+		Last Modified: Mon, 14 Dec 2026 21:42:12 GMT  
+		Size: 283.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1b6e583a22adc8267ecf61cf291f641af42e7a94bb630d2b82a8a9ada54bb2f`  
-		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
-		Size: 2.3 MB (2333121 bytes)  
+	-	`sha256:1e087b775b4a10b36d77c7d55a474fc916b1a3818c0437989b3c0e951f843dc3`  
+		Last Modified: Mon, 14 Dec 2026 21:42:12 GMT  
+		Size: 2.3 MB (2336121 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244c7fe051d42140c3195a2d0edceb68073e3568b7b070ab35b8587b8a931e71`  
-		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
-		Size: 10.4 MB (10366825 bytes)  
+	-	`sha256:c435d758e267eb2276489da58d3c5799e4a90a3015f9f982e903cc0532c93984`  
+		Last Modified: Mon, 14 Dec 2026 21:42:13 GMT  
+		Size: 10.4 MB (10369617 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3924e784e98a519a91b717aae53d75493ff8d454901faa0f0c49533cec0362bf`  
-		Last Modified: Fri, 11 Dec 2026 00:45:20 GMT  
-		Size: 301.0 B  
+	-	`sha256:d010ab922f6d15dba037ea97060a52c5c614871545eff16c6e6ee10991fa54f0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:12 GMT  
+		Size: 299.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4d297bee82b4f6ae4c5c2fb790c1a8465f3bea71459416f1ff8f2b177e4f5b1`  
-		Last Modified: Fri, 11 Dec 2026 00:50:12 GMT  
-		Size: 333.0 B  
+	-	`sha256:5c7c41931de6d0bc722bf1ff78d918815cc48e08b164669425c3020317e2cde8`  
+		Last Modified: Mon, 14 Dec 2026 21:44:17 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07d5665967f85cface3f5c55492eb80900d1d705f149925582369e3a04623c41`  
-		Last Modified: Fri, 11 Dec 2026 00:50:15 GMT  
-		Size: 127.6 MB (127625258 bytes)  
+	-	`sha256:953eb1265d2680bbdd6f9e3a8c6d473a578e0d03c89e8d2d662857a599d929a1`  
+		Last Modified: Mon, 14 Dec 2026 21:44:20 GMT  
+		Size: 125.0 MB (124975313 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79dae07aee5c1f0581e2525c913924f4dfef3b370b0cabb7ef3464001f224d9f`  
-		Last Modified: Fri, 11 Dec 2026 00:50:12 GMT  
-		Size: 114.0 B  
+	-	`sha256:b4aee1a2550c8c2a142a0ab251e3ae36c3535aa49326e285ab3d15a49f18b253`  
+		Last Modified: Mon, 14 Dec 2026 21:44:17 GMT  
+		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f29d311763831fde3e34afc0d63f5c4529f972f9e04a3eda9a641a4aff37883`  
-		Last Modified: Fri, 11 Dec 2026 00:50:12 GMT  
-		Size: 4.2 KB (4220 bytes)  
+	-	`sha256:565e1d492f79b238e5a81076d71fe2fd8100e67a8198406e95924026ad562596`  
+		Last Modified: Mon, 14 Dec 2026 21:44:17 GMT  
+		Size: 4.2 KB (4219 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b0338109452c1c6aed506906b23a067ddbe4c828b8d346f2df47331a18cebc0c`  
-		Last Modified: Fri, 11 Dec 2026 00:50:13 GMT  
+	-	`sha256:92370f2278a6c40b060bbea1e7201e34c60f3b7759ba8950e8d6769949e5bdea`  
+		Last Modified: Mon, 14 Dec 2026 21:44:18 GMT  
 		Size: 8.5 KB (8494 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mariadb:lts-ubi10` - unknown; unknown
 
 ```console
-$ docker pull mariadb@sha256:12e3f48757ea0164458b071231453a42488391eba92fb72b30e4cab86616b45b
+$ docker pull mariadb@sha256:4d49aa60747579191e72b4960aa50b798780cd6501c4b029bea70c8a0d0d920f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.9 MB (4930020 bytes)**  
+-	Total Size: **4.9 MB (4931965 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3324c507b4aa5b5f4a8f1806b4df212194d73ef4576748a39fd6207e2e3f67a7`
+-	Image ID: `sha256:34a870255dee54a5f89a69f6186fcbecd49f4d122b96cae137ad2c8701a1f7d3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c7d579d894aa1e00e4bc728b8648cadbfe21b636adf7a900ee31218816d77446`  
-		Last Modified: Fri, 11 Dec 2026 00:50:12 GMT  
-		Size: 4.9 MB (4897575 bytes)  
+	-	`sha256:8d574771a4ff10b9c02333f7ae8b5082748e63fcdc8444129b3a27afe18e282f`  
+		Last Modified: Mon, 14 Dec 2026 21:44:17 GMT  
+		Size: 4.9 MB (4897593 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:eb27e2e74f3d15f997e8edd322cae80ff15b753f9014aafdd795df8b0d440a07`  
-		Last Modified: Fri, 11 Dec 2026 00:50:12 GMT  
-		Size: 32.4 KB (32445 bytes)  
+	-	`sha256:ea1524fda622801d3bf8847bc496398adb89daf3b5e2b39616690cb0285f0770`  
+		Last Modified: Mon, 14 Dec 2026 21:44:17 GMT  
+		Size: 34.4 KB (34372 bytes)  
 		MIME: application/vnd.in-toto+json
