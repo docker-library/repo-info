@@ -1,17 +1,17 @@
-# `docker:29.10.1-cli`
+# `docker:29.10.2-cli`
 
 ## Docker Metadata
 
-- Image ID: `sha256:4fd8b24075923311f98d1b4a102b15761ac116ac2bf16c66467eb633e650af1a`
-- Created: `2026-12-08T01:18:41.031653569Z`
-- Virtual Size: ~ 163.27 Mb  
+- Image ID: `sha256:7fab471feeab19b180c407bbc383d9a2d5237a773516a38d4d2f2ae56b78c03d`
+- Created: `2026-12-11T00:42:32.877344196Z`
+- Virtual Size: ~ 163.29 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["sh"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `DOCKER_VERSION=29.10.1`
+  - `DOCKER_VERSION=29.10.2`
   - `DOCKER_BUILDX_VERSION=0.39.1`
   - `DOCKER_COMPOSE_VERSION=5.8.1`
   - `DOCKER_TLS_CERTDIR=/certs`

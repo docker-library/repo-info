@@ -1,16 +1,16 @@
-# `docker:29.10.1-dind`
+# `docker:29.10.2-dind`
 
 ## Docker Metadata
 
-- Image ID: `sha256:ce72e97a9231f950a07a585c867d3165e59c1283509b7b2e6648a82682460f54`
-- Created: `2026-12-08T02:11:21.591157945Z`
-- Virtual Size: ~ 321.24 Mb  
+- Image ID: `sha256:08876b63e69fd9e51d597cd0ad55f76aa4ad49460bee4e70935553734c9378d4`
+- Created: `2026-12-11T01:10:46.142401863Z`
+- Virtual Size: ~ 321.38 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["dockerd-entrypoint.sh"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `DOCKER_VERSION=29.10.1`
+  - `DOCKER_VERSION=29.10.2`
   - `DOCKER_BUILDX_VERSION=0.39.1`
   - `DOCKER_COMPOSE_VERSION=5.8.1`
   - `DOCKER_TLS_CERTDIR=/certs`

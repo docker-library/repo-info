@@ -1,16 +1,16 @@
-# `docker:29.10.1-dind-rootless`
+# `docker:29.10.2-dind-rootless`
 
 ## Docker Metadata
 
-- Image ID: `sha256:7c9a1548cc170d769c5f6aa6fd08113ce365f40e458522832aaaf9055b28830b`
-- Created: `2026-12-08T03:10:54.258918842Z`
-- Virtual Size: ~ 354.68 Mb  
+- Image ID: `sha256:2640f4c968819c0e81e96e36702d106b4bb482b570a6be8ac4ad0927bd1d9792`
+- Created: `2026-12-11T02:09:19.150448586Z`
+- Virtual Size: ~ 355.21 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["dockerd-entrypoint.sh"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `DOCKER_VERSION=29.10.1`
+  - `DOCKER_VERSION=29.10.2`
   - `DOCKER_BUILDX_VERSION=0.39.1`
   - `DOCKER_COMPOSE_VERSION=5.8.1`
   - `DOCKER_TLS_CERTDIR=/certs`
@@ -599,16 +599,16 @@ MIT
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.8.2-r1 description:
+libffi-3.8.3-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.8.2-r1 webpage:
+libffi-3.8.3-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.8.2-r1 installed size:
+libffi-3.8.3-r0 installed size:
 42 KiB
 
-libffi-3.8.2-r1 license:
+libffi-3.8.3-r0 license:
 MIT
 
 ```
@@ -803,16 +803,16 @@ LGPL-2.1-or-later
 ### `apk` package: `libslirp`
 
 ```console
-libslirp-4.9.7-r0 description:
+libslirp-4.9.8-r0 description:
 A general purpose TCP-IP emulator
 
-libslirp-4.9.7-r0 webpage:
+libslirp-4.9.8-r0 webpage:
 https://gitlab.freedesktop.org/slirp/libslirp
 
-libslirp-4.9.7-r0 installed size:
+libslirp-4.9.8-r0 installed size:
 125 KiB
 
-libslirp-4.9.7-r0 license:
+libslirp-4.9.8-r0 license:
 BSD-3-Clause
 
 ```
@@ -1126,16 +1126,16 @@ ISC
 ### `apk` package: `slirp4netns`
 
 ```console
-slirp4netns-1.3.7-r0 description:
+slirp4netns-1.3.8-r0 description:
 User-mode networking for unprivileged network namespaces
 
-slirp4netns-1.3.7-r0 webpage:
+slirp4netns-1.3.8-r0 webpage:
 https://github.com/rootless-containers/slirp4netns
 
-slirp4netns-1.3.7-r0 installed size:
+slirp4netns-1.3.8-r0 installed size:
 66 KiB
 
-slirp4netns-1.3.7-r0 license:
+slirp4netns-1.3.8-r0 license:
 GPL-2.0-or-later
 
 ```
