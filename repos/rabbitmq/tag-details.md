@@ -5994,7 +5994,7 @@ $ docker pull rabbitmq@sha256:956431cb9895f5b49a9610729537ac16aab2106585ccd967e4
 ## `rabbitmq:4.3-management`
 
 ```console
-$ docker pull rabbitmq@sha256:232bd41fe23db3dc49f27eb78b978d67e0a1dfd05375a1334a2093df44fee701
+$ docker pull rabbitmq@sha256:6a8cc1c7246cb813c1083f7df4a8c1078e0b7d470ac701d16d37337fb117310b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6607,13 +6607,13 @@ $ docker pull rabbitmq@sha256:7840437d84d90ec82b06c22ab0120c3841a7e41173341499e3
 ### `rabbitmq:4.3-management` - linux; riscv64
 
 ```console
-$ docker pull rabbitmq@sha256:45d51d89ece9bde462b049500ce9f72fb524c5c9583276dc263f8b5391d36854
+$ docker pull rabbitmq@sha256:bd5d76aa1d3c0aa6c5e17f9764e02af3a0090ac9d1e099c25f523ebe1e2c8a22
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **108.3 MB (108340215 bytes)**  
+-	Total Size: **108.6 MB (108649956 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b873169c96550202e2d22289fe7c5eec4f02ccaeb87bad09914d4c3d94889478`
+-	Image ID: `sha256:5790d68f8208d026393687ec5518c96b6bcc70e613a8e23352f9f9a3cb76d3c9`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["rabbitmq-server"]`
 
@@ -6628,57 +6628,57 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:11a713a9a797cb86ad3a489100570c594d5ae65bd079a39c4262452c2738d5ad in / 
 # Mon, 23 Nov 2026 11:32:12 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 07:42:15 GMT
+# Sun, 13 Dec 2026 09:25:49 GMT
 ENV ERLANG_INSTALL_PATH_PREFIX=/opt/erlang
-# Fri, 04 Dec 2026 07:42:15 GMT
+# Sun, 13 Dec 2026 09:25:49 GMT
 ENV OPENSSL_INSTALL_PATH_PREFIX=/opt/openssl
-# Fri, 04 Dec 2026 07:42:15 GMT
+# Sun, 13 Dec 2026 09:25:49 GMT
 COPY /opt/erlang /opt/erlang # buildkit
-# Fri, 04 Dec 2026 07:42:16 GMT
+# Sun, 13 Dec 2026 09:25:50 GMT
 COPY /opt/openssl /opt/openssl # buildkit
-# Fri, 04 Dec 2026 07:42:16 GMT
+# Sun, 13 Dec 2026 09:25:50 GMT
 ENV PATH=/opt/erlang/bin:/opt/openssl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 07:42:16 GMT
+# Sun, 13 Dec 2026 09:25:50 GMT
 ENV RABBITMQ_DATA_DIR=/var/lib/rabbitmq
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 RUN set -eux; 	ln -vsf /etc/ssl/certs /etc/ssl/private "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl"; 		ldconfig; 	sed -i.ORIG -e "/\.include.*fips/ s!.*!.include $OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/fipsmodule.cnf!" 		-e '/# fips =/s/.*/fips = fips_sect/' "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/openssl.cnf"; 	sed -i.ORIG -e '/^activate/s/^/#/' "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/fipsmodule.cnf"; 	[ "$(command -v openssl)" = "$OPENSSL_INSTALL_PATH_PREFIX/bin/openssl" ]; 	openssl version; 	openssl version -d; 		erl -noshell -eval 'ok = crypto:start(), ok = io:format("~p~n~n~p~n~n", [crypto:supports(), ssl:versions()]), init:stop().'; 		groupadd --gid 999 --system rabbitmq; 	useradd --uid 999 --system --home-dir "$RABBITMQ_DATA_DIR" --gid rabbitmq rabbitmq; 	mkdir -p "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	chown -fR rabbitmq:rabbitmq "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	chmod 1777 "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	ln -sf "$RABBITMQ_DATA_DIR/.erlang.cookie" /root/.erlang.cookie # buildkit
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 ENV RABBITMQ_VERSION=4.3.8
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 ENV RABBITMQ_PGP_KEY_ID=0x0A9AF2115F4687BD29803A206B73A36E6026DFCA
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 ENV RABBITMQ_HOME=/opt/rabbitmq
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 ENV PATH=/opt/rabbitmq/sbin:/opt/erlang/bin:/opt/openssl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 07:44:35 GMT
+# Sun, 13 Dec 2026 09:28:17 GMT
 RUN set -eux; 	export DEBIAN_FRONTEND=noninteractive; 	apt-get update; 	apt-get install --yes --no-install-recommends 		ca-certificates 		gosu 		tzdata 	; 	gosu nobody true; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --yes --no-install-recommends 		gnupg 		wget 		xz-utils 	; 	rm -rf /var/lib/apt/lists/*; 		RABBITMQ_SOURCE_URL="https://github.com/rabbitmq/rabbitmq-server/releases/download/v$RABBITMQ_VERSION/rabbitmq-server-generic-unix-latest-toolchain-$RABBITMQ_VERSION.tar.xz"; 	RABBITMQ_PATH="/usr/local/src/rabbitmq-$RABBITMQ_VERSION"; 		wget --progress dot:giga --output-document "$RABBITMQ_PATH.tar.xz.asc" "$RABBITMQ_SOURCE_URL.asc"; 	wget --progress dot:giga --output-document "$RABBITMQ_PATH.tar.xz" "$RABBITMQ_SOURCE_URL"; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$RABBITMQ_PGP_KEY_ID"; 	gpg --batch --verify "$RABBITMQ_PATH.tar.xz.asc" "$RABBITMQ_PATH.tar.xz"; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mkdir -p "$RABBITMQ_HOME"; 	tar --extract --file "$RABBITMQ_PATH.tar.xz" --directory "$RABBITMQ_HOME" --strip-components 1; 	rm -rf "$RABBITMQ_PATH"*; 	grep -qE '^SYS_PREFIX=\$\{RABBITMQ_HOME\}$' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	sed -i 's/^SYS_PREFIX=.*$/SYS_PREFIX=/' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	grep -qE '^SYS_PREFIX=$' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	chown -R rabbitmq:rabbitmq "$RABBITMQ_HOME"; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		[ ! -e "$RABBITMQ_DATA_DIR/.erlang.cookie" ]; 	gosu rabbitmq rabbitmqctl help; 	gosu rabbitmq rabbitmqctl list_ciphers; 	gosu rabbitmq rabbitmq-plugins list; 	rm "$RABBITMQ_DATA_DIR/.erlang.cookie" # buildkit
-# Fri, 04 Dec 2026 07:44:44 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 RUN gosu rabbitmq rabbitmq-plugins enable --offline rabbitmq_prometheus # buildkit
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 RUN ln -sf /opt/rabbitmq/plugins /plugins # buildkit
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 ENV HOME=/var/lib/rabbitmq
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 VOLUME [/var/lib/rabbitmq]
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 ENV LANG=C.UTF-8 LANGUAGE=C.UTF-8 LC_ALL=C.UTF-8
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 ENV RUNNING_UNDER_SYSTEMD=true
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 COPY --chown=rabbitmq:rabbitmq 10-defaults.conf 20-management_agent.disable_metrics_collector.conf /etc/rabbitmq/conf.d/ # buildkit
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:29 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:29 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:29 GMT
 EXPOSE map[15691/tcp:{} 15692/tcp:{} 25672/tcp:{} 4369/tcp:{} 5671/tcp:{} 5672/tcp:{}]
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:29 GMT
 CMD ["rabbitmq-server"]
-# Fri, 04 Dec 2026 22:10:34 GMT
+# Mon, 14 Dec 2026 01:11:22 GMT
 RUN set -eux; 	rabbitmq-plugins enable --offline rabbitmq_management; 	rm -f /etc/rabbitmq/conf.d/20-management_agent.disable_metrics_collector.conf # buildkit
-# Fri, 04 Dec 2026 22:10:35 GMT
+# Mon, 14 Dec 2026 01:11:22 GMT
 RUN set -eux; 	arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') url='https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-x86_64-unknown-linux-gnu'; digest='31887e0dc96e7654a9dfa007182af1281ee2fd4045de011ca1af72b0b962df51' ;; 		'arm64') url='https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-aarch64-unknown-linux-gnu'; digest='cd97862b5a19688779717bbd920bbf299a960ad6cafcd9121bf764c01e4c66eb' ;; 		*) echo "[INFO] rabbitmqadmin is not available on $arch (yet?)"; exit 0 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 		wget -O /usr/local/bin/rabbitmqadmin "$url"; 	echo "$digest */usr/local/bin/rabbitmqadmin" | sha256sum --strict --check -; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		chmod +x /usr/local/bin/rabbitmqadmin; 	rabbitmqadmin --help # buildkit
-# Fri, 04 Dec 2026 22:10:35 GMT
+# Mon, 14 Dec 2026 01:11:22 GMT
 EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 ```
 
@@ -6687,41 +6687,41 @@ EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 		Last Modified: Mon, 23 Nov 2026 11:43:57 GMT  
 		Size: 31.1 MB (31076243 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f40411ffd8ab156e2b74ff6694cc4630bc56a9143b435d47010e559bb1a697eb`  
-		Last Modified: Fri, 04 Dec 2026 07:51:31 GMT  
-		Size: 35.3 MB (35270308 bytes)  
+	-	`sha256:3f9de8b197fca01fc71976b2cbd92c663134c5969014930a4de7352e9d1977e1`  
+		Last Modified: Sun, 13 Dec 2026 09:35:18 GMT  
+		Size: 35.3 MB (35275995 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67c832cb0bde94c82a4e7cea28e2aaf5bf399b279bd4843215b5f1507a8580eb`  
-		Last Modified: Fri, 04 Dec 2026 07:51:24 GMT  
-		Size: 10.9 MB (10886863 bytes)  
+	-	`sha256:7ea82f99f76b4958cfe053f62103310eedaa681c7a998e2a1b6126f37d824085`  
+		Last Modified: Sun, 13 Dec 2026 09:35:10 GMT  
+		Size: 10.9 MB (10886862 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10bc60d769c3da6a63c10cd90e23ee3a4018a394e0d28db50de1c73422ed2d1a`  
-		Last Modified: Fri, 04 Dec 2026 07:51:17 GMT  
-		Size: 9.7 KB (9703 bytes)  
+	-	`sha256:44acb764b416eefc45b4c7f47051f30856f5fbdbbf191d2b7a067d9b183f4b59`  
+		Last Modified: Sun, 13 Dec 2026 09:35:03 GMT  
+		Size: 9.7 KB (9707 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:071dd9b9d678aba8bd47952504ccd02e514f564f1c170ae2a04628ac3d0be996`  
-		Last Modified: Fri, 04 Dec 2026 07:51:31 GMT  
-		Size: 31.1 MB (31095042 bytes)  
+	-	`sha256:aff28254fcc0bf49c49f2c221064d9ece3dc86728c1f1f618e03fd843a7e83b1`  
+		Last Modified: Sun, 13 Dec 2026 09:35:17 GMT  
+		Size: 31.4 MB (31399089 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5e17794daf6059aa1aa918e61e8421056352d5d8ff37d0629621caf4a427cc`  
-		Last Modified: Fri, 04 Dec 2026 07:51:22 GMT  
-		Size: 188.0 B  
+	-	`sha256:dbab5148823d4d222dee38b650af1ce50d9a3df386fda1ab264db7e30a95dfb3`  
+		Last Modified: Sun, 13 Dec 2026 09:35:07 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:99fbd4cc1546aa31d0a19d1df0e6b26468dfcb974de386e62150fba30f800da2`  
-		Last Modified: Fri, 04 Dec 2026 07:51:24 GMT  
+	-	`sha256:a08620664204ee21c7e90a58c67039d12407815ae4520aa686441287403244d3`  
+		Last Modified: Sun, 13 Dec 2026 09:35:10 GMT  
 		Size: 109.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bac4b965e67d1c4e83b26b32a5e384331623634aa23e8f9ed566cff776722e00`  
-		Last Modified: Fri, 04 Dec 2026 07:51:26 GMT  
+	-	`sha256:0b6a6077a4f82d7dd3cd1e0bafbe959b8a24f492f7b8e85bea6866d7a45d3bab`  
+		Last Modified: Sun, 13 Dec 2026 09:35:12 GMT  
 		Size: 623.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:060c28f52645fe4e6e8a919693b84fbe829ce2f4e8baaeb1b82e095c2cbe2653`  
-		Last Modified: Fri, 04 Dec 2026 07:51:26 GMT  
-		Size: 830.0 B  
+	-	`sha256:a392fb763880d0e9a945ba9430146b3cc61c8d1030c7b0525055e3862329960e`  
+		Last Modified: Sun, 13 Dec 2026 09:35:12 GMT  
+		Size: 831.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f493c52e3e69081fa7c51c6b55194581562b6c410f277a3c99fb2dbd8ae2c714`  
-		Last Modified: Fri, 04 Dec 2026 22:12:11 GMT  
-		Size: 274.0 B  
+	-	`sha256:99dc89c7a1ff4b7b05bdbb43b014782c2e9b3a1f1f5ae2af1d84b54903f4000f`  
+		Last Modified: Mon, 14 Dec 2026 01:12:43 GMT  
+		Size: 275.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -6731,24 +6731,24 @@ EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 ### `rabbitmq:4.3-management` - unknown; unknown
 
 ```console
-$ docker pull rabbitmq@sha256:9fdf7eb4706dee3d69f38a420d98c4f4e9a0f3b04de0257526fec7a25bfdfc9a
+$ docker pull rabbitmq@sha256:33e7b5ad9fc832269c6d1530d223910971680516a8b7f3580f9448dd682384a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.5 MB (2472825 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bbfc4160595fb7def74961aedb3f629bbea10f537d654f45002d14f73dee6136`
+-	Image ID: `sha256:1769f9957f759d10dc9607999da6610b907e7f23cb227ecef36b5fadfd369dda`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:86dad966840715c700c1ecb07f8f04a9392c019057177d2746f3e447a04cd519`  
-		Last Modified: Fri, 04 Dec 2026 22:12:12 GMT  
+	-	`sha256:7cdcc637e7361ebd650c82000e14b4dc3f31cf82c10bb40d673fc1995e6d472b`  
+		Last Modified: Mon, 14 Dec 2026 01:12:44 GMT  
 		Size: 2.5 MB (2457148 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:711d423fe1176e638615c6962e80b2b56083e88606be6d3c99d3ceb8245271eb`  
-		Last Modified: Fri, 04 Dec 2026 22:12:11 GMT  
+	-	`sha256:826ba4e94e9e79f592cd18e024a51e6bb03f6302e4231594e6dbc32ef2af99c6`  
+		Last Modified: Mon, 14 Dec 2026 01:12:43 GMT  
 		Size: 15.7 KB (15677 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6903,7 +6903,7 @@ $ docker pull rabbitmq@sha256:a80e9f309717d306c8f60bb1c8d7b6d596c52dc5946296ed09
 ## `rabbitmq:4.3-management-alpine`
 
 ```console
-$ docker pull rabbitmq@sha256:24914092bd3229a0ac677be6b6fe832d8ec71f83d90fcdcc10208a5e2c94c7d8
+$ docker pull rabbitmq@sha256:1e3da06572d73256a195c6f639bd26255c414e6635b7a67db8ccedd559dd77f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7776,114 +7776,114 @@ $ docker pull rabbitmq@sha256:cf72f2432be17db644d847a246b697e396e606fd79e48811e1
 ### `rabbitmq:4.3-management-alpine` - linux; riscv64
 
 ```console
-$ docker pull rabbitmq@sha256:4a6d1fcbc0bc0bbce0277a6c64ee32584534194a4b7f03de74180bfe83eb1e05
+$ docker pull rabbitmq@sha256:7f15d6227e0eddec14afb20c4ec01653219d919cbe89f406faa61d8a02f660a1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **80.0 MB (80015584 bytes)**  
+-	Total Size: **80.1 MB (80136262 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f7731f5bee20e72faae3067ab60b39cf9132d091a04d54972fa51797a7598193`
+-	Image ID: `sha256:8d1ef6dea46856d49790401b91a023f3514a978a80faed01e66609ccf920898f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["rabbitmq-server"]`
 
 ```dockerfile
-# Sun, 08 Nov 2026 12:36:05 GMT
-ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
-# Sun, 08 Nov 2026 12:36:05 GMT
+# Fri, 04 Dec 2026 03:17:46 GMT
+ADD alpine-minirootfs-3.25.0-riscv64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 03:17:46 GMT
 CMD ["/bin/sh"]
-# Thu, 03 Dec 2026 19:42:32 GMT
+# Sun, 13 Dec 2026 10:57:43 GMT
 ENV ERLANG_INSTALL_PATH_PREFIX=/opt/erlang
-# Thu, 03 Dec 2026 19:42:32 GMT
+# Sun, 13 Dec 2026 10:57:43 GMT
 ENV OPENSSL_INSTALL_PATH_PREFIX=/opt/openssl
-# Thu, 03 Dec 2026 19:42:32 GMT
+# Sun, 13 Dec 2026 10:57:43 GMT
 COPY /opt/erlang /opt/erlang # buildkit
-# Thu, 03 Dec 2026 19:42:33 GMT
+# Sun, 13 Dec 2026 10:57:44 GMT
 COPY /opt/openssl /opt/openssl # buildkit
-# Thu, 03 Dec 2026 19:42:33 GMT
+# Sun, 13 Dec 2026 10:57:44 GMT
 ENV PATH=/opt/erlang/bin:/opt/openssl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 03 Dec 2026 19:42:33 GMT
+# Sun, 13 Dec 2026 10:57:44 GMT
 ENV RABBITMQ_DATA_DIR=/var/lib/rabbitmq
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 RUN set -eux; 	ln -vsf /etc/ssl/certs /etc/ssl/private "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl"; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive $ERLANG_INSTALL_PATH_PREFIX $OPENSSL_INSTALL_PATH_PREFIX 			| tr ',' '\n' 			| sort -u 			| grep -v '^$\|lib\(crypto\|ssl\)' 			| awk 'system("test -e /usr/local/lib/" $1) == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-cache --virtual .otp-run-deps $runDeps; 		sed -i.ORIG -e "/\.include.*fips/ s!.*!.include $OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/fipsmodule.cnf!" 		-e '/# fips =/s/.*/fips = fips_sect/' "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/openssl.cnf"; 	sed -i.ORIG -e '/^activate/s/^/#/' "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/fipsmodule.cnf"; 	[ "$(command -v openssl)" = "$OPENSSL_INSTALL_PATH_PREFIX/bin/openssl" ]; 	openssl version; 	openssl version -d; 		erl -noshell -eval 'ok = crypto:start(), ok = io:format("~p~n~n~p~n~n", [crypto:supports(), ssl:versions()]), init:stop().'; 		addgroup -g 101 -S rabbitmq; 	adduser -u 100 -S -h "$RABBITMQ_DATA_DIR" -G rabbitmq rabbitmq; 	mkdir -p "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	chown -fR rabbitmq:rabbitmq "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	chmod 1777 "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	ln -sf "$RABBITMQ_DATA_DIR/.erlang.cookie" /root/.erlang.cookie; 		apk add --no-cache 		'su-exec>=0.2' 		bash 		procps 		tzdata # buildkit
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 ENV RABBITMQ_VERSION=4.3.8
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 ENV RABBITMQ_PGP_KEY_ID=0x0A9AF2115F4687BD29803A206B73A36E6026DFCA
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 ENV RABBITMQ_HOME=/opt/rabbitmq
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 ENV PATH=/opt/rabbitmq/sbin:/opt/erlang/bin:/opt/openssl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 03 Dec 2026 19:43:27 GMT
+# Sun, 13 Dec 2026 10:58:32 GMT
 RUN set -eux; 	mkdir -p /usr/local/src; 		apk add --no-cache --virtual .build-deps 		gnupg 		xz 	; 		RABBITMQ_SOURCE_URL="https://github.com/rabbitmq/rabbitmq-server/releases/download/v$RABBITMQ_VERSION/rabbitmq-server-generic-unix-latest-toolchain-$RABBITMQ_VERSION.tar.xz"; 	RABBITMQ_PATH="/usr/local/src/rabbitmq-$RABBITMQ_VERSION"; 		wget --output-document "$RABBITMQ_PATH.tar.xz.asc" "$RABBITMQ_SOURCE_URL.asc"; 	wget --output-document "$RABBITMQ_PATH.tar.xz" "$RABBITMQ_SOURCE_URL"; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$RABBITMQ_PGP_KEY_ID"; 	gpg --batch --verify "$RABBITMQ_PATH.tar.xz.asc" "$RABBITMQ_PATH.tar.xz"; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mkdir -p "$RABBITMQ_HOME"; 	tar --extract --file "$RABBITMQ_PATH.tar.xz" --directory "$RABBITMQ_HOME" --strip-components 1; 	rm -rf "$RABBITMQ_PATH"*; 	grep -qE '^SYS_PREFIX=\$\{RABBITMQ_HOME\}$' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	sed -i 's/^SYS_PREFIX=.*$/SYS_PREFIX=/' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	grep -qE '^SYS_PREFIX=$' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	chown -R rabbitmq:rabbitmq "$RABBITMQ_HOME"; 		apk del --no-network .build-deps; 		[ ! -e "$RABBITMQ_DATA_DIR/.erlang.cookie" ]; 	su-exec rabbitmq rabbitmqctl help; 	su-exec rabbitmq rabbitmqctl list_ciphers; 	su-exec rabbitmq rabbitmq-plugins list; 	rm "$RABBITMQ_DATA_DIR/.erlang.cookie" # buildkit
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:41 GMT
 RUN su-exec rabbitmq rabbitmq-plugins enable --offline rabbitmq_prometheus # buildkit
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 RUN ln -sf /opt/rabbitmq/plugins /plugins # buildkit
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 ENV HOME=/var/lib/rabbitmq
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 VOLUME [/var/lib/rabbitmq]
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 ENV LANG=C.UTF-8 LANGUAGE=C.UTF-8 LC_ALL=C.UTF-8
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 ENV RUNNING_UNDER_SYSTEMD=true
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 COPY --chown=rabbitmq:rabbitmq 10-defaults.conf 20-management_agent.disable_metrics_collector.conf /etc/rabbitmq/conf.d/ # buildkit
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 EXPOSE map[15691/tcp:{} 15692/tcp:{} 25672/tcp:{} 4369/tcp:{} 5671/tcp:{} 5672/tcp:{}]
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 CMD ["rabbitmq-server"]
-# Fri, 04 Dec 2026 07:53:29 GMT
+# Mon, 14 Dec 2026 01:13:20 GMT
 RUN set -eux; 	rabbitmq-plugins enable --offline rabbitmq_management; 	rm -f /etc/rabbitmq/conf.d/20-management_agent.disable_metrics_collector.conf # buildkit
-# Fri, 04 Dec 2026 07:53:30 GMT
+# Mon, 14 Dec 2026 01:13:21 GMT
 RUN set -eux; 	arch="$(apk --print-arch)"; 		case "$arch" in 		'x86_64') url='https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-x86_64-unknown-linux-musl'; digest='8e87764f19e80339abd16f5617bcd9712ad7560b75e123d5e8b8d7922c11ab6e' ;; 		'aarch64') url='https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-aarch64-unknown-linux-musl'; digest='bde1b0b5e45b5bd9758b2597b3a1c1031b492d0ca0654000222725f400291cbd' ;; 		*) echo "[INFO] rabbitmqadmin is not available on $arch (yet?)"; exit 0 ;; 	esac; 		wget -O /usr/local/bin/rabbitmqadmin "$url"; 	echo "$digest */usr/local/bin/rabbitmqadmin" | sha256sum -c -; 		chmod +x /usr/local/bin/rabbitmqadmin; 	rabbitmqadmin --help # buildkit
-# Fri, 04 Dec 2026 07:53:30 GMT
+# Mon, 14 Dec 2026 01:13:21 GMT
 EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 ```
 
 -	Layers:
-	-	`sha256:40d8941112ffcb85e567141e79f094eb8ab795e6e171c6548ddc812cd9b19486`  
-		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
-		Size: 3.6 MB (3580129 bytes)  
+	-	`sha256:0d1701ffbb80f163afe2631dd823ed5785e7db0144464aaf85b3838326ae8d5b`  
+		Last Modified: Fri, 04 Dec 2026 03:18:21 GMT  
+		Size: 3.6 MB (3595988 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe0815616ba142616554cc3870e0fc173cebe1fa6a63c5271d1af2ead8e8229c`  
-		Last Modified: Thu, 03 Dec 2026 19:49:40 GMT  
-		Size: 37.6 MB (37621310 bytes)  
+	-	`sha256:658f69bec522fc77453b281ba4954e2c7d7d5ff20783147dfc59f15eda7665ef`  
+		Last Modified: Sun, 13 Dec 2026 11:03:03 GMT  
+		Size: 37.7 MB (37715505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5e0ac72762f669ed0ab8137a272749d82ae66ddf80cbdc2740c320ffb5548a5f`  
-		Last Modified: Thu, 03 Dec 2026 19:49:33 GMT  
-		Size: 10.8 MB (10843994 bytes)  
+	-	`sha256:5caefa3e95dcec28a59a23de0e4e9fe04d066de31e4c3c528d11adb188297d15`  
+		Last Modified: Sun, 13 Dec 2026 11:02:56 GMT  
+		Size: 10.8 MB (10843972 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7cbf3b8ad89d4a2827042ea9f2554d84e9f1b6e9a4ab1cdc3a49cd9ee1031c68`  
-		Last Modified: Thu, 03 Dec 2026 19:49:28 GMT  
-		Size: 1.5 MB (1453725 bytes)  
+	-	`sha256:ae0de17ec32a8d5335900c0b66c6f6e9c5f7d816603bf88effbd5cb2e042a8d6`  
+		Last Modified: Sun, 13 Dec 2026 11:02:51 GMT  
+		Size: 1.5 MB (1464305 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e6543ef230f4dc5d7ec5cc409bf86cea2dfa2adc9b7e6e3603b8bf99c041595`  
-		Last Modified: Thu, 03 Dec 2026 19:49:38 GMT  
-		Size: 26.5 MB (26514362 bytes)  
+	-	`sha256:11330aa65a64ae59266ebd3234f3e3f4bd2d0b610d8006b9583e3357252f21f6`  
+		Last Modified: Sun, 13 Dec 2026 11:03:01 GMT  
+		Size: 26.5 MB (26514429 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6f9cac0b58cd87f2017aa434429655a6108da972914fc8da65cea7364c244946`  
-		Last Modified: Thu, 03 Dec 2026 19:49:30 GMT  
-		Size: 193.0 B  
+	-	`sha256:6a6598bda6eded3d064ec0434ae502f3de9712968e6c51088a4d9b3d98a37ddc`  
+		Last Modified: Sun, 13 Dec 2026 11:02:54 GMT  
+		Size: 192.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d40e47e3c99805da446ea0a0d0f09891860653784e65f855f4215376965637d6`  
-		Last Modified: Thu, 03 Dec 2026 19:49:33 GMT  
+	-	`sha256:f7919e103f3c3824cf37b82f6c3dfbcd27a5c4df8f78d2b120a72f84df48498a`  
+		Last Modified: Sun, 13 Dec 2026 11:02:56 GMT  
 		Size: 109.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:227eef05765f6b5361ef5ec7e9f1b4295176b14d1f378a4a18b2482e49a7c98b`  
-		Last Modified: Thu, 03 Dec 2026 19:49:35 GMT  
+	-	`sha256:c6d24625bc2b342fa12417dc6e9aed20f73694d3012deea3fc4af0b5c0e27395`  
+		Last Modified: Sun, 13 Dec 2026 11:02:58 GMT  
 		Size: 623.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c6f8f9566d62794d4e65d8dcd49a6c407e0e7814fa62872c4833c1a710989e42`  
-		Last Modified: Thu, 03 Dec 2026 19:49:35 GMT  
+	-	`sha256:3bab45a4a2d4250c74485cd5eb6a6e34a6f5bc45a649a1fb1d5ee233c406a99f`  
+		Last Modified: Sun, 13 Dec 2026 11:02:58 GMT  
 		Size: 832.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d26ee0c11446d261206b8690273916af9576e50747fdb3b117db88d936cc25c`  
-		Last Modified: Fri, 04 Dec 2026 07:54:36 GMT  
+	-	`sha256:cbccbc4fd53c3229a9150b3e1841122388b8e4581a30cea6cd9d4945ffc7fe46`  
+		Last Modified: Mon, 14 Dec 2026 01:14:17 GMT  
 		Size: 275.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -7894,24 +7894,24 @@ EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 ### `rabbitmq:4.3-management-alpine` - unknown; unknown
 
 ```console
-$ docker pull rabbitmq@sha256:9adf4a5e37e50044e721c0ed4dfb2ff9713c3e4750699744923195912f6f1c0f
+$ docker pull rabbitmq@sha256:25e0654f1b077f72d7d0a068a4965316ecbe5ceca2d8591772ccb71bbf1ac10c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **688.0 KB (687996 bytes)**  
+-	Total Size: **688.7 KB (688719 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ee67705350adb1599c79c3bc8c7abab9345ee6c6f823dee9dc2c4ce4ebec2f9`
+-	Image ID: `sha256:954b5f556796f71a6bbd7a54d3e95ae8237e21cb897ef1c4324272f77fb9441e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9aead79538d95a98ee78c97c18b91632692ecdc50b438442d2b2d3c565b60f78`  
-		Last Modified: Fri, 04 Dec 2026 07:54:36 GMT  
-		Size: 673.4 KB (673377 bytes)  
+	-	`sha256:7a5838035f7cc108c012afb9faa3ab8a4949dd24d3ab9a4197d172b6e2aa3922`  
+		Last Modified: Mon, 14 Dec 2026 01:14:17 GMT  
+		Size: 674.1 KB (674100 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c82dcb28755b443de827fe6d6216f856212585a252b0c81b9cc93bdff8b849f8`  
-		Last Modified: Fri, 04 Dec 2026 07:54:36 GMT  
+	-	`sha256:ff4a8364fd0e509d5e641e8e64c0157ecc9a3481c88aa5b646a7894d4d166944`  
+		Last Modified: Mon, 14 Dec 2026 01:14:17 GMT  
 		Size: 14.6 KB (14619 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10058,7 +10058,7 @@ $ docker pull rabbitmq@sha256:956431cb9895f5b49a9610729537ac16aab2106585ccd967e4
 ## `rabbitmq:4.3.8-management`
 
 ```console
-$ docker pull rabbitmq@sha256:232bd41fe23db3dc49f27eb78b978d67e0a1dfd05375a1334a2093df44fee701
+$ docker pull rabbitmq@sha256:6a8cc1c7246cb813c1083f7df4a8c1078e0b7d470ac701d16d37337fb117310b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10671,13 +10671,13 @@ $ docker pull rabbitmq@sha256:7840437d84d90ec82b06c22ab0120c3841a7e41173341499e3
 ### `rabbitmq:4.3.8-management` - linux; riscv64
 
 ```console
-$ docker pull rabbitmq@sha256:45d51d89ece9bde462b049500ce9f72fb524c5c9583276dc263f8b5391d36854
+$ docker pull rabbitmq@sha256:bd5d76aa1d3c0aa6c5e17f9764e02af3a0090ac9d1e099c25f523ebe1e2c8a22
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **108.3 MB (108340215 bytes)**  
+-	Total Size: **108.6 MB (108649956 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b873169c96550202e2d22289fe7c5eec4f02ccaeb87bad09914d4c3d94889478`
+-	Image ID: `sha256:5790d68f8208d026393687ec5518c96b6bcc70e613a8e23352f9f9a3cb76d3c9`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["rabbitmq-server"]`
 
@@ -10692,57 +10692,57 @@ LABEL org.opencontainers.image.version=24.04
 ADD file:11a713a9a797cb86ad3a489100570c594d5ae65bd079a39c4262452c2738d5ad in / 
 # Mon, 23 Nov 2026 11:32:12 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 07:42:15 GMT
+# Sun, 13 Dec 2026 09:25:49 GMT
 ENV ERLANG_INSTALL_PATH_PREFIX=/opt/erlang
-# Fri, 04 Dec 2026 07:42:15 GMT
+# Sun, 13 Dec 2026 09:25:49 GMT
 ENV OPENSSL_INSTALL_PATH_PREFIX=/opt/openssl
-# Fri, 04 Dec 2026 07:42:15 GMT
+# Sun, 13 Dec 2026 09:25:49 GMT
 COPY /opt/erlang /opt/erlang # buildkit
-# Fri, 04 Dec 2026 07:42:16 GMT
+# Sun, 13 Dec 2026 09:25:50 GMT
 COPY /opt/openssl /opt/openssl # buildkit
-# Fri, 04 Dec 2026 07:42:16 GMT
+# Sun, 13 Dec 2026 09:25:50 GMT
 ENV PATH=/opt/erlang/bin:/opt/openssl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 07:42:16 GMT
+# Sun, 13 Dec 2026 09:25:50 GMT
 ENV RABBITMQ_DATA_DIR=/var/lib/rabbitmq
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 RUN set -eux; 	ln -vsf /etc/ssl/certs /etc/ssl/private "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl"; 		ldconfig; 	sed -i.ORIG -e "/\.include.*fips/ s!.*!.include $OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/fipsmodule.cnf!" 		-e '/# fips =/s/.*/fips = fips_sect/' "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/openssl.cnf"; 	sed -i.ORIG -e '/^activate/s/^/#/' "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/fipsmodule.cnf"; 	[ "$(command -v openssl)" = "$OPENSSL_INSTALL_PATH_PREFIX/bin/openssl" ]; 	openssl version; 	openssl version -d; 		erl -noshell -eval 'ok = crypto:start(), ok = io:format("~p~n~n~p~n~n", [crypto:supports(), ssl:versions()]), init:stop().'; 		groupadd --gid 999 --system rabbitmq; 	useradd --uid 999 --system --home-dir "$RABBITMQ_DATA_DIR" --gid rabbitmq rabbitmq; 	mkdir -p "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	chown -fR rabbitmq:rabbitmq "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	chmod 1777 "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	ln -sf "$RABBITMQ_DATA_DIR/.erlang.cookie" /root/.erlang.cookie # buildkit
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 ENV RABBITMQ_VERSION=4.3.8
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 ENV RABBITMQ_PGP_KEY_ID=0x0A9AF2115F4687BD29803A206B73A36E6026DFCA
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 ENV RABBITMQ_HOME=/opt/rabbitmq
-# Fri, 04 Dec 2026 07:42:19 GMT
+# Sun, 13 Dec 2026 09:25:54 GMT
 ENV PATH=/opt/rabbitmq/sbin:/opt/erlang/bin:/opt/openssl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 07:44:35 GMT
+# Sun, 13 Dec 2026 09:28:17 GMT
 RUN set -eux; 	export DEBIAN_FRONTEND=noninteractive; 	apt-get update; 	apt-get install --yes --no-install-recommends 		ca-certificates 		gosu 		tzdata 	; 	gosu nobody true; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get install --yes --no-install-recommends 		gnupg 		wget 		xz-utils 	; 	rm -rf /var/lib/apt/lists/*; 		RABBITMQ_SOURCE_URL="https://github.com/rabbitmq/rabbitmq-server/releases/download/v$RABBITMQ_VERSION/rabbitmq-server-generic-unix-latest-toolchain-$RABBITMQ_VERSION.tar.xz"; 	RABBITMQ_PATH="/usr/local/src/rabbitmq-$RABBITMQ_VERSION"; 		wget --progress dot:giga --output-document "$RABBITMQ_PATH.tar.xz.asc" "$RABBITMQ_SOURCE_URL.asc"; 	wget --progress dot:giga --output-document "$RABBITMQ_PATH.tar.xz" "$RABBITMQ_SOURCE_URL"; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$RABBITMQ_PGP_KEY_ID"; 	gpg --batch --verify "$RABBITMQ_PATH.tar.xz.asc" "$RABBITMQ_PATH.tar.xz"; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mkdir -p "$RABBITMQ_HOME"; 	tar --extract --file "$RABBITMQ_PATH.tar.xz" --directory "$RABBITMQ_HOME" --strip-components 1; 	rm -rf "$RABBITMQ_PATH"*; 	grep -qE '^SYS_PREFIX=\$\{RABBITMQ_HOME\}$' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	sed -i 's/^SYS_PREFIX=.*$/SYS_PREFIX=/' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	grep -qE '^SYS_PREFIX=$' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	chown -R rabbitmq:rabbitmq "$RABBITMQ_HOME"; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		[ ! -e "$RABBITMQ_DATA_DIR/.erlang.cookie" ]; 	gosu rabbitmq rabbitmqctl help; 	gosu rabbitmq rabbitmqctl list_ciphers; 	gosu rabbitmq rabbitmq-plugins list; 	rm "$RABBITMQ_DATA_DIR/.erlang.cookie" # buildkit
-# Fri, 04 Dec 2026 07:44:44 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 RUN gosu rabbitmq rabbitmq-plugins enable --offline rabbitmq_prometheus # buildkit
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 RUN ln -sf /opt/rabbitmq/plugins /plugins # buildkit
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 ENV HOME=/var/lib/rabbitmq
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 VOLUME [/var/lib/rabbitmq]
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 ENV LANG=C.UTF-8 LANGUAGE=C.UTF-8 LC_ALL=C.UTF-8
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 ENV RUNNING_UNDER_SYSTEMD=true
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:28 GMT
 COPY --chown=rabbitmq:rabbitmq 10-defaults.conf 20-management_agent.disable_metrics_collector.conf /etc/rabbitmq/conf.d/ # buildkit
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:29 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:29 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:29 GMT
 EXPOSE map[15691/tcp:{} 15692/tcp:{} 25672/tcp:{} 4369/tcp:{} 5671/tcp:{} 5672/tcp:{}]
-# Fri, 04 Dec 2026 07:44:45 GMT
+# Sun, 13 Dec 2026 09:28:29 GMT
 CMD ["rabbitmq-server"]
-# Fri, 04 Dec 2026 22:10:34 GMT
+# Mon, 14 Dec 2026 01:11:22 GMT
 RUN set -eux; 	rabbitmq-plugins enable --offline rabbitmq_management; 	rm -f /etc/rabbitmq/conf.d/20-management_agent.disable_metrics_collector.conf # buildkit
-# Fri, 04 Dec 2026 22:10:35 GMT
+# Mon, 14 Dec 2026 01:11:22 GMT
 RUN set -eux; 	arch="$(dpkg --print-architecture)"; 	case "$arch" in 		'amd64') url='https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-x86_64-unknown-linux-gnu'; digest='31887e0dc96e7654a9dfa007182af1281ee2fd4045de011ca1af72b0b962df51' ;; 		'arm64') url='https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-aarch64-unknown-linux-gnu'; digest='cd97862b5a19688779717bbd920bbf299a960ad6cafcd9121bf764c01e4c66eb' ;; 		*) echo "[INFO] rabbitmqadmin is not available on $arch (yet?)"; exit 0 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 		wget -O /usr/local/bin/rabbitmqadmin "$url"; 	echo "$digest */usr/local/bin/rabbitmqadmin" | sha256sum --strict --check -; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		chmod +x /usr/local/bin/rabbitmqadmin; 	rabbitmqadmin --help # buildkit
-# Fri, 04 Dec 2026 22:10:35 GMT
+# Mon, 14 Dec 2026 01:11:22 GMT
 EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 ```
 
@@ -10751,41 +10751,41 @@ EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 		Last Modified: Mon, 23 Nov 2026 11:43:57 GMT  
 		Size: 31.1 MB (31076243 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f40411ffd8ab156e2b74ff6694cc4630bc56a9143b435d47010e559bb1a697eb`  
-		Last Modified: Fri, 04 Dec 2026 07:51:31 GMT  
-		Size: 35.3 MB (35270308 bytes)  
+	-	`sha256:3f9de8b197fca01fc71976b2cbd92c663134c5969014930a4de7352e9d1977e1`  
+		Last Modified: Sun, 13 Dec 2026 09:35:18 GMT  
+		Size: 35.3 MB (35275995 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67c832cb0bde94c82a4e7cea28e2aaf5bf399b279bd4843215b5f1507a8580eb`  
-		Last Modified: Fri, 04 Dec 2026 07:51:24 GMT  
-		Size: 10.9 MB (10886863 bytes)  
+	-	`sha256:7ea82f99f76b4958cfe053f62103310eedaa681c7a998e2a1b6126f37d824085`  
+		Last Modified: Sun, 13 Dec 2026 09:35:10 GMT  
+		Size: 10.9 MB (10886862 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10bc60d769c3da6a63c10cd90e23ee3a4018a394e0d28db50de1c73422ed2d1a`  
-		Last Modified: Fri, 04 Dec 2026 07:51:17 GMT  
-		Size: 9.7 KB (9703 bytes)  
+	-	`sha256:44acb764b416eefc45b4c7f47051f30856f5fbdbbf191d2b7a067d9b183f4b59`  
+		Last Modified: Sun, 13 Dec 2026 09:35:03 GMT  
+		Size: 9.7 KB (9707 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:071dd9b9d678aba8bd47952504ccd02e514f564f1c170ae2a04628ac3d0be996`  
-		Last Modified: Fri, 04 Dec 2026 07:51:31 GMT  
-		Size: 31.1 MB (31095042 bytes)  
+	-	`sha256:aff28254fcc0bf49c49f2c221064d9ece3dc86728c1f1f618e03fd843a7e83b1`  
+		Last Modified: Sun, 13 Dec 2026 09:35:17 GMT  
+		Size: 31.4 MB (31399089 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5e17794daf6059aa1aa918e61e8421056352d5d8ff37d0629621caf4a427cc`  
-		Last Modified: Fri, 04 Dec 2026 07:51:22 GMT  
-		Size: 188.0 B  
+	-	`sha256:dbab5148823d4d222dee38b650af1ce50d9a3df386fda1ab264db7e30a95dfb3`  
+		Last Modified: Sun, 13 Dec 2026 09:35:07 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:99fbd4cc1546aa31d0a19d1df0e6b26468dfcb974de386e62150fba30f800da2`  
-		Last Modified: Fri, 04 Dec 2026 07:51:24 GMT  
+	-	`sha256:a08620664204ee21c7e90a58c67039d12407815ae4520aa686441287403244d3`  
+		Last Modified: Sun, 13 Dec 2026 09:35:10 GMT  
 		Size: 109.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bac4b965e67d1c4e83b26b32a5e384331623634aa23e8f9ed566cff776722e00`  
-		Last Modified: Fri, 04 Dec 2026 07:51:26 GMT  
+	-	`sha256:0b6a6077a4f82d7dd3cd1e0bafbe959b8a24f492f7b8e85bea6866d7a45d3bab`  
+		Last Modified: Sun, 13 Dec 2026 09:35:12 GMT  
 		Size: 623.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:060c28f52645fe4e6e8a919693b84fbe829ce2f4e8baaeb1b82e095c2cbe2653`  
-		Last Modified: Fri, 04 Dec 2026 07:51:26 GMT  
-		Size: 830.0 B  
+	-	`sha256:a392fb763880d0e9a945ba9430146b3cc61c8d1030c7b0525055e3862329960e`  
+		Last Modified: Sun, 13 Dec 2026 09:35:12 GMT  
+		Size: 831.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f493c52e3e69081fa7c51c6b55194581562b6c410f277a3c99fb2dbd8ae2c714`  
-		Last Modified: Fri, 04 Dec 2026 22:12:11 GMT  
-		Size: 274.0 B  
+	-	`sha256:99dc89c7a1ff4b7b05bdbb43b014782c2e9b3a1f1f5ae2af1d84b54903f4000f`  
+		Last Modified: Mon, 14 Dec 2026 01:12:43 GMT  
+		Size: 275.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -10795,24 +10795,24 @@ EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 ### `rabbitmq:4.3.8-management` - unknown; unknown
 
 ```console
-$ docker pull rabbitmq@sha256:9fdf7eb4706dee3d69f38a420d98c4f4e9a0f3b04de0257526fec7a25bfdfc9a
+$ docker pull rabbitmq@sha256:33e7b5ad9fc832269c6d1530d223910971680516a8b7f3580f9448dd682384a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.5 MB (2472825 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bbfc4160595fb7def74961aedb3f629bbea10f537d654f45002d14f73dee6136`
+-	Image ID: `sha256:1769f9957f759d10dc9607999da6610b907e7f23cb227ecef36b5fadfd369dda`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:86dad966840715c700c1ecb07f8f04a9392c019057177d2746f3e447a04cd519`  
-		Last Modified: Fri, 04 Dec 2026 22:12:12 GMT  
+	-	`sha256:7cdcc637e7361ebd650c82000e14b4dc3f31cf82c10bb40d673fc1995e6d472b`  
+		Last Modified: Mon, 14 Dec 2026 01:12:44 GMT  
 		Size: 2.5 MB (2457148 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:711d423fe1176e638615c6962e80b2b56083e88606be6d3c99d3ceb8245271eb`  
-		Last Modified: Fri, 04 Dec 2026 22:12:11 GMT  
+	-	`sha256:826ba4e94e9e79f592cd18e024a51e6bb03f6302e4231594e6dbc32ef2af99c6`  
+		Last Modified: Mon, 14 Dec 2026 01:12:43 GMT  
 		Size: 15.7 KB (15677 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10967,7 +10967,7 @@ $ docker pull rabbitmq@sha256:a80e9f309717d306c8f60bb1c8d7b6d596c52dc5946296ed09
 ## `rabbitmq:4.3.8-management-alpine`
 
 ```console
-$ docker pull rabbitmq@sha256:24914092bd3229a0ac677be6b6fe832d8ec71f83d90fcdcc10208a5e2c94c7d8
+$ docker pull rabbitmq@sha256:1e3da06572d73256a195c6f639bd26255c414e6635b7a67db8ccedd559dd77f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11840,114 +11840,114 @@ $ docker pull rabbitmq@sha256:cf72f2432be17db644d847a246b697e396e606fd79e48811e1
 ### `rabbitmq:4.3.8-management-alpine` - linux; riscv64
 
 ```console
-$ docker pull rabbitmq@sha256:4a6d1fcbc0bc0bbce0277a6c64ee32584534194a4b7f03de74180bfe83eb1e05
+$ docker pull rabbitmq@sha256:7f15d6227e0eddec14afb20c4ec01653219d919cbe89f406faa61d8a02f660a1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **80.0 MB (80015584 bytes)**  
+-	Total Size: **80.1 MB (80136262 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f7731f5bee20e72faae3067ab60b39cf9132d091a04d54972fa51797a7598193`
+-	Image ID: `sha256:8d1ef6dea46856d49790401b91a023f3514a978a80faed01e66609ccf920898f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["rabbitmq-server"]`
 
 ```dockerfile
-# Sun, 08 Nov 2026 12:36:05 GMT
-ADD alpine-minirootfs-3.23.8-riscv64.tar.gz / # buildkit
-# Sun, 08 Nov 2026 12:36:05 GMT
+# Fri, 04 Dec 2026 03:17:46 GMT
+ADD alpine-minirootfs-3.25.0-riscv64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 03:17:46 GMT
 CMD ["/bin/sh"]
-# Thu, 03 Dec 2026 19:42:32 GMT
+# Sun, 13 Dec 2026 10:57:43 GMT
 ENV ERLANG_INSTALL_PATH_PREFIX=/opt/erlang
-# Thu, 03 Dec 2026 19:42:32 GMT
+# Sun, 13 Dec 2026 10:57:43 GMT
 ENV OPENSSL_INSTALL_PATH_PREFIX=/opt/openssl
-# Thu, 03 Dec 2026 19:42:32 GMT
+# Sun, 13 Dec 2026 10:57:43 GMT
 COPY /opt/erlang /opt/erlang # buildkit
-# Thu, 03 Dec 2026 19:42:33 GMT
+# Sun, 13 Dec 2026 10:57:44 GMT
 COPY /opt/openssl /opt/openssl # buildkit
-# Thu, 03 Dec 2026 19:42:33 GMT
+# Sun, 13 Dec 2026 10:57:44 GMT
 ENV PATH=/opt/erlang/bin:/opt/openssl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 03 Dec 2026 19:42:33 GMT
+# Sun, 13 Dec 2026 10:57:44 GMT
 ENV RABBITMQ_DATA_DIR=/var/lib/rabbitmq
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 RUN set -eux; 	ln -vsf /etc/ssl/certs /etc/ssl/private "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl"; 		runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive $ERLANG_INSTALL_PATH_PREFIX $OPENSSL_INSTALL_PATH_PREFIX 			| tr ',' '\n' 			| sort -u 			| grep -v '^$\|lib\(crypto\|ssl\)' 			| awk 'system("test -e /usr/local/lib/" $1) == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-cache --virtual .otp-run-deps $runDeps; 		sed -i.ORIG -e "/\.include.*fips/ s!.*!.include $OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/fipsmodule.cnf!" 		-e '/# fips =/s/.*/fips = fips_sect/' "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/openssl.cnf"; 	sed -i.ORIG -e '/^activate/s/^/#/' "$OPENSSL_INSTALL_PATH_PREFIX/etc/ssl/fipsmodule.cnf"; 	[ "$(command -v openssl)" = "$OPENSSL_INSTALL_PATH_PREFIX/bin/openssl" ]; 	openssl version; 	openssl version -d; 		erl -noshell -eval 'ok = crypto:start(), ok = io:format("~p~n~n~p~n~n", [crypto:supports(), ssl:versions()]), init:stop().'; 		addgroup -g 101 -S rabbitmq; 	adduser -u 100 -S -h "$RABBITMQ_DATA_DIR" -G rabbitmq rabbitmq; 	mkdir -p "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	chown -fR rabbitmq:rabbitmq "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	chmod 1777 "$RABBITMQ_DATA_DIR" /etc/rabbitmq /etc/rabbitmq/conf.d /tmp/rabbitmq-ssl /var/log/rabbitmq; 	ln -sf "$RABBITMQ_DATA_DIR/.erlang.cookie" /root/.erlang.cookie; 		apk add --no-cache 		'su-exec>=0.2' 		bash 		procps 		tzdata # buildkit
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 ENV RABBITMQ_VERSION=4.3.8
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 ENV RABBITMQ_PGP_KEY_ID=0x0A9AF2115F4687BD29803A206B73A36E6026DFCA
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 ENV RABBITMQ_HOME=/opt/rabbitmq
-# Thu, 03 Dec 2026 19:42:45 GMT
+# Sun, 13 Dec 2026 10:57:54 GMT
 ENV PATH=/opt/rabbitmq/sbin:/opt/erlang/bin:/opt/openssl/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 03 Dec 2026 19:43:27 GMT
+# Sun, 13 Dec 2026 10:58:32 GMT
 RUN set -eux; 	mkdir -p /usr/local/src; 		apk add --no-cache --virtual .build-deps 		gnupg 		xz 	; 		RABBITMQ_SOURCE_URL="https://github.com/rabbitmq/rabbitmq-server/releases/download/v$RABBITMQ_VERSION/rabbitmq-server-generic-unix-latest-toolchain-$RABBITMQ_VERSION.tar.xz"; 	RABBITMQ_PATH="/usr/local/src/rabbitmq-$RABBITMQ_VERSION"; 		wget --output-document "$RABBITMQ_PATH.tar.xz.asc" "$RABBITMQ_SOURCE_URL.asc"; 	wget --output-document "$RABBITMQ_PATH.tar.xz" "$RABBITMQ_SOURCE_URL"; 		export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$RABBITMQ_PGP_KEY_ID"; 	gpg --batch --verify "$RABBITMQ_PATH.tar.xz.asc" "$RABBITMQ_PATH.tar.xz"; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		mkdir -p "$RABBITMQ_HOME"; 	tar --extract --file "$RABBITMQ_PATH.tar.xz" --directory "$RABBITMQ_HOME" --strip-components 1; 	rm -rf "$RABBITMQ_PATH"*; 	grep -qE '^SYS_PREFIX=\$\{RABBITMQ_HOME\}$' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	sed -i 's/^SYS_PREFIX=.*$/SYS_PREFIX=/' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	grep -qE '^SYS_PREFIX=$' "$RABBITMQ_HOME/sbin/rabbitmq-defaults"; 	chown -R rabbitmq:rabbitmq "$RABBITMQ_HOME"; 		apk del --no-network .build-deps; 		[ ! -e "$RABBITMQ_DATA_DIR/.erlang.cookie" ]; 	su-exec rabbitmq rabbitmqctl help; 	su-exec rabbitmq rabbitmqctl list_ciphers; 	su-exec rabbitmq rabbitmq-plugins list; 	rm "$RABBITMQ_DATA_DIR/.erlang.cookie" # buildkit
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:41 GMT
 RUN su-exec rabbitmq rabbitmq-plugins enable --offline rabbitmq_prometheus # buildkit
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 RUN ln -sf /opt/rabbitmq/plugins /plugins # buildkit
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 ENV HOME=/var/lib/rabbitmq
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 VOLUME [/var/lib/rabbitmq]
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 ENV LANG=C.UTF-8 LANGUAGE=C.UTF-8 LC_ALL=C.UTF-8
-# Thu, 03 Dec 2026 19:43:36 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 ENV RUNNING_UNDER_SYSTEMD=true
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 COPY --chown=rabbitmq:rabbitmq 10-defaults.conf 20-management_agent.disable_metrics_collector.conf /etc/rabbitmq/conf.d/ # buildkit
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 EXPOSE map[15691/tcp:{} 15692/tcp:{} 25672/tcp:{} 4369/tcp:{} 5671/tcp:{} 5672/tcp:{}]
-# Thu, 03 Dec 2026 19:43:37 GMT
+# Sun, 13 Dec 2026 10:58:42 GMT
 CMD ["rabbitmq-server"]
-# Fri, 04 Dec 2026 07:53:29 GMT
+# Mon, 14 Dec 2026 01:13:20 GMT
 RUN set -eux; 	rabbitmq-plugins enable --offline rabbitmq_management; 	rm -f /etc/rabbitmq/conf.d/20-management_agent.disable_metrics_collector.conf # buildkit
-# Fri, 04 Dec 2026 07:53:30 GMT
+# Mon, 14 Dec 2026 01:13:21 GMT
 RUN set -eux; 	arch="$(apk --print-arch)"; 		case "$arch" in 		'x86_64') url='https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-x86_64-unknown-linux-musl'; digest='8e87764f19e80339abd16f5617bcd9712ad7560b75e123d5e8b8d7922c11ab6e' ;; 		'aarch64') url='https://github.com/rabbitmq/rabbitmqadmin-ng/releases/download/v2.35.0/rabbitmqadmin-2.35.0-aarch64-unknown-linux-musl'; digest='bde1b0b5e45b5bd9758b2597b3a1c1031b492d0ca0654000222725f400291cbd' ;; 		*) echo "[INFO] rabbitmqadmin is not available on $arch (yet?)"; exit 0 ;; 	esac; 		wget -O /usr/local/bin/rabbitmqadmin "$url"; 	echo "$digest */usr/local/bin/rabbitmqadmin" | sha256sum -c -; 		chmod +x /usr/local/bin/rabbitmqadmin; 	rabbitmqadmin --help # buildkit
-# Fri, 04 Dec 2026 07:53:30 GMT
+# Mon, 14 Dec 2026 01:13:21 GMT
 EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 ```
 
 -	Layers:
-	-	`sha256:40d8941112ffcb85e567141e79f094eb8ab795e6e171c6548ddc812cd9b19486`  
-		Last Modified: Sun, 08 Nov 2026 12:36:40 GMT  
-		Size: 3.6 MB (3580129 bytes)  
+	-	`sha256:0d1701ffbb80f163afe2631dd823ed5785e7db0144464aaf85b3838326ae8d5b`  
+		Last Modified: Fri, 04 Dec 2026 03:18:21 GMT  
+		Size: 3.6 MB (3595988 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe0815616ba142616554cc3870e0fc173cebe1fa6a63c5271d1af2ead8e8229c`  
-		Last Modified: Thu, 03 Dec 2026 19:49:40 GMT  
-		Size: 37.6 MB (37621310 bytes)  
+	-	`sha256:658f69bec522fc77453b281ba4954e2c7d7d5ff20783147dfc59f15eda7665ef`  
+		Last Modified: Sun, 13 Dec 2026 11:03:03 GMT  
+		Size: 37.7 MB (37715505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5e0ac72762f669ed0ab8137a272749d82ae66ddf80cbdc2740c320ffb5548a5f`  
-		Last Modified: Thu, 03 Dec 2026 19:49:33 GMT  
-		Size: 10.8 MB (10843994 bytes)  
+	-	`sha256:5caefa3e95dcec28a59a23de0e4e9fe04d066de31e4c3c528d11adb188297d15`  
+		Last Modified: Sun, 13 Dec 2026 11:02:56 GMT  
+		Size: 10.8 MB (10843972 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7cbf3b8ad89d4a2827042ea9f2554d84e9f1b6e9a4ab1cdc3a49cd9ee1031c68`  
-		Last Modified: Thu, 03 Dec 2026 19:49:28 GMT  
-		Size: 1.5 MB (1453725 bytes)  
+	-	`sha256:ae0de17ec32a8d5335900c0b66c6f6e9c5f7d816603bf88effbd5cb2e042a8d6`  
+		Last Modified: Sun, 13 Dec 2026 11:02:51 GMT  
+		Size: 1.5 MB (1464305 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e6543ef230f4dc5d7ec5cc409bf86cea2dfa2adc9b7e6e3603b8bf99c041595`  
-		Last Modified: Thu, 03 Dec 2026 19:49:38 GMT  
-		Size: 26.5 MB (26514362 bytes)  
+	-	`sha256:11330aa65a64ae59266ebd3234f3e3f4bd2d0b610d8006b9583e3357252f21f6`  
+		Last Modified: Sun, 13 Dec 2026 11:03:01 GMT  
+		Size: 26.5 MB (26514429 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6f9cac0b58cd87f2017aa434429655a6108da972914fc8da65cea7364c244946`  
-		Last Modified: Thu, 03 Dec 2026 19:49:30 GMT  
-		Size: 193.0 B  
+	-	`sha256:6a6598bda6eded3d064ec0434ae502f3de9712968e6c51088a4d9b3d98a37ddc`  
+		Last Modified: Sun, 13 Dec 2026 11:02:54 GMT  
+		Size: 192.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d40e47e3c99805da446ea0a0d0f09891860653784e65f855f4215376965637d6`  
-		Last Modified: Thu, 03 Dec 2026 19:49:33 GMT  
+	-	`sha256:f7919e103f3c3824cf37b82f6c3dfbcd27a5c4df8f78d2b120a72f84df48498a`  
+		Last Modified: Sun, 13 Dec 2026 11:02:56 GMT  
 		Size: 109.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:227eef05765f6b5361ef5ec7e9f1b4295176b14d1f378a4a18b2482e49a7c98b`  
-		Last Modified: Thu, 03 Dec 2026 19:49:35 GMT  
+	-	`sha256:c6d24625bc2b342fa12417dc6e9aed20f73694d3012deea3fc4af0b5c0e27395`  
+		Last Modified: Sun, 13 Dec 2026 11:02:58 GMT  
 		Size: 623.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c6f8f9566d62794d4e65d8dcd49a6c407e0e7814fa62872c4833c1a710989e42`  
-		Last Modified: Thu, 03 Dec 2026 19:49:35 GMT  
+	-	`sha256:3bab45a4a2d4250c74485cd5eb6a6e34a6f5bc45a649a1fb1d5ee233c406a99f`  
+		Last Modified: Sun, 13 Dec 2026 11:02:58 GMT  
 		Size: 832.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d26ee0c11446d261206b8690273916af9576e50747fdb3b117db88d936cc25c`  
-		Last Modified: Fri, 04 Dec 2026 07:54:36 GMT  
+	-	`sha256:cbccbc4fd53c3229a9150b3e1841122388b8e4581a30cea6cd9d4945ffc7fe46`  
+		Last Modified: Mon, 14 Dec 2026 01:14:17 GMT  
 		Size: 275.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -11958,24 +11958,24 @@ EXPOSE map[15671/tcp:{} 15672/tcp:{}]
 ### `rabbitmq:4.3.8-management-alpine` - unknown; unknown
 
 ```console
-$ docker pull rabbitmq@sha256:9adf4a5e37e50044e721c0ed4dfb2ff9713c3e4750699744923195912f6f1c0f
+$ docker pull rabbitmq@sha256:25e0654f1b077f72d7d0a068a4965316ecbe5ceca2d8591772ccb71bbf1ac10c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **688.0 KB (687996 bytes)**  
+-	Total Size: **688.7 KB (688719 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4ee67705350adb1599c79c3bc8c7abab9345ee6c6f823dee9dc2c4ce4ebec2f9`
+-	Image ID: `sha256:954b5f556796f71a6bbd7a54d3e95ae8237e21cb897ef1c4324272f77fb9441e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9aead79538d95a98ee78c97c18b91632692ecdc50b438442d2b2d3c565b60f78`  
-		Last Modified: Fri, 04 Dec 2026 07:54:36 GMT  
-		Size: 673.4 KB (673377 bytes)  
+	-	`sha256:7a5838035f7cc108c012afb9faa3ab8a4949dd24d3ab9a4197d172b6e2aa3922`  
+		Last Modified: Mon, 14 Dec 2026 01:14:17 GMT  
+		Size: 674.1 KB (674100 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c82dcb28755b443de827fe6d6216f856212585a252b0c81b9cc93bdff8b849f8`  
-		Last Modified: Fri, 04 Dec 2026 07:54:36 GMT  
+	-	`sha256:ff4a8364fd0e509d5e641e8e64c0157ecc9a3481c88aa5b646a7894d4d166944`  
+		Last Modified: Mon, 14 Dec 2026 01:14:17 GMT  
 		Size: 14.6 KB (14619 bytes)  
 		MIME: application/vnd.in-toto+json
 
