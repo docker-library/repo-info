@@ -354,13 +354,9 @@ Licenses: (parsed from: `/usr/share/doc/dpkg/copyright`)
 - `GPL-2+`
 - `public-domain-s-s-d`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris dpkg=1.23.7ubuntu2
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.7ubuntu2.tar.xz' dpkg_1.23.7ubuntu2.tar.xz 5773144 SHA512:1a1ee32a2b45d20eab557982c6b9b1c3fcaae4758ae7577d245cbc7441b726cb4b64baa4b15f741702094d95a7cf5bf0a7524d3f467da191150ff3a07e99d3d2
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.7ubuntu2.dsc' dpkg_1.23.7ubuntu2.dsc 3511 SHA512:ba238c4ae884dc7cf5a96eb50f8c635cd350c0923f02a022da2aa6274e4b94322dcbb1a506df844d8e49b5b943a2219945d9b87025482ebbc356d06d17116c1f
-```
 
 ### `dpkg` source package: `e2fsprogs=1.47.4-1`
 
@@ -461,14 +457,9 @@ Licenses: (parsed from: `/usr/share/doc/gcc-16-base/copyright`, `/usr/share/doc/
 - `GPL-3`
 - `LGPL`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris gcc-16=16.2.0-4ubuntu1
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16.2.0.orig.tar.gz' gcc-16_16.2.0.orig.tar.gz 112184330 SHA512:6eb6fb95b7d08335b4036f20c8794b1c009d5f8e0f227c2f3503813b48e8512a13044c639d7c409072d8c49a294a0d21d420349ec69c168a85adcede9604c8e2
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16.2.0-4ubuntu1.debian.tar.xz' gcc-16_16.2.0-4ubuntu1.debian.tar.xz 2914388 SHA512:407c7abd9682bc2eb05ee029cbf4a0b33e5a5fe2eee28641cc5a31c6b85431e00293c911e4c72acc6e617117c9f6c1c3590af9ed8f58970b520e23df643fde5f
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16.2.0-4ubuntu1.dsc' gcc-16_16.2.0-4ubuntu1.dsc 52946 SHA512:bc373f7de1389ecaef96d44813c0e67eb1504874ef682af16953bb07302c6f6002e6d73bab254c03dda17f714786bc4b626184b79ee4ad09ca6a3de939d72d9b
-```
 
 ### `dpkg` source package: `glibc=2.44-1ubuntu2`
 
@@ -782,15 +773,13 @@ Licenses: (parsed from: `/usr/share/doc/libsepol2/copyright`)
 - `LGPL-2.1+`
 - `Zlib`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libsepol=3.11-1
-'http://archive.ubuntu.com/ubuntu/pool/main/libs/libsepol/libsepol_3.11-1.dsc' libsepol_3.11-1.dsc 2233 SHA512:18d980631a14635002d01d6dbf0800c29127159a892c1f2490fbc8784f95d6c28ad62b89e8aebda992d3b1cca32818fb80063f26228920a6352a2579be47b6a3
-'http://archive.ubuntu.com/ubuntu/pool/main/libs/libsepol/libsepol_3.11.orig.tar.gz' libsepol_3.11.orig.tar.gz 533422 SHA512:38335292be8b8ce8b22bb2a0e481f92e2bbf532d9a2ee5319ada0b3fd294df487e5eba8041bac2a09ef7b048fee13ca0520c34cb3283fea1f95fcc5752f66b81
-'http://archive.ubuntu.com/ubuntu/pool/main/libs/libsepol/libsepol_3.11.orig.tar.gz.asc' libsepol_3.11.orig.tar.gz.asc 833 SHA512:80f37aa5447be9ac3e8b08a2e83a1c805128df279c16b31340ab18790185802362323ed39f1ee4a2b489f94919c222605d1bb29c09ee801349e850877c01322a
-'http://archive.ubuntu.com/ubuntu/pool/main/libs/libsepol/libsepol_3.11-1.debian.tar.xz' libsepol_3.11-1.debian.tar.xz 21648 SHA512:f80a841a225ddf2d85cfac409a21b81ad8095722414b6e7a9d4486e506f510f085ab0a50d8edf58bf79c23e4d9cc7e550209188e8dc79f465cd8be432d509bdc
-```
+The source package *may* still be available for download from:
+
+- http://snapshot.debian.org/package/libsepol/3.11-1/
+
 
 ### `dpkg` source package: `libxcrypt=1:4.5.2+20251210-1`
 
