@@ -1,7 +1,7 @@
 ## `busybox:unstable-musl`
 
 ```console
-$ docker pull busybox@sha256:85e6d0ef3fa63059514f71dd0fb0b8f0a99f01a509f25b3bfdfa0bb43a2e97e5
+$ docker pull busybox@sha256:d08c8fa1bd2ff48a2e28bab531d5076edf66eed42730a526557206210ebe529c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -263,18 +263,18 @@ $ docker pull busybox@sha256:a8284db6f02b7373661dca7aa33d4e9a09c530ce112795ee163
 ### `busybox:unstable-musl` - linux; riscv64
 
 ```console
-$ docker pull busybox@sha256:03dad67f151b5bde174ef3c322c485a67d7535f94326f078c304f5b0bed4bcba
+$ docker pull busybox@sha256:927a536683b449e3e98dd34bea7c55b323c2e0d504a3db742fbac82d9dd1cac8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **960.6 KB (960606 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:67bd3b898fc2fd6ab4aa58e561a9ac9d3b5d831f7fca0e820de20dd0d0e18bf9`
+-	Image ID: `sha256:c43c12093e665a38b322b1f529bc093b71d202f014945f1dfe6976e8909bba13`
 -	Default Command: `["sh"]`
 
 ```dockerfile
 # Wed, 13 May 2026 02:21:49 GMT
-RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
+RUN BusyBox 1.38.0 (musl), Alpine 3.23.8
 ```
 
 -	Layers:
@@ -286,20 +286,20 @@ RUN BusyBox 1.38.0 (musl), Alpine 3.23.7
 ### `busybox:unstable-musl` - unknown; unknown
 
 ```console
-$ docker pull busybox@sha256:e10826232c409bd3d9da55047d0c619f4db449084e352281b5ef953aff78c9a7
+$ docker pull busybox@sha256:bdf489f44121c355db7da00062ef3bb5fbc5eece4540afc32be9856d21339b39
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **2.0 KB (2026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ab79364d4fe409374cd01d16635fc7a2fbc5bcb667e7bb8233a4fb9f91b4d28`
+-	Image ID: `sha256:d141a496a7a1d7a64700edacc88ce88f7b4cdfaed8334ad39379689a3b84bf2c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e089ce5be591ad2d391f68c85d0811d7b5ea8001756ba39f99da473338ebf7c6`  
-		Last Modified: Fri, 30 Oct 2026 08:54:28 GMT  
+	-	`sha256:fa42aacd49c14547839953b882158e904aa6686ec9518b87170ed7801fc50c2b`  
+		Last Modified: Tue, 15 Dec 2026 03:44:52 GMT  
 		Size: 2.0 KB (2026 bytes)  
 		MIME: application/vnd.in-toto+json
 
