@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:2d8cfd08c776a212ae15b5bc62f8a4cb8c4ac066a3d99ff50e415e631224fea4`
-- Created: `2026-12-02T08:36:34.749857217Z`
-- Virtual Size: ~ 358.12 Mb  
+- Image ID: `sha256:48314caf5c08711ff6bade7258cae59d9ab9527dd17c3c39848696a9384c63d5`
+- Created: `2026-12-14T20:10:41.327979607Z`
+- Virtual Size: ~ 356.61 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/usr/local/bin/mvn-entrypoint.sh"]`
 - Command: `["mvn"]`
 - Environment:
   - `PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `JAVA_VERSION=8.0.8.75`
+  - `JAVA_VERSION=8.0.8.76`
   - `JAVA_HOME=/opt/ibm/java/jre`
   - `IBM_JAVA_OPTIONS=-XX:+UseContainerSupport`
   - `MAVEN_HOME=/usr/share/maven`
@@ -309,12 +309,12 @@ $ apt-get source -qq --print-uris curl=7.81.0-1ubuntu1.30
 'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.30.dsc' curl_7.81.0-1ubuntu1.30.dsc 3187 SHA512:e06b5fb92e18902e04a257607da580544f1c48a6c9d3abb7a812cb646bad9c15ef8b46e9f53fc701a7d6b95f61d5bf961e1861b33cd1dc182f514989227596a6
 ```
 
-### `dpkg` source package: `cyrus-sasl2=2.1.27+dfsg2-3ubuntu1.3`
+### `dpkg` source package: `cyrus-sasl2=2.1.27+dfsg2-3ubuntu1.4`
 
 Binary Packages:
 
-- `libsasl2-2:amd64=2.1.27+dfsg2-3ubuntu1.3`
-- `libsasl2-modules-db:amd64=2.1.27+dfsg2-3ubuntu1.3`
+- `libsasl2-2:amd64=2.1.27+dfsg2-3ubuntu1.4`
+- `libsasl2-modules-db:amd64=2.1.27+dfsg2-3ubuntu1.4`
 
 Licenses: (parsed from: `/usr/share/doc/libsasl2-2/copyright`, `/usr/share/doc/libsasl2-modules-db/copyright`)
 
@@ -337,9 +337,14 @@ Licenses: (parsed from: `/usr/share/doc/libsasl2-2/copyright`, `/usr/share/doc/l
 - `RSA-MD`
 - `SSLeay`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris cyrus-sasl2=2.1.27+dfsg2-3ubuntu1.4
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27%2bdfsg2.orig.tar.xz' cyrus-sasl2_2.1.27+dfsg2.orig.tar.xz 829892 SHA512:13337dfcc57ea8fec471ee0f2a0f6b58fb92907ad0899a4a8afaba957c5da302924e71c9fc4a61bbc913a4ee2ea74b05772cb26ed58d5724a312bb20a8b6a4cb
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27%2bdfsg2-3ubuntu1.4.debian.tar.xz' cyrus-sasl2_2.1.27+dfsg2-3ubuntu1.4.debian.tar.xz 99772 SHA512:10d46f4821c5b02f7d67ea8c4b2d69ef0399c08c0edda207b2351a76ab1a5708909c3b063f77901c19539dadb690bf6ea7afb11a3e215c7c4edab3a566b839d1
+'http://archive.ubuntu.com/ubuntu/pool/main/c/cyrus-sasl2/cyrus-sasl2_2.1.27%2bdfsg2-3ubuntu1.4.dsc' cyrus-sasl2_2.1.27+dfsg2-3ubuntu1.4.dsc 3626 SHA512:2070e3de9b9e577b3805c4e7912b2f8525bff018cc73f5fc3c30e86d0490f269ade9de82c594e59e5a48177968dcbec8e4af05c789cf652b79d07624dda77d57
+```
 
 ### `dpkg` source package: `dash=0.5.11+git20210903+057cd650a4ed-3build1`
 
@@ -1405,11 +1410,11 @@ $ apt-get source -qq --print-uris nettle=3.7.3-1build2
 'http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.7.3-1build2.debian.tar.xz' nettle_3.7.3-1build2.debian.tar.xz 22100 SHA512:c1935d35e9f04798273053ab92c7405ec225a5d72ba6c2869b0f2bf54b459ac428e113bc149796e91834a8b56082f8bbfbb906a6cd6787142b8932bd1dd83cec
 ```
 
-### `dpkg` source package: `nghttp2=1.43.0-1ubuntu0.4`
+### `dpkg` source package: `nghttp2=1.43.0-1ubuntu0.5`
 
 Binary Packages:
 
-- `libnghttp2-14:amd64=1.43.0-1ubuntu0.4`
+- `libnghttp2-14:amd64=1.43.0-1ubuntu0.5`
 
 Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`)
 
@@ -1421,9 +1426,14 @@ Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`)
 - `SIL-OFL-1.1`
 - `all-permissive`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris nghttp2=1.43.0-1ubuntu0.5
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.43.0.orig.tar.bz2' nghttp2_1.43.0.orig.tar.bz2 4521786 SHA512:f2e6665ad6c73f0a1a8c7b34ca821a905868d41dafca913e6a054eb5afb534a85ae91618c1a4b098e43f350ca3703fd1ece7848f0a771e8393a3eb0581ceaf59
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.43.0-1ubuntu0.5.debian.tar.xz' nghttp2_1.43.0-1ubuntu0.5.debian.tar.xz 31996 SHA512:bebf732656850c7ad2aacbda926a85bae65bb379f74bc9ebed0b0b9fab5a53fc7c5bc07204e31d30625372646511273582bf52238c134e92ade8fe36c2dbcf4d
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.43.0-1ubuntu0.5.dsc' nghttp2_1.43.0-1ubuntu0.5.dsc 2638 SHA512:2231e13ae25d587e6f897b73b72696490f17346e250bc35603b93bf2bb771949013494aa771626e961714638e0f9117838489c21eb5dd1ff992711fa52d8ee7b
+```
 
 ### `dpkg` source package: `openldap=2.5.20+dfsg-0ubuntu0.22.04.1`
 
@@ -1475,9 +1485,8 @@ $ apt-get source -qq --print-uris openssh=1:8.9p1-3ubuntu0.18
 Binary Packages:
 
 - `libssl3:amd64=3.0.2-0ubuntu1.30`
-- `openssl=3.0.2-0ubuntu1.30`
 
-Licenses: (parsed from: `/usr/share/doc/libssl3/copyright`, `/usr/share/doc/openssl/copyright`)
+Licenses: (parsed from: `/usr/share/doc/libssl3/copyright`)
 
 - `Apache-2.0`
 - `Artistic`
@@ -1487,6 +1496,28 @@ Licenses: (parsed from: `/usr/share/doc/libssl3/copyright`, `/usr/share/doc/open
 **WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
 This is *usually* due to a new package version being released and the old version being removed.
 
+
+### `dpkg` source package: `openssl=3.0.2-0ubuntu1.31`
+
+Binary Packages:
+
+- `openssl=3.0.2-0ubuntu1.31`
+
+Licenses: (parsed from: `/usr/share/doc/openssl/copyright`)
+
+- `Apache-2.0`
+- `Artistic`
+- `GPL-1`
+- `GPL-1+`
+
+Source:
+
+```console
+$ apt-get source -qq --print-uris openssl=3.0.2-0ubuntu1.31
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2.orig.tar.gz' openssl_3.0.2.orig.tar.gz 15038141 SHA512:f986850d5be908b4d6b5fd7091bc4652d7378c9bccebfbc5becd7753843c04c1eb61a1749c432139d263dfac33df0b1f6c773664b485cad47542266823a4eb03
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.31.debian.tar.xz' openssl_3.0.2-0ubuntu1.31.debian.tar.xz 325712 SHA512:818713f3f654b99e6288b7f05524262fd115161e47f692a90732ec82a172151bd52b932606357e93f92868a6d0f50be5721c9bd5d1be629f62fcefadb9af3e73
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.0.2-0ubuntu1.31.dsc' openssl_3.0.2-0ubuntu1.31.dsc 2312 SHA512:35ca925c37bdef15f06038e4d946b3609ae9d4ae44f54d8aa1edcaaec28f1e396f11b4c450128be3c8c5c7be1c3034de9a0fa934f551d61ee2fa37967bdcb440
+```
 
 ### `dpkg` source package: `p11-kit=0.24.0-6ubuntu0.1`
 
