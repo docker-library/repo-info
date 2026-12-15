@@ -1780,20 +1780,13 @@ Licenses: (parsed from: `/usr/share/doc/liblerc4/copyright`)
 
 - `Apache-2.0`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris lerc=4.3.0+ds-2
-'http://deb.debian.org/debian/pool/main/l/lerc/lerc_4.3.0%2bds-2.dsc' lerc_4.3.0+ds-2.dsc 2718 SHA256:7839dd5defc9a929b433bfef9a0330be3bf2f5af01c274744bdffe234cce4c8a
-'http://deb.debian.org/debian/pool/main/l/lerc/lerc_4.3.0%2bds.orig.tar.xz' lerc_4.3.0+ds.orig.tar.xz 352340 SHA256:c626a3d474b4821a9b7861d204f0f1a647ec53607207b2759c73c225923527d4
-'http://deb.debian.org/debian/pool/main/l/lerc/lerc_4.3.0%2bds-2.debian.tar.xz' lerc_4.3.0+ds-2.debian.tar.xz 7300 SHA256:a7391fae87ba09853d7ee534ab0defa4a941edbdcf3f0a836db5bfcfe311e6ef
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/lerc/4.3.0+ds-2/
 
-- https://sources.debian.net/src/lerc/4.3.0+ds-2/ (for browsing the source)
-- https://sources.debian.net/src/lerc/4.3.0+ds-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/lerc/4.3.0+ds-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `less=710+really668-1`
 
@@ -3286,20 +3279,13 @@ Licenses: (parsed from: `/usr/share/doc/r-cran-nlme/copyright`)
 - `GPL`
 - `GPL `
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris nlme=3.1.172-1
-'http://deb.debian.org/debian/pool/main/n/nlme/nlme_3.1.172-1.dsc' nlme_3.1.172-1.dsc 1840 SHA256:d3706f7ea5ac9ed8af61e130ab4458fa8eaf83fd7f5c8080093b73e48447c80d
-'http://deb.debian.org/debian/pool/main/n/nlme/nlme_3.1.172.orig.tar.gz' nlme_3.1.172.orig.tar.gz 854323 SHA256:eef55d70b08d6bf8269f0cc2a3e06d098102ec88d04a40f97c60d9ad6f47eef0
-'http://deb.debian.org/debian/pool/main/n/nlme/nlme_3.1.172-1.debian.tar.xz' nlme_3.1.172-1.debian.tar.xz 7468 SHA256:68bbd27fe9b16034cc50772c95597c23e01ac98541ccbf0024cfba9758e1d99b
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/nlme/3.1.172-1/
 
-- https://sources.debian.net/src/nlme/3.1.172-1/ (for browsing the source)
-- https://sources.debian.net/src/nlme/3.1.172-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/nlme/3.1.172-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `openblas=0.3.34+ds-2`
 
@@ -3712,20 +3698,13 @@ Licenses: (parsed from: `/usr/share/doc/libproc2-1/copyright`, `/usr/share/doc/p
 - `LGPL-2.1`
 - `LGPL-2.1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris procps=2:4.0.7-1.1
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.7-1.1.dsc' procps_4.0.7-1.1.dsc 2248 SHA256:5916f4b6291495f3574af6ebf2ea1fa2fc65764b0dcf0f5494fd56ac5996b852
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.7.orig.tar.xz' procps_4.0.7.orig.tar.xz 1585496 SHA256:36dd88bb129cbaad5c5481cddde6dd16ab533e677cf99c424f0bb63f555f7e47
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.7-1.1.debian.tar.xz' procps_4.0.7-1.1.debian.tar.xz 30020 SHA256:4b0dd1eab13d3c972539c06e3f89ad1a4959d1a97ea309f020cd8fbb63ddee58
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/procps/2:4.0.7-1.1/
 
-- https://sources.debian.net/src/procps/2:4.0.7-1.1/ (for browsing the source)
-- https://sources.debian.net/src/procps/2:4.0.7-1.1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/procps/2:4.0.7-1.1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `r-base=4.6.2-2`
 
@@ -3934,20 +3913,13 @@ Licenses: (parsed from: `/usr/share/doc/r-cran-matrix/copyright`)
 - `GPL-2+`
 - `LGPL-2.1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris rmatrix=1.7-6-1
-'http://deb.debian.org/debian/pool/main/r/rmatrix/rmatrix_1.7-6-1.dsc' rmatrix_1.7-6-1.dsc 1860 SHA256:2841c8d83f5f5bca0e798ee37a721efc2e963b9dee56fc38b5ce252dafdabff0
-'http://deb.debian.org/debian/pool/main/r/rmatrix/rmatrix_1.7-6.orig.tar.gz' rmatrix_1.7-6.orig.tar.gz 2527103 SHA256:694239dbe47e659d6d39a49af95157f46bd94977c283df00c4e8a016601cf143
-'http://deb.debian.org/debian/pool/main/r/rmatrix/rmatrix_1.7-6-1.debian.tar.xz' rmatrix_1.7-6-1.debian.tar.xz 6164 SHA256:956dfa1370c0d05344b539dde58ce10723262b12086a24ce05faea247a962b02
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/rmatrix/1.7-6-1/
 
-- https://sources.debian.net/src/rmatrix/1.7-6-1/ (for browsing the source)
-- https://sources.debian.net/src/rmatrix/1.7-6-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/rmatrix/1.7-6-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `rpart=4.1.27-1`
 
