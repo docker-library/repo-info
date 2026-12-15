@@ -1,10 +1,10 @@
-# `openjdk:29-ea-1-jdk-bookworm`
+# `openjdk:29-ea-2-jdk-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:a5049387ed21574e91dc1a11a2a946c5fa1f08cb33f15d7c39180ef91f114fb3`
-- Created: `2026-12-08T21:44:33.274729056Z`
-- Virtual Size: ~ 865.12 Mb  
+- Image ID: `sha256:5173a628413422cfc694ca7f5a5578cb5dee0ec5bae83ca28d8ed80eb920b946`
+- Created: `2026-12-12T00:04:20.757766643Z`
+- Virtual Size: ~ 865.08 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["jshell"]`
@@ -12,7 +12,7 @@
   - `PATH=/usr/local/openjdk-29/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JAVA_HOME=/usr/local/openjdk-29`
   - `LANG=C.UTF-8`
-  - `JAVA_VERSION=29-ea+1`
+  - `JAVA_VERSION=29-ea+2`
 
 ## `dpkg` (`.deb`-based packages)
 

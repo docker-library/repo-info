@@ -1,10 +1,10 @@
-# `openjdk:29-ea-1-jdk-trixie`
+# `openjdk:29-ea-2-jdk-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:8530277081209d9a6537a809a29f60641ad9641893daa298370f46827bd2b9b9`
-- Created: `2026-12-08T21:43:58.479259393Z`
-- Virtual Size: ~ 887.57 Mb  
+- Image ID: `sha256:79519c22af54d3e3209b0511783a721a8b7a648192fc5777805cc9a08342e4c8`
+- Created: `2026-12-12T00:04:00.603244219Z`
+- Virtual Size: ~ 887.53 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["jshell"]`
@@ -12,7 +12,7 @@
   - `PATH=/usr/local/openjdk-29/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JAVA_HOME=/usr/local/openjdk-29`
   - `LANG=C.UTF-8`
-  - `JAVA_VERSION=29-ea+1`
+  - `JAVA_VERSION=29-ea+2`
 
 ## `dpkg` (`.deb`-based packages)
 

@@ -1,10 +1,10 @@
-# `openjdk:28-ea-27-jdk-bookworm`
+# `openjdk:28-ea-28-jdk-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:d4f08e11503a664c0858364add8f1c9de5959c0fd87c295c16fcdce9e6467ba5`
-- Created: `2026-12-04T23:04:11.053655964Z`
-- Virtual Size: ~ 865 Mb  
+- Image ID: `sha256:e383b076951710f3180d6503a44b83831f258a8b8f9a6f9240fd847b73cf0ec6`
+- Created: `2026-12-12T00:02:58.63745995Z`
+- Virtual Size: ~ 865.09 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["jshell"]`
@@ -12,7 +12,7 @@
   - `PATH=/usr/local/openjdk-28/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `JAVA_HOME=/usr/local/openjdk-28`
   - `LANG=C.UTF-8`
-  - `JAVA_VERSION=28-ea+27`
+  - `JAVA_VERSION=28-ea+28`
 
 ## `dpkg` (`.deb`-based packages)
 
