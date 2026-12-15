@@ -1,9 +1,9 @@
-# `rust:1-alpine3.24`
+# `rust:1-alpine3.25`
 
 ## Docker Metadata
 
-- Image ID: `sha256:8c59f9db148d38e1667a4ed97abd5d75b8805a80381376f2fdbdb4cc70f55313`
-- Created: `2026-11-30T20:19:00.518478229Z`
+- Image ID: `sha256:62f044c0d15b330bb408e85dab9238a50a58425b2887fe5fe69e5b442015dbdf`
+- Created: `2026-12-12T00:11:39.426932474Z`
 - Virtual Size: ~ 1.04 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -21,16 +21,16 @@
 ### `apk` package: `alpine-baselayout`
 
 ```console
-alpine-baselayout-3.7.2-r1 description:
+alpine-baselayout-3.8.0-r0 description:
 Alpine base dir structure and init scripts
 
-alpine-baselayout-3.7.2-r1 webpage:
+alpine-baselayout-3.8.0-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout
 
-alpine-baselayout-3.7.2-r1 installed size:
+alpine-baselayout-3.8.0-r0 installed size:
 6552 B
 
-alpine-baselayout-3.7.2-r1 license:
+alpine-baselayout-3.8.0-r0 license:
 GPL-2.0-only
 
 ```
@@ -38,16 +38,16 @@ GPL-2.0-only
 ### `apk` package: `alpine-baselayout-data`
 
 ```console
-alpine-baselayout-data-3.7.2-r1 description:
+alpine-baselayout-data-3.8.0-r0 description:
 Alpine base dir structure and init scripts
 
-alpine-baselayout-data-3.7.2-r1 webpage:
+alpine-baselayout-data-3.8.0-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/aports/-/tree/master/main/alpine-baselayout
 
-alpine-baselayout-data-3.7.2-r1 installed size:
+alpine-baselayout-data-3.8.0-r0 installed size:
 18 KiB
 
-alpine-baselayout-data-3.7.2-r1 license:
+alpine-baselayout-data-3.8.0-r0 license:
 GPL-2.0-only
 
 ```
@@ -72,16 +72,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.24.4-r0 description:
+alpine-release-3.25.0-r0 description:
 Alpine release data
 
-alpine-release-3.24.4-r0 webpage:
+alpine-release-3.25.0-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.24.4-r0 installed size:
+alpine-release-3.25.0-r0 installed size:
 343 B
 
-alpine-release-3.24.4-r0 license:
+alpine-release-3.25.0-r0 license:
 MIT
 
 ```
@@ -89,16 +89,16 @@ MIT
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.9-r0 description:
+apk-tools-3.0.11-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.9-r0 webpage:
+apk-tools-3.0.11-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.9-r0 installed size:
+apk-tools-3.0.11-r0 installed size:
 112 KiB
 
-apk-tools-3.0.9-r0 license:
+apk-tools-3.0.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -123,16 +123,16 @@ GPL-2.0-or-later AND LGPL-2.1-or-later AND BSD-3-Clause
 ### `apk` package: `busybox`
 
 ```console
-busybox-1.37.0-r31 description:
+busybox-1.38.0-r9 description:
 Size optimized toolbox of many common UNIX utilities
 
-busybox-1.37.0-r31 webpage:
+busybox-1.38.0-r9 webpage:
 https://busybox.net/
 
-busybox-1.37.0-r31 installed size:
-794 KiB
+busybox-1.38.0-r9 installed size:
+802 KiB
 
-busybox-1.37.0-r31 license:
+busybox-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -140,16 +140,16 @@ GPL-2.0-only
 ### `apk` package: `busybox-binsh`
 
 ```console
-busybox-binsh-1.37.0-r31 description:
+busybox-binsh-1.38.0-r9 description:
 busybox ash /bin/sh
 
-busybox-binsh-1.37.0-r31 webpage:
+busybox-binsh-1.38.0-r9 webpage:
 https://busybox.net/
 
-busybox-binsh-1.37.0-r31 installed size:
+busybox-binsh-1.38.0-r9 installed size:
 1 B
 
-busybox-binsh-1.37.0-r31 license:
+busybox-binsh-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -191,16 +191,16 @@ MPL-2.0 AND MIT
 ### `apk` package: `gcc`
 
 ```console
-gcc-15.2.0-r5 description:
+gcc-15.2.0-r9 description:
 The GNU Compiler Collection
 
-gcc-15.2.0-r5 webpage:
+gcc-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-gcc-15.2.0-r5 installed size:
+gcc-15.2.0-r9 installed size:
 159 MiB
 
-gcc-15.2.0-r5 license:
+gcc-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -242,16 +242,16 @@ MIT
 ### `apk` package: `jansson`
 
 ```console
-jansson-2.15.0-r0 description:
+jansson-2.15.1-r0 description:
 lightweight JSON library
 
-jansson-2.15.0-r0 webpage:
+jansson-2.15.1-r0 webpage:
 http://www.digip.org/jansson/
 
-jansson-2.15.0-r0 installed size:
+jansson-2.15.1-r0 installed size:
 85 KiB
 
-jansson-2.15.0-r0 license:
+jansson-2.15.1-r0 license:
 MIT
 
 ```
@@ -259,16 +259,16 @@ MIT
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.9-r0 description:
+libapk-3.0.11-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.9-r0 webpage:
+libapk-3.0.11-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.9-r0 installed size:
-274 KiB
+libapk-3.0.11-r0 installed size:
+282 KiB
 
-libapk-3.0.9-r0 license:
+libapk-3.0.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -276,16 +276,16 @@ GPL-2.0-only
 ### `apk` package: `libatomic`
 
 ```console
-libatomic-15.2.0-r5 description:
+libatomic-15.2.0-r9 description:
 GCC Atomic library
 
-libatomic-15.2.0-r5 webpage:
+libatomic-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-libatomic-15.2.0-r5 installed size:
+libatomic-15.2.0-r9 installed size:
 29 KiB
 
-libatomic-15.2.0-r5 license:
+libatomic-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -293,16 +293,16 @@ GPL-2.0-or-later AND LGPL-2.1-or-later
 ### `apk` package: `libcrypto3`
 
 ```console
-libcrypto3-3.5.9-r0 description:
+libcrypto3-3.5.10-r0 description:
 Crypto library from openssl
 
-libcrypto3-3.5.9-r0 webpage:
+libcrypto3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libcrypto3-3.5.9-r0 installed size:
-5099 KiB
+libcrypto3-3.5.10-r0 installed size:
+5103 KiB
 
-libcrypto3-3.5.9-r0 license:
+libcrypto3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -310,16 +310,16 @@ Apache-2.0
 ### `apk` package: `libgcc`
 
 ```console
-libgcc-15.2.0-r5 description:
+libgcc-15.2.0-r9 description:
 GNU C compiler runtime libraries
 
-libgcc-15.2.0-r5 webpage:
+libgcc-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-libgcc-15.2.0-r5 installed size:
+libgcc-15.2.0-r9 installed size:
 169 KiB
 
-libgcc-15.2.0-r5 license:
+libgcc-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -327,16 +327,16 @@ GPL-2.0-or-later AND LGPL-2.1-or-later
 ### `apk` package: `libgcc-static`
 
 ```console
-libgcc-static-15.2.0-r5 description:
+libgcc-static-15.2.0-r9 description:
 GNU C compiler runtime libraries
 
-libgcc-static-15.2.0-r5 webpage:
+libgcc-static-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-libgcc-static-15.2.0-r5 installed size:
-3209 KiB
+libgcc-static-15.2.0-r9 installed size:
+3212 KiB
 
-libgcc-static-15.2.0-r5 license:
+libgcc-static-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -344,16 +344,16 @@ GPL-2.0-or-later AND LGPL-2.1-or-later
 ### `apk` package: `libgomp`
 
 ```console
-libgomp-15.2.0-r5 description:
+libgomp-15.2.0-r9 description:
 GCC shared-memory parallel programming API library
 
-libgomp-15.2.0-r5 webpage:
+libgomp-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-libgomp-15.2.0-r5 installed size:
+libgomp-15.2.0-r9 installed size:
 330 KiB
 
-libgomp-15.2.0-r5 license:
+libgomp-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -361,16 +361,16 @@ GPL-2.0-or-later AND LGPL-2.1-or-later
 ### `apk` package: `libssl3`
 
 ```console
-libssl3-3.5.9-r0 description:
+libssl3-3.5.10-r0 description:
 SSL shared libraries
 
-libssl3-3.5.9-r0 webpage:
+libssl3-3.5.10-r0 webpage:
 https://www.openssl.org/
 
-libssl3-3.5.9-r0 installed size:
-823 KiB
+libssl3-3.5.10-r0 installed size:
+831 KiB
 
-libssl3-3.5.9-r0 license:
+libssl3-3.5.10-r0 license:
 Apache-2.0
 
 ```
@@ -378,16 +378,16 @@ Apache-2.0
 ### `apk` package: `libstdc++`
 
 ```console
-libstdc++-15.2.0-r5 description:
+libstdc++-15.2.0-r9 description:
 GNU C++ standard runtime library
 
-libstdc++-15.2.0-r5 webpage:
+libstdc++-15.2.0-r9 webpage:
 https://gcc.gnu.org
 
-libstdc++-15.2.0-r5 installed size:
+libstdc++-15.2.0-r9 installed size:
 2738 KiB
 
-libstdc++-15.2.0-r5 license:
+libstdc++-15.2.0-r9 license:
 GPL-2.0-or-later AND LGPL-2.1-or-later
 
 ```
@@ -429,16 +429,16 @@ LGPL-3.0-or-later
 ### `apk` package: `musl`
 
 ```console
-musl-1.2.6-r3 description:
+musl-1.2.6-r7 description:
 the musl c library (libc) implementation
 
-musl-1.2.6-r3 webpage:
+musl-1.2.6-r7 webpage:
 https://musl.libc.org/
 
-musl-1.2.6-r3 installed size:
+musl-1.2.6-r7 installed size:
 654 KiB
 
-musl-1.2.6-r3 license:
+musl-1.2.6-r7 license:
 MIT
 
 ```
@@ -446,16 +446,16 @@ MIT
 ### `apk` package: `musl-dev`
 
 ```console
-musl-dev-1.2.6-r3 description:
+musl-dev-1.2.6-r7 description:
 the musl c library (libc) implementation (development files)
 
-musl-dev-1.2.6-r3 webpage:
+musl-dev-1.2.6-r7 webpage:
 https://musl.libc.org/
 
-musl-dev-1.2.6-r3 installed size:
+musl-dev-1.2.6-r7 installed size:
 9671 KiB
 
-musl-dev-1.2.6-r3 license:
+musl-dev-1.2.6-r7 license:
 MIT
 
 ```
@@ -463,16 +463,16 @@ MIT
 ### `apk` package: `musl-utils`
 
 ```console
-musl-utils-1.2.6-r3 description:
+musl-utils-1.2.6-r7 description:
 the musl c library (libc) implementation
 
-musl-utils-1.2.6-r3 webpage:
+musl-utils-1.2.6-r7 webpage:
 https://musl.libc.org/
 
-musl-utils-1.2.6-r3 installed size:
+musl-utils-1.2.6-r7 installed size:
 54 KiB
 
-musl-utils-1.2.6-r3 license:
+musl-utils-1.2.6-r7 license:
 MIT AND BSD-2-Clause AND GPL-2.0-or-later
 
 ```
@@ -480,16 +480,16 @@ MIT AND BSD-2-Clause AND GPL-2.0-or-later
 ### `apk` package: `scanelf`
 
 ```console
-scanelf-1.3.9-r1 description:
+scanelf-1.3.11-r0 description:
 Scan ELF binaries for stuff
 
-scanelf-1.3.9-r1 webpage:
+scanelf-1.3.11-r0 webpage:
 https://wiki.gentoo.org/wiki/Hardened/PaX_Utilities
 
-scanelf-1.3.9-r1 installed size:
+scanelf-1.3.11-r0 installed size:
 65 KiB
 
-scanelf-1.3.9-r1 license:
+scanelf-1.3.11-r0 license:
 GPL-2.0-only
 
 ```
@@ -497,16 +497,16 @@ GPL-2.0-only
 ### `apk` package: `ssl_client`
 
 ```console
-ssl_client-1.37.0-r31 description:
+ssl_client-1.38.0-r9 description:
 External ssl_client for busybox wget
 
-ssl_client-1.37.0-r31 webpage:
+ssl_client-1.38.0-r9 webpage:
 https://busybox.net/
 
-ssl_client-1.37.0-r31 installed size:
+ssl_client-1.38.0-r9 installed size:
 14 KiB
 
-ssl_client-1.37.0-r31 license:
+ssl_client-1.38.0-r9 license:
 GPL-2.0-only
 
 ```
@@ -514,16 +514,16 @@ GPL-2.0-only
 ### `apk` package: `zlib`
 
 ```console
-zlib-1.3.2-r1 description:
+zlib-1.4-r0 description:
 A compression/decompression Library
 
-zlib-1.3.2-r1 webpage:
+zlib-1.4-r0 webpage:
 https://zlib.net/
 
-zlib-1.3.2-r1 installed size:
+zlib-1.4-r0 installed size:
 105 KiB
 
-zlib-1.3.2-r1 license:
+zlib-1.4-r0 license:
 Zlib
 
 ```
@@ -538,7 +538,7 @@ zstd-libs-1.6.0-r1 webpage:
 https://facebook.github.io/zstd/
 
 zstd-libs-1.6.0-r1 installed size:
-649 KiB
+645 KiB
 
 zstd-libs-1.6.0-r1 license:
 BSD-3-Clause OR GPL-2.0-or-later
