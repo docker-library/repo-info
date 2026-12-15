@@ -597,21 +597,13 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris curl=8.24.0~rc3-1
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc3-1.dsc' curl_8.24.0~rc3-1.dsc 3601 SHA256:a620532b7bbdf0c2924371043028bef77d2737e7570ce12d32624a4c96e15300
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc3.orig.tar.xz' curl_8.24.0~rc3.orig.tar.xz 3034848 SHA256:8fe35976ccb56d533ffde671838156a87c0f0e244420456bd82c730d68338972
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc3.orig.tar.xz.asc' curl_8.24.0~rc3.orig.tar.xz.asc 488 SHA256:f36c2b47099144fd6970f3de747d026cf915c098e33fc0059cde62154eedc5d2
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc3-1.debian.tar.xz' curl_8.24.0~rc3-1.debian.tar.xz 65616 SHA256:6b2a7237f1fdba87b95e91a4c581f431b54aab1a06809723743fd01f3aad91ce
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/curl/8.24.0~rc3-1/
 
-- https://sources.debian.net/src/curl/8.24.0~rc3-1/ (for browsing the source)
-- https://sources.debian.net/src/curl/8.24.0~rc3-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/curl/8.24.0~rc3-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-12`
 
@@ -2125,20 +2117,13 @@ Licenses: (parsed from: `/usr/share/doc/liblerc-dev/copyright`, `/usr/share/doc/
 
 - `Apache-2.0`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris lerc=4.3.0+ds-2
-'http://deb.debian.org/debian/pool/main/l/lerc/lerc_4.3.0%2bds-2.dsc' lerc_4.3.0+ds-2.dsc 2718 SHA256:7839dd5defc9a929b433bfef9a0330be3bf2f5af01c274744bdffe234cce4c8a
-'http://deb.debian.org/debian/pool/main/l/lerc/lerc_4.3.0%2bds.orig.tar.xz' lerc_4.3.0+ds.orig.tar.xz 352340 SHA256:c626a3d474b4821a9b7861d204f0f1a647ec53607207b2759c73c225923527d4
-'http://deb.debian.org/debian/pool/main/l/lerc/lerc_4.3.0%2bds-2.debian.tar.xz' lerc_4.3.0+ds-2.debian.tar.xz 7300 SHA256:a7391fae87ba09853d7ee534ab0defa4a941edbdcf3f0a836db5bfcfe311e6ef
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/lerc/4.3.0+ds-2/
 
-- https://sources.debian.net/src/lerc/4.3.0+ds-2/ (for browsing the source)
-- https://sources.debian.net/src/lerc/4.3.0+ds-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/lerc/4.3.0+ds-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libassuan=3.0.2-2`
 
@@ -3383,20 +3368,13 @@ Licenses: (parsed from: `/usr/share/doc/libwmf-0.2-7/copyright`, `/usr/share/doc
 - `LGPL-2+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libwmf=0.2.14-1
-'http://deb.debian.org/debian/pool/main/libw/libwmf/libwmf_0.2.14-1.dsc' libwmf_0.2.14-1.dsc 2368 SHA256:832d1ee81021cfea0f99c3e8a4e6848a1357c4f32827bc719abb901ba6845632
-'http://deb.debian.org/debian/pool/main/libw/libwmf/libwmf_0.2.14.orig.tar.gz' libwmf_0.2.14.orig.tar.gz 2628359 SHA256:1754bb4816d892fdd217909fd8f1d3b45adf4cc3c0f28aba46ebb3d09021374b
-'http://deb.debian.org/debian/pool/main/libw/libwmf/libwmf_0.2.14-1.debian.tar.xz' libwmf_0.2.14-1.debian.tar.xz 25496 SHA256:bd492645a1c94fadb26e7bf61c26a4e601cec9699607b3ca4b644834f3e056a3
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libwmf/0.2.14-1/
 
-- https://sources.debian.net/src/libwmf/0.2.14-1/ (for browsing the source)
-- https://sources.debian.net/src/libwmf/0.2.14-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libwmf/0.2.14-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libx11=2:1.8.14-1`
 
@@ -4934,20 +4912,13 @@ Licenses: (parsed from: `/usr/share/doc/libpython3.14-minimal/copyright`, `/usr/
 - `use in source`
 - `without`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris python3.14=3.14.10-1
-'http://deb.debian.org/debian/pool/main/p/python3.14/python3.14_3.14.10-1.dsc' python3.14_3.14.10-1.dsc 3494 SHA256:f43aca95f4d225c20dc56fb202306bcb1774afcf62d8b4fb6d8ba33a27c4c029
-'http://deb.debian.org/debian/pool/main/p/python3.14/python3.14_3.14.10.orig.tar.xz' python3.14_3.14.10.orig.tar.xz 24240392 SHA256:de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032
-'http://deb.debian.org/debian/pool/main/p/python3.14/python3.14_3.14.10-1.debian.tar.xz' python3.14_3.14.10-1.debian.tar.xz 260764 SHA256:012f240a2ce09bbb6b72b996ba9d2e35ec660877a5e5be5d672ec7641b7fd27a
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/python3.14/3.14.10-1/
 
-- https://sources.debian.net/src/python3.14/3.14.10-1/ (for browsing the source)
-- https://sources.debian.net/src/python3.14/3.14.10-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/python3.14/3.14.10-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `readline=8.3-4`
 
