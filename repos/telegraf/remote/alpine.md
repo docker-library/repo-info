@@ -1,7 +1,7 @@
 ## `telegraf:alpine`
 
 ```console
-$ docker pull telegraf@sha256:cf86d98a43dc341ef551f0ed9e7d0e77363ef8be1de2fb6de4fb4103fb415da1
+$ docker pull telegraf@sha256:f25ea28084d19bf15374caa21efbe165c2a14f0916ccc09a61fc7a1889311c25
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,13 +14,13 @@ $ docker pull telegraf@sha256:cf86d98a43dc341ef551f0ed9e7d0e77363ef8be1de2fb6de4
 ### `telegraf:alpine` - linux; amd64
 
 ```console
-$ docker pull telegraf@sha256:163962394c005d474173ac3743a117464024177d4be4778c0b99dd3cb6568f51
+$ docker pull telegraf@sha256:9bf8c4b3d1c83d82b70392d6ca42c867595638ddddb44ffab46b5b2e4c3d2993
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **100.2 MB (100236490 bytes)**  
+-	Total Size: **103.1 MB (103078113 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b3d91f0915e75697cc4d972f947a7edae7c80bcd59b5c0b88983b4508ad671f1`
+-	Image ID: `sha256:a08d9f78042834232ce2a417a61c71c88e79eeb6de2c1c7dbf80bb6a8889fad5`
 -	Entrypoint: `["\/sbin\/tini","--","\/entrypoint.sh"]`
 -	Default Command: `["telegraf"]`
 
@@ -29,21 +29,21 @@ $ docker pull telegraf@sha256:163962394c005d474173ac3743a117464024177d4be4778c0b
 ADD alpine-minirootfs-3.23.8-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:51 GMT
 CMD ["/bin/sh"]
-# Thu, 26 Nov 2026 01:17:52 GMT
+# Tue, 15 Dec 2026 18:18:11 GMT
 RUN echo 'hosts: files dns' >> /etc/nsswitch.conf # buildkit
-# Thu, 26 Nov 2026 01:17:53 GMT
+# Tue, 15 Dec 2026 18:18:12 GMT
 RUN apk add --no-cache iputils ca-certificates net-snmp-tools procps lm_sensors tzdata setpriv libcap tini &&     update-ca-certificates # buildkit
-# Thu, 26 Nov 2026 01:17:59 GMT
-ENV TELEGRAF_VERSION=1.40.4
-# Thu, 26 Nov 2026 01:17:59 GMT
+# Tue, 15 Dec 2026 18:18:20 GMT
+ENV TELEGRAF_VERSION=1.41.0
+# Tue, 15 Dec 2026 18:18:20 GMT
 RUN ARCH= &&     case "$(apk --print-arch)" in         x86_64) ARCH='amd64';;         aarch64) ARCH='arm64';;         *) echo "Unsupported architecture: $(apk --print-arch)"; exit 1;;     esac &&     set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apk add --no-cache --virtual .build-deps wget gnupg tar &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done &&     wget --no-verbose https://dl.influxdata.com/telegraf/releases/telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz.asc &&     wget --no-verbose https://dl.influxdata.com/telegraf/releases/telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz &&     gpg --batch --verify telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz.asc telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz &&     mkdir -p /usr/src /etc/telegraf &&     tar -C /usr/src -xzf telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz &&     mv /usr/src/telegraf*/etc/telegraf/telegraf.conf /etc/telegraf/ &&     mkdir /etc/telegraf/telegraf.d &&     cp -a /usr/src/telegraf*/usr/bin/telegraf /usr/bin/ &&     gpgconf --kill all &&     rm -rf *.tar.gz* /usr/src /root/.gnupg &&     apk del .build-deps &&     addgroup -S telegraf &&     adduser -S telegraf -G telegraf &&     chown -R telegraf:telegraf /etc/telegraf &&     for g in $(id -Gn root); do [ "$g" = 'root' ] || delgroup root "$g"; done # buildkit
-# Thu, 26 Nov 2026 01:17:59 GMT
+# Tue, 15 Dec 2026 18:18:20 GMT
 EXPOSE map[8092/udp:{} 8094/tcp:{} 8125/udp:{}]
-# Thu, 26 Nov 2026 01:17:59 GMT
+# Tue, 15 Dec 2026 18:18:20 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:17:59 GMT
+# Tue, 15 Dec 2026 18:18:20 GMT
 ENTRYPOINT ["/sbin/tini" "--" "/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:17:59 GMT
+# Tue, 15 Dec 2026 18:18:20 GMT
 CMD ["telegraf"]
 ```
 
@@ -52,57 +52,57 @@ CMD ["telegraf"]
 		Last Modified: Thu, 05 Nov 2026 18:00:58 GMT  
 		Size: 3.9 MB (3852589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea71ecc28e2246479d51d85df260d06d5a7be86898a2f3b6314f859a4bee18fd`  
-		Last Modified: Thu, 26 Nov 2026 01:18:15 GMT  
-		Size: 277.0 B  
+	-	`sha256:a43be8e76e71cf1fb0f8788c11e59cae561d1e4138971bce385cff78d05f5a47`  
+		Last Modified: Tue, 15 Dec 2026 18:18:37 GMT  
+		Size: 279.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea7177a24e99dd7e633dca610f2e13db444c9a88bc6fc0721f495e65cbf98931`  
-		Last Modified: Thu, 26 Nov 2026 01:18:15 GMT  
-		Size: 2.6 MB (2578267 bytes)  
+	-	`sha256:2e57fd7a7545ee5a0f8fb792a29c41150e8e371c4e9413d0173361305d6043f2`  
+		Last Modified: Tue, 15 Dec 2026 18:18:37 GMT  
+		Size: 2.6 MB (2578260 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:253faddaaa5199e7e712ac3db162b7088b1ab47ef3872f7c02cf322cb9c73164`  
-		Last Modified: Thu, 26 Nov 2026 01:18:18 GMT  
-		Size: 93.8 MB (93804722 bytes)  
+	-	`sha256:9828153b1b1b31127e5eb7208df1d2c93d147148f73d177a21a7ef0f2930c337`  
+		Last Modified: Tue, 15 Dec 2026 18:18:40 GMT  
+		Size: 96.6 MB (96646350 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c913c9d8fbbd66982d2c218605c26728eec7c64f2f16747ad5e19bdb402e16d3`  
-		Last Modified: Thu, 26 Nov 2026 01:18:15 GMT  
+	-	`sha256:dfb4e7baaa152606d205d415361560dbe751f8f0165f7755afbb0d8ff395bea8`  
+		Last Modified: Tue, 15 Dec 2026 18:18:37 GMT  
 		Size: 635.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `telegraf:alpine` - unknown; unknown
 
 ```console
-$ docker pull telegraf@sha256:79b7699dc8a25309b0837452e36c5d4d66f564161abc318f6f1eac7498483ef9
+$ docker pull telegraf@sha256:9630373f431ff4a2c453d650cb5df948403c739972ae1f1c4558b044364c7bd6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1167994 bytes)**  
+-	Total Size: **1.2 MB (1166988 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c827ef29551d66ba75cf3644e473927ff50442149d01ac6856f73eb168566024`
+-	Image ID: `sha256:d91131cfdb8da503a4c6509d400a68b59801beae9100bc38bb654149494000a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:52aae5db9f64b7c5d55b4f5d4be823060a9780fcffc62ac18024ffeabb19d299`  
-		Last Modified: Thu, 26 Nov 2026 01:18:15 GMT  
-		Size: 1.2 MB (1152207 bytes)  
+	-	`sha256:98278a6f8f62bddec6c907d253017fc8a55c7331e6708ca1e494ee739356ea47`  
+		Last Modified: Tue, 15 Dec 2026 18:18:37 GMT  
+		Size: 1.2 MB (1151200 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fca1df27dccb6070b0c688b66251788996accb8f282366bc5413e37299af1a9f`  
-		Last Modified: Thu, 26 Nov 2026 01:18:15 GMT  
-		Size: 15.8 KB (15787 bytes)  
+	-	`sha256:47229e4727fe18b86e6ab5696449629ba301e864182615dc86ccfd5cb7ce3ca2`  
+		Last Modified: Tue, 15 Dec 2026 18:18:36 GMT  
+		Size: 15.8 KB (15788 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `telegraf:alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull telegraf@sha256:5d9b524df2d3092ef4b6739d7a109ba86bf52d904f4ae1a744218d27260cd6e3
+$ docker pull telegraf@sha256:72fc6a9b90ae0e29b0779ac2e4d993872b1359ce046cc2d204fb99b2eb83e35e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **90.8 MB (90786558 bytes)**  
+-	Total Size: **93.4 MB (93366284 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ccb66234022102dd47910d6be2b14aa15b74008f9c2276a8d10cfd9732d496a6`
+-	Image ID: `sha256:3489124f1d11df5c58031bb2245efc341b146c4d7bd40f061808c65afddbd6a8`
 -	Entrypoint: `["\/sbin\/tini","--","\/entrypoint.sh"]`
 -	Default Command: `["telegraf"]`
 
@@ -111,21 +111,21 @@ $ docker pull telegraf@sha256:5d9b524df2d3092ef4b6739d7a109ba86bf52d904f4ae1a744
 ADD alpine-minirootfs-3.23.8-aarch64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:48 GMT
 CMD ["/bin/sh"]
-# Thu, 26 Nov 2026 01:17:01 GMT
+# Tue, 15 Dec 2026 18:18:18 GMT
 RUN echo 'hosts: files dns' >> /etc/nsswitch.conf # buildkit
-# Thu, 26 Nov 2026 01:17:02 GMT
+# Tue, 15 Dec 2026 18:18:19 GMT
 RUN apk add --no-cache iputils ca-certificates net-snmp-tools procps lm_sensors tzdata setpriv libcap tini &&     update-ca-certificates # buildkit
-# Thu, 26 Nov 2026 01:17:09 GMT
-ENV TELEGRAF_VERSION=1.40.4
-# Thu, 26 Nov 2026 01:17:09 GMT
+# Tue, 15 Dec 2026 18:18:27 GMT
+ENV TELEGRAF_VERSION=1.41.0
+# Tue, 15 Dec 2026 18:18:27 GMT
 RUN ARCH= &&     case "$(apk --print-arch)" in         x86_64) ARCH='amd64';;         aarch64) ARCH='arm64';;         *) echo "Unsupported architecture: $(apk --print-arch)"; exit 1;;     esac &&     set -ex &&     mkdir ~/.gnupg;     echo "disable-ipv6" >> ~/.gnupg/dirmngr.conf;     apk add --no-cache --virtual .build-deps wget gnupg tar &&     for key in         24C975CBA61A024EE1B631787C3D57159FC2F927 ;     do         gpg --keyserver hkp://keyserver.ubuntu.com --recv-keys "$key" ;     done &&     wget --no-verbose https://dl.influxdata.com/telegraf/releases/telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz.asc &&     wget --no-verbose https://dl.influxdata.com/telegraf/releases/telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz &&     gpg --batch --verify telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz.asc telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz &&     mkdir -p /usr/src /etc/telegraf &&     tar -C /usr/src -xzf telegraf-${TELEGRAF_VERSION}_linux_${ARCH}.tar.gz &&     mv /usr/src/telegraf*/etc/telegraf/telegraf.conf /etc/telegraf/ &&     mkdir /etc/telegraf/telegraf.d &&     cp -a /usr/src/telegraf*/usr/bin/telegraf /usr/bin/ &&     gpgconf --kill all &&     rm -rf *.tar.gz* /usr/src /root/.gnupg &&     apk del .build-deps &&     addgroup -S telegraf &&     adduser -S telegraf -G telegraf &&     chown -R telegraf:telegraf /etc/telegraf &&     for g in $(id -Gn root); do [ "$g" = 'root' ] || delgroup root "$g"; done # buildkit
-# Thu, 26 Nov 2026 01:17:09 GMT
+# Tue, 15 Dec 2026 18:18:27 GMT
 EXPOSE map[8092/udp:{} 8094/tcp:{} 8125/udp:{}]
-# Thu, 26 Nov 2026 01:17:09 GMT
+# Tue, 15 Dec 2026 18:18:27 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Thu, 26 Nov 2026 01:17:09 GMT
+# Tue, 15 Dec 2026 18:18:27 GMT
 ENTRYPOINT ["/sbin/tini" "--" "/entrypoint.sh"]
-# Thu, 26 Nov 2026 01:17:09 GMT
+# Tue, 15 Dec 2026 18:18:27 GMT
 CMD ["telegraf"]
 ```
 
@@ -134,43 +134,43 @@ CMD ["telegraf"]
 		Last Modified: Thu, 05 Nov 2026 18:00:56 GMT  
 		Size: 4.2 MB (4190221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8f667698a437cc48e67f6c6d6f3370356f4a050c967245c170640fecfe23c80d`  
-		Last Modified: Thu, 26 Nov 2026 01:17:24 GMT  
+	-	`sha256:4bf247a4e2b2d9792e01f3f3575a060dc42c964f5c48b67bdcbccedcf71a635b`  
+		Last Modified: Tue, 15 Dec 2026 18:18:42 GMT  
 		Size: 279.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:474b5674178f8b7688b4acdf6c148f76896b5bde78800e0c13f36aeefef75752`  
-		Last Modified: Thu, 26 Nov 2026 01:17:24 GMT  
-		Size: 2.6 MB (2628532 bytes)  
+	-	`sha256:0f69c24e07f17b7c50506416959ca8f5aaa62db1d83940f9f1e5bd0200780f43`  
+		Last Modified: Tue, 15 Dec 2026 18:18:42 GMT  
+		Size: 2.6 MB (2628616 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:16496fb1e3acd948f8e6eba94920c62f9af1cbc5f18c02be7bbbd7d74e216b5c`  
-		Last Modified: Thu, 26 Nov 2026 01:17:26 GMT  
-		Size: 84.0 MB (83966891 bytes)  
+	-	`sha256:fba7ea2c541e9ae7a49b548827eb9dca82869d39819c23ab4737db7b334706e0`  
+		Last Modified: Tue, 15 Dec 2026 18:18:44 GMT  
+		Size: 86.5 MB (86546533 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad9743b21ebbda7c27052d8e22f2686e83ffd59d943b181a4b5d50411cf4810`  
-		Last Modified: Thu, 26 Nov 2026 01:17:24 GMT  
+	-	`sha256:dd51694884c13f67303b7d81467ffc77a46cb5b287a6df2775cc463cde1c1439`  
+		Last Modified: Tue, 15 Dec 2026 18:18:42 GMT  
 		Size: 635.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `telegraf:alpine` - unknown; unknown
 
 ```console
-$ docker pull telegraf@sha256:2712211b599a31299347db9e38e663e724072ed558bea16ab5a274d868e3e1e3
+$ docker pull telegraf@sha256:c999c0a78d2422cbe7993035ab78252c4fc53be40fa2d4cb649d0b40eb01d253
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.2 MB (1163106 bytes)**  
+-	Total Size: **1.2 MB (1162099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f98183e5c7a246d9eea19a52832ebf3d9ca63433683f068b90b0c917725d7e59`
+-	Image ID: `sha256:dfd235b1168737b65c5f0011bfb2a4d60dd40fd96c21dbf6a278f51406ea562a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8639b611a0aa7af03f058bd9c7324131c5fdeaaacc133cd07ebaa18ae300b39c`  
-		Last Modified: Thu, 26 Nov 2026 01:17:24 GMT  
-		Size: 1.1 MB (1147196 bytes)  
+	-	`sha256:e3e5993557c2807412222b5c8526cc57632b8d969ae8738ade3f5f3eefa5b06d`  
+		Last Modified: Tue, 15 Dec 2026 18:18:42 GMT  
+		Size: 1.1 MB (1146189 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8ba1752fe0a02b7ec6616a51f521558ff2f28fbc4c457e258667942d8c53c092`  
-		Last Modified: Thu, 26 Nov 2026 01:17:24 GMT  
+	-	`sha256:f2c3ea597e8a3d0a355d8061bcfb9c8d701c3ee8dd009b92eebbd7cf1db8e7a9`  
+		Last Modified: Tue, 15 Dec 2026 18:18:42 GMT  
 		Size: 15.9 KB (15910 bytes)  
 		MIME: application/vnd.in-toto+json

@@ -1,7 +1,7 @@
 ## `telegraf:scratch`
 
 ```console
-$ docker pull telegraf@sha256:997349df727e56fb66f569d5947191e1a1a3fa637d94eae589cdb3b0cd68c5df
+$ docker pull telegraf@sha256:16316efd31f4fcb12d8323eec6b80e607c5e9b2c194aa831536359315e75290e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,111 +14,105 @@ $ docker pull telegraf@sha256:997349df727e56fb66f569d5947191e1a1a3fa637d94eae589
 ### `telegraf:scratch` - linux; amd64
 
 ```console
-$ docker pull telegraf@sha256:416ae3cbff02a98e1932f83c2f38fff76149668cd94c435f9a75f0b8d8dce27f
+$ docker pull telegraf@sha256:79b55fe3d26e15441f2cfe81bcaade9a0fc9add41034fbcb3ca6157f3ad8486a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **91.1 MB (91128567 bytes)**  
+-	Total Size: **94.0 MB (93968754 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1dbfc2fecd0fb214efbdfb8f73baa3c491e2ce8eef0189d65fc65e7c3048b4f`
+-	Image ID: `sha256:925b9536f029dec60c7d51d2f7d9b23ad3fa4e322ca1210a1f051278f8149c1d`
 -	Entrypoint: `["\/usr\/bin\/telegraf"]`
--	Default Command: `["--config","\/etc\/telegraf\/telegraf.conf","--config-directory","\/etc\/telegraf\/telegraf.d"]`
 
 ```dockerfile
-# Thu, 26 Nov 2026 01:32:42 GMT
+# Tue, 15 Dec 2026 19:11:23 GMT
 COPY /rootfs/ / # buildkit
-# Thu, 26 Nov 2026 01:32:42 GMT
+# Tue, 15 Dec 2026 19:11:23 GMT
 ENV HOME=/home/telegraf
-# Thu, 26 Nov 2026 01:32:42 GMT
+# Tue, 15 Dec 2026 19:11:23 GMT
 USER 65532:65532
-# Thu, 26 Nov 2026 01:32:42 GMT
+# Tue, 15 Dec 2026 19:11:23 GMT
 ENTRYPOINT ["/usr/bin/telegraf"]
-# Thu, 26 Nov 2026 01:32:42 GMT
-CMD ["--config" "/etc/telegraf/telegraf.conf" "--config-directory" "/etc/telegraf/telegraf.d"]
 ```
 
 -	Layers:
-	-	`sha256:a14197fc6ee1f086c0066089ecfb3fafd76b44798a60568e7c1108f5b7dd8bd8`  
-		Last Modified: Thu, 26 Nov 2026 01:33:02 GMT  
-		Size: 91.1 MB (91128567 bytes)  
+	-	`sha256:b8ee9c3a3e114562cdde03bba9257f3d1b4c2813fbe5583461cc209c5a6895ce`  
+		Last Modified: Tue, 15 Dec 2026 19:11:43 GMT  
+		Size: 94.0 MB (93968754 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `telegraf:scratch` - unknown; unknown
 
 ```console
-$ docker pull telegraf@sha256:f07ce057a94fcf84ef313a2b58e901be5def0e302660ced3d88b3dcd5709e1b8
+$ docker pull telegraf@sha256:88b517d07f39682d20d3dc1685b195d8962ea60ebd1b9a38a414d539aff7de23
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **466.3 KB (466264 bytes)**  
+-	Total Size: **465.1 KB (465129 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf0b86f75140bcf2b00af6e3fe55445c245701a8303ef6aaa2792577d92fe0b4`
+-	Image ID: `sha256:0fd304281bfa313422263ca04e0ae3ae71b173deb5e3ab970482521094ada3f9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bac4edae9733e3c34fea2d8b856922409aa53af54c8bd979cf4101c2d1a98192`  
-		Last Modified: Thu, 26 Nov 2026 01:33:00 GMT  
-		Size: 451.4 KB (451421 bytes)  
+	-	`sha256:920fb98569a18af3842e48c4b2819f713fbb0b1e001c0918cfcbe258395327b4`  
+		Last Modified: Tue, 15 Dec 2026 19:11:41 GMT  
+		Size: 450.4 KB (450414 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5d291b1a803f1682b1ee17cf36e5cabfe0e8f5eac6352a4304382d2864a5c30f`  
-		Last Modified: Thu, 26 Nov 2026 01:33:00 GMT  
-		Size: 14.8 KB (14843 bytes)  
+	-	`sha256:b5c150a60f43abb23c5900da6b21ab625ff6306a7c0f67232939459f09e5ca7a`  
+		Last Modified: Tue, 15 Dec 2026 19:11:41 GMT  
+		Size: 14.7 KB (14715 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `telegraf:scratch` - linux; arm64 variant v8
 
 ```console
-$ docker pull telegraf@sha256:f1d1874543a344bc0cfb6f0c4df26c8f63dfb8844867b563e59e485dd77f05c1
+$ docker pull telegraf@sha256:e85329ef3b92767680d34616f974a52fdf5fb5bc9034df05aceb27aa492bfdd5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **81.3 MB (81301223 bytes)**  
+-	Total Size: **83.9 MB (83885486 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:82a8d3e63288399a4dc160af4439caafc05d26a6e4214f077e1c5acf6e1622eb`
+-	Image ID: `sha256:f00cf26c48d4c0f5c041a3adc1fa475aba0a3834b3083eb4adc641408ace68d4`
 -	Entrypoint: `["\/usr\/bin\/telegraf"]`
--	Default Command: `["--config","\/etc\/telegraf\/telegraf.conf","--config-directory","\/etc\/telegraf\/telegraf.d"]`
 
 ```dockerfile
-# Thu, 26 Nov 2026 01:18:47 GMT
+# Tue, 15 Dec 2026 19:11:43 GMT
 COPY /rootfs/ / # buildkit
-# Thu, 26 Nov 2026 01:18:47 GMT
+# Tue, 15 Dec 2026 19:11:43 GMT
 ENV HOME=/home/telegraf
-# Thu, 26 Nov 2026 01:18:47 GMT
+# Tue, 15 Dec 2026 19:11:43 GMT
 USER 65532:65532
-# Thu, 26 Nov 2026 01:18:47 GMT
+# Tue, 15 Dec 2026 19:11:43 GMT
 ENTRYPOINT ["/usr/bin/telegraf"]
-# Thu, 26 Nov 2026 01:18:47 GMT
-CMD ["--config" "/etc/telegraf/telegraf.conf" "--config-directory" "/etc/telegraf/telegraf.d"]
 ```
 
 -	Layers:
-	-	`sha256:fe3b6683687e8899d3038efd5fbec4d2db352294c89c27254ad53cb6dff536b5`  
-		Last Modified: Thu, 26 Nov 2026 01:19:04 GMT  
-		Size: 81.3 MB (81301223 bytes)  
+	-	`sha256:be0e55b4332b2b4e1099f7a63e922683d1a7b8cb6d70331f1305293c6045ee99`  
+		Last Modified: Tue, 15 Dec 2026 19:12:02 GMT  
+		Size: 83.9 MB (83885486 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `telegraf:scratch` - unknown; unknown
 
 ```console
-$ docker pull telegraf@sha256:ad2b328cee4955648b78dd86bfa5a9b12a2c0b328838e56e8e4dff76156344ae
+$ docker pull telegraf@sha256:74973ecf75289d42704f31488176420cb4f9114386233a880c9acd619251fc83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **463.2 KB (463196 bytes)**  
+-	Total Size: **462.1 KB (462062 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6287a9d36177370944fb75234b23aad1d45c6d7e6e8d3190bb038d6c38669f72`
+-	Image ID: `sha256:9e8b04be3528e41226187934d7806c62ed57beaae8c663862be9e844b1fbee4f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cca888cdab24abd91b5284f2c1ef1e41924c5b4a5313215dc9eac9a699fd8854`  
-		Last Modified: Thu, 26 Nov 2026 01:19:03 GMT  
-		Size: 448.3 KB (448262 bytes)  
+	-	`sha256:63fd59ddfd51ad0dfadd2dab59b2462709eee3f2aa4eb7d7858144454fd9b2fa`  
+		Last Modified: Tue, 15 Dec 2026 19:11:59 GMT  
+		Size: 447.3 KB (447255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8ded75948c39fbc42910961c548df14d6e47a0e40e4b7067215925bfa8dc96c3`  
-		Last Modified: Thu, 26 Nov 2026 01:19:03 GMT  
-		Size: 14.9 KB (14934 bytes)  
+	-	`sha256:22ccf8aaab817962c360728a7a465117c216f921e36872d997babedcef23b951`  
+		Last Modified: Tue, 15 Dec 2026 19:11:59 GMT  
+		Size: 14.8 KB (14807 bytes)  
 		MIME: application/vnd.in-toto+json
