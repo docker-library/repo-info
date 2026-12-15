@@ -1,9 +1,9 @@
-# `sonarqube:2026.1.9-developer`
+# `sonarqube:2026.1.10-developer`
 
 ## Docker Metadata
 
-- Image ID: `sha256:16dd70b2cb4cd8c677b71847cc09fcfd77ceb96d81067dae235ca5e04a1b103e`
-- Created: `2026-12-02T06:23:01.565190663Z`
+- Image ID: `sha256:eeb130bdaeb63e98d28514975070dbcd16c5c790b879db90a0ede1438842aeb1`
+- Created: `2026-12-14T19:48:29.241817375Z`
 - Virtual Size: ~ 1.89 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -17,7 +17,7 @@
   - `JAVA_VERSION=jdk-21.0.13.1+2`
   - `DOCKER_RUNNING=true`
   - `SONARQUBE_HOME=/opt/sonarqube`
-  - `SONAR_VERSION=2026.1.9.135606`
+  - `SONAR_VERSION=2026.1.10.136923`
   - `SQ_DATA_DIR=/opt/sonarqube/data`
   - `SQ_EXTENSIONS_DIR=/opt/sonarqube/extensions`
   - `SQ_LOGS_DIR=/opt/sonarqube/logs`
@@ -796,18 +796,18 @@ $ apt-get source -qq --print-uris gmp=2:6.3.0+dfsg-2ubuntu6.1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/gmp/gmp_6.3.0%2bdfsg-2ubuntu6.1.dsc' gmp_6.3.0+dfsg-2ubuntu6.1.dsc 2345 SHA512:e6e58b32456ebc4fcb86e1a82553030439ff5c26bbbf48d9a26bca5ebab4d0f81fb587f262a94f8e7158edb14b538bcf3f5bc0ed0bd32ea5b1d950820b286a88
 ```
 
-### `dpkg` source package: `gnupg2=2.4.4-2ubuntu17.6`
+### `dpkg` source package: `gnupg2=2.4.4-2ubuntu17.7`
 
 Binary Packages:
 
-- `dirmngr=2.4.4-2ubuntu17.6`
-- `gnupg-utils=2.4.4-2ubuntu17.6`
-- `gpg=2.4.4-2ubuntu17.6`
-- `gpg-agent=2.4.4-2ubuntu17.6`
-- `gpgconf=2.4.4-2ubuntu17.6`
-- `gpgsm=2.4.4-2ubuntu17.6`
-- `gpgv=2.4.4-2ubuntu17.6`
-- `keyboxd=2.4.4-2ubuntu17.6`
+- `dirmngr=2.4.4-2ubuntu17.7`
+- `gnupg-utils=2.4.4-2ubuntu17.7`
+- `gpg=2.4.4-2ubuntu17.7`
+- `gpg-agent=2.4.4-2ubuntu17.7`
+- `gpgconf=2.4.4-2ubuntu17.7`
+- `gpgsm=2.4.4-2ubuntu17.7`
+- `gpgv=2.4.4-2ubuntu17.7`
+- `keyboxd=2.4.4-2ubuntu17.7`
 
 Licenses: (parsed from: `/usr/share/doc/dirmngr/copyright`, `/usr/share/doc/gnupg-utils/copyright`, `/usr/share/doc/gpg/copyright`, `/usr/share/doc/gpg-agent/copyright`, `/usr/share/doc/gpgconf/copyright`, `/usr/share/doc/gpgsm/copyright`, `/usr/share/doc/gpgv/copyright`, `/usr/share/doc/keyboxd/copyright`)
 
@@ -829,11 +829,10 @@ Licenses: (parsed from: `/usr/share/doc/dirmngr/copyright`, `/usr/share/doc/gnup
 Source:
 
 ```console
-$ apt-get source -qq --print-uris gnupg2=2.4.4-2ubuntu17.6
-'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2' gnupg2_2.4.4.orig.tar.bz2 7886036 SHA512:3d1a3b08d1ce2319d238d8be96591e418ede1dc0b4ede33a4cc2fe40e9c56d5bbc27b1984736d8a786e7f292ddbc836846a8bdb4bf89f064e953c37cb54b94ef
-'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2.asc' gnupg2_2.4.4.orig.tar.bz2.asc 386 SHA512:abb44c8bfa59e589bdcd660f1d1a2e268bade8729d95b34263e3d3b5388d1d2276420313989777938f17f97739c554808f97a63257ca0f53d2122a346d70ec85
-'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.6.debian.tar.xz' gnupg2_2.4.4-2ubuntu17.6.debian.tar.xz 97820 SHA512:ab2e66a01292cb0f28ccd48831af88161219ba4e71427ade78a8445be3a3a1f93e54e9ab349947dc3594cb5f4e8bd30cf932a4d7e4476c1df1181342eb7029d6
-'http://security.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.6.dsc' gnupg2_2.4.4-2ubuntu17.6.dsc 3947 SHA512:17128352ee21dcd0751be26d115a7c225bcf0eeffadd52ecfb672f7fa467713a92ceb6bebece352a2c0659bb3eaaa1b2ad0dc3ddfa3df77520f5863c84537b35
+$ apt-get source -qq --print-uris gnupg2=2.4.4-2ubuntu17.7
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4.orig.tar.bz2' gnupg2_2.4.4.orig.tar.bz2 7886036 SHA512:3d1a3b08d1ce2319d238d8be96591e418ede1dc0b4ede33a4cc2fe40e9c56d5bbc27b1984736d8a786e7f292ddbc836846a8bdb4bf89f064e953c37cb54b94ef
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.7.debian.tar.xz' gnupg2_2.4.4-2ubuntu17.7.debian.tar.xz 99072 SHA512:925eb771aff12baae1f45daaacdd75d280a7be63ed0dacba01217ec5f07b70d8f0c562645e16d862deaeafa2b50c09fe88e1709c7c4e9208a453c2b47ebb84c3
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gnupg2/gnupg2_2.4.4-2ubuntu17.7.dsc' gnupg2_2.4.4-2ubuntu17.7.dsc 3749 SHA512:f6b05406530163296ead9ac0a904355dccb692994b07e61a81cd003b490e6c4f04020f1c8d59df48472fd53ef1be08a4a1a6b4d45c6bd080466c7878ca9d2575
 ```
 
 ### `dpkg` source package: `gnutls28=3.8.3-1.1ubuntu3.6`
