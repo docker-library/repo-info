@@ -51,7 +51,7 @@
 ## `mysql:26`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -64,247 +64,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26-oracle`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -317,247 +317,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -570,247 +570,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -823,247 +823,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10-oracle`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1076,247 +1076,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1329,247 +1329,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10.0`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1582,247 +1582,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10.0` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10.0-oracle`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1835,247 +1835,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10.0-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10.0-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10.0-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2088,247 +2088,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10.0-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10.0-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10.0.1`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2341,247 +2341,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10.0.1` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0.1` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10.0.1` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0.1` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10.0.1-oracle`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2594,247 +2594,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10.0.1-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0.1-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10.0.1-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0.1-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:26.10.0.1-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2847,247 +2847,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:26.10.0.1-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0.1-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:26.10.0.1-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:26.10.0.1-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3100,247 +3100,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8-oracle`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3353,247 +3353,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3606,247 +3606,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3859,247 +3859,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4-oracle`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4112,247 +4112,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4365,247 +4365,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4.13`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4618,247 +4618,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4.13` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4.13` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4.13-oracle`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4871,247 +4871,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4.13-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4.13-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4.13-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5124,247 +5124,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4.13-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4.13-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4.13.1`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5377,247 +5377,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4.13.1` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13.1` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4.13.1` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13.1` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4.13.1-oracle`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5630,247 +5630,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4.13.1-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13.1-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4.13.1-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13.1-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:8.4.13.1-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b41e7362c378
+$ docker pull mysql@sha256:2eefa37102820b382a2655dd5f0d3c237dc9e7101881cf8606f0552b134676ac
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5883,247 +5883,247 @@ $ docker pull mysql@sha256:32e5836cf9530d670b55a27114f647c7d6bca27efacb87b47f83b
 ### `mysql:8.4.13.1-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:d749cff259216c79bc22f77d1f1cbbe8a4673cfa22d9ad810fa4119b03e183e1
+$ docker pull mysql@sha256:539c92df902f18a8128404ed8f13ed30a5fb12ae6b0849187aafaa0e278cf7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.0 MB (230992178 bytes)**  
+-	Total Size: **231.0 MB (231015036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e675fcd2f5817c01d4f8ec4546d34b4508fe7462e333a93ee9a79ef252e9280`
+-	Image ID: `sha256:b95150ba8d7fe1febd2ea2de206c0c5b8ba748d0d852b9c74556dba19b345e8c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:21 GMT
+# Mon, 14 Dec 2026 22:10:08 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:23 GMT
+# Mon, 14 Dec 2026 22:10:09 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:04 GMT
+# Mon, 14 Dec 2026 22:10:53 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:10:05 GMT
+# Mon, 14 Dec 2026 22:10:54 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:43 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:48 GMT
+# Mon, 14 Dec 2026 22:11:44 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:39 GMT
+# Mon, 14 Dec 2026 22:12:40 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8acca03bca5293ea0957c031c883653f95727536d444e904ca2568556d9e5401`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 883.0 B  
+	-	`sha256:03d72ba1513a426ec9d06f1b3895ed4628d5bcfe7abddd3c7481e39cf6bdd5b5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32785181df9461981ce099cffd68d3f06fab4b5e8a826b58efe94992b1d143f3`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 783.6 KB (783563 bytes)  
+	-	`sha256:79bd3270d3277ddf591dc8024b580d3151de7453137695fb8699807bfd2642ac`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 783.6 KB (783559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:856508f7edef61df9a18d548e18f9e0f8d90ad06294d4a3c6323a37a6f492faa`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 6.2 MB (6183800 bytes)  
+	-	`sha256:d0a06b14467ac952d1a14ec9a2395bc863ec13c0c6cbd7d2796ccf299b7e2630`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 6.2 MB (6185322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51bf5a4ee33965fa99ed0686fde98774c055dba2d965aed1138f04022adfc86b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:e44a902851f9226a149bc1fab12f93fc5787d7110cb8432ca0e7f12896fa2bb0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 2.6 KB (2607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14ebe452d8f48fc8ba071f787a001ecfec6875ece031c5cad2042b849d69d1f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 335.0 B  
+	-	`sha256:5732e5d6f134a143a757d61c2e04bd9cf2cacb8e30ea01c3d5809523435a14de`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
+		Size: 334.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab3fdfa7a22581d115a90ea497bb109057641d0547c8f6acba68a13269a1ea73`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 51.7 MB (51666298 bytes)  
+	-	`sha256:2e0bef96c96eed1b4622dfa7babcd9cfdd7d41a2fdd8a1b0f898a03a0cda2fc1`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 51.7 MB (51669098 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3eb24cccd94922b8b1f33b974cfefafc731456ab2d2bd0e6a1673edd81778a38`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
+	-	`sha256:54c9de00c3e56798f89df76d5abca298ca519dd574098d422bef64bc5da385e6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:13 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f7c69a0814724f8315d6bc35fee13984282f2cbebbbd5e089cd53a79908fee`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
-		Size: 132.4 MB (132397222 bytes)  
+	-	`sha256:9994b4c57ac50de18167b328a0b30c6952a358714c1d575f440d3942eef28b9f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:17 GMT  
+		Size: 132.4 MB (132409413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70d17fb929f0c1f4108384d7958e93e3cf90bd25d14208d9b21b26e58427cf7b`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:6f8a7541e1c6c7245e286eee5c406e462006736b936966fc33a697b118b2db24`  
+		Last Modified: Mon, 14 Dec 2026 22:13:14 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13.1-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:b9daa9a53a406674f370803d25f7945f0d0bfdc1b432f459796686e907618018
+$ docker pull mysql@sha256:7cb96685c417855d54d7e425e28d301d995fd4dbaed723b12ecf5293618e9d37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15728625 bytes)**  
+-	Total Size: **15.7 MB (15728648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6db3d533d22de30f29927546fef7725fd76fe6b6b0385d4d49d4c8fa767ee391`
+-	Image ID: `sha256:04e3d0ba48dab390ccf65817612bd22e0cb1053d7bba1370e8f78d36853e4d25`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f033f85e7a0a635d7af37cb68a349db77aa93fd8883c8a3a21a7e02ccb3d3d15`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 15.7 MB (15694365 bytes)  
+	-	`sha256:408ebbc0af28cf12bf617465a425dcf63e0cc3e9930c9e825b0a6c9f7da158a8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:12 GMT  
+		Size: 15.7 MB (15694387 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1b7c5ae040d1ade697db3451b16bfce5ee11c44b7b5ea86158f247d340713141`  
-		Last Modified: Mon, 07 Dec 2026 23:12:07 GMT  
-		Size: 34.3 KB (34260 bytes)  
+	-	`sha256:0ac4eec43f03dd67c1f30879028b27f097815f2a434a7f74e004ef99201276b9`  
+		Last Modified: Mon, 14 Dec 2026 22:13:11 GMT  
+		Size: 34.3 KB (34261 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:8.4.13.1-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:2873e8d2292fdea6a376f8abb7b09ec40f9b9a89ceb670c5a876402f74b0e61a
+$ docker pull mysql@sha256:499bc21f390219c18d05b092c84d667bbcc1dcad282fbdf5a467b90e2cf092f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **225.7 MB (225651968 bytes)**  
+-	Total Size: **225.7 MB (225659611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:590434b762074df697911938e0af62bcc7934bd59fd54f0436cf5154856625d5`
+-	Image ID: `sha256:eafc133d1af31522f35303cdecedd70083a32cd864f52b4d9476a70df1811801`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:03 GMT
+# Mon, 14 Dec 2026 22:09:44 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:05 GMT
+# Mon, 14 Dec 2026 22:09:46 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:50 GMT
+# Mon, 14 Dec 2026 22:10:32 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_MAJOR=8.4
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 ENV MYSQL_VERSION=8.4.13.1-1.el9
-# Mon, 07 Dec 2026 23:09:51 GMT
+# Mon, 14 Dec 2026 22:10:33 GMT
 RUN set -eu; 	{ 		echo '[mysql8.4-server-minimal]'; 		echo 'name=MySQL 8.4 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-8.4-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-8.4-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:38 GMT
+# Mon, 14 Dec 2026 22:11:24 GMT
 ENV MYSQL_SHELL_VERSION=8.4.10-1.el9
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:38 GMT
+# Mon, 14 Dec 2026 22:12:23 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19c28ffec4b7070ccd54c86c00683b980565f5214eb6fbc906c8b6de3bf96574`  
-		Last Modified: Mon, 07 Dec 2026 23:12:08 GMT  
-		Size: 885.0 B  
+	-	`sha256:67214858faec7cfaec05f407ac37169a8801e1af67e4b88f200b3ff45853de25`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 890.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9d9a06fbd5893374ce5780f1f6382ceed02cae3e3e97f882459b1151103c3c4`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:fb274053918426739a2642a1bb4500dbd7b16563e7bc38a6af0d87e3623df9d9`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370046d26e90165bd503b3c0e0c9aa56545700fd593b44dcc611a22c8e7d97fe`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 5.8 MB (5801127 bytes)  
+	-	`sha256:160c55f2497a3edc47e91ed009f580ffb7fb10f683a3f29dda2c603d5b782248`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800640 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57576769ad82642bf57825ca1ed364bd945dabbb9f8aa1e76d66125e9894a173`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:d5e66fa58a17091cb4a623499200dc15d2c7b8fed9215ef0a1e4874bcaf8f594`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6741f19ceaf319293a21be7bb56d0ea65e64a4a9c9262297b3f047ae318cf687`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 334.0 B  
+	-	`sha256:8d7979924d3faa2ed6381fb9561fbe413799833abe84298095db422b9ce21077`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 333.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bb4d8f6f1e80f063e7826ad3b593b5ab3349ba7be5396670440ec497b6571ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 49.8 MB (49847488 bytes)  
+	-	`sha256:c83a93add32a02b0399a90e83619b7a37160f349405013981005f3aecf9f7ff8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
+		Size: 49.9 MB (49850182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf6234d7ae870c2cf5b1361e485d284e567e1f265b861f5c50898240de8c274d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
+	-	`sha256:ef7ddd07e89589a9168d84e6a2bdc0ad0a54795846bfa100d9ffc1c314073857`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dcd66b131856a09d4a0694b076b349ea1e418595fd550460bee6edc4809038f0`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 130.8 MB (130768928 bytes)  
+	-	`sha256:fb5a98f2a251eca03759be173180d752dee1d5ff9f878a84291f24ca9d20e431`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 130.8 MB (130768254 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6572baaea33e866c5b6bd14e79319fe7e3d4d0f18545156f73db3d7e88853970`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
-		Size: 5.2 KB (5224 bytes)  
+	-	`sha256:de11515a211b7cc74640e5bd1b67ea9e4bd6c0f9075eb8ea15cd3a8281b9fbb3`  
+		Last Modified: Mon, 14 Dec 2026 22:12:57 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:8.4.13.1-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:d1e1adccc2aedf0d1bdbbc25a128e59d07ae757ee5941e30de731072c9ee93e9
+$ docker pull mysql@sha256:bd8ca254086ae4c24ea0df0e306d46608564656c37d13d65fc1b567356dd95f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.7 MB (15727367 bytes)**  
+-	Total Size: **15.7 MB (15727389 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5ea6ec8f73b57336b9a49476ba07a754decc79f6e4b7473aa12c5aec083bb902`
+-	Image ID: `sha256:80af08b8291969efe1b3b853716acb244e08f4a0e5f90ed07e027901713e84a1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c9383031685a247e24da78fd26c3422bdc3efa73809cedfead28d7f385412685`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
-		Size: 15.7 MB (15692801 bytes)  
+	-	`sha256:c24e4d736b5adba1f88c9d5cf3edabb3a32a9a0628485b24665feb1e6a00ca03`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 15.7 MB (15692823 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de6d448ddaa39ba318a811b227867f1704d17e07014e5d219a2c4c2e1949b298`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:ff5a000f60f0f6a71a0fe3b4912e9cc50fd9ff648f9e32aca3eed5ce4b1eaa3f`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 34.6 KB (34566 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6136,247 +6136,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9-oracle`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6389,247 +6389,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6642,247 +6642,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6895,247 +6895,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7-oracle`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7148,247 +7148,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7401,247 +7401,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7.4`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7654,247 +7654,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7.4` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7.4` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7.4-oracle`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7907,247 +7907,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7.4-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7.4-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7.4-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8160,247 +8160,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7.4-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7.4-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7.4.1`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8413,247 +8413,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7.4.1` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4.1` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7.4.1` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4.1` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7.4.1-oracle`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8666,247 +8666,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7.4.1-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4.1-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7.4.1-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4.1-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:9.7.4.1-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8919,247 +8919,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:9.7.4.1-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4.1-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:9.7.4.1-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:9.7.4.1-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:innovation`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9172,247 +9172,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:innovation` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:innovation` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:innovation` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:innovation` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:innovation-oracle`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9425,247 +9425,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:innovation-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:innovation-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:innovation-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:innovation-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:innovation-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9678,247 +9678,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:innovation-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:innovation-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:innovation-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:innovation-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:latest`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9931,247 +9931,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:latest` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:latest` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:latest` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:lts`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10184,247 +10184,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:lts` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:lts` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:lts` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:lts` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:lts-oracle`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10437,247 +10437,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:lts-oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:lts-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:lts-oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:lts-oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:lts-oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba568a7b950afb
+$ docker pull mysql@sha256:2649e23cc0ddb47550b1d4159662390e43a2326a190ae40365479ef94bded9c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10690,247 +10690,247 @@ $ docker pull mysql@sha256:b0007ee20ed1ad58819dda860ec0c5959bb649f2bcfaf5f772ba5
 ### `mysql:lts-oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:a3d176f8d194d58e7e71184b48a9a4b1ad879932322986c77cac5b72251caa11
+$ docker pull mysql@sha256:835e0f9229bca4b11f1b64ed1a199c94f6b9f2612d4658db6fc184ec9ac381ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.0 MB (262991063 bytes)**  
+-	Total Size: **263.0 MB (263003785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0f694d8831dfe69b0b30a680a84f4cb877769427417ef046edc5cba631bd1850`
+-	Image ID: `sha256:bf5b408776199c8ec364844a07904d8dab63260562e0054bb47f3bb33a18b50f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:09:14 GMT
+# Mon, 14 Dec 2026 22:09:56 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:09:15 GMT
+# Mon, 14 Dec 2026 22:09:58 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:10:00 GMT
+# Mon, 14 Dec 2026 22:10:40 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:10:01 GMT
+# Mon, 14 Dec 2026 22:10:41 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:50 GMT
+# Mon, 14 Dec 2026 22:11:29 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:49 GMT
+# Mon, 14 Dec 2026 22:12:26 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8342df833b3b8c5d2471df6116d9e4f821e2b71053bcc53a43bc0624655e118e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 884.0 B  
+	-	`sha256:82d0c50eb079db24d9becacfc5fd5ab3cf401e23c090fb1e7afe8b406ea59103`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eff44ee9b68f551b51441499251f389618f220a1649dcd3a2645ee26e0070836`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:148cdcae3966684c9c5a6405dd8aaceca35db4320d2904bbb5c618a183b29923`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:74b79743b55bbef66f793af7126bbc4b9b04f0c7cfd464fd33b1e7870690f9cc`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 6.2 MB (6183826 bytes)  
+	-	`sha256:287490aab8a1ae6e6243cbbc7390b0670d0c64b6d4f6104883ca11efba9ced8c`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:905554a5915267b1db56fa2dba83bafa46d43d0ba08cacbcc0e6d85c0c1664ca`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 2.6 KB (2607 bytes)  
+	-	`sha256:4e7ddcc44b8c4816a4177491a5591b93825d8c56c35480651f6663016dd963ea`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dba51476b298ba5314fd9b22c93ba83bdfcecfe51f1711d5394a82271920c5e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
-		Size: 334.0 B  
+	-	`sha256:8c00065199cc745aff88c06a7eba56896e1b347eb89229689bb67337915da51a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ae038bf7bfb2239b68269cf49ce836a75ddaebf62e87ca7fc2548dcf01ff236`  
-		Last Modified: Mon, 07 Dec 2026 23:12:27 GMT  
-		Size: 57.2 MB (57154363 bytes)  
+	-	`sha256:4874b56e73a18820cdd8f6f680579a54537b698099f5d107ca15e18178e5d6f6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 57.2 MB (57156014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f65e4d9da147a13a3825bba296b56cc348d1ffaf469138d10b24b916942763da`  
-		Last Modified: Mon, 07 Dec 2026 23:12:25 GMT  
+	-	`sha256:8a0b0fd5edb110f1214a34046278414599026cf72ce96915e164f86f224e4aa5`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:00fad4012dd6bf17678df21edc434044c8f6ff2f0377c4b1c1820b22f7ec8f93`  
-		Last Modified: Mon, 07 Dec 2026 23:12:29 GMT  
-		Size: 158.9 MB (158908011 bytes)  
+	-	`sha256:48a58cf0326b37c253ef6386077009e66cf7e1f89e3b6ee13d5186091e19aad8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:08 GMT  
+		Size: 158.9 MB (158911290 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:10f1f8d1f7b423012169070b715ef5fc73c3e8c1bc16c3b24b2c1b70d11c8eff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:26 GMT  
-		Size: 5.2 KB (5228 bytes)  
+	-	`sha256:aec7726bb42e565d4a6bd071ff572470243a89f471f443698a4b9a5554d66f7a`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
+		Size: 5.2 KB (5229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:lts-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:78fb91d7309f726157f1181ba2ee790f5fa826f0f779203e90a9744ee93f099b
+$ docker pull mysql@sha256:0545a67ac3d0a7020a06b85dd11f5bb34c6e9749cc941118b4c78be69bc7b4d2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16817581 bytes)**  
+-	Total Size: **16.8 MB (16817603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9bea151f21b43d18395dd41e84ee118453c9af26be8daaf5eaf79d2630e7ee03`
+-	Image ID: `sha256:68143fcb06531d9eb3bd35197164e4ff90cb94a176a1b0309d30579f21a91dfe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3e3a3c42d4b35bd1bd2107415a86a134d7c20fce2e577f3117ee3dc45932c23e`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
-		Size: 16.8 MB (16782427 bytes)  
+	-	`sha256:b7d2b7fb4b887b1c841a4d3865162ce07a6b973113353ac7f308223833c33ac6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 16.8 MB (16782449 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9fa3d841473949d7916ec4db2590f0ac7b5fb2473b0cfc7203989caa84121160`  
-		Last Modified: Mon, 07 Dec 2026 23:12:24 GMT  
+	-	`sha256:57c8430993ae54669ce4b6f48b94e9d863c04780a30641d20320025319888ee8`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 35.2 KB (35154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:lts-oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:e2807467e5349c3cd7eccca7fa38d6da9c87930eee285890672e8b48b88f971f
+$ docker pull mysql@sha256:660b1c062df7e2bf2b15d531d0c0cdf1a9cfaa0a3621cb54ca16de68ada8002a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **259.4 MB (259388639 bytes)**  
+-	Total Size: **259.4 MB (259400495 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1055fd3dbe5cacb1384beb9912b89b1c79d626644546de1e208e1cc96b3c531a`
+-	Image ID: `sha256:7dbca38bac14ea5ecd33854c1403788c0e1fd2e7e20b8f6fc7ac2eca86e8832e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:50 GMT
+# Mon, 14 Dec 2026 22:09:45 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:52 GMT
+# Mon, 14 Dec 2026 22:09:47 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:38 GMT
+# Mon, 14 Dec 2026 22:10:30 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_MAJOR=9.7
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 ENV MYSQL_VERSION=9.7.4.1-1.el9
-# Mon, 07 Dec 2026 23:09:39 GMT
+# Mon, 14 Dec 2026 22:10:31 GMT
 RUN set -eu; 	{ 		echo '[mysql9.7-server-minimal]'; 		echo 'name=MySQL 9.7 Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-9.7-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-9.7-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:32 GMT
+# Mon, 14 Dec 2026 22:11:20 GMT
 ENV MYSQL_SHELL_VERSION=9.7.1-1.el9
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:34 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:35 GMT
+# Mon, 14 Dec 2026 22:12:20 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:975bf8f2fc7d2fbc6dcef91571914a9ed57fefe9ad791bcf5d02b895d2f30621`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 884.0 B  
+	-	`sha256:1484b6b6953d4ca35909083e19892aadd2a246119225eb51b6d8fda9bc30f24a`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae335c0997306a2575798fa979df3d5ecddc3af013956c347908169d0c50eaff`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 737.5 KB (737525 bytes)  
+	-	`sha256:0bab5113d40aef160d76eae613cc5a7df61ebe432cb3e4cc7faea894f031e6cf`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 737.5 KB (737526 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93a0f8e709716375476cca2cc2b521d76860e4341b223a7fd9274fdd32b8b757`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 5.8 MB (5801126 bytes)  
+	-	`sha256:9626714bb788c568e2f9711a513acaf272b8633b78fad7d7cd210c2696071d19`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 5.8 MB (5800620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20ed69b39773065776a9c49b603aa794af08660af231db7a9b728b21230ea86f`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:3019c203094f03cf9bc8a256840959ac2c93a1d2f079a8f32443718909cce536`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
+		Size: 2.6 KB (2609 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d7c98436d844d041e59a964d4da01efc364eb755f970086d5f19337816488d`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:3151fa7dd35b507504b31bf84beacd283f54a6e47b3bf75ae5c46f29ccba7a97`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 332.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:052eeea1c4d415d2266018adb8f67eb4491d985688caffb5ee41e611357c4fb9`  
-		Last Modified: Mon, 07 Dec 2026 23:12:13 GMT  
-		Size: 57.2 MB (57168199 bytes)  
+	-	`sha256:1efe561aba1508041010d4bccc4f6cfade8cd7aec9c117612783d9e21725cfeb`  
+		Last Modified: Mon, 14 Dec 2026 22:12:59 GMT  
+		Size: 57.2 MB (57168795 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ede8f9e93dc1f004f4c9d1e17d5ea3c9852d74393b21d01c4c29d9db3e912495`  
-		Last Modified: Mon, 07 Dec 2026 23:12:11 GMT  
+	-	`sha256:cd47f0cf9a5e3ffed25f6f2970b5f4c4ff462f16238b5c79b1fb654d95fdce8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
 		Size: 320.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc12f0b11944ab18b01c30b548fba3d3ae6ca8f42998b841d6d21f2a6ad20f83`  
-		Last Modified: Mon, 07 Dec 2026 23:12:15 GMT  
-		Size: 157.2 MB (157184894 bytes)  
+	-	`sha256:0991a53ffecdd5b6a115331113256046a3074c73d8f1196b8b53a2a74d301795`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 157.2 MB (157190548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bff6be00dfbeb52918463b9e2f6beea548f18208b82734ceef903d6d47df5bbd`  
-		Last Modified: Mon, 07 Dec 2026 23:12:12 GMT  
+	-	`sha256:dd92bcfcddf872c02fb256b46a1713cb162d7b322f65185fa1a5a474dcc9d92e`  
+		Last Modified: Mon, 14 Dec 2026 22:12:58 GMT  
 		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:lts-oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:1d4b7160d6ff50ba7b313693e24ffce968b484149db02ec56980de763debf5d6
+$ docker pull mysql@sha256:400e6eff05ee1eb391d6bc6c7d6d881fdf2a5e74ec3d449ec4a0b1f971c3a2d0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.8 MB (16816394 bytes)**  
+-	Total Size: **16.8 MB (16816416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c79750dbf5c6b26dd08da84502a0a55c7c9fbc46cd92d69466ab30a434c912f3`
+-	Image ID: `sha256:6deb623e7b4767d577d7756ae32333d43b996d773b13a541b0bbe0410ac163b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b47a73fce99801abd44816d6f5e978eba7d31ef6c63d59ab4720937e1f1788e6`  
-		Last Modified: Mon, 07 Dec 2026 23:12:10 GMT  
-		Size: 16.8 MB (16780899 bytes)  
+	-	`sha256:be0acc8c2cedb3a340450e77fc5f6ccbe039871a3e5958b59c21d1e42a725ce8`  
+		Last Modified: Mon, 14 Dec 2026 22:12:56 GMT  
+		Size: 16.8 MB (16780921 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:394c47f03e1d30c1882ee6fd856b2f9ee882674975b7d8fe7d48013884bcc7e7`  
-		Last Modified: Mon, 07 Dec 2026 23:12:09 GMT  
+	-	`sha256:d5206697951a146033849d8fb59de1379216855aa2a6341c6359d09993d81b43`  
+		Last Modified: Mon, 14 Dec 2026 22:12:55 GMT  
 		Size: 35.5 KB (35495 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:oracle`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10943,247 +10943,247 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:oracle` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:oracle` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:oracle` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `mysql:oraclelinux9`
 
 ```console
-$ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c0cdc312223e
+$ docker pull mysql@sha256:b2d806b60b499a55279a781a292f057263190c4a769e81cd18af013b31ebee92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11196,239 +11196,239 @@ $ docker pull mysql@sha256:93c94e990e630c23f5ad4858b2c0484db7679c931b5cde924783c
 ### `mysql:oraclelinux9` - linux; amd64
 
 ```console
-$ docker pull mysql@sha256:b5f2c1dd03f6fc3ff1d2dbcdcb2419e379453aec8e13cc36217244c4048b1a7b
+$ docker pull mysql@sha256:62cd5fc0d9728037d615af48d90d3e3c01534d83ca9187a319964cfc501273c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **292.0 MB (291950340 bytes)**  
+-	Total Size: **292.0 MB (291964370 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:44616d33da17c02e696125137d25fd4207b591394e668eb2437bada903ed7689`
+-	Image ID: `sha256:3d4d4fecb8b2d018de00da828d74276bf7b4e884c2b17b224594a63ddcc72ce0`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 ADD oraclelinux-9-slim-amd64-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:20 GMT
+# Mon, 14 Dec 2026 21:42:28 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:30 GMT
+# Mon, 14 Dec 2026 22:09:48 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:32 GMT
+# Mon, 14 Dec 2026 22:09:50 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:36 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:17 GMT
+# Mon, 14 Dec 2026 22:10:37 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:07 GMT
+# Mon, 14 Dec 2026 22:11:30 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:05 GMT
+# Mon, 14 Dec 2026 22:12:33 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:4a474cbbca80fa79ddefce1764b3aa5f49f1e6c350252e3391087ea4257b587a`  
-		Last Modified: Mon, 07 Dec 2026 22:32:31 GMT  
-		Size: 40.0 MB (39951927 bytes)  
+	-	`sha256:4eb041f1c0c8a84ff64a31e9eb70404de31b9a7f71b064cbf302751460a86cb0`  
+		Last Modified: Mon, 14 Dec 2026 21:42:39 GMT  
+		Size: 40.0 MB (39958269 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1142e2b9050eb141d0c12d71d1ea03b565e833c0f62796cbff58fa50148046a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 883.0 B  
+	-	`sha256:72cf744ccdf83e0b86c5a5e45fa6010f61e44405248f7fea3d38ff66e015026b`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 884.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd97a6431128ad56743fbbbf28956676f55f12ecbb5b787739f85a59319f64c3`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 783.6 KB (783561 bytes)  
+	-	`sha256:c8d3a5dda610babf76b3499d8c31c970690f4ac5e30b82185e7d659d54d3d56f`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 783.6 KB (783563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:432270b30eb0c75a18bb0468d22c16c6bfb4cb354830a612e06f26878a97403f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 6.2 MB (6183814 bytes)  
+	-	`sha256:843ef9a08ea9a8dcc2babaebc76cfe356519b285e928c0d8bc0772744c5e42ae`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 6.2 MB (6185244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:03a22a0d4f89fe69333f7e8b7a421161603716457f2b5b2b163074145a098c97`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 2.6 KB (2604 bytes)  
+	-	`sha256:ebbae063e14fcac36f93b503707e7e76ca32b0225df9f1bbb74c1153126f9619`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 2.6 KB (2608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43a61c73e5a2a7a977dafc46b09852de788f291ddb10857348d32a51b14a926b`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 340.0 B  
+	-	`sha256:64c739c2f1b9df4aac9ae483d395fb5734b3c7e717a0e53eda47ead6d2497c90`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 339.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3124cde4f98a22e128bb0a4a42391078a2227b328ab304b8b0f2708b7e5ac27d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:35 GMT  
-		Size: 63.8 MB (63778897 bytes)  
+	-	`sha256:c129fe475bec266fb99ebefc51b64c9ef0522291489cbffeb316f71d03c1e0a6`  
+		Last Modified: Mon, 14 Dec 2026 22:13:04 GMT  
+		Size: 63.8 MB (63782743 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d84abe39df284f9b6d1d7164fcb4addc9bcdd845a5b2aae55c7bb525a0954d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:33 GMT  
-		Size: 324.0 B  
+	-	`sha256:dda8c567e901afcfd3c4439ee64a8ec7f8beed8ed3c9b629f99372e31b907185`  
+		Last Modified: Mon, 14 Dec 2026 22:13:01 GMT  
+		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dc5547d34007c5d45b1e46b778f95c91190e387553ab983f6002d1dc13ecf2f`  
-		Last Modified: Mon, 07 Dec 2026 23:11:37 GMT  
-		Size: 181.2 MB (181242760 bytes)  
+	-	`sha256:3129defcdefa2b65a4eb138028f890dfaa847212d135d55f35a70a4391ef79c7`  
+		Last Modified: Mon, 14 Dec 2026 22:13:06 GMT  
+		Size: 181.2 MB (181245165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d357a4571b5437611d90745f5b02afa232295c92424aa1342c9600a628a42ba`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
+	-	`sha256:322b29035fe1472d1588e7dd5855c98f147773346945f6d076aa743167ad87f0`  
+		Last Modified: Mon, 14 Dec 2026 22:13:02 GMT  
 		Size: 5.2 KB (5230 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:67f031f463785030642e01cfd69637e56c73a86b85f6f4a37111aa09c1cabcee
+$ docker pull mysql@sha256:562e52131be78d5785d4b15e6ef1e2b5d4864b4dc1bafbfda3d35f8ef52efe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5357018 bytes)**  
+-	Total Size: **5.4 MB (5357040 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:22fb3d13c445a68528fd91dd3da109bb65d2e5a3813173c6895932e98f9ed9cc`
+-	Image ID: `sha256:07583b06dfa1320f8c7db708de73daf6425439d0248a26d903b59b73b6751997`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d6a627507acf121ecca207a69e490159a15ac7b4cc53f86deea5ee883a9a5e6d`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 5.3 MB (5320739 bytes)  
+	-	`sha256:39002ac4947a12cbfa6fcd3dc3cea50116b8fe048cb6a9c7ecfcfc5320b07878`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
+		Size: 5.3 MB (5320761 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467cb0c4fb609049ad654a7162cc92516d2319d7f30aec78e46b4279975981e8`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
+	-	`sha256:cacb4fcc96cd697e211b41efc2212fad46a3b395848eb94a23ab68a7b1511755`  
+		Last Modified: Mon, 14 Dec 2026 22:13:00 GMT  
 		Size: 36.3 KB (36279 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `mysql:oraclelinux9` - linux; arm64 variant v8
 
 ```console
-$ docker pull mysql@sha256:79427fd08319d64e2b8472638f9a041a63f26dc9048aa231fb737973ad6e8044
+$ docker pull mysql@sha256:dc8d0ffa21ad7eec9170be85a19fb064ea67a62a1b71bec98e366486b95e00cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **288.4 MB (288350037 bytes)**  
+-	Total Size: **288.4 MB (288361895 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf85acca84ffc6172dc1460a9aedf82d435b76776b53ed9690b51572c55e5454`
+-	Image ID: `sha256:f9121d1c53f74ce4d2fc264b9a514061043b41b16b1e40f245a6f79cab7d01c5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["mysqld"]`
 
 ```dockerfile
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 ADD oraclelinux-9-slim-arm64v8-rootfs.tar.xz / # buildkit
-# Mon, 07 Dec 2026 22:32:08 GMT
+# Mon, 14 Dec 2026 21:38:32 GMT
 CMD ["/bin/bash"]
-# Mon, 07 Dec 2026 23:08:23 GMT
+# Mon, 14 Dec 2026 22:09:38 GMT
 RUN set -eux; 	groupadd --system --gid 999 mysql; 	useradd --system --uid 999 --gid 999 --home-dir /var/lib/mysql --no-create-home mysql # buildkit
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 07 Dec 2026 23:08:25 GMT
+# Mon, 14 Dec 2026 22:09:39 GMT
 RUN set -eux; 	arch="$(uname -m)"; 	case "$arch" in 		aarch64) gosuArch='arm64' ;; 		x86_64) gosuArch='amd64' ;; 		*) echo >&2 "error: unsupported architecture: '$arch'"; exit 1 ;; 	esac; 	curl -fL -o /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch.asc"; 	curl -fL -o /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$gosuArch"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 07 Dec 2026 23:09:10 GMT
+# Mon, 14 Dec 2026 22:10:23 GMT
 RUN set -eux; 	microdnf install -y 		bzip2 		gzip 		openssl 		xz 		zstd 		findutils 	; 	microdnf clean all # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eux; 	key='BCA4 3417 C3B4 85DD 128E C6D4 B7B3 B788 A8D3 785C'; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /etc/pki/rpm-gpg/RPM-GPG-KEY-mysql; 	rm -rf "$GNUPGHOME" # buildkit
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_MAJOR=innovation
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 ENV MYSQL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:09:11 GMT
+# Mon, 14 Dec 2026 22:10:24 GMT
 RUN set -eu; 	{ 		echo '[mysqlinnovation-server-minimal]'; 		echo 'name=MySQL innovation Server Minimal'; 		echo 'enabled=1'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-innovation-community/docker/el/9/$basearch/'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-minimal.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eux; 	microdnf install -y "mysql-community-server-minimal-$MYSQL_VERSION"; 	microdnf clean all; 	grep -F 'socket=/var/lib/mysql/mysql.sock' /etc/my.cnf; 	sed -i 's!^socket=.*!socket=/var/run/mysqld/mysqld.sock!' /etc/my.cnf; 	grep -F 'socket=/var/run/mysqld/mysqld.sock' /etc/my.cnf; 	{ echo '[client]'; echo 'socket=/var/run/mysqld/mysqld.sock'; } >> /etc/my.cnf; 		! grep -F '!includedir' /etc/my.cnf; 	{ echo; echo '!includedir /etc/mysql/conf.d/'; } >> /etc/my.cnf; 	mkdir -p /etc/mysql/conf.d; 	mkdir -p /var/lib/mysql /var/run/mysqld; 	chown mysql:mysql /var/lib/mysql /var/run/mysqld; 	chmod 1777 /var/lib/mysql /var/run/mysqld; 		mkdir /docker-entrypoint-initdb.d; 		mysqld --version; 	mysql --version # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 RUN set -eu; 	{ 		echo '[mysql-tools-community]'; 		echo 'name=MySQL Tools Community'; 		echo 'baseurl=https://repo.mysql.com/yum/mysql-tools-innovation-community/el/9/$basearch/'; 		echo 'enabled=1'; 		echo 'gpgcheck=1'; 		echo 'gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-mysql'; 		echo 'module_hotfixes=true'; 	} | tee /etc/yum.repos.d/mysql-community-tools.repo # buildkit
-# Mon, 07 Dec 2026 23:10:03 GMT
+# Mon, 14 Dec 2026 22:11:13 GMT
 ENV MYSQL_SHELL_VERSION=26.10.0.1-1.el9
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 RUN set -eux; 	microdnf install -y "mysql-shell-$MYSQL_SHELL_VERSION"; 	microdnf clean all; 		mysqlsh --version # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 VOLUME [/var/lib/mysql]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 EXPOSE map[3306/tcp:{} 33060/tcp:{}]
-# Mon, 07 Dec 2026 23:11:02 GMT
+# Mon, 14 Dec 2026 22:12:11 GMT
 CMD ["mysqld"]
 ```
 
 -	Layers:
-	-	`sha256:62f85b6755ec6f13c7895593591da9fd105b2a1fa3b8bae8ca76285a6db9475d`  
-		Last Modified: Mon, 07 Dec 2026 22:32:19 GMT  
-		Size: 38.5 MB (38487528 bytes)  
+	-	`sha256:6ac34b1bff8e77aeed4f496c3ad378a102cb887afd504337ef2e502151e4eded`  
+		Last Modified: Mon, 14 Dec 2026 21:38:42 GMT  
+		Size: 38.5 MB (38493633 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:733883b86e28514f167f8dfbfe3b126fb7bea82284604bf558a3b21b394656cc`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 883.0 B  
+	-	`sha256:3cb20f51f2f172571331fd1ef91470063db1fdc6d9aa824716ac4a906070ea8c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 885.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a11c07f1eec27ae0fad01214079c5ff77e76cfcd6ee8935c5dd53ec98b103657`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 737.5 KB (737527 bytes)  
+	-	`sha256:a65606519f61562485bc40d9a11f1056712bf0be9cbd54364b745745f985fd74`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 737.5 KB (737528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cc5a637b5894310313afa3afed81b8a0e6a38e0bb5b97e763f02d267e1599f1`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.8 MB (5801196 bytes)  
+	-	`sha256:a41b7be17e17f67159a104c8a7774e75bca8146dc5706a76f5e4b3c27130807d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.8 MB (5800589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c2d1d806231118005abf9c917bdbd7226b51a438eae15e1b98be2d323aa953`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 2.6 KB (2608 bytes)  
+	-	`sha256:3814fe2e38db4f73f85f6dd2a06b5c90c94b0a1e9ded9f6cd941c02daf3d4afa`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 2.6 KB (2611 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:797fe4961bbc80e0804769163ea6407710b180c9014f60e82074126adb5665c2`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:19e4c118c250ab113b14a2543ac3c8c4c28b564d12cc65a7d2835fde84749c16`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5432dab6869aaba873dd90d561c8c4f49c4b8dbfa93c0c9fd7c5b7f5c34162b6`  
-		Last Modified: Mon, 07 Dec 2026 23:11:32 GMT  
-		Size: 63.8 MB (63804479 bytes)  
+	-	`sha256:aa6c6cde5e0e4380e7e4ffdf2c003c4b453c266373249d16632edcbdb01e992c`  
+		Last Modified: Mon, 14 Dec 2026 22:12:42 GMT  
+		Size: 63.8 MB (63806753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:707fe45112c41c2ce1b32210ee69c0a9e1b85a2ecb33874e91ac85020a73e719`  
-		Last Modified: Mon, 07 Dec 2026 23:11:30 GMT  
+	-	`sha256:8f44e3b6829a03023b3bea1d58fbf273ee231850e560ef8fdbb0f92dca99cdb2`  
+		Last Modified: Mon, 14 Dec 2026 22:12:39 GMT  
 		Size: 325.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a5651dcdc4e0c2a4c54fecb34aaeb5801c9da1d32b694509450bf913b243241`  
-		Last Modified: Mon, 07 Dec 2026 23:11:34 GMT  
-		Size: 179.5 MB (179509925 bytes)  
+	-	`sha256:e8c1b9ab505f8bb74db02294c67b9cb1245ed4c4e5b620a3bfce5a8ac6ef7f54`  
+		Last Modified: Mon, 14 Dec 2026 22:12:44 GMT  
+		Size: 179.5 MB (179514004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:670fa7c1cbd458140e1b5a91257dbcaa546516a298f374542872af8423106525`  
-		Last Modified: Mon, 07 Dec 2026 23:11:31 GMT  
-		Size: 5.2 KB (5226 bytes)  
+	-	`sha256:44a76a810cc9efc59ebf32373f14c58b255f6fb80707471fc84fcbcc522466dd`  
+		Last Modified: Mon, 14 Dec 2026 22:12:40 GMT  
+		Size: 5.2 KB (5227 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `mysql:oraclelinux9` - unknown; unknown
 
 ```console
-$ docker pull mysql@sha256:ad1e0a25af6e8d33b331bfa79267950c23b6b594eb1946813610b4aed51fbb2d
+$ docker pull mysql@sha256:807073dece6c66132f83d9a7bfc40de0b605c0762e4cc0c072e5cc0ddba324fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5355904 bytes)**  
+-	Total Size: **5.4 MB (5355926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a04842ec127b8d3716f5166906b0b7e30d98f830ac865ddc55eb8fa7f7a011c9`
+-	Image ID: `sha256:4c03c79cfc8e15edf9b5d5f1aab98caa850d7c168a082b938adfb5316ca7e389`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:363c5271eaa819427394168f33927458c94adefd045eb51ddc9c4cf34a6a9b1a`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
-		Size: 5.3 MB (5319248 bytes)  
+	-	`sha256:0885cf2bdad36f825e69d610a9a0d2b28af114116dabf5422718120c54d88f6d`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
+		Size: 5.3 MB (5319270 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3ab8ae332d5a46083981c73712729478460c6d3560e8ff3647aa6848d15409be`  
-		Last Modified: Mon, 07 Dec 2026 23:11:29 GMT  
+	-	`sha256:b101acf89501238c03ce913619ccf5ac89eca1033c828dc16ac0a404ae2dc642`  
+		Last Modified: Mon, 14 Dec 2026 22:12:38 GMT  
 		Size: 36.7 KB (36656 bytes)  
 		MIME: application/vnd.in-toto+json
