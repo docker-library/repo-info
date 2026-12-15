@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:9d2fec8e5833d13c19b08ab72b29bbef1dbddbf2f134a9d884fa41df17e65383`
-- Created: `2026-12-08T22:26:28.317995297Z`
-- Virtual Size: ~ 164.84 Mb  
+- Image ID: `sha256:e191f2fec35fc2f1bd38dbaa3dbb91b09e51d65f64875b783b4d289863c569aa`
+- Created: `2026-12-12T00:11:47.609202579Z`
+- Virtual Size: ~ 164.38 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -276,16 +276,16 @@ Apache-2.0
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.8.2-r0 description:
+libffi-3.8.3-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.8.2-r0 webpage:
+libffi-3.8.3-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.8.2-r0 installed size:
+libffi-3.8.3-r0 installed size:
 42 KiB
 
-libffi-3.8.2-r0 license:
+libffi-3.8.3-r0 license:
 MIT
 
 ```
