@@ -1,10 +1,10 @@
-# `rabbitmq:4.4.1-management`
+# `rabbitmq:4.4.2-management`
 
 ## Docker Metadata
 
-- Image ID: `sha256:e05f806229a6dfaa23cd0d40cb0358239836834d82322b9c371501bb5d26c651`
-- Created: `2026-12-09T21:50:43.560792972Z`
-- Virtual Size: ~ 291.24 Mb  
+- Image ID: `sha256:4873d46f65d4bfeb418bec9a6b4406aa67411b61616e512b9400d2ae501fa635`
+- Created: `2026-12-14T22:10:38.513530966Z`
+- Virtual Size: ~ 291.39 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -14,7 +14,7 @@
   - `ERLANG_INSTALL_PATH_PREFIX=/opt/erlang`
   - `OPENSSL_INSTALL_PATH_PREFIX=/opt/openssl`
   - `RABBITMQ_DATA_DIR=/var/lib/rabbitmq`
-  - `RABBITMQ_VERSION=4.4.1`
+  - `RABBITMQ_VERSION=4.4.2`
   - `RABBITMQ_PGP_KEY_ID=0x0A9AF2115F4687BD29803A206B73A36E6026DFCA`
   - `RABBITMQ_HOME=/opt/rabbitmq`
   - `HOME=/var/lib/rabbitmq`
