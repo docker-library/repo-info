@@ -1,7 +1,7 @@
 ## `node:lithium-alpine3.25`
 
 ```console
-$ docker pull node@sha256:6316205c61940e2821a5baabed2268a84599ab9e14b220781104dcadc62eae84
+$ docker pull node@sha256:df75aada7d777a1df91caffb68473c444bd6c9704280d878e6d66b4f638a58d3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,69 +14,69 @@ $ docker pull node@sha256:6316205c61940e2821a5baabed2268a84599ab9e14b220781104dc
 ### `node:lithium-alpine3.25` - linux; amd64
 
 ```console
-$ docker pull node@sha256:1901ffc4729c63a7d7da13cd16ed929906263dae22d7f6dad02bdbb0dd4ecad8
+$ docker pull node@sha256:25b52ad77df41b7b108d3d08aa9ec25a82293c9a150f16498ed35c5e8eed1f0b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **63.1 MB (63064948 bytes)**  
+-	Total Size: **63.1 MB (63068922 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f5e20e6cc3038457c32b5f5b1ec37e1d9ad4425e54a91f0470cbf19ac11d4492`
+-	Image ID: `sha256:ad9cb8e35d45e9534c8e93e0c77ff5e3739b38ee5dff7c24ca6b9dd994e61212`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Wed, 09 Dec 2026 17:24:14 GMT
+# Wed, 16 Dec 2026 02:46:28 GMT
 ENV NODE_VERSION=26.15.0
-# Wed, 09 Dec 2026 17:24:14 GMT
+# Wed, 16 Dec 2026 02:46:28 GMT
 RUN addgroup -g 1000 node     && adduser -u 1000 -G node -s /bin/sh -D node     && apk add --no-cache         libatomic         libstdc++     && apk add --no-cache --virtual .build-deps         gnupg         curl     && ARCH= OPENSSL_ARCH='linux*' && alpineArch="$(apk --print-arch)"       && case "${alpineArch##*-}" in         x86_64) ARCH='x64' OPENSSL_ARCH=linux-x86_64;;         aarch64) OPENSSL_ARCH=linux-aarch64;;         *) echo "unsupported architecture"; exit 1 ;;       esac     && export GNUPGHOME="$(mktemp -d)"     && set -ex     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do         { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||         { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done   && if [ "$ARCH" = "x64" ]; then     curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH-musl.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && ln -s /usr/local/bin/node /usr/local/bin/nodejs;   else     echo "Building from source"     && apk add --no-cache --virtual .build-deps-full         binutils-gold         g++         gcc         libgcc         linux-headers         make         python3         py-setuptools         rust         cargo     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xf "node-v$NODE_VERSION.tar.xz"     && cd "node-v$NODE_VERSION"     && ./configure     && make -j$(getconf _NPROCESSORS_ONLN) V=     && make install     && apk del .build-deps-full     && cd ..     && rm -Rf "node-v$NODE_VERSION"     && rm "node-v$NODE_VERSION.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt;   fi   && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;   && apk del .build-deps   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:24:14 GMT
+# Wed, 16 Dec 2026 02:46:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:24:14 GMT
+# Wed, 16 Dec 2026 02:46:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:24:14 GMT
+# Wed, 16 Dec 2026 02:46:28 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5236f919fb6214dcdd89639ba37862ce4b95fed4d50e131b27112f8c73c7bccf`  
-		Last Modified: Wed, 09 Dec 2026 17:24:28 GMT  
-		Size: 59.2 MB (59194421 bytes)  
+	-	`sha256:6cf61496aca8bd015c90496981d41aa63d5078947f6834cbe977a176b760e98d`  
+		Last Modified: Wed, 16 Dec 2026 02:46:43 GMT  
+		Size: 59.2 MB (59194663 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3daf5d9a0dd3590d11c671102dd2aa1312b149cf3a76652414cadd5c3b6da043`  
-		Last Modified: Wed, 09 Dec 2026 17:24:26 GMT  
-		Size: 443.0 B  
+	-	`sha256:b46edc8412b4c78b7f5e68497635645398219ec780d32861fda32d10162e9500`  
+		Last Modified: Wed, 16 Dec 2026 02:46:41 GMT  
+		Size: 442.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:010a51a98eb38a37c5fbc023f289855f952c31fe0787c1dfc7e89ef8dea30a00
+$ docker pull node@sha256:2459928a043b977dca799c7b1160944fc19f6f4ceaedf45dddf4a806adb04b5d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **319.9 KB (319917 bytes)**  
+-	Total Size: **336.1 KB (336143 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c2d7f38a10d7024cf92ee6838c84f94fcc2d99607b733d345612688ddf9a3b`
+-	Image ID: `sha256:45dec5feaa93d4aaa84d9d784747d82295e625d5eea034636e909b9bcc759b41`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9e0c724a1d0c0e6d2a7750cd7130ef903c5784c9b8ed52a25c61cb063b716b4d`  
-		Last Modified: Wed, 09 Dec 2026 17:24:26 GMT  
-		Size: 297.6 KB (297606 bytes)  
+	-	`sha256:7aa6a81820f9adc08e0c5530ddd894024306e6fd373e69d70bafae6632df4e48`  
+		Last Modified: Wed, 16 Dec 2026 02:46:41 GMT  
+		Size: 313.8 KB (313834 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69195493d916cbe4f78ef0b5910fc1fcb3ad55b9ddc32b0ee45d391e73a42bcb`  
-		Last Modified: Wed, 09 Dec 2026 17:24:26 GMT  
-		Size: 22.3 KB (22311 bytes)  
+	-	`sha256:9262f8ca420646f5ceb07044fed824d8279e535344beb47fcaaba27ce7880a01`  
+		Last Modified: Wed, 16 Dec 2026 02:46:41 GMT  
+		Size: 22.3 KB (22309 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lithium-alpine3.25` - linux; arm64 variant v8
