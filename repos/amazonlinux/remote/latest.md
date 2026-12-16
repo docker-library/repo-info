@@ -1,7 +1,7 @@
 ## `amazonlinux:latest`
 
 ```console
-$ docker pull amazonlinux@sha256:0b8460a39462f1efd41152593a6aa68e48b6a203fe45784196656c0792bba11f
+$ docker pull amazonlinux@sha256:af3c5c05d9552f4dd69d60082a80e6e90a4b0b74687505cb27c8ead9df1a5d6c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -63,19 +63,19 @@ $ docker pull amazonlinux@sha256:e5fb256a0af3fce15bafffbd71722f84645a2dbe52ee665
 ### `amazonlinux:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazonlinux@sha256:435395df1c908b36e0f58140a33b150f9b5faa8c62e3f27a9f8dc050466a885f
+$ docker pull amazonlinux@sha256:f80b1019054b951067ad468a974e94a333eccbe5ce0266db4810a25e7ae9955e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **53.5 MB (53487794 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69174f196840cdbc5f14441dce3227f04623f386762b1198241ff7fb7572ed28`
+-	Image ID: `sha256:0a984f214cd47a6b83517e74a1e11471e18eb9329c77c8c5f4ee183b4edee6e7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Fri, 11 Dec 2026 23:59:51 GMT
+# Wed, 16 Dec 2026 02:11:27 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 11 Dec 2026 23:59:51 GMT
+# Wed, 16 Dec 2026 02:11:27 GMT
 CMD ["/bin/bash"]
 ```
 
@@ -88,23 +88,23 @@ CMD ["/bin/bash"]
 ### `amazonlinux:latest` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:2f2628349ee7630cf34c54482683b3f5a9ec95f71937cbeee0e1b5b9815e8633
+$ docker pull amazonlinux@sha256:30b28a5cc49d7fdef4149b5165f1c6d7aecc676808e10fa3594ad24730f222b6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4684981 bytes)**  
+-	Total Size: **4.7 MB (4719943 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:29b2e80d49ae3451ce138496501b4edcaba925e0d9ce6a57a1ef2f12b746a8e8`
+-	Image ID: `sha256:8925963193b885c13d1fa2bc0d3a1902b46f00e530b1a809cefa69bfd0b91e85`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c19a6310230dd18f1bf508a237e7b2aa43d0432fc5796ba7579e432b51354cc3`  
-		Last Modified: Sat, 12 Dec 2026 00:00:15 GMT  
-		Size: 4.7 MB (4676091 bytes)  
+	-	`sha256:0278c00adb115477790d29175b6174fd158a7f3bfb4b9bb226824d2e6f0fb8de`  
+		Last Modified: Wed, 16 Dec 2026 02:11:42 GMT  
+		Size: 4.7 MB (4711053 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2afb06786268d98d3ee250e649f28549a4033cfe722640b1e95e8ea22440fd14`  
-		Last Modified: Sat, 12 Dec 2026 00:00:13 GMT  
+	-	`sha256:07c6665e120fa9483ddac55716d35c88b1ba34157c3e1fc728e77e9dea889cc9`  
+		Last Modified: Wed, 16 Dec 2026 02:11:42 GMT  
 		Size: 8.9 KB (8890 bytes)  
 		MIME: application/vnd.in-toto+json
