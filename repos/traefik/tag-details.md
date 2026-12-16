@@ -106,7 +106,7 @@
 ## `traefik:2`
 
 ```console
-$ docker pull traefik@sha256:0eb5b8256a2d4a732ae8c65137d048d1dbaae6198c6eab78021390aefa2f3484
+$ docker pull traefik@sha256:d3bd6250ee12ca670c14cf23ce590cfeb964516746a4578e045507c62b2999d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -203,72 +203,72 @@ $ docker pull traefik@sha256:a09e37e9ab2e2cbf593ef1f4e1f70b49c76850d0b2ad6ad0f84
 ### `traefik:2` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:418231444592952d52096aba744699280561289b9af1e1390a642ed4ee794578
+$ docker pull traefik@sha256:51283cd01a1cc9a4b98cb46593a09fd1c2792d3583944855d02a8744e755a131
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50153458 bytes)**  
+-	Total Size: **50.2 MB (50154675 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca4a84831556ffccc38b824175f3f0bd365b7d52a15f0b4584bda39f1f7e417b`
+-	Image ID: `sha256:94b88d3471bb147927fb02e504940b758ca189c3c6b63170ab88f2a1c203ef07`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e4da93bbbc78b34001d7ec3f93097193076de4693066d3a4fd413542bad719c`  
-		Last Modified: Thu, 10 Dec 2026 19:44:53 GMT  
-		Size: 46.2 MB (46161133 bytes)  
+	-	`sha256:df5f5a97cc43f8c1cf7424a63e10921fbb5eb7e388f39aadee76cdca30c5ecf9`  
+		Last Modified: Wed, 16 Dec 2026 02:38:01 GMT  
+		Size: 46.2 MB (46161144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 369.0 B  
+	-	`sha256:f2fd583cd384754ce82f8315c66a40633a02d3d5ddb4035edc64751f24a02b9f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
+		Size: 367.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:24f7293aa7b1f4518394e61be300a54164407b46e293bbbfda642e189104d17a
+$ docker pull traefik@sha256:9d55399558f1bd9f96ead3de0ed7d41a7ca145e6e5c52ecfda83157062c14216
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.5 KB (12512 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3defab35fb3dcc6a053249827c4e26f3beac375cd899c9385d26f5e8495ea0d4`
+-	Image ID: `sha256:945344d5d04460c7c44f91d4b5113c801b4f54174309c82f29463f4f8f14104f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bab5bdbfee057db8f6e2caf9aad30fe2a448165aa36a827abd0c81057ced0f2e`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:495860e3e19cda9af22f709a00ab824366d1626a99ecbcd0d425e725d040b30f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
 		Size: 12.5 KB (12512 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -351,76 +351,76 @@ $ docker pull traefik@sha256:e68982403d7e153005395963b0051be4f7478f65d2575b9500c
 ### `traefik:2` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:f3fcc448446616e827704d9ecf045be8c81392ed33cc6c568fa15bece9a98fcd
+$ docker pull traefik@sha256:fbfd1e5671c721925beb8f3c07ada742f3230dc7b1c274c13e01a0cbfcef7959
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.9 MB (47863489 bytes)**  
+-	Total Size: **47.9 MB (47864841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54dd6a675d0dede95ba0d5a7c6e599dd3aca4debd41a8b58d62b7bbcfe4d5acf`
+-	Image ID: `sha256:0e556b0c31ce56f5289c1e9a4b7ba32deac3588a981c0efe3cdde2dc9ed26522`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1053a364a677b95a7ab88161aad5dbb6ac073f00b719eca85a19e6da61c85f62`  
-		Last Modified: Thu, 10 Dec 2026 19:44:37 GMT  
-		Size: 43.6 MB (43609825 bytes)  
+	-	`sha256:e3fa3b4f190a666a315fe2ded898f390bb750fd69d01ec968c644e1963a6c399`  
+		Last Modified: Wed, 16 Dec 2026 03:58:20 GMT  
+		Size: 43.6 MB (43609835 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:193fd8058874210a0d1b588af3c965d7cc0c4e4b4f6ecf7d5e14b1fedc6416d2`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 368.0 B  
+	-	`sha256:42359f31d328270c4e37df9d190c2bb854134dbb01b96c59fd036f979333f499`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:d6d6cb589d93d2dc2b7e661de9b1873b6e0f5fdd180644aea371828a1dbceb2b
+$ docker pull traefik@sha256:5c5e6df7ae5d7e2770e8c38444f4e4e552d1db63ccee1bb3c323d3fa0621483d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **857.1 KB (857108 bytes)**  
+-	Total Size: **1.3 MB (1274255 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9642d86913990cb05cc90713b5a0b7f23db02ba541197656b14c3206926cde5b`
+-	Image ID: `sha256:c3a95b93419a6558e01089d83e6f24132917508535e263aa0682df5888b3b504`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e27c16b53b8006e1bc3f31f8a5e70df910f49a085f8ec70b66064e64851ef9a7`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 844.4 KB (844434 bytes)  
+	-	`sha256:c29d573ed3d7c2b1a3217d84b24a2a37165be5ea1f52f10f2886e1157961990a`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 1.3 MB (1261581 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:da74cde6eb2ceb811c026b825ef574fba7936aa8ef8b156cc5d17e39fc89f88f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:35 GMT  
+	-	`sha256:d1e53b22c618bbb38d745e236da16abf1a8800d3882ea114bfa729de7ffa50fe`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
 		Size: 12.7 KB (12674 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -837,7 +837,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:2.11`
 
 ```console
-$ docker pull traefik@sha256:c0b0f32049f0890d667690bbc134aaa18aacad95974f6f63c296aea80898e41d
+$ docker pull traefik@sha256:d3bd6250ee12ca670c14cf23ce590cfeb964516746a4578e045507c62b2999d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -858,148 +858,148 @@ $ docker pull traefik@sha256:c0b0f32049f0890d667690bbc134aaa18aacad95974f6f63c29
 ### `traefik:2.11` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:1001bec39ba9d2a2cce06c12991ed3b05be63d065aa5f9d7af9ade3ba1680a01
+$ docker pull traefik@sha256:7ec61777b941e7027b3beba16a0fb8b0333246b73a0f7c5e96a1a45cc441950a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **54.5 MB (54543184 bytes)**  
+-	Total Size: **54.5 MB (54546914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed34d4b5c141224498bc9337478c6f747dc2290e8d48b259ef63d6722a6ba0ba`
+-	Image ID: `sha256:6829a6a58b59049a065dfce7baec3e1ad55fbc50d9bdcf77adc0121a85c25239`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 02:24:42 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46931e667cf80c34f41dce4c7efa97612287dd629a53a16a99bd2283ab9032a4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 412.0 KB (412031 bytes)  
+	-	`sha256:ab66c838e42f24119372a2ccd4ca64ec2ff3f3441ae33c6427ca9adb254a8859`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 412.0 KB (412036 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cdc1015bce6fea5d18504bb40781d4cd6be2e23dcfb09433b5ecda198ee4d504`  
-		Last Modified: Thu, 10 Dec 2026 19:44:54 GMT  
-		Size: 50.3 MB (50260699 bytes)  
+	-	`sha256:d4dcab7f7a0b8c793d359b7be6b00be0e987054884057ef914d9cee932bb536f`  
+		Last Modified: Wed, 16 Dec 2026 02:25:11 GMT  
+		Size: 50.3 MB (50260693 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38a7c9ad76466070ee809a627c83dca94548003fddce10f36682d17c644ddc9f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 370.0 B  
+	-	`sha256:9b346aa3258cf25807a5a9fda9b5bccddd544d07524cce7c073abf2f847002e2`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 368.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:2.11` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:cf6bee0e90195d68bcf0830532fa2779d8a0bca81c49f47d3a039d11f734f19b
+$ docker pull traefik@sha256:a09e37e9ab2e2cbf593ef1f4e1f70b49c76850d0b2ad6ad0f848ed68ececf282
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **858.4 KB (858448 bytes)**  
+-	Total Size: **1.3 MB (1276653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:831c50c3cb598d5d92811a8087014b8d2187e4173e2b6b9b1f4b1c71a3290b08`
+-	Image ID: `sha256:8e64801de53dab4ad441161bc6d61366d0efed9d2b158319d29115da23242ee5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9df5de36f7365c8c463945b1d678630e0738b0ed4030cab49b74f3e02a39bdc1`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 845.8 KB (845838 bytes)  
+	-	`sha256:86af76ab0d300627c79475d42963994bb43c21707808833dabb4f75db1a78658`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 1.3 MB (1264043 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21487ca5d3954d639b04131a0dc96b27839f00a670ba56b858414bd21b68207a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:b91d71dda8eb6f0ea1082b269e70d26381865f8b24af11f5fe8bf81b11131014`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
 		Size: 12.6 KB (12610 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `traefik:2.11` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:418231444592952d52096aba744699280561289b9af1e1390a642ed4ee794578
+$ docker pull traefik@sha256:51283cd01a1cc9a4b98cb46593a09fd1c2792d3583944855d02a8744e755a131
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50153458 bytes)**  
+-	Total Size: **50.2 MB (50154675 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca4a84831556ffccc38b824175f3f0bd365b7d52a15f0b4584bda39f1f7e417b`
+-	Image ID: `sha256:94b88d3471bb147927fb02e504940b758ca189c3c6b63170ab88f2a1c203ef07`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e4da93bbbc78b34001d7ec3f93097193076de4693066d3a4fd413542bad719c`  
-		Last Modified: Thu, 10 Dec 2026 19:44:53 GMT  
-		Size: 46.2 MB (46161133 bytes)  
+	-	`sha256:df5f5a97cc43f8c1cf7424a63e10921fbb5eb7e388f39aadee76cdca30c5ecf9`  
+		Last Modified: Wed, 16 Dec 2026 02:38:01 GMT  
+		Size: 46.2 MB (46161144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 369.0 B  
+	-	`sha256:f2fd583cd384754ce82f8315c66a40633a02d3d5ddb4035edc64751f24a02b9f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
+		Size: 367.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:2.11` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:24f7293aa7b1f4518394e61be300a54164407b46e293bbbfda642e189104d17a
+$ docker pull traefik@sha256:9d55399558f1bd9f96ead3de0ed7d41a7ca145e6e5c52ecfda83157062c14216
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.5 KB (12512 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3defab35fb3dcc6a053249827c4e26f3beac375cd899c9385d26f5e8495ea0d4`
+-	Image ID: `sha256:945344d5d04460c7c44f91d4b5113c801b4f54174309c82f29463f4f8f14104f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bab5bdbfee057db8f6e2caf9aad30fe2a448165aa36a827abd0c81057ced0f2e`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:495860e3e19cda9af22f709a00ab824366d1626a99ecbcd0d425e725d040b30f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
 		Size: 12.5 KB (12512 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1082,76 +1082,76 @@ $ docker pull traefik@sha256:e68982403d7e153005395963b0051be4f7478f65d2575b9500c
 ### `traefik:2.11` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:f3fcc448446616e827704d9ecf045be8c81392ed33cc6c568fa15bece9a98fcd
+$ docker pull traefik@sha256:fbfd1e5671c721925beb8f3c07ada742f3230dc7b1c274c13e01a0cbfcef7959
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.9 MB (47863489 bytes)**  
+-	Total Size: **47.9 MB (47864841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54dd6a675d0dede95ba0d5a7c6e599dd3aca4debd41a8b58d62b7bbcfe4d5acf`
+-	Image ID: `sha256:0e556b0c31ce56f5289c1e9a4b7ba32deac3588a981c0efe3cdde2dc9ed26522`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1053a364a677b95a7ab88161aad5dbb6ac073f00b719eca85a19e6da61c85f62`  
-		Last Modified: Thu, 10 Dec 2026 19:44:37 GMT  
-		Size: 43.6 MB (43609825 bytes)  
+	-	`sha256:e3fa3b4f190a666a315fe2ded898f390bb750fd69d01ec968c644e1963a6c399`  
+		Last Modified: Wed, 16 Dec 2026 03:58:20 GMT  
+		Size: 43.6 MB (43609835 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:193fd8058874210a0d1b588af3c965d7cc0c4e4b4f6ecf7d5e14b1fedc6416d2`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 368.0 B  
+	-	`sha256:42359f31d328270c4e37df9d190c2bb854134dbb01b96c59fd036f979333f499`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:2.11` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:d6d6cb589d93d2dc2b7e661de9b1873b6e0f5fdd180644aea371828a1dbceb2b
+$ docker pull traefik@sha256:5c5e6df7ae5d7e2770e8c38444f4e4e552d1db63ccee1bb3c323d3fa0621483d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **857.1 KB (857108 bytes)**  
+-	Total Size: **1.3 MB (1274255 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9642d86913990cb05cc90713b5a0b7f23db02ba541197656b14c3206926cde5b`
+-	Image ID: `sha256:c3a95b93419a6558e01089d83e6f24132917508535e263aa0682df5888b3b504`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e27c16b53b8006e1bc3f31f8a5e70df910f49a085f8ec70b66064e64851ef9a7`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 844.4 KB (844434 bytes)  
+	-	`sha256:c29d573ed3d7c2b1a3217d84b24a2a37165be5ea1f52f10f2886e1157961990a`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 1.3 MB (1261581 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:da74cde6eb2ceb811c026b825ef574fba7936aa8ef8b156cc5d17e39fc89f88f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:35 GMT  
+	-	`sha256:d1e53b22c618bbb38d745e236da16abf1a8800d3882ea114bfa729de7ffa50fe`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
 		Size: 12.7 KB (12674 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1568,7 +1568,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:2.11.66`
 
 ```console
-$ docker pull traefik@sha256:0eb5b8256a2d4a732ae8c65137d048d1dbaae6198c6eab78021390aefa2f3484
+$ docker pull traefik@sha256:d3bd6250ee12ca670c14cf23ce590cfeb964516746a4578e045507c62b2999d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1665,72 +1665,72 @@ $ docker pull traefik@sha256:a09e37e9ab2e2cbf593ef1f4e1f70b49c76850d0b2ad6ad0f84
 ### `traefik:2.11.66` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:418231444592952d52096aba744699280561289b9af1e1390a642ed4ee794578
+$ docker pull traefik@sha256:51283cd01a1cc9a4b98cb46593a09fd1c2792d3583944855d02a8744e755a131
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50153458 bytes)**  
+-	Total Size: **50.2 MB (50154675 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca4a84831556ffccc38b824175f3f0bd365b7d52a15f0b4584bda39f1f7e417b`
+-	Image ID: `sha256:94b88d3471bb147927fb02e504940b758ca189c3c6b63170ab88f2a1c203ef07`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e4da93bbbc78b34001d7ec3f93097193076de4693066d3a4fd413542bad719c`  
-		Last Modified: Thu, 10 Dec 2026 19:44:53 GMT  
-		Size: 46.2 MB (46161133 bytes)  
+	-	`sha256:df5f5a97cc43f8c1cf7424a63e10921fbb5eb7e388f39aadee76cdca30c5ecf9`  
+		Last Modified: Wed, 16 Dec 2026 02:38:01 GMT  
+		Size: 46.2 MB (46161144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 369.0 B  
+	-	`sha256:f2fd583cd384754ce82f8315c66a40633a02d3d5ddb4035edc64751f24a02b9f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
+		Size: 367.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:2.11.66` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:24f7293aa7b1f4518394e61be300a54164407b46e293bbbfda642e189104d17a
+$ docker pull traefik@sha256:9d55399558f1bd9f96ead3de0ed7d41a7ca145e6e5c52ecfda83157062c14216
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.5 KB (12512 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3defab35fb3dcc6a053249827c4e26f3beac375cd899c9385d26f5e8495ea0d4`
+-	Image ID: `sha256:945344d5d04460c7c44f91d4b5113c801b4f54174309c82f29463f4f8f14104f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bab5bdbfee057db8f6e2caf9aad30fe2a448165aa36a827abd0c81057ced0f2e`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:495860e3e19cda9af22f709a00ab824366d1626a99ecbcd0d425e725d040b30f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
 		Size: 12.5 KB (12512 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1813,76 +1813,76 @@ $ docker pull traefik@sha256:e68982403d7e153005395963b0051be4f7478f65d2575b9500c
 ### `traefik:2.11.66` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:f3fcc448446616e827704d9ecf045be8c81392ed33cc6c568fa15bece9a98fcd
+$ docker pull traefik@sha256:fbfd1e5671c721925beb8f3c07ada742f3230dc7b1c274c13e01a0cbfcef7959
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.9 MB (47863489 bytes)**  
+-	Total Size: **47.9 MB (47864841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54dd6a675d0dede95ba0d5a7c6e599dd3aca4debd41a8b58d62b7bbcfe4d5acf`
+-	Image ID: `sha256:0e556b0c31ce56f5289c1e9a4b7ba32deac3588a981c0efe3cdde2dc9ed26522`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1053a364a677b95a7ab88161aad5dbb6ac073f00b719eca85a19e6da61c85f62`  
-		Last Modified: Thu, 10 Dec 2026 19:44:37 GMT  
-		Size: 43.6 MB (43609825 bytes)  
+	-	`sha256:e3fa3b4f190a666a315fe2ded898f390bb750fd69d01ec968c644e1963a6c399`  
+		Last Modified: Wed, 16 Dec 2026 03:58:20 GMT  
+		Size: 43.6 MB (43609835 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:193fd8058874210a0d1b588af3c965d7cc0c4e4b4f6ecf7d5e14b1fedc6416d2`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 368.0 B  
+	-	`sha256:42359f31d328270c4e37df9d190c2bb854134dbb01b96c59fd036f979333f499`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:2.11.66` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:d6d6cb589d93d2dc2b7e661de9b1873b6e0f5fdd180644aea371828a1dbceb2b
+$ docker pull traefik@sha256:5c5e6df7ae5d7e2770e8c38444f4e4e552d1db63ccee1bb3c323d3fa0621483d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **857.1 KB (857108 bytes)**  
+-	Total Size: **1.3 MB (1274255 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9642d86913990cb05cc90713b5a0b7f23db02ba541197656b14c3206926cde5b`
+-	Image ID: `sha256:c3a95b93419a6558e01089d83e6f24132917508535e263aa0682df5888b3b504`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e27c16b53b8006e1bc3f31f8a5e70df910f49a085f8ec70b66064e64851ef9a7`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 844.4 KB (844434 bytes)  
+	-	`sha256:c29d573ed3d7c2b1a3217d84b24a2a37165be5ea1f52f10f2886e1157961990a`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 1.3 MB (1261581 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:da74cde6eb2ceb811c026b825ef574fba7936aa8ef8b156cc5d17e39fc89f88f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:35 GMT  
+	-	`sha256:d1e53b22c618bbb38d745e236da16abf1a8800d3882ea114bfa729de7ffa50fe`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
 		Size: 12.7 KB (12674 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2299,7 +2299,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:3`
 
 ```console
-$ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2f031d20410e9a
+$ docker pull traefik@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2320,148 +2320,148 @@ $ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2
 ### `traefik:3` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:46854f008e3e93eddbaaa5c8becee4e69cae62a019455f155a4c995e8263c429
+$ docker pull traefik@sha256:dc8d40892232d26d94ef3548e9d72df94ef693bbd06503e02dd0bdc422672074
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.6 MB (64618094 bytes)**  
+-	Total Size: **64.6 MB (64621829 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3fb5b34b9ac920f74e1c3ea798a84077fe459721d037f020f7068c4e2ff9f231`
+-	Image ID: `sha256:9f6c66fbd3466464626ff2f584026e83e034af24e77ba2fe3ba328eb6a07a2a5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 02:24:12 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46931e667cf80c34f41dce4c7efa97612287dd629a53a16a99bd2283ab9032a4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 412.0 KB (412031 bytes)  
+	-	`sha256:758e152e524dd4fb3629237824063d752a38387e412e6ed657b0dfe5cb0fb811`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 412.0 KB (412033 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:80698b3228f658c7da190f92027c86b411a4e8089c7da8a433af309e4f916084`  
-		Last Modified: Thu, 10 Dec 2026 19:44:21 GMT  
-		Size: 60.3 MB (60335611 bytes)  
+	-	`sha256:5bd6c48d5242873da833f377f69e2cbd9726f9e796657be9ab332404a8102b99`  
+		Last Modified: Wed, 16 Dec 2026 02:24:50 GMT  
+		Size: 60.3 MB (60335610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd3768fafb0cf9f2886bf6d33d4c9cdbc95aa462772a39fa44d304da61fa2425`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 368.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `traefik:3` - unknown; unknown
-
-```console
-$ docker pull traefik@sha256:298f98d045f8fcf50c9f253356195463c0e9dbf71847d9c049e03747e99cbf95
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **850.2 KB (850187 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:291ee396754689a29f903a7c59eb066843c53f62c4ba7c530d7aabea768d068d`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:2dfdaaf3900c29f28ba9f933df234c7faaa58e53a84120836eb50a2e7944efc6`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 837.3 KB (837310 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:9593936fee40f1164738ca95d838c9f64149ac1de5564a3bd179967265fbb478`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 12.9 KB (12877 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `traefik:3` - linux; arm variant v6
-
-```console
-$ docker pull traefik@sha256:4ad655c993749d6525520076bfe6948f75de1a7be1d7f788d9b932e03c48c71b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59563076 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1917b2d7e3e1bfa591937251831d79b17d963c83a612dc7465b4a9fcd8704e4`
--	Entrypoint: `["\/entrypoint.sh"]`
--	Default Command: `["traefik"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
-CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
-RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:02 GMT
-ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
-```
-
--	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8521df8287cf60a7f812bebb18e8992527ffaf433c2264f4729175f2dc8915b3`  
-		Last Modified: Thu, 10 Dec 2026 19:44:14 GMT  
-		Size: 55.6 MB (55570751 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73339281451149373abc7da3e722ccfb68a852eaef605140166adc790d9f1863`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:5d4decf373c166fc8b1805faf660eea44771aecd7c3e7fc9dd6a02e525cf5fb3`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:5cb28b822a25bdbf3989a8bd16c55829a40d868b9a4157b450595780163b1ecb
+$ docker pull traefik@sha256:3b19a25c1cecd974d068295b00211ec3d035b868ba884752a8a9d6dcecf8f47a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.8 KB (12787 bytes)**  
+-	Total Size: **1.3 MB (1257351 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed99cd8cc83232ca26afa447a77589b70b963a546e958fac0719f3bb090d84c8`
+-	Image ID: `sha256:de046eb6183fb898f7f5cad38cd49d84d8a6cdd41dd1b48b43b4d49fc1a86b18`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1e532932e12d74c7b3706dcf7cd952c5cf82affa3da377fb1f10c2c2faeff7a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:3b0e1d5f521ca03c7db3130a432a91f1c0c02fd5a0f1ffec3c27012543558d4c`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 1.2 MB (1244475 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:45b03e7e874af22ee856727bfd4940699fd07318102994a7e0ccc9c8a72dcf68`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 12.9 KB (12876 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `traefik:3` - linux; arm variant v6
+
+```console
+$ docker pull traefik@sha256:62fa7cd7f7b59e3c1b797bd5c9b84e9a1261e8f1fc21b7c90a4aa4e91861cdee
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **59.6 MB (59564292 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6285b0b7d56d5ecc17b13749bd5cb19d5892ab10219253f84e1a959c93aa6ac0`
+-	Entrypoint: `["\/entrypoint.sh"]`
+-	Default Command: `["traefik"]`
+
+```dockerfile
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
+CMD ["/bin/sh"]
+# Wed, 16 Dec 2026 02:36:48 GMT
+RUN apk --no-cache add ca-certificates tzdata # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+COPY entrypoint.sh / # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 16 Dec 2026 02:36:53 GMT
+ENTRYPOINT ["/entrypoint.sh"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+CMD ["traefik"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
+```
+
+-	Layers:
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:80db05d8e2a486b6027ae3d1c4d7ce5b3b02d5790a3c6bf55da0746013d1dddd`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 413.7 KB (413729 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3b946e1363024e8a6e1e9dc9434195fd4af371ac6ba264279fea7feaf17f0f38`  
+		Last Modified: Wed, 16 Dec 2026 02:37:05 GMT  
+		Size: 55.6 MB (55570759 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b0ec60ffc8690e69fe7e5f841720d7f39779d35c86cf6701f9066a3f2d07219d`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 369.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `traefik:3` - unknown; unknown
+
+```console
+$ docker pull traefik@sha256:76afe3e3a75a57bdaf3b2c5e94dd50834b63024ad117bb57e473100714bcf87b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **12.8 KB (12787 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ad0aede9f971d8ccd9128726ca6fd86179e4f408f2b2dae5aea153fe58d65855`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5485bf48b0ac6fe543180460696a54b425b72848e64b5dddfb70c87360198c65`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 12.8 KB (12787 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2544,76 +2544,76 @@ $ docker pull traefik@sha256:c1a9415378c619b7cbee9af7d17f9261d31a733c97299694ddc
 ### `traefik:3` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:94864063b80df3ce09472d8dc7d74608c95f840bacc6fff4cf741e2a41a38581
+$ docker pull traefik@sha256:2b00663d30da3b915298f7046782db85d9f878ca57163ba0cc1132801cd1e1ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.0 MB (56955220 bytes)**  
+-	Total Size: **57.0 MB (56956546 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:de925af12e0e52ea9576d2f16aef3c4c5fa6ed60ac7dfd448757d1eb53ca08b2`
+-	Image ID: `sha256:e5a71e3039c2d7a023a49b8f3f44759793a6a446b9e7c248b0c7768471ae8e45`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:55:08 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69de29281448e7c53df75e189e5e957dd1640965f2884e69cde08c58a5756592`  
-		Last Modified: Thu, 10 Dec 2026 19:43:41 GMT  
-		Size: 52.7 MB (52701554 bytes)  
+	-	`sha256:0d18ac7e9515ba5d251b16eb7ecd04740b872ac115c0a71304a63eb279452305`  
+		Last Modified: Wed, 16 Dec 2026 03:56:01 GMT  
+		Size: 52.7 MB (52701540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20da2faca5459c43b6099e0ecea5116752b71356ea936f099ee314155b5a01ea`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 370.0 B  
+	-	`sha256:f1c648e72d7e3dea862b7c11b0fa321b840cf4bff87aa8bdf6c6fac7e6d10496`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:c0ab9950d67ee68d2b46448340b28ab8dab4506758019509d34b4b39eaae8879
+$ docker pull traefik@sha256:6cd3892955e52a5f5cc90382a9ef09723fd30a7881f60786982abf62a3630dac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **849.7 KB (849664 bytes)**  
+-	Total Size: **1.3 MB (1257648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b041b84217a7bc86d40328b360e07992da78732dddc0ce57509c99c0c7ff5fe9`
+-	Image ID: `sha256:dcfdd20feafe33d4a4af7e4f0582e67cf0c8ce34673d4dd7ba9e2a13ebe3d4e1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a70069f29ad7e03771106d2720094a524ef155b202193d5190481fe9ac0865f6`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 836.7 KB (836717 bytes)  
+	-	`sha256:75415c5dd5e7f350237950fbc6b753046f935c952512b548a451adaf1e06cd6e`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 1.2 MB (1244701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f53f41e91b4594f322a1ec58d4f53437183b8703367f92b2c66a43db68e466c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
+	-	`sha256:2080f558c70c46d9011cde7d4baea7e59e199408b899c118e5ebe055679a9eaa`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
 		Size: 12.9 KB (12947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3030,7 +3030,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:3.7`
 
 ```console
-$ docker pull traefik@sha256:af77f1599cd4f5fedc32d459ced77117a4362997739700e68ce3aac25f73d267
+$ docker pull traefik@sha256:12da7194e45b607214a94bb8101b6e382a9ad9ff3366a6c5c25378480f273dad
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3051,148 +3051,148 @@ $ docker pull traefik@sha256:af77f1599cd4f5fedc32d459ced77117a4362997739700e68ce
 ### `traefik:3.7` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:0d3c135ae1cf51db3be9b6245972f08fd49811886c44f35e393cf2b25937a6a6
+$ docker pull traefik@sha256:190e2440742da71d34e907b15aa1704a9865694b3d92ee72dfd95757d40d796c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **55.5 MB (55513784 bytes)**  
+-	Total Size: **55.5 MB (55517509 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cde6a4f2858958e7a28016288c34df4a21351725f0d51f4ebeaf7165bcb3ed4b`
+-	Image ID: `sha256:4071f07d75edaae10f1905b8ee971c339f1b85f68e37d5330681091ff71b7bd7`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:44:50 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc5150e3eb4137fd6199f65ebf707f296f2002a38c99676b19af69dbc5d8ee6b`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
-		Size: 412.0 KB (412040 bytes)  
+	-	`sha256:52bb1937fd40d4ae16a80ae96127d3f093ab01ca0b456496e0eca8d3aac02018`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
+		Size: 412.0 KB (412032 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa51cf3350980a796f023007d8ab695311964960a0d5bd750a9560f6b246ce16`  
-		Last Modified: Thu, 10 Dec 2026 19:45:16 GMT  
+	-	`sha256:2e4f8dda58b6290156b19e90923440be67534c18f438bb6f0d5879e7739c5ffb`  
+		Last Modified: Wed, 16 Dec 2026 02:24:40 GMT  
 		Size: 51.2 MB (51231291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:4119d01be6605f00650d8837d94d0c7ddaf0dada5fa06c3bce6f84ee11c7df78`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.7` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:ce6fc229ba3ad611dee4c019a63153114a3d215a451cbde011131286dad1d0f6
+$ docker pull traefik@sha256:c609366907b8615131ec576ea5ffea9c4d5e001e799a32ba877554d5cf20b680
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **847.6 KB (847628 bytes)**  
+-	Total Size: **1.3 MB (1254506 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6df6cf2a3877186ef6c8c4314be02dbb1fe331f7cbf386e932b1dd04508be4dc`
+-	Image ID: `sha256:7ea904cd759bfae4325ead0d75d2fef82fcb06801f2f4afc5306fc9cbe32d94b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9f1d67e540b2278c8f840cb486ecc3b1e309650f35a7efeadf1cc51bad22f9f5`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
-		Size: 835.6 KB (835621 bytes)  
+	-	`sha256:57e45e3fc7751a20264a2a24ed053e5d65c808623bcc506e5da4ed76e59e11b9`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
+		Size: 1.2 MB (1242499 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21979d03defc89457bf732012a6d2f13e407d8041423846818b25d12beb4ae0d`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
+	-	`sha256:b29495ff657538470d4e47f93fd08064c97a1f19b6155d3b90226f4516c30f91`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
 		Size: 12.0 KB (12007 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `traefik:3.7` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:1bb4bcb07060a0b55cb42a3fc52820a155a0f86a560f9a6ebe12d720f074686c
+$ docker pull traefik@sha256:a6218fd67b5fd61ae6492570fa6ffc8050d09b957d1e2639d54715bf15cfe632
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.9 MB (50915756 bytes)**  
+-	Total Size: **50.9 MB (50916967 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:05ae13e4af493fecf40c7e9b17a3916ed33973d7699926a10f9dd5df61a7f596`
+-	Image ID: `sha256:3a7cdb409d9f2110b505cac32fdc0cf40aa59231a9426d42c80b852ab46df3c9`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea0844fcf95e7f04942ecda123365daf041a0791ec8dbc85bd0a82a6aae602d4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:33 GMT  
-		Size: 46.9 MB (46923431 bytes)  
+	-	`sha256:3d22f1d754e49f60b6a3d12f3f6d806fe93bda9145f4872eb338b838e5179736`  
+		Last Modified: Wed, 16 Dec 2026 02:37:28 GMT  
+		Size: 46.9 MB (46923434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c2bb305af520f069a0bea96424863a8ad17538ec3990f37fca9864df7d53609`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:cd3c54352dd6f5111dfd28bb74c3ce3fb4f5c0a21c675c19d4de7c1293b0cfa5`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.7` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:73149c046fe4cb3431297d7f21a4a98848c4b5f3eb98973652e7ea3c64e0b14d
+$ docker pull traefik@sha256:75f32fad602c31a0800de386ab9170ec9254f125fc07d50b3a4d5d00a89fd94e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **11.9 KB (11893 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf0a9bca764aed226b78136c7e32f3185e14b38277bfc45ecc3e1d257646c7c7`
+-	Image ID: `sha256:04c98b930aabf8d83928a355bc62b975781aab4c24d7366bb46fd93c0afdd3d9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fe1c373f49a0ab38aa9db30501b6bd27af6e986e471ad6830ce4a0016f81a234`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:beaede6ed0c15e96cc28b3170295867638e35f807f0fd2f2a60d6fe229c06401`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 11.9 KB (11893 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3275,76 +3275,76 @@ $ docker pull traefik@sha256:6aa5f8a769e801bda2d860573348c397b6a856a036775d18b77
 ### `traefik:3.7` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:26ca5dcb0976842208b4b5cedca4352d63a1d8b5fbf937a177933f785da6b9d8
+$ docker pull traefik@sha256:9e43dcfb0b39a9675d363a7d14b5f939853dbf7f71614fa69ef25c922e4cf2f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.6 MB (48607144 bytes)**  
+-	Total Size: **48.6 MB (48608496 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f3dae36b524a4f84e9b9d092e0262bb9c4b6b7507b700db9b711e688de315eb`
+-	Image ID: `sha256:4233f097b4f6c1995e96d563c2628390ea0976d18b74c7e250e2e7d039d0a9e4`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b36f36b6a94ce9edff7c9b21558afe47ec9b2c912c8885474bb4cd5d84ff0985`  
-		Last Modified: Thu, 10 Dec 2026 19:43:36 GMT  
-		Size: 44.4 MB (44353480 bytes)  
+	-	`sha256:b0b6fd27166221d81be802303d3ec667c36463da0081ba2e259a45c25779a536`  
+		Last Modified: Wed, 16 Dec 2026 03:57:03 GMT  
+		Size: 44.4 MB (44353490 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:561fd28ed49a3027673b2b4b237edb80f3727ea6b45f943c03883c235b89e61d`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 368.0 B  
+	-	`sha256:b710e2176c5272378420177f7461d681c315cd6b525c8ab25139518524a958f0`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.7` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:fb77cd632f36f3f76bebd7199559505828ad462ebffd03b0762691435e362270
+$ docker pull traefik@sha256:a053a56084bf4901381ee24367992fb472f3889ee19c3d1aae975bea81bd1e67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **847.1 KB (847069 bytes)**  
+-	Total Size: **1.3 MB (1253971 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:708ed017baa78460345d599b6ec180ce1d9068b4017f94dc7a51425b8887ab4f`
+-	Image ID: `sha256:7de253b4f551760edbd3c55ad9c7ef9b907f491462f2baf0b30da204bb234e38`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:30abe441990174bbabc39c22a16f2c2b8e810a481111746b332a5f74748ff15c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 835.0 KB (835010 bytes)  
+	-	`sha256:ac91c1ab9ad2268850af8c2d97fbfe1a0d25b8d3c608c9a734d10e3f5a2b3331`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 1.2 MB (1241912 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2aaa239dd18f32830e4c7ea1beef0211fcc46b20d65a4d1489e0f627013b11e8`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
+	-	`sha256:50405c66615286341916cc055d330ac2665316dbe69ee38d3524c3b7cf4baa4c`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
 		Size: 12.1 KB (12059 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3761,7 +3761,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:3.7.22`
 
 ```console
-$ docker pull traefik@sha256:a4f4161740695fb158f5882b54ab57b4ce227ab0e18978394ffc776a97198a2d
+$ docker pull traefik@sha256:12da7194e45b607214a94bb8101b6e382a9ad9ff3366a6c5c25378480f273dad
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3858,72 +3858,72 @@ $ docker pull traefik@sha256:c609366907b8615131ec576ea5ffea9c4d5e001e799a32ba877
 ### `traefik:3.7.22` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:1bb4bcb07060a0b55cb42a3fc52820a155a0f86a560f9a6ebe12d720f074686c
+$ docker pull traefik@sha256:a6218fd67b5fd61ae6492570fa6ffc8050d09b957d1e2639d54715bf15cfe632
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.9 MB (50915756 bytes)**  
+-	Total Size: **50.9 MB (50916967 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:05ae13e4af493fecf40c7e9b17a3916ed33973d7699926a10f9dd5df61a7f596`
+-	Image ID: `sha256:3a7cdb409d9f2110b505cac32fdc0cf40aa59231a9426d42c80b852ab46df3c9`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea0844fcf95e7f04942ecda123365daf041a0791ec8dbc85bd0a82a6aae602d4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:33 GMT  
-		Size: 46.9 MB (46923431 bytes)  
+	-	`sha256:3d22f1d754e49f60b6a3d12f3f6d806fe93bda9145f4872eb338b838e5179736`  
+		Last Modified: Wed, 16 Dec 2026 02:37:28 GMT  
+		Size: 46.9 MB (46923434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c2bb305af520f069a0bea96424863a8ad17538ec3990f37fca9864df7d53609`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:cd3c54352dd6f5111dfd28bb74c3ce3fb4f5c0a21c675c19d4de7c1293b0cfa5`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.7.22` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:73149c046fe4cb3431297d7f21a4a98848c4b5f3eb98973652e7ea3c64e0b14d
+$ docker pull traefik@sha256:75f32fad602c31a0800de386ab9170ec9254f125fc07d50b3a4d5d00a89fd94e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **11.9 KB (11893 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf0a9bca764aed226b78136c7e32f3185e14b38277bfc45ecc3e1d257646c7c7`
+-	Image ID: `sha256:04c98b930aabf8d83928a355bc62b975781aab4c24d7366bb46fd93c0afdd3d9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fe1c373f49a0ab38aa9db30501b6bd27af6e986e471ad6830ce4a0016f81a234`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:beaede6ed0c15e96cc28b3170295867638e35f807f0fd2f2a60d6fe229c06401`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 11.9 KB (11893 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4006,76 +4006,76 @@ $ docker pull traefik@sha256:6aa5f8a769e801bda2d860573348c397b6a856a036775d18b77
 ### `traefik:3.7.22` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:26ca5dcb0976842208b4b5cedca4352d63a1d8b5fbf937a177933f785da6b9d8
+$ docker pull traefik@sha256:9e43dcfb0b39a9675d363a7d14b5f939853dbf7f71614fa69ef25c922e4cf2f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.6 MB (48607144 bytes)**  
+-	Total Size: **48.6 MB (48608496 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f3dae36b524a4f84e9b9d092e0262bb9c4b6b7507b700db9b711e688de315eb`
+-	Image ID: `sha256:4233f097b4f6c1995e96d563c2628390ea0976d18b74c7e250e2e7d039d0a9e4`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b36f36b6a94ce9edff7c9b21558afe47ec9b2c912c8885474bb4cd5d84ff0985`  
-		Last Modified: Thu, 10 Dec 2026 19:43:36 GMT  
-		Size: 44.4 MB (44353480 bytes)  
+	-	`sha256:b0b6fd27166221d81be802303d3ec667c36463da0081ba2e259a45c25779a536`  
+		Last Modified: Wed, 16 Dec 2026 03:57:03 GMT  
+		Size: 44.4 MB (44353490 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:561fd28ed49a3027673b2b4b237edb80f3727ea6b45f943c03883c235b89e61d`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 368.0 B  
+	-	`sha256:b710e2176c5272378420177f7461d681c315cd6b525c8ab25139518524a958f0`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.7.22` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:fb77cd632f36f3f76bebd7199559505828ad462ebffd03b0762691435e362270
+$ docker pull traefik@sha256:a053a56084bf4901381ee24367992fb472f3889ee19c3d1aae975bea81bd1e67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **847.1 KB (847069 bytes)**  
+-	Total Size: **1.3 MB (1253971 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:708ed017baa78460345d599b6ec180ce1d9068b4017f94dc7a51425b8887ab4f`
+-	Image ID: `sha256:7de253b4f551760edbd3c55ad9c7ef9b907f491462f2baf0b30da204bb234e38`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:30abe441990174bbabc39c22a16f2c2b8e810a481111746b332a5f74748ff15c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 835.0 KB (835010 bytes)  
+	-	`sha256:ac91c1ab9ad2268850af8c2d97fbfe1a0d25b8d3c608c9a734d10e3f5a2b3331`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 1.2 MB (1241912 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2aaa239dd18f32830e4c7ea1beef0211fcc46b20d65a4d1489e0f627013b11e8`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
+	-	`sha256:50405c66615286341916cc055d330ac2665316dbe69ee38d3524c3b7cf4baa4c`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
 		Size: 12.1 KB (12059 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4492,7 +4492,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:3.8`
 
 ```console
-$ docker pull traefik@sha256:b114cdf6456253991fb0e3e2dbc44bb90db44b3098eb1a67e7877212757b181f
+$ docker pull traefik@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4589,72 +4589,72 @@ $ docker pull traefik@sha256:3b19a25c1cecd974d068295b00211ec3d035b868ba884752a8a
 ### `traefik:3.8` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:4ad655c993749d6525520076bfe6948f75de1a7be1d7f788d9b932e03c48c71b
+$ docker pull traefik@sha256:62fa7cd7f7b59e3c1b797bd5c9b84e9a1261e8f1fc21b7c90a4aa4e91861cdee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59563076 bytes)**  
+-	Total Size: **59.6 MB (59564292 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1917b2d7e3e1bfa591937251831d79b17d963c83a612dc7465b4a9fcd8704e4`
+-	Image ID: `sha256:6285b0b7d56d5ecc17b13749bd5cb19d5892ab10219253f84e1a959c93aa6ac0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:36:48 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:80db05d8e2a486b6027ae3d1c4d7ce5b3b02d5790a3c6bf55da0746013d1dddd`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8521df8287cf60a7f812bebb18e8992527ffaf433c2264f4729175f2dc8915b3`  
-		Last Modified: Thu, 10 Dec 2026 19:44:14 GMT  
-		Size: 55.6 MB (55570751 bytes)  
+	-	`sha256:3b946e1363024e8a6e1e9dc9434195fd4af371ac6ba264279fea7feaf17f0f38`  
+		Last Modified: Wed, 16 Dec 2026 02:37:05 GMT  
+		Size: 55.6 MB (55570759 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73339281451149373abc7da3e722ccfb68a852eaef605140166adc790d9f1863`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:b0ec60ffc8690e69fe7e5f841720d7f39779d35c86cf6701f9066a3f2d07219d`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.8` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:5cb28b822a25bdbf3989a8bd16c55829a40d868b9a4157b450595780163b1ecb
+$ docker pull traefik@sha256:76afe3e3a75a57bdaf3b2c5e94dd50834b63024ad117bb57e473100714bcf87b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.8 KB (12787 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed99cd8cc83232ca26afa447a77589b70b963a546e958fac0719f3bb090d84c8`
+-	Image ID: `sha256:ad0aede9f971d8ccd9128726ca6fd86179e4f408f2b2dae5aea153fe58d65855`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1e532932e12d74c7b3706dcf7cd952c5cf82affa3da377fb1f10c2c2faeff7a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:5485bf48b0ac6fe543180460696a54b425b72848e64b5dddfb70c87360198c65`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 12.8 KB (12787 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4737,76 +4737,76 @@ $ docker pull traefik@sha256:c1a9415378c619b7cbee9af7d17f9261d31a733c97299694ddc
 ### `traefik:3.8` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:94864063b80df3ce09472d8dc7d74608c95f840bacc6fff4cf741e2a41a38581
+$ docker pull traefik@sha256:2b00663d30da3b915298f7046782db85d9f878ca57163ba0cc1132801cd1e1ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.0 MB (56955220 bytes)**  
+-	Total Size: **57.0 MB (56956546 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:de925af12e0e52ea9576d2f16aef3c4c5fa6ed60ac7dfd448757d1eb53ca08b2`
+-	Image ID: `sha256:e5a71e3039c2d7a023a49b8f3f44759793a6a446b9e7c248b0c7768471ae8e45`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:55:08 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69de29281448e7c53df75e189e5e957dd1640965f2884e69cde08c58a5756592`  
-		Last Modified: Thu, 10 Dec 2026 19:43:41 GMT  
-		Size: 52.7 MB (52701554 bytes)  
+	-	`sha256:0d18ac7e9515ba5d251b16eb7ecd04740b872ac115c0a71304a63eb279452305`  
+		Last Modified: Wed, 16 Dec 2026 03:56:01 GMT  
+		Size: 52.7 MB (52701540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20da2faca5459c43b6099e0ecea5116752b71356ea936f099ee314155b5a01ea`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 370.0 B  
+	-	`sha256:f1c648e72d7e3dea862b7c11b0fa321b840cf4bff87aa8bdf6c6fac7e6d10496`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.8` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:c0ab9950d67ee68d2b46448340b28ab8dab4506758019509d34b4b39eaae8879
+$ docker pull traefik@sha256:6cd3892955e52a5f5cc90382a9ef09723fd30a7881f60786982abf62a3630dac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **849.7 KB (849664 bytes)**  
+-	Total Size: **1.3 MB (1257648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b041b84217a7bc86d40328b360e07992da78732dddc0ce57509c99c0c7ff5fe9`
+-	Image ID: `sha256:dcfdd20feafe33d4a4af7e4f0582e67cf0c8ce34673d4dd7ba9e2a13ebe3d4e1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a70069f29ad7e03771106d2720094a524ef155b202193d5190481fe9ac0865f6`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 836.7 KB (836717 bytes)  
+	-	`sha256:75415c5dd5e7f350237950fbc6b753046f935c952512b548a451adaf1e06cd6e`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 1.2 MB (1244701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f53f41e91b4594f322a1ec58d4f53437183b8703367f92b2c66a43db68e466c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
+	-	`sha256:2080f558c70c46d9011cde7d4baea7e59e199408b899c118e5ebe055679a9eaa`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
 		Size: 12.9 KB (12947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5223,7 +5223,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:3.8.2`
 
 ```console
-$ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2f031d20410e9a
+$ docker pull traefik@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5244,148 +5244,148 @@ $ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2
 ### `traefik:3.8.2` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:46854f008e3e93eddbaaa5c8becee4e69cae62a019455f155a4c995e8263c429
+$ docker pull traefik@sha256:dc8d40892232d26d94ef3548e9d72df94ef693bbd06503e02dd0bdc422672074
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.6 MB (64618094 bytes)**  
+-	Total Size: **64.6 MB (64621829 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3fb5b34b9ac920f74e1c3ea798a84077fe459721d037f020f7068c4e2ff9f231`
+-	Image ID: `sha256:9f6c66fbd3466464626ff2f584026e83e034af24e77ba2fe3ba328eb6a07a2a5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 02:24:12 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46931e667cf80c34f41dce4c7efa97612287dd629a53a16a99bd2283ab9032a4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 412.0 KB (412031 bytes)  
+	-	`sha256:758e152e524dd4fb3629237824063d752a38387e412e6ed657b0dfe5cb0fb811`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 412.0 KB (412033 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:80698b3228f658c7da190f92027c86b411a4e8089c7da8a433af309e4f916084`  
-		Last Modified: Thu, 10 Dec 2026 19:44:21 GMT  
-		Size: 60.3 MB (60335611 bytes)  
+	-	`sha256:5bd6c48d5242873da833f377f69e2cbd9726f9e796657be9ab332404a8102b99`  
+		Last Modified: Wed, 16 Dec 2026 02:24:50 GMT  
+		Size: 60.3 MB (60335610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd3768fafb0cf9f2886bf6d33d4c9cdbc95aa462772a39fa44d304da61fa2425`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 368.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `traefik:3.8.2` - unknown; unknown
-
-```console
-$ docker pull traefik@sha256:298f98d045f8fcf50c9f253356195463c0e9dbf71847d9c049e03747e99cbf95
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **850.2 KB (850187 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:291ee396754689a29f903a7c59eb066843c53f62c4ba7c530d7aabea768d068d`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:2dfdaaf3900c29f28ba9f933df234c7faaa58e53a84120836eb50a2e7944efc6`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 837.3 KB (837310 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:9593936fee40f1164738ca95d838c9f64149ac1de5564a3bd179967265fbb478`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 12.9 KB (12877 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `traefik:3.8.2` - linux; arm variant v6
-
-```console
-$ docker pull traefik@sha256:4ad655c993749d6525520076bfe6948f75de1a7be1d7f788d9b932e03c48c71b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59563076 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1917b2d7e3e1bfa591937251831d79b17d963c83a612dc7465b4a9fcd8704e4`
--	Entrypoint: `["\/entrypoint.sh"]`
--	Default Command: `["traefik"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
-CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
-RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:02 GMT
-ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
-```
-
--	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8521df8287cf60a7f812bebb18e8992527ffaf433c2264f4729175f2dc8915b3`  
-		Last Modified: Thu, 10 Dec 2026 19:44:14 GMT  
-		Size: 55.6 MB (55570751 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73339281451149373abc7da3e722ccfb68a852eaef605140166adc790d9f1863`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:5d4decf373c166fc8b1805faf660eea44771aecd7c3e7fc9dd6a02e525cf5fb3`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.8.2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:5cb28b822a25bdbf3989a8bd16c55829a40d868b9a4157b450595780163b1ecb
+$ docker pull traefik@sha256:3b19a25c1cecd974d068295b00211ec3d035b868ba884752a8a9d6dcecf8f47a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.8 KB (12787 bytes)**  
+-	Total Size: **1.3 MB (1257351 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed99cd8cc83232ca26afa447a77589b70b963a546e958fac0719f3bb090d84c8`
+-	Image ID: `sha256:de046eb6183fb898f7f5cad38cd49d84d8a6cdd41dd1b48b43b4d49fc1a86b18`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1e532932e12d74c7b3706dcf7cd952c5cf82affa3da377fb1f10c2c2faeff7a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:3b0e1d5f521ca03c7db3130a432a91f1c0c02fd5a0f1ffec3c27012543558d4c`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 1.2 MB (1244475 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:45b03e7e874af22ee856727bfd4940699fd07318102994a7e0ccc9c8a72dcf68`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 12.9 KB (12876 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `traefik:3.8.2` - linux; arm variant v6
+
+```console
+$ docker pull traefik@sha256:62fa7cd7f7b59e3c1b797bd5c9b84e9a1261e8f1fc21b7c90a4aa4e91861cdee
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **59.6 MB (59564292 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6285b0b7d56d5ecc17b13749bd5cb19d5892ab10219253f84e1a959c93aa6ac0`
+-	Entrypoint: `["\/entrypoint.sh"]`
+-	Default Command: `["traefik"]`
+
+```dockerfile
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
+CMD ["/bin/sh"]
+# Wed, 16 Dec 2026 02:36:48 GMT
+RUN apk --no-cache add ca-certificates tzdata # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+COPY entrypoint.sh / # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 16 Dec 2026 02:36:53 GMT
+ENTRYPOINT ["/entrypoint.sh"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+CMD ["traefik"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
+```
+
+-	Layers:
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:80db05d8e2a486b6027ae3d1c4d7ce5b3b02d5790a3c6bf55da0746013d1dddd`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 413.7 KB (413729 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3b946e1363024e8a6e1e9dc9434195fd4af371ac6ba264279fea7feaf17f0f38`  
+		Last Modified: Wed, 16 Dec 2026 02:37:05 GMT  
+		Size: 55.6 MB (55570759 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b0ec60ffc8690e69fe7e5f841720d7f39779d35c86cf6701f9066a3f2d07219d`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 369.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `traefik:3.8.2` - unknown; unknown
+
+```console
+$ docker pull traefik@sha256:76afe3e3a75a57bdaf3b2c5e94dd50834b63024ad117bb57e473100714bcf87b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **12.8 KB (12787 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ad0aede9f971d8ccd9128726ca6fd86179e4f408f2b2dae5aea153fe58d65855`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5485bf48b0ac6fe543180460696a54b425b72848e64b5dddfb70c87360198c65`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 12.8 KB (12787 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5468,76 +5468,76 @@ $ docker pull traefik@sha256:c1a9415378c619b7cbee9af7d17f9261d31a733c97299694ddc
 ### `traefik:3.8.2` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:94864063b80df3ce09472d8dc7d74608c95f840bacc6fff4cf741e2a41a38581
+$ docker pull traefik@sha256:2b00663d30da3b915298f7046782db85d9f878ca57163ba0cc1132801cd1e1ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.0 MB (56955220 bytes)**  
+-	Total Size: **57.0 MB (56956546 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:de925af12e0e52ea9576d2f16aef3c4c5fa6ed60ac7dfd448757d1eb53ca08b2`
+-	Image ID: `sha256:e5a71e3039c2d7a023a49b8f3f44759793a6a446b9e7c248b0c7768471ae8e45`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:55:08 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69de29281448e7c53df75e189e5e957dd1640965f2884e69cde08c58a5756592`  
-		Last Modified: Thu, 10 Dec 2026 19:43:41 GMT  
-		Size: 52.7 MB (52701554 bytes)  
+	-	`sha256:0d18ac7e9515ba5d251b16eb7ecd04740b872ac115c0a71304a63eb279452305`  
+		Last Modified: Wed, 16 Dec 2026 03:56:01 GMT  
+		Size: 52.7 MB (52701540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20da2faca5459c43b6099e0ecea5116752b71356ea936f099ee314155b5a01ea`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 370.0 B  
+	-	`sha256:f1c648e72d7e3dea862b7c11b0fa321b840cf4bff87aa8bdf6c6fac7e6d10496`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:3.8.2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:c0ab9950d67ee68d2b46448340b28ab8dab4506758019509d34b4b39eaae8879
+$ docker pull traefik@sha256:6cd3892955e52a5f5cc90382a9ef09723fd30a7881f60786982abf62a3630dac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **849.7 KB (849664 bytes)**  
+-	Total Size: **1.3 MB (1257648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b041b84217a7bc86d40328b360e07992da78732dddc0ce57509c99c0c7ff5fe9`
+-	Image ID: `sha256:dcfdd20feafe33d4a4af7e4f0582e67cf0c8ce34673d4dd7ba9e2a13ebe3d4e1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a70069f29ad7e03771106d2720094a524ef155b202193d5190481fe9ac0865f6`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 836.7 KB (836717 bytes)  
+	-	`sha256:75415c5dd5e7f350237950fbc6b753046f935c952512b548a451adaf1e06cd6e`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 1.2 MB (1244701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f53f41e91b4594f322a1ec58d4f53437183b8703367f92b2c66a43db68e466c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
+	-	`sha256:2080f558c70c46d9011cde7d4baea7e59e199408b899c118e5ebe055679a9eaa`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
 		Size: 12.9 KB (12947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5954,7 +5954,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:langres`
 
 ```console
-$ docker pull traefik@sha256:af77f1599cd4f5fedc32d459ced77117a4362997739700e68ce3aac25f73d267
+$ docker pull traefik@sha256:12da7194e45b607214a94bb8101b6e382a9ad9ff3366a6c5c25378480f273dad
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5975,148 +5975,148 @@ $ docker pull traefik@sha256:af77f1599cd4f5fedc32d459ced77117a4362997739700e68ce
 ### `traefik:langres` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:0d3c135ae1cf51db3be9b6245972f08fd49811886c44f35e393cf2b25937a6a6
+$ docker pull traefik@sha256:190e2440742da71d34e907b15aa1704a9865694b3d92ee72dfd95757d40d796c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **55.5 MB (55513784 bytes)**  
+-	Total Size: **55.5 MB (55517509 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cde6a4f2858958e7a28016288c34df4a21351725f0d51f4ebeaf7165bcb3ed4b`
+-	Image ID: `sha256:4071f07d75edaae10f1905b8ee971c339f1b85f68e37d5330681091ff71b7bd7`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:44:50 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc5150e3eb4137fd6199f65ebf707f296f2002a38c99676b19af69dbc5d8ee6b`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
-		Size: 412.0 KB (412040 bytes)  
+	-	`sha256:52bb1937fd40d4ae16a80ae96127d3f093ab01ca0b456496e0eca8d3aac02018`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
+		Size: 412.0 KB (412032 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa51cf3350980a796f023007d8ab695311964960a0d5bd750a9560f6b246ce16`  
-		Last Modified: Thu, 10 Dec 2026 19:45:16 GMT  
+	-	`sha256:2e4f8dda58b6290156b19e90923440be67534c18f438bb6f0d5879e7739c5ffb`  
+		Last Modified: Wed, 16 Dec 2026 02:24:40 GMT  
 		Size: 51.2 MB (51231291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:4119d01be6605f00650d8837d94d0c7ddaf0dada5fa06c3bce6f84ee11c7df78`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:langres` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:ce6fc229ba3ad611dee4c019a63153114a3d215a451cbde011131286dad1d0f6
+$ docker pull traefik@sha256:c609366907b8615131ec576ea5ffea9c4d5e001e799a32ba877554d5cf20b680
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **847.6 KB (847628 bytes)**  
+-	Total Size: **1.3 MB (1254506 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6df6cf2a3877186ef6c8c4314be02dbb1fe331f7cbf386e932b1dd04508be4dc`
+-	Image ID: `sha256:7ea904cd759bfae4325ead0d75d2fef82fcb06801f2f4afc5306fc9cbe32d94b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9f1d67e540b2278c8f840cb486ecc3b1e309650f35a7efeadf1cc51bad22f9f5`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
-		Size: 835.6 KB (835621 bytes)  
+	-	`sha256:57e45e3fc7751a20264a2a24ed053e5d65c808623bcc506e5da4ed76e59e11b9`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
+		Size: 1.2 MB (1242499 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21979d03defc89457bf732012a6d2f13e407d8041423846818b25d12beb4ae0d`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
+	-	`sha256:b29495ff657538470d4e47f93fd08064c97a1f19b6155d3b90226f4516c30f91`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
 		Size: 12.0 KB (12007 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `traefik:langres` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:1bb4bcb07060a0b55cb42a3fc52820a155a0f86a560f9a6ebe12d720f074686c
+$ docker pull traefik@sha256:a6218fd67b5fd61ae6492570fa6ffc8050d09b957d1e2639d54715bf15cfe632
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.9 MB (50915756 bytes)**  
+-	Total Size: **50.9 MB (50916967 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:05ae13e4af493fecf40c7e9b17a3916ed33973d7699926a10f9dd5df61a7f596`
+-	Image ID: `sha256:3a7cdb409d9f2110b505cac32fdc0cf40aa59231a9426d42c80b852ab46df3c9`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea0844fcf95e7f04942ecda123365daf041a0791ec8dbc85bd0a82a6aae602d4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:33 GMT  
-		Size: 46.9 MB (46923431 bytes)  
+	-	`sha256:3d22f1d754e49f60b6a3d12f3f6d806fe93bda9145f4872eb338b838e5179736`  
+		Last Modified: Wed, 16 Dec 2026 02:37:28 GMT  
+		Size: 46.9 MB (46923434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c2bb305af520f069a0bea96424863a8ad17538ec3990f37fca9864df7d53609`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:cd3c54352dd6f5111dfd28bb74c3ce3fb4f5c0a21c675c19d4de7c1293b0cfa5`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:langres` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:73149c046fe4cb3431297d7f21a4a98848c4b5f3eb98973652e7ea3c64e0b14d
+$ docker pull traefik@sha256:75f32fad602c31a0800de386ab9170ec9254f125fc07d50b3a4d5d00a89fd94e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **11.9 KB (11893 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf0a9bca764aed226b78136c7e32f3185e14b38277bfc45ecc3e1d257646c7c7`
+-	Image ID: `sha256:04c98b930aabf8d83928a355bc62b975781aab4c24d7366bb46fd93c0afdd3d9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fe1c373f49a0ab38aa9db30501b6bd27af6e986e471ad6830ce4a0016f81a234`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:beaede6ed0c15e96cc28b3170295867638e35f807f0fd2f2a60d6fe229c06401`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 11.9 KB (11893 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6199,76 +6199,76 @@ $ docker pull traefik@sha256:6aa5f8a769e801bda2d860573348c397b6a856a036775d18b77
 ### `traefik:langres` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:26ca5dcb0976842208b4b5cedca4352d63a1d8b5fbf937a177933f785da6b9d8
+$ docker pull traefik@sha256:9e43dcfb0b39a9675d363a7d14b5f939853dbf7f71614fa69ef25c922e4cf2f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.6 MB (48607144 bytes)**  
+-	Total Size: **48.6 MB (48608496 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f3dae36b524a4f84e9b9d092e0262bb9c4b6b7507b700db9b711e688de315eb`
+-	Image ID: `sha256:4233f097b4f6c1995e96d563c2628390ea0976d18b74c7e250e2e7d039d0a9e4`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b36f36b6a94ce9edff7c9b21558afe47ec9b2c912c8885474bb4cd5d84ff0985`  
-		Last Modified: Thu, 10 Dec 2026 19:43:36 GMT  
-		Size: 44.4 MB (44353480 bytes)  
+	-	`sha256:b0b6fd27166221d81be802303d3ec667c36463da0081ba2e259a45c25779a536`  
+		Last Modified: Wed, 16 Dec 2026 03:57:03 GMT  
+		Size: 44.4 MB (44353490 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:561fd28ed49a3027673b2b4b237edb80f3727ea6b45f943c03883c235b89e61d`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 368.0 B  
+	-	`sha256:b710e2176c5272378420177f7461d681c315cd6b525c8ab25139518524a958f0`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:langres` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:fb77cd632f36f3f76bebd7199559505828ad462ebffd03b0762691435e362270
+$ docker pull traefik@sha256:a053a56084bf4901381ee24367992fb472f3889ee19c3d1aae975bea81bd1e67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **847.1 KB (847069 bytes)**  
+-	Total Size: **1.3 MB (1253971 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:708ed017baa78460345d599b6ec180ce1d9068b4017f94dc7a51425b8887ab4f`
+-	Image ID: `sha256:7de253b4f551760edbd3c55ad9c7ef9b907f491462f2baf0b30da204bb234e38`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:30abe441990174bbabc39c22a16f2c2b8e810a481111746b332a5f74748ff15c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 835.0 KB (835010 bytes)  
+	-	`sha256:ac91c1ab9ad2268850af8c2d97fbfe1a0d25b8d3c608c9a734d10e3f5a2b3331`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 1.2 MB (1241912 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2aaa239dd18f32830e4c7ea1beef0211fcc46b20d65a4d1489e0f627013b11e8`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
+	-	`sha256:50405c66615286341916cc055d330ac2665316dbe69ee38d3524c3b7cf4baa4c`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
 		Size: 12.1 KB (12059 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6685,7 +6685,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:latest`
 
 ```console
-$ docker pull traefik@sha256:b114cdf6456253991fb0e3e2dbc44bb90db44b3098eb1a67e7877212757b181f
+$ docker pull traefik@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6782,72 +6782,72 @@ $ docker pull traefik@sha256:3b19a25c1cecd974d068295b00211ec3d035b868ba884752a8a
 ### `traefik:latest` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:4ad655c993749d6525520076bfe6948f75de1a7be1d7f788d9b932e03c48c71b
+$ docker pull traefik@sha256:62fa7cd7f7b59e3c1b797bd5c9b84e9a1261e8f1fc21b7c90a4aa4e91861cdee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59563076 bytes)**  
+-	Total Size: **59.6 MB (59564292 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1917b2d7e3e1bfa591937251831d79b17d963c83a612dc7465b4a9fcd8704e4`
+-	Image ID: `sha256:6285b0b7d56d5ecc17b13749bd5cb19d5892ab10219253f84e1a959c93aa6ac0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:36:48 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:80db05d8e2a486b6027ae3d1c4d7ce5b3b02d5790a3c6bf55da0746013d1dddd`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8521df8287cf60a7f812bebb18e8992527ffaf433c2264f4729175f2dc8915b3`  
-		Last Modified: Thu, 10 Dec 2026 19:44:14 GMT  
-		Size: 55.6 MB (55570751 bytes)  
+	-	`sha256:3b946e1363024e8a6e1e9dc9434195fd4af371ac6ba264279fea7feaf17f0f38`  
+		Last Modified: Wed, 16 Dec 2026 02:37:05 GMT  
+		Size: 55.6 MB (55570759 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73339281451149373abc7da3e722ccfb68a852eaef605140166adc790d9f1863`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:b0ec60ffc8690e69fe7e5f841720d7f39779d35c86cf6701f9066a3f2d07219d`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:latest` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:5cb28b822a25bdbf3989a8bd16c55829a40d868b9a4157b450595780163b1ecb
+$ docker pull traefik@sha256:76afe3e3a75a57bdaf3b2c5e94dd50834b63024ad117bb57e473100714bcf87b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.8 KB (12787 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed99cd8cc83232ca26afa447a77589b70b963a546e958fac0719f3bb090d84c8`
+-	Image ID: `sha256:ad0aede9f971d8ccd9128726ca6fd86179e4f408f2b2dae5aea153fe58d65855`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1e532932e12d74c7b3706dcf7cd952c5cf82affa3da377fb1f10c2c2faeff7a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:5485bf48b0ac6fe543180460696a54b425b72848e64b5dddfb70c87360198c65`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 12.8 KB (12787 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6930,76 +6930,76 @@ $ docker pull traefik@sha256:c1a9415378c619b7cbee9af7d17f9261d31a733c97299694ddc
 ### `traefik:latest` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:94864063b80df3ce09472d8dc7d74608c95f840bacc6fff4cf741e2a41a38581
+$ docker pull traefik@sha256:2b00663d30da3b915298f7046782db85d9f878ca57163ba0cc1132801cd1e1ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.0 MB (56955220 bytes)**  
+-	Total Size: **57.0 MB (56956546 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:de925af12e0e52ea9576d2f16aef3c4c5fa6ed60ac7dfd448757d1eb53ca08b2`
+-	Image ID: `sha256:e5a71e3039c2d7a023a49b8f3f44759793a6a446b9e7c248b0c7768471ae8e45`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:55:08 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69de29281448e7c53df75e189e5e957dd1640965f2884e69cde08c58a5756592`  
-		Last Modified: Thu, 10 Dec 2026 19:43:41 GMT  
-		Size: 52.7 MB (52701554 bytes)  
+	-	`sha256:0d18ac7e9515ba5d251b16eb7ecd04740b872ac115c0a71304a63eb279452305`  
+		Last Modified: Wed, 16 Dec 2026 03:56:01 GMT  
+		Size: 52.7 MB (52701540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20da2faca5459c43b6099e0ecea5116752b71356ea936f099ee314155b5a01ea`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 370.0 B  
+	-	`sha256:f1c648e72d7e3dea862b7c11b0fa321b840cf4bff87aa8bdf6c6fac7e6d10496`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:latest` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:c0ab9950d67ee68d2b46448340b28ab8dab4506758019509d34b4b39eaae8879
+$ docker pull traefik@sha256:6cd3892955e52a5f5cc90382a9ef09723fd30a7881f60786982abf62a3630dac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **849.7 KB (849664 bytes)**  
+-	Total Size: **1.3 MB (1257648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b041b84217a7bc86d40328b360e07992da78732dddc0ce57509c99c0c7ff5fe9`
+-	Image ID: `sha256:dcfdd20feafe33d4a4af7e4f0582e67cf0c8ce34673d4dd7ba9e2a13ebe3d4e1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a70069f29ad7e03771106d2720094a524ef155b202193d5190481fe9ac0865f6`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 836.7 KB (836717 bytes)  
+	-	`sha256:75415c5dd5e7f350237950fbc6b753046f935c952512b548a451adaf1e06cd6e`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 1.2 MB (1244701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f53f41e91b4594f322a1ec58d4f53437183b8703367f92b2c66a43db68e466c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
+	-	`sha256:2080f558c70c46d9011cde7d4baea7e59e199408b899c118e5ebe055679a9eaa`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
 		Size: 12.9 KB (12947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7158,7 +7158,7 @@ $ docker pull traefik@sha256:39db4ce4aaa263e853cf86edd6f317aa75eb0202ebea5bf8db7
 ## `traefik:mimolette`
 
 ```console
-$ docker pull traefik@sha256:c0b0f32049f0890d667690bbc134aaa18aacad95974f6f63c296aea80898e41d
+$ docker pull traefik@sha256:d3bd6250ee12ca670c14cf23ce590cfeb964516746a4578e045507c62b2999d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7179,148 +7179,148 @@ $ docker pull traefik@sha256:c0b0f32049f0890d667690bbc134aaa18aacad95974f6f63c29
 ### `traefik:mimolette` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:1001bec39ba9d2a2cce06c12991ed3b05be63d065aa5f9d7af9ade3ba1680a01
+$ docker pull traefik@sha256:7ec61777b941e7027b3beba16a0fb8b0333246b73a0f7c5e96a1a45cc441950a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **54.5 MB (54543184 bytes)**  
+-	Total Size: **54.5 MB (54546914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed34d4b5c141224498bc9337478c6f747dc2290e8d48b259ef63d6722a6ba0ba`
+-	Image ID: `sha256:6829a6a58b59049a065dfce7baec3e1ad55fbc50d9bdcf77adc0121a85c25239`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 02:24:42 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46931e667cf80c34f41dce4c7efa97612287dd629a53a16a99bd2283ab9032a4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 412.0 KB (412031 bytes)  
+	-	`sha256:ab66c838e42f24119372a2ccd4ca64ec2ff3f3441ae33c6427ca9adb254a8859`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 412.0 KB (412036 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cdc1015bce6fea5d18504bb40781d4cd6be2e23dcfb09433b5ecda198ee4d504`  
-		Last Modified: Thu, 10 Dec 2026 19:44:54 GMT  
-		Size: 50.3 MB (50260699 bytes)  
+	-	`sha256:d4dcab7f7a0b8c793d359b7be6b00be0e987054884057ef914d9cee932bb536f`  
+		Last Modified: Wed, 16 Dec 2026 02:25:11 GMT  
+		Size: 50.3 MB (50260693 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38a7c9ad76466070ee809a627c83dca94548003fddce10f36682d17c644ddc9f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 370.0 B  
+	-	`sha256:9b346aa3258cf25807a5a9fda9b5bccddd544d07524cce7c073abf2f847002e2`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 368.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:mimolette` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:cf6bee0e90195d68bcf0830532fa2779d8a0bca81c49f47d3a039d11f734f19b
+$ docker pull traefik@sha256:a09e37e9ab2e2cbf593ef1f4e1f70b49c76850d0b2ad6ad0f848ed68ececf282
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **858.4 KB (858448 bytes)**  
+-	Total Size: **1.3 MB (1276653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:831c50c3cb598d5d92811a8087014b8d2187e4173e2b6b9b1f4b1c71a3290b08`
+-	Image ID: `sha256:8e64801de53dab4ad441161bc6d61366d0efed9d2b158319d29115da23242ee5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9df5de36f7365c8c463945b1d678630e0738b0ed4030cab49b74f3e02a39bdc1`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 845.8 KB (845838 bytes)  
+	-	`sha256:86af76ab0d300627c79475d42963994bb43c21707808833dabb4f75db1a78658`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 1.3 MB (1264043 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21487ca5d3954d639b04131a0dc96b27839f00a670ba56b858414bd21b68207a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:b91d71dda8eb6f0ea1082b269e70d26381865f8b24af11f5fe8bf81b11131014`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
 		Size: 12.6 KB (12610 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `traefik:mimolette` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:418231444592952d52096aba744699280561289b9af1e1390a642ed4ee794578
+$ docker pull traefik@sha256:51283cd01a1cc9a4b98cb46593a09fd1c2792d3583944855d02a8744e755a131
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50153458 bytes)**  
+-	Total Size: **50.2 MB (50154675 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca4a84831556ffccc38b824175f3f0bd365b7d52a15f0b4584bda39f1f7e417b`
+-	Image ID: `sha256:94b88d3471bb147927fb02e504940b758ca189c3c6b63170ab88f2a1c203ef07`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e4da93bbbc78b34001d7ec3f93097193076de4693066d3a4fd413542bad719c`  
-		Last Modified: Thu, 10 Dec 2026 19:44:53 GMT  
-		Size: 46.2 MB (46161133 bytes)  
+	-	`sha256:df5f5a97cc43f8c1cf7424a63e10921fbb5eb7e388f39aadee76cdca30c5ecf9`  
+		Last Modified: Wed, 16 Dec 2026 02:38:01 GMT  
+		Size: 46.2 MB (46161144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 369.0 B  
+	-	`sha256:f2fd583cd384754ce82f8315c66a40633a02d3d5ddb4035edc64751f24a02b9f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
+		Size: 367.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:mimolette` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:24f7293aa7b1f4518394e61be300a54164407b46e293bbbfda642e189104d17a
+$ docker pull traefik@sha256:9d55399558f1bd9f96ead3de0ed7d41a7ca145e6e5c52ecfda83157062c14216
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.5 KB (12512 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3defab35fb3dcc6a053249827c4e26f3beac375cd899c9385d26f5e8495ea0d4`
+-	Image ID: `sha256:945344d5d04460c7c44f91d4b5113c801b4f54174309c82f29463f4f8f14104f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bab5bdbfee057db8f6e2caf9aad30fe2a448165aa36a827abd0c81057ced0f2e`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:495860e3e19cda9af22f709a00ab824366d1626a99ecbcd0d425e725d040b30f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
 		Size: 12.5 KB (12512 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7403,76 +7403,76 @@ $ docker pull traefik@sha256:e68982403d7e153005395963b0051be4f7478f65d2575b9500c
 ### `traefik:mimolette` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:f3fcc448446616e827704d9ecf045be8c81392ed33cc6c568fa15bece9a98fcd
+$ docker pull traefik@sha256:fbfd1e5671c721925beb8f3c07ada742f3230dc7b1c274c13e01a0cbfcef7959
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.9 MB (47863489 bytes)**  
+-	Total Size: **47.9 MB (47864841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54dd6a675d0dede95ba0d5a7c6e599dd3aca4debd41a8b58d62b7bbcfe4d5acf`
+-	Image ID: `sha256:0e556b0c31ce56f5289c1e9a4b7ba32deac3588a981c0efe3cdde2dc9ed26522`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1053a364a677b95a7ab88161aad5dbb6ac073f00b719eca85a19e6da61c85f62`  
-		Last Modified: Thu, 10 Dec 2026 19:44:37 GMT  
-		Size: 43.6 MB (43609825 bytes)  
+	-	`sha256:e3fa3b4f190a666a315fe2ded898f390bb750fd69d01ec968c644e1963a6c399`  
+		Last Modified: Wed, 16 Dec 2026 03:58:20 GMT  
+		Size: 43.6 MB (43609835 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:193fd8058874210a0d1b588af3c965d7cc0c4e4b4f6ecf7d5e14b1fedc6416d2`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 368.0 B  
+	-	`sha256:42359f31d328270c4e37df9d190c2bb854134dbb01b96c59fd036f979333f499`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:mimolette` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:d6d6cb589d93d2dc2b7e661de9b1873b6e0f5fdd180644aea371828a1dbceb2b
+$ docker pull traefik@sha256:5c5e6df7ae5d7e2770e8c38444f4e4e552d1db63ccee1bb3c323d3fa0621483d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **857.1 KB (857108 bytes)**  
+-	Total Size: **1.3 MB (1274255 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9642d86913990cb05cc90713b5a0b7f23db02ba541197656b14c3206926cde5b`
+-	Image ID: `sha256:c3a95b93419a6558e01089d83e6f24132917508535e263aa0682df5888b3b504`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e27c16b53b8006e1bc3f31f8a5e70df910f49a085f8ec70b66064e64851ef9a7`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 844.4 KB (844434 bytes)  
+	-	`sha256:c29d573ed3d7c2b1a3217d84b24a2a37165be5ea1f52f10f2886e1157961990a`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 1.3 MB (1261581 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:da74cde6eb2ceb811c026b825ef574fba7936aa8ef8b156cc5d17e39fc89f88f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:35 GMT  
+	-	`sha256:d1e53b22c618bbb38d745e236da16abf1a8800d3882ea114bfa729de7ffa50fe`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
 		Size: 12.7 KB (12674 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8005,7 +8005,7 @@ RUN cmd /S /C #(nop)  LABEL org.opencontainers.image.vendor=Traefik Labs org.ope
 ## `traefik:salers`
 
 ```console
-$ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2f031d20410e9a
+$ docker pull traefik@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8026,148 +8026,148 @@ $ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2
 ### `traefik:salers` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:46854f008e3e93eddbaaa5c8becee4e69cae62a019455f155a4c995e8263c429
+$ docker pull traefik@sha256:dc8d40892232d26d94ef3548e9d72df94ef693bbd06503e02dd0bdc422672074
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.6 MB (64618094 bytes)**  
+-	Total Size: **64.6 MB (64621829 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3fb5b34b9ac920f74e1c3ea798a84077fe459721d037f020f7068c4e2ff9f231`
+-	Image ID: `sha256:9f6c66fbd3466464626ff2f584026e83e034af24e77ba2fe3ba328eb6a07a2a5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 02:24:12 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46931e667cf80c34f41dce4c7efa97612287dd629a53a16a99bd2283ab9032a4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 412.0 KB (412031 bytes)  
+	-	`sha256:758e152e524dd4fb3629237824063d752a38387e412e6ed657b0dfe5cb0fb811`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 412.0 KB (412033 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:80698b3228f658c7da190f92027c86b411a4e8089c7da8a433af309e4f916084`  
-		Last Modified: Thu, 10 Dec 2026 19:44:21 GMT  
-		Size: 60.3 MB (60335611 bytes)  
+	-	`sha256:5bd6c48d5242873da833f377f69e2cbd9726f9e796657be9ab332404a8102b99`  
+		Last Modified: Wed, 16 Dec 2026 02:24:50 GMT  
+		Size: 60.3 MB (60335610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd3768fafb0cf9f2886bf6d33d4c9cdbc95aa462772a39fa44d304da61fa2425`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 368.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `traefik:salers` - unknown; unknown
-
-```console
-$ docker pull traefik@sha256:298f98d045f8fcf50c9f253356195463c0e9dbf71847d9c049e03747e99cbf95
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **850.2 KB (850187 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:291ee396754689a29f903a7c59eb066843c53f62c4ba7c530d7aabea768d068d`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:2dfdaaf3900c29f28ba9f933df234c7faaa58e53a84120836eb50a2e7944efc6`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 837.3 KB (837310 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:9593936fee40f1164738ca95d838c9f64149ac1de5564a3bd179967265fbb478`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 12.9 KB (12877 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `traefik:salers` - linux; arm variant v6
-
-```console
-$ docker pull traefik@sha256:4ad655c993749d6525520076bfe6948f75de1a7be1d7f788d9b932e03c48c71b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59563076 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1917b2d7e3e1bfa591937251831d79b17d963c83a612dc7465b4a9fcd8704e4`
--	Entrypoint: `["\/entrypoint.sh"]`
--	Default Command: `["traefik"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
-CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
-RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:02 GMT
-ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
-```
-
--	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8521df8287cf60a7f812bebb18e8992527ffaf433c2264f4729175f2dc8915b3`  
-		Last Modified: Thu, 10 Dec 2026 19:44:14 GMT  
-		Size: 55.6 MB (55570751 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73339281451149373abc7da3e722ccfb68a852eaef605140166adc790d9f1863`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:5d4decf373c166fc8b1805faf660eea44771aecd7c3e7fc9dd6a02e525cf5fb3`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:salers` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:5cb28b822a25bdbf3989a8bd16c55829a40d868b9a4157b450595780163b1ecb
+$ docker pull traefik@sha256:3b19a25c1cecd974d068295b00211ec3d035b868ba884752a8a9d6dcecf8f47a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.8 KB (12787 bytes)**  
+-	Total Size: **1.3 MB (1257351 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed99cd8cc83232ca26afa447a77589b70b963a546e958fac0719f3bb090d84c8`
+-	Image ID: `sha256:de046eb6183fb898f7f5cad38cd49d84d8a6cdd41dd1b48b43b4d49fc1a86b18`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1e532932e12d74c7b3706dcf7cd952c5cf82affa3da377fb1f10c2c2faeff7a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:3b0e1d5f521ca03c7db3130a432a91f1c0c02fd5a0f1ffec3c27012543558d4c`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 1.2 MB (1244475 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:45b03e7e874af22ee856727bfd4940699fd07318102994a7e0ccc9c8a72dcf68`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 12.9 KB (12876 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `traefik:salers` - linux; arm variant v6
+
+```console
+$ docker pull traefik@sha256:62fa7cd7f7b59e3c1b797bd5c9b84e9a1261e8f1fc21b7c90a4aa4e91861cdee
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **59.6 MB (59564292 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6285b0b7d56d5ecc17b13749bd5cb19d5892ab10219253f84e1a959c93aa6ac0`
+-	Entrypoint: `["\/entrypoint.sh"]`
+-	Default Command: `["traefik"]`
+
+```dockerfile
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
+CMD ["/bin/sh"]
+# Wed, 16 Dec 2026 02:36:48 GMT
+RUN apk --no-cache add ca-certificates tzdata # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+COPY entrypoint.sh / # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 16 Dec 2026 02:36:53 GMT
+ENTRYPOINT ["/entrypoint.sh"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+CMD ["traefik"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
+```
+
+-	Layers:
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:80db05d8e2a486b6027ae3d1c4d7ce5b3b02d5790a3c6bf55da0746013d1dddd`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 413.7 KB (413729 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3b946e1363024e8a6e1e9dc9434195fd4af371ac6ba264279fea7feaf17f0f38`  
+		Last Modified: Wed, 16 Dec 2026 02:37:05 GMT  
+		Size: 55.6 MB (55570759 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b0ec60ffc8690e69fe7e5f841720d7f39779d35c86cf6701f9066a3f2d07219d`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 369.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `traefik:salers` - unknown; unknown
+
+```console
+$ docker pull traefik@sha256:76afe3e3a75a57bdaf3b2c5e94dd50834b63024ad117bb57e473100714bcf87b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **12.8 KB (12787 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ad0aede9f971d8ccd9128726ca6fd86179e4f408f2b2dae5aea153fe58d65855`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5485bf48b0ac6fe543180460696a54b425b72848e64b5dddfb70c87360198c65`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 12.8 KB (12787 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8250,76 +8250,76 @@ $ docker pull traefik@sha256:c1a9415378c619b7cbee9af7d17f9261d31a733c97299694ddc
 ### `traefik:salers` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:94864063b80df3ce09472d8dc7d74608c95f840bacc6fff4cf741e2a41a38581
+$ docker pull traefik@sha256:2b00663d30da3b915298f7046782db85d9f878ca57163ba0cc1132801cd1e1ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.0 MB (56955220 bytes)**  
+-	Total Size: **57.0 MB (56956546 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:de925af12e0e52ea9576d2f16aef3c4c5fa6ed60ac7dfd448757d1eb53ca08b2`
+-	Image ID: `sha256:e5a71e3039c2d7a023a49b8f3f44759793a6a446b9e7c248b0c7768471ae8e45`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:55:08 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69de29281448e7c53df75e189e5e957dd1640965f2884e69cde08c58a5756592`  
-		Last Modified: Thu, 10 Dec 2026 19:43:41 GMT  
-		Size: 52.7 MB (52701554 bytes)  
+	-	`sha256:0d18ac7e9515ba5d251b16eb7ecd04740b872ac115c0a71304a63eb279452305`  
+		Last Modified: Wed, 16 Dec 2026 03:56:01 GMT  
+		Size: 52.7 MB (52701540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20da2faca5459c43b6099e0ecea5116752b71356ea936f099ee314155b5a01ea`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 370.0 B  
+	-	`sha256:f1c648e72d7e3dea862b7c11b0fa321b840cf4bff87aa8bdf6c6fac7e6d10496`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:salers` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:c0ab9950d67ee68d2b46448340b28ab8dab4506758019509d34b4b39eaae8879
+$ docker pull traefik@sha256:6cd3892955e52a5f5cc90382a9ef09723fd30a7881f60786982abf62a3630dac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **849.7 KB (849664 bytes)**  
+-	Total Size: **1.3 MB (1257648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b041b84217a7bc86d40328b360e07992da78732dddc0ce57509c99c0c7ff5fe9`
+-	Image ID: `sha256:dcfdd20feafe33d4a4af7e4f0582e67cf0c8ce34673d4dd7ba9e2a13ebe3d4e1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a70069f29ad7e03771106d2720094a524ef155b202193d5190481fe9ac0865f6`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 836.7 KB (836717 bytes)  
+	-	`sha256:75415c5dd5e7f350237950fbc6b753046f935c952512b548a451adaf1e06cd6e`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 1.2 MB (1244701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f53f41e91b4594f322a1ec58d4f53437183b8703367f92b2c66a43db68e466c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
+	-	`sha256:2080f558c70c46d9011cde7d4baea7e59e199408b899c118e5ebe055679a9eaa`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
 		Size: 12.9 KB (12947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8736,7 +8736,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:v2`
 
 ```console
-$ docker pull traefik@sha256:c0b0f32049f0890d667690bbc134aaa18aacad95974f6f63c296aea80898e41d
+$ docker pull traefik@sha256:d3bd6250ee12ca670c14cf23ce590cfeb964516746a4578e045507c62b2999d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8757,148 +8757,148 @@ $ docker pull traefik@sha256:c0b0f32049f0890d667690bbc134aaa18aacad95974f6f63c29
 ### `traefik:v2` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:1001bec39ba9d2a2cce06c12991ed3b05be63d065aa5f9d7af9ade3ba1680a01
+$ docker pull traefik@sha256:7ec61777b941e7027b3beba16a0fb8b0333246b73a0f7c5e96a1a45cc441950a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **54.5 MB (54543184 bytes)**  
+-	Total Size: **54.5 MB (54546914 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed34d4b5c141224498bc9337478c6f747dc2290e8d48b259ef63d6722a6ba0ba`
+-	Image ID: `sha256:6829a6a58b59049a065dfce7baec3e1ad55fbc50d9bdcf77adc0121a85c25239`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 02:24:42 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:29 GMT
+# Wed, 16 Dec 2026 02:24:45 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46931e667cf80c34f41dce4c7efa97612287dd629a53a16a99bd2283ab9032a4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 412.0 KB (412031 bytes)  
+	-	`sha256:ab66c838e42f24119372a2ccd4ca64ec2ff3f3441ae33c6427ca9adb254a8859`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 412.0 KB (412036 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cdc1015bce6fea5d18504bb40781d4cd6be2e23dcfb09433b5ecda198ee4d504`  
-		Last Modified: Thu, 10 Dec 2026 19:44:54 GMT  
-		Size: 50.3 MB (50260699 bytes)  
+	-	`sha256:d4dcab7f7a0b8c793d359b7be6b00be0e987054884057ef914d9cee932bb536f`  
+		Last Modified: Wed, 16 Dec 2026 02:25:11 GMT  
+		Size: 50.3 MB (50260693 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:38a7c9ad76466070ee809a627c83dca94548003fddce10f36682d17c644ddc9f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 370.0 B  
+	-	`sha256:9b346aa3258cf25807a5a9fda9b5bccddd544d07524cce7c073abf2f847002e2`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 368.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:cf6bee0e90195d68bcf0830532fa2779d8a0bca81c49f47d3a039d11f734f19b
+$ docker pull traefik@sha256:a09e37e9ab2e2cbf593ef1f4e1f70b49c76850d0b2ad6ad0f848ed68ececf282
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **858.4 KB (858448 bytes)**  
+-	Total Size: **1.3 MB (1276653 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:831c50c3cb598d5d92811a8087014b8d2187e4173e2b6b9b1f4b1c71a3290b08`
+-	Image ID: `sha256:8e64801de53dab4ad441161bc6d61366d0efed9d2b158319d29115da23242ee5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9df5de36f7365c8c463945b1d678630e0738b0ed4030cab49b74f3e02a39bdc1`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 845.8 KB (845838 bytes)  
+	-	`sha256:86af76ab0d300627c79475d42963994bb43c21707808833dabb4f75db1a78658`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
+		Size: 1.3 MB (1264043 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21487ca5d3954d639b04131a0dc96b27839f00a670ba56b858414bd21b68207a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:b91d71dda8eb6f0ea1082b269e70d26381865f8b24af11f5fe8bf81b11131014`  
+		Last Modified: Wed, 16 Dec 2026 02:25:10 GMT  
 		Size: 12.6 KB (12610 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `traefik:v2` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:418231444592952d52096aba744699280561289b9af1e1390a642ed4ee794578
+$ docker pull traefik@sha256:51283cd01a1cc9a4b98cb46593a09fd1c2792d3583944855d02a8744e755a131
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50153458 bytes)**  
+-	Total Size: **50.2 MB (50154675 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca4a84831556ffccc38b824175f3f0bd365b7d52a15f0b4584bda39f1f7e417b`
+-	Image ID: `sha256:94b88d3471bb147927fb02e504940b758ca189c3c6b63170ab88f2a1c203ef07`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e4da93bbbc78b34001d7ec3f93097193076de4693066d3a4fd413542bad719c`  
-		Last Modified: Thu, 10 Dec 2026 19:44:53 GMT  
-		Size: 46.2 MB (46161133 bytes)  
+	-	`sha256:df5f5a97cc43f8c1cf7424a63e10921fbb5eb7e388f39aadee76cdca30c5ecf9`  
+		Last Modified: Wed, 16 Dec 2026 02:38:01 GMT  
+		Size: 46.2 MB (46161144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 369.0 B  
+	-	`sha256:f2fd583cd384754ce82f8315c66a40633a02d3d5ddb4035edc64751f24a02b9f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
+		Size: 367.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:24f7293aa7b1f4518394e61be300a54164407b46e293bbbfda642e189104d17a
+$ docker pull traefik@sha256:9d55399558f1bd9f96ead3de0ed7d41a7ca145e6e5c52ecfda83157062c14216
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.5 KB (12512 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3defab35fb3dcc6a053249827c4e26f3beac375cd899c9385d26f5e8495ea0d4`
+-	Image ID: `sha256:945344d5d04460c7c44f91d4b5113c801b4f54174309c82f29463f4f8f14104f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bab5bdbfee057db8f6e2caf9aad30fe2a448165aa36a827abd0c81057ced0f2e`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:495860e3e19cda9af22f709a00ab824366d1626a99ecbcd0d425e725d040b30f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
 		Size: 12.5 KB (12512 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8981,76 +8981,76 @@ $ docker pull traefik@sha256:e68982403d7e153005395963b0051be4f7478f65d2575b9500c
 ### `traefik:v2` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:f3fcc448446616e827704d9ecf045be8c81392ed33cc6c568fa15bece9a98fcd
+$ docker pull traefik@sha256:fbfd1e5671c721925beb8f3c07ada742f3230dc7b1c274c13e01a0cbfcef7959
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.9 MB (47863489 bytes)**  
+-	Total Size: **47.9 MB (47864841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54dd6a675d0dede95ba0d5a7c6e599dd3aca4debd41a8b58d62b7bbcfe4d5acf`
+-	Image ID: `sha256:0e556b0c31ce56f5289c1e9a4b7ba32deac3588a981c0efe3cdde2dc9ed26522`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1053a364a677b95a7ab88161aad5dbb6ac073f00b719eca85a19e6da61c85f62`  
-		Last Modified: Thu, 10 Dec 2026 19:44:37 GMT  
-		Size: 43.6 MB (43609825 bytes)  
+	-	`sha256:e3fa3b4f190a666a315fe2ded898f390bb750fd69d01ec968c644e1963a6c399`  
+		Last Modified: Wed, 16 Dec 2026 03:58:20 GMT  
+		Size: 43.6 MB (43609835 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:193fd8058874210a0d1b588af3c965d7cc0c4e4b4f6ecf7d5e14b1fedc6416d2`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 368.0 B  
+	-	`sha256:42359f31d328270c4e37df9d190c2bb854134dbb01b96c59fd036f979333f499`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:d6d6cb589d93d2dc2b7e661de9b1873b6e0f5fdd180644aea371828a1dbceb2b
+$ docker pull traefik@sha256:5c5e6df7ae5d7e2770e8c38444f4e4e552d1db63ccee1bb3c323d3fa0621483d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **857.1 KB (857108 bytes)**  
+-	Total Size: **1.3 MB (1274255 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9642d86913990cb05cc90713b5a0b7f23db02ba541197656b14c3206926cde5b`
+-	Image ID: `sha256:c3a95b93419a6558e01089d83e6f24132917508535e263aa0682df5888b3b504`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e27c16b53b8006e1bc3f31f8a5e70df910f49a085f8ec70b66064e64851ef9a7`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 844.4 KB (844434 bytes)  
+	-	`sha256:c29d573ed3d7c2b1a3217d84b24a2a37165be5ea1f52f10f2886e1157961990a`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 1.3 MB (1261581 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:da74cde6eb2ceb811c026b825ef574fba7936aa8ef8b156cc5d17e39fc89f88f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:35 GMT  
+	-	`sha256:d1e53b22c618bbb38d745e236da16abf1a8800d3882ea114bfa729de7ffa50fe`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
 		Size: 12.7 KB (12674 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9467,7 +9467,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:v2.11`
 
 ```console
-$ docker pull traefik@sha256:0eb5b8256a2d4a732ae8c65137d048d1dbaae6198c6eab78021390aefa2f3484
+$ docker pull traefik@sha256:d3bd6250ee12ca670c14cf23ce590cfeb964516746a4578e045507c62b2999d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9564,72 +9564,72 @@ $ docker pull traefik@sha256:a09e37e9ab2e2cbf593ef1f4e1f70b49c76850d0b2ad6ad0f84
 ### `traefik:v2.11` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:418231444592952d52096aba744699280561289b9af1e1390a642ed4ee794578
+$ docker pull traefik@sha256:51283cd01a1cc9a4b98cb46593a09fd1c2792d3583944855d02a8744e755a131
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50153458 bytes)**  
+-	Total Size: **50.2 MB (50154675 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca4a84831556ffccc38b824175f3f0bd365b7d52a15f0b4584bda39f1f7e417b`
+-	Image ID: `sha256:94b88d3471bb147927fb02e504940b758ca189c3c6b63170ab88f2a1c203ef07`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e4da93bbbc78b34001d7ec3f93097193076de4693066d3a4fd413542bad719c`  
-		Last Modified: Thu, 10 Dec 2026 19:44:53 GMT  
-		Size: 46.2 MB (46161133 bytes)  
+	-	`sha256:df5f5a97cc43f8c1cf7424a63e10921fbb5eb7e388f39aadee76cdca30c5ecf9`  
+		Last Modified: Wed, 16 Dec 2026 02:38:01 GMT  
+		Size: 46.2 MB (46161144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 369.0 B  
+	-	`sha256:f2fd583cd384754ce82f8315c66a40633a02d3d5ddb4035edc64751f24a02b9f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
+		Size: 367.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v2.11` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:24f7293aa7b1f4518394e61be300a54164407b46e293bbbfda642e189104d17a
+$ docker pull traefik@sha256:9d55399558f1bd9f96ead3de0ed7d41a7ca145e6e5c52ecfda83157062c14216
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.5 KB (12512 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3defab35fb3dcc6a053249827c4e26f3beac375cd899c9385d26f5e8495ea0d4`
+-	Image ID: `sha256:945344d5d04460c7c44f91d4b5113c801b4f54174309c82f29463f4f8f14104f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bab5bdbfee057db8f6e2caf9aad30fe2a448165aa36a827abd0c81057ced0f2e`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:495860e3e19cda9af22f709a00ab824366d1626a99ecbcd0d425e725d040b30f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
 		Size: 12.5 KB (12512 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9712,76 +9712,76 @@ $ docker pull traefik@sha256:e68982403d7e153005395963b0051be4f7478f65d2575b9500c
 ### `traefik:v2.11` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:f3fcc448446616e827704d9ecf045be8c81392ed33cc6c568fa15bece9a98fcd
+$ docker pull traefik@sha256:fbfd1e5671c721925beb8f3c07ada742f3230dc7b1c274c13e01a0cbfcef7959
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.9 MB (47863489 bytes)**  
+-	Total Size: **47.9 MB (47864841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54dd6a675d0dede95ba0d5a7c6e599dd3aca4debd41a8b58d62b7bbcfe4d5acf`
+-	Image ID: `sha256:0e556b0c31ce56f5289c1e9a4b7ba32deac3588a981c0efe3cdde2dc9ed26522`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1053a364a677b95a7ab88161aad5dbb6ac073f00b719eca85a19e6da61c85f62`  
-		Last Modified: Thu, 10 Dec 2026 19:44:37 GMT  
-		Size: 43.6 MB (43609825 bytes)  
+	-	`sha256:e3fa3b4f190a666a315fe2ded898f390bb750fd69d01ec968c644e1963a6c399`  
+		Last Modified: Wed, 16 Dec 2026 03:58:20 GMT  
+		Size: 43.6 MB (43609835 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:193fd8058874210a0d1b588af3c965d7cc0c4e4b4f6ecf7d5e14b1fedc6416d2`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 368.0 B  
+	-	`sha256:42359f31d328270c4e37df9d190c2bb854134dbb01b96c59fd036f979333f499`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v2.11` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:d6d6cb589d93d2dc2b7e661de9b1873b6e0f5fdd180644aea371828a1dbceb2b
+$ docker pull traefik@sha256:5c5e6df7ae5d7e2770e8c38444f4e4e552d1db63ccee1bb3c323d3fa0621483d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **857.1 KB (857108 bytes)**  
+-	Total Size: **1.3 MB (1274255 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9642d86913990cb05cc90713b5a0b7f23db02ba541197656b14c3206926cde5b`
+-	Image ID: `sha256:c3a95b93419a6558e01089d83e6f24132917508535e263aa0682df5888b3b504`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e27c16b53b8006e1bc3f31f8a5e70df910f49a085f8ec70b66064e64851ef9a7`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 844.4 KB (844434 bytes)  
+	-	`sha256:c29d573ed3d7c2b1a3217d84b24a2a37165be5ea1f52f10f2886e1157961990a`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 1.3 MB (1261581 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:da74cde6eb2ceb811c026b825ef574fba7936aa8ef8b156cc5d17e39fc89f88f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:35 GMT  
+	-	`sha256:d1e53b22c618bbb38d745e236da16abf1a8800d3882ea114bfa729de7ffa50fe`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
 		Size: 12.7 KB (12674 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10198,7 +10198,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:v2.11.66`
 
 ```console
-$ docker pull traefik@sha256:0eb5b8256a2d4a732ae8c65137d048d1dbaae6198c6eab78021390aefa2f3484
+$ docker pull traefik@sha256:d3bd6250ee12ca670c14cf23ce590cfeb964516746a4578e045507c62b2999d1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10295,72 +10295,72 @@ $ docker pull traefik@sha256:a09e37e9ab2e2cbf593ef1f4e1f70b49c76850d0b2ad6ad0f84
 ### `traefik:v2.11.66` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:418231444592952d52096aba744699280561289b9af1e1390a642ed4ee794578
+$ docker pull traefik@sha256:51283cd01a1cc9a4b98cb46593a09fd1c2792d3583944855d02a8744e755a131
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.2 MB (50153458 bytes)**  
+-	Total Size: **50.2 MB (50154675 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca4a84831556ffccc38b824175f3f0bd365b7d52a15f0b4584bda39f1f7e417b`
+-	Image ID: `sha256:94b88d3471bb147927fb02e504940b758ca189c3c6b63170ab88f2a1c203ef07`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:43 GMT
+# Wed, 16 Dec 2026 02:37:51 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6e4da93bbbc78b34001d7ec3f93097193076de4693066d3a4fd413542bad719c`  
-		Last Modified: Thu, 10 Dec 2026 19:44:53 GMT  
-		Size: 46.2 MB (46161133 bytes)  
+	-	`sha256:df5f5a97cc43f8c1cf7424a63e10921fbb5eb7e388f39aadee76cdca30c5ecf9`  
+		Last Modified: Wed, 16 Dec 2026 02:38:01 GMT  
+		Size: 46.2 MB (46161144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
-		Size: 369.0 B  
+	-	`sha256:f2fd583cd384754ce82f8315c66a40633a02d3d5ddb4035edc64751f24a02b9f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
+		Size: 367.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v2.11.66` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:24f7293aa7b1f4518394e61be300a54164407b46e293bbbfda642e189104d17a
+$ docker pull traefik@sha256:9d55399558f1bd9f96ead3de0ed7d41a7ca145e6e5c52ecfda83157062c14216
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.5 KB (12512 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3defab35fb3dcc6a053249827c4e26f3beac375cd899c9385d26f5e8495ea0d4`
+-	Image ID: `sha256:945344d5d04460c7c44f91d4b5113c801b4f54174309c82f29463f4f8f14104f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bab5bdbfee057db8f6e2caf9aad30fe2a448165aa36a827abd0c81057ced0f2e`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:495860e3e19cda9af22f709a00ab824366d1626a99ecbcd0d425e725d040b30f`  
+		Last Modified: Wed, 16 Dec 2026 02:38:00 GMT  
 		Size: 12.5 KB (12512 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10443,76 +10443,76 @@ $ docker pull traefik@sha256:e68982403d7e153005395963b0051be4f7478f65d2575b9500c
 ### `traefik:v2.11.66` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:f3fcc448446616e827704d9ecf045be8c81392ed33cc6c568fa15bece9a98fcd
+$ docker pull traefik@sha256:fbfd1e5671c721925beb8f3c07ada742f3230dc7b1c274c13e01a0cbfcef7959
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.9 MB (47863489 bytes)**  
+-	Total Size: **47.9 MB (47864841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54dd6a675d0dede95ba0d5a7c6e599dd3aca4debd41a8b58d62b7bbcfe4d5acf`
+-	Image ID: `sha256:0e556b0c31ce56f5289c1e9a4b7ba32deac3588a981c0efe3cdde2dc9ed26522`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v2.11.66/traefik_v2.11.66_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 03:57:20 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v2.11.66 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1053a364a677b95a7ab88161aad5dbb6ac073f00b719eca85a19e6da61c85f62`  
-		Last Modified: Thu, 10 Dec 2026 19:44:37 GMT  
-		Size: 43.6 MB (43609825 bytes)  
+	-	`sha256:e3fa3b4f190a666a315fe2ded898f390bb750fd69d01ec968c644e1963a6c399`  
+		Last Modified: Wed, 16 Dec 2026 03:58:20 GMT  
+		Size: 43.6 MB (43609835 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:193fd8058874210a0d1b588af3c965d7cc0c4e4b4f6ecf7d5e14b1fedc6416d2`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 368.0 B  
+	-	`sha256:42359f31d328270c4e37df9d190c2bb854134dbb01b96c59fd036f979333f499`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v2.11.66` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:d6d6cb589d93d2dc2b7e661de9b1873b6e0f5fdd180644aea371828a1dbceb2b
+$ docker pull traefik@sha256:5c5e6df7ae5d7e2770e8c38444f4e4e552d1db63ccee1bb3c323d3fa0621483d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **857.1 KB (857108 bytes)**  
+-	Total Size: **1.3 MB (1274255 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9642d86913990cb05cc90713b5a0b7f23db02ba541197656b14c3206926cde5b`
+-	Image ID: `sha256:c3a95b93419a6558e01089d83e6f24132917508535e263aa0682df5888b3b504`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e27c16b53b8006e1bc3f31f8a5e70df910f49a085f8ec70b66064e64851ef9a7`  
-		Last Modified: Thu, 10 Dec 2026 19:44:36 GMT  
-		Size: 844.4 KB (844434 bytes)  
+	-	`sha256:c29d573ed3d7c2b1a3217d84b24a2a37165be5ea1f52f10f2886e1157961990a`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
+		Size: 1.3 MB (1261581 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:da74cde6eb2ceb811c026b825ef574fba7936aa8ef8b156cc5d17e39fc89f88f`  
-		Last Modified: Thu, 10 Dec 2026 19:44:35 GMT  
+	-	`sha256:d1e53b22c618bbb38d745e236da16abf1a8800d3882ea114bfa729de7ffa50fe`  
+		Last Modified: Wed, 16 Dec 2026 03:58:19 GMT  
 		Size: 12.7 KB (12674 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10929,7 +10929,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:v3`
 
 ```console
-$ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2f031d20410e9a
+$ docker pull traefik@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10950,148 +10950,148 @@ $ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2
 ### `traefik:v3` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:46854f008e3e93eddbaaa5c8becee4e69cae62a019455f155a4c995e8263c429
+$ docker pull traefik@sha256:dc8d40892232d26d94ef3548e9d72df94ef693bbd06503e02dd0bdc422672074
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.6 MB (64618094 bytes)**  
+-	Total Size: **64.6 MB (64621829 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3fb5b34b9ac920f74e1c3ea798a84077fe459721d037f020f7068c4e2ff9f231`
+-	Image ID: `sha256:9f6c66fbd3466464626ff2f584026e83e034af24e77ba2fe3ba328eb6a07a2a5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 02:24:12 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46931e667cf80c34f41dce4c7efa97612287dd629a53a16a99bd2283ab9032a4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 412.0 KB (412031 bytes)  
+	-	`sha256:758e152e524dd4fb3629237824063d752a38387e412e6ed657b0dfe5cb0fb811`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 412.0 KB (412033 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:80698b3228f658c7da190f92027c86b411a4e8089c7da8a433af309e4f916084`  
-		Last Modified: Thu, 10 Dec 2026 19:44:21 GMT  
-		Size: 60.3 MB (60335611 bytes)  
+	-	`sha256:5bd6c48d5242873da833f377f69e2cbd9726f9e796657be9ab332404a8102b99`  
+		Last Modified: Wed, 16 Dec 2026 02:24:50 GMT  
+		Size: 60.3 MB (60335610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd3768fafb0cf9f2886bf6d33d4c9cdbc95aa462772a39fa44d304da61fa2425`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 368.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `traefik:v3` - unknown; unknown
-
-```console
-$ docker pull traefik@sha256:298f98d045f8fcf50c9f253356195463c0e9dbf71847d9c049e03747e99cbf95
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **850.2 KB (850187 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:291ee396754689a29f903a7c59eb066843c53f62c4ba7c530d7aabea768d068d`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:2dfdaaf3900c29f28ba9f933df234c7faaa58e53a84120836eb50a2e7944efc6`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 837.3 KB (837310 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:9593936fee40f1164738ca95d838c9f64149ac1de5564a3bd179967265fbb478`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 12.9 KB (12877 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `traefik:v3` - linux; arm variant v6
-
-```console
-$ docker pull traefik@sha256:4ad655c993749d6525520076bfe6948f75de1a7be1d7f788d9b932e03c48c71b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59563076 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1917b2d7e3e1bfa591937251831d79b17d963c83a612dc7465b4a9fcd8704e4`
--	Entrypoint: `["\/entrypoint.sh"]`
--	Default Command: `["traefik"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
-CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
-RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:02 GMT
-ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
-```
-
--	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8521df8287cf60a7f812bebb18e8992527ffaf433c2264f4729175f2dc8915b3`  
-		Last Modified: Thu, 10 Dec 2026 19:44:14 GMT  
-		Size: 55.6 MB (55570751 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73339281451149373abc7da3e722ccfb68a852eaef605140166adc790d9f1863`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:5d4decf373c166fc8b1805faf660eea44771aecd7c3e7fc9dd6a02e525cf5fb3`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:5cb28b822a25bdbf3989a8bd16c55829a40d868b9a4157b450595780163b1ecb
+$ docker pull traefik@sha256:3b19a25c1cecd974d068295b00211ec3d035b868ba884752a8a9d6dcecf8f47a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.8 KB (12787 bytes)**  
+-	Total Size: **1.3 MB (1257351 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed99cd8cc83232ca26afa447a77589b70b963a546e958fac0719f3bb090d84c8`
+-	Image ID: `sha256:de046eb6183fb898f7f5cad38cd49d84d8a6cdd41dd1b48b43b4d49fc1a86b18`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1e532932e12d74c7b3706dcf7cd952c5cf82affa3da377fb1f10c2c2faeff7a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:3b0e1d5f521ca03c7db3130a432a91f1c0c02fd5a0f1ffec3c27012543558d4c`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 1.2 MB (1244475 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:45b03e7e874af22ee856727bfd4940699fd07318102994a7e0ccc9c8a72dcf68`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 12.9 KB (12876 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `traefik:v3` - linux; arm variant v6
+
+```console
+$ docker pull traefik@sha256:62fa7cd7f7b59e3c1b797bd5c9b84e9a1261e8f1fc21b7c90a4aa4e91861cdee
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **59.6 MB (59564292 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6285b0b7d56d5ecc17b13749bd5cb19d5892ab10219253f84e1a959c93aa6ac0`
+-	Entrypoint: `["\/entrypoint.sh"]`
+-	Default Command: `["traefik"]`
+
+```dockerfile
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
+CMD ["/bin/sh"]
+# Wed, 16 Dec 2026 02:36:48 GMT
+RUN apk --no-cache add ca-certificates tzdata # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+COPY entrypoint.sh / # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 16 Dec 2026 02:36:53 GMT
+ENTRYPOINT ["/entrypoint.sh"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+CMD ["traefik"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
+```
+
+-	Layers:
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:80db05d8e2a486b6027ae3d1c4d7ce5b3b02d5790a3c6bf55da0746013d1dddd`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 413.7 KB (413729 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3b946e1363024e8a6e1e9dc9434195fd4af371ac6ba264279fea7feaf17f0f38`  
+		Last Modified: Wed, 16 Dec 2026 02:37:05 GMT  
+		Size: 55.6 MB (55570759 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b0ec60ffc8690e69fe7e5f841720d7f39779d35c86cf6701f9066a3f2d07219d`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 369.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `traefik:v3` - unknown; unknown
+
+```console
+$ docker pull traefik@sha256:76afe3e3a75a57bdaf3b2c5e94dd50834b63024ad117bb57e473100714bcf87b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **12.8 KB (12787 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ad0aede9f971d8ccd9128726ca6fd86179e4f408f2b2dae5aea153fe58d65855`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5485bf48b0ac6fe543180460696a54b425b72848e64b5dddfb70c87360198c65`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 12.8 KB (12787 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11174,76 +11174,76 @@ $ docker pull traefik@sha256:c1a9415378c619b7cbee9af7d17f9261d31a733c97299694ddc
 ### `traefik:v3` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:94864063b80df3ce09472d8dc7d74608c95f840bacc6fff4cf741e2a41a38581
+$ docker pull traefik@sha256:2b00663d30da3b915298f7046782db85d9f878ca57163ba0cc1132801cd1e1ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.0 MB (56955220 bytes)**  
+-	Total Size: **57.0 MB (56956546 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:de925af12e0e52ea9576d2f16aef3c4c5fa6ed60ac7dfd448757d1eb53ca08b2`
+-	Image ID: `sha256:e5a71e3039c2d7a023a49b8f3f44759793a6a446b9e7c248b0c7768471ae8e45`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:55:08 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69de29281448e7c53df75e189e5e957dd1640965f2884e69cde08c58a5756592`  
-		Last Modified: Thu, 10 Dec 2026 19:43:41 GMT  
-		Size: 52.7 MB (52701554 bytes)  
+	-	`sha256:0d18ac7e9515ba5d251b16eb7ecd04740b872ac115c0a71304a63eb279452305`  
+		Last Modified: Wed, 16 Dec 2026 03:56:01 GMT  
+		Size: 52.7 MB (52701540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20da2faca5459c43b6099e0ecea5116752b71356ea936f099ee314155b5a01ea`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 370.0 B  
+	-	`sha256:f1c648e72d7e3dea862b7c11b0fa321b840cf4bff87aa8bdf6c6fac7e6d10496`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:c0ab9950d67ee68d2b46448340b28ab8dab4506758019509d34b4b39eaae8879
+$ docker pull traefik@sha256:6cd3892955e52a5f5cc90382a9ef09723fd30a7881f60786982abf62a3630dac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **849.7 KB (849664 bytes)**  
+-	Total Size: **1.3 MB (1257648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b041b84217a7bc86d40328b360e07992da78732dddc0ce57509c99c0c7ff5fe9`
+-	Image ID: `sha256:dcfdd20feafe33d4a4af7e4f0582e67cf0c8ce34673d4dd7ba9e2a13ebe3d4e1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a70069f29ad7e03771106d2720094a524ef155b202193d5190481fe9ac0865f6`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 836.7 KB (836717 bytes)  
+	-	`sha256:75415c5dd5e7f350237950fbc6b753046f935c952512b548a451adaf1e06cd6e`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 1.2 MB (1244701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f53f41e91b4594f322a1ec58d4f53437183b8703367f92b2c66a43db68e466c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
+	-	`sha256:2080f558c70c46d9011cde7d4baea7e59e199408b899c118e5ebe055679a9eaa`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
 		Size: 12.9 KB (12947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11660,7 +11660,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:v3.7`
 
 ```console
-$ docker pull traefik@sha256:af77f1599cd4f5fedc32d459ced77117a4362997739700e68ce3aac25f73d267
+$ docker pull traefik@sha256:12da7194e45b607214a94bb8101b6e382a9ad9ff3366a6c5c25378480f273dad
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11681,148 +11681,148 @@ $ docker pull traefik@sha256:af77f1599cd4f5fedc32d459ced77117a4362997739700e68ce
 ### `traefik:v3.7` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:0d3c135ae1cf51db3be9b6245972f08fd49811886c44f35e393cf2b25937a6a6
+$ docker pull traefik@sha256:190e2440742da71d34e907b15aa1704a9865694b3d92ee72dfd95757d40d796c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **55.5 MB (55513784 bytes)**  
+-	Total Size: **55.5 MB (55517509 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cde6a4f2858958e7a28016288c34df4a21351725f0d51f4ebeaf7165bcb3ed4b`
+-	Image ID: `sha256:4071f07d75edaae10f1905b8ee971c339f1b85f68e37d5330681091ff71b7bd7`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:44:50 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:52 GMT
+# Wed, 16 Dec 2026 02:24:21 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc5150e3eb4137fd6199f65ebf707f296f2002a38c99676b19af69dbc5d8ee6b`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
-		Size: 412.0 KB (412040 bytes)  
+	-	`sha256:52bb1937fd40d4ae16a80ae96127d3f093ab01ca0b456496e0eca8d3aac02018`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
+		Size: 412.0 KB (412032 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa51cf3350980a796f023007d8ab695311964960a0d5bd750a9560f6b246ce16`  
-		Last Modified: Thu, 10 Dec 2026 19:45:16 GMT  
+	-	`sha256:2e4f8dda58b6290156b19e90923440be67534c18f438bb6f0d5879e7739c5ffb`  
+		Last Modified: Wed, 16 Dec 2026 02:24:40 GMT  
 		Size: 51.2 MB (51231291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0abb2424d397252bbf1af28ce438837c52ed2cf9742f4e24c2eb6b711430f442`  
-		Last Modified: Thu, 10 Dec 2026 19:44:51 GMT  
+	-	`sha256:4119d01be6605f00650d8837d94d0c7ddaf0dada5fa06c3bce6f84ee11c7df78`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.7` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:ce6fc229ba3ad611dee4c019a63153114a3d215a451cbde011131286dad1d0f6
+$ docker pull traefik@sha256:c609366907b8615131ec576ea5ffea9c4d5e001e799a32ba877554d5cf20b680
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **847.6 KB (847628 bytes)**  
+-	Total Size: **1.3 MB (1254506 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6df6cf2a3877186ef6c8c4314be02dbb1fe331f7cbf386e932b1dd04508be4dc`
+-	Image ID: `sha256:7ea904cd759bfae4325ead0d75d2fef82fcb06801f2f4afc5306fc9cbe32d94b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9f1d67e540b2278c8f840cb486ecc3b1e309650f35a7efeadf1cc51bad22f9f5`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
-		Size: 835.6 KB (835621 bytes)  
+	-	`sha256:57e45e3fc7751a20264a2a24ed053e5d65c808623bcc506e5da4ed76e59e11b9`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
+		Size: 1.2 MB (1242499 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:21979d03defc89457bf732012a6d2f13e407d8041423846818b25d12beb4ae0d`  
-		Last Modified: Thu, 10 Dec 2026 19:45:15 GMT  
+	-	`sha256:b29495ff657538470d4e47f93fd08064c97a1f19b6155d3b90226f4516c30f91`  
+		Last Modified: Wed, 16 Dec 2026 02:24:39 GMT  
 		Size: 12.0 KB (12007 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `traefik:v3.7` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:1bb4bcb07060a0b55cb42a3fc52820a155a0f86a560f9a6ebe12d720f074686c
+$ docker pull traefik@sha256:a6218fd67b5fd61ae6492570fa6ffc8050d09b957d1e2639d54715bf15cfe632
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.9 MB (50915756 bytes)**  
+-	Total Size: **50.9 MB (50916967 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:05ae13e4af493fecf40c7e9b17a3916ed33973d7699926a10f9dd5df61a7f596`
+-	Image ID: `sha256:3a7cdb409d9f2110b505cac32fdc0cf40aa59231a9426d42c80b852ab46df3c9`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea0844fcf95e7f04942ecda123365daf041a0791ec8dbc85bd0a82a6aae602d4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:33 GMT  
-		Size: 46.9 MB (46923431 bytes)  
+	-	`sha256:3d22f1d754e49f60b6a3d12f3f6d806fe93bda9145f4872eb338b838e5179736`  
+		Last Modified: Wed, 16 Dec 2026 02:37:28 GMT  
+		Size: 46.9 MB (46923434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c2bb305af520f069a0bea96424863a8ad17538ec3990f37fca9864df7d53609`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:cd3c54352dd6f5111dfd28bb74c3ce3fb4f5c0a21c675c19d4de7c1293b0cfa5`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.7` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:73149c046fe4cb3431297d7f21a4a98848c4b5f3eb98973652e7ea3c64e0b14d
+$ docker pull traefik@sha256:75f32fad602c31a0800de386ab9170ec9254f125fc07d50b3a4d5d00a89fd94e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **11.9 KB (11893 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf0a9bca764aed226b78136c7e32f3185e14b38277bfc45ecc3e1d257646c7c7`
+-	Image ID: `sha256:04c98b930aabf8d83928a355bc62b975781aab4c24d7366bb46fd93c0afdd3d9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fe1c373f49a0ab38aa9db30501b6bd27af6e986e471ad6830ce4a0016f81a234`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:beaede6ed0c15e96cc28b3170295867638e35f807f0fd2f2a60d6fe229c06401`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 11.9 KB (11893 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11905,76 +11905,76 @@ $ docker pull traefik@sha256:6aa5f8a769e801bda2d860573348c397b6a856a036775d18b77
 ### `traefik:v3.7` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:26ca5dcb0976842208b4b5cedca4352d63a1d8b5fbf937a177933f785da6b9d8
+$ docker pull traefik@sha256:9e43dcfb0b39a9675d363a7d14b5f939853dbf7f71614fa69ef25c922e4cf2f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.6 MB (48607144 bytes)**  
+-	Total Size: **48.6 MB (48608496 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f3dae36b524a4f84e9b9d092e0262bb9c4b6b7507b700db9b711e688de315eb`
+-	Image ID: `sha256:4233f097b4f6c1995e96d563c2628390ea0976d18b74c7e250e2e7d039d0a9e4`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b36f36b6a94ce9edff7c9b21558afe47ec9b2c912c8885474bb4cd5d84ff0985`  
-		Last Modified: Thu, 10 Dec 2026 19:43:36 GMT  
-		Size: 44.4 MB (44353480 bytes)  
+	-	`sha256:b0b6fd27166221d81be802303d3ec667c36463da0081ba2e259a45c25779a536`  
+		Last Modified: Wed, 16 Dec 2026 03:57:03 GMT  
+		Size: 44.4 MB (44353490 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:561fd28ed49a3027673b2b4b237edb80f3727ea6b45f943c03883c235b89e61d`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 368.0 B  
+	-	`sha256:b710e2176c5272378420177f7461d681c315cd6b525c8ab25139518524a958f0`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.7` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:fb77cd632f36f3f76bebd7199559505828ad462ebffd03b0762691435e362270
+$ docker pull traefik@sha256:a053a56084bf4901381ee24367992fb472f3889ee19c3d1aae975bea81bd1e67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **847.1 KB (847069 bytes)**  
+-	Total Size: **1.3 MB (1253971 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:708ed017baa78460345d599b6ec180ce1d9068b4017f94dc7a51425b8887ab4f`
+-	Image ID: `sha256:7de253b4f551760edbd3c55ad9c7ef9b907f491462f2baf0b30da204bb234e38`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:30abe441990174bbabc39c22a16f2c2b8e810a481111746b332a5f74748ff15c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 835.0 KB (835010 bytes)  
+	-	`sha256:ac91c1ab9ad2268850af8c2d97fbfe1a0d25b8d3c608c9a734d10e3f5a2b3331`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 1.2 MB (1241912 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2aaa239dd18f32830e4c7ea1beef0211fcc46b20d65a4d1489e0f627013b11e8`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
+	-	`sha256:50405c66615286341916cc055d330ac2665316dbe69ee38d3524c3b7cf4baa4c`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
 		Size: 12.1 KB (12059 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -12391,7 +12391,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:v3.7.22`
 
 ```console
-$ docker pull traefik@sha256:a4f4161740695fb158f5882b54ab57b4ce227ab0e18978394ffc776a97198a2d
+$ docker pull traefik@sha256:12da7194e45b607214a94bb8101b6e382a9ad9ff3366a6c5c25378480f273dad
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12488,72 +12488,72 @@ $ docker pull traefik@sha256:c609366907b8615131ec576ea5ffea9c4d5e001e799a32ba877
 ### `traefik:v3.7.22` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:1bb4bcb07060a0b55cb42a3fc52820a155a0f86a560f9a6ebe12d720f074686c
+$ docker pull traefik@sha256:a6218fd67b5fd61ae6492570fa6ffc8050d09b957d1e2639d54715bf15cfe632
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **50.9 MB (50915756 bytes)**  
+-	Total Size: **50.9 MB (50916967 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:05ae13e4af493fecf40c7e9b17a3916ed33973d7699926a10f9dd5df61a7f596`
+-	Image ID: `sha256:3a7cdb409d9f2110b505cac32fdc0cf40aa59231a9426d42c80b852ab46df3c9`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:37:13 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:23 GMT
+# Wed, 16 Dec 2026 02:37:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:be2556013c6a9937da72db7637c79c0387076475541c831ba4261f376ed600f3`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea0844fcf95e7f04942ecda123365daf041a0791ec8dbc85bd0a82a6aae602d4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:33 GMT  
-		Size: 46.9 MB (46923431 bytes)  
+	-	`sha256:3d22f1d754e49f60b6a3d12f3f6d806fe93bda9145f4872eb338b838e5179736`  
+		Last Modified: Wed, 16 Dec 2026 02:37:28 GMT  
+		Size: 46.9 MB (46923434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3c2bb305af520f069a0bea96424863a8ad17538ec3990f37fca9864df7d53609`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:cd3c54352dd6f5111dfd28bb74c3ce3fb4f5c0a21c675c19d4de7c1293b0cfa5`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.7.22` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:73149c046fe4cb3431297d7f21a4a98848c4b5f3eb98973652e7ea3c64e0b14d
+$ docker pull traefik@sha256:75f32fad602c31a0800de386ab9170ec9254f125fc07d50b3a4d5d00a89fd94e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **11.9 KB (11893 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf0a9bca764aed226b78136c7e32f3185e14b38277bfc45ecc3e1d257646c7c7`
+-	Image ID: `sha256:04c98b930aabf8d83928a355bc62b975781aab4c24d7366bb46fd93c0afdd3d9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fe1c373f49a0ab38aa9db30501b6bd27af6e986e471ad6830ce4a0016f81a234`  
-		Last Modified: Thu, 10 Dec 2026 19:44:32 GMT  
+	-	`sha256:beaede6ed0c15e96cc28b3170295867638e35f807f0fd2f2a60d6fe229c06401`  
+		Last Modified: Wed, 16 Dec 2026 02:37:26 GMT  
 		Size: 11.9 KB (11893 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -12636,76 +12636,76 @@ $ docker pull traefik@sha256:6aa5f8a769e801bda2d860573348c397b6a856a036775d18b77
 ### `traefik:v3.7.22` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:26ca5dcb0976842208b4b5cedca4352d63a1d8b5fbf937a177933f785da6b9d8
+$ docker pull traefik@sha256:9e43dcfb0b39a9675d363a7d14b5f939853dbf7f71614fa69ef25c922e4cf2f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.6 MB (48607144 bytes)**  
+-	Total Size: **48.6 MB (48608496 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f3dae36b524a4f84e9b9d092e0262bb9c4b6b7507b700db9b711e688de315eb`
+-	Image ID: `sha256:4233f097b4f6c1995e96d563c2628390ea0976d18b74c7e250e2e7d039d0a9e4`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.7.22/traefik_v3.7.22_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:56:17 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.7.22 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b36f36b6a94ce9edff7c9b21558afe47ec9b2c912c8885474bb4cd5d84ff0985`  
-		Last Modified: Thu, 10 Dec 2026 19:43:36 GMT  
-		Size: 44.4 MB (44353480 bytes)  
+	-	`sha256:b0b6fd27166221d81be802303d3ec667c36463da0081ba2e259a45c25779a536`  
+		Last Modified: Wed, 16 Dec 2026 03:57:03 GMT  
+		Size: 44.4 MB (44353490 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:561fd28ed49a3027673b2b4b237edb80f3727ea6b45f943c03883c235b89e61d`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 368.0 B  
+	-	`sha256:b710e2176c5272378420177f7461d681c315cd6b525c8ab25139518524a958f0`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.7.22` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:fb77cd632f36f3f76bebd7199559505828ad462ebffd03b0762691435e362270
+$ docker pull traefik@sha256:a053a56084bf4901381ee24367992fb472f3889ee19c3d1aae975bea81bd1e67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **847.1 KB (847069 bytes)**  
+-	Total Size: **1.3 MB (1253971 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:708ed017baa78460345d599b6ec180ce1d9068b4017f94dc7a51425b8887ab4f`
+-	Image ID: `sha256:7de253b4f551760edbd3c55ad9c7ef9b907f491462f2baf0b30da204bb234e38`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:30abe441990174bbabc39c22a16f2c2b8e810a481111746b332a5f74748ff15c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 835.0 KB (835010 bytes)  
+	-	`sha256:ac91c1ab9ad2268850af8c2d97fbfe1a0d25b8d3c608c9a734d10e3f5a2b3331`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
+		Size: 1.2 MB (1241912 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2aaa239dd18f32830e4c7ea1beef0211fcc46b20d65a4d1489e0f627013b11e8`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
+	-	`sha256:50405c66615286341916cc055d330ac2665316dbe69ee38d3524c3b7cf4baa4c`  
+		Last Modified: Wed, 16 Dec 2026 03:57:02 GMT  
 		Size: 12.1 KB (12059 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -13122,7 +13122,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:v3.8`
 
 ```console
-$ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2f031d20410e9a
+$ docker pull traefik@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13143,148 +13143,148 @@ $ docker pull traefik@sha256:86457ad26c771ac4735b04cf205f0f05b0ec4fb16fb1018f6f2
 ### `traefik:v3.8` - linux; amd64
 
 ```console
-$ docker pull traefik@sha256:46854f008e3e93eddbaaa5c8becee4e69cae62a019455f155a4c995e8263c429
+$ docker pull traefik@sha256:dc8d40892232d26d94ef3548e9d72df94ef693bbd06503e02dd0bdc422672074
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.6 MB (64618094 bytes)**  
+-	Total Size: **64.6 MB (64621829 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3fb5b34b9ac920f74e1c3ea798a84077fe459721d037f020f7068c4e2ff9f231`
+-	Image ID: `sha256:9f6c66fbd3466464626ff2f584026e83e034af24e77ba2fe3ba328eb6a07a2a5`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:51 GMT
+# Wed, 16 Dec 2026 02:24:12 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:43:54 GMT
+# Wed, 16 Dec 2026 02:24:18 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46931e667cf80c34f41dce4c7efa97612287dd629a53a16a99bd2283ab9032a4`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 412.0 KB (412031 bytes)  
+	-	`sha256:758e152e524dd4fb3629237824063d752a38387e412e6ed657b0dfe5cb0fb811`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 412.0 KB (412033 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:80698b3228f658c7da190f92027c86b411a4e8089c7da8a433af309e4f916084`  
-		Last Modified: Thu, 10 Dec 2026 19:44:21 GMT  
-		Size: 60.3 MB (60335611 bytes)  
+	-	`sha256:5bd6c48d5242873da833f377f69e2cbd9726f9e796657be9ab332404a8102b99`  
+		Last Modified: Wed, 16 Dec 2026 02:24:50 GMT  
+		Size: 60.3 MB (60335610 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd3768fafb0cf9f2886bf6d33d4c9cdbc95aa462772a39fa44d304da61fa2425`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 368.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-
-### `traefik:v3.8` - unknown; unknown
-
-```console
-$ docker pull traefik@sha256:298f98d045f8fcf50c9f253356195463c0e9dbf71847d9c049e03747e99cbf95
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **850.2 KB (850187 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:291ee396754689a29f903a7c59eb066843c53f62c4ba7c530d7aabea768d068d`
-
-```dockerfile
-```
-
--	Layers:
-	-	`sha256:2dfdaaf3900c29f28ba9f933df234c7faaa58e53a84120836eb50a2e7944efc6`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 837.3 KB (837310 bytes)  
-		MIME: application/vnd.in-toto+json
-	-	`sha256:9593936fee40f1164738ca95d838c9f64149ac1de5564a3bd179967265fbb478`  
-		Last Modified: Thu, 10 Dec 2026 19:44:18 GMT  
-		Size: 12.9 KB (12877 bytes)  
-		MIME: application/vnd.in-toto+json
-
-### `traefik:v3.8` - linux; arm variant v6
-
-```console
-$ docker pull traefik@sha256:4ad655c993749d6525520076bfe6948f75de1a7be1d7f788d9b932e03c48c71b
-```
-
--	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59563076 bytes)**  
-	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1917b2d7e3e1bfa591937251831d79b17d963c83a612dc7465b4a9fcd8704e4`
--	Entrypoint: `["\/entrypoint.sh"]`
--	Default Command: `["traefik"]`
-
-```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
-CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
-RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
-EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:02 GMT
-ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:02 GMT
-LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
-```
-
--	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8521df8287cf60a7f812bebb18e8992527ffaf433c2264f4729175f2dc8915b3`  
-		Last Modified: Thu, 10 Dec 2026 19:44:14 GMT  
-		Size: 55.6 MB (55570751 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73339281451149373abc7da3e722ccfb68a852eaef605140166adc790d9f1863`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:5d4decf373c166fc8b1805faf660eea44771aecd7c3e7fc9dd6a02e525cf5fb3`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.8` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:5cb28b822a25bdbf3989a8bd16c55829a40d868b9a4157b450595780163b1ecb
+$ docker pull traefik@sha256:3b19a25c1cecd974d068295b00211ec3d035b868ba884752a8a9d6dcecf8f47a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.8 KB (12787 bytes)**  
+-	Total Size: **1.3 MB (1257351 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed99cd8cc83232ca26afa447a77589b70b963a546e958fac0719f3bb090d84c8`
+-	Image ID: `sha256:de046eb6183fb898f7f5cad38cd49d84d8a6cdd41dd1b48b43b4d49fc1a86b18`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1e532932e12d74c7b3706dcf7cd952c5cf82affa3da377fb1f10c2c2faeff7a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:3b0e1d5f521ca03c7db3130a432a91f1c0c02fd5a0f1ffec3c27012543558d4c`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 1.2 MB (1244475 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:45b03e7e874af22ee856727bfd4940699fd07318102994a7e0ccc9c8a72dcf68`  
+		Last Modified: Wed, 16 Dec 2026 02:24:48 GMT  
+		Size: 12.9 KB (12876 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `traefik:v3.8` - linux; arm variant v6
+
+```console
+$ docker pull traefik@sha256:62fa7cd7f7b59e3c1b797bd5c9b84e9a1261e8f1fc21b7c90a4aa4e91861cdee
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **59.6 MB (59564292 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6285b0b7d56d5ecc17b13749bd5cb19d5892ab10219253f84e1a959c93aa6ac0`
+-	Entrypoint: `["\/entrypoint.sh"]`
+-	Default Command: `["traefik"]`
+
+```dockerfile
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
+CMD ["/bin/sh"]
+# Wed, 16 Dec 2026 02:36:48 GMT
+RUN apk --no-cache add ca-certificates tzdata # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+COPY entrypoint.sh / # buildkit
+# Wed, 16 Dec 2026 02:36:53 GMT
+EXPOSE map[80/tcp:{}]
+# Wed, 16 Dec 2026 02:36:53 GMT
+ENTRYPOINT ["/entrypoint.sh"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+CMD ["traefik"]
+# Wed, 16 Dec 2026 02:36:53 GMT
+LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
+```
+
+-	Layers:
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:80db05d8e2a486b6027ae3d1c4d7ce5b3b02d5790a3c6bf55da0746013d1dddd`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 413.7 KB (413729 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3b946e1363024e8a6e1e9dc9434195fd4af371ac6ba264279fea7feaf17f0f38`  
+		Last Modified: Wed, 16 Dec 2026 02:37:05 GMT  
+		Size: 55.6 MB (55570759 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:b0ec60ffc8690e69fe7e5f841720d7f39779d35c86cf6701f9066a3f2d07219d`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 369.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `traefik:v3.8` - unknown; unknown
+
+```console
+$ docker pull traefik@sha256:76afe3e3a75a57bdaf3b2c5e94dd50834b63024ad117bb57e473100714bcf87b
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **12.8 KB (12787 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ad0aede9f971d8ccd9128726ca6fd86179e4f408f2b2dae5aea153fe58d65855`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:5485bf48b0ac6fe543180460696a54b425b72848e64b5dddfb70c87360198c65`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 12.8 KB (12787 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -13367,76 +13367,76 @@ $ docker pull traefik@sha256:c1a9415378c619b7cbee9af7d17f9261d31a733c97299694ddc
 ### `traefik:v3.8` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:94864063b80df3ce09472d8dc7d74608c95f840bacc6fff4cf741e2a41a38581
+$ docker pull traefik@sha256:2b00663d30da3b915298f7046782db85d9f878ca57163ba0cc1132801cd1e1ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.0 MB (56955220 bytes)**  
+-	Total Size: **57.0 MB (56956546 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:de925af12e0e52ea9576d2f16aef3c4c5fa6ed60ac7dfd448757d1eb53ca08b2`
+-	Image ID: `sha256:e5a71e3039c2d7a023a49b8f3f44759793a6a446b9e7c248b0c7768471ae8e45`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:55:08 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69de29281448e7c53df75e189e5e957dd1640965f2884e69cde08c58a5756592`  
-		Last Modified: Thu, 10 Dec 2026 19:43:41 GMT  
-		Size: 52.7 MB (52701554 bytes)  
+	-	`sha256:0d18ac7e9515ba5d251b16eb7ecd04740b872ac115c0a71304a63eb279452305`  
+		Last Modified: Wed, 16 Dec 2026 03:56:01 GMT  
+		Size: 52.7 MB (52701540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20da2faca5459c43b6099e0ecea5116752b71356ea936f099ee314155b5a01ea`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 370.0 B  
+	-	`sha256:f1c648e72d7e3dea862b7c11b0fa321b840cf4bff87aa8bdf6c6fac7e6d10496`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.8` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:c0ab9950d67ee68d2b46448340b28ab8dab4506758019509d34b4b39eaae8879
+$ docker pull traefik@sha256:6cd3892955e52a5f5cc90382a9ef09723fd30a7881f60786982abf62a3630dac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **849.7 KB (849664 bytes)**  
+-	Total Size: **1.3 MB (1257648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b041b84217a7bc86d40328b360e07992da78732dddc0ce57509c99c0c7ff5fe9`
+-	Image ID: `sha256:dcfdd20feafe33d4a4af7e4f0582e67cf0c8ce34673d4dd7ba9e2a13ebe3d4e1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a70069f29ad7e03771106d2720094a524ef155b202193d5190481fe9ac0865f6`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 836.7 KB (836717 bytes)  
+	-	`sha256:75415c5dd5e7f350237950fbc6b753046f935c952512b548a451adaf1e06cd6e`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 1.2 MB (1244701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f53f41e91b4594f322a1ec58d4f53437183b8703367f92b2c66a43db68e466c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
+	-	`sha256:2080f558c70c46d9011cde7d4baea7e59e199408b899c118e5ebe055679a9eaa`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
 		Size: 12.9 KB (12947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -13853,7 +13853,7 @@ LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=
 ## `traefik:v3.8.2`
 
 ```console
-$ docker pull traefik@sha256:b114cdf6456253991fb0e3e2dbc44bb90db44b3098eb1a67e7877212757b181f
+$ docker pull traefik@sha256:941d9c397e4e3a22376d0c7d188c441375f42ff6314330a67ab9ea5a21c32968
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13950,72 +13950,72 @@ $ docker pull traefik@sha256:3b19a25c1cecd974d068295b00211ec3d035b868ba884752a8a
 ### `traefik:v3.8.2` - linux; arm variant v6
 
 ```console
-$ docker pull traefik@sha256:4ad655c993749d6525520076bfe6948f75de1a7be1d7f788d9b932e03c48c71b
+$ docker pull traefik@sha256:62fa7cd7f7b59e3c1b797bd5c9b84e9a1261e8f1fc21b7c90a4aa4e91861cdee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.6 MB (59563076 bytes)**  
+-	Total Size: **59.6 MB (59564292 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c1917b2d7e3e1bfa591937251831d79b17d963c83a612dc7465b4a9fcd8704e4`
+-	Image ID: `sha256:6285b0b7d56d5ecc17b13749bd5cb19d5892ab10219253f84e1a959c93aa6ac0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:38 GMT
-ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:38 GMT
+# Wed, 16 Dec 2026 01:15:08 GMT
+ADD alpine-minirootfs-3.25.1-armhf.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:15:08 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:43:58 GMT
+# Wed, 16 Dec 2026 02:36:48 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:44:02 GMT
+# Wed, 16 Dec 2026 02:36:53 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
-		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
-		Size: 3.6 MB (3578204 bytes)  
+	-	`sha256:c01322409eab2e036e8646c236c2b9a2f9ab5dd6882d3c5a42b5ba01899ce7f0`  
+		Last Modified: Wed, 16 Dec 2026 01:15:12 GMT  
+		Size: 3.6 MB (3579435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb94bdb83913baad97cee78016a4e1f23b82e292108c3c0fac8d48b6e2ff8ddc`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
-		Size: 413.8 KB (413752 bytes)  
+	-	`sha256:80db05d8e2a486b6027ae3d1c4d7ce5b3b02d5790a3c6bf55da0746013d1dddd`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
+		Size: 413.7 KB (413729 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8521df8287cf60a7f812bebb18e8992527ffaf433c2264f4729175f2dc8915b3`  
-		Last Modified: Thu, 10 Dec 2026 19:44:14 GMT  
-		Size: 55.6 MB (55570751 bytes)  
+	-	`sha256:3b946e1363024e8a6e1e9dc9434195fd4af371ac6ba264279fea7feaf17f0f38`  
+		Last Modified: Wed, 16 Dec 2026 02:37:05 GMT  
+		Size: 55.6 MB (55570759 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73339281451149373abc7da3e722ccfb68a852eaef605140166adc790d9f1863`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:b0ec60ffc8690e69fe7e5f841720d7f39779d35c86cf6701f9066a3f2d07219d`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.8.2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:5cb28b822a25bdbf3989a8bd16c55829a40d868b9a4157b450595780163b1ecb
+$ docker pull traefik@sha256:76afe3e3a75a57bdaf3b2c5e94dd50834b63024ad117bb57e473100714bcf87b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **12.8 KB (12787 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ed99cd8cc83232ca26afa447a77589b70b963a546e958fac0719f3bb090d84c8`
+-	Image ID: `sha256:ad0aede9f971d8ccd9128726ca6fd86179e4f408f2b2dae5aea153fe58d65855`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e1e532932e12d74c7b3706dcf7cd952c5cf82affa3da377fb1f10c2c2faeff7a`  
-		Last Modified: Thu, 10 Dec 2026 19:44:12 GMT  
+	-	`sha256:5485bf48b0ac6fe543180460696a54b425b72848e64b5dddfb70c87360198c65`  
+		Last Modified: Wed, 16 Dec 2026 02:37:03 GMT  
 		Size: 12.8 KB (12787 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -14098,76 +14098,76 @@ $ docker pull traefik@sha256:c1a9415378c619b7cbee9af7d17f9261d31a733c97299694ddc
 ### `traefik:v3.8.2` - linux; ppc64le
 
 ```console
-$ docker pull traefik@sha256:94864063b80df3ce09472d8dc7d74608c95f840bacc6fff4cf741e2a41a38581
+$ docker pull traefik@sha256:2b00663d30da3b915298f7046782db85d9f878ca57163ba0cc1132801cd1e1ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **57.0 MB (56955220 bytes)**  
+-	Total Size: **57.0 MB (56956546 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:de925af12e0e52ea9576d2f16aef3c4c5fa6ed60ac7dfd448757d1eb53ca08b2`
+-	Image ID: `sha256:e5a71e3039c2d7a023a49b8f3f44759793a6a446b9e7c248b0c7768471ae8e45`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["traefik"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:46:28 GMT
-ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:46:28 GMT
+# Wed, 16 Dec 2026 01:26:28 GMT
+ADD alpine-minirootfs-3.25.1-ppc64le.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:26:28 GMT
 CMD ["/bin/sh"]
-# Thu, 10 Dec 2026 19:42:43 GMT
+# Wed, 16 Dec 2026 03:55:02 GMT
 RUN apk --no-cache add ca-certificates tzdata # buildkit
-# Thu, 10 Dec 2026 19:42:49 GMT
+# Wed, 16 Dec 2026 03:55:08 GMT
 RUN set -ex; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		armhf) arch='armv6' ;;         armv7) arch='armv7' ;; 		aarch64) arch='arm64' ;; 		x86_64) arch='amd64' ;; 		riscv64) arch='riscv64' ;; 		s390x) arch='s390x' ;; 		ppc64le) arch='ppc64le' ;; 		*) echo >&2 "error: unsupported architecture: $apkArch"; exit 1 ;; 	esac; 	wget --quiet -O /tmp/traefik.tar.gz "https://github.com/traefik/traefik/releases/download/v3.8.2/traefik_v3.8.2_linux_$arch.tar.gz"; 	tar xzvf /tmp/traefik.tar.gz -C /usr/local/bin traefik; 	rm -f /tmp/traefik.tar.gz; 	chmod +x /usr/local/bin/traefik # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 COPY entrypoint.sh / # buildkit
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 EXPOSE map[80/tcp:{}]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 CMD ["traefik"]
-# Thu, 10 Dec 2026 19:42:50 GMT
+# Wed, 16 Dec 2026 03:55:09 GMT
 LABEL org.opencontainers.image.vendor=Traefik Labs org.opencontainers.image.url=https://traefik.io org.opencontainers.image.source=https://github.com/traefik/traefik org.opencontainers.image.title=Traefik org.opencontainers.image.description=A modern reverse-proxy org.opencontainers.image.version=v3.8.2 org.opencontainers.image.documentation=https://docs.traefik.io
 ```
 
 -	Layers:
-	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
-		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
-		Size: 3.8 MB (3837217 bytes)  
+	-	`sha256:7d45215827e4f54f84a7b15819e1a0c24cf6f91b8a64460e75da22a804d96ed4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:47 GMT  
+		Size: 3.8 MB (3838581 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:341efcca516b0f777775ab5eb856f790a691fbdd33484da82c739c3802892bbc`  
-		Last Modified: Thu, 10 Dec 2026 19:43:34 GMT  
-		Size: 416.1 KB (416079 bytes)  
+	-	`sha256:5374143f8fa184e149a9b1ca1393cc8967e9e6359a64aec44cb23823746fd8f2`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 416.1 KB (416056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69de29281448e7c53df75e189e5e957dd1640965f2884e69cde08c58a5756592`  
-		Last Modified: Thu, 10 Dec 2026 19:43:41 GMT  
-		Size: 52.7 MB (52701554 bytes)  
+	-	`sha256:0d18ac7e9515ba5d251b16eb7ecd04740b872ac115c0a71304a63eb279452305`  
+		Last Modified: Wed, 16 Dec 2026 03:56:01 GMT  
+		Size: 52.7 MB (52701540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20da2faca5459c43b6099e0ecea5116752b71356ea936f099ee314155b5a01ea`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 370.0 B  
+	-	`sha256:f1c648e72d7e3dea862b7c11b0fa321b840cf4bff87aa8bdf6c6fac7e6d10496`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 369.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `traefik:v3.8.2` - unknown; unknown
 
 ```console
-$ docker pull traefik@sha256:c0ab9950d67ee68d2b46448340b28ab8dab4506758019509d34b4b39eaae8879
+$ docker pull traefik@sha256:6cd3892955e52a5f5cc90382a9ef09723fd30a7881f60786982abf62a3630dac
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **849.7 KB (849664 bytes)**  
+-	Total Size: **1.3 MB (1257648 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b041b84217a7bc86d40328b360e07992da78732dddc0ce57509c99c0c7ff5fe9`
+-	Image ID: `sha256:dcfdd20feafe33d4a4af7e4f0582e67cf0c8ce34673d4dd7ba9e2a13ebe3d4e1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a70069f29ad7e03771106d2720094a524ef155b202193d5190481fe9ac0865f6`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
-		Size: 836.7 KB (836717 bytes)  
+	-	`sha256:75415c5dd5e7f350237950fbc6b753046f935c952512b548a451adaf1e06cd6e`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
+		Size: 1.2 MB (1244701 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9f53f41e91b4594f322a1ec58d4f53437183b8703367f92b2c66a43db68e466c`  
-		Last Modified: Thu, 10 Dec 2026 19:43:40 GMT  
+	-	`sha256:2080f558c70c46d9011cde7d4baea7e59e199408b899c118e5ebe055679a9eaa`  
+		Last Modified: Wed, 16 Dec 2026 03:55:59 GMT  
 		Size: 12.9 KB (12947 bytes)  
 		MIME: application/vnd.in-toto+json
 
