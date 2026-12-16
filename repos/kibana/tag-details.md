@@ -9,7 +9,7 @@
 ## `kibana:8.19.26`
 
 ```console
-$ docker pull kibana@sha256:e3a9f54408c5c7815be054f746c232ecfc008b3b4506d969d09543ce6e31fd41
+$ docker pull kibana@sha256:e991bb0fd8dc05630fa4436c551a4db83512683a6724384a2c2b0c0a69a824a0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22,143 +22,143 @@ $ docker pull kibana@sha256:e3a9f54408c5c7815be054f746c232ecfc008b3b4506d969d095
 ### `kibana:8.19.26` - linux; amd64
 
 ```console
-$ docker pull kibana@sha256:936611715a3580a85129d62a6967fe3371ab87124b5304b5107dac4fd2bf3d89
+$ docker pull kibana@sha256:aa59fd3442935e6960762d1ed71b5a56e9124470f318d8acb5ad6532b4e86aa2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **457.3 MB (457281592 bytes)**  
+-	Total Size: **454.9 MB (454880485 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:38f51bfcf13e6f63a4951b43b6beb48e2596b01da89d250c3e742f89bc67c57c`
+-	Image ID: `sha256:dfbfb5a10ec212aa93ece2a92c155799381d3cc0f3384851a7321cb9d8e4533d`
 -	Entrypoint: `["\/bin\/tini","--"]`
 -	Default Command: `["\/usr\/local\/bin\/kibana-docker"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:52:29 GMT
-ADD file:99999b0090aa60eb32b002ac67315dd17be1a25f6e9314695ee8096a19cd8146 in / 
-# Mon, 23 Nov 2026 10:52:29 GMT
+# Mon, 14 Dec 2026 21:28:36 GMT
+ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
+# Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:13 GMT
+# Wed, 16 Dec 2026 02:44:17 GMT
 EXPOSE map[5601/tcp:{}]
-# Wed, 02 Dec 2026 05:16:13 GMT
+# Wed, 16 Dec 2026 02:44:17 GMT
 RUN export DEBIAN_FRONTEND=noninteractive &&       apt-get update &&       apt-get install -y --no-install-recommends fontconfig fonts-liberation libnss3 curl ca-certificates &&       apt-get clean &&       rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 05:24:08 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 COPY --chown=1000:0 /usr/share/kibana /usr/share/kibana # buildkit
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 COPY --chown=0:0 /bin/tini /bin/tini # buildkit
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 COPY --chown=0:0 /usr/share/fonts/local/NotoSansCJK-Regular.ttc /usr/share/fonts/local/NotoSansCJK-Regular.ttc # buildkit
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 RUN fc-cache -v # buildkit
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 WORKDIR /usr/share/kibana
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 RUN ln -s /usr/share/kibana /opt/kibana # buildkit
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 ENV ELASTIC_CONTAINER=true
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 ENV PATH=/usr/share/kibana/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 COPY --chown=1000:0 config/kibana.yml /usr/share/kibana/config/kibana.yml # buildkit
-# Wed, 02 Dec 2026 05:24:09 GMT
+# Wed, 16 Dec 2026 02:52:08 GMT
 COPY bin/kibana-docker /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 05:24:10 GMT
+# Wed, 16 Dec 2026 02:52:09 GMT
 RUN chmod g+ws /usr/share/kibana &&     find /usr/share/kibana -gid 0 -and -not -perm /g+w -exec chmod g+w {} \; # buildkit
-# Wed, 02 Dec 2026 05:24:11 GMT
+# Wed, 16 Dec 2026 02:52:10 GMT
 RUN find / -xdev -perm -4000 -exec chmod u-s {} + # buildkit
-# Wed, 02 Dec 2026 05:24:11 GMT
+# Wed, 16 Dec 2026 02:52:10 GMT
 RUN userdel -r ubuntu && groupadd --gid 1000 kibana &&     useradd --uid 1000 --gid 1000 -G 0       --home-dir /usr/share/kibana --no-create-home       kibana # buildkit
-# Wed, 02 Dec 2026 05:24:11 GMT
+# Wed, 16 Dec 2026 02:52:10 GMT
 LABEL org.label-schema.build-date=2026-11-19T01:08:25.034Z org.label-schema.license=Elastic License org.label-schema.name=Kibana org.label-schema.schema-version=1.0 org.label-schema.url=https://www.elastic.co/products/kibana org.label-schema.usage=https://www.elastic.co/guide/en/kibana/reference/index.html org.label-schema.vcs-ref=0baf8aa34687497ca0b63168a93c358fc405bd59 org.label-schema.vcs-url=https://github.com/elastic/kibana org.label-schema.vendor=Elastic org.label-schema.version=8.19.26 org.opencontainers.image.created=2026-11-19T01:08:25.034Z org.opencontainers.image.documentation=https://www.elastic.co/guide/en/kibana/reference/index.html org.opencontainers.image.licenses=Elastic License org.opencontainers.image.revision=0baf8aa34687497ca0b63168a93c358fc405bd59 org.opencontainers.image.source=https://github.com/elastic/kibana org.opencontainers.image.title=Kibana org.opencontainers.image.url=https://www.elastic.co/products/kibana org.opencontainers.image.vendor=Elastic org.opencontainers.image.version=8.19.26
-# Wed, 02 Dec 2026 05:24:11 GMT
+# Wed, 16 Dec 2026 02:52:10 GMT
 ENTRYPOINT ["/bin/tini" "--"]
-# Wed, 02 Dec 2026 05:24:11 GMT
+# Wed, 16 Dec 2026 02:52:10 GMT
 CMD ["/usr/local/bin/kibana-docker"]
-# Wed, 02 Dec 2026 05:24:11 GMT
+# Wed, 16 Dec 2026 02:52:10 GMT
 USER 1000
 ```
 
 -	Layers:
-	-	`sha256:245c91b0e5fdf53496508e0512203aedfb2d8e88a84e17c78745832cfec9fa71`  
-		Last Modified: Mon, 23 Nov 2026 11:43:28 GMT  
-		Size: 29.8 MB (29793821 bytes)  
+	-	`sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55`  
+		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
+		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:31f57e0f95bb95e5872248136c79346110e9c480091cbc70f8387b83533f625a`  
-		Last Modified: Wed, 02 Dec 2026 05:25:10 GMT  
-		Size: 11.8 MB (11818633 bytes)  
+	-	`sha256:2291fc3d5eb597bfea731952f62688077cf744ceb61c17e4e64351f190e60c4e`  
+		Last Modified: Wed, 16 Dec 2026 02:53:23 GMT  
+		Size: 9.4 MB (9416664 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f1c91319892e436f47c968e8bf183ec7b3783699e01650f5f0bb2a559a5acc0`  
-		Last Modified: Wed, 02 Dec 2026 05:25:17 GMT  
-		Size: 399.0 MB (399025145 bytes)  
+	-	`sha256:106c60688628cec5b644aa412fd5710bbf1677fea5d4c7e7a6553922bff28fdf`  
+		Last Modified: Wed, 16 Dec 2026 02:53:30 GMT  
+		Size: 399.0 MB (399024020 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1bec9ed4bfd28da0e10a5828ca2bab31de780b01fb37607dc23aad4f306c842d`  
-		Last Modified: Wed, 02 Dec 2026 05:25:09 GMT  
-		Size: 9.5 KB (9526 bytes)  
+	-	`sha256:cbd3693aaebe13488a1cd62b0fba1a0903b11d203f8919c91208176220ddc6f7`  
+		Last Modified: Wed, 16 Dec 2026 02:53:23 GMT  
+		Size: 9.5 KB (9528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a488278d8ebe86213edd407651bec266c46393b3216d9818ab5fe1fa60e1f36`  
-		Last Modified: Wed, 02 Dec 2026 05:25:10 GMT  
-		Size: 16.5 MB (16460481 bytes)  
+	-	`sha256:76177ad678c96f39a5d5cd32c731088cc7661bd2ab9ffbfd4df5e88c4de5927f`  
+		Last Modified: Wed, 16 Dec 2026 02:53:23 GMT  
+		Size: 16.5 MB (16460482 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b0f35cfece24b904b77862ca29b7340e75eed05ea792d5a2f065672c22abb8aa`  
-		Last Modified: Wed, 02 Dec 2026 05:25:10 GMT  
-		Size: 5.2 KB (5240 bytes)  
+	-	`sha256:dc1d3675d32f2d668a79b05853979909cc63f443e6f8a5bb3b5c42bed9989c1f`  
+		Last Modified: Wed, 16 Dec 2026 02:53:24 GMT  
+		Size: 5.2 KB (5236 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b1036eebbc431d4cb3d91765375e434892f388b9c005fa65394bbcc4022d38d`  
-		Last Modified: Wed, 02 Dec 2026 05:25:11 GMT  
-		Size: 132.0 B  
+	-	`sha256:81120f2615a545745b33baf25dd71fd03b03c4bbbaa46032f80ffe50e1eaf337`  
+		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
+		Size: 131.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f493c7b523751b04feeef4dbf93fb39c474d6b140ab545b54d024a889dde352`  
-		Last Modified: Wed, 02 Dec 2026 05:25:11 GMT  
+	-	`sha256:a562727bd081f935016c84caa9de0ca125383925bfe1bdcfc762242cd9b9d4de`  
+		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
 		Size: 397.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f997da32f45b5255ab339866ad662bec2588d8ce339e733c0776e45b43e89c50`  
-		Last Modified: Wed, 02 Dec 2026 05:25:11 GMT  
-		Size: 4.8 KB (4822 bytes)  
+	-	`sha256:a8716319b5392572b709b4642d470d4511467e4d4e1e0b9ef8fdf2c3563dcb7a`  
+		Last Modified: Wed, 16 Dec 2026 02:53:25 GMT  
+		Size: 4.8 KB (4816 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54c8cdaee8256e4a4b5f7b531efa5c507ce4d761bdf6394552573493f2eb0096`  
-		Last Modified: Wed, 02 Dec 2026 05:25:12 GMT  
-		Size: 399.0 B  
+	-	`sha256:20794e027043baea355a0bc3a6ceb65b8c42fb3d917d408479ecd0ab250ea7da`  
+		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
+		Size: 397.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7def6dcb580d76d4389685c86dd3c264d19a5eabd7a6986884c1168e4fa526c9`  
-		Last Modified: Wed, 02 Dec 2026 05:25:12 GMT  
-		Size: 161.7 KB (161739 bytes)  
+	-	`sha256:ecef01838850fd5e3f5ea30802ee802f1d0a9525f7c1f7bc12a859a5c7589f31`  
+		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
+		Size: 161.7 KB (161734 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b18f2ba7037c28ddfb5021641618e7138b5980590ea1d7c53a2047ec8aa51c7`  
-		Last Modified: Wed, 02 Dec 2026 05:25:13 GMT  
-		Size: 1.2 KB (1225 bytes)  
+	-	`sha256:f76ad86e32b3bc5fa51d8173a8137f246f7f2288cccebd65b0a8b58d7a02904d`  
+		Last Modified: Wed, 16 Dec 2026 02:53:26 GMT  
+		Size: 1.2 KB (1223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kibana:8.19.26` - unknown; unknown
 
 ```console
-$ docker pull kibana@sha256:04b68825e0d52919ac543da0afe9e50b73251a4764378633f1cefc6d048b4096
+$ docker pull kibana@sha256:0ebe203bad9810a18b416a69dcd424e3d1af419a1f69e1b768bb52020e634469
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.8 MB (4766474 bytes)**  
+-	Total Size: **5.0 MB (4951187 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c96814a51398a57610451c8c3fdc841087fc5af68c18565ae14df2ae58cdd37`
+-	Image ID: `sha256:223f096f1d4a42e7ab77dbbd4b7850c951295c0b072d7e9991b13127e10ddeed`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e9c32a07f212f10b4a153a664b908c2c76b30e031ec3527de78032da28b190a`  
-		Last Modified: Wed, 02 Dec 2026 05:25:09 GMT  
-		Size: 4.7 MB (4725547 bytes)  
+	-	`sha256:56b0aa051419933eecee806ae41da01b9aab90fd2d3c5d16e289e138563e53a0`  
+		Last Modified: Wed, 16 Dec 2026 02:53:23 GMT  
+		Size: 4.9 MB (4910272 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:313ff2161accf2efcd05efe84985cdc2e25a885b34fa69f47d9f239d240e1732`  
-		Last Modified: Wed, 02 Dec 2026 05:25:09 GMT  
-		Size: 40.9 KB (40927 bytes)  
+	-	`sha256:124a9023439d4b4efcc6af4caa1767e3c1b832a6b75b714bc65f7e58e7033d6d`  
+		Last Modified: Wed, 16 Dec 2026 02:53:23 GMT  
+		Size: 40.9 KB (40915 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `kibana:8.19.26` - linux; arm64 variant v8
