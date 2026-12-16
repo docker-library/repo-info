@@ -16,7 +16,7 @@
 ## `kapacitor:1.7`
 
 ```console
-$ docker pull kapacitor@sha256:0ecb188e51740555cf44295122d63df9b6bb9cc38878a595138722473cc65781
+$ docker pull kapacitor@sha256:bd50e1e05e8a2d204fe6099385736499604afa31a689e0cb252576e8e04eb881
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29,193 +29,193 @@ $ docker pull kapacitor@sha256:0ecb188e51740555cf44295122d63df9b6bb9cc38878a5951
 ### `kapacitor:1.7` - linux; amd64
 
 ```console
-$ docker pull kapacitor@sha256:7a147188b8a7f77b1ba776ec6e2dd74bbb6e39406aa8a9237b70d2eedbd30dda
+$ docker pull kapacitor@sha256:5da80d20a1527733d00b0937d611123042f589ba01ba897ca3fc80af8039ac76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **165.0 MB (164969492 bytes)**  
+-	Total Size: **165.5 MB (165505785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b85feec2d34beb32f1ef66e7f747f3726403b64409327acb06e65b09495d592d`
+-	Image ID: `sha256:902485832d71927e50d4f8574151ceb75f85037d18bdc5749cbc33238876382a`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:27 GMT
-ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
-# Tue, 17 Nov 2026 09:18:27 GMT
+# Mon, 14 Dec 2026 20:14:13 GMT
+ADD file:ce53e00103d03b64ec318929664474576ed41d42faedfc5e39176cabf8dedb07 in / 
+# Mon, 14 Dec 2026 20:14:13 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:09:54 GMT
+# Wed, 16 Dec 2026 02:25:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:22:29 GMT
+# Wed, 16 Dec 2026 03:23:23 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 ENV KAPACITOR_VERSION=1.7.7
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 9D539D90D3328DC7D6C8D3B9D8FF8E1F7DF8B07E &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028`  
-		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
-		Size: 30.1 MB (30069815 bytes)  
+	-	`sha256:c9d5474fbbdf42c1b4618ae53b4ed8653f0d60cf1e3bc0f062290a0c717df00a`  
+		Last Modified: Mon, 14 Dec 2026 21:35:32 GMT  
+		Size: 29.9 MB (29877208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba289bf7917cc3690a1d142485d35c2c92979a691772ec44a0a9ea481ea0619a`  
-		Last Modified: Fri, 20 Nov 2026 03:10:02 GMT  
-		Size: 7.1 MB (7067016 bytes)  
+	-	`sha256:9d8d993b842210e98a809dcdd0407dd60267560e060849e737c1d6737254128c`  
+		Last Modified: Wed, 16 Dec 2026 02:25:38 GMT  
+		Size: 7.0 MB (7049704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:942239e2f4982c120d14bb7d018a608ce85d45ab32244a88041b0379b74a7438`  
-		Last Modified: Fri, 20 Nov 2026 04:22:50 GMT  
-		Size: 55.8 MB (55780397 bytes)  
+	-	`sha256:9bb2e2d9d96a2c75f4503ff4d3df85c209487227998b9d3c95a3cebbb4ee1871`  
+		Last Modified: Wed, 16 Dec 2026 03:23:44 GMT  
+		Size: 56.5 MB (56526632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c480ad3e39c6f02e62c477c668ee11e4861a97f48a063acb92d82d76a4d3fd7`  
-		Last Modified: Fri, 20 Nov 2026 04:22:50 GMT  
-		Size: 72.1 MB (72051743 bytes)  
+	-	`sha256:ec6f6c4a73b2d57ccf9eda0cc89df896db8a7dd0b874f32f65d1c07aa9c18284`  
+		Last Modified: Wed, 16 Dec 2026 03:23:44 GMT  
+		Size: 72.1 MB (72051721 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e382c0eb088af64e8080cbd7ff6c29ec0e328a70a0d5393c560e1e4e3b4791`  
-		Last Modified: Fri, 20 Nov 2026 04:22:48 GMT  
-		Size: 225.0 B  
+	-	`sha256:068b06d91aab7a94f9cec98868fefc57e7b4e57d5c9bf0034e65623017b8ea62`  
+		Last Modified: Wed, 16 Dec 2026 03:23:41 GMT  
+		Size: 224.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb43ecf0dfd83b3eb92b991b79a3353d9c083557af875772e0c8df0039b0ad87`  
-		Last Modified: Fri, 20 Nov 2026 04:22:48 GMT  
+	-	`sha256:849ba5c37ed9a454ed1461f5caa29ce7bdd970f56fd0ed59e9b80a5e1feab7d5`  
+		Last Modified: Wed, 16 Dec 2026 03:23:41 GMT  
 		Size: 296.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:1.7` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:2fa058f36cf294fcbc69bcc52cd37fa0f794bef7805cc88644857b370bd14c54
+$ docker pull kapacitor@sha256:6a98f5d22600e77b273ba1cad4719e614d5e5cb48ee8fcfcaa1aa4339e6a7b9e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3715176 bytes)**  
+-	Total Size: **4.1 MB (4127722 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ec23b449aa2feb42ca138729a542d7ee88f25c025a0bc678030aec7b7a6a83b`
+-	Image ID: `sha256:da337e6adfbdac8a169fa07d9e1f4f9a03bc9590e26006c0e396b6b639aa6f57`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1b8c1c8d09e462768ca777bffc627611faab36d0d88a18249d580712d557421a`  
-		Last Modified: Fri, 20 Nov 2026 04:22:48 GMT  
-		Size: 3.7 MB (3700460 bytes)  
+	-	`sha256:56bd50e9dc4d8a45d89318aef801b0c5bf40ee64882aaff509e889c87b1a853c`  
+		Last Modified: Wed, 16 Dec 2026 03:23:41 GMT  
+		Size: 4.1 MB (4113006 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:15533a26877307963f6d86c82c440dcc73eb700f845e7253033243ecf31d4e19`  
-		Last Modified: Fri, 20 Nov 2026 04:22:48 GMT  
+	-	`sha256:fc6b56803bf08c5fdb0dc780985aef51948d24ad1fbbb12700942c0071074a64`  
+		Last Modified: Wed, 16 Dec 2026 03:23:41 GMT  
 		Size: 14.7 KB (14716 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `kapacitor:1.7` - linux; arm64 variant v8
 
 ```console
-$ docker pull kapacitor@sha256:cd93280e6523b914fde8eff5eaf6fc3a46386be3ac5c4be40c1fc9a516e59829
+$ docker pull kapacitor@sha256:e2c09eb69f13a8ebcf391773b0eb7f277e01074ca96d924a115df8c7c919d791
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **158.1 MB (158095784 bytes)**  
+-	Total Size: **158.7 MB (158718215 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ce67733d20a76cbbf8566269331de39a3683e13e3da70785c39379b8c9f66413`
+-	Image ID: `sha256:9265d95d12cc10a745e3f84628da2055f78d6b0730b7a17cfa7d11b58a31992d`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:10:17 GMT
+# Wed, 16 Dec 2026 02:26:25 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:23:11 GMT
+# Wed, 16 Dec 2026 04:07:31 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 ENV KAPACITOR_VERSION=1.7.7
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 9D539D90D3328DC7D6C8D3B9D8FF8E1F7DF8B07E &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:23:16 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:23:16 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:23:16 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc4aad13eb428c7c52aa688d043cc7b27ecee97beae97d644adaaceafc6294c4`  
-		Last Modified: Fri, 20 Nov 2026 03:10:24 GMT  
-		Size: 7.0 MB (7021928 bytes)  
+	-	`sha256:aa1b209c09818844fed1bb03d4b9e524d104a471d16fd82f0ba2a85998a72ceb`  
+		Last Modified: Wed, 16 Dec 2026 02:26:33 GMT  
+		Size: 7.0 MB (7007631 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:904b69a4f7c59b3855d72080912c107cefb1435be8d87d6de5bb12a3491f87fd`  
-		Last Modified: Fri, 20 Nov 2026 04:23:31 GMT  
-		Size: 55.3 MB (55257607 bytes)  
+	-	`sha256:c4c85d30ddd787359c0b90327945a6b0d579690252759065c656b24f79c08853`  
+		Last Modified: Wed, 16 Dec 2026 04:07:51 GMT  
+		Size: 56.1 MB (56085421 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de8c01385617ea45b784c48c54b77e2ee6c28ebbd3aed0497ff2c247b92bff69`  
-		Last Modified: Fri, 20 Nov 2026 04:23:31 GMT  
-		Size: 67.8 MB (67814327 bytes)  
+	-	`sha256:5e1cc58fe8896c86935abe7663b51a4c6aabb5f78d19a5eb2ddb38cf93016217`  
+		Last Modified: Wed, 16 Dec 2026 04:07:51 GMT  
+		Size: 67.8 MB (67814273 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb9046233afdb324cb570020a69701ee968a47ece1196f93a6621fe13e344f17`  
-		Last Modified: Fri, 20 Nov 2026 04:23:28 GMT  
-		Size: 223.0 B  
+	-	`sha256:63b1e8a6469134f7ef27fcfb681befee6c9c6abf9626630f22037ac595be3588`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 227.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbdc38e0b09aeff90b014a0cc6c5ae2dacdb0103a5bd784769f874ce6b499d7e`  
-		Last Modified: Fri, 20 Nov 2026 04:23:28 GMT  
-		Size: 298.0 B  
+	-	`sha256:d94907c37c4319ae61495aa82fd43b1432d15e797a96dabc86be94558714f1df`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 296.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:1.7` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:e04467ae5e92111cf508dbe4cc55ccd7be78e598504d773f4e4d333fe3eb95eb
+$ docker pull kapacitor@sha256:83f4e66bb7f6ac680cb7b90f6d7ea60c7052cc0e2dd13e69fc422d39cde79046
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3714733 bytes)**  
+-	Total Size: **4.1 MB (4125813 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:81c3c82104fa2e31d618e4bb155499872f28370743fd4cf824c7bc85dd46fe4c`
+-	Image ID: `sha256:f6465fdb05778194ec936901966676b54cc8c44813d91d5d0e38327b91641006`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:09da970e30a53d363844a66975208f57bc76226a62f38ca05713220f6d8067c3`  
-		Last Modified: Fri, 20 Nov 2026 04:23:29 GMT  
-		Size: 3.7 MB (3699922 bytes)  
+	-	`sha256:19bec0c514d8d8d1ccdd2def192c94005856c18171829a7335fafd8b59ddb1dd`  
+		Last Modified: Wed, 16 Dec 2026 04:07:49 GMT  
+		Size: 4.1 MB (4111003 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d886cf0812f6c1c2f7a079450a3e80b87c1a9c42070da25f6f1ef6c6bdf99a3a`  
-		Last Modified: Fri, 20 Nov 2026 04:23:28 GMT  
-		Size: 14.8 KB (14811 bytes)  
+	-	`sha256:59eeb0f6b61f1f15d98f1cce15268dd6c97c760221b0ad939cb277c143762d49`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 14.8 KB (14810 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kapacitor:1.7-alpine`
@@ -322,7 +322,7 @@ $ docker pull kapacitor@sha256:96e0dc8c80c209857de1c63820cbf845fd3e215bbef18e136
 ## `kapacitor:1.7.7`
 
 ```console
-$ docker pull kapacitor@sha256:0ecb188e51740555cf44295122d63df9b6bb9cc38878a595138722473cc65781
+$ docker pull kapacitor@sha256:bd50e1e05e8a2d204fe6099385736499604afa31a689e0cb252576e8e04eb881
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -335,193 +335,193 @@ $ docker pull kapacitor@sha256:0ecb188e51740555cf44295122d63df9b6bb9cc38878a5951
 ### `kapacitor:1.7.7` - linux; amd64
 
 ```console
-$ docker pull kapacitor@sha256:7a147188b8a7f77b1ba776ec6e2dd74bbb6e39406aa8a9237b70d2eedbd30dda
+$ docker pull kapacitor@sha256:5da80d20a1527733d00b0937d611123042f589ba01ba897ca3fc80af8039ac76
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **165.0 MB (164969492 bytes)**  
+-	Total Size: **165.5 MB (165505785 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b85feec2d34beb32f1ef66e7f747f3726403b64409327acb06e65b09495d592d`
+-	Image ID: `sha256:902485832d71927e50d4f8574151ceb75f85037d18bdc5749cbc33238876382a`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:27 GMT
-ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
-# Tue, 17 Nov 2026 09:18:27 GMT
+# Mon, 14 Dec 2026 20:14:13 GMT
+ADD file:ce53e00103d03b64ec318929664474576ed41d42faedfc5e39176cabf8dedb07 in / 
+# Mon, 14 Dec 2026 20:14:13 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:09:54 GMT
+# Wed, 16 Dec 2026 02:25:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:22:29 GMT
+# Wed, 16 Dec 2026 03:23:23 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 ENV KAPACITOR_VERSION=1.7.7
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 9D539D90D3328DC7D6C8D3B9D8FF8E1F7DF8B07E &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:22:35 GMT
+# Wed, 16 Dec 2026 03:23:28 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028`  
-		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
-		Size: 30.1 MB (30069815 bytes)  
+	-	`sha256:c9d5474fbbdf42c1b4618ae53b4ed8653f0d60cf1e3bc0f062290a0c717df00a`  
+		Last Modified: Mon, 14 Dec 2026 21:35:32 GMT  
+		Size: 29.9 MB (29877208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba289bf7917cc3690a1d142485d35c2c92979a691772ec44a0a9ea481ea0619a`  
-		Last Modified: Fri, 20 Nov 2026 03:10:02 GMT  
-		Size: 7.1 MB (7067016 bytes)  
+	-	`sha256:9d8d993b842210e98a809dcdd0407dd60267560e060849e737c1d6737254128c`  
+		Last Modified: Wed, 16 Dec 2026 02:25:38 GMT  
+		Size: 7.0 MB (7049704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:942239e2f4982c120d14bb7d018a608ce85d45ab32244a88041b0379b74a7438`  
-		Last Modified: Fri, 20 Nov 2026 04:22:50 GMT  
-		Size: 55.8 MB (55780397 bytes)  
+	-	`sha256:9bb2e2d9d96a2c75f4503ff4d3df85c209487227998b9d3c95a3cebbb4ee1871`  
+		Last Modified: Wed, 16 Dec 2026 03:23:44 GMT  
+		Size: 56.5 MB (56526632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c480ad3e39c6f02e62c477c668ee11e4861a97f48a063acb92d82d76a4d3fd7`  
-		Last Modified: Fri, 20 Nov 2026 04:22:50 GMT  
-		Size: 72.1 MB (72051743 bytes)  
+	-	`sha256:ec6f6c4a73b2d57ccf9eda0cc89df896db8a7dd0b874f32f65d1c07aa9c18284`  
+		Last Modified: Wed, 16 Dec 2026 03:23:44 GMT  
+		Size: 72.1 MB (72051721 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e382c0eb088af64e8080cbd7ff6c29ec0e328a70a0d5393c560e1e4e3b4791`  
-		Last Modified: Fri, 20 Nov 2026 04:22:48 GMT  
-		Size: 225.0 B  
+	-	`sha256:068b06d91aab7a94f9cec98868fefc57e7b4e57d5c9bf0034e65623017b8ea62`  
+		Last Modified: Wed, 16 Dec 2026 03:23:41 GMT  
+		Size: 224.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb43ecf0dfd83b3eb92b991b79a3353d9c083557af875772e0c8df0039b0ad87`  
-		Last Modified: Fri, 20 Nov 2026 04:22:48 GMT  
+	-	`sha256:849ba5c37ed9a454ed1461f5caa29ce7bdd970f56fd0ed59e9b80a5e1feab7d5`  
+		Last Modified: Wed, 16 Dec 2026 03:23:41 GMT  
 		Size: 296.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:1.7.7` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:2fa058f36cf294fcbc69bcc52cd37fa0f794bef7805cc88644857b370bd14c54
+$ docker pull kapacitor@sha256:6a98f5d22600e77b273ba1cad4719e614d5e5cb48ee8fcfcaa1aa4339e6a7b9e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3715176 bytes)**  
+-	Total Size: **4.1 MB (4127722 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ec23b449aa2feb42ca138729a542d7ee88f25c025a0bc678030aec7b7a6a83b`
+-	Image ID: `sha256:da337e6adfbdac8a169fa07d9e1f4f9a03bc9590e26006c0e396b6b639aa6f57`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1b8c1c8d09e462768ca777bffc627611faab36d0d88a18249d580712d557421a`  
-		Last Modified: Fri, 20 Nov 2026 04:22:48 GMT  
-		Size: 3.7 MB (3700460 bytes)  
+	-	`sha256:56bd50e9dc4d8a45d89318aef801b0c5bf40ee64882aaff509e889c87b1a853c`  
+		Last Modified: Wed, 16 Dec 2026 03:23:41 GMT  
+		Size: 4.1 MB (4113006 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:15533a26877307963f6d86c82c440dcc73eb700f845e7253033243ecf31d4e19`  
-		Last Modified: Fri, 20 Nov 2026 04:22:48 GMT  
+	-	`sha256:fc6b56803bf08c5fdb0dc780985aef51948d24ad1fbbb12700942c0071074a64`  
+		Last Modified: Wed, 16 Dec 2026 03:23:41 GMT  
 		Size: 14.7 KB (14716 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `kapacitor:1.7.7` - linux; arm64 variant v8
 
 ```console
-$ docker pull kapacitor@sha256:cd93280e6523b914fde8eff5eaf6fc3a46386be3ac5c4be40c1fc9a516e59829
+$ docker pull kapacitor@sha256:e2c09eb69f13a8ebcf391773b0eb7f277e01074ca96d924a115df8c7c919d791
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **158.1 MB (158095784 bytes)**  
+-	Total Size: **158.7 MB (158718215 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ce67733d20a76cbbf8566269331de39a3683e13e3da70785c39379b8c9f66413`
+-	Image ID: `sha256:9265d95d12cc10a745e3f84628da2055f78d6b0730b7a17cfa7d11b58a31992d`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:10:17 GMT
+# Wed, 16 Dec 2026 02:26:25 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:23:11 GMT
+# Wed, 16 Dec 2026 04:07:31 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 ENV KAPACITOR_VERSION=1.7.7
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 9D539D90D3328DC7D6C8D3B9D8FF8E1F7DF8B07E &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:23:15 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:23:16 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:23:16 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:23:16 GMT
+# Wed, 16 Dec 2026 04:07:36 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc4aad13eb428c7c52aa688d043cc7b27ecee97beae97d644adaaceafc6294c4`  
-		Last Modified: Fri, 20 Nov 2026 03:10:24 GMT  
-		Size: 7.0 MB (7021928 bytes)  
+	-	`sha256:aa1b209c09818844fed1bb03d4b9e524d104a471d16fd82f0ba2a85998a72ceb`  
+		Last Modified: Wed, 16 Dec 2026 02:26:33 GMT  
+		Size: 7.0 MB (7007631 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:904b69a4f7c59b3855d72080912c107cefb1435be8d87d6de5bb12a3491f87fd`  
-		Last Modified: Fri, 20 Nov 2026 04:23:31 GMT  
-		Size: 55.3 MB (55257607 bytes)  
+	-	`sha256:c4c85d30ddd787359c0b90327945a6b0d579690252759065c656b24f79c08853`  
+		Last Modified: Wed, 16 Dec 2026 04:07:51 GMT  
+		Size: 56.1 MB (56085421 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de8c01385617ea45b784c48c54b77e2ee6c28ebbd3aed0497ff2c247b92bff69`  
-		Last Modified: Fri, 20 Nov 2026 04:23:31 GMT  
-		Size: 67.8 MB (67814327 bytes)  
+	-	`sha256:5e1cc58fe8896c86935abe7663b51a4c6aabb5f78d19a5eb2ddb38cf93016217`  
+		Last Modified: Wed, 16 Dec 2026 04:07:51 GMT  
+		Size: 67.8 MB (67814273 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb9046233afdb324cb570020a69701ee968a47ece1196f93a6621fe13e344f17`  
-		Last Modified: Fri, 20 Nov 2026 04:23:28 GMT  
-		Size: 223.0 B  
+	-	`sha256:63b1e8a6469134f7ef27fcfb681befee6c9c6abf9626630f22037ac595be3588`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 227.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbdc38e0b09aeff90b014a0cc6c5ae2dacdb0103a5bd784769f874ce6b499d7e`  
-		Last Modified: Fri, 20 Nov 2026 04:23:28 GMT  
-		Size: 298.0 B  
+	-	`sha256:d94907c37c4319ae61495aa82fd43b1432d15e797a96dabc86be94558714f1df`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 296.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:1.7.7` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:e04467ae5e92111cf508dbe4cc55ccd7be78e598504d773f4e4d333fe3eb95eb
+$ docker pull kapacitor@sha256:83f4e66bb7f6ac680cb7b90f6d7ea60c7052cc0e2dd13e69fc422d39cde79046
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3714733 bytes)**  
+-	Total Size: **4.1 MB (4125813 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:81c3c82104fa2e31d618e4bb155499872f28370743fd4cf824c7bc85dd46fe4c`
+-	Image ID: `sha256:f6465fdb05778194ec936901966676b54cc8c44813d91d5d0e38327b91641006`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:09da970e30a53d363844a66975208f57bc76226a62f38ca05713220f6d8067c3`  
-		Last Modified: Fri, 20 Nov 2026 04:23:29 GMT  
-		Size: 3.7 MB (3699922 bytes)  
+	-	`sha256:19bec0c514d8d8d1ccdd2def192c94005856c18171829a7335fafd8b59ddb1dd`  
+		Last Modified: Wed, 16 Dec 2026 04:07:49 GMT  
+		Size: 4.1 MB (4111003 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d886cf0812f6c1c2f7a079450a3e80b87c1a9c42070da25f6f1ef6c6bdf99a3a`  
-		Last Modified: Fri, 20 Nov 2026 04:23:28 GMT  
-		Size: 14.8 KB (14811 bytes)  
+	-	`sha256:59eeb0f6b61f1f15d98f1cce15268dd6c97c760221b0ad939cb277c143762d49`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 14.8 KB (14810 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kapacitor:1.7.7-alpine`
@@ -628,7 +628,7 @@ $ docker pull kapacitor@sha256:96e0dc8c80c209857de1c63820cbf845fd3e215bbef18e136
 ## `kapacitor:1.8`
 
 ```console
-$ docker pull kapacitor@sha256:058826592fef490b7f998fa371f42958495e2c68e700c362cebb405d646352b3
+$ docker pull kapacitor@sha256:e89a4057b0b8ced3f15ed404f6ee38536a15abe03844dd7e0c570814436f9c9a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -641,192 +641,192 @@ $ docker pull kapacitor@sha256:058826592fef490b7f998fa371f42958495e2c68e700c362c
 ### `kapacitor:1.8` - linux; amd64
 
 ```console
-$ docker pull kapacitor@sha256:b7ef68376a9a3fdf75331c130522f356aa0566d05e66dc781597985d0ba2137e
+$ docker pull kapacitor@sha256:c8c04c16ef594f396a2e5bc54d94b020eec89f5568fda86815ad5a87ac14343a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **198.7 MB (198727593 bytes)**  
+-	Total Size: **199.3 MB (199263824 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b934d18d95edbb0b59e256879865da4162b403740dc470a979d74c350e7a823d`
+-	Image ID: `sha256:f3a43b6d090170dcf5a75a3926e4402d0a6f17b698313b1b043f43437278e958`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:27 GMT
-ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
-# Tue, 17 Nov 2026 09:18:27 GMT
+# Mon, 14 Dec 2026 20:14:13 GMT
+ADD file:ce53e00103d03b64ec318929664474576ed41d42faedfc5e39176cabf8dedb07 in / 
+# Mon, 14 Dec 2026 20:14:13 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:09:54 GMT
+# Wed, 16 Dec 2026 02:25:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:22:33 GMT
+# Wed, 16 Dec 2026 03:37:47 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 ENV KAPACITOR_VERSION=1.8.9
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 24C975CBA61A024EE1B631787C3D57159FC2F927 &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028`  
-		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
-		Size: 30.1 MB (30069815 bytes)  
+	-	`sha256:c9d5474fbbdf42c1b4618ae53b4ed8653f0d60cf1e3bc0f062290a0c717df00a`  
+		Last Modified: Mon, 14 Dec 2026 21:35:32 GMT  
+		Size: 29.9 MB (29877208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba289bf7917cc3690a1d142485d35c2c92979a691772ec44a0a9ea481ea0619a`  
-		Last Modified: Fri, 20 Nov 2026 03:10:02 GMT  
-		Size: 7.1 MB (7067016 bytes)  
+	-	`sha256:9d8d993b842210e98a809dcdd0407dd60267560e060849e737c1d6737254128c`  
+		Last Modified: Wed, 16 Dec 2026 02:25:38 GMT  
+		Size: 7.0 MB (7049704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b383563932bef083085f2fa2d907008bb74b8715602d9ae8aa8989ffc1da649`  
-		Last Modified: Fri, 20 Nov 2026 04:23:02 GMT  
-		Size: 55.8 MB (55780386 bytes)  
+	-	`sha256:29a59badce7b64c5cdcb6c2065a48bfdebc4f1e7178976fc14b23bae616ea851`  
+		Last Modified: Wed, 16 Dec 2026 03:38:18 GMT  
+		Size: 56.5 MB (56526563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26f1c638cc5ef36636c182d8ed98b9db3e2ee4a866ca010920504e0e129da1c6`  
-		Last Modified: Fri, 20 Nov 2026 04:23:04 GMT  
-		Size: 105.8 MB (105809852 bytes)  
+	-	`sha256:f79c310ab5ae42eebd03c9af400aa0f0eaf6ee34516ad411cda6d4c45c1fd904`  
+		Last Modified: Wed, 16 Dec 2026 03:38:19 GMT  
+		Size: 105.8 MB (105809828 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4f4c100aa75d51b3feaa03d8ee8317103335587874c19b485c798dba08c9dc8`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 227.0 B  
+	-	`sha256:99d8554f68c844775cd11c7540e0d6527f3470ddad3e09f6f0e68e9bec3f7693`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 226.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19eec79c1de7648249b80b0e5b2ae40eeaceb3da4875624ecc1681e88811299b`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 297.0 B  
+	-	`sha256:f68cc1221af3bae0fb4cf260de2ab4965646520b8234e470c9e9b64892ec67c6`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 295.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:1.8` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:1d32630fdf1c20827eeb84d178d22fbd4c9a92418e8a0aab29a8f449dcb278d6
+$ docker pull kapacitor@sha256:0ea3044f624e0063aa45162878f56d1e8e3b5ad0c4070a28b4236f165fa50e2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3753896 bytes)**  
+-	Total Size: **4.2 MB (4237028 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aac393ed9fc85b570650346be1a1a7cb548262292ab79079b8617b7a386306d7`
+-	Image ID: `sha256:1b45d8d5587445aac3199408ea16205e9d06cb9c50d164299f27ac16ba5f9f1f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:03c7336d07c93dae454a19b35c49180f01ea91dd0b3287bc01b39265acf25620`  
-		Last Modified: Fri, 20 Nov 2026 04:23:01 GMT  
-		Size: 3.7 MB (3738873 bytes)  
+	-	`sha256:ca612708aba9ea0302863cc60171a2cc0300947c763459c417fda8859f602ecc`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 4.2 MB (4222006 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c79efab25d4aaa0d222fa3f348acbff889c90660437d7efe7a418d709d2fe859`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 15.0 KB (15023 bytes)  
+	-	`sha256:9fe84b0764c1a2fb2ccaeee1d9a39998173026c5f6b04e2b3273d64c4c320ce3`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 15.0 KB (15022 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `kapacitor:1.8` - linux; arm64 variant v8
 
 ```console
-$ docker pull kapacitor@sha256:827cdb37d62bca0e24c8adde5c54913fcf157e3dab4cdbfb39709f434c6b2ee3
+$ docker pull kapacitor@sha256:5395052b7bf55c1e970cd30b1413ce8e128ba3314876bda4c4eaa1f4d5205318
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **188.7 MB (188671744 bytes)**  
+-	Total Size: **189.3 MB (189294141 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cfa02fe7a098065662572939a7977c8b6d66162949876c5792f0e80d910570b0`
+-	Image ID: `sha256:e62192ccdc7aa2819d7bc120c8aa6112d839d96d8d17ef5396c734775097bf64`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:10:17 GMT
+# Wed, 16 Dec 2026 02:26:25 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:23:11 GMT
+# Wed, 16 Dec 2026 04:07:32 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 ENV KAPACITOR_VERSION=1.8.9
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 24C975CBA61A024EE1B631787C3D57159FC2F927 &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc4aad13eb428c7c52aa688d043cc7b27ecee97beae97d644adaaceafc6294c4`  
-		Last Modified: Fri, 20 Nov 2026 03:10:24 GMT  
-		Size: 7.0 MB (7021928 bytes)  
+	-	`sha256:aa1b209c09818844fed1bb03d4b9e524d104a471d16fd82f0ba2a85998a72ceb`  
+		Last Modified: Wed, 16 Dec 2026 02:26:33 GMT  
+		Size: 7.0 MB (7007631 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a5759654418e883df1f52008cd4c9760c393afabae4c0cd6d01a720da358b85`  
-		Last Modified: Fri, 20 Nov 2026 04:23:41 GMT  
-		Size: 55.3 MB (55257610 bytes)  
+	-	`sha256:43f09c874075e234e1b7da15c4ec517646ce5596ea18c6cadc82f3ff0b627a54`  
+		Last Modified: Wed, 16 Dec 2026 04:08:01 GMT  
+		Size: 56.1 MB (56085419 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0ce27b3958c2783676b9f3c150118e08430a4d56f200f7ad37874da161cc856`  
-		Last Modified: Fri, 20 Nov 2026 04:23:42 GMT  
-		Size: 98.4 MB (98390282 bytes)  
+	-	`sha256:8b7908dd7d236f5377a4174a1bc0d8f1696e2a8bc86e437e09f2773905ae7ba2`  
+		Last Modified: Wed, 16 Dec 2026 04:08:01 GMT  
+		Size: 98.4 MB (98390201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66ce76180bacf6a6064b95fbe78fc22190d0ecfac718604f62505ff8969443c5`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 226.0 B  
+	-	`sha256:a3eb1a68911068bab914f238862323da157ddb3918ef03d1ba03eb956182307e`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
+		Size: 227.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:705b1033663d5aa7c4e765849d1341d4d709d33ea2e47af63124e22f2b0395dd`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 297.0 B  
+	-	`sha256:d94907c37c4319ae61495aa82fd43b1432d15e797a96dabc86be94558714f1df`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 296.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:1.8` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:1a742981d442fbc29ddc33d59278e62bd164f92d8af7d000eef93dec739fa534
+$ docker pull kapacitor@sha256:59af49c16fbf855e7209833855412ee25a8a93f10886c324a48e9f786419a51f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3753220 bytes)**  
+-	Total Size: **4.2 MB (4233372 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4e04d02fcf3e8441319b0610a3b650ee55832c1b8474a449273ee31784fbdd1`
+-	Image ID: `sha256:ec49bc6108cb1c0afb5f95e12753c25c8e9af475d772f93c7f8ec322862b04d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8db30baf8b6a3edd9b9489acbfd29459541cde34f1ffe8b028f90821a5a167c1`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 3.7 MB (3738093 bytes)  
+	-	`sha256:732b61f8510705f2ba7128ecf1de6403429544738ed010be7f49f8b1655b130d`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
+		Size: 4.2 MB (4218245 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd1c8bf1c33c3b2d42632de6484b43552d2130b2961e932a1a1bc9b6225353a3`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
+	-	`sha256:9ce970009c0e833c3f893ff95039e967ccdffeee571cbd11e3ccd9ae3804dc66`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
 		Size: 15.1 KB (15127 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -934,7 +934,7 @@ $ docker pull kapacitor@sha256:4ff1824ba1123b5cd70ba54a48d247f4458365a319e4b5e85
 ## `kapacitor:1.8.9`
 
 ```console
-$ docker pull kapacitor@sha256:058826592fef490b7f998fa371f42958495e2c68e700c362cebb405d646352b3
+$ docker pull kapacitor@sha256:e89a4057b0b8ced3f15ed404f6ee38536a15abe03844dd7e0c570814436f9c9a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -947,192 +947,192 @@ $ docker pull kapacitor@sha256:058826592fef490b7f998fa371f42958495e2c68e700c362c
 ### `kapacitor:1.8.9` - linux; amd64
 
 ```console
-$ docker pull kapacitor@sha256:b7ef68376a9a3fdf75331c130522f356aa0566d05e66dc781597985d0ba2137e
+$ docker pull kapacitor@sha256:c8c04c16ef594f396a2e5bc54d94b020eec89f5568fda86815ad5a87ac14343a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **198.7 MB (198727593 bytes)**  
+-	Total Size: **199.3 MB (199263824 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b934d18d95edbb0b59e256879865da4162b403740dc470a979d74c350e7a823d`
+-	Image ID: `sha256:f3a43b6d090170dcf5a75a3926e4402d0a6f17b698313b1b043f43437278e958`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:27 GMT
-ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
-# Tue, 17 Nov 2026 09:18:27 GMT
+# Mon, 14 Dec 2026 20:14:13 GMT
+ADD file:ce53e00103d03b64ec318929664474576ed41d42faedfc5e39176cabf8dedb07 in / 
+# Mon, 14 Dec 2026 20:14:13 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:09:54 GMT
+# Wed, 16 Dec 2026 02:25:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:22:33 GMT
+# Wed, 16 Dec 2026 03:37:47 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 ENV KAPACITOR_VERSION=1.8.9
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 24C975CBA61A024EE1B631787C3D57159FC2F927 &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028`  
-		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
-		Size: 30.1 MB (30069815 bytes)  
+	-	`sha256:c9d5474fbbdf42c1b4618ae53b4ed8653f0d60cf1e3bc0f062290a0c717df00a`  
+		Last Modified: Mon, 14 Dec 2026 21:35:32 GMT  
+		Size: 29.9 MB (29877208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba289bf7917cc3690a1d142485d35c2c92979a691772ec44a0a9ea481ea0619a`  
-		Last Modified: Fri, 20 Nov 2026 03:10:02 GMT  
-		Size: 7.1 MB (7067016 bytes)  
+	-	`sha256:9d8d993b842210e98a809dcdd0407dd60267560e060849e737c1d6737254128c`  
+		Last Modified: Wed, 16 Dec 2026 02:25:38 GMT  
+		Size: 7.0 MB (7049704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b383563932bef083085f2fa2d907008bb74b8715602d9ae8aa8989ffc1da649`  
-		Last Modified: Fri, 20 Nov 2026 04:23:02 GMT  
-		Size: 55.8 MB (55780386 bytes)  
+	-	`sha256:29a59badce7b64c5cdcb6c2065a48bfdebc4f1e7178976fc14b23bae616ea851`  
+		Last Modified: Wed, 16 Dec 2026 03:38:18 GMT  
+		Size: 56.5 MB (56526563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26f1c638cc5ef36636c182d8ed98b9db3e2ee4a866ca010920504e0e129da1c6`  
-		Last Modified: Fri, 20 Nov 2026 04:23:04 GMT  
-		Size: 105.8 MB (105809852 bytes)  
+	-	`sha256:f79c310ab5ae42eebd03c9af400aa0f0eaf6ee34516ad411cda6d4c45c1fd904`  
+		Last Modified: Wed, 16 Dec 2026 03:38:19 GMT  
+		Size: 105.8 MB (105809828 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4f4c100aa75d51b3feaa03d8ee8317103335587874c19b485c798dba08c9dc8`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 227.0 B  
+	-	`sha256:99d8554f68c844775cd11c7540e0d6527f3470ddad3e09f6f0e68e9bec3f7693`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 226.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19eec79c1de7648249b80b0e5b2ae40eeaceb3da4875624ecc1681e88811299b`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 297.0 B  
+	-	`sha256:f68cc1221af3bae0fb4cf260de2ab4965646520b8234e470c9e9b64892ec67c6`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 295.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:1.8.9` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:1d32630fdf1c20827eeb84d178d22fbd4c9a92418e8a0aab29a8f449dcb278d6
+$ docker pull kapacitor@sha256:0ea3044f624e0063aa45162878f56d1e8e3b5ad0c4070a28b4236f165fa50e2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3753896 bytes)**  
+-	Total Size: **4.2 MB (4237028 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aac393ed9fc85b570650346be1a1a7cb548262292ab79079b8617b7a386306d7`
+-	Image ID: `sha256:1b45d8d5587445aac3199408ea16205e9d06cb9c50d164299f27ac16ba5f9f1f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:03c7336d07c93dae454a19b35c49180f01ea91dd0b3287bc01b39265acf25620`  
-		Last Modified: Fri, 20 Nov 2026 04:23:01 GMT  
-		Size: 3.7 MB (3738873 bytes)  
+	-	`sha256:ca612708aba9ea0302863cc60171a2cc0300947c763459c417fda8859f602ecc`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 4.2 MB (4222006 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c79efab25d4aaa0d222fa3f348acbff889c90660437d7efe7a418d709d2fe859`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 15.0 KB (15023 bytes)  
+	-	`sha256:9fe84b0764c1a2fb2ccaeee1d9a39998173026c5f6b04e2b3273d64c4c320ce3`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 15.0 KB (15022 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `kapacitor:1.8.9` - linux; arm64 variant v8
 
 ```console
-$ docker pull kapacitor@sha256:827cdb37d62bca0e24c8adde5c54913fcf157e3dab4cdbfb39709f434c6b2ee3
+$ docker pull kapacitor@sha256:5395052b7bf55c1e970cd30b1413ce8e128ba3314876bda4c4eaa1f4d5205318
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **188.7 MB (188671744 bytes)**  
+-	Total Size: **189.3 MB (189294141 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cfa02fe7a098065662572939a7977c8b6d66162949876c5792f0e80d910570b0`
+-	Image ID: `sha256:e62192ccdc7aa2819d7bc120c8aa6112d839d96d8d17ef5396c734775097bf64`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:10:17 GMT
+# Wed, 16 Dec 2026 02:26:25 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:23:11 GMT
+# Wed, 16 Dec 2026 04:07:32 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 ENV KAPACITOR_VERSION=1.8.9
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 24C975CBA61A024EE1B631787C3D57159FC2F927 &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc4aad13eb428c7c52aa688d043cc7b27ecee97beae97d644adaaceafc6294c4`  
-		Last Modified: Fri, 20 Nov 2026 03:10:24 GMT  
-		Size: 7.0 MB (7021928 bytes)  
+	-	`sha256:aa1b209c09818844fed1bb03d4b9e524d104a471d16fd82f0ba2a85998a72ceb`  
+		Last Modified: Wed, 16 Dec 2026 02:26:33 GMT  
+		Size: 7.0 MB (7007631 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a5759654418e883df1f52008cd4c9760c393afabae4c0cd6d01a720da358b85`  
-		Last Modified: Fri, 20 Nov 2026 04:23:41 GMT  
-		Size: 55.3 MB (55257610 bytes)  
+	-	`sha256:43f09c874075e234e1b7da15c4ec517646ce5596ea18c6cadc82f3ff0b627a54`  
+		Last Modified: Wed, 16 Dec 2026 04:08:01 GMT  
+		Size: 56.1 MB (56085419 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0ce27b3958c2783676b9f3c150118e08430a4d56f200f7ad37874da161cc856`  
-		Last Modified: Fri, 20 Nov 2026 04:23:42 GMT  
-		Size: 98.4 MB (98390282 bytes)  
+	-	`sha256:8b7908dd7d236f5377a4174a1bc0d8f1696e2a8bc86e437e09f2773905ae7ba2`  
+		Last Modified: Wed, 16 Dec 2026 04:08:01 GMT  
+		Size: 98.4 MB (98390201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66ce76180bacf6a6064b95fbe78fc22190d0ecfac718604f62505ff8969443c5`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 226.0 B  
+	-	`sha256:a3eb1a68911068bab914f238862323da157ddb3918ef03d1ba03eb956182307e`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
+		Size: 227.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:705b1033663d5aa7c4e765849d1341d4d709d33ea2e47af63124e22f2b0395dd`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 297.0 B  
+	-	`sha256:d94907c37c4319ae61495aa82fd43b1432d15e797a96dabc86be94558714f1df`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 296.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:1.8.9` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:1a742981d442fbc29ddc33d59278e62bd164f92d8af7d000eef93dec739fa534
+$ docker pull kapacitor@sha256:59af49c16fbf855e7209833855412ee25a8a93f10886c324a48e9f786419a51f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3753220 bytes)**  
+-	Total Size: **4.2 MB (4233372 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4e04d02fcf3e8441319b0610a3b650ee55832c1b8474a449273ee31784fbdd1`
+-	Image ID: `sha256:ec49bc6108cb1c0afb5f95e12753c25c8e9af475d772f93c7f8ec322862b04d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8db30baf8b6a3edd9b9489acbfd29459541cde34f1ffe8b028f90821a5a167c1`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 3.7 MB (3738093 bytes)  
+	-	`sha256:732b61f8510705f2ba7128ecf1de6403429544738ed010be7f49f8b1655b130d`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
+		Size: 4.2 MB (4218245 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd1c8bf1c33c3b2d42632de6484b43552d2130b2961e932a1a1bc9b6225353a3`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
+	-	`sha256:9ce970009c0e833c3f893ff95039e967ccdffeee571cbd11e3ccd9ae3804dc66`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
 		Size: 15.1 KB (15127 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1341,7 +1341,7 @@ $ docker pull kapacitor@sha256:4ff1824ba1123b5cd70ba54a48d247f4458365a319e4b5e85
 ## `kapacitor:latest`
 
 ```console
-$ docker pull kapacitor@sha256:058826592fef490b7f998fa371f42958495e2c68e700c362cebb405d646352b3
+$ docker pull kapacitor@sha256:e89a4057b0b8ced3f15ed404f6ee38536a15abe03844dd7e0c570814436f9c9a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1354,191 +1354,191 @@ $ docker pull kapacitor@sha256:058826592fef490b7f998fa371f42958495e2c68e700c362c
 ### `kapacitor:latest` - linux; amd64
 
 ```console
-$ docker pull kapacitor@sha256:b7ef68376a9a3fdf75331c130522f356aa0566d05e66dc781597985d0ba2137e
+$ docker pull kapacitor@sha256:c8c04c16ef594f396a2e5bc54d94b020eec89f5568fda86815ad5a87ac14343a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **198.7 MB (198727593 bytes)**  
+-	Total Size: **199.3 MB (199263824 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b934d18d95edbb0b59e256879865da4162b403740dc470a979d74c350e7a823d`
+-	Image ID: `sha256:f3a43b6d090170dcf5a75a3926e4402d0a6f17b698313b1b043f43437278e958`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:27 GMT
-ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
-# Tue, 17 Nov 2026 09:18:27 GMT
+# Mon, 14 Dec 2026 20:14:13 GMT
+ADD file:ce53e00103d03b64ec318929664474576ed41d42faedfc5e39176cabf8dedb07 in / 
+# Mon, 14 Dec 2026 20:14:13 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:09:54 GMT
+# Wed, 16 Dec 2026 02:25:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:22:33 GMT
+# Wed, 16 Dec 2026 03:37:47 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 ENV KAPACITOR_VERSION=1.8.9
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 24C975CBA61A024EE1B631787C3D57159FC2F927 &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:22:42 GMT
+# Wed, 16 Dec 2026 03:37:55 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028`  
-		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
-		Size: 30.1 MB (30069815 bytes)  
+	-	`sha256:c9d5474fbbdf42c1b4618ae53b4ed8653f0d60cf1e3bc0f062290a0c717df00a`  
+		Last Modified: Mon, 14 Dec 2026 21:35:32 GMT  
+		Size: 29.9 MB (29877208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba289bf7917cc3690a1d142485d35c2c92979a691772ec44a0a9ea481ea0619a`  
-		Last Modified: Fri, 20 Nov 2026 03:10:02 GMT  
-		Size: 7.1 MB (7067016 bytes)  
+	-	`sha256:9d8d993b842210e98a809dcdd0407dd60267560e060849e737c1d6737254128c`  
+		Last Modified: Wed, 16 Dec 2026 02:25:38 GMT  
+		Size: 7.0 MB (7049704 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b383563932bef083085f2fa2d907008bb74b8715602d9ae8aa8989ffc1da649`  
-		Last Modified: Fri, 20 Nov 2026 04:23:02 GMT  
-		Size: 55.8 MB (55780386 bytes)  
+	-	`sha256:29a59badce7b64c5cdcb6c2065a48bfdebc4f1e7178976fc14b23bae616ea851`  
+		Last Modified: Wed, 16 Dec 2026 03:38:18 GMT  
+		Size: 56.5 MB (56526563 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26f1c638cc5ef36636c182d8ed98b9db3e2ee4a866ca010920504e0e129da1c6`  
-		Last Modified: Fri, 20 Nov 2026 04:23:04 GMT  
-		Size: 105.8 MB (105809852 bytes)  
+	-	`sha256:f79c310ab5ae42eebd03c9af400aa0f0eaf6ee34516ad411cda6d4c45c1fd904`  
+		Last Modified: Wed, 16 Dec 2026 03:38:19 GMT  
+		Size: 105.8 MB (105809828 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4f4c100aa75d51b3feaa03d8ee8317103335587874c19b485c798dba08c9dc8`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 227.0 B  
+	-	`sha256:99d8554f68c844775cd11c7540e0d6527f3470ddad3e09f6f0e68e9bec3f7693`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 226.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19eec79c1de7648249b80b0e5b2ae40eeaceb3da4875624ecc1681e88811299b`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 297.0 B  
+	-	`sha256:f68cc1221af3bae0fb4cf260de2ab4965646520b8234e470c9e9b64892ec67c6`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 295.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:latest` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:1d32630fdf1c20827eeb84d178d22fbd4c9a92418e8a0aab29a8f449dcb278d6
+$ docker pull kapacitor@sha256:0ea3044f624e0063aa45162878f56d1e8e3b5ad0c4070a28b4236f165fa50e2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3753896 bytes)**  
+-	Total Size: **4.2 MB (4237028 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aac393ed9fc85b570650346be1a1a7cb548262292ab79079b8617b7a386306d7`
+-	Image ID: `sha256:1b45d8d5587445aac3199408ea16205e9d06cb9c50d164299f27ac16ba5f9f1f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:03c7336d07c93dae454a19b35c49180f01ea91dd0b3287bc01b39265acf25620`  
-		Last Modified: Fri, 20 Nov 2026 04:23:01 GMT  
-		Size: 3.7 MB (3738873 bytes)  
+	-	`sha256:ca612708aba9ea0302863cc60171a2cc0300947c763459c417fda8859f602ecc`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 4.2 MB (4222006 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c79efab25d4aaa0d222fa3f348acbff889c90660437d7efe7a418d709d2fe859`  
-		Last Modified: Fri, 20 Nov 2026 04:23:00 GMT  
-		Size: 15.0 KB (15023 bytes)  
+	-	`sha256:9fe84b0764c1a2fb2ccaeee1d9a39998173026c5f6b04e2b3273d64c4c320ce3`  
+		Last Modified: Wed, 16 Dec 2026 03:38:15 GMT  
+		Size: 15.0 KB (15022 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `kapacitor:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull kapacitor@sha256:827cdb37d62bca0e24c8adde5c54913fcf157e3dab4cdbfb39709f434c6b2ee3
+$ docker pull kapacitor@sha256:5395052b7bf55c1e970cd30b1413ce8e128ba3314876bda4c4eaa1f4d5205318
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **188.7 MB (188671744 bytes)**  
+-	Total Size: **189.3 MB (189294141 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cfa02fe7a098065662572939a7977c8b6d66162949876c5792f0e80d910570b0`
+-	Image ID: `sha256:e62192ccdc7aa2819d7bc120c8aa6112d839d96d8d17ef5396c734775097bf64`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["kapacitord"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:10:17 GMT
+# Wed, 16 Dec 2026 02:26:25 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:23:11 GMT
+# Wed, 16 Dec 2026 04:07:32 GMT
 RUN DEBIAN_FRONTEND=noninteractive apt-get update &&     DEBIAN_FRONTEND=noninteractive apt-get install -y bash-completion &&     awk 'f{if(sub(/^#/,"",$0)==0){f=0}};/^# enable bash completion/{f=1};{print;}' /etc/bash.bashrc > /etc/bash.bashrc.new &&     mv /etc/bash.bashrc.new /etc/bash.bashrc # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 ENV KAPACITOR_VERSION=1.8.9
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 RUN set -eux &&     ARCH= && dpkgArch="$(dpkg --print-architecture)" &&     case "${dpkgArch##*-}" in         amd64) ARCH='amd64';;         arm64) ARCH='arm64';;         *)     echo "Unsupported architecture: ${dpkgArch}"; exit 1;;     esac &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc &&     wget --no-verbose https://dl.influxdata.com/kapacitor/releases/kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     export GNUPGHOME="$(mktemp -d)" &&     echo "disable-ipv6" >> $GNUPGHOME/dirmngr.conf &&     gpg --batch --keyserver hkp://keyserver.ubuntu.com --recv-keys 24C975CBA61A024EE1B631787C3D57159FC2F927 &&     gpg --batch --verify kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb.asc kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     rm -rf "$GNUPGHOME" &&     dpkg -i kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb &&     gpgconf --kill all &&     rm -f kapacitor_${KAPACITOR_VERSION}-1_${ARCH}.deb* # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 COPY kapacitor.conf /etc/kapacitor/kapacitor.conf # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 EXPOSE map[9092/tcp:{}]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 VOLUME [/var/lib/kapacitor]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 20 Nov 2026 04:23:19 GMT
+# Wed, 16 Dec 2026 04:07:38 GMT
 CMD ["kapacitord"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc4aad13eb428c7c52aa688d043cc7b27ecee97beae97d644adaaceafc6294c4`  
-		Last Modified: Fri, 20 Nov 2026 03:10:24 GMT  
-		Size: 7.0 MB (7021928 bytes)  
+	-	`sha256:aa1b209c09818844fed1bb03d4b9e524d104a471d16fd82f0ba2a85998a72ceb`  
+		Last Modified: Wed, 16 Dec 2026 02:26:33 GMT  
+		Size: 7.0 MB (7007631 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a5759654418e883df1f52008cd4c9760c393afabae4c0cd6d01a720da358b85`  
-		Last Modified: Fri, 20 Nov 2026 04:23:41 GMT  
-		Size: 55.3 MB (55257610 bytes)  
+	-	`sha256:43f09c874075e234e1b7da15c4ec517646ce5596ea18c6cadc82f3ff0b627a54`  
+		Last Modified: Wed, 16 Dec 2026 04:08:01 GMT  
+		Size: 56.1 MB (56085419 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0ce27b3958c2783676b9f3c150118e08430a4d56f200f7ad37874da161cc856`  
-		Last Modified: Fri, 20 Nov 2026 04:23:42 GMT  
-		Size: 98.4 MB (98390282 bytes)  
+	-	`sha256:8b7908dd7d236f5377a4174a1bc0d8f1696e2a8bc86e437e09f2773905ae7ba2`  
+		Last Modified: Wed, 16 Dec 2026 04:08:01 GMT  
+		Size: 98.4 MB (98390201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66ce76180bacf6a6064b95fbe78fc22190d0ecfac718604f62505ff8969443c5`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 226.0 B  
+	-	`sha256:a3eb1a68911068bab914f238862323da157ddb3918ef03d1ba03eb956182307e`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
+		Size: 227.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:705b1033663d5aa7c4e765849d1341d4d709d33ea2e47af63124e22f2b0395dd`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 297.0 B  
+	-	`sha256:d94907c37c4319ae61495aa82fd43b1432d15e797a96dabc86be94558714f1df`  
+		Last Modified: Wed, 16 Dec 2026 04:07:48 GMT  
+		Size: 296.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kapacitor:latest` - unknown; unknown
 
 ```console
-$ docker pull kapacitor@sha256:1a742981d442fbc29ddc33d59278e62bd164f92d8af7d000eef93dec739fa534
+$ docker pull kapacitor@sha256:59af49c16fbf855e7209833855412ee25a8a93f10886c324a48e9f786419a51f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3753220 bytes)**  
+-	Total Size: **4.2 MB (4233372 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4e04d02fcf3e8441319b0610a3b650ee55832c1b8474a449273ee31784fbdd1`
+-	Image ID: `sha256:ec49bc6108cb1c0afb5f95e12753c25c8e9af475d772f93c7f8ec322862b04d0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8db30baf8b6a3edd9b9489acbfd29459541cde34f1ffe8b028f90821a5a167c1`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
-		Size: 3.7 MB (3738093 bytes)  
+	-	`sha256:732b61f8510705f2ba7128ecf1de6403429544738ed010be7f49f8b1655b130d`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
+		Size: 4.2 MB (4218245 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:dd1c8bf1c33c3b2d42632de6484b43552d2130b2961e932a1a1bc9b6225353a3`  
-		Last Modified: Fri, 20 Nov 2026 04:23:39 GMT  
+	-	`sha256:9ce970009c0e833c3f893ff95039e967ccdffeee571cbd11e3ccd9ae3804dc66`  
+		Last Modified: Wed, 16 Dec 2026 04:07:58 GMT  
 		Size: 15.1 KB (15127 bytes)  
 		MIME: application/vnd.in-toto+json
