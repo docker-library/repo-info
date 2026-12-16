@@ -1,7 +1,7 @@
 ## `influxdb:3-core`
 
 ```console
-$ docker pull influxdb@sha256:83e8e621f4dcbc3b34281dd9cc2af152476229071e0f0ee2d1ee5b55bb4c8abd
+$ docker pull influxdb@sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,106 +14,106 @@ $ docker pull influxdb@sha256:83e8e621f4dcbc3b34281dd9cc2af152476229071e0f0ee2d1
 ### `influxdb:3-core` - linux; amd64
 
 ```console
-$ docker pull influxdb@sha256:9788c9100e0b53a6510214f8891648a6e71b7e088810ba4aa7fda89e0cfc6004
+$ docker pull influxdb@sha256:4afece8cc79113c9710b00c236ff6c4746cd6cea0de9849bfa9f113464c4eeff
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **158.7 MB (158748703 bytes)**  
+-	Total Size: **156.3 MB (156343975 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e152306936322fe91ba3cbd493cbbe8ffda984fb36c3cf908614fe1a8badfaf`
+-	Image ID: `sha256:94f925da4076cf08c95b64dc1392c84721a78bd0f8f8fa090689335140bc0987`
 -	Entrypoint: `["\/usr\/bin\/entrypoint.sh"]`
 -	Default Command: `["influxdb3","serve"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:52:29 GMT
-ADD file:99999b0090aa60eb32b002ac67315dd17be1a25f6e9314695ee8096a19cd8146 in / 
-# Mon, 23 Nov 2026 10:52:29 GMT
+# Mon, 14 Dec 2026 21:28:36 GMT
+ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
+# Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:01 GMT
+# Wed, 16 Dec 2026 02:43:59 GMT
 RUN export DEBIAN_FRONTEND=noninteractive &&     apt-get update &&     apt-get install --no-install-recommends -y         ca-certificates         curl         gettext-base         gnupg         libssl3 &&     rm -rf /var/lib/apt/lists* # buildkit
-# Wed, 02 Dec 2026 05:16:01 GMT
+# Wed, 16 Dec 2026 02:43:59 GMT
 RUN groupadd --gid 1500 influxdb3 &&     useradd  --uid 1500 --gid influxdb3 --shell /bin/bash --create-home influxdb3 &&     mkdir -p /var/lib/influxdb3              /usr/lib/influxdb3              /plugins # buildkit
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 ENV INFLUXDB_VERSION=3.12.3
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 RUN case "$(dpkg --print-architecture)" in         amd64) ARCH=amd64 ;;         arm64) ARCH=arm64 ;;         *) echo 'Unsupported Architecture' ; exit 1 ;;     esac &&     curl -fsSLO "https://dl.influxdata.com/influxdb/releases/influxdb3-core-${INFLUXDB_VERSION}_linux_${ARCH}.tar.gz.asc"          -fsSLO "https://dl.influxdata.com/influxdb/releases/influxdb3-core-${INFLUXDB_VERSION}_linux_${ARCH}.tar.gz" &&     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys         24C975CBA61A024EE1B631787C3D57159FC2F927 &&     gpg --batch --verify         "influxdb3-core-${INFLUXDB_VERSION}_linux_${ARCH}.tar.gz.asc"         "influxdb3-core-${INFLUXDB_VERSION}_linux_${ARCH}.tar.gz" &&     tar --strip-components 1 -C /usr/lib/influxdb3 -xvf "influxdb3-core-${INFLUXDB_VERSION}_linux_${ARCH}.tar.gz" &&     mv /usr/lib/influxdb3/influxdb3 /usr/bin/influxdb3 &&     chown -R influxdb3:influxdb3 /var/lib/influxdb3 /plugins &&     chown -R root:root /usr/lib/influxdb3 &&     rm  "influxdb3-core-${INFLUXDB_VERSION}_linux_${ARCH}.tar.gz.asc"         "influxdb3-core-${INFLUXDB_VERSION}_linux_${ARCH}.tar.gz" # buildkit
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 COPY entrypoint.sh /usr/bin/entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 USER influxdb3
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 RUN mkdir ~/.influxdb3 # buildkit
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 ENV INFLUXDB3_PLUGIN_DIR=/plugins
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 ENV INFLUXDB3_DATA_DIR=/home/influxdb3/.influxdb3
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 ENV INFLUXDB3_SERVE_INVOCATION_METHOD=docker-hub
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 ENV INFLUXDB_IOX_DB_DIR=/var/lib/influxdb3
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 ENV INFLUXDB3_LOG_FILTER=info
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 EXPOSE map[8181/tcp:{}]
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 ENTRYPOINT ["/usr/bin/entrypoint.sh"]
-# Wed, 02 Dec 2026 05:16:07 GMT
+# Wed, 16 Dec 2026 02:44:06 GMT
 CMD ["influxdb3" "serve"]
 ```
 
 -	Layers:
-	-	`sha256:245c91b0e5fdf53496508e0512203aedfb2d8e88a84e17c78745832cfec9fa71`  
-		Last Modified: Mon, 23 Nov 2026 11:43:28 GMT  
-		Size: 29.8 MB (29793821 bytes)  
+	-	`sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55`  
+		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
+		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7510148516f448cf9596176bafda5b46b39a0c1eb744307d0bf7fce80002f15c`  
-		Last Modified: Wed, 02 Dec 2026 05:16:26 GMT  
-		Size: 9.0 MB (9028608 bytes)  
+	-	`sha256:3cf791217b915cf1d5a96ad09b479ad60903e857aa0a9a45b62d042bf600b819`  
+		Last Modified: Wed, 16 Dec 2026 02:44:51 GMT  
+		Size: 6.6 MB (6621803 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:891e6e2b1af31f941a9a46fb6a2f9d358d725a8827ca72ab3bb9469f36776924`  
-		Last Modified: Wed, 02 Dec 2026 05:16:26 GMT  
-		Size: 3.7 KB (3651 bytes)  
+	-	`sha256:d251daa706f5ded3ebf11f23f8525025bbf81a7bed9ae386eced0f954ecc6202`  
+		Last Modified: Wed, 16 Dec 2026 02:44:50 GMT  
+		Size: 3.6 KB (3647 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0bfb520693e295fe41ee99bad1b858046c688fee02bbb38ed5f792cd9f1ae67`  
-		Last Modified: Wed, 02 Dec 2026 05:16:29 GMT  
-		Size: 119.9 MB (119921954 bytes)  
+	-	`sha256:f4ad23061c470c3eb491c242e5f190ceced00ccb816cfa6d38ae0b66d5629cfd`  
+		Last Modified: Wed, 16 Dec 2026 02:44:53 GMT  
+		Size: 119.9 MB (119922032 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67e96a11bf0cc53eb4010ba88550675d20cf61a87a3ae50a9dc17551013e30f3`  
-		Last Modified: Wed, 02 Dec 2026 05:16:25 GMT  
+	-	`sha256:a8c69a5f8a7abd92c89636ec77bec10f2942fa03edcca9c7f9676f79766967ba`  
+		Last Modified: Wed, 16 Dec 2026 02:44:51 GMT  
 		Size: 519.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c1854e89b93f6228168a88ecf8c3158d5fef5cdd9b18a36954e249233be9676`  
-		Last Modified: Wed, 02 Dec 2026 05:16:27 GMT  
-		Size: 150.0 B  
+	-	`sha256:bbd394e30ffe6519e9195b70eb05f26ccca339b96e665f75db64e9afbc99086d`  
+		Last Modified: Wed, 16 Dec 2026 02:44:52 GMT  
+		Size: 149.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `influxdb:3-core` - unknown; unknown
 
 ```console
-$ docker pull influxdb@sha256:2e7a46befc444a372d8a4212a5c0d1d2ff06109906c4232cde34bb3a2ccb8109
+$ docker pull influxdb@sha256:c6d39aa92fa1756ccc5685f1f7e12add77b0c63405d01d2ddfa0425c1e845751
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2321117 bytes)**  
+-	Total Size: **2.3 MB (2346944 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a55a6bd9ade8c84bfa5fb66f511c31b44b5f8ddb3040a0c7886e6efa1476d8a3`
+-	Image ID: `sha256:6acdd99fb4903832b5d031b5382b70b746b0963085c382592d618f1264bfe7b2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89ca30b16176f5583c18aaf174d7982b8811e6e3be765faf0ebe433cdad68e98`  
-		Last Modified: Wed, 02 Dec 2026 05:16:26 GMT  
-		Size: 2.3 MB (2303476 bytes)  
+	-	`sha256:e39796107eae25236a6b6ef593fa1186ad6d8dc1affd8e7d51c5f68ed657357f`  
+		Last Modified: Wed, 16 Dec 2026 02:44:51 GMT  
+		Size: 2.3 MB (2329303 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ed00f7912d90ec36c10fdf23e0ea28664cf5a3eb242ca21ec40c626665861396`  
-		Last Modified: Wed, 02 Dec 2026 05:16:25 GMT  
+	-	`sha256:bb98aef32f836f2c20976e54d3dbb7f2b405b47f919fb2a8e11d77d397df6cfa`  
+		Last Modified: Wed, 16 Dec 2026 02:44:50 GMT  
 		Size: 17.6 KB (17641 bytes)  
 		MIME: application/vnd.in-toto+json
 
