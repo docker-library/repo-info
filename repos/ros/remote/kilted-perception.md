@@ -1,7 +1,7 @@
 ## `ros:kilted-perception`
 
 ```console
-$ docker pull ros@sha256:58ca9ddffab370a36cf979b8e4debea8d0f09a83428ceee2cd79dc4f5a243ea5
+$ docker pull ros@sha256:c5fb9b96842d4364ddbc3ced9d3e0a755920857c09041c17a237707c8f22c7a2
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,126 +14,126 @@ $ docker pull ros@sha256:58ca9ddffab370a36cf979b8e4debea8d0f09a83428ceee2cd79dc4
 ### `ros:kilted-perception` - linux; amd64
 
 ```console
-$ docker pull ros@sha256:eeeb29dab56574c6a87ac990220b5e48b6a3d51c91bb86c416787609d77ca6e5
+$ docker pull ros@sha256:78ff4a7ced6cc571f454df340b123b0c69a43e5806612c5c7697376522b27323
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.1 GB (1085056543 bytes)**  
+-	Total Size: **1.1 GB (1083051758 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf73c2c804d52d437fbec7d6faae1d3d90d87dae14fb64892ddcf6a9b51ad710`
+-	Image ID: `sha256:eb0b56c380f81042bcae54880ff2ac14ebbd7927be11d6829adda1716a632686`
 -	Entrypoint: `["\/ros_entrypoint.sh"]`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:52:29 GMT
-ADD file:99999b0090aa60eb32b002ac67315dd17be1a25f6e9314695ee8096a19cd8146 in / 
-# Mon, 23 Nov 2026 10:52:29 GMT
+# Mon, 14 Dec 2026 21:28:36 GMT
+ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
+# Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:18:48 GMT
+# Wed, 16 Dec 2026 02:54:29 GMT
 RUN echo 'Etc/UTC' > /etc/timezone &&     ln -s /usr/share/zoneinfo/Etc/UTC /etc/localtime &&     apt-get update &&     apt-get install -q -y --no-install-recommends tzdata &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 05:18:55 GMT
+# Wed, 16 Dec 2026 02:54:35 GMT
 RUN apt-get update && apt-get install -q -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg2     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 05:18:59 GMT
+# Wed, 16 Dec 2026 02:54:39 GMT
 RUN curl -L -s -f -o /tmp/ros2-apt-source.deb https://github.com/ros-infrastructure/ros-apt-source/releases/download/1.2.0/ros2-apt-source_1.2.0.noble_all.deb     && echo "0804d9b13db770eb87019be414cd78378835228ad5fa801fc88758596dd8f7e5 */tmp/ros2-apt-source.deb" | sha256sum --strict --check     && apt-get update     && apt-get install /tmp/ros2-apt-source.deb     && rm -f /tmp/ros2-apt-source.deb     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 05:20:54 GMT
+# Wed, 16 Dec 2026 02:55:43 GMT
 ENV LANG=C.UTF-8
-# Wed, 02 Dec 2026 05:20:54 GMT
+# Wed, 16 Dec 2026 02:55:43 GMT
 ENV LC_ALL=C.UTF-8
-# Wed, 02 Dec 2026 05:20:54 GMT
+# Wed, 16 Dec 2026 02:55:43 GMT
 ENV ROS_DISTRO=kilted
-# Wed, 02 Dec 2026 05:20:54 GMT
+# Wed, 16 Dec 2026 02:55:43 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-kilted-ros-core=0.12.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 05:20:54 GMT
+# Wed, 16 Dec 2026 02:55:43 GMT
 COPY ./ros_entrypoint.sh / # buildkit
-# Wed, 02 Dec 2026 05:20:54 GMT
+# Wed, 16 Dec 2026 02:55:43 GMT
 ENTRYPOINT ["/ros_entrypoint.sh"]
-# Wed, 02 Dec 2026 05:20:54 GMT
+# Wed, 16 Dec 2026 02:55:43 GMT
 CMD ["bash"]
-# Wed, 02 Dec 2026 06:22:08 GMT
+# Wed, 16 Dec 2026 03:46:01 GMT
 RUN apt-get update && apt-get install --no-install-recommends -y     build-essential     git     python3-colcon-common-extensions     python3-colcon-mixin     python3-rosdep     python3-vcstool     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 06:22:10 GMT
+# Wed, 16 Dec 2026 03:46:04 GMT
 RUN rosdep init &&   rosdep update --rosdistro $ROS_DISTRO # buildkit
-# Wed, 02 Dec 2026 06:22:11 GMT
+# Wed, 16 Dec 2026 03:46:05 GMT
 RUN colcon mixin add default       https://raw.githubusercontent.com/colcon/colcon-mixin-repository/master/index.yaml &&     colcon mixin update &&     colcon metadata add default       https://raw.githubusercontent.com/colcon/colcon-metadata-repository/master/index.yaml &&     colcon metadata update # buildkit
-# Wed, 02 Dec 2026 06:22:27 GMT
+# Wed, 16 Dec 2026 03:47:05 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-kilted-ros-base=0.12.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 07:15:19 GMT
+# Wed, 16 Dec 2026 04:48:16 GMT
 RUN apt-get update && apt-get install -y --no-install-recommends     ros-kilted-perception=0.12.0-2*     && rm -rf /var/lib/apt/lists/* # buildkit
 ```
 
 -	Layers:
-	-	`sha256:245c91b0e5fdf53496508e0512203aedfb2d8e88a84e17c78745832cfec9fa71`  
-		Last Modified: Mon, 23 Nov 2026 11:43:28 GMT  
-		Size: 29.8 MB (29793821 bytes)  
+	-	`sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55`  
+		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
+		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ed20268f5d16288a584877a72cd565ead48f258b7dcc76521ae4602c0a4fe6c6`  
-		Last Modified: Wed, 02 Dec 2026 05:20:04 GMT  
-		Size: 683.4 KB (683379 bytes)  
+	-	`sha256:37b5a34b3536abdec1777a8ea5fb9f1aa81983f5c254fa81232c19f290e56049`  
+		Last Modified: Wed, 16 Dec 2026 02:56:18 GMT  
+		Size: 683.4 KB (683439 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc59e4b6026ed06857c187f224edb4b46519c184bdab5ecc8ae4cd2341da64cb`  
-		Last Modified: Wed, 02 Dec 2026 05:20:05 GMT  
-		Size: 9.1 MB (9110783 bytes)  
+	-	`sha256:7ba5dca1c6ec74c43019eb3b9f234fffac15657dad54842d046af050a09daa8e`  
+		Last Modified: Wed, 16 Dec 2026 02:56:19 GMT  
+		Size: 6.7 MB (6704004 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2bf4e6c659b718f64ac59c1a2fcad0e7be559e581fdcf6191da6529bc803e00`  
-		Last Modified: Wed, 02 Dec 2026 05:20:04 GMT  
-		Size: 94.8 KB (94786 bytes)  
+	-	`sha256:b142619aedf9c59ab1306e6f717fc09890dd961ae25d77addbb9717817df4873`  
+		Last Modified: Wed, 16 Dec 2026 02:56:18 GMT  
+		Size: 94.8 KB (94759 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ced097c422c73cf24f4acf18b9260f02c1a6b2db2af0697028fbacd263b201dc`  
-		Last Modified: Wed, 02 Dec 2026 05:21:24 GMT  
-		Size: 121.5 MB (121471991 bytes)  
+	-	`sha256:514da194ff5bbc7716f9ff2a60cf29855387d6168ea8125f1b8ef7d83289a850`  
+		Last Modified: Wed, 16 Dec 2026 02:56:21 GMT  
+		Size: 121.4 MB (121389540 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0012b11241890cc970b1f59621eb24735ee230938c13b7b128765052fd42ad88`  
-		Last Modified: Wed, 02 Dec 2026 05:21:21 GMT  
+	-	`sha256:d70bc12454c4cc8e420ca68e890a0e6a60f9940bf2ddc38bd32edcc626a1bdbd`  
+		Last Modified: Wed, 16 Dec 2026 02:56:19 GMT  
 		Size: 195.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a09a23e1b467eb3d5cafaf43dbf6bf2c4b19835d9274a090038f9d2da668356d`  
-		Last Modified: Wed, 02 Dec 2026 06:23:03 GMT  
-		Size: 110.3 MB (110256589 bytes)  
+	-	`sha256:4f6e294b540c007960fc5366f4bbe415a9daf95802c254d2aa0d4808a0024e7d`  
+		Last Modified: Wed, 16 Dec 2026 03:47:54 GMT  
+		Size: 110.7 MB (110724074 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea8356998edca861c4dfcd5f34b7ba7bd6e65c95224a0be77bf8c39ec56b82ab`  
-		Last Modified: Wed, 02 Dec 2026 06:23:00 GMT  
-		Size: 363.8 KB (363773 bytes)  
+	-	`sha256:0324edf1eb191d050bd0a65b546a0950dffbb0fcbf9ad6497c542a5e7ca3bb23`  
+		Last Modified: Wed, 16 Dec 2026 03:47:50 GMT  
+		Size: 364.7 KB (364655 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a1e261fcc5408b543d40d9886feeeeafc450cdef888d4e752c4dccd9397bd01`  
-		Last Modified: Wed, 02 Dec 2026 06:23:00 GMT  
+	-	`sha256:418796aab1a299b1e3b0bfeb50d1d49f94c63f30ae89de313eafc53e735af9e5`  
+		Last Modified: Wed, 16 Dec 2026 03:47:51 GMT  
 		Size: 2.7 KB (2662 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7c2c0a4fb37af3aef4d850528cd50b2038aa395193df4cf79a2ff3b53f38a7ab`  
-		Last Modified: Wed, 02 Dec 2026 06:23:01 GMT  
-		Size: 27.9 MB (27933035 bytes)  
+	-	`sha256:7a6fef47836d1e3100db59f2708a71b77e1fb4e7b0e8efbe3502546b8a3dd0e1`  
+		Last Modified: Wed, 16 Dec 2026 03:47:52 GMT  
+		Size: 27.9 MB (27937499 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52324ea0fcd57aef9880cc91337f18794a5f5ac4149cfe8e5fb0fccf822637bc`  
-		Last Modified: Wed, 02 Dec 2026 07:18:13 GMT  
-		Size: 785.3 MB (785345529 bytes)  
+	-	`sha256:59db335a19ec54a2957c8243db369038e0f544b68492cb84226c4cbb80ae72f7`  
+		Last Modified: Wed, 16 Dec 2026 04:51:35 GMT  
+		Size: 785.4 MB (785355106 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ros:kilted-perception` - unknown; unknown
 
 ```console
-$ docker pull ros@sha256:8bea227dff91de68f2a7980faa109f687bfcf9322f9f553e5dbbcea10266bce1
+$ docker pull ros@sha256:bc5aa4bc6d3b992ae229255a7946c94c8b8f270ee274aa4aa37bc91618f775f7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.1 MB (61068872 bytes)**  
+-	Total Size: **61.7 MB (61746804 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2ba1eb8a4ad4b7a257349618e0a0b5b2b276fb7e8904cfc21a29666e93c6bb09`
+-	Image ID: `sha256:4f2273b6ded7836301786dabf4bc8e1f697e71525028ef5ac76f4a172b13c570`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:21e6f5a57cf97af43f04e5de0c7c90a6a08848034a74334627410f5950c0744f`  
-		Last Modified: Wed, 02 Dec 2026 07:17:57 GMT  
-		Size: 61.1 MB (61059520 bytes)  
+	-	`sha256:f64cbcc3cb619d25d6d3f40d1d7b2d000d374338674de07c70b1384ba2dbbdf5`  
+		Last Modified: Wed, 16 Dec 2026 04:51:21 GMT  
+		Size: 61.7 MB (61737452 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ead4117c1cfa4ea0d27e3d98071f2aa26915b8cdb1b7075aae73ddc6ffcb349d`  
-		Last Modified: Wed, 02 Dec 2026 07:17:54 GMT  
+	-	`sha256:ca52d1802b4d896e1e42f0b5e52bd38ce7704f295b5c3a0715392defea18f2b4`  
+		Last Modified: Wed, 16 Dec 2026 04:51:18 GMT  
 		Size: 9.4 KB (9352 bytes)  
 		MIME: application/vnd.in-toto+json
 
