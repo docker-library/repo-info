@@ -1,7 +1,7 @@
 ## `drupal:11-apache-trixie`
 
 ```console
-$ docker pull drupal@sha256:c5cb0ce913266b61f95ea93aa77f230e61dcf4b5984542f6c59f1e8ed8993028
+$ docker pull drupal@sha256:111c1cc5111f0a3c26bbd75354f87d15864ff6e2e10e275fa610f07d4e19492c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -816,7 +816,7 @@ $ docker pull drupal@sha256:5ef0f2f42b37168acf61022b4a292374feb69cc7848a37a4dc8a
 ### `drupal:11-apache-trixie` - linux; ppc64le
 
 ```console
-$ docker pull drupal@sha256:9a71076efa91e9ea35b8aad6d1804b8f1fec4feda58b0073b1f0ffbb5f5a2de4
+$ docker pull drupal@sha256:2ad98cb99e303014c555d00216dde917e1096fbb77f30b1129cf5c0fae363cb0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
@@ -990,24 +990,24 @@ ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/drupa
 ### `drupal:11-apache-trixie` - unknown; unknown
 
 ```console
-$ docker pull drupal@sha256:cdad132de537454e461ab206e182933bb6f2a1ff461e2c875924fae573bfe634
+$ docker pull drupal@sha256:3b5dc8aeda3418c61c30a5c2c696bf69302dcc6081b0ab52e3dad192c59997b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.5 MB (7521695 bytes)**  
+-	Total Size: **7.6 MB (7646479 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8f85f193ea46ba9adcee448dbb45fd98216da1981ed76c67e694f9f28ce3dfe1`
+-	Image ID: `sha256:bb52974d84dc52c0b19ae53bd161972fcca1d257b1bc6206ef863502fcb99c6b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:155d03d7862f97d8a3ffde95c742d938a511abc13d453edad2f907457d7c7502`  
-		Last Modified: Tue, 15 Dec 2026 19:30:41 GMT  
-		Size: 7.5 MB (7475528 bytes)  
+	-	`sha256:f204f6cf6c209d39732d583d5780084c643bd076e79f000791896187ef960869`  
+		Last Modified: Wed, 16 Dec 2026 11:45:29 GMT  
+		Size: 7.6 MB (7600312 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:15db8f9b1afd8e8ebf65ec8780baf6ef9f2a61676214457d92fe253e4f6ff5c0`  
-		Last Modified: Tue, 15 Dec 2026 19:30:41 GMT  
+	-	`sha256:9db64c08de32d838fc79f6847d4ea7f066f5599a30664863b7b0b21bf3cb6c83`  
+		Last Modified: Wed, 16 Dec 2026 11:45:29 GMT  
 		Size: 46.2 KB (46167 bytes)  
 		MIME: application/vnd.in-toto+json
 
