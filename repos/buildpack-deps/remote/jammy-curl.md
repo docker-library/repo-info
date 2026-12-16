@@ -1,7 +1,7 @@
 ## `buildpack-deps:jammy-curl`
 
 ```console
-$ docker pull buildpack-deps@sha256:03694721ab09462e6885ed68ceb283dec9c9eef31e46f30214bdcf7c5e42f81e
+$ docker pull buildpack-deps@sha256:118d2c27a53f1e4d4e7b5404618c0fcd6bc3c92714a0b2a0a642d1baa86efc80
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -83,61 +83,61 @@ $ docker pull buildpack-deps@sha256:77cb8feb619b7676005fcd1da784799dfb394c9bf68e
 ### `buildpack-deps:jammy-curl` - linux; arm variant v7
 
 ```console
-$ docker pull buildpack-deps@sha256:586353e0521407b70768a37612f88567b27522a4589ac7fb08d3e89cf29fe9bc
+$ docker pull buildpack-deps@sha256:a30993036626a4051cfb2edd4ee2097ca3b475787d2cf7444474455d19c900f3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **34.1 MB (34142770 bytes)**  
+-	Total Size: **33.9 MB (33934820 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b1749f85795cf78a26602878c34bf801f9ed79bcf087039e611c6e034dbd9958`
+-	Image ID: `sha256:65fd79f6b0727d65237ae35ca4ac3b641248f624ebac802e61da488eeef382a9`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:40 GMT
+# Mon, 14 Dec 2026 20:15:00 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:40 GMT
+# Mon, 14 Dec 2026 20:15:00 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:40 GMT
+# Mon, 14 Dec 2026 20:15:00 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:43 GMT
-ADD file:a872ab0d3f28a3797c7da6e33a8d7923099a6907c527b58bce44bfad93c122dc in / 
-# Tue, 17 Nov 2026 09:18:43 GMT
+# Mon, 14 Dec 2026 20:15:03 GMT
+ADD file:c3e76d47cdf0731070aabd70977b22b95be278a49017c519065084612e8c4d41 in / 
+# Mon, 14 Dec 2026 20:15:04 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:10:06 GMT
+# Wed, 16 Dec 2026 02:36:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 ```
 
 -	Layers:
-	-	`sha256:2fde5ef6b5929fd5892e075a0de0ae7f80762734f112b1892524a5acebc87144`  
-		Last Modified: Tue, 17 Nov 2026 10:29:18 GMT  
-		Size: 27.2 MB (27174737 bytes)  
+	-	`sha256:1c713bb9af5e0b2b43d4a5e7f3d1ce38fa8088b249dee3a52de9fb19818a61e4`  
+		Last Modified: Mon, 14 Dec 2026 21:35:45 GMT  
+		Size: 27.0 MB (26984503 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d65bec29613007dd234f1af09d77693df4f8932b423186e8d5d177bbeeb4bb3`  
-		Last Modified: Fri, 20 Nov 2026 03:10:14 GMT  
-		Size: 7.0 MB (6968033 bytes)  
+	-	`sha256:7bd641fcecfdb77e63b3f4697509945802df417ba6ddc8c0f9b0f2c059989f8f`  
+		Last Modified: Wed, 16 Dec 2026 02:36:30 GMT  
+		Size: 7.0 MB (6950317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:jammy-curl` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:a7e02f017ed392854ef75c7a14aa7cff7dd2a8ebbbb76ecb27c46821370bc881
+$ docker pull buildpack-deps@sha256:22af5772e0fcc8c94ce0acaefad9ef4e026f32166acc76294ad2dc30ef6e2ae7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 MB (3198251 bytes)**  
+-	Total Size: **3.2 MB (3220750 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fb056a52d1db9c460d930bab327433a937f975717b54b6ca1d1ab101de2a93af`
+-	Image ID: `sha256:edecab6a423d7ce44eb3e84a341254e51501917e73cb57477247b66f7f3b165f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ccec638c2a8b777a5c217fee1b83c8bca9f18310776a873f63fa172a02e4a327`  
-		Last Modified: Fri, 20 Nov 2026 03:10:14 GMT  
-		Size: 3.2 MB (3191306 bytes)  
+	-	`sha256:436118c223f90f79dd64511821228475427bbb0f702e3215796e75a239590af0`  
+		Last Modified: Wed, 16 Dec 2026 02:36:30 GMT  
+		Size: 3.2 MB (3213805 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b525370711956b9f2e857ddc7ccf614691a53afc51de6114ddc96c57a2dff08a`  
-		Last Modified: Fri, 20 Nov 2026 03:10:13 GMT  
+	-	`sha256:3aa0ec65501d9413546d80e49994a984fe27d99104b0b793a007acc2d1d819a5`  
+		Last Modified: Wed, 16 Dec 2026 02:36:30 GMT  
 		Size: 6.9 KB (6945 bytes)  
 		MIME: application/vnd.in-toto+json
 
