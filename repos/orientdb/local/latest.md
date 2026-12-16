@@ -1,10 +1,10 @@
-# `orientdb:3.2.58`
+# `orientdb:3.2.59`
 
 ## Docker Metadata
 
-- Image ID: `sha256:26643461b3a5075aa985c087214954f4284280583a8dfa954a8337f0531ba222`
-- Created: `2026-12-02T06:20:47.3643702Z`
-- Virtual Size: ~ 411.7 Mb  
+- Image ID: `sha256:99fdedc49d0243fdfe6597500cf26d47a040de634d2bf902d16ad6c27ba39e23`
+- Created: `2026-12-14T19:52:42.292293424Z`
+- Virtual Size: ~ 411.83 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/__cacert_entrypoint.sh"]`
@@ -16,10 +16,10 @@
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
   - `JAVA_VERSION=jdk8u514-b01`
-  - `ORIENTDB_VERSION=3.2.58`
-  - `ORIENTDB_DOWNLOAD_MD5=7f37e14768eff951f30ab6beb2509114`
-  - `ORIENTDB_DOWNLOAD_SHA1=6f13f6df18bf581a6c741f61ca60d5e85147f69a`
-  - `ORIENTDB_DOWNLOAD_URL=https://repo1.maven.org/maven2/com/orientechnologies/orientdb-community/3.2.58/orientdb-community-3.2.58.tar.gz`
+  - `ORIENTDB_VERSION=3.2.59`
+  - `ORIENTDB_DOWNLOAD_MD5=ff504c24f862821058e304adef8d0d96`
+  - `ORIENTDB_DOWNLOAD_SHA1=5e3b578e94edcac72e866d93866fdbd4e2c7ebf3`
+  - `ORIENTDB_DOWNLOAD_URL=https://repo.orientdb.dev/maven/com/orientechnologies/orientdb-community/3.2.59/orientdb-community-3.2.59.tar.gz`
 - Labels:
   - `org.opencontainers.image.created=2026-11-23T15:48:40.751463+00:00`
   - `org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
