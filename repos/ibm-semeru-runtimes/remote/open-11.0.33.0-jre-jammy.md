@@ -1,7 +1,7 @@
 ## `ibm-semeru-runtimes:open-11.0.33.0-jre-jammy`
 
 ```console
-$ docker pull ibm-semeru-runtimes@sha256:b391bc4c3c82114a50593f49d519eb5e9ed632b63b69c982135d5c91b2705064
+$ docker pull ibm-semeru-runtimes@sha256:35767dcfad1b4984ee94cbcdd490db29a82e9b4740690c742deb60104fd201ce
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18,81 +18,81 @@ $ docker pull ibm-semeru-runtimes@sha256:b391bc4c3c82114a50593f49d519eb5e9ed632b
 ### `ibm-semeru-runtimes:open-11.0.33.0-jre-jammy` - linux; amd64
 
 ```console
-$ docker pull ibm-semeru-runtimes@sha256:1b93905cdd21add652648d3f24dc5ce9b9e81286eb8251e5192f99ed800fbece
+$ docker pull ibm-semeru-runtimes@sha256:015103a2b1c8cc7c6a3b5328a296b4dc24972465462f36b1e3fa02e4a7e2fe69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **103.2 MB (103188692 bytes)**  
+-	Total Size: **102.9 MB (102928943 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59dcb22a268362e49512db08e38a6edd6540c8f4ec67d149ad6cf6b302dc9ab0`
+-	Image ID: `sha256:ff538f1ffe40ef5d98c99a0282c912cc8de1b45ab479624b4bec8223faafb9d6`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:27 GMT
-ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
-# Tue, 17 Nov 2026 09:18:27 GMT
+# Mon, 14 Dec 2026 20:14:13 GMT
+ADD file:ce53e00103d03b64ec318929664474576ed41d42faedfc5e39176cabf8dedb07 in / 
+# Mon, 14 Dec 2026 20:14:13 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:19:25 GMT
+# Wed, 16 Dec 2026 02:38:01 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 03:19:25 GMT
+# Wed, 16 Dec 2026 02:38:01 GMT
 RUN apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata curl ca-certificates fontconfig locales     && echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen     && locale-gen en_US.UTF-8     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:19:25 GMT
+# Wed, 16 Dec 2026 02:38:01 GMT
 ENV JAVA_VERSION=11.0.33.0
-# Fri, 20 Nov 2026 03:19:29 GMT
+# Wed, 16 Dec 2026 02:38:06 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        aarch64|arm64)          ESUM='bfa025a565fb64a4d73545aa2828111686d6c483dfa449b97aafef85f78be8cd';          BINARY_URL='https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.0/ibm-semeru-open-jre_aarch64_linux_11.0.33.0.tar.gz';          ;;        ppc64el|ppc64le)          ESUM='a1c19a487b34d1ed81505d3018b647f7bc98d508a32ae7fcce0bb7907aa878d2';          BINARY_URL='https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.0/ibm-semeru-open-jre_ppc64le_linux_11.0.33.0.tar.gz';          ;;        amd64|x86_64)          ESUM='271b1e06189027d09c4cc80c964ac5e8d4bf77bfb34700e392a35ac15de7d5fb';          BINARY_URL='https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.0/ibm-semeru-open-jre_x64_linux_11.0.33.0.tar.gz';          ;;        s390x)          ESUM='ea5279e211e620752918080fe4387f9ad90d35dc70004ef47523e2bb26c7a907';          BINARY_URL='https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.0/ibm-semeru-open-jre_s390x_linux_11.0.33.0.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     curl -LfsSo /tmp/openjdk.tar.gz ${BINARY_URL};     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p /opt/java/openjdk;     cd /opt/java/openjdk;     tar -xf /tmp/openjdk.tar.gz --strip-components=1;     rm -rf /tmp/openjdk.tar.gz; # buildkit
-# Fri, 20 Nov 2026 03:19:29 GMT
+# Wed, 16 Dec 2026 02:38:06 GMT
 ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 03:19:29 GMT
+# Wed, 16 Dec 2026 02:38:06 GMT
 ENV JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+PortableSharedCache -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal
-# Fri, 20 Nov 2026 03:20:33 GMT
+# Wed, 16 Dec 2026 02:39:09 GMT
 RUN set -eux;     unset OPENJ9_JAVA_OPTIONS;     SCC_SIZE="50m";     DOWNLOAD_PATH_TOMCAT=/tmp/tomcat;     INSTALL_PATH_TOMCAT=/opt/tomcat-home;     export CATALINA_PID=/opt/tomcat-home/tomcat.pid;     TOMCAT_CHECKSUM="64b1130e719399c0a409e6996081433b16af8d9c89266c7aaa9849af70a1815feca91e13896f5ccc41451dc5759716d1c84882682de955822c30509de102f290";     TOMCAT_VERSION="9.0.123";     TOMCAT_FILENAME="apache-tomcat-${TOMCAT_VERSION}.tar.gz";     SUCCESS=;         mkdir -p "${DOWNLOAD_PATH_TOMCAT}" "${INSTALL_PATH_TOMCAT}";     for baseUrl in         https://dlcdn.apache.org/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin         https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin     ; do         if curl -LfsSo "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz "${baseUrl}/${TOMCAT_FILENAME}" && [ -s "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz ]; then             SUCCESS=1;             break;         fi;     done;     [ -n "$SUCCESS" ];     echo "${TOMCAT_CHECKSUM}  ${DOWNLOAD_PATH_TOMCAT}/tomcat.tar.gz" | sha512sum -c -;     tar -xf "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz -C "${INSTALL_PATH_TOMCAT}" --strip-components=1;     rm -rf "${DOWNLOAD_PATH_TOMCAT}";         java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 15;     FULL=$( (java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     DST_CACHE=$(java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,destroy 2>&1 || true);     SCC_SIZE=$(echo $SCC_SIZE | sed 's/.$//');     SCC_SIZE=$(awk "BEGIN {print int($SCC_SIZE * $FULL / 100.0)}");     [ "${SCC_SIZE}" -eq 0 ] && SCC_SIZE=1;     SCC_SIZE="${SCC_SIZE}m";     java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     unset OPENJ9_JAVA_OPTIONS;         export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 5;     FULL=$( (java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     echo "SCC layer is $FULL% full.";     rm -rf "${INSTALL_PATH_TOMCAT}";     unset CATALINA_PID;     if [ -d "/opt/java/.scc" ]; then           chmod -R 0777 /opt/java/.scc;     fi;         echo "SCC generation phase completed"; # buildkit
 ```
 
 -	Layers:
-	-	`sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028`  
-		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
-		Size: 30.1 MB (30069815 bytes)  
+	-	`sha256:c9d5474fbbdf42c1b4618ae53b4ed8653f0d60cf1e3bc0f062290a0c717df00a`  
+		Last Modified: Mon, 14 Dec 2026 21:35:32 GMT  
+		Size: 29.9 MB (29877208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cca7589960be4a42cfae99c1ea3c8347ef1df41290afbf9119e734bab2dfb501`  
-		Last Modified: Fri, 20 Nov 2026 03:20:46 GMT  
-		Size: 12.1 MB (12141363 bytes)  
+	-	`sha256:1c7741c6479b448319c5f8c60de47a235022e1f13abd5ea2278987ba966e1a87`  
+		Last Modified: Wed, 16 Dec 2026 02:39:53 GMT  
+		Size: 12.1 MB (12137845 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b83d4707aa8b327e7401c65ad5813f8757ad682a25587f3bc5d6d8593f4da6b5`  
-		Last Modified: Fri, 20 Nov 2026 03:20:47 GMT  
-		Size: 56.5 MB (56455161 bytes)  
+	-	`sha256:abc08cf134807e82acc30074d0150d213739f023911c92b4afd516a0ac15669f`  
+		Last Modified: Wed, 16 Dec 2026 02:39:54 GMT  
+		Size: 56.5 MB (56455159 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6fb3505bc50968962cde843a443186313488db0a95b218d9b546ae4af52b60b3`  
-		Last Modified: Fri, 20 Nov 2026 03:20:46 GMT  
-		Size: 4.5 MB (4522353 bytes)  
+	-	`sha256:71f18a0865f7f62cf7df2fa0116cfd994dcf7930279f7be1f8d35d7669cf0030`  
+		Last Modified: Wed, 16 Dec 2026 02:39:52 GMT  
+		Size: 4.5 MB (4458731 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibm-semeru-runtimes:open-11.0.33.0-jre-jammy` - unknown; unknown
 
 ```console
-$ docker pull ibm-semeru-runtimes@sha256:096f6e9d0539e497cc5d1e7e06a15aa79dfcecbe52afbb8b82027c9ecf928bb8
+$ docker pull ibm-semeru-runtimes@sha256:14ba8a139b32a8b7da4c16b6653b141bbb542755887c93c74cafddcaf8db5a7e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3753739 bytes)**  
+-	Total Size: **3.8 MB (3766864 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:788714ab37a9b28c950a53ee8a977b228ec0ffdbd431183d3bdc428f50a1d452`
+-	Image ID: `sha256:fc744906f8377e5715b0d0703566b8480e6aea498d0be1f972a21a52024fb5f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5ca17b3dce0aa15b2a31e38fab40cde54ee21e27376e5bbc71acbe001a75cbad`  
-		Last Modified: Fri, 20 Nov 2026 03:20:46 GMT  
-		Size: 3.7 MB (3728546 bytes)  
+	-	`sha256:2d759a64e7daf3648f5962c5864615ad970e06080a0627c50c97b1c0671cb62a`  
+		Last Modified: Wed, 16 Dec 2026 02:39:52 GMT  
+		Size: 3.7 MB (3741671 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:52e134040f3efe5e905cef54589ce338001f6a0aa09ab64569f4e6548e180293`  
-		Last Modified: Fri, 20 Nov 2026 03:20:45 GMT  
+	-	`sha256:a102134101a0f9d749fe70dc40914d7ff9bd03c4ccae5d88acac867d8d1995f0`  
+		Last Modified: Wed, 16 Dec 2026 02:39:52 GMT  
 		Size: 25.2 KB (25193 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -261,80 +261,80 @@ $ docker pull ibm-semeru-runtimes@sha256:9a2ca382747f5d952b4b9645d8ff730fab3d072
 ### `ibm-semeru-runtimes:open-11.0.33.0-jre-jammy` - linux; s390x
 
 ```console
-$ docker pull ibm-semeru-runtimes@sha256:3569c30c98b36e7a3c867c6dca7a0ef1ab3737ba88d60221e3aa58d74e18ec0e
+$ docker pull ibm-semeru-runtimes@sha256:250f1ea9c1896ce56bc5ceaeee6a0db12d87626c9c663f9da9e993d304e0da4c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **104.0 MB (104037991 bytes)**  
+-	Total Size: **103.9 MB (103852011 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6897d23cceffc2459e4cbda3b8b961a62dc6d0d500ae3f8a86f20e1c26befe40`
+-	Image ID: `sha256:475803f3be78db773c556f32e7e21c0a48a2397eb60f06ea5d53b0f110c71b0d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:34 GMT
+# Mon, 14 Dec 2026 20:14:48 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:34 GMT
+# Mon, 14 Dec 2026 20:14:48 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:35 GMT
+# Mon, 14 Dec 2026 20:14:48 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:36 GMT
-ADD file:a83bdb195516c0bca280c16e544e4f0bdf6a82e6b162e8d9b57202bce79791b7 in / 
-# Tue, 17 Nov 2026 09:18:36 GMT
+# Mon, 14 Dec 2026 20:14:49 GMT
+ADD file:30824c4c48e357fcf148e8ee0fe3cf5cf087fee59fee3fc774223970266785b5 in / 
+# Mon, 14 Dec 2026 20:14:49 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:15:56 GMT
+# Wed, 16 Dec 2026 04:07:21 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 03:15:56 GMT
+# Wed, 16 Dec 2026 04:07:21 GMT
 RUN apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata curl ca-certificates fontconfig locales     && echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen     && locale-gen en_US.UTF-8     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:15:56 GMT
+# Wed, 16 Dec 2026 04:07:21 GMT
 ENV JAVA_VERSION=11.0.33.0
-# Fri, 20 Nov 2026 04:58:21 GMT
+# Wed, 16 Dec 2026 04:09:21 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        aarch64|arm64)          ESUM='bfa025a565fb64a4d73545aa2828111686d6c483dfa449b97aafef85f78be8cd';          BINARY_URL='https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.0/ibm-semeru-open-jre_aarch64_linux_11.0.33.0.tar.gz';          ;;        ppc64el|ppc64le)          ESUM='a1c19a487b34d1ed81505d3018b647f7bc98d508a32ae7fcce0bb7907aa878d2';          BINARY_URL='https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.0/ibm-semeru-open-jre_ppc64le_linux_11.0.33.0.tar.gz';          ;;        amd64|x86_64)          ESUM='271b1e06189027d09c4cc80c964ac5e8d4bf77bfb34700e392a35ac15de7d5fb';          BINARY_URL='https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.0/ibm-semeru-open-jre_x64_linux_11.0.33.0.tar.gz';          ;;        s390x)          ESUM='ea5279e211e620752918080fe4387f9ad90d35dc70004ef47523e2bb26c7a907';          BINARY_URL='https://github.com/ibmruntimes/semeru11-binaries/releases/download/jdk-11.0.33.0/ibm-semeru-open-jre_s390x_linux_11.0.33.0.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     curl -LfsSo /tmp/openjdk.tar.gz ${BINARY_URL};     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p /opt/java/openjdk;     cd /opt/java/openjdk;     tar -xf /tmp/openjdk.tar.gz --strip-components=1;     rm -rf /tmp/openjdk.tar.gz; # buildkit
-# Fri, 20 Nov 2026 04:58:21 GMT
+# Wed, 16 Dec 2026 04:09:21 GMT
 ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 04:58:21 GMT
+# Wed, 16 Dec 2026 04:09:21 GMT
 ENV JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+PortableSharedCache -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal
-# Fri, 20 Nov 2026 04:59:24 GMT
+# Wed, 16 Dec 2026 04:10:24 GMT
 RUN set -eux;     unset OPENJ9_JAVA_OPTIONS;     SCC_SIZE="50m";     DOWNLOAD_PATH_TOMCAT=/tmp/tomcat;     INSTALL_PATH_TOMCAT=/opt/tomcat-home;     export CATALINA_PID=/opt/tomcat-home/tomcat.pid;     TOMCAT_CHECKSUM="64b1130e719399c0a409e6996081433b16af8d9c89266c7aaa9849af70a1815feca91e13896f5ccc41451dc5759716d1c84882682de955822c30509de102f290";     TOMCAT_VERSION="9.0.123";     TOMCAT_FILENAME="apache-tomcat-${TOMCAT_VERSION}.tar.gz";     SUCCESS=;         mkdir -p "${DOWNLOAD_PATH_TOMCAT}" "${INSTALL_PATH_TOMCAT}";     for baseUrl in         https://dlcdn.apache.org/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin         https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin     ; do         if curl -LfsSo "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz "${baseUrl}/${TOMCAT_FILENAME}" && [ -s "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz ]; then             SUCCESS=1;             break;         fi;     done;     [ -n "$SUCCESS" ];     echo "${TOMCAT_CHECKSUM}  ${DOWNLOAD_PATH_TOMCAT}/tomcat.tar.gz" | sha512sum -c -;     tar -xf "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz -C "${INSTALL_PATH_TOMCAT}" --strip-components=1;     rm -rf "${DOWNLOAD_PATH_TOMCAT}";         java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 15;     FULL=$( (java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     DST_CACHE=$(java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,destroy 2>&1 || true);     SCC_SIZE=$(echo $SCC_SIZE | sed 's/.$//');     SCC_SIZE=$(awk "BEGIN {print int($SCC_SIZE * $FULL / 100.0)}");     [ "${SCC_SIZE}" -eq 0 ] && SCC_SIZE=1;     SCC_SIZE="${SCC_SIZE}m";     java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     unset OPENJ9_JAVA_OPTIONS;         export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 5;     FULL=$( (java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     echo "SCC layer is $FULL% full.";     rm -rf "${INSTALL_PATH_TOMCAT}";     unset CATALINA_PID;     if [ -d "/opt/java/.scc" ]; then           chmod -R 0777 /opt/java/.scc;     fi;         echo "SCC generation phase completed"; # buildkit
 ```
 
 -	Layers:
-	-	`sha256:0210d82c56b8b437087f28e0731e9e1fcb3ad03a1ea704993d475df7f4fc3a8d`  
-		Last Modified: Tue, 17 Nov 2026 10:29:39 GMT  
-		Size: 28.5 MB (28539018 bytes)  
+	-	`sha256:baf3956426b583406249fa33cb11a6b6f45d2739c7afe9bd83a5e028ed571c81`  
+		Last Modified: Mon, 14 Dec 2026 21:36:04 GMT  
+		Size: 28.3 MB (28347483 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0ff30ba122bc3de2d6a57d633f2917169e4f40acdbf61d559cacc8d9d43ea77c`  
-		Last Modified: Fri, 20 Nov 2026 03:17:26 GMT  
-		Size: 12.2 MB (12188222 bytes)  
+	-	`sha256:1795791d12d811f4863b301ae8c2ace80efaa8ad1187bd5e062a534525f2f0f8`  
+		Last Modified: Wed, 16 Dec 2026 04:11:06 GMT  
+		Size: 12.2 MB (12194421 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:435ccc4da3184a29acee514771b5c6c53ff16ffbc86edba5ab1da18602c96bd0`  
-		Last Modified: Fri, 20 Nov 2026 04:59:46 GMT  
-		Size: 58.6 MB (58610780 bytes)  
+	-	`sha256:a378137cba96348241ab97624cf2ae69d243c017ee19b470a5a0ef5ab82cce6b`  
+		Last Modified: Wed, 16 Dec 2026 04:11:07 GMT  
+		Size: 58.6 MB (58610779 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:14340ced3dea5bbdf1a2352bb9d563004c28a6642ab8e97e01ab265cc7baa7d2`  
-		Last Modified: Fri, 20 Nov 2026 04:59:45 GMT  
-		Size: 4.7 MB (4699971 bytes)  
+	-	`sha256:201bdb00202cae50c316c8ef1811b6573352c482e33ee0dd298ddce3f39f8078`  
+		Last Modified: Wed, 16 Dec 2026 04:11:06 GMT  
+		Size: 4.7 MB (4699328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ibm-semeru-runtimes:open-11.0.33.0-jre-jammy` - unknown; unknown
 
 ```console
-$ docker pull ibm-semeru-runtimes@sha256:036a45e005ce82b09a6936adda68d9664dce7318a918433c1fdd77793debb14a
+$ docker pull ibm-semeru-runtimes@sha256:74572cba910df1b81fc5dc7326cbcdc41561d9a30c3514d17fa119bc730cfe18
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3755331 bytes)**  
+-	Total Size: **3.8 MB (3768456 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:796d82969721c9e0ee0c8a8ce1918816099b5d68b4b10065970bc37a364a22d2`
+-	Image ID: `sha256:8b60c05aace6ea7bb29eaabeb8ecc3b196a13907c519275537105aeb4cc3769f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1d202cf8b9cb67af19abfdf59309936601ea17472e3aeccbcd08a7357e13bee4`  
-		Last Modified: Fri, 20 Nov 2026 04:59:45 GMT  
-		Size: 3.7 MB (3730138 bytes)  
+	-	`sha256:a7ad9f5cf350ffe8b1810ae9cae868f20b4c967c6c46626d3d5e8bfd4ed3b91e`  
+		Last Modified: Wed, 16 Dec 2026 04:11:06 GMT  
+		Size: 3.7 MB (3743263 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e6e6e8ae7128755c1d09da944d6e3ae913a4d4d83d41c792f18e9d8a544da386`  
-		Last Modified: Fri, 20 Nov 2026 04:59:45 GMT  
+	-	`sha256:6aee220b5db88bbad0b4d0926b5e70c19b3bc80359bd6f5d0e1aa99db3eadcd7`  
+		Last Modified: Wed, 16 Dec 2026 04:11:06 GMT  
 		Size: 25.2 KB (25193 bytes)  
 		MIME: application/vnd.in-toto+json
