@@ -1,7 +1,7 @@
 ## `amazoncorretto:17-headless`
 
 ```console
-$ docker pull amazoncorretto@sha256:f7779478df96e345663dfa8adcfc7d98b0ca6d9857134299ac36b55889d2cf16
+$ docker pull amazoncorretto@sha256:4f1c44766f9886709be5c141d67ce8a1eb520f6c264e48353cbaeeae9b7ba259
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -80,32 +80,32 @@ $ docker pull amazoncorretto@sha256:03cf003a5514270f05782209c2ecf20df91034d749a8
 ### `amazoncorretto:17-headless` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazoncorretto@sha256:eac2ef3af7270e33e0f67ea55f76b8bf904404b1a5a31a14b181415e8ceb0e37
+$ docker pull amazoncorretto@sha256:6842a0ad74c26a9ee833a9caf4782ad0e9ab8e7cb55d40090e0e506980b315e5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **135.5 MB (135537769 bytes)**  
+-	Total Size: **135.5 MB (135537854 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:759c63679d6d4605947abfec305f9c9b39afea93cac48e8180e6d6e0c1af9320`
+-	Image ID: `sha256:578aecb4a5a2d09abbf80a7f28cae40d59301c8b2ef3f3cbc8c0981dfe724255`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Fri, 11 Dec 2026 23:59:51 GMT
+# Wed, 16 Dec 2026 02:11:27 GMT
 COPY /rootfs/ / # buildkit
-# Fri, 11 Dec 2026 23:59:51 GMT
+# Wed, 16 Dec 2026 02:11:27 GMT
 CMD ["/bin/bash"]
-# Sat, 12 Dec 2026 00:10:48 GMT
+# Wed, 16 Dec 2026 03:51:46 GMT
 ARG version=17.0.21.1.2-1
-# Sat, 12 Dec 2026 00:10:48 GMT
+# Wed, 16 Dec 2026 03:51:46 GMT
 ARG resource_version=17.0.21.1.2
-# Sat, 12 Dec 2026 00:10:48 GMT
+# Wed, 16 Dec 2026 03:51:46 GMT
 ARG package_version=1
-# Sat, 12 Dec 2026 00:10:48 GMT
+# Wed, 16 Dec 2026 03:51:46 GMT
 # ARGS: version=17.0.21.1.2-1 resource_version=17.0.21.1.2 package_version=1
 RUN set -eux     && ARCH="$(rpm --query --queryformat='%{ARCH}' rpm)"     && rpm --import file:///etc/pki/rpm-gpg/RPM-GPG-KEY-amazon-linux-2023     && echo "localpkg_gpgcheck=1" >> /etc/dnf/dnf.conf     && CORRETO_TEMP=$(mktemp -d)     && pushd ${CORRETO_TEMP}     && RPM_LIST=("java-17-amazon-corretto-headless-$version.amzn2023.${package_version}.${ARCH}.rpm")     && for rpm in ${RPM_LIST[@]}; do     curl --fail -O https://corretto.aws/downloads/resources/${resource_version}/${rpm}     && rpm -K "${CORRETO_TEMP}/${rpm}" | grep -F "${CORRETO_TEMP}/${rpm}: digests signatures OK" || exit 1;     done     && dnf install -y ${CORRETO_TEMP}/*.rpm     && popd     && rm -rf /usr/lib/jvm/java-17-amazon-corretto.${ARCH}/lib/src.zip     && rm -rf ${CORRETO_TEMP}     && dnf clean all     && sed -i '/localpkg_gpgcheck=1/d' /etc/dnf/dnf.conf # buildkit
-# Sat, 12 Dec 2026 00:10:48 GMT
+# Wed, 16 Dec 2026 03:51:46 GMT
 ENV LANG=C.UTF-8
-# Sat, 12 Dec 2026 00:10:48 GMT
+# Wed, 16 Dec 2026 03:51:46 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
 ```
 
@@ -114,31 +114,31 @@ ENV JAVA_HOME=/usr/lib/jvm/java-17-amazon-corretto
 		Last Modified: Thu, 10 Dec 2026 01:06:54 GMT  
 		Size: 53.5 MB (53487794 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f8dabbc41ab2f5ec3c1fe28e74131db8c65ecc8037f117ba402c507bdaea1a7`  
-		Last Modified: Sat, 12 Dec 2026 00:11:07 GMT  
-		Size: 82.0 MB (82049975 bytes)  
+	-	`sha256:eb03c2ff28f7749356b12be1f23f2ae249e1910db387688e03eca4bae578f1d1`  
+		Last Modified: Wed, 16 Dec 2026 03:52:30 GMT  
+		Size: 82.1 MB (82050060 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazoncorretto:17-headless` - unknown; unknown
 
 ```console
-$ docker pull amazoncorretto@sha256:0324a44e424c2f9ac5c7dfe45eeb2e8747474e6ddef6a6cdf05e01cf844ac4ca
+$ docker pull amazoncorretto@sha256:915570bdfb0c21434ae8a57f3f5c0e24dc29ab04f5dafabb5d306f3ee8fc06cf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.2 MB (5205367 bytes)**  
+-	Total Size: **5.2 MB (5249415 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bfd32f1d5974b93e5c0b81748e8a677fb7a2a733abf290132b22ab006c80c820`
+-	Image ID: `sha256:5aee21fe6cf799331619912fec00c017d8f00f4936fbda26331ca2af127c27d6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bb43cfce037badcf67bd16fe2e90f19d3c6f6eddbf2391e7cbfd42876d32b8c3`  
-		Last Modified: Sat, 12 Dec 2026 00:11:05 GMT  
-		Size: 5.2 MB (5196015 bytes)  
+	-	`sha256:069dd8809f610f07631b685f7bbcd00fca9732aa2383a6f1decb905e80385e95`  
+		Last Modified: Wed, 16 Dec 2026 03:52:28 GMT  
+		Size: 5.2 MB (5240061 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:df8a263a964b4b8f50933f946f270b31780ac4e8ce18e86e91c69e999d0753da`  
-		Last Modified: Sat, 12 Dec 2026 00:11:05 GMT  
-		Size: 9.4 KB (9352 bytes)  
+	-	`sha256:48b3357d1c10aaa526a6abae7713ca1cd4434ba760504a30657742a529476e8a`  
+		Last Modified: Wed, 16 Dec 2026 03:52:28 GMT  
+		Size: 9.4 KB (9354 bytes)  
 		MIME: application/vnd.in-toto+json
