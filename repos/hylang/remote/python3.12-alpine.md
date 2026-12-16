@@ -1,7 +1,7 @@
 ## `hylang:python3.12-alpine`
 
 ```console
-$ docker pull hylang@sha256:4848ba311f58c411fa9ee62f0153c33b236b28a5814d70c1cfc3768e0a784a69
+$ docker pull hylang@sha256:8a54ef558fbdd9702d96fe9c4d3367feb6d0ad08b95b33d24d4f1cd16d0d20dd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -386,91 +386,91 @@ $ docker pull hylang@sha256:12e9ede68af0610d1bd6fa9ae9648c8baaea7c537b41da07a748
 ### `hylang:python3.12-alpine` - linux; 386
 
 ```console
-$ docker pull hylang@sha256:99bf9f12be864e46d184a1df36038d67aabc1f35fa53d6fc8cfc9ed9041f8d25
+$ docker pull hylang@sha256:47d80c9311b70b0a84a278788a6d83a3391f2ee239f1b2198209092a0dfc8606
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **23.5 MB (23470439 bytes)**  
+-	Total Size: **23.5 MB (23475803 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:66c070c413937e6e8d86da8f458ca7efb34e9ac653bfe6aa065fd0df4c4d7bd5`
+-	Image ID: `sha256:73efd6bf15edb531f8fe4ae1b6c385461b7186fe4a70b6e736330d848f040c00`
 -	Default Command: `["hy"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:23 GMT
-ADD alpine-minirootfs-3.25.0-x86.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:23 GMT
+# Wed, 16 Dec 2026 01:12:37 GMT
+ADD alpine-minirootfs-3.25.1-x86.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:12:37 GMT
 CMD ["/bin/sh"]
-# Tue, 08 Dec 2026 01:28:23 GMT
+# Wed, 16 Dec 2026 01:30:35 GMT
 ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 01:28:23 GMT
+# Wed, 16 Dec 2026 01:30:35 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 01:28:23 GMT
+# Wed, 16 Dec 2026 01:30:35 GMT
 RUN set -eux; 	apk add --no-cache 		ca-certificates 		tzdata 	; # buildkit
-# Tue, 08 Dec 2026 01:28:23 GMT
+# Wed, 16 Dec 2026 01:30:35 GMT
 ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305
-# Tue, 08 Dec 2026 01:28:23 GMT
+# Wed, 16 Dec 2026 01:30:35 GMT
 ENV PYTHON_VERSION=3.12.16
-# Tue, 08 Dec 2026 01:28:23 GMT
+# Wed, 16 Dec 2026 01:30:35 GMT
 ENV PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c
-# Tue, 08 Dec 2026 01:34:11 GMT
+# Wed, 16 Dec 2026 01:35:49 GMT
 RUN set -eux; 		apk add --no-cache --virtual .build-deps 		bluez-dev 		bzip2-dev 		dpkg-dev dpkg 		findutils 		g++ 		gcc 		gdbm-dev 		gnupg 		libc-dev 		libffi-dev 		libnsl-dev 		libtirpc-dev 		linux-headers 		make 		ncurses-dev 		openssl-dev 		pax-utils 		readline-dev 		sqlite-dev 		tar 		tcl-dev 		tk 		tk-dev 		util-linux-dev 		xz 		xz-dev 		zlib-dev 	; 		wget -O python.tar.xz "https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz"; 	echo "$PYTHON_SHA256 *python.tar.xz" | sha256sum -c -; 	wget -O python.tar.xz.asc "https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz.asc"; 	GNUPGHOME="$(mktemp -d)"; export GNUPGHOME; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$GPG_KEY"; 	gpg --batch --verify python.tar.xz.asc python.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" python.tar.xz.asc; 	mkdir -p /usr/src/python; 	tar --extract --directory /usr/src/python --strip-components=1 --file python.tar.xz; 	rm python.tar.xz; 		cd /usr/src/python; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	./configure 		--build="$gnuArch" 		--enable-loadable-sqlite-extensions 		--enable-option-checking=fatal 		--enable-shared 		$(test "${gnuArch%%-*}" != 'riscv64' && echo '--with-lto') 		--with-ensurepip 	; 	nproc="$(nproc)"; 	EXTRA_CFLAGS="-DTHREAD_STACK_SIZE=0x100000"; 	LDFLAGS="${LDFLAGS:-} -Wl,--strip-all"; 	arch="$(apk --print-arch)"; 	case "$arch" in 		x86_64|aarch64) 			EXTRA_CFLAGS="${EXTRA_CFLAGS:-} -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer"; 			;; 		x86) 			;; 		*) 			EXTRA_CFLAGS="${EXTRA_CFLAGS:-} -fno-omit-frame-pointer"; 			;; 	esac; 	make -j "$nproc" 		"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}" 		"LDFLAGS=${LDFLAGS:-}" 	; 	rm python; 	make -j "$nproc" 		"EXTRA_CFLAGS=${EXTRA_CFLAGS:-}" 		"LDFLAGS=${LDFLAGS:-} -Wl,-rpath='\$\$ORIGIN/../lib'" 		python 	; 	make install; 		cd /; 	rm -rf /usr/src/python; 		find /usr/local -depth 		\( 			\( -type d -a \( -name test -o -name tests -o -name idle_test \) \) 			-o \( -type f -a \( -name '*.pyc' -o -name '*.pyo' -o -name 'libpython*.a' \) \) 		\) -exec rm -rf '{}' + 	; 		find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec scanelf --needed --nobanner --format '%n#p' '{}' ';' 		| tr ',' '\n' 		| sort -u 		| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 		| xargs -rt apk add --no-network --virtual .python-rundeps 	; 	apk del --no-network .build-deps; 		export PYTHONDONTWRITEBYTECODE=1; 	python3 --version; 	pip3 --version # buildkit
-# Tue, 08 Dec 2026 01:34:11 GMT
+# Wed, 16 Dec 2026 01:35:49 GMT
 RUN set -eux; 	for src in idle3 pip3 pydoc3 python3 python3-config; do 		dst="$(echo "$src" | tr -d 3)"; 		[ -s "/usr/local/bin/$src" ]; 		[ ! -e "/usr/local/bin/$dst" ]; 		ln -svT "$src" "/usr/local/bin/$dst"; 	done # buildkit
-# Tue, 08 Dec 2026 01:34:11 GMT
+# Wed, 16 Dec 2026 01:35:49 GMT
 CMD ["python3"]
-# Tue, 08 Dec 2026 21:42:56 GMT
+# Wed, 16 Dec 2026 02:17:15 GMT
 ENV HY_VERSION=1.3.1
-# Tue, 08 Dec 2026 21:42:56 GMT
+# Wed, 16 Dec 2026 02:17:15 GMT
 ENV HYRULE_VERSION=1.1.0
-# Tue, 08 Dec 2026 21:42:56 GMT
+# Wed, 16 Dec 2026 02:17:15 GMT
 RUN pip install --no-cache-dir "hy == $HY_VERSION" "hyrule == $HYRULE_VERSION" # buildkit
-# Tue, 08 Dec 2026 21:42:56 GMT
+# Wed, 16 Dec 2026 02:17:15 GMT
 CMD ["hy"]
 ```
 
 -	Layers:
-	-	`sha256:087fcfd3da7821e5b3b14d6b59db37bd9ab9b54f578dedce1b58bdcd98c5b158`  
-		Last Modified: Fri, 04 Dec 2026 01:22:28 GMT  
-		Size: 3.7 MB (3693956 bytes)  
+	-	`sha256:8d55b18cae02c445238bb1368423f924a6b74b9e8568a68f85e1f460fa651d67`  
+		Last Modified: Wed, 16 Dec 2026 01:12:42 GMT  
+		Size: 3.7 MB (3696229 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:136f452ffc9709a05b8875fedbffbe837d0f653284fffa9588d9e4c45ba1b373`  
-		Last Modified: Tue, 08 Dec 2026 01:34:17 GMT  
-		Size: 412.8 KB (412829 bytes)  
+	-	`sha256:be7b1a8276ed64f7e91af581f772a36e1e13c984db475967344a13ce5a1c3946`  
+		Last Modified: Wed, 16 Dec 2026 01:35:59 GMT  
+		Size: 412.8 KB (412806 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3413b769e24271eed351184f061ec4ea6190291766bbecd483415fb1d823242d`  
-		Last Modified: Tue, 08 Dec 2026 01:34:18 GMT  
-		Size: 14.0 MB (14016758 bytes)  
+	-	`sha256:2feb22ffe4058716756806b7d2d6114e6c0604303764ed325b1208534ccb0d8b`  
+		Last Modified: Wed, 16 Dec 2026 01:36:00 GMT  
+		Size: 14.0 MB (14019984 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5e3f962451195dde153fe8b9b4db132fc935ed88f499ee388ef727d86058cfe2`  
-		Last Modified: Tue, 08 Dec 2026 01:34:17 GMT  
-		Size: 249.0 B  
+	-	`sha256:20ae07f4af8255daa7fe65063b086605ac02cc7e0392e84431e7bca200345baa`  
+		Last Modified: Wed, 16 Dec 2026 01:35:59 GMT  
+		Size: 248.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e1e1fab017894a7e349c974d8b809b652a00e72b1b6bfb42e6814649407dde03`  
-		Last Modified: Tue, 08 Dec 2026 21:43:02 GMT  
-		Size: 5.3 MB (5346647 bytes)  
+	-	`sha256:9c2cc51be9c769c14669c095a7255b64352298f91e33b25daf3da4e5e572d5d0`  
+		Last Modified: Wed, 16 Dec 2026 02:17:25 GMT  
+		Size: 5.3 MB (5346536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `hylang:python3.12-alpine` - unknown; unknown
 
 ```console
-$ docker pull hylang@sha256:3e8cc7d37a2e4d8c48e67d7ffb2ccdefc474a7e7afc10de977d991c3d2e24d92
+$ docker pull hylang@sha256:ffd4257320c8d42ef2b7b6d2a61145b5df70930e385975b31bdd7fdacb6c1880
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **645.4 KB (645387 bytes)**  
+-	Total Size: **661.1 KB (661129 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a10c0e8da87fd6ab0498eefadbed41f6445aabea9c0237001a0a45786a265f69`
+-	Image ID: `sha256:48bacff54b8678bb4fd05d8f9bae142fd6dca06e3bc105acea8f3105fcb12cc3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ae27cec7f23dea40ee2d5b46c9511a234a4a4ee0eff7f3e24998b7a1ce159151`  
-		Last Modified: Tue, 08 Dec 2026 21:43:02 GMT  
-		Size: 636.0 KB (636032 bytes)  
+	-	`sha256:10d72acb446e12821373969e2ed8593827e0e854b5a8780e2c68cc4ef3f6a37d`  
+		Last Modified: Wed, 16 Dec 2026 02:17:25 GMT  
+		Size: 651.8 KB (651774 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:749f7b8ca23c05d80bdf0acbc377915ed76e1bdf27ae229077af5db0b13b4fad`  
-		Last Modified: Tue, 08 Dec 2026 21:43:02 GMT  
+	-	`sha256:d9ac00e4878d4f3b7ce1b794fb8978807108c348dcb788002ce994f3f2557bff`  
+		Last Modified: Wed, 16 Dec 2026 02:17:25 GMT  
 		Size: 9.4 KB (9355 bytes)  
 		MIME: application/vnd.in-toto+json
 
