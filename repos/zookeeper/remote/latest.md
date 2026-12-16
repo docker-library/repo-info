@@ -1,7 +1,7 @@
 ## `zookeeper:latest`
 
 ```console
-$ docker pull zookeeper@sha256:038bbbaccdb52e41c016fd8854a7740f6b6a7a1d142410a837c9999ed4a50bba
+$ docker pull zookeeper@sha256:e77e33de6270b455200e45c331aa247df422b1c4b9b7ee82767899daaf49be69
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -296,139 +296,139 @@ $ docker pull zookeeper@sha256:dba784ee7543291c22693a1963b5f433d94b1b438277e2caf
 ### `zookeeper:latest` - linux; ppc64le
 
 ```console
-$ docker pull zookeeper@sha256:f974b45d6c3d1c89eb0972e9119204e104b1eabdf98103409b350b96e474be9f
+$ docker pull zookeeper@sha256:6420991c9cbdf548b240f03391c165b138121c83399092f81be40f80b4afadfd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **127.9 MB (127921072 bytes)**  
+-	Total Size: **127.0 MB (127019765 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a8290112fadde04bf301e174610bd1b934c450e89b315fbfe60745e6aaa9ce73`
+-	Image ID: `sha256:4df465f3ad73a192be36c0e687502d50a4f94f56ca3c2ecfa1048495e832104b`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["zkServer.sh","start-foreground"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:20:22 GMT
+# Mon, 14 Dec 2026 20:15:39 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:20:22 GMT
+# Mon, 14 Dec 2026 20:15:39 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:20:22 GMT
+# Mon, 14 Dec 2026 20:15:39 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:25 GMT
-ADD file:864e29ad8b1d92dce321e0401fe4ef4bbac836267e9967e73cb6394dc831cccb in / 
-# Tue, 17 Nov 2026 09:20:26 GMT
+# Mon, 14 Dec 2026 20:15:43 GMT
+ADD file:87562c41e387d4c355f17dfe8b0ac1ddb9b377157df8e07aec931860a6295db8 in / 
+# Mon, 14 Dec 2026 20:15:43 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 04:29:01 GMT
+# Wed, 16 Dec 2026 04:04:15 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 20 Nov 2026 04:29:01 GMT
+# Wed, 16 Dec 2026 04:04:15 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 04:29:01 GMT
+# Wed, 16 Dec 2026 04:04:15 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 04:29:01 GMT
+# Wed, 16 Dec 2026 04:04:15 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:29:01 GMT
+# Wed, 16 Dec 2026 04:04:15 GMT
 ENV JAVA_VERSION=jdk-17.0.21.1+2
-# Mon, 30 Nov 2026 19:54:00 GMT
+# Wed, 16 Dec 2026 04:09:29 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='5a092a0bc21de4c3d855480edd7945be9cfe157b38cdb84dac280511893bb009';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_x64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        arm64)          ESUM='ed968eb2cde06ba38c3d957956cab7faced9181aaeebed4904f89e2e6efa8d11';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_aarch64_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        armhf)          ESUM='78bd8ff1537ae562a481b173ad34176f7cb92ed2e44e2f6b229b776b6dbebcd1';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_arm_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        ppc64el)          ESUM='4a1705a614ee9a321777eeed02a33e92e36a85694693a7522f461c8dbbbe45cd';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_ppc64le_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        s390x)          ESUM='77bf9f135bc14491da6abbc7f0da1ca196e18570dfdcb7ff8cfff8822689438f';          BINARY_URL='https://github.com/adoptium/temurin17-binaries/releases/download/jdk-17.0.21.1%2B2/OpenJDK17U-jre_s390x_linux_hotspot_17.0.21.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Mon, 30 Nov 2026 19:54:01 GMT
+# Wed, 16 Dec 2026 04:09:29 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Mon, 30 Nov 2026 19:54:02 GMT
+# Wed, 16 Dec 2026 04:09:30 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Mon, 30 Nov 2026 19:54:02 GMT
+# Wed, 16 Dec 2026 04:09:30 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Mon, 30 Nov 2026 22:33:27 GMT
+# Wed, 16 Dec 2026 10:41:24 GMT
 ENV ZOO_CONF_DIR=/conf ZOO_DATA_DIR=/data ZOO_DATA_LOG_DIR=/datalog ZOO_LOG_DIR=/logs ZOO_TICK_TIME=2000 ZOO_INIT_LIMIT=5 ZOO_SYNC_LIMIT=2 ZOO_AUTOPURGE_PURGEINTERVAL=0 ZOO_AUTOPURGE_SNAPRETAINCOUNT=3 ZOO_MAX_CLIENT_CNXNS=60 ZOO_STANDALONE_ENABLED=true ZOO_ADMINSERVER_ENABLED=true
-# Mon, 30 Nov 2026 22:33:27 GMT
+# Wed, 16 Dec 2026 10:41:24 GMT
 RUN set -eux;     groupadd -r zookeeper --gid=1000;     useradd -r -g zookeeper --uid=1000 zookeeper;     mkdir -p "$ZOO_DATA_LOG_DIR" "$ZOO_DATA_DIR" "$ZOO_CONF_DIR" "$ZOO_LOG_DIR";     chown zookeeper:zookeeper "$ZOO_DATA_LOG_DIR" "$ZOO_DATA_DIR" "$ZOO_CONF_DIR" "$ZOO_LOG_DIR" # buildkit
-# Mon, 30 Nov 2026 22:33:40 GMT
+# Wed, 16 Dec 2026 10:41:38 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive     apt-get install -y --no-install-recommends         ca-certificates         dirmngr         gosu         gnupg         netcat         wget;     rm -rf /var/lib/apt/lists/*;     gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:33:40 GMT
+# Wed, 16 Dec 2026 10:41:38 GMT
 ARG GPG_KEY=3F7A1D16FA4217B1DC75E1C9FFE35B7F15DFA1BA
-# Mon, 30 Nov 2026 22:33:40 GMT
+# Wed, 16 Dec 2026 10:41:38 GMT
 ARG SHORT_DISTRO_NAME=zookeeper-3.10.0
-# Mon, 30 Nov 2026 22:33:40 GMT
+# Wed, 16 Dec 2026 10:41:38 GMT
 ARG DISTRO_NAME=apache-zookeeper-3.10.0-bin
-# Tue, 01 Dec 2026 18:14:54 GMT
+# Wed, 16 Dec 2026 10:44:23 GMT
 # ARGS: GPG_KEY=3F7A1D16FA4217B1DC75E1C9FFE35B7F15DFA1BA SHORT_DISTRO_NAME=zookeeper-3.10.0 DISTRO_NAME=apache-zookeeper-3.10.0-bin
 RUN set -eux;     ddist() {         local f="$1"; shift;         local distFile="$1"; shift;         local success=;         local distUrl=;         for distUrl in             'https://www.apache.org/dyn/closer.cgi?action=download&filename='             https://www-us.apache.org/dist/             https://www.apache.org/dist/             https://archive.apache.org/dist/         ; do             if wget -q -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then                 success=1;                 break;             fi;         done;         [ -n "$success" ];     };     ddist "$DISTRO_NAME.tar.gz" "zookeeper/$SHORT_DISTRO_NAME/$DISTRO_NAME.tar.gz";     ddist "$DISTRO_NAME.tar.gz.asc" "zookeeper/$SHORT_DISTRO_NAME/$DISTRO_NAME.tar.gz.asc";     export GNUPGHOME="$(mktemp -d)";     gpg --keyserver hkps://keyserver.pgp.com --recv-key "$GPG_KEY" ||     gpg --keyserver hkps://keyserver.ubuntu.com --recv-keys "$GPG_KEY" ||     gpg --keyserver hkps://pgp.mit.edu --recv-keys "$GPG_KEY";     gpg --batch --verify "$DISTRO_NAME.tar.gz.asc" "$DISTRO_NAME.tar.gz";     tar -zxf "$DISTRO_NAME.tar.gz";     mv "$DISTRO_NAME/conf/"* "$ZOO_CONF_DIR";     rm -rf "$GNUPGHOME" "$DISTRO_NAME.tar.gz" "$DISTRO_NAME.tar.gz.asc";     chown -R zookeeper:zookeeper "/$DISTRO_NAME" # buildkit
-# Tue, 01 Dec 2026 18:14:54 GMT
+# Wed, 16 Dec 2026 10:44:24 GMT
 WORKDIR /apache-zookeeper-3.10.0-bin
-# Tue, 01 Dec 2026 18:14:54 GMT
+# Wed, 16 Dec 2026 10:44:24 GMT
 VOLUME [/data /datalog /logs]
-# Tue, 01 Dec 2026 18:14:54 GMT
+# Wed, 16 Dec 2026 10:44:24 GMT
 EXPOSE map[2181/tcp:{} 2888/tcp:{} 3888/tcp:{} 8080/tcp:{}]
-# Tue, 01 Dec 2026 18:14:54 GMT
+# Wed, 16 Dec 2026 10:44:24 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/apache-zookeeper-3.10.0-bin/bin ZOOCFGDIR=/conf
-# Tue, 01 Dec 2026 18:14:55 GMT
+# Wed, 16 Dec 2026 10:44:24 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Tue, 01 Dec 2026 18:14:55 GMT
+# Wed, 16 Dec 2026 10:44:24 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Tue, 01 Dec 2026 18:14:55 GMT
+# Wed, 16 Dec 2026 10:44:24 GMT
 CMD ["zkServer.sh" "start-foreground"]
 ```
 
 -	Layers:
-	-	`sha256:a7ab357fd9dc2ccd4042230501ebce1346ff82314b13a35f8a4382786359aba5`  
-		Last Modified: Tue, 17 Nov 2026 10:29:26 GMT  
-		Size: 35.0 MB (35021662 bytes)  
+	-	`sha256:d77e526f27167d6b060b29323c6428cc8d64c206d5b9b1c9b84be8492cc8c3f8`  
+		Last Modified: Mon, 14 Dec 2026 21:35:52 GMT  
+		Size: 34.8 MB (34830993 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1126fc5ed4522f0b1560470199a93148a42ea8d10377094ae845db65fbc26782`  
-		Last Modified: Fri, 20 Nov 2026 04:29:45 GMT  
-		Size: 17.6 MB (17589880 bytes)  
+	-	`sha256:5c087dffe2dc22605eaddfec847a1315a1254d2da879e367cf863b26a1a04a4c`  
+		Last Modified: Wed, 16 Dec 2026 04:05:34 GMT  
+		Size: 17.6 MB (17579517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:741ccea93cb6a75f8b014d9555522835c8080b902e2de8e7760a33e0121e4498`  
-		Last Modified: Mon, 30 Nov 2026 19:54:37 GMT  
-		Size: 47.0 MB (46990975 bytes)  
+	-	`sha256:8e8bb3f97e3b2f5609477e65facf9ee8aed48bbb801b51a324160a07519fd764`  
+		Last Modified: Wed, 16 Dec 2026 04:10:26 GMT  
+		Size: 47.0 MB (46991069 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c298cce60136c79ff017a81e94514e2ec841e59c79c3f35c1105488dc5024ce2`  
-		Last Modified: Mon, 30 Nov 2026 19:54:35 GMT  
-		Size: 160.0 B  
+	-	`sha256:645f5a0dbc1df2babbc0a9b2c9a783d47374b92a0cede1cc83997d023d82066f`  
+		Last Modified: Wed, 16 Dec 2026 04:10:24 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9a740d49573578f350d39ff1851fcf6e2d4064c366ca54d7fa277bdda23cc1d`  
-		Last Modified: Mon, 30 Nov 2026 19:54:35 GMT  
+	-	`sha256:04fbf8b224d779f76ba62b0bd4c57a8f64b45f269b2c172d4d54300f190ba383`  
+		Last Modified: Wed, 16 Dec 2026 04:10:24 GMT  
 		Size: 2.5 KB (2464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e4d91b318c190cf00709ac70ca8d97a5a105b9a8b34febf6677e0477661479e3`  
-		Last Modified: Mon, 30 Nov 2026 22:34:09 GMT  
-		Size: 1.8 KB (1793 bytes)  
+	-	`sha256:12fd6c00cf90ec398f2cf050c64e6c1f7256b53fc70f4a15fb3cad112ffc2124`  
+		Last Modified: Wed, 16 Dec 2026 10:43:39 GMT  
+		Size: 1.8 KB (1787 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2d45f9775257fcb9ec0acb702ed5019f0fa897812fe3ba835b83758fdab58ba`  
-		Last Modified: Mon, 30 Nov 2026 22:34:09 GMT  
-		Size: 1.8 MB (1790857 bytes)  
+	-	`sha256:4b72239e6286d7afa15eadf47ec3ce1cfc9b737fe97a30377050913c60daa8c7`  
+		Last Modified: Wed, 16 Dec 2026 10:43:39 GMT  
+		Size: 1.1 MB (1090513 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e610ae905c2f9d1399548407b5dea90c4e5ae3d913c3afdc08dd2dbe7e3d819e`  
-		Last Modified: Tue, 01 Dec 2026 18:15:23 GMT  
-		Size: 26.5 MB (26522473 bytes)  
+	-	`sha256:1384155eebd1396787f8459d297c6619e7a4554aa48ee938532a791f451a6ec4`  
+		Last Modified: Wed, 16 Dec 2026 10:45:38 GMT  
+		Size: 26.5 MB (26522455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:978ae97cf3f094158b126e36a1ec5a4464a36ae0aac95d22c8f0dc98f5d5e582`  
-		Last Modified: Tue, 01 Dec 2026 18:15:22 GMT  
+	-	`sha256:4e8ca37bfbd6528d407d64b2ebb2ec9d75a17ed3333190728eaf240ab7d35679`  
+		Last Modified: Wed, 16 Dec 2026 10:45:37 GMT  
 		Size: 776.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `zookeeper:latest` - unknown; unknown
 
 ```console
-$ docker pull zookeeper@sha256:55d35a1349328e3f66e8018cff81baa5ce919f88cf13e592ae84a97c803aa3c6
+$ docker pull zookeeper@sha256:7ca4aba5093e37265d2e2058f773dd59af5f62cad578d93fbfc3da70f9f13472
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.0 MB (4008375 bytes)**  
+-	Total Size: **4.1 MB (4082613 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e5b96be85f0f34b2c13d895056ac22534ba75f545dda2989eaafa33404d17844`
+-	Image ID: `sha256:9d2535103dbbc80168e1dc2e8f6d63e42f5b6889f8c9a8a000821020e74a5802`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2504d9de2d12949a67564d58dac62711ccb8a9732aa7cd8a2e13fc9bffef2431`  
-		Last Modified: Tue, 01 Dec 2026 18:15:22 GMT  
-		Size: 4.0 MB (3983720 bytes)  
+	-	`sha256:e75c0b640d0486abce0cd6670420a2d2e00323688060d89414a81f2f370eeffc`  
+		Last Modified: Wed, 16 Dec 2026 10:45:37 GMT  
+		Size: 4.1 MB (4057958 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c85f1eb7ee3762db1f03a42bbc8ea680660b54c2ef7c32a5e47669043fd8298`  
-		Last Modified: Tue, 01 Dec 2026 18:15:22 GMT  
+	-	`sha256:89c9baa52ee0fb560358205b0721b36e72a8f1806f0d2828172b5dd72a1b8b9a`  
+		Last Modified: Wed, 16 Dec 2026 10:45:37 GMT  
 		Size: 24.7 KB (24655 bytes)  
 		MIME: application/vnd.in-toto+json
 
