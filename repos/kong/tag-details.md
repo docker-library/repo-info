@@ -21,7 +21,7 @@
 ## `kong:3`
 
 ```console
-$ docker pull kong@sha256:68befe568d7fa6b97106cce18c619659529a065c6ae9d7717b77e906bf216e9e
+$ docker pull kong@sha256:4b9d225428bbb20c82a10df3436844811e3f64b4a866df05e6b1eb38f7c17041
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -137,110 +137,110 @@ $ docker pull kong@sha256:4f5a760ccf0ad71a82093b74e20c3f3a0b13dac096d595d88ffb7b
 ### `kong:3` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:61492466fced40c78b85a195c02239ed568fe42da7dc30590357c723253672a2
+$ docker pull kong@sha256:dbabf057d2ff7909aba55a19aef4de23cc6299bd26165ef51a194664e63a156d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **121.3 MB (121266840 bytes)**  
+-	Total Size: **119.0 MB (119004784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ff53f011b9f8cca3cacfe3b7ae1b4e6ee6c8813104ffb776060460f6679b3244`
+-	Image ID: `sha256:192ce517ab56615bd19eadedb7e0b750e966b2bd842e5bc777a0ef9a6a0e329e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:53:48 GMT
-ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
-# Mon, 23 Nov 2026 10:53:48 GMT
+# Mon, 14 Dec 2026 21:29:02 GMT
+ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
+# Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG EE_PORTS
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.9.5 KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3 KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 USER kong
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
-		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
-		Size: 29.0 MB (28964379 bytes)  
+	-	`sha256:db78941d81a270f80f15ffc644e865daabc6aad876ce406accb07346f1eebd5d`  
+		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
+		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0b29d7a3bf97aca208efdc73854a2e1da95ff8ab25876451acb852d4fc4d1b2`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 125.0 B  
+	-	`sha256:892ea8ee33cebf828e6634eed619d25f257090f4a44a3495aa3342c89cdc4812`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:683fb531dda8c10ca6edf5f99c323263a6daeefca25de98896730cb7cb49de73`  
-		Last Modified: Wed, 02 Dec 2026 05:16:43 GMT  
-		Size: 92.3 MB (92301174 bytes)  
+	-	`sha256:ccebad7309bff0b8aec84b91a5bb2186aeb352f44092f6c58bda17d2ef72702f`  
+		Last Modified: Wed, 16 Dec 2026 02:46:10 GMT  
+		Size: 90.0 MB (90035778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02660fce15881f005efeccc363197a1173a543d38c8a5db6fa7fce2168e770da`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 1.2 KB (1162 bytes)  
+	-	`sha256:a5b054aa8f28a0492216f0eb4d9dad19448d675d1c300f3e3d44554f3b76f585`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 1.2 KB (1161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:f25f02f8fe4a4800832b3eaab0f430a78623840c029629d5aefcdbaaacc2b868
+$ docker pull kong@sha256:607dd6598e4e2c27958761c203aa3e56ce2658dddb84f8de63d44132bcaacd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5467608 bytes)**  
+-	Total Size: **5.5 MB (5504731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:71d9460deda06f74d5ff228db82da021c5d761c8a3f638f8e7f69a64e75fb73e`
+-	Image ID: `sha256:a3a85a314959ce1b84542617a1e87b98416e85ade4c4a8fcb541c7805528d013`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aadd9d0632c7de17e695b7dd99141bebabf172725af8eb62be1a5a7eac60f916`  
-		Last Modified: Wed, 02 Dec 2026 05:16:41 GMT  
-		Size: 5.5 MB (5451250 bytes)  
+	-	`sha256:81cc4c84a25bde4693d4cf7bb46731490c07809ddd8eba01fae21da14d070128`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
+		Size: 5.5 MB (5488373 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5558642082884db3ca783f198e2b892a80ced35f02224375d845f02bcdd2bc2a`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
+	-	`sha256:f9af83b6626c26f71e85daba71706b5a9e718a3a1b86a0946ed52fe1a8bf1c77`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
 		Size: 16.4 KB (16358 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.4`
 
 ```console
-$ docker pull kong@sha256:b4910181e95454bf63a89ae08ec70813c4abc5770d87d6d4a3731cab96a997fa
+$ docker pull kong@sha256:a6bed82003d56a884daa317231148415d238917705b06e0057b4416d8f1ed15a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -356,110 +356,110 @@ $ docker pull kong@sha256:5b837894da202c19e20bd0c7baffcfc39579a10db05785db73efa3
 ### `kong:3.4` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:91a14b3aa6114d35de83b1cf2eec8bac363a732d6273c2dc6ebc9d7f853705ee
+$ docker pull kong@sha256:0c67b4a675e09a87efbdae1f075657c14d9c838278a3fae2eacb6aadc05dc86e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **89.3 MB (89298338 bytes)**  
+-	Total Size: **89.1 MB (89108801 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d082643ffb837610c578fcf59fe42d4c65a6b30713def19407149163a3ee7c58`
+-	Image ID: `sha256:c0669394e0560c9aa96c25068c95c108e5a242c5ae703f7f350f47711d5cae4e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG ASSET=ce
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ENV ASSET=ce
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG EE_PORTS
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_VERSION=3.4.2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ENV KONG_VERSION=3.4.2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_AMD64_SHA=b6bf56a5088660e7cac748a005af8d977be7177e64b0abfe1e7f77d797cdc0e2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_ARM64_SHA=8bca79a6337a6299316cca4e2f9a766df09268359292686498db18a48d883689
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.4.2 KONG_AMD64_SHA=b6bf56a5088660e7cac748a005af8d977be7177e64b0abfe1e7f77d797cdc0e2 KONG_ARM64_SHA=8bca79a6337a6299316cca4e2f9a766df09268359292686498db18a48d883689
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 USER kong
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 STOPSIGNAL SIGQUIT
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eaff95f723ada9c7d7ee49b841630ecefae9b1bb8b3528286b0c71a5143004d5`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 125.0 B  
+	-	`sha256:cdfcb44433cd362211da62d7ec1dcac9e4033c14b1ee64161b8cab7d3f7d27e4`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:050484491611c05f17559fc24d62f64999219ef03b70af45328d1664ca7004a7`  
-		Last Modified: Fri, 20 Nov 2026 03:24:51 GMT  
-		Size: 61.3 MB (61295655 bytes)  
+	-	`sha256:2e13ca9495417331d8ca51f2e75e7d13222ae4494377f018c17b29c725848bfa`  
+		Last Modified: Wed, 16 Dec 2026 02:46:15 GMT  
+		Size: 61.3 MB (61297149 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d68b45f9414cd74d274816289b0fe1c6158e4361996478171ba28b30e1f1437e`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 1.2 KB (1157 bytes)  
+	-	`sha256:dcd85f07a51d034d3b9373f4afc14b372b0e2ef56753df2a6a7dd890682a06f2`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
+		Size: 1.2 KB (1156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.4` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:54404f5817819e3d0a6369257f356f8f2b9ba0a63c3e0ac236145a1943a27695
+$ docker pull kong@sha256:e41b103ce34b7bf2d4bb1ecc48c89d5de892ec1fa017ccb9cb76235d6cbf4846
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 MB (6040224 bytes)**  
+-	Total Size: **6.1 MB (6075056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:148c15bbe7538d38edc0f46fbcafe97aabf4b18ce3a5d8eb00ce1e0af3f4dec4`
+-	Image ID: `sha256:c79c167a36eb23dc5d94891f7f9c878f1c04ccb1c3a0aba0af6580be7cc54b4b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:28da6c3616788db5ce62f2ce632c6b26ff5a27dc8d9b11b87a237ad887f2e2df`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 6.0 MB (6024774 bytes)  
+	-	`sha256:4e7aab701b29a895de24cf3a8f35f43a2444cb6400a737ae8bc62949a9dc08de`  
+		Last Modified: Wed, 16 Dec 2026 02:46:14 GMT  
+		Size: 6.1 MB (6059606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:63207ab7179741dcd41664c150ab9a6c8907642e2db3e80e639e92fa5901c71e`  
-		Last Modified: Fri, 20 Nov 2026 03:24:49 GMT  
+	-	`sha256:f2e90f6ba16136d45168006d9fbf9de3e9f54f67f76bf7ed0779ceea4872b9bf`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
 		Size: 15.4 KB (15450 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.4-ubuntu`
 
 ```console
-$ docker pull kong@sha256:b4910181e95454bf63a89ae08ec70813c4abc5770d87d6d4a3731cab96a997fa
+$ docker pull kong@sha256:a6bed82003d56a884daa317231148415d238917705b06e0057b4416d8f1ed15a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -575,110 +575,110 @@ $ docker pull kong@sha256:5b837894da202c19e20bd0c7baffcfc39579a10db05785db73efa3
 ### `kong:3.4-ubuntu` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:91a14b3aa6114d35de83b1cf2eec8bac363a732d6273c2dc6ebc9d7f853705ee
+$ docker pull kong@sha256:0c67b4a675e09a87efbdae1f075657c14d9c838278a3fae2eacb6aadc05dc86e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **89.3 MB (89298338 bytes)**  
+-	Total Size: **89.1 MB (89108801 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d082643ffb837610c578fcf59fe42d4c65a6b30713def19407149163a3ee7c58`
+-	Image ID: `sha256:c0669394e0560c9aa96c25068c95c108e5a242c5ae703f7f350f47711d5cae4e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG ASSET=ce
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ENV ASSET=ce
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG EE_PORTS
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_VERSION=3.4.2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ENV KONG_VERSION=3.4.2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_AMD64_SHA=b6bf56a5088660e7cac748a005af8d977be7177e64b0abfe1e7f77d797cdc0e2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_ARM64_SHA=8bca79a6337a6299316cca4e2f9a766df09268359292686498db18a48d883689
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.4.2 KONG_AMD64_SHA=b6bf56a5088660e7cac748a005af8d977be7177e64b0abfe1e7f77d797cdc0e2 KONG_ARM64_SHA=8bca79a6337a6299316cca4e2f9a766df09268359292686498db18a48d883689
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 USER kong
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 STOPSIGNAL SIGQUIT
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eaff95f723ada9c7d7ee49b841630ecefae9b1bb8b3528286b0c71a5143004d5`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 125.0 B  
+	-	`sha256:cdfcb44433cd362211da62d7ec1dcac9e4033c14b1ee64161b8cab7d3f7d27e4`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:050484491611c05f17559fc24d62f64999219ef03b70af45328d1664ca7004a7`  
-		Last Modified: Fri, 20 Nov 2026 03:24:51 GMT  
-		Size: 61.3 MB (61295655 bytes)  
+	-	`sha256:2e13ca9495417331d8ca51f2e75e7d13222ae4494377f018c17b29c725848bfa`  
+		Last Modified: Wed, 16 Dec 2026 02:46:15 GMT  
+		Size: 61.3 MB (61297149 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d68b45f9414cd74d274816289b0fe1c6158e4361996478171ba28b30e1f1437e`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 1.2 KB (1157 bytes)  
+	-	`sha256:dcd85f07a51d034d3b9373f4afc14b372b0e2ef56753df2a6a7dd890682a06f2`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
+		Size: 1.2 KB (1156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.4-ubuntu` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:54404f5817819e3d0a6369257f356f8f2b9ba0a63c3e0ac236145a1943a27695
+$ docker pull kong@sha256:e41b103ce34b7bf2d4bb1ecc48c89d5de892ec1fa017ccb9cb76235d6cbf4846
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 MB (6040224 bytes)**  
+-	Total Size: **6.1 MB (6075056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:148c15bbe7538d38edc0f46fbcafe97aabf4b18ce3a5d8eb00ce1e0af3f4dec4`
+-	Image ID: `sha256:c79c167a36eb23dc5d94891f7f9c878f1c04ccb1c3a0aba0af6580be7cc54b4b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:28da6c3616788db5ce62f2ce632c6b26ff5a27dc8d9b11b87a237ad887f2e2df`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 6.0 MB (6024774 bytes)  
+	-	`sha256:4e7aab701b29a895de24cf3a8f35f43a2444cb6400a737ae8bc62949a9dc08de`  
+		Last Modified: Wed, 16 Dec 2026 02:46:14 GMT  
+		Size: 6.1 MB (6059606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:63207ab7179741dcd41664c150ab9a6c8907642e2db3e80e639e92fa5901c71e`  
-		Last Modified: Fri, 20 Nov 2026 03:24:49 GMT  
+	-	`sha256:f2e90f6ba16136d45168006d9fbf9de3e9f54f67f76bf7ed0779ceea4872b9bf`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
 		Size: 15.4 KB (15450 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.4.2`
 
 ```console
-$ docker pull kong@sha256:b4910181e95454bf63a89ae08ec70813c4abc5770d87d6d4a3731cab96a997fa
+$ docker pull kong@sha256:a6bed82003d56a884daa317231148415d238917705b06e0057b4416d8f1ed15a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -794,110 +794,110 @@ $ docker pull kong@sha256:5b837894da202c19e20bd0c7baffcfc39579a10db05785db73efa3
 ### `kong:3.4.2` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:91a14b3aa6114d35de83b1cf2eec8bac363a732d6273c2dc6ebc9d7f853705ee
+$ docker pull kong@sha256:0c67b4a675e09a87efbdae1f075657c14d9c838278a3fae2eacb6aadc05dc86e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **89.3 MB (89298338 bytes)**  
+-	Total Size: **89.1 MB (89108801 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d082643ffb837610c578fcf59fe42d4c65a6b30713def19407149163a3ee7c58`
+-	Image ID: `sha256:c0669394e0560c9aa96c25068c95c108e5a242c5ae703f7f350f47711d5cae4e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG ASSET=ce
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ENV ASSET=ce
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG EE_PORTS
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_VERSION=3.4.2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ENV KONG_VERSION=3.4.2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_AMD64_SHA=b6bf56a5088660e7cac748a005af8d977be7177e64b0abfe1e7f77d797cdc0e2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_ARM64_SHA=8bca79a6337a6299316cca4e2f9a766df09268359292686498db18a48d883689
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.4.2 KONG_AMD64_SHA=b6bf56a5088660e7cac748a005af8d977be7177e64b0abfe1e7f77d797cdc0e2 KONG_ARM64_SHA=8bca79a6337a6299316cca4e2f9a766df09268359292686498db18a48d883689
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 USER kong
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 STOPSIGNAL SIGQUIT
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eaff95f723ada9c7d7ee49b841630ecefae9b1bb8b3528286b0c71a5143004d5`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 125.0 B  
+	-	`sha256:cdfcb44433cd362211da62d7ec1dcac9e4033c14b1ee64161b8cab7d3f7d27e4`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:050484491611c05f17559fc24d62f64999219ef03b70af45328d1664ca7004a7`  
-		Last Modified: Fri, 20 Nov 2026 03:24:51 GMT  
-		Size: 61.3 MB (61295655 bytes)  
+	-	`sha256:2e13ca9495417331d8ca51f2e75e7d13222ae4494377f018c17b29c725848bfa`  
+		Last Modified: Wed, 16 Dec 2026 02:46:15 GMT  
+		Size: 61.3 MB (61297149 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d68b45f9414cd74d274816289b0fe1c6158e4361996478171ba28b30e1f1437e`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 1.2 KB (1157 bytes)  
+	-	`sha256:dcd85f07a51d034d3b9373f4afc14b372b0e2ef56753df2a6a7dd890682a06f2`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
+		Size: 1.2 KB (1156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.4.2` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:54404f5817819e3d0a6369257f356f8f2b9ba0a63c3e0ac236145a1943a27695
+$ docker pull kong@sha256:e41b103ce34b7bf2d4bb1ecc48c89d5de892ec1fa017ccb9cb76235d6cbf4846
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 MB (6040224 bytes)**  
+-	Total Size: **6.1 MB (6075056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:148c15bbe7538d38edc0f46fbcafe97aabf4b18ce3a5d8eb00ce1e0af3f4dec4`
+-	Image ID: `sha256:c79c167a36eb23dc5d94891f7f9c878f1c04ccb1c3a0aba0af6580be7cc54b4b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:28da6c3616788db5ce62f2ce632c6b26ff5a27dc8d9b11b87a237ad887f2e2df`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 6.0 MB (6024774 bytes)  
+	-	`sha256:4e7aab701b29a895de24cf3a8f35f43a2444cb6400a737ae8bc62949a9dc08de`  
+		Last Modified: Wed, 16 Dec 2026 02:46:14 GMT  
+		Size: 6.1 MB (6059606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:63207ab7179741dcd41664c150ab9a6c8907642e2db3e80e639e92fa5901c71e`  
-		Last Modified: Fri, 20 Nov 2026 03:24:49 GMT  
+	-	`sha256:f2e90f6ba16136d45168006d9fbf9de3e9f54f67f76bf7ed0779ceea4872b9bf`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
 		Size: 15.4 KB (15450 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.4.2-ubuntu`
 
 ```console
-$ docker pull kong@sha256:b4910181e95454bf63a89ae08ec70813c4abc5770d87d6d4a3731cab96a997fa
+$ docker pull kong@sha256:a6bed82003d56a884daa317231148415d238917705b06e0057b4416d8f1ed15a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1013,110 +1013,110 @@ $ docker pull kong@sha256:5b837894da202c19e20bd0c7baffcfc39579a10db05785db73efa3
 ### `kong:3.4.2-ubuntu` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:91a14b3aa6114d35de83b1cf2eec8bac363a732d6273c2dc6ebc9d7f853705ee
+$ docker pull kong@sha256:0c67b4a675e09a87efbdae1f075657c14d9c838278a3fae2eacb6aadc05dc86e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **89.3 MB (89298338 bytes)**  
+-	Total Size: **89.1 MB (89108801 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d082643ffb837610c578fcf59fe42d4c65a6b30713def19407149163a3ee7c58`
+-	Image ID: `sha256:c0669394e0560c9aa96c25068c95c108e5a242c5ae703f7f350f47711d5cae4e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG ASSET=ce
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ENV ASSET=ce
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG EE_PORTS
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_VERSION=3.4.2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ENV KONG_VERSION=3.4.2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_AMD64_SHA=b6bf56a5088660e7cac748a005af8d977be7177e64b0abfe1e7f77d797cdc0e2
-# Fri, 20 Nov 2026 03:24:17 GMT
+# Wed, 16 Dec 2026 02:45:37 GMT
 ARG KONG_ARM64_SHA=8bca79a6337a6299316cca4e2f9a766df09268359292686498db18a48d883689
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.4.2 KONG_AMD64_SHA=b6bf56a5088660e7cac748a005af8d977be7177e64b0abfe1e7f77d797cdc0e2 KONG_ARM64_SHA=8bca79a6337a6299316cca4e2f9a766df09268359292686498db18a48d883689
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 USER kong
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 STOPSIGNAL SIGQUIT
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Fri, 20 Nov 2026 03:24:35 GMT
+# Wed, 16 Dec 2026 02:45:55 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eaff95f723ada9c7d7ee49b841630ecefae9b1bb8b3528286b0c71a5143004d5`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 125.0 B  
+	-	`sha256:cdfcb44433cd362211da62d7ec1dcac9e4033c14b1ee64161b8cab7d3f7d27e4`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:050484491611c05f17559fc24d62f64999219ef03b70af45328d1664ca7004a7`  
-		Last Modified: Fri, 20 Nov 2026 03:24:51 GMT  
-		Size: 61.3 MB (61295655 bytes)  
+	-	`sha256:2e13ca9495417331d8ca51f2e75e7d13222ae4494377f018c17b29c725848bfa`  
+		Last Modified: Wed, 16 Dec 2026 02:46:15 GMT  
+		Size: 61.3 MB (61297149 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d68b45f9414cd74d274816289b0fe1c6158e4361996478171ba28b30e1f1437e`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 1.2 KB (1157 bytes)  
+	-	`sha256:dcd85f07a51d034d3b9373f4afc14b372b0e2ef56753df2a6a7dd890682a06f2`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
+		Size: 1.2 KB (1156 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.4.2-ubuntu` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:54404f5817819e3d0a6369257f356f8f2b9ba0a63c3e0ac236145a1943a27695
+$ docker pull kong@sha256:e41b103ce34b7bf2d4bb1ecc48c89d5de892ec1fa017ccb9cb76235d6cbf4846
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.0 MB (6040224 bytes)**  
+-	Total Size: **6.1 MB (6075056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:148c15bbe7538d38edc0f46fbcafe97aabf4b18ce3a5d8eb00ce1e0af3f4dec4`
+-	Image ID: `sha256:c79c167a36eb23dc5d94891f7f9c878f1c04ccb1c3a0aba0af6580be7cc54b4b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:28da6c3616788db5ce62f2ce632c6b26ff5a27dc8d9b11b87a237ad887f2e2df`  
-		Last Modified: Fri, 20 Nov 2026 03:24:50 GMT  
-		Size: 6.0 MB (6024774 bytes)  
+	-	`sha256:4e7aab701b29a895de24cf3a8f35f43a2444cb6400a737ae8bc62949a9dc08de`  
+		Last Modified: Wed, 16 Dec 2026 02:46:14 GMT  
+		Size: 6.1 MB (6059606 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:63207ab7179741dcd41664c150ab9a6c8907642e2db3e80e639e92fa5901c71e`  
-		Last Modified: Fri, 20 Nov 2026 03:24:49 GMT  
+	-	`sha256:f2e90f6ba16136d45168006d9fbf9de3e9f54f67f76bf7ed0779ceea4872b9bf`  
+		Last Modified: Wed, 16 Dec 2026 02:46:13 GMT  
 		Size: 15.4 KB (15450 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.8`
 
 ```console
-$ docker pull kong@sha256:6bab149c86bb01bb0e52281cae80ee80358b1a13254e897f70cdc098d6babf66
+$ docker pull kong@sha256:999216386c697a8dc04d7bdd0d1036db712796c1f3f7b0982a07edb404072573
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1232,110 +1232,110 @@ $ docker pull kong@sha256:2202b882fd7aa27882962f161329d958b3ca48da5b0a671c063ad0
 ### `kong:3.8` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:8387236eb9a0f561949236ea73904985b5f0c4304d2b939414cde45d914bcc4b
+$ docker pull kong@sha256:86fd64f4716765777457ff1b1017d223ad3339dd0ddd6b05812eac981d872fa7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **115.3 MB (115303619 bytes)**  
+-	Total Size: **115.1 MB (115113638 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fb0f19ad743f82af1817c49cfbddb68d7ce08ee5c06d1cafc41f7349064d3224`
+-	Image ID: `sha256:eb5d4345c49f7fca89f2c1d062e250e43128eb2945f1b7e57bf2d1a67c8125bf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG ASSET=ce
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ENV ASSET=ce
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG EE_PORTS
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_VERSION=3.8.0
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ENV KONG_VERSION=3.8.0
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_AMD64_SHA=d7f3bb1b34128ebefc7c1dadf552b88903631d33e479715545c1e1b8f9468987
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_ARM64_SHA=21a35f15c1ee96996da8739c9bcc937e164b5a075db64c0a7e17b5443af458bf
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.8.0 KONG_AMD64_SHA=d7f3bb1b34128ebefc7c1dadf552b88903631d33e479715545c1e1b8f9468987 KONG_ARM64_SHA=21a35f15c1ee96996da8739c9bcc937e164b5a075db64c0a7e17b5443af458bf
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 USER kong
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 STOPSIGNAL SIGQUIT
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f3e12cc1b1dac0662464b4c1b1cd1781260b210dae2bbabe689fd12a5de6ff3d`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
+	-	`sha256:e53da2710c5b8a27420e0523de85523a383b7f0b5ff70ddd8d0366e2815193cf`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
 		Size: 125.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4dfcaedd64837921a2c716b08177d7ff05bb7e6a116b9627678a2efc5bbaaf`  
-		Last Modified: Fri, 20 Nov 2026 03:24:40 GMT  
-		Size: 87.3 MB (87300936 bytes)  
+	-	`sha256:94c7796b49159d1f62d08a4ef6468ab58a9091c01d6c2c9c7fefa2a98f7712d2`  
+		Last Modified: Wed, 16 Dec 2026 02:46:11 GMT  
+		Size: 87.3 MB (87301989 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f19c3c88823d300e82b85aec621ca660319e3ed37488e83bd8fa1ba78a47c3`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
+	-	`sha256:9562bd4d27df31febbc19a0f678e1aa96f52efcb9e7e35626385752608cd4f40`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
 		Size: 1.2 KB (1157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.8` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:505b2396f0fcccc7cb1aa188c9c8b65a29537afee0ed783741b0ee2a183e8657
+$ docker pull kong@sha256:cd70dc70700b72848808f5091da7f0a9b5279e20069ec724ce11ee3ffe16806a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5368268 bytes)**  
+-	Total Size: **5.4 MB (5401157 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59b3376c77abf927e2ae909adfcb6f89478ca14eeb4037a281f516943f17220b`
+-	Image ID: `sha256:92d6b7a6cf630df13ba4fdba515dc18d0b4b4332bffac165d59d802f189229d7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1b5450b09ae4ce077e864ae7b1fd020176cdd9cccce387477b1f1c9109e50cf4`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
-		Size: 5.4 MB (5352818 bytes)  
+	-	`sha256:478d456d8bc0c5cade4809a706a0684e54319ae58e72324054cceaf89d4b1fb1`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
+		Size: 5.4 MB (5385708 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8c16a1b2e26cc298c66e65038bc0faa84581fda2a580c008667094be14eaade9`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
-		Size: 15.4 KB (15450 bytes)  
+	-	`sha256:4fd5c963ec3be56ec81cc7ad21d3c2c25a374bdebc64421506c98dececc70fbe`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
+		Size: 15.4 KB (15449 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.8-ubuntu`
 
 ```console
-$ docker pull kong@sha256:6bab149c86bb01bb0e52281cae80ee80358b1a13254e897f70cdc098d6babf66
+$ docker pull kong@sha256:999216386c697a8dc04d7bdd0d1036db712796c1f3f7b0982a07edb404072573
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1451,110 +1451,110 @@ $ docker pull kong@sha256:2202b882fd7aa27882962f161329d958b3ca48da5b0a671c063ad0
 ### `kong:3.8-ubuntu` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:8387236eb9a0f561949236ea73904985b5f0c4304d2b939414cde45d914bcc4b
+$ docker pull kong@sha256:86fd64f4716765777457ff1b1017d223ad3339dd0ddd6b05812eac981d872fa7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **115.3 MB (115303619 bytes)**  
+-	Total Size: **115.1 MB (115113638 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fb0f19ad743f82af1817c49cfbddb68d7ce08ee5c06d1cafc41f7349064d3224`
+-	Image ID: `sha256:eb5d4345c49f7fca89f2c1d062e250e43128eb2945f1b7e57bf2d1a67c8125bf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG ASSET=ce
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ENV ASSET=ce
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG EE_PORTS
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_VERSION=3.8.0
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ENV KONG_VERSION=3.8.0
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_AMD64_SHA=d7f3bb1b34128ebefc7c1dadf552b88903631d33e479715545c1e1b8f9468987
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_ARM64_SHA=21a35f15c1ee96996da8739c9bcc937e164b5a075db64c0a7e17b5443af458bf
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.8.0 KONG_AMD64_SHA=d7f3bb1b34128ebefc7c1dadf552b88903631d33e479715545c1e1b8f9468987 KONG_ARM64_SHA=21a35f15c1ee96996da8739c9bcc937e164b5a075db64c0a7e17b5443af458bf
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 USER kong
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 STOPSIGNAL SIGQUIT
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f3e12cc1b1dac0662464b4c1b1cd1781260b210dae2bbabe689fd12a5de6ff3d`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
+	-	`sha256:e53da2710c5b8a27420e0523de85523a383b7f0b5ff70ddd8d0366e2815193cf`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
 		Size: 125.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4dfcaedd64837921a2c716b08177d7ff05bb7e6a116b9627678a2efc5bbaaf`  
-		Last Modified: Fri, 20 Nov 2026 03:24:40 GMT  
-		Size: 87.3 MB (87300936 bytes)  
+	-	`sha256:94c7796b49159d1f62d08a4ef6468ab58a9091c01d6c2c9c7fefa2a98f7712d2`  
+		Last Modified: Wed, 16 Dec 2026 02:46:11 GMT  
+		Size: 87.3 MB (87301989 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f19c3c88823d300e82b85aec621ca660319e3ed37488e83bd8fa1ba78a47c3`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
+	-	`sha256:9562bd4d27df31febbc19a0f678e1aa96f52efcb9e7e35626385752608cd4f40`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
 		Size: 1.2 KB (1157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.8-ubuntu` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:505b2396f0fcccc7cb1aa188c9c8b65a29537afee0ed783741b0ee2a183e8657
+$ docker pull kong@sha256:cd70dc70700b72848808f5091da7f0a9b5279e20069ec724ce11ee3ffe16806a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5368268 bytes)**  
+-	Total Size: **5.4 MB (5401157 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59b3376c77abf927e2ae909adfcb6f89478ca14eeb4037a281f516943f17220b`
+-	Image ID: `sha256:92d6b7a6cf630df13ba4fdba515dc18d0b4b4332bffac165d59d802f189229d7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1b5450b09ae4ce077e864ae7b1fd020176cdd9cccce387477b1f1c9109e50cf4`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
-		Size: 5.4 MB (5352818 bytes)  
+	-	`sha256:478d456d8bc0c5cade4809a706a0684e54319ae58e72324054cceaf89d4b1fb1`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
+		Size: 5.4 MB (5385708 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8c16a1b2e26cc298c66e65038bc0faa84581fda2a580c008667094be14eaade9`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
-		Size: 15.4 KB (15450 bytes)  
+	-	`sha256:4fd5c963ec3be56ec81cc7ad21d3c2c25a374bdebc64421506c98dececc70fbe`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
+		Size: 15.4 KB (15449 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.8.0`
 
 ```console
-$ docker pull kong@sha256:6bab149c86bb01bb0e52281cae80ee80358b1a13254e897f70cdc098d6babf66
+$ docker pull kong@sha256:999216386c697a8dc04d7bdd0d1036db712796c1f3f7b0982a07edb404072573
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1670,110 +1670,110 @@ $ docker pull kong@sha256:2202b882fd7aa27882962f161329d958b3ca48da5b0a671c063ad0
 ### `kong:3.8.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:8387236eb9a0f561949236ea73904985b5f0c4304d2b939414cde45d914bcc4b
+$ docker pull kong@sha256:86fd64f4716765777457ff1b1017d223ad3339dd0ddd6b05812eac981d872fa7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **115.3 MB (115303619 bytes)**  
+-	Total Size: **115.1 MB (115113638 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fb0f19ad743f82af1817c49cfbddb68d7ce08ee5c06d1cafc41f7349064d3224`
+-	Image ID: `sha256:eb5d4345c49f7fca89f2c1d062e250e43128eb2945f1b7e57bf2d1a67c8125bf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG ASSET=ce
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ENV ASSET=ce
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG EE_PORTS
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_VERSION=3.8.0
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ENV KONG_VERSION=3.8.0
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_AMD64_SHA=d7f3bb1b34128ebefc7c1dadf552b88903631d33e479715545c1e1b8f9468987
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_ARM64_SHA=21a35f15c1ee96996da8739c9bcc937e164b5a075db64c0a7e17b5443af458bf
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.8.0 KONG_AMD64_SHA=d7f3bb1b34128ebefc7c1dadf552b88903631d33e479715545c1e1b8f9468987 KONG_ARM64_SHA=21a35f15c1ee96996da8739c9bcc937e164b5a075db64c0a7e17b5443af458bf
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 USER kong
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 STOPSIGNAL SIGQUIT
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f3e12cc1b1dac0662464b4c1b1cd1781260b210dae2bbabe689fd12a5de6ff3d`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
+	-	`sha256:e53da2710c5b8a27420e0523de85523a383b7f0b5ff70ddd8d0366e2815193cf`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
 		Size: 125.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4dfcaedd64837921a2c716b08177d7ff05bb7e6a116b9627678a2efc5bbaaf`  
-		Last Modified: Fri, 20 Nov 2026 03:24:40 GMT  
-		Size: 87.3 MB (87300936 bytes)  
+	-	`sha256:94c7796b49159d1f62d08a4ef6468ab58a9091c01d6c2c9c7fefa2a98f7712d2`  
+		Last Modified: Wed, 16 Dec 2026 02:46:11 GMT  
+		Size: 87.3 MB (87301989 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f19c3c88823d300e82b85aec621ca660319e3ed37488e83bd8fa1ba78a47c3`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
+	-	`sha256:9562bd4d27df31febbc19a0f678e1aa96f52efcb9e7e35626385752608cd4f40`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
 		Size: 1.2 KB (1157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.8.0` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:505b2396f0fcccc7cb1aa188c9c8b65a29537afee0ed783741b0ee2a183e8657
+$ docker pull kong@sha256:cd70dc70700b72848808f5091da7f0a9b5279e20069ec724ce11ee3ffe16806a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5368268 bytes)**  
+-	Total Size: **5.4 MB (5401157 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59b3376c77abf927e2ae909adfcb6f89478ca14eeb4037a281f516943f17220b`
+-	Image ID: `sha256:92d6b7a6cf630df13ba4fdba515dc18d0b4b4332bffac165d59d802f189229d7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1b5450b09ae4ce077e864ae7b1fd020176cdd9cccce387477b1f1c9109e50cf4`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
-		Size: 5.4 MB (5352818 bytes)  
+	-	`sha256:478d456d8bc0c5cade4809a706a0684e54319ae58e72324054cceaf89d4b1fb1`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
+		Size: 5.4 MB (5385708 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8c16a1b2e26cc298c66e65038bc0faa84581fda2a580c008667094be14eaade9`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
-		Size: 15.4 KB (15450 bytes)  
+	-	`sha256:4fd5c963ec3be56ec81cc7ad21d3c2c25a374bdebc64421506c98dececc70fbe`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
+		Size: 15.4 KB (15449 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.8.0-ubuntu`
 
 ```console
-$ docker pull kong@sha256:6bab149c86bb01bb0e52281cae80ee80358b1a13254e897f70cdc098d6babf66
+$ docker pull kong@sha256:999216386c697a8dc04d7bdd0d1036db712796c1f3f7b0982a07edb404072573
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1889,110 +1889,110 @@ $ docker pull kong@sha256:2202b882fd7aa27882962f161329d958b3ca48da5b0a671c063ad0
 ### `kong:3.8.0-ubuntu` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:8387236eb9a0f561949236ea73904985b5f0c4304d2b939414cde45d914bcc4b
+$ docker pull kong@sha256:86fd64f4716765777457ff1b1017d223ad3339dd0ddd6b05812eac981d872fa7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **115.3 MB (115303619 bytes)**  
+-	Total Size: **115.1 MB (115113638 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fb0f19ad743f82af1817c49cfbddb68d7ce08ee5c06d1cafc41f7349064d3224`
+-	Image ID: `sha256:eb5d4345c49f7fca89f2c1d062e250e43128eb2945f1b7e57bf2d1a67c8125bf`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG ASSET=ce
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ENV ASSET=ce
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG EE_PORTS
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_VERSION=3.8.0
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ENV KONG_VERSION=3.8.0
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_AMD64_SHA=d7f3bb1b34128ebefc7c1dadf552b88903631d33e479715545c1e1b8f9468987
-# Fri, 20 Nov 2026 03:23:59 GMT
+# Wed, 16 Dec 2026 02:45:27 GMT
 ARG KONG_ARM64_SHA=21a35f15c1ee96996da8739c9bcc937e164b5a075db64c0a7e17b5443af458bf
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.8.0 KONG_AMD64_SHA=d7f3bb1b34128ebefc7c1dadf552b88903631d33e479715545c1e1b8f9468987 KONG_ARM64_SHA=21a35f15c1ee96996da8739c9bcc937e164b5a075db64c0a7e17b5443af458bf
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 USER kong
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 STOPSIGNAL SIGQUIT
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Fri, 20 Nov 2026 03:24:20 GMT
+# Wed, 16 Dec 2026 02:45:48 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f3e12cc1b1dac0662464b4c1b1cd1781260b210dae2bbabe689fd12a5de6ff3d`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
+	-	`sha256:e53da2710c5b8a27420e0523de85523a383b7f0b5ff70ddd8d0366e2815193cf`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
 		Size: 125.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be4dfcaedd64837921a2c716b08177d7ff05bb7e6a116b9627678a2efc5bbaaf`  
-		Last Modified: Fri, 20 Nov 2026 03:24:40 GMT  
-		Size: 87.3 MB (87300936 bytes)  
+	-	`sha256:94c7796b49159d1f62d08a4ef6468ab58a9091c01d6c2c9c7fefa2a98f7712d2`  
+		Last Modified: Wed, 16 Dec 2026 02:46:11 GMT  
+		Size: 87.3 MB (87301989 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46f19c3c88823d300e82b85aec621ca660319e3ed37488e83bd8fa1ba78a47c3`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
+	-	`sha256:9562bd4d27df31febbc19a0f678e1aa96f52efcb9e7e35626385752608cd4f40`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
 		Size: 1.2 KB (1157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.8.0-ubuntu` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:505b2396f0fcccc7cb1aa188c9c8b65a29537afee0ed783741b0ee2a183e8657
+$ docker pull kong@sha256:cd70dc70700b72848808f5091da7f0a9b5279e20069ec724ce11ee3ffe16806a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.4 MB (5368268 bytes)**  
+-	Total Size: **5.4 MB (5401157 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59b3376c77abf927e2ae909adfcb6f89478ca14eeb4037a281f516943f17220b`
+-	Image ID: `sha256:92d6b7a6cf630df13ba4fdba515dc18d0b4b4332bffac165d59d802f189229d7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1b5450b09ae4ce077e864ae7b1fd020176cdd9cccce387477b1f1c9109e50cf4`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
-		Size: 5.4 MB (5352818 bytes)  
+	-	`sha256:478d456d8bc0c5cade4809a706a0684e54319ae58e72324054cceaf89d4b1fb1`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
+		Size: 5.4 MB (5385708 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8c16a1b2e26cc298c66e65038bc0faa84581fda2a580c008667094be14eaade9`  
-		Last Modified: Fri, 20 Nov 2026 03:24:38 GMT  
-		Size: 15.4 KB (15450 bytes)  
+	-	`sha256:4fd5c963ec3be56ec81cc7ad21d3c2c25a374bdebc64421506c98dececc70fbe`  
+		Last Modified: Wed, 16 Dec 2026 02:46:09 GMT  
+		Size: 15.4 KB (15449 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.9`
 
 ```console
-$ docker pull kong@sha256:68befe568d7fa6b97106cce18c619659529a065c6ae9d7717b77e906bf216e9e
+$ docker pull kong@sha256:4b9d225428bbb20c82a10df3436844811e3f64b4a866df05e6b1eb38f7c17041
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2108,110 +2108,110 @@ $ docker pull kong@sha256:4f5a760ccf0ad71a82093b74e20c3f3a0b13dac096d595d88ffb7b
 ### `kong:3.9` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:61492466fced40c78b85a195c02239ed568fe42da7dc30590357c723253672a2
+$ docker pull kong@sha256:dbabf057d2ff7909aba55a19aef4de23cc6299bd26165ef51a194664e63a156d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **121.3 MB (121266840 bytes)**  
+-	Total Size: **119.0 MB (119004784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ff53f011b9f8cca3cacfe3b7ae1b4e6ee6c8813104ffb776060460f6679b3244`
+-	Image ID: `sha256:192ce517ab56615bd19eadedb7e0b750e966b2bd842e5bc777a0ef9a6a0e329e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:53:48 GMT
-ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
-# Mon, 23 Nov 2026 10:53:48 GMT
+# Mon, 14 Dec 2026 21:29:02 GMT
+ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
+# Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG EE_PORTS
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.9.5 KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3 KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 USER kong
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
-		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
-		Size: 29.0 MB (28964379 bytes)  
+	-	`sha256:db78941d81a270f80f15ffc644e865daabc6aad876ce406accb07346f1eebd5d`  
+		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
+		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0b29d7a3bf97aca208efdc73854a2e1da95ff8ab25876451acb852d4fc4d1b2`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 125.0 B  
+	-	`sha256:892ea8ee33cebf828e6634eed619d25f257090f4a44a3495aa3342c89cdc4812`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:683fb531dda8c10ca6edf5f99c323263a6daeefca25de98896730cb7cb49de73`  
-		Last Modified: Wed, 02 Dec 2026 05:16:43 GMT  
-		Size: 92.3 MB (92301174 bytes)  
+	-	`sha256:ccebad7309bff0b8aec84b91a5bb2186aeb352f44092f6c58bda17d2ef72702f`  
+		Last Modified: Wed, 16 Dec 2026 02:46:10 GMT  
+		Size: 90.0 MB (90035778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02660fce15881f005efeccc363197a1173a543d38c8a5db6fa7fce2168e770da`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 1.2 KB (1162 bytes)  
+	-	`sha256:a5b054aa8f28a0492216f0eb4d9dad19448d675d1c300f3e3d44554f3b76f585`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 1.2 KB (1161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.9` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:f25f02f8fe4a4800832b3eaab0f430a78623840c029629d5aefcdbaaacc2b868
+$ docker pull kong@sha256:607dd6598e4e2c27958761c203aa3e56ce2658dddb84f8de63d44132bcaacd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5467608 bytes)**  
+-	Total Size: **5.5 MB (5504731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:71d9460deda06f74d5ff228db82da021c5d761c8a3f638f8e7f69a64e75fb73e`
+-	Image ID: `sha256:a3a85a314959ce1b84542617a1e87b98416e85ade4c4a8fcb541c7805528d013`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aadd9d0632c7de17e695b7dd99141bebabf172725af8eb62be1a5a7eac60f916`  
-		Last Modified: Wed, 02 Dec 2026 05:16:41 GMT  
-		Size: 5.5 MB (5451250 bytes)  
+	-	`sha256:81cc4c84a25bde4693d4cf7bb46731490c07809ddd8eba01fae21da14d070128`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
+		Size: 5.5 MB (5488373 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5558642082884db3ca783f198e2b892a80ced35f02224375d845f02bcdd2bc2a`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
+	-	`sha256:f9af83b6626c26f71e85daba71706b5a9e718a3a1b86a0946ed52fe1a8bf1c77`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
 		Size: 16.4 KB (16358 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.9-ubuntu`
 
 ```console
-$ docker pull kong@sha256:68befe568d7fa6b97106cce18c619659529a065c6ae9d7717b77e906bf216e9e
+$ docker pull kong@sha256:4b9d225428bbb20c82a10df3436844811e3f64b4a866df05e6b1eb38f7c17041
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2327,110 +2327,110 @@ $ docker pull kong@sha256:4f5a760ccf0ad71a82093b74e20c3f3a0b13dac096d595d88ffb7b
 ### `kong:3.9-ubuntu` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:61492466fced40c78b85a195c02239ed568fe42da7dc30590357c723253672a2
+$ docker pull kong@sha256:dbabf057d2ff7909aba55a19aef4de23cc6299bd26165ef51a194664e63a156d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **121.3 MB (121266840 bytes)**  
+-	Total Size: **119.0 MB (119004784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ff53f011b9f8cca3cacfe3b7ae1b4e6ee6c8813104ffb776060460f6679b3244`
+-	Image ID: `sha256:192ce517ab56615bd19eadedb7e0b750e966b2bd842e5bc777a0ef9a6a0e329e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:53:48 GMT
-ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
-# Mon, 23 Nov 2026 10:53:48 GMT
+# Mon, 14 Dec 2026 21:29:02 GMT
+ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
+# Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG EE_PORTS
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.9.5 KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3 KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 USER kong
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
-		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
-		Size: 29.0 MB (28964379 bytes)  
+	-	`sha256:db78941d81a270f80f15ffc644e865daabc6aad876ce406accb07346f1eebd5d`  
+		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
+		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0b29d7a3bf97aca208efdc73854a2e1da95ff8ab25876451acb852d4fc4d1b2`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 125.0 B  
+	-	`sha256:892ea8ee33cebf828e6634eed619d25f257090f4a44a3495aa3342c89cdc4812`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:683fb531dda8c10ca6edf5f99c323263a6daeefca25de98896730cb7cb49de73`  
-		Last Modified: Wed, 02 Dec 2026 05:16:43 GMT  
-		Size: 92.3 MB (92301174 bytes)  
+	-	`sha256:ccebad7309bff0b8aec84b91a5bb2186aeb352f44092f6c58bda17d2ef72702f`  
+		Last Modified: Wed, 16 Dec 2026 02:46:10 GMT  
+		Size: 90.0 MB (90035778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02660fce15881f005efeccc363197a1173a543d38c8a5db6fa7fce2168e770da`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 1.2 KB (1162 bytes)  
+	-	`sha256:a5b054aa8f28a0492216f0eb4d9dad19448d675d1c300f3e3d44554f3b76f585`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 1.2 KB (1161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.9-ubuntu` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:f25f02f8fe4a4800832b3eaab0f430a78623840c029629d5aefcdbaaacc2b868
+$ docker pull kong@sha256:607dd6598e4e2c27958761c203aa3e56ce2658dddb84f8de63d44132bcaacd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5467608 bytes)**  
+-	Total Size: **5.5 MB (5504731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:71d9460deda06f74d5ff228db82da021c5d761c8a3f638f8e7f69a64e75fb73e`
+-	Image ID: `sha256:a3a85a314959ce1b84542617a1e87b98416e85ade4c4a8fcb541c7805528d013`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aadd9d0632c7de17e695b7dd99141bebabf172725af8eb62be1a5a7eac60f916`  
-		Last Modified: Wed, 02 Dec 2026 05:16:41 GMT  
-		Size: 5.5 MB (5451250 bytes)  
+	-	`sha256:81cc4c84a25bde4693d4cf7bb46731490c07809ddd8eba01fae21da14d070128`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
+		Size: 5.5 MB (5488373 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5558642082884db3ca783f198e2b892a80ced35f02224375d845f02bcdd2bc2a`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
+	-	`sha256:f9af83b6626c26f71e85daba71706b5a9e718a3a1b86a0946ed52fe1a8bf1c77`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
 		Size: 16.4 KB (16358 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.9.5`
 
 ```console
-$ docker pull kong@sha256:68befe568d7fa6b97106cce18c619659529a065c6ae9d7717b77e906bf216e9e
+$ docker pull kong@sha256:4b9d225428bbb20c82a10df3436844811e3f64b4a866df05e6b1eb38f7c17041
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2546,110 +2546,110 @@ $ docker pull kong@sha256:4f5a760ccf0ad71a82093b74e20c3f3a0b13dac096d595d88ffb7b
 ### `kong:3.9.5` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:61492466fced40c78b85a195c02239ed568fe42da7dc30590357c723253672a2
+$ docker pull kong@sha256:dbabf057d2ff7909aba55a19aef4de23cc6299bd26165ef51a194664e63a156d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **121.3 MB (121266840 bytes)**  
+-	Total Size: **119.0 MB (119004784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ff53f011b9f8cca3cacfe3b7ae1b4e6ee6c8813104ffb776060460f6679b3244`
+-	Image ID: `sha256:192ce517ab56615bd19eadedb7e0b750e966b2bd842e5bc777a0ef9a6a0e329e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:53:48 GMT
-ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
-# Mon, 23 Nov 2026 10:53:48 GMT
+# Mon, 14 Dec 2026 21:29:02 GMT
+ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
+# Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG EE_PORTS
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.9.5 KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3 KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 USER kong
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
-		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
-		Size: 29.0 MB (28964379 bytes)  
+	-	`sha256:db78941d81a270f80f15ffc644e865daabc6aad876ce406accb07346f1eebd5d`  
+		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
+		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0b29d7a3bf97aca208efdc73854a2e1da95ff8ab25876451acb852d4fc4d1b2`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 125.0 B  
+	-	`sha256:892ea8ee33cebf828e6634eed619d25f257090f4a44a3495aa3342c89cdc4812`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:683fb531dda8c10ca6edf5f99c323263a6daeefca25de98896730cb7cb49de73`  
-		Last Modified: Wed, 02 Dec 2026 05:16:43 GMT  
-		Size: 92.3 MB (92301174 bytes)  
+	-	`sha256:ccebad7309bff0b8aec84b91a5bb2186aeb352f44092f6c58bda17d2ef72702f`  
+		Last Modified: Wed, 16 Dec 2026 02:46:10 GMT  
+		Size: 90.0 MB (90035778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02660fce15881f005efeccc363197a1173a543d38c8a5db6fa7fce2168e770da`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 1.2 KB (1162 bytes)  
+	-	`sha256:a5b054aa8f28a0492216f0eb4d9dad19448d675d1c300f3e3d44554f3b76f585`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 1.2 KB (1161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.9.5` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:f25f02f8fe4a4800832b3eaab0f430a78623840c029629d5aefcdbaaacc2b868
+$ docker pull kong@sha256:607dd6598e4e2c27958761c203aa3e56ce2658dddb84f8de63d44132bcaacd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5467608 bytes)**  
+-	Total Size: **5.5 MB (5504731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:71d9460deda06f74d5ff228db82da021c5d761c8a3f638f8e7f69a64e75fb73e`
+-	Image ID: `sha256:a3a85a314959ce1b84542617a1e87b98416e85ade4c4a8fcb541c7805528d013`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aadd9d0632c7de17e695b7dd99141bebabf172725af8eb62be1a5a7eac60f916`  
-		Last Modified: Wed, 02 Dec 2026 05:16:41 GMT  
-		Size: 5.5 MB (5451250 bytes)  
+	-	`sha256:81cc4c84a25bde4693d4cf7bb46731490c07809ddd8eba01fae21da14d070128`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
+		Size: 5.5 MB (5488373 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5558642082884db3ca783f198e2b892a80ced35f02224375d845f02bcdd2bc2a`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
+	-	`sha256:f9af83b6626c26f71e85daba71706b5a9e718a3a1b86a0946ed52fe1a8bf1c77`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
 		Size: 16.4 KB (16358 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:3.9.5-ubuntu`
 
 ```console
-$ docker pull kong@sha256:68befe568d7fa6b97106cce18c619659529a065c6ae9d7717b77e906bf216e9e
+$ docker pull kong@sha256:4b9d225428bbb20c82a10df3436844811e3f64b4a866df05e6b1eb38f7c17041
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2765,110 +2765,110 @@ $ docker pull kong@sha256:4f5a760ccf0ad71a82093b74e20c3f3a0b13dac096d595d88ffb7b
 ### `kong:3.9.5-ubuntu` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:61492466fced40c78b85a195c02239ed568fe42da7dc30590357c723253672a2
+$ docker pull kong@sha256:dbabf057d2ff7909aba55a19aef4de23cc6299bd26165ef51a194664e63a156d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **121.3 MB (121266840 bytes)**  
+-	Total Size: **119.0 MB (119004784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ff53f011b9f8cca3cacfe3b7ae1b4e6ee6c8813104ffb776060460f6679b3244`
+-	Image ID: `sha256:192ce517ab56615bd19eadedb7e0b750e966b2bd842e5bc777a0ef9a6a0e329e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:53:48 GMT
-ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
-# Mon, 23 Nov 2026 10:53:48 GMT
+# Mon, 14 Dec 2026 21:29:02 GMT
+ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
+# Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG EE_PORTS
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.9.5 KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3 KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 USER kong
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
-		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
-		Size: 29.0 MB (28964379 bytes)  
+	-	`sha256:db78941d81a270f80f15ffc644e865daabc6aad876ce406accb07346f1eebd5d`  
+		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
+		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0b29d7a3bf97aca208efdc73854a2e1da95ff8ab25876451acb852d4fc4d1b2`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 125.0 B  
+	-	`sha256:892ea8ee33cebf828e6634eed619d25f257090f4a44a3495aa3342c89cdc4812`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:683fb531dda8c10ca6edf5f99c323263a6daeefca25de98896730cb7cb49de73`  
-		Last Modified: Wed, 02 Dec 2026 05:16:43 GMT  
-		Size: 92.3 MB (92301174 bytes)  
+	-	`sha256:ccebad7309bff0b8aec84b91a5bb2186aeb352f44092f6c58bda17d2ef72702f`  
+		Last Modified: Wed, 16 Dec 2026 02:46:10 GMT  
+		Size: 90.0 MB (90035778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02660fce15881f005efeccc363197a1173a543d38c8a5db6fa7fce2168e770da`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 1.2 KB (1162 bytes)  
+	-	`sha256:a5b054aa8f28a0492216f0eb4d9dad19448d675d1c300f3e3d44554f3b76f585`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 1.2 KB (1161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:3.9.5-ubuntu` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:f25f02f8fe4a4800832b3eaab0f430a78623840c029629d5aefcdbaaacc2b868
+$ docker pull kong@sha256:607dd6598e4e2c27958761c203aa3e56ce2658dddb84f8de63d44132bcaacd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5467608 bytes)**  
+-	Total Size: **5.5 MB (5504731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:71d9460deda06f74d5ff228db82da021c5d761c8a3f638f8e7f69a64e75fb73e`
+-	Image ID: `sha256:a3a85a314959ce1b84542617a1e87b98416e85ade4c4a8fcb541c7805528d013`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aadd9d0632c7de17e695b7dd99141bebabf172725af8eb62be1a5a7eac60f916`  
-		Last Modified: Wed, 02 Dec 2026 05:16:41 GMT  
-		Size: 5.5 MB (5451250 bytes)  
+	-	`sha256:81cc4c84a25bde4693d4cf7bb46731490c07809ddd8eba01fae21da14d070128`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
+		Size: 5.5 MB (5488373 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5558642082884db3ca783f198e2b892a80ced35f02224375d845f02bcdd2bc2a`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
+	-	`sha256:f9af83b6626c26f71e85daba71706b5a9e718a3a1b86a0946ed52fe1a8bf1c77`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
 		Size: 16.4 KB (16358 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:latest`
 
 ```console
-$ docker pull kong@sha256:68befe568d7fa6b97106cce18c619659529a065c6ae9d7717b77e906bf216e9e
+$ docker pull kong@sha256:4b9d225428bbb20c82a10df3436844811e3f64b4a866df05e6b1eb38f7c17041
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2984,110 +2984,110 @@ $ docker pull kong@sha256:4f5a760ccf0ad71a82093b74e20c3f3a0b13dac096d595d88ffb7b
 ### `kong:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:61492466fced40c78b85a195c02239ed568fe42da7dc30590357c723253672a2
+$ docker pull kong@sha256:dbabf057d2ff7909aba55a19aef4de23cc6299bd26165ef51a194664e63a156d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **121.3 MB (121266840 bytes)**  
+-	Total Size: **119.0 MB (119004784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ff53f011b9f8cca3cacfe3b7ae1b4e6ee6c8813104ffb776060460f6679b3244`
+-	Image ID: `sha256:192ce517ab56615bd19eadedb7e0b750e966b2bd842e5bc777a0ef9a6a0e329e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:53:48 GMT
-ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
-# Mon, 23 Nov 2026 10:53:48 GMT
+# Mon, 14 Dec 2026 21:29:02 GMT
+ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
+# Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG EE_PORTS
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.9.5 KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3 KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 USER kong
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
-		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
-		Size: 29.0 MB (28964379 bytes)  
+	-	`sha256:db78941d81a270f80f15ffc644e865daabc6aad876ce406accb07346f1eebd5d`  
+		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
+		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0b29d7a3bf97aca208efdc73854a2e1da95ff8ab25876451acb852d4fc4d1b2`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 125.0 B  
+	-	`sha256:892ea8ee33cebf828e6634eed619d25f257090f4a44a3495aa3342c89cdc4812`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:683fb531dda8c10ca6edf5f99c323263a6daeefca25de98896730cb7cb49de73`  
-		Last Modified: Wed, 02 Dec 2026 05:16:43 GMT  
-		Size: 92.3 MB (92301174 bytes)  
+	-	`sha256:ccebad7309bff0b8aec84b91a5bb2186aeb352f44092f6c58bda17d2ef72702f`  
+		Last Modified: Wed, 16 Dec 2026 02:46:10 GMT  
+		Size: 90.0 MB (90035778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02660fce15881f005efeccc363197a1173a543d38c8a5db6fa7fce2168e770da`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 1.2 KB (1162 bytes)  
+	-	`sha256:a5b054aa8f28a0492216f0eb4d9dad19448d675d1c300f3e3d44554f3b76f585`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 1.2 KB (1161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:latest` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:f25f02f8fe4a4800832b3eaab0f430a78623840c029629d5aefcdbaaacc2b868
+$ docker pull kong@sha256:607dd6598e4e2c27958761c203aa3e56ce2658dddb84f8de63d44132bcaacd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5467608 bytes)**  
+-	Total Size: **5.5 MB (5504731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:71d9460deda06f74d5ff228db82da021c5d761c8a3f638f8e7f69a64e75fb73e`
+-	Image ID: `sha256:a3a85a314959ce1b84542617a1e87b98416e85ade4c4a8fcb541c7805528d013`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aadd9d0632c7de17e695b7dd99141bebabf172725af8eb62be1a5a7eac60f916`  
-		Last Modified: Wed, 02 Dec 2026 05:16:41 GMT  
-		Size: 5.5 MB (5451250 bytes)  
+	-	`sha256:81cc4c84a25bde4693d4cf7bb46731490c07809ddd8eba01fae21da14d070128`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
+		Size: 5.5 MB (5488373 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5558642082884db3ca783f198e2b892a80ced35f02224375d845f02bcdd2bc2a`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
+	-	`sha256:f9af83b6626c26f71e85daba71706b5a9e718a3a1b86a0946ed52fe1a8bf1c77`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
 		Size: 16.4 KB (16358 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `kong:ubuntu`
 
 ```console
-$ docker pull kong@sha256:68befe568d7fa6b97106cce18c619659529a065c6ae9d7717b77e906bf216e9e
+$ docker pull kong@sha256:4b9d225428bbb20c82a10df3436844811e3f64b4a866df05e6b1eb38f7c17041
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3203,102 +3203,102 @@ $ docker pull kong@sha256:4f5a760ccf0ad71a82093b74e20c3f3a0b13dac096d595d88ffb7b
 ### `kong:ubuntu` - linux; arm64 variant v8
 
 ```console
-$ docker pull kong@sha256:61492466fced40c78b85a195c02239ed568fe42da7dc30590357c723253672a2
+$ docker pull kong@sha256:dbabf057d2ff7909aba55a19aef4de23cc6299bd26165ef51a194664e63a156d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **121.3 MB (121266840 bytes)**  
+-	Total Size: **119.0 MB (119004784 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ff53f011b9f8cca3cacfe3b7ae1b4e6ee6c8813104ffb776060460f6679b3244`
+-	Image ID: `sha256:192ce517ab56615bd19eadedb7e0b750e966b2bd842e5bc777a0ef9a6a0e329e`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["kong","docker-start"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:53:48 GMT
-ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
-# Mon, 23 Nov 2026 10:53:48 GMT
+# Mon, 14 Dec 2026 21:29:02 GMT
+ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
+# Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 LABEL maintainer=Kong Docker Maintainers <docker@konghq.com> (@team-gateway-bot)
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV ASSET=ce
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG EE_PORTS
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 COPY kong.deb /tmp/kong.deb # buildkit
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ENV KONG_VERSION=3.9.5
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3
-# Wed, 02 Dec 2026 05:16:02 GMT
+# Wed, 16 Dec 2026 02:45:26 GMT
 ARG KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 # ARGS: ASSET=ce EE_PORTS= KONG_VERSION=3.9.5 KONG_AMD64_SHA=f3204676a00035cbf9ae8289fc62877b97d15a277959635f3af50e100299f1d3 KONG_ARM64_SHA=7a7827b989979ef72463a3bd987c74e3d8849c99dee66481dd3e78ba0833722d
 RUN set -ex;     arch=$(dpkg --print-architecture);     case "${arch}" in       amd64) KONG_SHA256=$KONG_AMD64_SHA ;;       arm64) KONG_SHA256=$KONG_ARM64_SHA ;;     esac;     apt-get update     && if [ "$ASSET" = "ce" ] ; then       apt-get install -y --no-install-recommends curl ca-certificates       && UBUNTU_CODENAME=$(cat /etc/os-release | grep UBUNTU_CODENAME | cut -d = -f 2)       && KONG_REPO=$(echo ${KONG_VERSION%.*} | sed 's/\.//')       && curl -fL https://packages.konghq.com/public/gateway-$KONG_REPO/deb/ubuntu/pool/$UBUNTU_CODENAME/main/k/ko/kong_$KONG_VERSION/kong_${KONG_VERSION}_$arch.deb -o /tmp/kong.deb       && apt-get purge -y curl       && echo "$KONG_SHA256  /tmp/kong.deb" | sha256sum -c -       || exit 1;     else       apt-get upgrade -y ;     fi;     apt-get install -y --no-install-recommends unzip git     && apt install --yes --no-install-recommends /tmp/kong.deb     && rm -rf /var/lib/apt/lists/*     && rm -rf /tmp/kong.deb     && chown kong:0 /usr/local/bin/kong     && chown -R kong:0 /usr/local/kong     && ln -sf /usr/local/openresty/bin/resty /usr/local/bin/resty     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/luajit     && ln -sf /usr/local/openresty/luajit/bin/luajit /usr/local/bin/lua     && ln -sf /usr/local/openresty/nginx/sbin/nginx /usr/local/bin/nginx     && if [ "$ASSET" = "ce" ] ; then       kong version ;     fi # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 COPY docker-entrypoint.sh /docker-entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 USER kong
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 EXPOSE map[8000/tcp:{} 8001/tcp:{} 8443/tcp:{} 8444/tcp:{}]
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 HEALTHCHECK &{["CMD-SHELL" "kong health"] "10s" "10s" "0s" "0s" '\n'}
-# Wed, 02 Dec 2026 05:16:22 GMT
+# Wed, 16 Dec 2026 02:45:45 GMT
 CMD ["kong" "docker-start"]
 ```
 
 -	Layers:
-	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
-		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
-		Size: 29.0 MB (28964379 bytes)  
+	-	`sha256:db78941d81a270f80f15ffc644e865daabc6aad876ce406accb07346f1eebd5d`  
+		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
+		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0b29d7a3bf97aca208efdc73854a2e1da95ff8ab25876451acb852d4fc4d1b2`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 125.0 B  
+	-	`sha256:892ea8ee33cebf828e6634eed619d25f257090f4a44a3495aa3342c89cdc4812`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 129.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:683fb531dda8c10ca6edf5f99c323263a6daeefca25de98896730cb7cb49de73`  
-		Last Modified: Wed, 02 Dec 2026 05:16:43 GMT  
-		Size: 92.3 MB (92301174 bytes)  
+	-	`sha256:ccebad7309bff0b8aec84b91a5bb2186aeb352f44092f6c58bda17d2ef72702f`  
+		Last Modified: Wed, 16 Dec 2026 02:46:10 GMT  
+		Size: 90.0 MB (90035778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:02660fce15881f005efeccc363197a1173a543d38c8a5db6fa7fce2168e770da`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
-		Size: 1.2 KB (1162 bytes)  
+	-	`sha256:a5b054aa8f28a0492216f0eb4d9dad19448d675d1c300f3e3d44554f3b76f585`  
+		Last Modified: Wed, 16 Dec 2026 02:46:07 GMT  
+		Size: 1.2 KB (1161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `kong:ubuntu` - unknown; unknown
 
 ```console
-$ docker pull kong@sha256:f25f02f8fe4a4800832b3eaab0f430a78623840c029629d5aefcdbaaacc2b868
+$ docker pull kong@sha256:607dd6598e4e2c27958761c203aa3e56ce2658dddb84f8de63d44132bcaacd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5467608 bytes)**  
+-	Total Size: **5.5 MB (5504731 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:71d9460deda06f74d5ff228db82da021c5d761c8a3f638f8e7f69a64e75fb73e`
+-	Image ID: `sha256:a3a85a314959ce1b84542617a1e87b98416e85ade4c4a8fcb541c7805528d013`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aadd9d0632c7de17e695b7dd99141bebabf172725af8eb62be1a5a7eac60f916`  
-		Last Modified: Wed, 02 Dec 2026 05:16:41 GMT  
-		Size: 5.5 MB (5451250 bytes)  
+	-	`sha256:81cc4c84a25bde4693d4cf7bb46731490c07809ddd8eba01fae21da14d070128`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
+		Size: 5.5 MB (5488373 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5558642082884db3ca783f198e2b892a80ced35f02224375d845f02bcdd2bc2a`  
-		Last Modified: Wed, 02 Dec 2026 05:16:40 GMT  
+	-	`sha256:f9af83b6626c26f71e85daba71706b5a9e718a3a1b86a0946ed52fe1a8bf1c77`  
+		Last Modified: Wed, 16 Dec 2026 02:46:08 GMT  
 		Size: 16.4 KB (16358 bytes)  
 		MIME: application/vnd.in-toto+json
