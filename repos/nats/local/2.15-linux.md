@@ -1,10 +1,10 @@
-# `nats:2.15.3-scratch`
+# `nats:2.15.4-scratch`
 
 ## Docker Metadata
 
-- Image ID: `sha256:ebabea7c61861e18b8820961301b49fcd7f3df6d9c5db6cc8d0482bef2ef4847`
-- Created: `2026-11-11T20:54:27.071083595Z`
-- Virtual Size: ~ 19.12 Mb  
+- Image ID: `sha256:13bed402c78bfa2e9025990850a7716fe322844989acf26e16621d401f3e76a0`
+- Created: `2026-12-16T03:15:15.311436209Z`
+- Virtual Size: ~ 19.55 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/nats-server"]`
