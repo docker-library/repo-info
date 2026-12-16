@@ -1,7 +1,7 @@
 ## `sapmachine:25-jdk-alpine-3.25`
 
 ```console
-$ docker pull sapmachine@sha256:26c08a4c6508a842010814c96f0dd5ff04ed0d802c23835ac3a88f6b93b79892
+$ docker pull sapmachine@sha256:c7c912f772cb6faf7e1c784523283bdc7575884ec131591d87be716e9f842ee6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12,58 +12,58 @@ $ docker pull sapmachine@sha256:26c08a4c6508a842010814c96f0dd5ff04ed0d802c23835a
 ### `sapmachine:25-jdk-alpine-3.25` - linux; amd64
 
 ```console
-$ docker pull sapmachine@sha256:669103138f15e4bededcb0cd3ccedcebbc08ce4f873aabd8241afb598fc572a9
+$ docker pull sapmachine@sha256:2e6e3abd3dfa66b35c65ff6fca0cff0fb6f19bd2ccd12b25a225b69fa10e263a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **142.4 MB (142379638 bytes)**  
+-	Total Size: **142.4 MB (142383467 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:141951e346cc3bfb0f8f32ae175e30d47b7e665499a5f68cbfdffef802a320a3`
+-	Image ID: `sha256:5e5e22da53f330c6d1a3a2d9080a465b7c6d5900ced23163da3d3346a2d6cb86`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:25:37 GMT
-ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:25:37 GMT
+# Wed, 16 Dec 2026 01:13:48 GMT
+ADD alpine-minirootfs-3.25.1-x86_64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:13:48 GMT
 CMD ["/bin/sh"]
-# Tue, 08 Dec 2026 22:24:14 GMT
+# Wed, 16 Dec 2026 03:00:28 GMT
 RUN wget -qO /etc/apk/keys/sapmachine-apk.rsa.pub https://dist.sapmachine.io/alpine/sapmachine-apk.rsa.pub &&     echo "4444e47cabf35695f9406692848de191d3b7cbd47dcdc1ffb62f4f70aea06e89 /etc/apk/keys/sapmachine-apk.rsa.pub" | sha256sum -c - &&     echo "https://dist.sapmachine.io/alpine" >> /etc/apk/repositories &&     apk add sapmachine-25-jdk=25.0.5.1-r0 # buildkit
-# Tue, 08 Dec 2026 22:24:14 GMT
+# Wed, 16 Dec 2026 03:00:28 GMT
 ENV JAVA_HOME=/usr/lib/jvm/java-25-sapmachine-jdk
-# Tue, 08 Dec 2026 22:24:14 GMT
+# Wed, 16 Dec 2026 03:00:28 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
-		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
-		Size: 3.9 MB (3870084 bytes)  
+	-	`sha256:da0a1c98e295b19bf90c5840431e659b00b7b814a34fb0f154b38040131cf2a1`  
+		Last Modified: Wed, 16 Dec 2026 01:13:55 GMT  
+		Size: 3.9 MB (3873817 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4dc5170bca62d73a1893c04abbe7c186220a33c3fb84fa312cca30e989cf818`  
-		Last Modified: Tue, 08 Dec 2026 22:24:31 GMT  
-		Size: 138.5 MB (138509554 bytes)  
+	-	`sha256:b90c9cbdd81973810f86fb6f288b3a957fbc38b7da1f06ab5126d40fd56af5f0`  
+		Last Modified: Wed, 16 Dec 2026 03:01:17 GMT  
+		Size: 138.5 MB (138509650 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `sapmachine:25-jdk-alpine-3.25` - unknown; unknown
 
 ```console
-$ docker pull sapmachine@sha256:d020508d787198d1f742066c8d2c7645f31e8735e1d8a90a68e1c8b21b1b9338
+$ docker pull sapmachine@sha256:a37b2e5329be376c1df2ae274d55369e8d4664f96b5c1a89e473ee39d4145c5c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **465.8 KB (465752 bytes)**  
+-	Total Size: **481.7 KB (481692 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:980ce8cd3466d24354b522386aa9c220887239aa5408b6265b50eba72dc4b1f6`
+-	Image ID: `sha256:3027774469659865887eb17dc91e33e713ebd69ee9c58044be20cb7b1d8c4fea`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f7b31e3bbd7737b9f635ef34e383d71348b3b5f07588c9e7a95f8e04040dc2ab`  
-		Last Modified: Tue, 08 Dec 2026 22:24:28 GMT  
-		Size: 457.5 KB (457469 bytes)  
+	-	`sha256:007767c6791137962b947e12f2b9b728e3063282a633675a8b8f5bce37469281`  
+		Last Modified: Wed, 16 Dec 2026 03:01:14 GMT  
+		Size: 473.4 KB (473408 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:710afd5e66f18a21f47e762718a47df1fc5cf0c0fcf4bbc4ee851ba10c8ac571`  
-		Last Modified: Tue, 08 Dec 2026 22:24:28 GMT  
-		Size: 8.3 KB (8283 bytes)  
+	-	`sha256:f02423c1af40fa19e874f3162d04fe2d257ecd94c0df75c7871c5b877813118b`  
+		Last Modified: Wed, 16 Dec 2026 03:01:14 GMT  
+		Size: 8.3 KB (8284 bytes)  
 		MIME: application/vnd.in-toto+json
