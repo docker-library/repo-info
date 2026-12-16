@@ -1,7 +1,7 @@
 ## `nats:alpine`
 
 ```console
-$ docker pull nats@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a
+$ docker pull nats@sha256:0050e7ff21d17eb1930e244db2c8aa5e1e420920926ee66afbcd8b267add1243
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22,443 +22,443 @@ $ docker pull nats@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2
 ### `nats:alpine` - linux; amd64
 
 ```console
-$ docker pull nats@sha256:4d116f873a8aa17a0903b01a73b670c1d48d8164dbd18b92641b6b2bea3ca576
+$ docker pull nats@sha256:332a0a5c14e866c1797474b6d8ca611ea06f92e02604bb981c4ee5f6e346af58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.6 MB (11624946 bytes)**  
+-	Total Size: **11.9 MB (11875383 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0ea8169776497b3f85533203eebf4cdc015bbd99096e103b44b7580870f66099`
+-	Image ID: `sha256:1868826a595ed86267ef92902c2bd2a07e7a24126d780a896c3616fce1a9f4c6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:05 GMT
-ADD alpine-minirootfs-3.22.8-x86_64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:05 GMT
+# Fri, 04 Dec 2026 01:25:37 GMT
+ADD alpine-minirootfs-3.25.0-x86_64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:25:37 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 20:07:08 GMT
-ENV NATS_SERVER=2.15.3
-# Wed, 11 Nov 2026 20:07:08 GMT
-LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.3
-# Wed, 11 Nov 2026 20:07:08 GMT
-RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='4a2088b3ec7103bf79d6484f55e80ab5d10204811d9ae6f7a33e8544d98dd45d' ;;     armhf) natsArch='arm6'; sha256='8e8b26d30b877ccc27ca02233503a7df610f911cae4864ca81f6dc2dbc318dd8' ;;     armv7) natsArch='arm7'; sha256='a7619752fc73450e40ea4946c64f7a4d6cb8939dc5b3b55dd9c11c508b4c2851' ;;     x86_64) natsArch='amd64'; sha256='32e18c1e78d7ef4f86e483070eef3abb2647c3d4d67e29668077c7ad81da0797' ;;     x86) natsArch='386'; sha256='36612a9bb1025ffb5b2514a9e797f8bfe0948de9f6a9613805ae132992eeb52a' ;;     s390x) natsArch='s390x'; sha256='2e4e626413ed55df226e03e60d36db706224cc871dfe45ad5d495a27570ea542' ;;     ppc64le) natsArch='ppc64le'; sha256='42177527c9c647ae79350422e62f9006942c0b09c3146940d0518e3e77b80e61' ;;     loong64) natsArch='loong64'; sha256='dd4a33aa515a32f88488de1a78d9a4504dab86f91beac630ed1acddb58c6c554' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Wed, 11 Nov 2026 20:07:08 GMT
+# Tue, 15 Dec 2026 20:33:30 GMT
+ENV NATS_SERVER=2.15.4
+# Tue, 15 Dec 2026 20:33:30 GMT
+LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
+# Tue, 15 Dec 2026 20:33:30 GMT
+RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
+# Tue, 15 Dec 2026 20:33:30 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Wed, 11 Nov 2026 20:07:08 GMT
+# Tue, 15 Dec 2026 20:33:30 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Wed, 11 Nov 2026 20:07:08 GMT
+# Tue, 15 Dec 2026 20:33:30 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Wed, 11 Nov 2026 20:07:08 GMT
+# Tue, 15 Dec 2026 20:33:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:07:08 GMT
+# Tue, 15 Dec 2026 20:33:30 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:710f3da1112f360bed5d2908205aeee86b9d04ecd471354cf7049a2f0bdb5c72`  
-		Last Modified: Thu, 05 Nov 2026 18:01:11 GMT  
-		Size: 3.8 MB (3794375 bytes)  
+	-	`sha256:916b0eb93fdee80c2fba4dbe91e5d1bec47c7d8424a3a15ad7f7526b3032a30b`  
+		Last Modified: Fri, 04 Dec 2026 01:25:41 GMT  
+		Size: 3.9 MB (3870084 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f5fbdd51c05f2bcdc40687231f719a46bbadac5817fd53479cc501cdb2e8ecaf`  
-		Last Modified: Wed, 11 Nov 2026 20:07:13 GMT  
-		Size: 7.8 MB (7829602 bytes)  
+	-	`sha256:2b4c1030679b35a744306eb67df93c67e91cc1a2acbe54b3e4593caa9c254134`  
+		Last Modified: Tue, 15 Dec 2026 20:33:35 GMT  
+		Size: 8.0 MB (8004331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2058ceffc175fced21ce5fa44e42c524ab3df9daceec7fd8383f83503b87897b`  
-		Last Modified: Wed, 11 Nov 2026 20:07:13 GMT  
-		Size: 561.0 B  
+	-	`sha256:fc63e31d0938b3b05336236a1fefce76d2eced2e3ca2c18eae14764a1995ce26`  
+		Last Modified: Tue, 15 Dec 2026 20:33:35 GMT  
+		Size: 560.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97cb5292e90c5ee261555e3410e51e6fb54431372c1c9938900a44ce12af4248`  
-		Last Modified: Wed, 11 Nov 2026 20:07:13 GMT  
+	-	`sha256:886bb7f14f326a5d547363443df40bfb3cc1ebe41e93070fe8a92a3db6cac5a6`  
+		Last Modified: Tue, 15 Dec 2026 20:33:35 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:bd6e03f8ea96224dad377daa3ae06073f0b7ad74835d6865ae9ac005a1c03401
+$ docker pull nats@sha256:a4ae96bd764b62760201ca553c60ae86a38cd96f02c6fa57e472065154283b25
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **15.4 KB (15404 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62382ba579511db5e1fbe7c6b6bb2b2839c59b4bb5d38995c16964b1182d9e12`
+-	Image ID: `sha256:a76199f57bf6e6211a237bf9f33a602fc6edffd53d85084ee28cc9ee229dea13`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b9066e344d71dc27354cb5ce9f9021f0e205b2e5a5891a96f14122a9d826d27`  
-		Last Modified: Wed, 11 Nov 2026 20:07:13 GMT  
+	-	`sha256:ea16aa93ff5049183725ff08aa8bbec1eb60b70812a0fa8944600e1e45c94c58`  
+		Last Modified: Tue, 15 Dec 2026 20:33:35 GMT  
 		Size: 15.4 KB (15404 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:alpine` - linux; arm variant v6
 
 ```console
-$ docker pull nats@sha256:7c2a41784eec7bef33f61f5af7703b10476a51d0786a591a6e374abe0feaa6d8
+$ docker pull nats@sha256:46645f016a9f063e1318c9e451bebace79ab93993b67d1bd7660f356a098c96c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.1 MB (11075192 bytes)**  
+-	Total Size: **11.3 MB (11321705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df845aedb9f5ebd76379689734ae3581aa8c03a60c7ea201aa8c8b6f9b0da58d`
+-	Image ID: `sha256:f360b78b223928d712c179a676119505b2182492da153dee496804146447d94d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:04 GMT
-ADD alpine-minirootfs-3.22.8-armhf.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:04 GMT
+# Fri, 04 Dec 2026 01:22:38 GMT
+ADD alpine-minirootfs-3.25.0-armhf.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:38 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:51:54 GMT
-ENV NATS_SERVER=2.15.3
-# Wed, 11 Nov 2026 19:51:54 GMT
-LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.3
-# Wed, 11 Nov 2026 19:51:54 GMT
-RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='4a2088b3ec7103bf79d6484f55e80ab5d10204811d9ae6f7a33e8544d98dd45d' ;;     armhf) natsArch='arm6'; sha256='8e8b26d30b877ccc27ca02233503a7df610f911cae4864ca81f6dc2dbc318dd8' ;;     armv7) natsArch='arm7'; sha256='a7619752fc73450e40ea4946c64f7a4d6cb8939dc5b3b55dd9c11c508b4c2851' ;;     x86_64) natsArch='amd64'; sha256='32e18c1e78d7ef4f86e483070eef3abb2647c3d4d67e29668077c7ad81da0797' ;;     x86) natsArch='386'; sha256='36612a9bb1025ffb5b2514a9e797f8bfe0948de9f6a9613805ae132992eeb52a' ;;     s390x) natsArch='s390x'; sha256='2e4e626413ed55df226e03e60d36db706224cc871dfe45ad5d495a27570ea542' ;;     ppc64le) natsArch='ppc64le'; sha256='42177527c9c647ae79350422e62f9006942c0b09c3146940d0518e3e77b80e61' ;;     loong64) natsArch='loong64'; sha256='dd4a33aa515a32f88488de1a78d9a4504dab86f91beac630ed1acddb58c6c554' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Wed, 11 Nov 2026 19:51:54 GMT
+# Tue, 15 Dec 2026 20:26:10 GMT
+ENV NATS_SERVER=2.15.4
+# Tue, 15 Dec 2026 20:26:10 GMT
+LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
+# Tue, 15 Dec 2026 20:26:10 GMT
+RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
+# Tue, 15 Dec 2026 20:26:10 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Wed, 11 Nov 2026 19:51:54 GMT
+# Tue, 15 Dec 2026 20:26:10 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Wed, 11 Nov 2026 19:51:54 GMT
+# Tue, 15 Dec 2026 20:26:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Wed, 11 Nov 2026 19:51:54 GMT
+# Tue, 15 Dec 2026 20:26:10 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:51:54 GMT
+# Tue, 15 Dec 2026 20:26:10 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:96eaaef38ddb1a93e79eca26be3ef5d90b755c3c38dedda34d5ad3e46fb46a0e`  
-		Last Modified: Thu, 05 Nov 2026 18:01:08 GMT  
-		Size: 3.5 MB (3501535 bytes)  
+	-	`sha256:7826fd8f57d624bd9b2c5e0fc03978dd2a7b652f7faa676b6e31f9c9e5e50bc8`  
+		Last Modified: Fri, 04 Dec 2026 01:22:42 GMT  
+		Size: 3.6 MB (3578204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:982be782ef7491766237534a340c64825b0fb3b7f46330dc2c867e213b61256c`  
-		Last Modified: Wed, 11 Nov 2026 19:51:59 GMT  
-		Size: 7.6 MB (7572687 bytes)  
+	-	`sha256:ff890f05fd864e6ac0fc0ce12964f41b6ea0a32d7f2fa25256de607bc5d9b3dd`  
+		Last Modified: Tue, 15 Dec 2026 20:26:15 GMT  
+		Size: 7.7 MB (7742533 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e4901cf87dfe112c37a59137d0e38e953ce6b28f96b6a63d85d53ffe9ea87e1c`  
-		Last Modified: Wed, 11 Nov 2026 19:51:59 GMT  
-		Size: 561.0 B  
+	-	`sha256:f479ba60e5f0b9301d9fdc27560d71d57b80c8f497096ba7d016b0076b8aa8ea`  
+		Last Modified: Tue, 15 Dec 2026 20:26:15 GMT  
+		Size: 559.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:64cd38d69b07c59789dce8681f16afeaf71852306a74dbeeda693afb2d8b764a`  
-		Last Modified: Wed, 11 Nov 2026 19:51:59 GMT  
+	-	`sha256:4f9977b7624c5c3550a289dc5da1472dbf561d01f30b8616d3765a57fb1dcf57`  
+		Last Modified: Tue, 15 Dec 2026 20:26:15 GMT  
 		Size: 409.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:47a053c14fa0f809859f94c0a9c209757cc180a8351ce842f5c38b5def9dbfe1
+$ docker pull nats@sha256:e5cfa02f75993a903cc6a779d45db9365dbc40467b1298c10c8134bd70ec9a97
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15516 bytes)**  
+-	Total Size: **15.5 KB (15515 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2fbb0ec0aa3a30941dda3f95b96678973ca0c0f9fb2429032b1a4657dce5fbdc`
+-	Image ID: `sha256:9d07d4f614205cc66bdec741088092c1afb5dd39c050a5dafad4c417b292b1f2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b032ee2dc50ce7638928624a38f941315c1bf79cbfbc2f38dc63b95e89bd1a89`  
-		Last Modified: Wed, 11 Nov 2026 19:51:59 GMT  
-		Size: 15.5 KB (15516 bytes)  
+	-	`sha256:d678aaf0bdf7a1fea0371c192a6e97ad4a2d18337da3e207fa5333153b05c1f4`  
+		Last Modified: Tue, 15 Dec 2026 20:26:15 GMT  
+		Size: 15.5 KB (15515 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:alpine` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:7c259377cef516da0aa0f0dfef3c550e4e544261a6dafcc0a036fbb54a204806
+$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.8 MB (10779173 bytes)**  
+-	Total Size: **11.0 MB (11020587 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a66956c1a5e337ab6809d30c25812df9dd19403f7c9fd9be219da4b3bc978298`
+-	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:32 GMT
-ADD alpine-minirootfs-3.22.8-armv7.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:32 GMT
+# Fri, 04 Dec 2026 01:22:24 GMT
+ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:22:24 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 19:52:16 GMT
-ENV NATS_SERVER=2.15.3
-# Wed, 11 Nov 2026 19:52:16 GMT
-LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.3
-# Wed, 11 Nov 2026 19:52:16 GMT
-RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='4a2088b3ec7103bf79d6484f55e80ab5d10204811d9ae6f7a33e8544d98dd45d' ;;     armhf) natsArch='arm6'; sha256='8e8b26d30b877ccc27ca02233503a7df610f911cae4864ca81f6dc2dbc318dd8' ;;     armv7) natsArch='arm7'; sha256='a7619752fc73450e40ea4946c64f7a4d6cb8939dc5b3b55dd9c11c508b4c2851' ;;     x86_64) natsArch='amd64'; sha256='32e18c1e78d7ef4f86e483070eef3abb2647c3d4d67e29668077c7ad81da0797' ;;     x86) natsArch='386'; sha256='36612a9bb1025ffb5b2514a9e797f8bfe0948de9f6a9613805ae132992eeb52a' ;;     s390x) natsArch='s390x'; sha256='2e4e626413ed55df226e03e60d36db706224cc871dfe45ad5d495a27570ea542' ;;     ppc64le) natsArch='ppc64le'; sha256='42177527c9c647ae79350422e62f9006942c0b09c3146940d0518e3e77b80e61' ;;     loong64) natsArch='loong64'; sha256='dd4a33aa515a32f88488de1a78d9a4504dab86f91beac630ed1acddb58c6c554' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Wed, 11 Nov 2026 19:52:16 GMT
+# Tue, 15 Dec 2026 20:25:27 GMT
+ENV NATS_SERVER=2.15.4
+# Tue, 15 Dec 2026 20:25:27 GMT
+LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
+# Tue, 15 Dec 2026 20:25:27 GMT
+RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
+# Tue, 15 Dec 2026 20:25:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Wed, 11 Nov 2026 19:52:16 GMT
+# Tue, 15 Dec 2026 20:25:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Wed, 11 Nov 2026 19:52:16 GMT
+# Tue, 15 Dec 2026 20:25:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Wed, 11 Nov 2026 19:52:16 GMT
+# Tue, 15 Dec 2026 20:25:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 19:52:16 GMT
+# Tue, 15 Dec 2026 20:25:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:44a8751e514f2fcb6fe0f5fdecbdf4cdd18e91b3d60788b6589631fbd93720ea`  
-		Last Modified: Thu, 05 Nov 2026 18:01:37 GMT  
-		Size: 3.2 MB (3215469 bytes)  
+	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
+		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
+		Size: 3.3 MB (3285517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0bbd95d45b9c325743606a8d0942768db9ed8fc4ca762410d9bfb060d43c8c71`  
-		Last Modified: Wed, 11 Nov 2026 19:52:21 GMT  
-		Size: 7.6 MB (7562736 bytes)  
+	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
+		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
+		Size: 7.7 MB (7734102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc306d381ad485aa19c1d8a49258126fcfc0b4b22dfe51b9f76081093655b286`  
-		Last Modified: Wed, 11 Nov 2026 19:52:20 GMT  
+	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
+		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
 		Size: 560.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:210e3a60ec41232f23075a24e6f6b7701738cdd2b8a95110ddf7f02a43630ae5`  
-		Last Modified: Wed, 11 Nov 2026 19:52:20 GMT  
+	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
+		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:65079ffe889e765f01ee57be9be534baba24a4180a28fc796db63a2e9bfc7019
+$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15516 bytes)**  
+-	Total Size: **15.5 KB (15515 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7f0c4f20ec1d2db244ece69ae372d6fd9b5434e63f738ed52ca30e5c7c43c8a6`
+-	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4bc059622b12e1226e42ca15e6dbc32a00d82b3f99bcc76d2ad50f00a9c9ffb7`  
-		Last Modified: Wed, 11 Nov 2026 19:52:20 GMT  
-		Size: 15.5 KB (15516 bytes)  
+	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
+		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+		Size: 15.5 KB (15515 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:alpine` - linux; arm64 variant v8
 
 ```console
-$ docker pull nats@sha256:24598944c0a44021356e234d5334f5d6a7b0916dc0062db250e171d19ac9bb6f
+$ docker pull nats@sha256:ce9c1f497da3d6c239f06c2c38879c678fe9b8c6ba65354094ca245f914e0dfd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.3 MB (11257480 bytes)**  
+-	Total Size: **11.5 MB (11495913 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3035a91c92ec8bd7cdf93039ba50d18b4a401fe3e1b7fa0d88f1fecac0075cbb`
+-	Image ID: `sha256:88c4774116dbddc878b3c2bbc04a7db82d1c4fe46044c01a8cae340a327cad1d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 18:01:07 GMT
-ADD alpine-minirootfs-3.22.8-aarch64.tar.gz / # buildkit
-# Thu, 05 Nov 2026 18:01:07 GMT
+# Fri, 04 Dec 2026 01:26:11 GMT
+ADD alpine-minirootfs-3.25.0-aarch64.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:26:11 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 20:48:15 GMT
-ENV NATS_SERVER=2.15.3
-# Wed, 11 Nov 2026 20:48:15 GMT
-LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.3
-# Wed, 11 Nov 2026 20:48:15 GMT
-RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='4a2088b3ec7103bf79d6484f55e80ab5d10204811d9ae6f7a33e8544d98dd45d' ;;     armhf) natsArch='arm6'; sha256='8e8b26d30b877ccc27ca02233503a7df610f911cae4864ca81f6dc2dbc318dd8' ;;     armv7) natsArch='arm7'; sha256='a7619752fc73450e40ea4946c64f7a4d6cb8939dc5b3b55dd9c11c508b4c2851' ;;     x86_64) natsArch='amd64'; sha256='32e18c1e78d7ef4f86e483070eef3abb2647c3d4d67e29668077c7ad81da0797' ;;     x86) natsArch='386'; sha256='36612a9bb1025ffb5b2514a9e797f8bfe0948de9f6a9613805ae132992eeb52a' ;;     s390x) natsArch='s390x'; sha256='2e4e626413ed55df226e03e60d36db706224cc871dfe45ad5d495a27570ea542' ;;     ppc64le) natsArch='ppc64le'; sha256='42177527c9c647ae79350422e62f9006942c0b09c3146940d0518e3e77b80e61' ;;     loong64) natsArch='loong64'; sha256='dd4a33aa515a32f88488de1a78d9a4504dab86f91beac630ed1acddb58c6c554' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Wed, 11 Nov 2026 20:48:15 GMT
+# Tue, 15 Dec 2026 20:34:26 GMT
+ENV NATS_SERVER=2.15.4
+# Tue, 15 Dec 2026 20:34:26 GMT
+LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
+# Tue, 15 Dec 2026 20:34:26 GMT
+RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
+# Tue, 15 Dec 2026 20:34:26 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Wed, 11 Nov 2026 20:48:15 GMT
+# Tue, 15 Dec 2026 20:34:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Wed, 11 Nov 2026 20:48:15 GMT
+# Tue, 15 Dec 2026 20:34:26 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Wed, 11 Nov 2026 20:48:15 GMT
+# Tue, 15 Dec 2026 20:34:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:48:15 GMT
+# Tue, 15 Dec 2026 20:34:26 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:fea5b91588ca539ff8a89d7d5df6c6d65d6ab7bd89145ba57f32c302cf02ffbe`  
-		Last Modified: Thu, 05 Nov 2026 18:01:13 GMT  
-		Size: 4.1 MB (4127385 bytes)  
+	-	`sha256:9da433b04da59ef99c04cb4adb18de4b272fa6f5116efa4eb779876d95e50f39`  
+		Last Modified: Fri, 04 Dec 2026 01:26:16 GMT  
+		Size: 4.2 MB (4205320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89ea356e615f28e286c59c05db6da8937a551767ee346a78c1f4d6bda06b6e8f`  
-		Last Modified: Wed, 11 Nov 2026 20:48:20 GMT  
-		Size: 7.1 MB (7129125 bytes)  
+	-	`sha256:51424311f061d3bc5ccf00dc2ed801b2ba3e9da6d2491f608919ab70a1bd7c01`  
+		Last Modified: Tue, 15 Dec 2026 20:34:31 GMT  
+		Size: 7.3 MB (7289626 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd28680459beff9713b57e49f20305776f673510ba5e48f98409c22e008fc940`  
-		Last Modified: Wed, 11 Nov 2026 20:48:20 GMT  
-		Size: 561.0 B  
+	-	`sha256:7fa6a8285f552213abbd9c0bd4fa4bd4f82765af1e902f52e2c7bac1ab4a0caa`  
+		Last Modified: Tue, 15 Dec 2026 20:34:30 GMT  
+		Size: 560.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:01dbe57d396d17cd29bee561069ed437ad03eee5b5494b2d6d81d1e2d9c8ee01`  
-		Last Modified: Wed, 11 Nov 2026 20:48:20 GMT  
-		Size: 409.0 B  
+	-	`sha256:f6c3e988ae0a07fa97425e161497eb676e353ca1ff2a84644b964531690b7fde`  
+		Last Modified: Tue, 15 Dec 2026 20:34:31 GMT  
+		Size: 407.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:60ecbc4d690b52b225ef4b5996f94415d5e25ad25c58b7d865f97e71eebab359
+$ docker pull nats@sha256:341abfe7a6fc1831bc71931ca161a80838d85f0db68ec3c74057d884251900d5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **15.6 KB (15556 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e0311a5cb98bdb04348024507e5e23d9049fbe6de20f28b0813ccb2252b719d6`
+-	Image ID: `sha256:45fd9be1036e2c7afc3ec7b98aa04c74f05c21ab71ec8f6b98c9282f8ff948b1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:daa994b4b6369aa0777e486cfe0b5ffdece7f7bf45f6ac378af73e68c6e38027`  
-		Last Modified: Wed, 11 Nov 2026 20:48:20 GMT  
+	-	`sha256:41aced6500877d232fb27b1ba95b3aa99701db0a80df0180c30d90f23bf73543`  
+		Last Modified: Tue, 15 Dec 2026 20:34:31 GMT  
 		Size: 15.6 KB (15556 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:alpine` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:011c7c1b76a1fa3717f14bcd143c158d1a74d6670fc76d07fbc07dc65739555b
+$ docker pull nats@sha256:900a9feaddea26e5e863d3c53cdfaebf7d93ba79b06e5b7941e1c1155ca7807f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.9 MB (10921752 bytes)**  
+-	Total Size: **11.2 MB (11201836 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:00a1cdb0153958a36259069931dde22a4497f363b89ba4b07abd1070d2de1e20`
+-	Image ID: `sha256:b015b78059ba5a0b62044f57ebbc18572f2db0e5f4fca28418d4976e0429d360`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 20:44:11 GMT
-ADD alpine-minirootfs-3.22.8-ppc64le.tar.gz / # buildkit
-# Thu, 05 Nov 2026 20:44:11 GMT
+# Fri, 04 Dec 2026 01:46:28 GMT
+ADD alpine-minirootfs-3.25.0-ppc64le.tar.gz / # buildkit
+# Fri, 04 Dec 2026 01:46:28 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 23:11:25 GMT
-ENV NATS_SERVER=2.15.3
-# Wed, 11 Nov 2026 23:11:25 GMT
-LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.3
-# Wed, 11 Nov 2026 23:11:25 GMT
-RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='4a2088b3ec7103bf79d6484f55e80ab5d10204811d9ae6f7a33e8544d98dd45d' ;;     armhf) natsArch='arm6'; sha256='8e8b26d30b877ccc27ca02233503a7df610f911cae4864ca81f6dc2dbc318dd8' ;;     armv7) natsArch='arm7'; sha256='a7619752fc73450e40ea4946c64f7a4d6cb8939dc5b3b55dd9c11c508b4c2851' ;;     x86_64) natsArch='amd64'; sha256='32e18c1e78d7ef4f86e483070eef3abb2647c3d4d67e29668077c7ad81da0797' ;;     x86) natsArch='386'; sha256='36612a9bb1025ffb5b2514a9e797f8bfe0948de9f6a9613805ae132992eeb52a' ;;     s390x) natsArch='s390x'; sha256='2e4e626413ed55df226e03e60d36db706224cc871dfe45ad5d495a27570ea542' ;;     ppc64le) natsArch='ppc64le'; sha256='42177527c9c647ae79350422e62f9006942c0b09c3146940d0518e3e77b80e61' ;;     loong64) natsArch='loong64'; sha256='dd4a33aa515a32f88488de1a78d9a4504dab86f91beac630ed1acddb58c6c554' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Wed, 11 Nov 2026 23:11:26 GMT
+# Tue, 15 Dec 2026 20:24:10 GMT
+ENV NATS_SERVER=2.15.4
+# Tue, 15 Dec 2026 20:24:10 GMT
+LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
+# Tue, 15 Dec 2026 20:24:10 GMT
+RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
+# Tue, 15 Dec 2026 20:24:11 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Wed, 11 Nov 2026 23:11:26 GMT
+# Tue, 15 Dec 2026 20:24:12 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Wed, 11 Nov 2026 23:11:26 GMT
+# Tue, 15 Dec 2026 20:24:12 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Wed, 11 Nov 2026 23:11:26 GMT
+# Tue, 15 Dec 2026 20:24:12 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 23:11:26 GMT
+# Tue, 15 Dec 2026 20:24:12 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:4be1a473c77a45524d8389eeb78602a090c801a1ec4c4187ac5060cd906c4712`  
-		Last Modified: Thu, 05 Nov 2026 20:44:20 GMT  
-		Size: 3.7 MB (3725514 bytes)  
+	-	`sha256:27566861a3922d00c54c643ab0ecde690b5e51cfc5481300eed1d56fdbc4a6d9`  
+		Last Modified: Fri, 04 Dec 2026 01:46:40 GMT  
+		Size: 3.8 MB (3837217 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a54e6913a1e56ba64231731a62506a08e1815049e56af50eeac7fac3369f623`  
-		Last Modified: Wed, 11 Nov 2026 23:11:41 GMT  
-		Size: 7.2 MB (7195270 bytes)  
+	-	`sha256:98e47a75351accb21626a391a06e9497621d6a38216d6ec9473307e5e3c354ed`  
+		Last Modified: Tue, 15 Dec 2026 20:24:19 GMT  
+		Size: 7.4 MB (7363650 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:73cb7170ed6ba72a8842721ef5706545b5d7e6c0df93e1e563398bbd7ea15a8a`  
-		Last Modified: Wed, 11 Nov 2026 23:11:41 GMT  
-		Size: 559.0 B  
+	-	`sha256:b6103c87f16e6ec73c5bf798047f8106b3f7fc5bbe2d5d15949271724d329822`  
+		Last Modified: Tue, 15 Dec 2026 20:24:19 GMT  
+		Size: 560.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db8794200cc7fa30cf4f354240903cb6eb554f596580aa0b503493f1e48ee6c2`  
-		Last Modified: Wed, 11 Nov 2026 23:11:41 GMT  
+	-	`sha256:5cc1a03de35ed5a5e40854dcfeb2e86c651dd9c123d7e97e86e69df058e7e978`  
+		Last Modified: Tue, 15 Dec 2026 20:24:19 GMT  
 		Size: 409.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:1f9bbddf76cf9c0161c6043aaa801044d4af8e580e1b798ad4c53531bb23ff2d
+$ docker pull nats@sha256:0f5e7cf7c88d6f435d8a3ffc07e7bd999060d8a3001057aff83193d3f986353e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **15.5 KB (15472 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:95cdb5746b357733db83a889491a152fc95224911c7a0acbc25282d7ab6cb475`
+-	Image ID: `sha256:c2d7c9b6c9e9c3cf9ad392359dfee88f2a9e21756e5cc53e4721028830334103`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a5480ae190bdb466be835bb2d2d3b38ed8f60eff4921f1d0435f2fa2fbd9ab7e`  
-		Last Modified: Wed, 11 Nov 2026 23:11:41 GMT  
+	-	`sha256:abba02da3f1fede2d2549f4ba380ec991cdd404fd5ff190ad24d3a132cb14b90`  
+		Last Modified: Tue, 15 Dec 2026 20:24:19 GMT  
 		Size: 15.5 KB (15472 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:alpine` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:8df7f7521e354b2392ad152b85092556d19aaa7c1950f44b3e434439130abf74
+$ docker pull nats@sha256:f0552a78665b937a703611ee91f800c02a2e0e66086f1541c0c78b03a1fdb90a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.3 MB (11264579 bytes)**  
+-	Total Size: **11.5 MB (11526336 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98450d4479a68c21c39700f208b89521b140129ba34e8d1c2dc12e2b11dff444`
+-	Image ID: `sha256:cbd3f7da2b362e0d0f448c53c3b63a8d4ec77e6cc2e9191831832323aa43c140`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Thu, 05 Nov 2026 17:59:40 GMT
-ADD alpine-minirootfs-3.22.8-s390x.tar.gz / # buildkit
-# Thu, 05 Nov 2026 17:59:40 GMT
+# Fri, 04 Dec 2026 02:02:01 GMT
+ADD alpine-minirootfs-3.25.0-s390x.tar.gz / # buildkit
+# Fri, 04 Dec 2026 02:02:01 GMT
 CMD ["/bin/sh"]
-# Wed, 11 Nov 2026 20:17:03 GMT
-ENV NATS_SERVER=2.15.3
-# Wed, 11 Nov 2026 20:17:03 GMT
-LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.3
-# Wed, 11 Nov 2026 20:17:03 GMT
-RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='4a2088b3ec7103bf79d6484f55e80ab5d10204811d9ae6f7a33e8544d98dd45d' ;;     armhf) natsArch='arm6'; sha256='8e8b26d30b877ccc27ca02233503a7df610f911cae4864ca81f6dc2dbc318dd8' ;;     armv7) natsArch='arm7'; sha256='a7619752fc73450e40ea4946c64f7a4d6cb8939dc5b3b55dd9c11c508b4c2851' ;;     x86_64) natsArch='amd64'; sha256='32e18c1e78d7ef4f86e483070eef3abb2647c3d4d67e29668077c7ad81da0797' ;;     x86) natsArch='386'; sha256='36612a9bb1025ffb5b2514a9e797f8bfe0948de9f6a9613805ae132992eeb52a' ;;     s390x) natsArch='s390x'; sha256='2e4e626413ed55df226e03e60d36db706224cc871dfe45ad5d495a27570ea542' ;;     ppc64le) natsArch='ppc64le'; sha256='42177527c9c647ae79350422e62f9006942c0b09c3146940d0518e3e77b80e61' ;;     loong64) natsArch='loong64'; sha256='dd4a33aa515a32f88488de1a78d9a4504dab86f91beac630ed1acddb58c6c554' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Wed, 11 Nov 2026 20:17:03 GMT
+# Tue, 15 Dec 2026 22:22:21 GMT
+ENV NATS_SERVER=2.15.4
+# Tue, 15 Dec 2026 22:22:21 GMT
+LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
+# Tue, 15 Dec 2026 22:22:21 GMT
+RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
+# Tue, 15 Dec 2026 22:22:23 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Wed, 11 Nov 2026 20:17:04 GMT
+# Tue, 15 Dec 2026 22:22:26 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Wed, 11 Nov 2026 20:17:04 GMT
+# Tue, 15 Dec 2026 22:22:26 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Wed, 11 Nov 2026 20:17:04 GMT
+# Tue, 15 Dec 2026 22:22:26 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 11 Nov 2026 20:17:04 GMT
+# Tue, 15 Dec 2026 22:22:26 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:c84c2ab7c30114184ee4ea1d0a864e8d10523809ecaa3930849515cba09c2490`  
-		Last Modified: Thu, 05 Nov 2026 17:59:50 GMT  
-		Size: 3.6 MB (3643205 bytes)  
+	-	`sha256:678dd8ae712dc370f8fc08deb563042dd55cacf36703086c9c76cd928e23b4f2`  
+		Last Modified: Fri, 04 Dec 2026 02:02:55 GMT  
+		Size: 3.7 MB (3729409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:955cb8f4540451c232e6c2034a4fc46518ca0fbf63379f52e283db5301da41e0`  
-		Last Modified: Wed, 11 Nov 2026 20:17:15 GMT  
-		Size: 7.6 MB (7620405 bytes)  
+	-	`sha256:afc0654cb8d242c09144f48bfa0a1059792b4c63e81df9e59f832f9ac76693d5`  
+		Last Modified: Tue, 15 Dec 2026 22:22:56 GMT  
+		Size: 7.8 MB (7795956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08aa2e533d64888badfba3771ac87feffcfa5a1e56f424564f7e50692bf7ce39`  
-		Last Modified: Wed, 11 Nov 2026 20:17:14 GMT  
+	-	`sha256:a001d46249f3a9bcd079054b0e3a1fc4612f5bad788a47b210b5b10141b65e7f`  
+		Last Modified: Tue, 15 Dec 2026 22:22:55 GMT  
 		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:20cdf622c9229c506f0d0b5a5bbdd72388a38bb7b70fbc66b2d98bbef518b5a6`  
-		Last Modified: Wed, 11 Nov 2026 20:17:14 GMT  
-		Size: 408.0 B  
+	-	`sha256:91ff8d6d7651068edb1793d328d5ceef6e2e1f7b3adb68ff3df3dc0aaf80bd63`  
+		Last Modified: Tue, 15 Dec 2026 22:22:55 GMT  
+		Size: 410.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:828fff7ae808f627dc01c4671e725d894ad90eef5f22c78fcdff8606c71a2356
+$ docker pull nats@sha256:0fb25789ed07ea9d795527d97d04d260a5e0d0a2b9c3b30bfd26972415cec41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **15.4 KB (15404 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b4703b93bc7aba9482b419d4ed569294855766fff1fdf2b8c12c72cd36751f2f`
+-	Image ID: `sha256:0759e73d47082de7dddd5acc0281dc155c9960e6bd3c978127e8a02acc4f325b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8086373f71f4ba98e50b1f50657140154588d0c89c2e0bea8ff0f565715976cb`  
-		Last Modified: Wed, 11 Nov 2026 20:17:14 GMT  
+	-	`sha256:d667622251112e3aefb1f18e6a4742e044c62e576e8e3142df06490be6c33cf2`  
+		Last Modified: Tue, 15 Dec 2026 22:22:55 GMT  
 		Size: 15.4 KB (15404 bytes)  
 		MIME: application/vnd.in-toto+json
