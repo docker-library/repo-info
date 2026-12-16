@@ -1,19 +1,19 @@
-# `memcached:1.6.46`
+# `memcached:1.6.47`
 
 ## Docker Metadata
 
-- Image ID: `sha256:e9927246f595cbef90f31d6a6462843a7219bb465b17cc7a3619a43dbab8d80b`
-- Created: `2026-12-04T22:59:11.738817769Z`
-- Virtual Size: ~ 93.48 Mb  
+- Image ID: `sha256:91cf61b195b7ba3da054f7945b1d244720a6016d89e21337c70c816c3a06456f`
+- Created: `2026-12-14T21:40:43.005195843Z`
+- Virtual Size: ~ 108.71 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["memcached"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `MEMCACHED_VERSION=1.6.46`
-  - `MEMCACHED_URL=https://memcached.org/files/memcached-1.6.46.tar.gz`
-  - `MEMCACHED_SHA1=f13f92773e31d21bb5a30895bd9cb0542d1732ec`
+  - `MEMCACHED_VERSION=1.6.47`
+  - `MEMCACHED_URL=https://memcached.org/files/memcached-1.6.47.tar.gz`
+  - `MEMCACHED_SHA1=e1984c72dc641ababf811534919964beae55e56e`
 
 ## `dpkg` (`.deb`-based packages)
 
@@ -633,12 +633,12 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/gcc-14/14.2.0-19/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/gcc-14/14.2.0-19/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `glibc=2.41-12+deb13u5`
+### `dpkg` source package: `glibc=2.41-12+deb13u6`
 
 Binary Packages:
 
-- `libc-bin=2.41-12+deb13u5`
-- `libc6:amd64=2.41-12+deb13u5`
+- `libc-bin=2.41-12+deb13u6`
+- `libc6:amd64=2.41-12+deb13u6`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc6/copyright`)
 
@@ -678,17 +678,17 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 Source:
 
 ```console
-$ apt-get source -qq --print-uris glibc=2.41-12+deb13u5
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41-12%2bdeb13u5.dsc' glibc_2.41-12+deb13u5.dsc 7576 SHA256:eba607a62d96947f8b7dbef8606d2e0c87f115393105bcf0f5bc1cee882a1e63
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41.orig.tar.xz' glibc_2.41.orig.tar.xz 20323540 SHA256:f24aa441021121a79266f0d75242706cab8843a47901fefe74527491807f1998
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41-12%2bdeb13u5.debian.tar.xz' glibc_2.41-12+deb13u5.debian.tar.xz 522972 SHA256:9f2cc9eaafec40954c7120e593376d6c964f531d596005529409dbaffdba16a6
+$ apt-get source -qq --print-uris glibc=2.41-12+deb13u6
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.41-12%2bdeb13u6.dsc' glibc_2.41-12+deb13u6.dsc 7576 SHA256:9d517f8d3de5e02723cae4a72cecb6716c12124650a1a5b64512cea6b5193bb3
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.41.orig.tar.xz' glibc_2.41.orig.tar.xz 20323540 SHA256:f24aa441021121a79266f0d75242706cab8843a47901fefe74527491807f1998
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.41-12%2bdeb13u6.debian.tar.xz' glibc_2.41-12+deb13u6.debian.tar.xz 538464 SHA256:04dbed3792de0b90cef921e4c52720f62b1706703943dc3883d8249ecc2bf1e0
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/glibc/2.41-12+deb13u5/ (for browsing the source)
-- https://sources.debian.net/src/glibc/2.41-12+deb13u5/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/glibc/2.41-12+deb13u5/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/glibc/2.41-12+deb13u6/ (for browsing the source)
+- https://sources.debian.net/src/glibc/2.41-12+deb13u6/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/glibc/2.41-12+deb13u6/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-3`
 
