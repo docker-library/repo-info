@@ -1,7 +1,7 @@
 ## `couchbase:enterprise-7.6.5`
 
 ```console
-$ docker pull couchbase@sha256:0db48677b3a1cc79e4e3331fdd2dffbea577ca4bfef8eb6ce814aedfebfff8cb
+$ docker pull couchbase@sha256:2aed7b4bfcf796dcc14f83bf419d2ea64331bdf7931b317d9994cc79d0cfc066
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,148 +14,148 @@ $ docker pull couchbase@sha256:0db48677b3a1cc79e4e3331fdd2dffbea577ca4bfef8eb6ce
 ### `couchbase:enterprise-7.6.5` - linux; amd64
 
 ```console
-$ docker pull couchbase@sha256:7258889e833a3882010e5ecdf0cb25d2876932c0fdbf55724e5f5ab1e1f45bca
+$ docker pull couchbase@sha256:1d06bb2c52f2022bfdf3820fb075d5317592ddfb1ae8598a6a00f964094fd9b5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **778.8 MB (778808003 bytes)**  
+-	Total Size: **776.4 MB (776416848 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:97d608af5a5126384703833d49a0189314e7809f8d2aa830b3470061f7f952ae`
+-	Image ID: `sha256:55b1522a6a962b2720a5630733b982cbf61f3a1c55093541cab4f7de814baa3a`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["couchbase-server"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:52:29 GMT
-ADD file:99999b0090aa60eb32b002ac67315dd17be1a25f6e9314695ee8096a19cd8146 in / 
-# Mon, 23 Nov 2026 10:52:29 GMT
+# Mon, 14 Dec 2026 21:28:36 GMT
+ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
+# Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:05:27 GMT
+# Wed, 16 Dec 2026 02:26:51 GMT
 LABEL maintainer=docker@couchbase.com
-# Wed, 02 Dec 2026 05:05:27 GMT
+# Wed, 16 Dec 2026 02:26:51 GMT
 ARG UPDATE_COMMAND=apt-get update -y -q
-# Wed, 02 Dec 2026 05:05:27 GMT
+# Wed, 16 Dec 2026 02:26:51 GMT
 ARG CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
-# Wed, 02 Dec 2026 05:05:27 GMT
+# Wed, 16 Dec 2026 02:26:51 GMT
 # ARGS: UPDATE_COMMAND=apt-get update -y -q CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 RUN set -x     && ${UPDATE_COMMAND}     && apt-get install -y -q wget tzdata tzdata-legacy       lsof lshw sysstat net-tools numactl bzip2     && ${CLEANUP_COMMAND} # buildkit
-# Wed, 02 Dec 2026 05:05:51 GMT
+# Wed, 16 Dec 2026 02:27:51 GMT
 # ARGS: UPDATE_COMMAND=apt-get update -y -q CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/*
 RUN set -x     && apt-get update     && apt-get install -y gcc git make     && cd /usr/src     && git clone https://github.com/couchbasedeps/runit     && cd runit     && git checkout edb631449d89d5b452a5992c6ffaa1e384fea697     && ./package/compile     && cp ./command/* /sbin/     && apt-get purge -y --autoremove gcc git make     && apt-get clean     && rm -rf /var/lib/apt/lists/* /usr/src/runit # buildkit
-# Wed, 02 Dec 2026 05:05:51 GMT
+# Wed, 16 Dec 2026 02:27:51 GMT
 ARG CB_RELEASE_URL=https://packages.couchbase.com/releases/7.6.5
-# Wed, 02 Dec 2026 05:05:51 GMT
+# Wed, 16 Dec 2026 02:27:51 GMT
 ARG CB_PACKAGE=couchbase-server-enterprise_7.6.5-linux_@@ARCH@@.deb
-# Wed, 02 Dec 2026 05:05:51 GMT
+# Wed, 16 Dec 2026 02:27:51 GMT
 ARG CB_SKIP_CHECKSUM=false
-# Wed, 02 Dec 2026 05:05:51 GMT
+# Wed, 16 Dec 2026 02:27:51 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/couchbase/bin:/opt/couchbase/bin/tools:/opt/couchbase/bin/install
-# Wed, 02 Dec 2026 05:07:13 GMT
+# Wed, 16 Dec 2026 02:29:15 GMT
 # ARGS: UPDATE_COMMAND=apt-get update -y -q CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* CB_RELEASE_URL=https://packages.couchbase.com/releases/7.6.5 CB_PACKAGE=couchbase-server-enterprise_7.6.5-linux_@@ARCH@@.deb CB_SKIP_CHECKSUM=false
 RUN set -x     && if getent group 1000 >/dev/null; then           existing_group=$(getent group 1000 | cut -d: -f1);           groupmod --new-name couchbase "${existing_group}";        else           groupadd -g 1000 couchbase;        fi     && if getent passwd 1000 >/dev/null; then           existing_user=$(getent passwd 1000 | cut -d: -f1);           usermod --login couchbase -d /home/couchbase -m -g couchbase -s /bin/sh "${existing_user}";        else           useradd couchbase -u 1000 -g couchbase -M -s /bin/sh;        fi # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 # ARGS: UPDATE_COMMAND=apt-get update -y -q CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* CB_RELEASE_URL=https://packages.couchbase.com/releases/7.6.5 CB_PACKAGE=couchbase-server-enterprise_7.6.5-linux_@@ARCH@@.deb CB_SKIP_CHECKSUM=false
 RUN set -x     && ${UPDATE_COMMAND}     && export INSTALL_DONT_START_SERVER=1     && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch}" in          'arm64')            CB_SHA256=d162fb1d2e7acf151fdbf302c80f79622b7df67bf27ab85d83c40cc7e82a2ad1            ;;          'amd64')            CB_SHA256=9c2f2a01cecf862c210af5a7bfe38fd71fe087c52e1cc168119d34bf7aa79761            ;;        esac     && CB_PACKAGE=$(echo ${CB_PACKAGE} | sed -e "s/@@ARCH@@/${dpkgArch}/")     && wget -N --no-verbose $CB_RELEASE_URL/$CB_PACKAGE     && { ${CB_SKIP_CHECKSUM} || echo "$CB_SHA256  $CB_PACKAGE" | sha256sum -c - ; }     && apt-get install -y ./$CB_PACKAGE     && rm -f ./$CB_PACKAGE     && ${CLEANUP_COMMAND}     && rm -rf /tmp/* /var/tmp/* # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 # ARGS: UPDATE_COMMAND=apt-get update -y -q CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* CB_RELEASE_URL=https://packages.couchbase.com/releases/7.6.5 CB_PACKAGE=couchbase-server-enterprise_7.6.5-linux_@@ARCH@@.deb CB_SKIP_CHECKSUM=false
 RUN sed -i -e '1 s/$/\/docker/' /opt/couchbase/VARIANT.txt # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 COPY scripts/run /etc/service/couchbase-server/run # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 # ARGS: UPDATE_COMMAND=apt-get update -y -q CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* CB_RELEASE_URL=https://packages.couchbase.com/releases/7.6.5 CB_PACKAGE=couchbase-server-enterprise_7.6.5-linux_@@ARCH@@.deb CB_SKIP_CHECKSUM=false
 RUN set -x     && mkdir -p /etc/service/couchbase-server/supervise     && chown -R couchbase:couchbase                 /etc/service                 /etc/service/couchbase-server/supervise # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 COPY scripts/dummy.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 # ARGS: UPDATE_COMMAND=apt-get update -y -q CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* CB_RELEASE_URL=https://packages.couchbase.com/releases/7.6.5 CB_PACKAGE=couchbase-server-enterprise_7.6.5-linux_@@ARCH@@.deb CB_SKIP_CHECKSUM=false
 RUN set -x     && ln -s dummy.sh /usr/local/bin/iptables-save     && ln -s dummy.sh /usr/local/bin/lvdisplay     && ln -s dummy.sh /usr/local/bin/vgdisplay     && ln -s dummy.sh /usr/local/bin/pvdisplay # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 # ARGS: UPDATE_COMMAND=apt-get update -y -q CLEANUP_COMMAND=rm -rf /var/lib/apt/lists/* /tmp/* /var/tmp/* CB_RELEASE_URL=https://packages.couchbase.com/releases/7.6.5 CB_PACKAGE=couchbase-server-enterprise_7.6.5-linux_@@ARCH@@.deb CB_SKIP_CHECKSUM=false
 RUN set -ex     &&  if [ ! -e /opt/couchbase/bin/curl.real ]; then             ${UPDATE_COMMAND};             apt-get install -y chrpath;             chrpath -r '$ORIGIN/../lib' /opt/couchbase/bin/curl;             apt-get remove -y chrpath;             apt-get autoremove -y;             ${CLEANUP_COMMAND};         fi # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 COPY scripts/entrypoint.sh / # buildkit
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 CMD ["couchbase-server"]
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 EXPOSE map[11207/tcp:{} 11210/tcp:{} 11280/tcp:{} 18091/tcp:{} 18092/tcp:{} 18093/tcp:{} 18094/tcp:{} 18095/tcp:{} 18096/tcp:{} 18097/tcp:{} 8091/tcp:{} 8092/tcp:{} 8093/tcp:{} 8094/tcp:{} 8095/tcp:{} 8096/tcp:{} 8097/tcp:{} 9123/tcp:{}]
-# Wed, 02 Dec 2026 05:07:48 GMT
+# Wed, 16 Dec 2026 02:29:49 GMT
 VOLUME [/opt/couchbase/var]
 ```
 
 -	Layers:
-	-	`sha256:245c91b0e5fdf53496508e0512203aedfb2d8e88a84e17c78745832cfec9fa71`  
-		Last Modified: Mon, 23 Nov 2026 11:43:28 GMT  
-		Size: 29.8 MB (29793821 bytes)  
+	-	`sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55`  
+		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
+		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1ec82a6d55fab00f11604beb2c7e58ee15a4c69ced9a8f9cfe87883231720979`  
-		Last Modified: Wed, 02 Dec 2026 05:07:01 GMT  
-		Size: 46.4 MB (46385849 bytes)  
+	-	`sha256:5f431e27e7ba471be7b0a2a90593ca0cfb248742c2b8d22d54d0b6c0bc267bcd`  
+		Last Modified: Wed, 16 Dec 2026 02:29:01 GMT  
+		Size: 44.0 MB (43991890 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca62f98247d5b90ea9809e910ed0ba194a6a0310e0896dd83c64790578529ada`  
-		Last Modified: Wed, 02 Dec 2026 05:06:59 GMT  
-		Size: 879.1 KB (879086 bytes)  
+	-	`sha256:fecf456e8fcf587cbc60743222d597684b1abbd527100ebd0601b7ec7845ec30`  
+		Last Modified: Wed, 16 Dec 2026 02:29:00 GMT  
+		Size: 879.1 KB (879109 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d4ecbf2e89e35631c4a3a8f60cedbadadeef70533deec4023f6e29ad1947061`  
-		Last Modified: Wed, 02 Dec 2026 05:08:39 GMT  
-		Size: 3.7 KB (3725 bytes)  
+	-	`sha256:4cc8018e9bd65ee4dc20efe03331d79c5891b726fdf84f3e26586b67cb12b23d`  
+		Last Modified: Wed, 16 Dec 2026 02:30:40 GMT  
+		Size: 3.7 KB (3722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:95a1b81660b7ac389e0aacfad3711326b6494b62f601bccba3ad73cecaaa7088`  
-		Last Modified: Wed, 02 Dec 2026 05:08:51 GMT  
-		Size: 701.7 MB (701742259 bytes)  
+	-	`sha256:7ec13a004c873c0be7f81f40f8ad16687b9c4cd078710c24606f601db2bc9192`  
+		Last Modified: Wed, 16 Dec 2026 02:30:53 GMT  
+		Size: 701.7 MB (701743040 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2541ee7e00f0640148218be9f2ccbe98f3d82a242444dae77fb1582f7a20e0ad`  
-		Last Modified: Wed, 02 Dec 2026 05:08:39 GMT  
-		Size: 187.0 B  
+	-	`sha256:7912bcb2e09d1cede595ff1d69d9ab36dc8d0f913b29f4d284ab3a9d6c0beb0a`  
+		Last Modified: Wed, 16 Dec 2026 02:30:40 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4007335ef84ce6a3a20f1e941123496e92b6a113415e920d5b5cb868e4e1441d`  
-		Last Modified: Wed, 02 Dec 2026 05:08:39 GMT  
-		Size: 817.0 B  
+	-	`sha256:cbb8f0fb6dc174ab63a0c6549be5aed2a95a2fe31cf1b0b20aab0bbd82b32a49`  
+		Last Modified: Wed, 16 Dec 2026 02:30:40 GMT  
+		Size: 818.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6813addc3bf7d93bf9c6e4cbd5db1879b095c20324a8cbeb08102f936ba1ee6c`  
-		Last Modified: Wed, 02 Dec 2026 05:08:40 GMT  
+	-	`sha256:4a66a489f7d585f54ae207001430feda3eeb93eb5dea88740f90da8bd2ff719f`  
+		Last Modified: Wed, 16 Dec 2026 02:30:41 GMT  
 		Size: 848.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e11a536744a7825995e7b455e15195a1c8e1611c36821f79ee53a7fb1b687a6b`  
-		Last Modified: Wed, 02 Dec 2026 05:08:40 GMT  
+	-	`sha256:902014ca017ca780eef6b6eec7ed86a809407de380f7af77c8c9d79b617aa235`  
+		Last Modified: Wed, 16 Dec 2026 02:30:41 GMT  
 		Size: 231.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d262b2b50ea153cc93765fc6336d1e6c357c307165056c52d7732014cee76ea8`  
-		Last Modified: Wed, 02 Dec 2026 05:08:40 GMT  
-		Size: 217.0 B  
+	-	`sha256:86aa393718f108d2f53973f97dab2e2361c9bce1674b688eb07dac2035910889`  
+		Last Modified: Wed, 16 Dec 2026 02:30:41 GMT  
+		Size: 216.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:844cc317e63609c5f943005232b08001283362b0ac930c162acf26864734c3ef`  
-		Last Modified: Wed, 02 Dec 2026 05:08:41 GMT  
-		Size: 931.0 B  
+	-	`sha256:e5af018e9349119d8a065c1004797332ff5fa53a4c8a9c713cc4fafc39591fb8`  
+		Last Modified: Wed, 16 Dec 2026 02:30:42 GMT  
+		Size: 932.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchbase:enterprise-7.6.5` - unknown; unknown
 
 ```console
-$ docker pull couchbase@sha256:c2925089577f51ae496e4d6829f469aa2a5deef3b2b9ae82f92067404ad2e0a7
+$ docker pull couchbase@sha256:df2add26f9ee8d45d72f5454dfd2a7e6f4fcdfd2af8d217236f4a038ffb24ab4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **37.6 KB (37556 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0d3d9d1b8a7e0a90636aba98b09a3c03001706ed3d085dfcbb64bb5fed75d41`
+-	Image ID: `sha256:d6a3168f4c25d3da1a58028fd1e238c2fdbd912044eed6afd2aca246f5cf4ab0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b1234f512468c2a179fa6d1c4dc4c821490f968eaa19810232c16e94fe5be844`  
-		Last Modified: Wed, 02 Dec 2026 05:08:39 GMT  
+	-	`sha256:6a5cc3ef4294fcefa05dc70e80e7a48559d547b43f9493910252f962d290d77d`  
+		Last Modified: Wed, 16 Dec 2026 02:30:40 GMT  
 		Size: 37.6 KB (37556 bytes)  
 		MIME: application/vnd.in-toto+json
 
