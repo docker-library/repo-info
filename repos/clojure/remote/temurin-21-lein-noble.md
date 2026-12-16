@@ -1,7 +1,7 @@
 ## `clojure:temurin-21-lein-noble`
 
 ```console
-$ docker pull clojure@sha256:d3bd13f0d659980c97f8820036fa5f8f6fb01c639da5337a58ba53d3b21a00ba
+$ docker pull clojure@sha256:4c7e5c7b9ef1b7431e3231b42e9a3e27b40dfbc2936fcef61a78d4164e6b0f48
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -272,127 +272,127 @@ $ docker pull clojure@sha256:b0c925e75d80395363958bb19991152059ce562835905a13934
 ### `clojure:temurin-21-lein-noble` - linux; ppc64le
 
 ```console
-$ docker pull clojure@sha256:2d020e31ed827a4c26c825cd5f401cf7e064e1d940ff08b9ac1f01ed26aa67ab
+$ docker pull clojure@sha256:d7ffe2e38e9a2355099acc965c9347e3a63590184cebc054174cc6b799975513
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.1 MB (238083180 bytes)**  
+-	Total Size: **238.0 MB (237986343 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:32cadd56771a091645abc264896b3961e094159fb6e43412b40b27bb07faad01`
+-	Image ID: `sha256:73b96c35aabf304501c7c900840da31341ceb7edc680726eb67c746b3ad7cd12`
 -	Entrypoint: `["entrypoint"]`
 -	Default Command: `["repl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:51:47 GMT
+# Mon, 14 Dec 2026 21:29:58 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:51:47 GMT
+# Mon, 14 Dec 2026 21:29:58 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:51:47 GMT
+# Mon, 14 Dec 2026 21:29:58 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:51:50 GMT
-ADD file:919222065eeb9f17fc6f294aa5c8def031d5da8933592cf8349e405ab619f174 in / 
-# Mon, 23 Nov 2026 10:51:51 GMT
+# Mon, 14 Dec 2026 21:30:02 GMT
+ADD file:1a076e2544e1837892fbd5041fd01422247d88e9d21fdc317453fa0aa494c7b4 in / 
+# Mon, 14 Dec 2026 21:30:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:10:13 GMT
+# Wed, 16 Dec 2026 04:07:08 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 05:10:13 GMT
+# Wed, 16 Dec 2026 04:07:08 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:10:13 GMT
+# Wed, 16 Dec 2026 04:07:08 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 02 Dec 2026 05:10:13 GMT
+# Wed, 16 Dec 2026 04:07:08 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         curl         wget         gnupg         fontconfig         ca-certificates p11-kit         binutils         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 05:10:13 GMT
+# Wed, 16 Dec 2026 04:07:08 GMT
 ENV JAVA_VERSION=jdk-21.0.13.1+2
-# Wed, 02 Dec 2026 05:12:59 GMT
+# Wed, 16 Dec 2026 04:10:20 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='bb8a93f9ae6e7a693b2b721e85dbeff26ae1a77447985a8d7afcdd9c7cf6222e';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_x64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        arm64)          ESUM='8c72816a6b308842d5ed1f13e5826b69c567da4784f7238d7e800efa71fe54b1';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_aarch64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        ppc64el)          ESUM='4d3d75690785cf593002446005427bb3c61de163f2469343572cdcb0d258ed62';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_ppc64le_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        riscv64)          ESUM='24b41c3ece0ec72b07f95e04f2a150f7b0c645040843d3c32299cdd1e19fcb2d';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_riscv64_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        s390x)          ESUM='cb4cc8f52538c9a0e2bccdab5ea5e7cb1b14c1731e752f1f764ccc376fcb2225';          BINARY_URL='https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jdk_s390x_linux_hotspot_21.0.13.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz ${JAVA_HOME}/lib/src.zip;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Wed, 02 Dec 2026 05:13:02 GMT
+# Wed, 16 Dec 2026 04:10:24 GMT
 RUN set -eux;     echo "Verifying install ...";     fileEncoding="$(echo 'System.out.println(System.getProperty("file.encoding"))' | jshell -s -)"; [ "$fileEncoding" = 'UTF-8' ]; rm -rf ~/.java;     echo "javac --version"; javac --version;     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Wed, 02 Dec 2026 05:13:03 GMT
+# Wed, 16 Dec 2026 04:10:25 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Wed, 02 Dec 2026 05:13:03 GMT
+# Wed, 16 Dec 2026 04:10:25 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Wed, 02 Dec 2026 05:13:03 GMT
+# Wed, 16 Dec 2026 04:10:25 GMT
 CMD ["jshell"]
-# Wed, 02 Dec 2026 08:18:07 GMT
+# Wed, 16 Dec 2026 11:00:36 GMT
 ENV LEIN_VERSION=2.13.1
-# Wed, 02 Dec 2026 08:18:07 GMT
+# Wed, 16 Dec 2026 11:00:36 GMT
 ENV LEIN_INSTALL=/usr/local/bin/
-# Wed, 02 Dec 2026 08:18:07 GMT
+# Wed, 16 Dec 2026 11:00:36 GMT
 WORKDIR /tmp
-# Wed, 02 Dec 2026 08:20:11 GMT
+# Wed, 16 Dec 2026 11:02:59 GMT
 RUN set -eux; apt-get update && apt-get install -y make maven git gnupg && rm -rf /var/lib/apt/lists/* && export GNUPGHOME="$(mktemp -d)" && export LEIN_ROOT=1 && mkdir -p $LEIN_INSTALL /usr/share/java /root/.lein && gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys 9D13D9426A0814B3373CF5E3D8A8243577A7859F && [ "$(gpg --batch --with-colons --list-keys | awk -F: '$1 == "fpr" && prev == "pub" { print $10 } { prev = $1 }')" = "9D13D9426A0814B3373CF5E3D8A8243577A7859F" ] && git clone --depth 1 --branch $LEIN_VERSION https://codeberg.org/leiningen/leiningen.git && cd leiningen && git verify-tag $LEIN_VERSION && [ "$(git rev-parse HEAD)" = "d109a01c2bc295c1ed218ed335c36481938b745b" ] && ( cd leiningen-core && mvn -B -q -DskipTests install && mvn -B -q dependency:build-classpath -Dmdep.outputFile=.lein-bootstrap ) && bin/lein uberjar && install -m 0644 target/leiningen-$LEIN_VERSION-standalone.jar /usr/share/java/leiningen-$LEIN_VERSION-standalone.jar && install -m 0755 bin/lein-pkg $LEIN_INSTALL/lein && gpgconf --kill all && cd /tmp && rm -rf /tmp/leiningen /root/.m2 "$GNUPGHOME" && apt-get purge -y --auto-remove maven git gnupg # buildkit
-# Wed, 02 Dec 2026 08:20:11 GMT
+# Wed, 16 Dec 2026 11:02:59 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/local/bin/
-# Wed, 02 Dec 2026 08:20:11 GMT
+# Wed, 16 Dec 2026 11:02:59 GMT
 ENV LEIN_ROOT=1
-# Wed, 02 Dec 2026 08:20:15 GMT
+# Wed, 16 Dec 2026 11:03:03 GMT
 RUN echo '(defproject dummy "" :dependencies [[org.clojure/clojure "1.12.5"]])' > project.clj   && lein deps && rm project.clj # buildkit
-# Wed, 02 Dec 2026 08:20:15 GMT
+# Wed, 16 Dec 2026 11:03:04 GMT
 COPY entrypoint /usr/local/bin/entrypoint # buildkit
-# Wed, 02 Dec 2026 08:20:15 GMT
+# Wed, 16 Dec 2026 11:03:04 GMT
 ENTRYPOINT ["entrypoint"]
-# Wed, 02 Dec 2026 08:20:15 GMT
+# Wed, 16 Dec 2026 11:03:04 GMT
 CMD ["repl"]
 ```
 
 -	Layers:
-	-	`sha256:6e570f26e207769606ea78a680e6edcd45ff3ba9a050b8de50890511ab46817a`  
-		Last Modified: Mon, 23 Nov 2026 11:43:49 GMT  
-		Size: 34.4 MB (34409785 bytes)  
+	-	`sha256:f70b2dfb8fb4efabcf564cd21a1fcac1661ab65f2513ab91ecbf9c7b59327c97`  
+		Last Modified: Mon, 14 Dec 2026 22:16:17 GMT  
+		Size: 34.4 MB (34410773 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f06ce738b3af0d02ebe79a51407ff31e74a138fc8ff266287d5607530705c5dc`  
-		Last Modified: Wed, 02 Dec 2026 05:11:12 GMT  
-		Size: 26.8 MB (26752512 bytes)  
+	-	`sha256:01fc53002fc50cb4224b923423069c849332f1778858bb50a0fbddb1c8d7b7c3`  
+		Last Modified: Wed, 16 Dec 2026 04:08:30 GMT  
+		Size: 24.1 MB (24070389 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6536bbe340c769ce89708b0e6055c629ac4f22efc5519e10155857fb9f1257fa`  
-		Last Modified: Wed, 02 Dec 2026 05:13:46 GMT  
-		Size: 157.6 MB (157607306 bytes)  
+	-	`sha256:7d87e35e554ec30dc060b2528bcb7abf5d9b70f5c264418174c1607973038504`  
+		Last Modified: Wed, 16 Dec 2026 04:12:03 GMT  
+		Size: 157.6 MB (157607357 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:edf2e772fe0272ff8d89a079c8bd8ad8ebac483fef871d17796aa4e83763a174`  
-		Last Modified: Wed, 02 Dec 2026 05:13:42 GMT  
-		Size: 161.0 B  
+	-	`sha256:15cfbf11cf37486cfb04e0e6597bec899ab1a9d843b47e5715fc62f08c6c6c64`  
+		Last Modified: Wed, 16 Dec 2026 04:11:59 GMT  
+		Size: 159.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a40cc528ade49abf2fcbfe9f4923bfd6450d285009581e49255200f37e44d59`  
-		Last Modified: Wed, 02 Dec 2026 05:13:43 GMT  
+	-	`sha256:17aec5adf714df7ae39e8ed8a6089c656deb6312b08ad09497035f725153f7ce`  
+		Last Modified: Wed, 16 Dec 2026 04:11:59 GMT  
 		Size: 2.5 KB (2465 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:932363d9fbf5b30b9cefbdb315e5b9e3c268d59e6c216df23b38e867468b296d`  
-		Last Modified: Wed, 02 Dec 2026 08:20:36 GMT  
-		Size: 14.8 MB (14794826 bytes)  
+	-	`sha256:7e4e1627158b860304cfe661c82934687da0df8b72ea50400736c3c2bfc3ac8d`  
+		Last Modified: Wed, 16 Dec 2026 11:04:32 GMT  
+		Size: 17.4 MB (17379041 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae0dc03af0babb48dd8c9a8e7e5f65d000206b59df15db13f7496fb83e34a0b6`  
-		Last Modified: Wed, 02 Dec 2026 08:20:35 GMT  
-		Size: 4.5 MB (4515193 bytes)  
+	-	`sha256:991714389ec9d2c16a0cde89e07c335f459ae4c233f428a24bb7a848f29ca182`  
+		Last Modified: Wed, 16 Dec 2026 11:04:32 GMT  
+		Size: 4.5 MB (4515228 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3a77289dee21cf9ac876fa8b718eb1d2d56da3f50b9b29b4cc93087988f84164`  
-		Last Modified: Wed, 02 Dec 2026 08:20:35 GMT  
-		Size: 900.0 B  
+	-	`sha256:79f63a293dabee41f74cb1c2c53a39a906693b72c90f6c8f9d69504d5eb12004`  
+		Last Modified: Wed, 16 Dec 2026 11:04:32 GMT  
+		Size: 899.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `clojure:temurin-21-lein-noble` - unknown; unknown
 
 ```console
-$ docker pull clojure@sha256:30a2c5e67597214a604c00a4bfffbe020f617f05201b18b70e8e761082bab617
+$ docker pull clojure@sha256:f9b055dab925c9edea4a1344b84c6c72a0536f0a5916b839aa8f6e265c46f9a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3550558 bytes)**  
+-	Total Size: **3.6 MB (3599076 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0e7f735545fe169dcb0decfea6db2e55d78f685327c4b57e57637a6bfb4a6b6b`
+-	Image ID: `sha256:2110c5c25a9327eb51231221b560c0b11f4a701ebc58f5440ffff905db515303`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:09950cb310a7e1f702e22073aed209f7af4196fca1e465ba10e18a3ab6805af4`  
-		Last Modified: Wed, 02 Dec 2026 08:20:35 GMT  
-		Size: 3.5 MB (3532334 bytes)  
+	-	`sha256:ecbc473da0111274e62a5807f338aee053fa15bf789654449ba04ecf9caf431c`  
+		Last Modified: Wed, 16 Dec 2026 11:04:32 GMT  
+		Size: 3.6 MB (3580852 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:090279cf4280a6a67fc6d9f1c7f2dfeb859689785c92b8739cdca5f0faf5702d`  
-		Last Modified: Wed, 02 Dec 2026 08:20:35 GMT  
+	-	`sha256:fa16d1272ed3808baeaacbb9e5b48201e372250aa4e9ce0b3ad13b012c8c0946`  
+		Last Modified: Wed, 16 Dec 2026 11:04:31 GMT  
 		Size: 18.2 KB (18224 bytes)  
 		MIME: application/vnd.in-toto+json
