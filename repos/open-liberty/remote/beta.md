@@ -1,7 +1,7 @@
 ## `open-liberty:beta`
 
 ```console
-$ docker pull open-liberty@sha256:f3a5f9408035f13e6c72327d904340db1350d2c172036739509d163cbd3a2369
+$ docker pull open-liberty@sha256:9a3f15f796e2e62a8d19dab31f2915cc91c7a8df195846ed7cb5792aa5efa71c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18,327 +18,327 @@ $ docker pull open-liberty@sha256:f3a5f9408035f13e6c72327d904340db1350d2c1720367
 ### `open-liberty:beta` - linux; amd64
 
 ```console
-$ docker pull open-liberty@sha256:0faccd5fc2e41f56cfbf75199f1150f8c1fb779f5ed00e90009514d41b55575e
+$ docker pull open-liberty@sha256:d08b6b7edd4b83ccf6a80bf399cf9c95a13994fe3d2bb27c4a4560604e286634
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **501.7 MB (501678960 bytes)**  
+-	Total Size: **499.4 MB (499413639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:87a216391ed8972903ecd164da870ed07f1d912e022c4daf90f72a14e5abd2f2`
+-	Image ID: `sha256:58270a2b6dbbb677ab230b183cb642c87417350c41d294299d3a3dbcb9a5d752`
 -	Entrypoint: `["\/opt\/ol\/helpers\/runtime\/docker-server.sh"]`
 -	Default Command: `["\/opt\/ol\/wlp\/bin\/server","run","defaultServer"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:52:26 GMT
+# Mon, 14 Dec 2026 21:28:33 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:52:29 GMT
-ADD file:99999b0090aa60eb32b002ac67315dd17be1a25f6e9314695ee8096a19cd8146 in / 
-# Mon, 23 Nov 2026 10:52:29 GMT
+# Mon, 14 Dec 2026 21:28:36 GMT
+ADD file:386e8095830c34a79fdb0d6c794ef42edc41f22d265be423b66bf5f7812db703 in / 
+# Mon, 14 Dec 2026 21:28:37 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:12:27 GMT
+# Wed, 16 Dec 2026 02:37:53 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 02 Dec 2026 05:12:27 GMT
+# Wed, 16 Dec 2026 02:37:53 GMT
 RUN apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata curl ca-certificates fontconfig locales     && echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen     && locale-gen en_US.UTF-8     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 05:12:27 GMT
+# Wed, 16 Dec 2026 02:37:53 GMT
 ENV JAVA_VERSION=8.0.512.0
-# Wed, 02 Dec 2026 05:12:30 GMT
+# Wed, 16 Dec 2026 02:37:56 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        aarch64|arm64)         ESUM='449fae1d8de853aed2e5e07526487c7b6b83065cb57e408adc554a2d073896f2';          BINARY_URL='https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_aarch64_linux_8.0.512.0.tar.gz';          ;;        ppc64el|ppc64le)          ESUM='942dd89c2180fabe6e6c411c9ee76ae69a7548a9dcbe2ced6cb03bb520768434';          BINARY_URL='https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_ppc64le_linux_8.0.512.0.tar.gz';          ;;        amd64|x86_64)          ESUM='a83ea13d6e79f7dc089e4ab54cd7cb4c271fcccf9794f2fe2b4afb86e1586dd9';          BINARY_URL='https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_x64_linux_8.0.512.0.tar.gz';          ;;        s390x)          ESUM='9dc10dd03097c79e4322f5eddeccc3755b3bf6368939b435d4b6851991c9ffc8';          BINARY_URL='https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_s390x_linux_8.0.512.0.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     curl -LfsSo /tmp/openjdk.tar.gz ${BINARY_URL};     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p /opt/java/openjdk;     cd /opt/java/openjdk;     tar -xf /tmp/openjdk.tar.gz --strip-components=1;     rm -rf /tmp/openjdk.tar.gz; # buildkit
-# Wed, 02 Dec 2026 05:12:30 GMT
+# Wed, 16 Dec 2026 02:37:56 GMT
 ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:12:30 GMT
+# Wed, 16 Dec 2026 02:37:56 GMT
 ENV JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+PortableSharedCache -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal
-# Wed, 02 Dec 2026 05:13:32 GMT
+# Wed, 16 Dec 2026 02:38:59 GMT
 RUN set -eux;     unset OPENJ9_JAVA_OPTIONS;     SCC_SIZE="50m";     DOWNLOAD_PATH_TOMCAT=/tmp/tomcat;     INSTALL_PATH_TOMCAT=/opt/tomcat-home;     export CATALINA_PID=/opt/tomcat-home/tomcat.pid;     TOMCAT_CHECKSUM="64b1130e719399c0a409e6996081433b16af8d9c89266c7aaa9849af70a1815feca91e13896f5ccc41451dc5759716d1c84882682de955822c30509de102f290";     TOMCAT_VERSION="9.0.123";     TOMCAT_FILENAME="apache-tomcat-${TOMCAT_VERSION}.tar.gz";     SUCCESS=;         mkdir -p "${DOWNLOAD_PATH_TOMCAT}" "${INSTALL_PATH_TOMCAT}";     for baseUrl in         https://dlcdn.apache.org/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin         https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin     ; do         if curl -LfsSo "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz "${baseUrl}/${TOMCAT_FILENAME}" && [ -s "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz ]; then             SUCCESS=1;             break;         fi;     done;     [ -n "$SUCCESS" ];     echo "${TOMCAT_CHECKSUM}  ${DOWNLOAD_PATH_TOMCAT}/tomcat.tar.gz" | sha512sum -c -;     tar -xf "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz -C "${INSTALL_PATH_TOMCAT}" --strip-components=1;     rm -rf "${DOWNLOAD_PATH_TOMCAT}";         java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 15;     FULL=$( (java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     DST_CACHE=$(java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,destroy 2>&1 || true);     SCC_SIZE=$(echo $SCC_SIZE | sed 's/.$//');     SCC_SIZE=$(awk "BEGIN {print int($SCC_SIZE * $FULL / 100.0)}");     [ "${SCC_SIZE}" -eq 0 ] && SCC_SIZE=1;     SCC_SIZE="${SCC_SIZE}m";     java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     unset OPENJ9_JAVA_OPTIONS;         export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 5;     FULL=$( (java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     echo "SCC layer is $FULL% full.";     rm -rf "${INSTALL_PATH_TOMCAT}";     unset CATALINA_PID;     if [ -d "/opt/java/.scc" ]; then           chmod -R 0777 /opt/java/.scc;     fi;         echo "SCC generation phase completed"; # buildkit
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 USER root
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 ARG LIBERTY_VERSION=26.0.0.12-beta
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 ARG LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 ARG LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 ARG LIBERTY_BUILD_LABEL=cl261120261020-2242
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 ARG OPENJ9_SCC=true
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 ARG VERBOSE=false
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 LABEL org.opencontainers.image.authors=Leo Christy Jesuraj, Melissa Lee, Thomas Watson, Michal Broz, Wendy Raschke org.opencontainers.image.vendor=Open Liberty org.opencontainers.image.url=https://openliberty.io/ org.opencontainers.image.source=https://github.com/OpenLiberty/ci.docker org.opencontainers.image.revision=cl261120261020-2242 org.opencontainers.image.description=This image contains the Open Liberty beta runtime with IBM Semeru Runtime Open Edition OpenJDK 8 with OpenJ9 and Ubuntu as the base OS.  For more information on this image please see https://github.com/OpenLiberty/ci.docker#building-an-application-image org.opencontainers.image.title=Open Liberty Beta org.opencontainers.image.version=26.0.0.12-beta liberty.version=26.0.0.12-beta io.openliberty.version=26.0.0.12-beta
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 COPY NOTICES /opt/ol/NOTICES # buildkit
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 COPY helpers /opt/ol/helpers # buildkit
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 COPY fixes/ /opt/ol/fixes/ # buildkit
-# Wed, 02 Dec 2026 06:17:58 GMT
+# Wed, 16 Dec 2026 03:40:11 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        aarch64|arm64)          DUMB_INIT_URL='https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_aarch64';          DUMB_INIT_SHA256=b7d648f97154a99c539b63c55979cd29f005f88430fb383007fe3458340b795e;          ;;        amd64|x86_64)          DUMB_INIT_URL='https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_x86_64';          DUMB_INIT_SHA256=e874b55f3279ca41415d290c512a7ba9d08f98041b28ae7c2acb19a545f1c4df;          ;;        ppc64el|ppc64le)          DUMB_INIT_URL='https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_ppc64le';          DUMB_INIT_SHA256=3d15e80e29f0f4fa1fc686b00613a2220bc37e83a35283d4b4cca1fbd0a5609f;          ;;        s390x)          DUMB_INIT_URL='https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_s390x';          DUMB_INIT_SHA256=47e4601b152fc6dcb1891e66c30ecc62a2939fd7ffd1515a7c30f281cfec53b7;          ;;       *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     curl -LfsSo /usr/bin/dumb-init ${DUMB_INIT_URL};     echo "${DUMB_INIT_SHA256} */usr/bin/dumb-init" | sha256sum -c -;     chmod +x /usr/bin/dumb-init; # buildkit
-# Wed, 02 Dec 2026 06:18:17 GMT
+# Wed, 16 Dec 2026 03:40:25 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN apt-get update     && apt-get install -y --no-install-recommends unzip openssl wget     && wget -q $LIBERTY_DOWNLOAD_URL -U UA-Open-Liberty-Docker -O /tmp/wlp.zip     && echo "$LIBERTY_SHA  /tmp/wlp.zip" > /tmp/wlp.zip.sha1     && sha1sum -c /tmp/wlp.zip.sha1     && unzip -q /tmp/wlp.zip -d /opt/ol     && rm /tmp/wlp.zip     && rm /tmp/wlp.zip.sha1     && mkdir -p /licenses     && cp /opt/ol/wlp/LICENSE /licenses/     && apt-get remove -y unzip     && apt-get remove -y wget     && rm -rf /var/lib/apt/lists/*     && useradd -u 1001 -r -g 0 -s /usr/sbin/nologin default     && chown -R 1001:0 /opt/ol/wlp     && chmod -R g+rw /opt/ol/wlp # buildkit
-# Wed, 02 Dec 2026 06:18:17 GMT
+# Wed, 16 Dec 2026 03:40:25 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/ol/wlp/bin:/opt/ol/helpers/build:/opt/ol/helpers/runtime LOG_DIR=/liberty/logs WLP_OUTPUT_DIR=/opt/ol/wlp/output WLP_SKIP_MAXPERMSIZE=true OPENJ9_SCC=true
-# Wed, 02 Dec 2026 06:18:18 GMT
+# Wed, 16 Dec 2026 03:40:25 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN /opt/ol/wlp/bin/server create --template=javaee8     && rm -rf $WLP_OUTPUT_DIR/.classCache /output/workarea     && rm -rf /opt/ol/wlp/usr/servers/defaultServer/server.env # buildkit
-# Wed, 02 Dec 2026 06:18:18 GMT
+# Wed, 16 Dec 2026 03:40:26 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN mkdir /logs     && chown -R 1001:0 /logs     && chmod -R g+rw /logs     && mkdir -p /opt/ol/wlp/usr/shared/resources/lib.index.cache     && ln -s /opt/ol/wlp/usr/shared/resources/lib.index.cache /lib.index.cache     && mkdir -p $WLP_OUTPUT_DIR/defaultServer     && ln -s $WLP_OUTPUT_DIR/defaultServer /output     && ln -s /opt/ol/wlp/usr/servers/defaultServer /config     && mkdir -p /config/configDropins/defaults     && mkdir -p /config/configDropins/overrides     && mkdir -p /config/dropins     && mkdir -p /config/apps     && ln -s /opt/ol/wlp /liberty     && ln -s /opt/ol/fixes /fixes     && chown -R 1001:0 /config     && chmod -R g+rw /config     && chown -R 1001:0 /opt/ol/wlp/usr     && chmod -R g+rw /opt/ol/wlp/usr     && chown -R 1001:0 /opt/ol/wlp/output     && chmod -R g+rw /opt/ol/wlp/output     && chown -R 1001:0 /opt/ol/helpers     && chmod -R ug+rwx /opt/ol/helpers     && chown -R 1001:0 /opt/ol/fixes     && chmod -R g+rwx /opt/ol/fixes     && mkdir /etc/wlp     && chown -R 1001:0 /etc/wlp     && chmod -R g+rw /etc/wlp     && echo "<server description=\"Default Server\"><httpEndpoint id=\"defaultHttpEndpoint\" host=\"*\" /></server>" > /config/configDropins/defaults/open-default-port.xml     && ln -s /logs /liberty/logs     && mkdir /serviceability     && chown -R 1001:0 /serviceability     && chmod -R g+rw /serviceability # buildkit
-# Wed, 02 Dec 2026 06:18:41 GMT
+# Wed, 16 Dec 2026 03:40:47 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN if [ "$OPENJ9_SCC" = "true" ]; then populate_scc.sh; fi     && rm -rf /output/messaging /output/resources/security /logs/* $WLP_OUTPUT_DIR/.classCache     && chown -R 1001:0 /opt/ol/wlp/output     && chmod -R g+rwx /opt/ol/wlp/output # buildkit
-# Wed, 02 Dec 2026 06:18:41 GMT
+# Wed, 16 Dec 2026 03:40:47 GMT
 ENV RANDFILE=/tmp/.rnd OPENJ9_JAVA_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal -Dosgi.checkConfiguration=false
-# Wed, 02 Dec 2026 06:18:41 GMT
+# Wed, 16 Dec 2026 03:40:47 GMT
 USER 1001
-# Wed, 02 Dec 2026 06:18:41 GMT
+# Wed, 16 Dec 2026 03:40:47 GMT
 EXPOSE map[9080/tcp:{} 9443/tcp:{}]
-# Wed, 02 Dec 2026 06:18:41 GMT
+# Wed, 16 Dec 2026 03:40:47 GMT
 ENTRYPOINT ["/opt/ol/helpers/runtime/docker-server.sh"]
-# Wed, 02 Dec 2026 06:18:41 GMT
+# Wed, 16 Dec 2026 03:40:47 GMT
 CMD ["/opt/ol/wlp/bin/server" "run" "defaultServer"]
 ```
 
 -	Layers:
-	-	`sha256:245c91b0e5fdf53496508e0512203aedfb2d8e88a84e17c78745832cfec9fa71`  
-		Last Modified: Mon, 23 Nov 2026 11:43:28 GMT  
-		Size: 29.8 MB (29793821 bytes)  
+	-	`sha256:973cd1c1109b3f09e66de7df94ff94586a69c1363c6fa3ceee2dc99f975cdd55`  
+		Last Modified: Mon, 14 Dec 2026 22:15:57 GMT  
+		Size: 29.8 MB (29795825 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ac8986ba4a81fed97b381ce8c4ce6a2c8ed9ade8cb7aa5055f94eec5bd1e1c7`  
-		Last Modified: Wed, 02 Dec 2026 05:13:44 GMT  
-		Size: 15.2 MB (15196798 bytes)  
+	-	`sha256:522c353a6ae7ddd3e83545ea12382e77cff6514a9fa4640aa614368797d3a5ac`  
+		Last Modified: Wed, 16 Dec 2026 02:39:38 GMT  
+		Size: 12.8 MB (12785165 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd715f9a643592a0c9a9bc35056a9834cc42dde0c141d059572d19b7d8941ceb`  
-		Last Modified: Wed, 02 Dec 2026 05:13:46 GMT  
+	-	`sha256:172bff2b98280570fb8a8da2164aee8e85d32ce9c380b5c672c5f5d9142c8a2f`  
+		Last Modified: Wed, 16 Dec 2026 02:39:39 GMT  
 		Size: 54.5 MB (54478683 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:85fc06ba93f9a9a296a3545981e35636a6862eec794281480369e6e31abe7db6`  
-		Last Modified: Wed, 02 Dec 2026 05:13:44 GMT  
-		Size: 4.2 MB (4208257 bytes)  
+	-	`sha256:92936323f040384c634dde9e10110d5a17dd7aa5f960f3eb4f7362f2ecc0f38d`  
+		Last Modified: Wed, 16 Dec 2026 02:39:37 GMT  
+		Size: 4.3 MB (4278745 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7ccbcddfb54be3a27ac32286982e7b7484a9af75202f743f5bd5fbfe1f8976d4`  
-		Last Modified: Wed, 02 Dec 2026 06:19:07 GMT  
+	-	`sha256:43d0cf1bf31fe9cc99f2850ffe5e4d9e0f399003265cee375d9ca7c6c457bdfa`  
+		Last Modified: Wed, 16 Dec 2026 03:41:37 GMT  
 		Size: 1.0 KB (1049 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13661038f5fecfeffb11de653bb4e6c8a5b0fc061a67a66281808a9da22a7cad`  
-		Last Modified: Wed, 02 Dec 2026 06:19:07 GMT  
-		Size: 12.8 KB (12774 bytes)  
+	-	`sha256:a0ee21c4189c563b7f79075ed3df55d9c060806082e2c6c56fb9fc3905476d46`  
+		Last Modified: Wed, 16 Dec 2026 03:41:37 GMT  
+		Size: 12.8 KB (12775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf517d242f421c58cab3e747591329d00c983478b77b08fc09c1844a25221cf5`  
-		Last Modified: Wed, 02 Dec 2026 06:19:07 GMT  
+	-	`sha256:dceaa08bc7478ff5b5aed4d00c66b45e52c0e04eef3978c3f97cf46908b4bec2`  
+		Last Modified: Wed, 16 Dec 2026 03:41:37 GMT  
 		Size: 242.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:85ed70b93b4f162d53bee22c7429bf3426ac5edbdc64072cf616c73b6468c6d9`  
-		Last Modified: Wed, 02 Dec 2026 06:19:07 GMT  
-		Size: 31.7 KB (31747 bytes)  
+	-	`sha256:1ba9912de8d81e1c480b811b013af0014c00ae4c40b2391cc15625b50d1203e9`  
+		Last Modified: Wed, 16 Dec 2026 03:41:37 GMT  
+		Size: 31.7 KB (31746 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c84b303574ce78befd31527ef66ee8802e117d95d39b74991072a8385a97cbae`  
-		Last Modified: Wed, 02 Dec 2026 06:19:16 GMT  
-		Size: 383.5 MB (383509675 bytes)  
+	-	`sha256:31904e72e368313dfe0efc1e4f1f5c53273e378e3f62b67e76a518d76991d718`  
+		Last Modified: Wed, 16 Dec 2026 03:41:45 GMT  
+		Size: 383.5 MB (383509765 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab7d4ae7084fab5759414dd29bf297dd1c6a0d7267a0586f6a06ef4e0787b63b`  
-		Last Modified: Wed, 02 Dec 2026 06:19:08 GMT  
-		Size: 1.1 KB (1060 bytes)  
+	-	`sha256:1b010b73128127a3a1ad139d933aacce84ed2dd06eddbcdf1c267355bb94b475`  
+		Last Modified: Wed, 16 Dec 2026 03:41:39 GMT  
+		Size: 1.1 KB (1053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8378f5d0245d4d2790da84479bfecab3ef7255f6b3cbdcf063076a4ed39a9250`  
-		Last Modified: Wed, 02 Dec 2026 06:19:08 GMT  
-		Size: 14.2 KB (14223 bytes)  
+	-	`sha256:540cd1b01e4d98cacc7642d5770324a363b3777243021b7e1d01f84636609878`  
+		Last Modified: Wed, 16 Dec 2026 03:41:39 GMT  
+		Size: 14.2 KB (14242 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfe9e12999c2054fd142c880210882bb24c5d0ce291b935eb00bb73c1e3a7485`  
-		Last Modified: Wed, 02 Dec 2026 06:19:09 GMT  
-		Size: 14.4 MB (14430631 bytes)  
+	-	`sha256:38d2157da6790c7c26943326e2fc00552d1da6a016c6569cb626407da379e88e`  
+		Last Modified: Wed, 16 Dec 2026 03:41:39 GMT  
+		Size: 14.5 MB (14504349 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `open-liberty:beta` - unknown; unknown
 
 ```console
-$ docker pull open-liberty@sha256:e5296f2db59589426a4a356378298d09f6d92f182a50031812bc63ecdff0afb5
+$ docker pull open-liberty@sha256:077035c0d621b043ab9afdff20eba2ea3e440cbd1f0bcd1fa95df02e1b6a1533
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.3 MB (5280617 bytes)**  
+-	Total Size: **6.4 MB (6373955 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dbf4dbebb78d8fdd18fd7f684abba2d884e88621efd4389774e67aaca9ce9e04`
+-	Image ID: `sha256:1ae373caece3890009837e7c5149f5266e1d7df703df1401f4f994e37f933d3e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:52d859eaa323c3a061e9b19d702472dbd530be9c6aa41daef8b77e2076f139ae`  
-		Last Modified: Wed, 02 Dec 2026 06:19:07 GMT  
-		Size: 5.2 MB (5241242 bytes)  
+	-	`sha256:a05db7a45c31922318ff6758a095b5b5eff7fe0ca0d0f72cd9d991d64f59b328`  
+		Last Modified: Wed, 16 Dec 2026 03:41:37 GMT  
+		Size: 6.3 MB (6334581 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:12274c64f52da8b1cca85a463fb2990a51073d25d6754b87cd543d3e452b6212`  
-		Last Modified: Wed, 02 Dec 2026 06:19:07 GMT  
-		Size: 39.4 KB (39375 bytes)  
+	-	`sha256:1b17db5ba7881e55a9f80cff7e307fa3babe0a1526dc18b1c435f096ff7b6069`  
+		Last Modified: Wed, 16 Dec 2026 03:41:37 GMT  
+		Size: 39.4 KB (39374 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `open-liberty:beta` - linux; arm64 variant v8
 
 ```console
-$ docker pull open-liberty@sha256:63a0407286982f1b17bc7f881276b5634b6e27254ae5b737b084a98e898b590a
+$ docker pull open-liberty@sha256:2c66a69efdb094c5da2982d5c8abe9eb74cd679f291cceacac00e700f028e338
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **500.3 MB (500285053 bytes)**  
+-	Total Size: **497.9 MB (497905057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c02b8f6244837616fd2cebe997a309561df830c49b00c8fe21352b3e3934173a`
+-	Image ID: `sha256:4b2ac106db5ce1a73b6db09ff44ee503e6df513b5b722ce614cbb0ebeb8dd1e7`
 -	Entrypoint: `["\/opt\/ol\/helpers\/runtime\/docker-server.sh"]`
 -	Default Command: `["\/opt\/ol\/wlp\/bin\/server","run","defaultServer"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 10:53:45 GMT
+# Mon, 14 Dec 2026 21:28:59 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 10:53:48 GMT
-ADD file:5d9d432b7493eecc31fc5397e52d363328aa43879d40a60f39926d69b387e98a in / 
-# Mon, 23 Nov 2026 10:53:48 GMT
+# Mon, 14 Dec 2026 21:29:02 GMT
+ADD file:4083c8fc46a7ac99a1dbd21c49b0aac6cbb5f4b22a18d9ea2e5006913a76784d in / 
+# Mon, 14 Dec 2026 21:29:02 GMT
 CMD ["/bin/bash"]
-# Wed, 02 Dec 2026 05:12:17 GMT
+# Wed, 16 Dec 2026 02:39:17 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Wed, 02 Dec 2026 05:12:17 GMT
+# Wed, 16 Dec 2026 02:39:17 GMT
 RUN apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata curl ca-certificates fontconfig locales     && echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen     && locale-gen en_US.UTF-8     && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 02 Dec 2026 05:12:17 GMT
+# Wed, 16 Dec 2026 02:39:17 GMT
 ENV JAVA_VERSION=8.0.512.0
-# Wed, 02 Dec 2026 05:12:20 GMT
+# Wed, 16 Dec 2026 02:39:19 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        aarch64|arm64)         ESUM='449fae1d8de853aed2e5e07526487c7b6b83065cb57e408adc554a2d073896f2';          BINARY_URL='https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_aarch64_linux_8.0.512.0.tar.gz';          ;;        ppc64el|ppc64le)          ESUM='942dd89c2180fabe6e6c411c9ee76ae69a7548a9dcbe2ced6cb03bb520768434';          BINARY_URL='https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_ppc64le_linux_8.0.512.0.tar.gz';          ;;        amd64|x86_64)          ESUM='a83ea13d6e79f7dc089e4ab54cd7cb4c271fcccf9794f2fe2b4afb86e1586dd9';          BINARY_URL='https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_x64_linux_8.0.512.0.tar.gz';          ;;        s390x)          ESUM='9dc10dd03097c79e4322f5eddeccc3755b3bf6368939b435d4b6851991c9ffc8';          BINARY_URL='https://github.com/ibmruntimes/semeru8-binaries/releases/download/jdk-8.0.512.0/ibm-semeru-open-jre_s390x_linux_8.0.512.0.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     curl -LfsSo /tmp/openjdk.tar.gz ${BINARY_URL};     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p /opt/java/openjdk;     cd /opt/java/openjdk;     tar -xf /tmp/openjdk.tar.gz --strip-components=1;     rm -rf /tmp/openjdk.tar.gz; # buildkit
-# Wed, 02 Dec 2026 05:12:20 GMT
+# Wed, 16 Dec 2026 02:39:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 05:12:20 GMT
+# Wed, 16 Dec 2026 02:39:19 GMT
 ENV JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+PortableSharedCache -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal
-# Wed, 02 Dec 2026 05:13:23 GMT
+# Wed, 16 Dec 2026 02:40:24 GMT
 RUN set -eux;     unset OPENJ9_JAVA_OPTIONS;     SCC_SIZE="50m";     DOWNLOAD_PATH_TOMCAT=/tmp/tomcat;     INSTALL_PATH_TOMCAT=/opt/tomcat-home;     export CATALINA_PID=/opt/tomcat-home/tomcat.pid;     TOMCAT_CHECKSUM="64b1130e719399c0a409e6996081433b16af8d9c89266c7aaa9849af70a1815feca91e13896f5ccc41451dc5759716d1c84882682de955822c30509de102f290";     TOMCAT_VERSION="9.0.123";     TOMCAT_FILENAME="apache-tomcat-${TOMCAT_VERSION}.tar.gz";     SUCCESS=;         mkdir -p "${DOWNLOAD_PATH_TOMCAT}" "${INSTALL_PATH_TOMCAT}";     for baseUrl in         https://dlcdn.apache.org/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin         https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin     ; do         if curl -LfsSo "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz "${baseUrl}/${TOMCAT_FILENAME}" && [ -s "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz ]; then             SUCCESS=1;             break;         fi;     done;     [ -n "$SUCCESS" ];     echo "${TOMCAT_CHECKSUM}  ${DOWNLOAD_PATH_TOMCAT}/tomcat.tar.gz" | sha512sum -c -;     tar -xf "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz -C "${INSTALL_PATH_TOMCAT}" --strip-components=1;     rm -rf "${DOWNLOAD_PATH_TOMCAT}";         java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 15;     FULL=$( (java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     DST_CACHE=$(java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,destroy 2>&1 || true);     SCC_SIZE=$(echo $SCC_SIZE | sed 's/.$//');     SCC_SIZE=$(awk "BEGIN {print int($SCC_SIZE * $FULL / 100.0)}");     [ "${SCC_SIZE}" -eq 0 ] && SCC_SIZE=1;     SCC_SIZE="${SCC_SIZE}m";     java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     unset OPENJ9_JAVA_OPTIONS;         export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 5;     FULL=$( (java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     echo "SCC layer is $FULL% full.";     rm -rf "${INSTALL_PATH_TOMCAT}";     unset CATALINA_PID;     if [ -d "/opt/java/.scc" ]; then           chmod -R 0777 /opt/java/.scc;     fi;         echo "SCC generation phase completed"; # buildkit
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 USER root
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 ARG LIBERTY_VERSION=26.0.0.12-beta
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 ARG LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 ARG LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 ARG LIBERTY_BUILD_LABEL=cl261120261020-2242
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 ARG OPENJ9_SCC=true
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 ARG VERBOSE=false
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 LABEL org.opencontainers.image.authors=Leo Christy Jesuraj, Melissa Lee, Thomas Watson, Michal Broz, Wendy Raschke org.opencontainers.image.vendor=Open Liberty org.opencontainers.image.url=https://openliberty.io/ org.opencontainers.image.source=https://github.com/OpenLiberty/ci.docker org.opencontainers.image.revision=cl261120261020-2242 org.opencontainers.image.description=This image contains the Open Liberty beta runtime with IBM Semeru Runtime Open Edition OpenJDK 8 with OpenJ9 and Ubuntu as the base OS.  For more information on this image please see https://github.com/OpenLiberty/ci.docker#building-an-application-image org.opencontainers.image.title=Open Liberty Beta org.opencontainers.image.version=26.0.0.12-beta liberty.version=26.0.0.12-beta io.openliberty.version=26.0.0.12-beta
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:13:14 GMT
 COPY NOTICES /opt/ol/NOTICES # buildkit
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:58:27 GMT
 COPY helpers /opt/ol/helpers # buildkit
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:58:27 GMT
 COPY fixes/ /opt/ol/fixes/ # buildkit
-# Wed, 02 Dec 2026 06:18:04 GMT
+# Wed, 16 Dec 2026 04:58:27 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        aarch64|arm64)          DUMB_INIT_URL='https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_aarch64';          DUMB_INIT_SHA256=b7d648f97154a99c539b63c55979cd29f005f88430fb383007fe3458340b795e;          ;;        amd64|x86_64)          DUMB_INIT_URL='https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_x86_64';          DUMB_INIT_SHA256=e874b55f3279ca41415d290c512a7ba9d08f98041b28ae7c2acb19a545f1c4df;          ;;        ppc64el|ppc64le)          DUMB_INIT_URL='https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_ppc64le';          DUMB_INIT_SHA256=3d15e80e29f0f4fa1fc686b00613a2220bc37e83a35283d4b4cca1fbd0a5609f;          ;;        s390x)          DUMB_INIT_URL='https://github.com/Yelp/dumb-init/releases/download/v1.2.5/dumb-init_1.2.5_s390x';          DUMB_INIT_SHA256=47e4601b152fc6dcb1891e66c30ecc62a2939fd7ffd1515a7c30f281cfec53b7;          ;;       *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     curl -LfsSo /usr/bin/dumb-init ${DUMB_INIT_URL};     echo "${DUMB_INIT_SHA256} */usr/bin/dumb-init" | sha256sum -c -;     chmod +x /usr/bin/dumb-init; # buildkit
-# Wed, 02 Dec 2026 06:18:20 GMT
+# Wed, 16 Dec 2026 04:59:00 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN apt-get update     && apt-get install -y --no-install-recommends unzip openssl wget     && wget -q $LIBERTY_DOWNLOAD_URL -U UA-Open-Liberty-Docker -O /tmp/wlp.zip     && echo "$LIBERTY_SHA  /tmp/wlp.zip" > /tmp/wlp.zip.sha1     && sha1sum -c /tmp/wlp.zip.sha1     && unzip -q /tmp/wlp.zip -d /opt/ol     && rm /tmp/wlp.zip     && rm /tmp/wlp.zip.sha1     && mkdir -p /licenses     && cp /opt/ol/wlp/LICENSE /licenses/     && apt-get remove -y unzip     && apt-get remove -y wget     && rm -rf /var/lib/apt/lists/*     && useradd -u 1001 -r -g 0 -s /usr/sbin/nologin default     && chown -R 1001:0 /opt/ol/wlp     && chmod -R g+rw /opt/ol/wlp # buildkit
-# Wed, 02 Dec 2026 06:18:20 GMT
+# Wed, 16 Dec 2026 04:59:00 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/opt/ol/wlp/bin:/opt/ol/helpers/build:/opt/ol/helpers/runtime LOG_DIR=/liberty/logs WLP_OUTPUT_DIR=/opt/ol/wlp/output WLP_SKIP_MAXPERMSIZE=true OPENJ9_SCC=true
-# Wed, 02 Dec 2026 06:18:21 GMT
+# Wed, 16 Dec 2026 04:59:01 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN /opt/ol/wlp/bin/server create --template=javaee8     && rm -rf $WLP_OUTPUT_DIR/.classCache /output/workarea     && rm -rf /opt/ol/wlp/usr/servers/defaultServer/server.env # buildkit
-# Wed, 02 Dec 2026 06:18:21 GMT
+# Wed, 16 Dec 2026 04:59:01 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN mkdir /logs     && chown -R 1001:0 /logs     && chmod -R g+rw /logs     && mkdir -p /opt/ol/wlp/usr/shared/resources/lib.index.cache     && ln -s /opt/ol/wlp/usr/shared/resources/lib.index.cache /lib.index.cache     && mkdir -p $WLP_OUTPUT_DIR/defaultServer     && ln -s $WLP_OUTPUT_DIR/defaultServer /output     && ln -s /opt/ol/wlp/usr/servers/defaultServer /config     && mkdir -p /config/configDropins/defaults     && mkdir -p /config/configDropins/overrides     && mkdir -p /config/dropins     && mkdir -p /config/apps     && ln -s /opt/ol/wlp /liberty     && ln -s /opt/ol/fixes /fixes     && chown -R 1001:0 /config     && chmod -R g+rw /config     && chown -R 1001:0 /opt/ol/wlp/usr     && chmod -R g+rw /opt/ol/wlp/usr     && chown -R 1001:0 /opt/ol/wlp/output     && chmod -R g+rw /opt/ol/wlp/output     && chown -R 1001:0 /opt/ol/helpers     && chmod -R ug+rwx /opt/ol/helpers     && chown -R 1001:0 /opt/ol/fixes     && chmod -R g+rwx /opt/ol/fixes     && mkdir /etc/wlp     && chown -R 1001:0 /etc/wlp     && chmod -R g+rw /etc/wlp     && echo "<server description=\"Default Server\"><httpEndpoint id=\"defaultHttpEndpoint\" host=\"*\" /></server>" > /config/configDropins/defaults/open-default-port.xml     && ln -s /logs /liberty/logs     && mkdir /serviceability     && chown -R 1001:0 /serviceability     && chmod -R g+rw /serviceability # buildkit
-# Wed, 02 Dec 2026 06:18:48 GMT
+# Wed, 16 Dec 2026 04:59:29 GMT
 # ARGS: LIBERTY_VERSION=26.0.0.12-beta LIBERTY_SHA=e4745eacb3fe921998ee1ded5ec4108845c28dc8 LIBERTY_DOWNLOAD_URL=https://repo1.maven.org/maven2/io/openliberty/beta/openliberty-runtime/26.0.0.12-beta/openliberty-runtime-26.0.0.12-beta.zip LIBERTY_BUILD_LABEL=cl261120261020-2242 OPENJ9_SCC=true VERBOSE=false
 RUN if [ "$OPENJ9_SCC" = "true" ]; then populate_scc.sh; fi     && rm -rf /output/messaging /output/resources/security /logs/* $WLP_OUTPUT_DIR/.classCache     && chown -R 1001:0 /opt/ol/wlp/output     && chmod -R g+rwx /opt/ol/wlp/output # buildkit
-# Wed, 02 Dec 2026 06:18:48 GMT
+# Wed, 16 Dec 2026 04:59:29 GMT
 ENV RANDFILE=/tmp/.rnd OPENJ9_JAVA_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal -Dosgi.checkConfiguration=false
-# Wed, 02 Dec 2026 06:18:48 GMT
+# Wed, 16 Dec 2026 04:59:29 GMT
 USER 1001
-# Wed, 02 Dec 2026 06:18:48 GMT
+# Wed, 16 Dec 2026 04:59:29 GMT
 EXPOSE map[9080/tcp:{} 9443/tcp:{}]
-# Wed, 02 Dec 2026 06:18:48 GMT
+# Wed, 16 Dec 2026 04:59:29 GMT
 ENTRYPOINT ["/opt/ol/helpers/runtime/docker-server.sh"]
-# Wed, 02 Dec 2026 06:18:48 GMT
+# Wed, 16 Dec 2026 04:59:29 GMT
 CMD ["/opt/ol/wlp/bin/server" "run" "defaultServer"]
 ```
 
 -	Layers:
-	-	`sha256:4cd80df08cb20bc30affe4e10c7bc9f4298d8c668c6f5bf56444a8caa3bfc0cc`  
-		Last Modified: Mon, 23 Nov 2026 11:43:34 GMT  
-		Size: 29.0 MB (28964379 bytes)  
+	-	`sha256:db78941d81a270f80f15ffc644e865daabc6aad876ce406accb07346f1eebd5d`  
+		Last Modified: Mon, 14 Dec 2026 22:16:04 GMT  
+		Size: 29.0 MB (28967716 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32e8e3469d79a1a560430c6a134f36ef5d78d60d48925471a4002c896d7d1357`  
-		Last Modified: Wed, 02 Dec 2026 05:13:36 GMT  
-		Size: 15.1 MB (15081928 bytes)  
+	-	`sha256:6b163682f82e47541fe7a703a06772d75c076eeb94648585f67eef25e5e469ca`  
+		Last Modified: Wed, 16 Dec 2026 02:41:07 GMT  
+		Size: 12.8 MB (12822599 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf7311a79dd14eeb94c006bd74edd7c56019decf223d25c80c2f44fe68fc6fbd`  
-		Last Modified: Wed, 02 Dec 2026 05:13:37 GMT  
-		Size: 54.1 MB (54127186 bytes)  
+	-	`sha256:9d7cdd4bc98f500741dfad517641a5e8caa8b58ca92fe5fda6924b8157d3ff83`  
+		Last Modified: Wed, 16 Dec 2026 02:41:09 GMT  
+		Size: 54.1 MB (54127215 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6298d3ec92dd73f837c96b170019902bb7c0d4323179aaff60e5f5fc5df2a0f7`  
-		Last Modified: Wed, 02 Dec 2026 05:13:35 GMT  
-		Size: 4.1 MB (4124244 bytes)  
+	-	`sha256:107d616149c0e3a46698eaa50f8b36de6df7352825128b02113a18c50299e0b4`  
+		Last Modified: Wed, 16 Dec 2026 02:41:07 GMT  
+		Size: 4.1 MB (4122392 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0336059486413d0bb1214c1aebc61a083c5f19b016d2cfaa7189cf6e7128f538`  
-		Last Modified: Wed, 02 Dec 2026 06:19:15 GMT  
-		Size: 1.0 KB (1049 bytes)  
+	-	`sha256:ea55736039e1e8bdf2ad601b3ce3a7d6bb8011ca38bf4f70f3dde323c9e40254`  
+		Last Modified: Wed, 16 Dec 2026 04:14:45 GMT  
+		Size: 1.0 KB (1048 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fa529d72f7900a61f6fbd553df9eaaf80c21b62edccff87cf211eded7c740d7e`  
-		Last Modified: Wed, 02 Dec 2026 06:19:15 GMT  
+	-	`sha256:3994888657fe92e466260225c30fbd26e4698853fd2ae108b1f82a03aa107ca8`  
+		Last Modified: Wed, 16 Dec 2026 05:00:24 GMT  
 		Size: 12.8 KB (12776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c500bcf2e8d93e4661dd1f2e0042d99fb7d9d763dc10f239bf395bca2a49a288`  
-		Last Modified: Wed, 02 Dec 2026 06:19:15 GMT  
-		Size: 242.0 B  
+	-	`sha256:547934a8ac6922518a1499d136c3e3c5eebfea7f9055f626449368eb925eec7e`  
+		Last Modified: Wed, 16 Dec 2026 05:00:24 GMT  
+		Size: 245.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4e3b7d9544f06155d853b0caba004f14a82252c82fe860968986462c136f50df`  
-		Last Modified: Wed, 02 Dec 2026 06:19:15 GMT  
-		Size: 42.3 KB (42320 bytes)  
+	-	`sha256:3c3cadb70c3b41aef1bd8e432c60da10831208fec7af8b8bea127512ccc8bcb0`  
+		Last Modified: Wed, 16 Dec 2026 05:00:25 GMT  
+		Size: 42.3 KB (42322 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f42ac08836c408bd1f71c7f261bbbdaa98cb7fc363980519821bcfdbaaf67860`  
-		Last Modified: Wed, 02 Dec 2026 06:19:28 GMT  
-		Size: 383.5 MB (383509859 bytes)  
+	-	`sha256:d4afd647ffc154583ff573cbb3e5bdd4123cab121877b52f1ae1e8a623d9cf13`  
+		Last Modified: Wed, 16 Dec 2026 05:00:31 GMT  
+		Size: 383.5 MB (383509554 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:37f15927cf2e4d45de602efe2bd039caee21061bce47005ccfcd1e02f708861b`  
-		Last Modified: Wed, 02 Dec 2026 06:19:17 GMT  
-		Size: 1.1 KB (1055 bytes)  
+	-	`sha256:92af7028c00818a18971cd7352e5232ff00dbc4a38e2421e3d7c869c4fa007ff`  
+		Last Modified: Wed, 16 Dec 2026 05:00:26 GMT  
+		Size: 1.1 KB (1058 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ace88d7eee9cc92bc4c7cddc8e398995990bb13c97c4bbb057fb655f1314b55`  
-		Last Modified: Wed, 02 Dec 2026 06:19:17 GMT  
-		Size: 14.2 KB (14217 bytes)  
+	-	`sha256:386b4f0b4535307853b525989284b6a058f23a47ea7f35349d04b320d6834e8a`  
+		Last Modified: Wed, 16 Dec 2026 05:00:26 GMT  
+		Size: 14.2 KB (14225 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:21a3c9c0d11c8d2b03603767b5e536e08574ffa95b98e97647a5c9242bb8937d`  
-		Last Modified: Wed, 02 Dec 2026 06:19:17 GMT  
-		Size: 14.4 MB (14405798 bytes)  
+	-	`sha256:7b5b16802f9b9b60ac845faf991d11962844ec9781d32274408d8ba92131726e`  
+		Last Modified: Wed, 16 Dec 2026 05:00:26 GMT  
+		Size: 14.3 MB (14283907 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `open-liberty:beta` - unknown; unknown
 
 ```console
-$ docker pull open-liberty@sha256:d5088b4c226dc5fa6a3abe75235c3a3e97cb494512b5f129875c7292eee8f99b
+$ docker pull open-liberty@sha256:c3471e8694d529603e55b84e98996b825fc2329e3168f1ddd8d5e694ffa03c22
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.3 MB (5281333 bytes)**  
+-	Total Size: **6.4 MB (6374673 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ef4d255857856d895b349cb65be382b9218f28e717a9e95c84cff7fb5c7a849a`
+-	Image ID: `sha256:ffc9c3551b3434d05c0fa6dae83945ff16321508a88b59a1daf7ae9ec8f1bc05`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:11e6e3919b36a6b1cb51da11b425b97b60c676284f6db427e1ee6c6da082a187`  
-		Last Modified: Wed, 02 Dec 2026 06:19:15 GMT  
-		Size: 5.2 MB (5241831 bytes)  
+	-	`sha256:d7fadd7e0767d11317a4fd06bccaae3d0ec437a970d427ee5a6c4029993bc955`  
+		Last Modified: Wed, 16 Dec 2026 05:00:25 GMT  
+		Size: 6.3 MB (6335170 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0c0aafa6be08c55304d867dbaea1e52fddd3c23d7012b0bcdcc5eb7c15d304d3`  
-		Last Modified: Wed, 02 Dec 2026 06:19:15 GMT  
-		Size: 39.5 KB (39502 bytes)  
+	-	`sha256:44a15931523a9c88651b0adeb10be0267deb0198e8488d5ee35a8948814c2696`  
+		Last Modified: Wed, 16 Dec 2026 05:00:24 GMT  
+		Size: 39.5 KB (39503 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `open-liberty:beta` - linux; ppc64le
