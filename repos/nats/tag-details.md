@@ -60,7 +60,7 @@
 ## `nats:2`
 
 ```console
-$ docker pull nats@sha256:b0b920f86439536bfa92b67c2b89fa126ab4db2650a24ebd9e5316a04f601ac8
+$ docker pull nats@sha256:a12897667ebef56d372cf2d3cc18bdea3491c1af362e641e28668f71e83fe23d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -198,28 +198,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -228,29 +228,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2` - linux; arm64 variant v8
@@ -314,28 +314,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -344,56 +344,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -402,28 +402,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -491,7 +491,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2-alpine`
 
 ```console
-$ docker pull nats@sha256:9d87459b262d93aded7f4cd00b68e4c7d8e3c86a232d8bde61597affabe62a13
+$ docker pull nats@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -660,75 +660,75 @@ $ docker pull nats@sha256:24db4fc68526b0141f8e87f38ab16900d322482d64386cbe44e752
 ### `nats:2-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
+$ docker pull nats@sha256:eb1f1ee50f3c7d5bed6270fdc950b80bd47a18bf9917c7df51b7552daaebba5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.0 MB (11020587 bytes)**  
+-	Total Size: **11.0 MB (11021591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
+-	Image ID: `sha256:8a8d70d1921159828ab75e03b369788a3f9f9385a90c42af2f8afab3b7ef8c73`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENV NATS_SERVER=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
-		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
-		Size: 7.7 MB (7734102 bytes)  
+	-	`sha256:38d034e4cfebec645e319e18efd18ded93703cc632370efea88c8df03283de66`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 7.7 MB (7734094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 560.0 B  
+	-	`sha256:b68cb87ace3dcd63179297fabce9e212c456f4af0f5c5247b015f82c5c6ae143`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+	-	`sha256:62db2c061f6e53208ea6cc3f4f956b03cee35f3fad2a830125f488ee74f5a566`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2-alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
+$ docker pull nats@sha256:5585479ee779cb4c9acb3875a4e646a7f206b33e7ccf3cc96f6cfe79e9f67bbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15515 bytes)**  
+-	Total Size: **15.5 KB (15516 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
+-	Image ID: `sha256:85e1a82310ae7e9d68c9dbdc6a054742c7732d20c8cff55e1a63d7cbb96a0740`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 15.5 KB (15515 bytes)  
+	-	`sha256:686151d58aaacd4651a964bc78f833ea6e258e36abee10829db752896d2e8a23`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 15.5 KB (15516 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2-alpine` - linux; arm64 variant v8
@@ -956,7 +956,7 @@ $ docker pull nats@sha256:5f87a883f5bb4f89efcc871aa883bff5e8916767ee4cc9647a56ca
 ## `nats:2-alpine3.25`
 
 ```console
-$ docker pull nats@sha256:9d87459b262d93aded7f4cd00b68e4c7d8e3c86a232d8bde61597affabe62a13
+$ docker pull nats@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1125,75 +1125,75 @@ $ docker pull nats@sha256:24db4fc68526b0141f8e87f38ab16900d322482d64386cbe44e752
 ### `nats:2-alpine3.25` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
+$ docker pull nats@sha256:eb1f1ee50f3c7d5bed6270fdc950b80bd47a18bf9917c7df51b7552daaebba5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.0 MB (11020587 bytes)**  
+-	Total Size: **11.0 MB (11021591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
+-	Image ID: `sha256:8a8d70d1921159828ab75e03b369788a3f9f9385a90c42af2f8afab3b7ef8c73`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENV NATS_SERVER=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
-		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
-		Size: 7.7 MB (7734102 bytes)  
+	-	`sha256:38d034e4cfebec645e319e18efd18ded93703cc632370efea88c8df03283de66`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 7.7 MB (7734094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 560.0 B  
+	-	`sha256:b68cb87ace3dcd63179297fabce9e212c456f4af0f5c5247b015f82c5c6ae143`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+	-	`sha256:62db2c061f6e53208ea6cc3f4f956b03cee35f3fad2a830125f488ee74f5a566`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
+$ docker pull nats@sha256:5585479ee779cb4c9acb3875a4e646a7f206b33e7ccf3cc96f6cfe79e9f67bbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15515 bytes)**  
+-	Total Size: **15.5 KB (15516 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
+-	Image ID: `sha256:85e1a82310ae7e9d68c9dbdc6a054742c7732d20c8cff55e1a63d7cbb96a0740`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 15.5 KB (15515 bytes)  
+	-	`sha256:686151d58aaacd4651a964bc78f833ea6e258e36abee10829db752896d2e8a23`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 15.5 KB (15516 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2-alpine3.25` - linux; arm64 variant v8
@@ -1421,7 +1421,7 @@ $ docker pull nats@sha256:5f87a883f5bb4f89efcc871aa883bff5e8916767ee4cc9647a56ca
 ## `nats:2-linux`
 
 ```console
-$ docker pull nats@sha256:c715602927fdaa7a39512818f10463b4f1665f3c569a70390f3eb97fd3381b95
+$ docker pull nats@sha256:0991889c3f87631b510ecdf0cd0a93cc119bd4107c07f992419a1bd9349c6f7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1558,28 +1558,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2-linux` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -1588,29 +1588,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2-linux` - linux; arm64 variant v8
@@ -1674,28 +1674,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2-linux` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -1704,56 +1704,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2-linux` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -1762,28 +1762,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1932,7 +1932,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2-scratch`
 
 ```console
-$ docker pull nats@sha256:c715602927fdaa7a39512818f10463b4f1665f3c569a70390f3eb97fd3381b95
+$ docker pull nats@sha256:0991889c3f87631b510ecdf0cd0a93cc119bd4107c07f992419a1bd9349c6f7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2069,28 +2069,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2-scratch` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -2099,29 +2099,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2-scratch` - linux; arm64 variant v8
@@ -2185,28 +2185,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2-scratch` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -2215,56 +2215,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2-scratch` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -2273,28 +2273,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2529,7 +2529,7 @@ CMD ["--config" "nats-server.conf"]
 ## `nats:2.14`
 
 ```console
-$ docker pull nats@sha256:b27de931e87fa67fd344f981e050332bc636dab6a4245b3db204e586d79dd272
+$ docker pull nats@sha256:58d48332a141c3659b2fae4aa1497ef6723cd7f106c6fe66635e9f79f142d85d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2667,28 +2667,28 @@ $ docker pull nats@sha256:3909f568139bb588bbf62186a6413ad93ef9fbead0afb48562810a
 ### `nats:2.14` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:86b6cf38dbaf4d6b6e335853350e427fdcfe72015a59d2d5b1cd1015fb7a5ab5
+$ docker pull nats@sha256:4e03eeaf9c142c622f52aba0ee2c321e0f7b5e7c2ca3beb3b684d23253694ace
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.1 MB (7051734 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:75fe77ded22144fdb105931cabe092d3e2dd5e38e7b2110abb1f15c1926a8144`
+-	Image ID: `sha256:55334042818d84598e7f971a0b1699bbed75b8fbe266800c9840d057d1584276`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -2697,28 +2697,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7051226 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0aac89be3a1ed9cde8d0dce7a16b3c394b3a783c64ac49d8be058695656e04b`  
-		Last Modified: Tue, 15 Dec 2026 20:44:53 GMT  
+	-	`sha256:bf63db2641144fc74421e4d905835f92abdc26d2ba543e979edada6bb444bdff`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:ce64f77e6aad392e6e7d50a3128161d00c0f6a4cba4eeb504378483c71624bfc
+$ docker pull nats@sha256:1c20f336290ccae0a604c28d2db7d6b8bdec9ece74f869e8ace81f9aba8013db
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.8 KB (8751 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f18f8b1c4bb152f3f9024772f900fc340be6b594deb5c4bc631bce30a5f49a8`
+-	Image ID: `sha256:e316f4aecd0e25dde7b8e404cb59d81409a5f30d852f18065ba88b6e0ce8cc60`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a418e159c8854c930f2d2947f8abb184bf61919a2ef3b0d129417b5d759ec3c`  
-		Last Modified: Tue, 15 Dec 2026 20:44:52 GMT  
+	-	`sha256:2531726fdbe1db4243e5524816b0dd11e8c987cb074abf6cea011b6f8b3fe5ae`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 8.8 KB (8751 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2783,28 +2783,28 @@ $ docker pull nats@sha256:a74720d2d5f39f6566feeb0ed86de3a528891f8ca00bd5d7475361
 ### `nats:2.14` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:356caf97d8e3a6be048040a8b414c1a4660161200f2ad76022a05c9d559d9d71
+$ docker pull nats@sha256:613135a7d3ab524b30ed6aea66b363ce7f8ddc0eea33d7744dcd67ddeea6ebe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6687784 bytes)**  
+-	Total Size: **6.7 MB (6687783 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3415b82f8dcf892118052e7a6d673aab91e53165cd1caa844920e0c92c880aff`
+-	Image ID: `sha256:96ade8d353340d908e3604125fb759865959e0fa5a4064ae2de54c1da3b23b47`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -2813,56 +2813,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:25 GMT  
 		Size: 6.7 MB (6687275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de480d8d9fc43320a39d24d7a61b342396b87b98e0100fe314b6c5af058cda8f`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
-		Size: 509.0 B  
+	-	`sha256:bc402c94672f1dcca3a838321b0914f12062ea884262eda9fa511e9760667d34`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
+		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c0d17db62ef3952a900443acd32861499ddaa80e6f93fbdae159bf83ce8186e6
+$ docker pull nats@sha256:98c2b61a4f6431e24e5ac801b157f2588990725b86a5f9012a46b16af234b383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8722 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e3378daae915273faa3583be9d9a2f66dfdd5854fd532f6e5d6319937dcf79e4`
+-	Image ID: `sha256:01d63d6a813723447e97cf1d26c14b4306ea8066c94cf101a51d7d0a09ec6a5f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b792adab17d89d7500f69a6ff019d0f849df7beac5c27fbadd3165140a71405c`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
+	-	`sha256:36716e50f7a5edf02e8ce509b07adfb742eec034ccf9dc8e749d5f8da2373b9b`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
 		Size: 8.7 KB (8722 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.14` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:d647acec25f7c4e13c4258ec3c396b19681d90ce976e67df10567ef34ecc6bdc
+$ docker pull nats@sha256:cd9d57b28c0d25f6fdbe99c4193c6fc48efa57580dc9bbb3b0ffd5e8296dffea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7105059 bytes)**  
+-	Total Size: **7.1 MB (7105060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d05c2695126eabe080c299a819ff438f64d42035aa9a24195b30d6c09447e8`
+-	Image ID: `sha256:f64613784a20f66b1f5f76738d44127242a1381a53f330072f48ecd79fd5b658`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -2871,28 +2871,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7104551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4338af27521361311803031ad095afaf96fa66ba019f176dbc3da2b660f9c8f3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:53 GMT  
-		Size: 508.0 B  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
+		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:4b269559365df0c84caaca7dfaeb76bc90976b504ee608e702606dd8667e1c45
+$ docker pull nats@sha256:f211e154951c4b1506e1a6dfe336947f78e17f23dd8a419c002613dbe5079f01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8668 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc2f9c9ca8098fb9d80c90dfe11c87a34fa35a7261a0e1440685a1bad2cc890f`
+-	Image ID: `sha256:bfd29e97fd383ff8e70ae20ead7b4a89845c0e8bfcfc51ff212c010977d400b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a93014d37994bb04f209e273cca98a1da575f0f9805a908a584b296cee51fd3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:52 GMT  
+	-	`sha256:385b89677988c541195d391fd484432a1e57f3de7261749974d59267cfdb0610`  
+		Last Modified: Wed, 16 Dec 2026 05:19:37 GMT  
 		Size: 8.7 KB (8668 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2960,7 +2960,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2.14-alpine`
 
 ```console
-$ docker pull nats@sha256:a715e29426041666c7111931b67d9949323e2fbd1f940f0b8372561fc4976830
+$ docker pull nats@sha256:072b45f71237871f0e79137aadfcf3bec7b43dec8419f8aa3318f54f9b78c055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3129,74 +3129,74 @@ $ docker pull nats@sha256:8b974aa123741c4c208a48927c69999bcb963c9e99b0a125884b3d
 ### `nats:2.14-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:3db025e1a30d19c3a3551e75c1110b0fc88f18c666cb853a14feb11015b8405c
+$ docker pull nats@sha256:9e8c9e409c864c9e2fa035db8b998b1a199c29c2646517371d113f288ccfd058
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.8 MB (10752909 bytes)**  
+-	Total Size: **10.8 MB (10753917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4eb397a78a05897ee247a2c791a3529ebdbc54bc25f280a9af6cba37a1b4fd0f`
+-	Image ID: `sha256:4330fbf4b7dec8b530b59e0dd91ef99f2fd5dfae8eb4c25d7e91d58ae625b25f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 ENV NATS_SERVER=2.14.11
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.14.11
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='c85b76fab00e8b11471bfed1ad4456ad049977154078ffa7fb6d2c3fb9fe9087' ;;     armhf) natsArch='arm6'; sha256='9a3f8ce69486d7bcfb5c686382e3c9264b6854dc66a365813ec0acbcda0f5e84' ;;     armv7) natsArch='arm7'; sha256='2f83a902e7710bdc31359c5d948c7644a7bbdf612e0bc726f180b20c35b0e611' ;;     x86_64) natsArch='amd64'; sha256='8f3a687c2bce0c5fb24755ed8ba2538dce7ac55b8d2076749da2660599abe883' ;;     x86) natsArch='386'; sha256='ce11d8c004c4ff1708925deef46c26a02ca110bd514431a4c040d6f84f7482ec' ;;     s390x) natsArch='s390x'; sha256='c7cc0112aa7ca1f09d8613cab74a216458c82c80bb6a26163efaf40343682de4' ;;     ppc64le) natsArch='ppc64le'; sha256='3f37147c8f72b77ca803c03b5c4a5bb0adf92f2329404f04b0161bb7da0249eb' ;;     loong64) natsArch='loong64'; sha256='c251283b8a0660f18b10959086adef67dfd0daa4f7643e785467d29aea923c00' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:625d94594761154890e58ef138754b6d04c92441864f1368bdb81c41c7618b1a`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 7.5 MB (7466423 bytes)  
+	-	`sha256:151e51a996e9ad475496537c285fc8049f5b45951901f21b99e656e95c45de14`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 7.5 MB (7466417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8e5d71d54fc26d140f22731077ff485baa9b2eca30630485a92cc21218254245`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 559.0 B  
+	-	`sha256:207e4b9397ff6e3a26d2dfb101a161932d94965acd41bb439aae0c6e73592f49`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b5bfa03d2fc2f200e3b621208ef76238827d6a1f5fcfd489fd9a4f4f5c4b47b`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 410.0 B  
+	-	`sha256:b8f7ebd2231b884abb1455aad60b3e8b4f87ca1fc689f5701a3f651c6ae1f3cf`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 411.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14-alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:5daf8547cb97ee623bd5649cb2de19ced98e5c690ad72b280f92ea409fa01eb5
+$ docker pull nats@sha256:f1ba3417c373afff12071ab0762452c22aac3d066201b5006aabcbc9d166b6ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **14.3 KB (14289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c2deba24ad9a4d35418d2aad76cb0339aca063155d8b4dcb0e4ac53b8714a5b6`
+-	Image ID: `sha256:7181db10e582dd3894638717df9f68973577140e811c0adc0d27ea96cc6f7e23`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58b7f1cfec702a56453eba6e39acbe073f34490ee0eaadaf33b09f58f9c18891`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
+	-	`sha256:701dc5ffb713ec975820a594b94751e08447ff70cdd73024e3b4e30a728a4d20`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
 		Size: 14.3 KB (14289 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3425,7 +3425,7 @@ $ docker pull nats@sha256:1bbae10de01b61af3b4f0a22430d95c2e5ec572f95cbbfdcfeef5c
 ## `nats:2.14-alpine3.25`
 
 ```console
-$ docker pull nats@sha256:a715e29426041666c7111931b67d9949323e2fbd1f940f0b8372561fc4976830
+$ docker pull nats@sha256:072b45f71237871f0e79137aadfcf3bec7b43dec8419f8aa3318f54f9b78c055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3594,74 +3594,74 @@ $ docker pull nats@sha256:8b974aa123741c4c208a48927c69999bcb963c9e99b0a125884b3d
 ### `nats:2.14-alpine3.25` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:3db025e1a30d19c3a3551e75c1110b0fc88f18c666cb853a14feb11015b8405c
+$ docker pull nats@sha256:9e8c9e409c864c9e2fa035db8b998b1a199c29c2646517371d113f288ccfd058
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.8 MB (10752909 bytes)**  
+-	Total Size: **10.8 MB (10753917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4eb397a78a05897ee247a2c791a3529ebdbc54bc25f280a9af6cba37a1b4fd0f`
+-	Image ID: `sha256:4330fbf4b7dec8b530b59e0dd91ef99f2fd5dfae8eb4c25d7e91d58ae625b25f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 ENV NATS_SERVER=2.14.11
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.14.11
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='c85b76fab00e8b11471bfed1ad4456ad049977154078ffa7fb6d2c3fb9fe9087' ;;     armhf) natsArch='arm6'; sha256='9a3f8ce69486d7bcfb5c686382e3c9264b6854dc66a365813ec0acbcda0f5e84' ;;     armv7) natsArch='arm7'; sha256='2f83a902e7710bdc31359c5d948c7644a7bbdf612e0bc726f180b20c35b0e611' ;;     x86_64) natsArch='amd64'; sha256='8f3a687c2bce0c5fb24755ed8ba2538dce7ac55b8d2076749da2660599abe883' ;;     x86) natsArch='386'; sha256='ce11d8c004c4ff1708925deef46c26a02ca110bd514431a4c040d6f84f7482ec' ;;     s390x) natsArch='s390x'; sha256='c7cc0112aa7ca1f09d8613cab74a216458c82c80bb6a26163efaf40343682de4' ;;     ppc64le) natsArch='ppc64le'; sha256='3f37147c8f72b77ca803c03b5c4a5bb0adf92f2329404f04b0161bb7da0249eb' ;;     loong64) natsArch='loong64'; sha256='c251283b8a0660f18b10959086adef67dfd0daa4f7643e785467d29aea923c00' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:625d94594761154890e58ef138754b6d04c92441864f1368bdb81c41c7618b1a`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 7.5 MB (7466423 bytes)  
+	-	`sha256:151e51a996e9ad475496537c285fc8049f5b45951901f21b99e656e95c45de14`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 7.5 MB (7466417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8e5d71d54fc26d140f22731077ff485baa9b2eca30630485a92cc21218254245`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 559.0 B  
+	-	`sha256:207e4b9397ff6e3a26d2dfb101a161932d94965acd41bb439aae0c6e73592f49`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b5bfa03d2fc2f200e3b621208ef76238827d6a1f5fcfd489fd9a4f4f5c4b47b`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 410.0 B  
+	-	`sha256:b8f7ebd2231b884abb1455aad60b3e8b4f87ca1fc689f5701a3f651c6ae1f3cf`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 411.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:5daf8547cb97ee623bd5649cb2de19ced98e5c690ad72b280f92ea409fa01eb5
+$ docker pull nats@sha256:f1ba3417c373afff12071ab0762452c22aac3d066201b5006aabcbc9d166b6ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **14.3 KB (14289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c2deba24ad9a4d35418d2aad76cb0339aca063155d8b4dcb0e4ac53b8714a5b6`
+-	Image ID: `sha256:7181db10e582dd3894638717df9f68973577140e811c0adc0d27ea96cc6f7e23`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58b7f1cfec702a56453eba6e39acbe073f34490ee0eaadaf33b09f58f9c18891`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
+	-	`sha256:701dc5ffb713ec975820a594b94751e08447ff70cdd73024e3b4e30a728a4d20`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
 		Size: 14.3 KB (14289 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3890,7 +3890,7 @@ $ docker pull nats@sha256:1bbae10de01b61af3b4f0a22430d95c2e5ec572f95cbbfdcfeef5c
 ## `nats:2.14-linux`
 
 ```console
-$ docker pull nats@sha256:c24307ca30cf14ac801ac53c8dbc9bf350da5fd7a4f07444dc4ed6a6912dbfc6
+$ docker pull nats@sha256:e8189cd87edf1ba6729298689caa54b709c8f466f2efcab08adc426fb85e9c89
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4027,28 +4027,28 @@ $ docker pull nats@sha256:3909f568139bb588bbf62186a6413ad93ef9fbead0afb48562810a
 ### `nats:2.14-linux` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:86b6cf38dbaf4d6b6e335853350e427fdcfe72015a59d2d5b1cd1015fb7a5ab5
+$ docker pull nats@sha256:4e03eeaf9c142c622f52aba0ee2c321e0f7b5e7c2ca3beb3b684d23253694ace
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.1 MB (7051734 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:75fe77ded22144fdb105931cabe092d3e2dd5e38e7b2110abb1f15c1926a8144`
+-	Image ID: `sha256:55334042818d84598e7f971a0b1699bbed75b8fbe266800c9840d057d1584276`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -4057,28 +4057,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7051226 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0aac89be3a1ed9cde8d0dce7a16b3c394b3a783c64ac49d8be058695656e04b`  
-		Last Modified: Tue, 15 Dec 2026 20:44:53 GMT  
+	-	`sha256:bf63db2641144fc74421e4d905835f92abdc26d2ba543e979edada6bb444bdff`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:ce64f77e6aad392e6e7d50a3128161d00c0f6a4cba4eeb504378483c71624bfc
+$ docker pull nats@sha256:1c20f336290ccae0a604c28d2db7d6b8bdec9ece74f869e8ace81f9aba8013db
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.8 KB (8751 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f18f8b1c4bb152f3f9024772f900fc340be6b594deb5c4bc631bce30a5f49a8`
+-	Image ID: `sha256:e316f4aecd0e25dde7b8e404cb59d81409a5f30d852f18065ba88b6e0ce8cc60`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a418e159c8854c930f2d2947f8abb184bf61919a2ef3b0d129417b5d759ec3c`  
-		Last Modified: Tue, 15 Dec 2026 20:44:52 GMT  
+	-	`sha256:2531726fdbe1db4243e5524816b0dd11e8c987cb074abf6cea011b6f8b3fe5ae`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 8.8 KB (8751 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4143,28 +4143,28 @@ $ docker pull nats@sha256:a74720d2d5f39f6566feeb0ed86de3a528891f8ca00bd5d7475361
 ### `nats:2.14-linux` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:356caf97d8e3a6be048040a8b414c1a4660161200f2ad76022a05c9d559d9d71
+$ docker pull nats@sha256:613135a7d3ab524b30ed6aea66b363ce7f8ddc0eea33d7744dcd67ddeea6ebe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6687784 bytes)**  
+-	Total Size: **6.7 MB (6687783 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3415b82f8dcf892118052e7a6d673aab91e53165cd1caa844920e0c92c880aff`
+-	Image ID: `sha256:96ade8d353340d908e3604125fb759865959e0fa5a4064ae2de54c1da3b23b47`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -4173,56 +4173,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:25 GMT  
 		Size: 6.7 MB (6687275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de480d8d9fc43320a39d24d7a61b342396b87b98e0100fe314b6c5af058cda8f`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
-		Size: 509.0 B  
+	-	`sha256:bc402c94672f1dcca3a838321b0914f12062ea884262eda9fa511e9760667d34`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
+		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c0d17db62ef3952a900443acd32861499ddaa80e6f93fbdae159bf83ce8186e6
+$ docker pull nats@sha256:98c2b61a4f6431e24e5ac801b157f2588990725b86a5f9012a46b16af234b383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8722 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e3378daae915273faa3583be9d9a2f66dfdd5854fd532f6e5d6319937dcf79e4`
+-	Image ID: `sha256:01d63d6a813723447e97cf1d26c14b4306ea8066c94cf101a51d7d0a09ec6a5f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b792adab17d89d7500f69a6ff019d0f849df7beac5c27fbadd3165140a71405c`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
+	-	`sha256:36716e50f7a5edf02e8ce509b07adfb742eec034ccf9dc8e749d5f8da2373b9b`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
 		Size: 8.7 KB (8722 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.14-linux` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:d647acec25f7c4e13c4258ec3c396b19681d90ce976e67df10567ef34ecc6bdc
+$ docker pull nats@sha256:cd9d57b28c0d25f6fdbe99c4193c6fc48efa57580dc9bbb3b0ffd5e8296dffea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7105059 bytes)**  
+-	Total Size: **7.1 MB (7105060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d05c2695126eabe080c299a819ff438f64d42035aa9a24195b30d6c09447e8`
+-	Image ID: `sha256:f64613784a20f66b1f5f76738d44127242a1381a53f330072f48ecd79fd5b658`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -4231,28 +4231,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7104551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4338af27521361311803031ad095afaf96fa66ba019f176dbc3da2b660f9c8f3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:53 GMT  
-		Size: 508.0 B  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
+		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:4b269559365df0c84caaca7dfaeb76bc90976b504ee608e702606dd8667e1c45
+$ docker pull nats@sha256:f211e154951c4b1506e1a6dfe336947f78e17f23dd8a419c002613dbe5079f01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8668 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc2f9c9ca8098fb9d80c90dfe11c87a34fa35a7261a0e1440685a1bad2cc890f`
+-	Image ID: `sha256:bfd29e97fd383ff8e70ae20ead7b4a89845c0e8bfcfc51ff212c010977d400b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a93014d37994bb04f209e273cca98a1da575f0f9805a908a584b296cee51fd3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:52 GMT  
+	-	`sha256:385b89677988c541195d391fd484432a1e57f3de7261749974d59267cfdb0610`  
+		Last Modified: Wed, 16 Dec 2026 05:19:37 GMT  
 		Size: 8.7 KB (8668 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4401,7 +4401,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2.14-scratch`
 
 ```console
-$ docker pull nats@sha256:c24307ca30cf14ac801ac53c8dbc9bf350da5fd7a4f07444dc4ed6a6912dbfc6
+$ docker pull nats@sha256:e8189cd87edf1ba6729298689caa54b709c8f466f2efcab08adc426fb85e9c89
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4538,28 +4538,28 @@ $ docker pull nats@sha256:3909f568139bb588bbf62186a6413ad93ef9fbead0afb48562810a
 ### `nats:2.14-scratch` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:86b6cf38dbaf4d6b6e335853350e427fdcfe72015a59d2d5b1cd1015fb7a5ab5
+$ docker pull nats@sha256:4e03eeaf9c142c622f52aba0ee2c321e0f7b5e7c2ca3beb3b684d23253694ace
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.1 MB (7051734 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:75fe77ded22144fdb105931cabe092d3e2dd5e38e7b2110abb1f15c1926a8144`
+-	Image ID: `sha256:55334042818d84598e7f971a0b1699bbed75b8fbe266800c9840d057d1584276`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -4568,28 +4568,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7051226 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0aac89be3a1ed9cde8d0dce7a16b3c394b3a783c64ac49d8be058695656e04b`  
-		Last Modified: Tue, 15 Dec 2026 20:44:53 GMT  
+	-	`sha256:bf63db2641144fc74421e4d905835f92abdc26d2ba543e979edada6bb444bdff`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:ce64f77e6aad392e6e7d50a3128161d00c0f6a4cba4eeb504378483c71624bfc
+$ docker pull nats@sha256:1c20f336290ccae0a604c28d2db7d6b8bdec9ece74f869e8ace81f9aba8013db
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.8 KB (8751 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f18f8b1c4bb152f3f9024772f900fc340be6b594deb5c4bc631bce30a5f49a8`
+-	Image ID: `sha256:e316f4aecd0e25dde7b8e404cb59d81409a5f30d852f18065ba88b6e0ce8cc60`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a418e159c8854c930f2d2947f8abb184bf61919a2ef3b0d129417b5d759ec3c`  
-		Last Modified: Tue, 15 Dec 2026 20:44:52 GMT  
+	-	`sha256:2531726fdbe1db4243e5524816b0dd11e8c987cb074abf6cea011b6f8b3fe5ae`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 8.8 KB (8751 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4654,28 +4654,28 @@ $ docker pull nats@sha256:a74720d2d5f39f6566feeb0ed86de3a528891f8ca00bd5d7475361
 ### `nats:2.14-scratch` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:356caf97d8e3a6be048040a8b414c1a4660161200f2ad76022a05c9d559d9d71
+$ docker pull nats@sha256:613135a7d3ab524b30ed6aea66b363ce7f8ddc0eea33d7744dcd67ddeea6ebe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6687784 bytes)**  
+-	Total Size: **6.7 MB (6687783 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3415b82f8dcf892118052e7a6d673aab91e53165cd1caa844920e0c92c880aff`
+-	Image ID: `sha256:96ade8d353340d908e3604125fb759865959e0fa5a4064ae2de54c1da3b23b47`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -4684,56 +4684,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:25 GMT  
 		Size: 6.7 MB (6687275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de480d8d9fc43320a39d24d7a61b342396b87b98e0100fe314b6c5af058cda8f`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
-		Size: 509.0 B  
+	-	`sha256:bc402c94672f1dcca3a838321b0914f12062ea884262eda9fa511e9760667d34`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
+		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c0d17db62ef3952a900443acd32861499ddaa80e6f93fbdae159bf83ce8186e6
+$ docker pull nats@sha256:98c2b61a4f6431e24e5ac801b157f2588990725b86a5f9012a46b16af234b383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8722 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e3378daae915273faa3583be9d9a2f66dfdd5854fd532f6e5d6319937dcf79e4`
+-	Image ID: `sha256:01d63d6a813723447e97cf1d26c14b4306ea8066c94cf101a51d7d0a09ec6a5f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b792adab17d89d7500f69a6ff019d0f849df7beac5c27fbadd3165140a71405c`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
+	-	`sha256:36716e50f7a5edf02e8ce509b07adfb742eec034ccf9dc8e749d5f8da2373b9b`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
 		Size: 8.7 KB (8722 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.14-scratch` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:d647acec25f7c4e13c4258ec3c396b19681d90ce976e67df10567ef34ecc6bdc
+$ docker pull nats@sha256:cd9d57b28c0d25f6fdbe99c4193c6fc48efa57580dc9bbb3b0ffd5e8296dffea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7105059 bytes)**  
+-	Total Size: **7.1 MB (7105060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d05c2695126eabe080c299a819ff438f64d42035aa9a24195b30d6c09447e8`
+-	Image ID: `sha256:f64613784a20f66b1f5f76738d44127242a1381a53f330072f48ecd79fd5b658`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -4742,28 +4742,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7104551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4338af27521361311803031ad095afaf96fa66ba019f176dbc3da2b660f9c8f3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:53 GMT  
-		Size: 508.0 B  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
+		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:4b269559365df0c84caaca7dfaeb76bc90976b504ee608e702606dd8667e1c45
+$ docker pull nats@sha256:f211e154951c4b1506e1a6dfe336947f78e17f23dd8a419c002613dbe5079f01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8668 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc2f9c9ca8098fb9d80c90dfe11c87a34fa35a7261a0e1440685a1bad2cc890f`
+-	Image ID: `sha256:bfd29e97fd383ff8e70ae20ead7b4a89845c0e8bfcfc51ff212c010977d400b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a93014d37994bb04f209e273cca98a1da575f0f9805a908a584b296cee51fd3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:52 GMT  
+	-	`sha256:385b89677988c541195d391fd484432a1e57f3de7261749974d59267cfdb0610`  
+		Last Modified: Wed, 16 Dec 2026 05:19:37 GMT  
 		Size: 8.7 KB (8668 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4998,7 +4998,7 @@ CMD ["--config" "nats-server.conf"]
 ## `nats:2.14.11`
 
 ```console
-$ docker pull nats@sha256:b27de931e87fa67fd344f981e050332bc636dab6a4245b3db204e586d79dd272
+$ docker pull nats@sha256:58d48332a141c3659b2fae4aa1497ef6723cd7f106c6fe66635e9f79f142d85d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5136,28 +5136,28 @@ $ docker pull nats@sha256:3909f568139bb588bbf62186a6413ad93ef9fbead0afb48562810a
 ### `nats:2.14.11` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:86b6cf38dbaf4d6b6e335853350e427fdcfe72015a59d2d5b1cd1015fb7a5ab5
+$ docker pull nats@sha256:4e03eeaf9c142c622f52aba0ee2c321e0f7b5e7c2ca3beb3b684d23253694ace
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.1 MB (7051734 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:75fe77ded22144fdb105931cabe092d3e2dd5e38e7b2110abb1f15c1926a8144`
+-	Image ID: `sha256:55334042818d84598e7f971a0b1699bbed75b8fbe266800c9840d057d1584276`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -5166,28 +5166,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7051226 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0aac89be3a1ed9cde8d0dce7a16b3c394b3a783c64ac49d8be058695656e04b`  
-		Last Modified: Tue, 15 Dec 2026 20:44:53 GMT  
+	-	`sha256:bf63db2641144fc74421e4d905835f92abdc26d2ba543e979edada6bb444bdff`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:ce64f77e6aad392e6e7d50a3128161d00c0f6a4cba4eeb504378483c71624bfc
+$ docker pull nats@sha256:1c20f336290ccae0a604c28d2db7d6b8bdec9ece74f869e8ace81f9aba8013db
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.8 KB (8751 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f18f8b1c4bb152f3f9024772f900fc340be6b594deb5c4bc631bce30a5f49a8`
+-	Image ID: `sha256:e316f4aecd0e25dde7b8e404cb59d81409a5f30d852f18065ba88b6e0ce8cc60`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a418e159c8854c930f2d2947f8abb184bf61919a2ef3b0d129417b5d759ec3c`  
-		Last Modified: Tue, 15 Dec 2026 20:44:52 GMT  
+	-	`sha256:2531726fdbe1db4243e5524816b0dd11e8c987cb074abf6cea011b6f8b3fe5ae`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 8.8 KB (8751 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5252,28 +5252,28 @@ $ docker pull nats@sha256:a74720d2d5f39f6566feeb0ed86de3a528891f8ca00bd5d7475361
 ### `nats:2.14.11` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:356caf97d8e3a6be048040a8b414c1a4660161200f2ad76022a05c9d559d9d71
+$ docker pull nats@sha256:613135a7d3ab524b30ed6aea66b363ce7f8ddc0eea33d7744dcd67ddeea6ebe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6687784 bytes)**  
+-	Total Size: **6.7 MB (6687783 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3415b82f8dcf892118052e7a6d673aab91e53165cd1caa844920e0c92c880aff`
+-	Image ID: `sha256:96ade8d353340d908e3604125fb759865959e0fa5a4064ae2de54c1da3b23b47`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -5282,56 +5282,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:25 GMT  
 		Size: 6.7 MB (6687275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de480d8d9fc43320a39d24d7a61b342396b87b98e0100fe314b6c5af058cda8f`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
-		Size: 509.0 B  
+	-	`sha256:bc402c94672f1dcca3a838321b0914f12062ea884262eda9fa511e9760667d34`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
+		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c0d17db62ef3952a900443acd32861499ddaa80e6f93fbdae159bf83ce8186e6
+$ docker pull nats@sha256:98c2b61a4f6431e24e5ac801b157f2588990725b86a5f9012a46b16af234b383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8722 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e3378daae915273faa3583be9d9a2f66dfdd5854fd532f6e5d6319937dcf79e4`
+-	Image ID: `sha256:01d63d6a813723447e97cf1d26c14b4306ea8066c94cf101a51d7d0a09ec6a5f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b792adab17d89d7500f69a6ff019d0f849df7beac5c27fbadd3165140a71405c`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
+	-	`sha256:36716e50f7a5edf02e8ce509b07adfb742eec034ccf9dc8e749d5f8da2373b9b`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
 		Size: 8.7 KB (8722 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.14.11` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:d647acec25f7c4e13c4258ec3c396b19681d90ce976e67df10567ef34ecc6bdc
+$ docker pull nats@sha256:cd9d57b28c0d25f6fdbe99c4193c6fc48efa57580dc9bbb3b0ffd5e8296dffea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7105059 bytes)**  
+-	Total Size: **7.1 MB (7105060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d05c2695126eabe080c299a819ff438f64d42035aa9a24195b30d6c09447e8`
+-	Image ID: `sha256:f64613784a20f66b1f5f76738d44127242a1381a53f330072f48ecd79fd5b658`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -5340,28 +5340,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7104551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4338af27521361311803031ad095afaf96fa66ba019f176dbc3da2b660f9c8f3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:53 GMT  
-		Size: 508.0 B  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
+		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:4b269559365df0c84caaca7dfaeb76bc90976b504ee608e702606dd8667e1c45
+$ docker pull nats@sha256:f211e154951c4b1506e1a6dfe336947f78e17f23dd8a419c002613dbe5079f01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8668 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc2f9c9ca8098fb9d80c90dfe11c87a34fa35a7261a0e1440685a1bad2cc890f`
+-	Image ID: `sha256:bfd29e97fd383ff8e70ae20ead7b4a89845c0e8bfcfc51ff212c010977d400b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a93014d37994bb04f209e273cca98a1da575f0f9805a908a584b296cee51fd3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:52 GMT  
+	-	`sha256:385b89677988c541195d391fd484432a1e57f3de7261749974d59267cfdb0610`  
+		Last Modified: Wed, 16 Dec 2026 05:19:37 GMT  
 		Size: 8.7 KB (8668 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5429,7 +5429,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2.14.11-alpine`
 
 ```console
-$ docker pull nats@sha256:a715e29426041666c7111931b67d9949323e2fbd1f940f0b8372561fc4976830
+$ docker pull nats@sha256:072b45f71237871f0e79137aadfcf3bec7b43dec8419f8aa3318f54f9b78c055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5598,74 +5598,74 @@ $ docker pull nats@sha256:8b974aa123741c4c208a48927c69999bcb963c9e99b0a125884b3d
 ### `nats:2.14.11-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:3db025e1a30d19c3a3551e75c1110b0fc88f18c666cb853a14feb11015b8405c
+$ docker pull nats@sha256:9e8c9e409c864c9e2fa035db8b998b1a199c29c2646517371d113f288ccfd058
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.8 MB (10752909 bytes)**  
+-	Total Size: **10.8 MB (10753917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4eb397a78a05897ee247a2c791a3529ebdbc54bc25f280a9af6cba37a1b4fd0f`
+-	Image ID: `sha256:4330fbf4b7dec8b530b59e0dd91ef99f2fd5dfae8eb4c25d7e91d58ae625b25f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 ENV NATS_SERVER=2.14.11
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.14.11
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='c85b76fab00e8b11471bfed1ad4456ad049977154078ffa7fb6d2c3fb9fe9087' ;;     armhf) natsArch='arm6'; sha256='9a3f8ce69486d7bcfb5c686382e3c9264b6854dc66a365813ec0acbcda0f5e84' ;;     armv7) natsArch='arm7'; sha256='2f83a902e7710bdc31359c5d948c7644a7bbdf612e0bc726f180b20c35b0e611' ;;     x86_64) natsArch='amd64'; sha256='8f3a687c2bce0c5fb24755ed8ba2538dce7ac55b8d2076749da2660599abe883' ;;     x86) natsArch='386'; sha256='ce11d8c004c4ff1708925deef46c26a02ca110bd514431a4c040d6f84f7482ec' ;;     s390x) natsArch='s390x'; sha256='c7cc0112aa7ca1f09d8613cab74a216458c82c80bb6a26163efaf40343682de4' ;;     ppc64le) natsArch='ppc64le'; sha256='3f37147c8f72b77ca803c03b5c4a5bb0adf92f2329404f04b0161bb7da0249eb' ;;     loong64) natsArch='loong64'; sha256='c251283b8a0660f18b10959086adef67dfd0daa4f7643e785467d29aea923c00' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:625d94594761154890e58ef138754b6d04c92441864f1368bdb81c41c7618b1a`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 7.5 MB (7466423 bytes)  
+	-	`sha256:151e51a996e9ad475496537c285fc8049f5b45951901f21b99e656e95c45de14`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 7.5 MB (7466417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8e5d71d54fc26d140f22731077ff485baa9b2eca30630485a92cc21218254245`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 559.0 B  
+	-	`sha256:207e4b9397ff6e3a26d2dfb101a161932d94965acd41bb439aae0c6e73592f49`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b5bfa03d2fc2f200e3b621208ef76238827d6a1f5fcfd489fd9a4f4f5c4b47b`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 410.0 B  
+	-	`sha256:b8f7ebd2231b884abb1455aad60b3e8b4f87ca1fc689f5701a3f651c6ae1f3cf`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 411.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11-alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:5daf8547cb97ee623bd5649cb2de19ced98e5c690ad72b280f92ea409fa01eb5
+$ docker pull nats@sha256:f1ba3417c373afff12071ab0762452c22aac3d066201b5006aabcbc9d166b6ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **14.3 KB (14289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c2deba24ad9a4d35418d2aad76cb0339aca063155d8b4dcb0e4ac53b8714a5b6`
+-	Image ID: `sha256:7181db10e582dd3894638717df9f68973577140e811c0adc0d27ea96cc6f7e23`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58b7f1cfec702a56453eba6e39acbe073f34490ee0eaadaf33b09f58f9c18891`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
+	-	`sha256:701dc5ffb713ec975820a594b94751e08447ff70cdd73024e3b4e30a728a4d20`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
 		Size: 14.3 KB (14289 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5894,7 +5894,7 @@ $ docker pull nats@sha256:1bbae10de01b61af3b4f0a22430d95c2e5ec572f95cbbfdcfeef5c
 ## `nats:2.14.11-alpine3.25`
 
 ```console
-$ docker pull nats@sha256:a715e29426041666c7111931b67d9949323e2fbd1f940f0b8372561fc4976830
+$ docker pull nats@sha256:072b45f71237871f0e79137aadfcf3bec7b43dec8419f8aa3318f54f9b78c055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6063,74 +6063,74 @@ $ docker pull nats@sha256:8b974aa123741c4c208a48927c69999bcb963c9e99b0a125884b3d
 ### `nats:2.14.11-alpine3.25` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:3db025e1a30d19c3a3551e75c1110b0fc88f18c666cb853a14feb11015b8405c
+$ docker pull nats@sha256:9e8c9e409c864c9e2fa035db8b998b1a199c29c2646517371d113f288ccfd058
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.8 MB (10752909 bytes)**  
+-	Total Size: **10.8 MB (10753917 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4eb397a78a05897ee247a2c791a3529ebdbc54bc25f280a9af6cba37a1b4fd0f`
+-	Image ID: `sha256:4330fbf4b7dec8b530b59e0dd91ef99f2fd5dfae8eb4c25d7e91d58ae625b25f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 ENV NATS_SERVER=2.14.11
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.14.11
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='c85b76fab00e8b11471bfed1ad4456ad049977154078ffa7fb6d2c3fb9fe9087' ;;     armhf) natsArch='arm6'; sha256='9a3f8ce69486d7bcfb5c686382e3c9264b6854dc66a365813ec0acbcda0f5e84' ;;     armv7) natsArch='arm7'; sha256='2f83a902e7710bdc31359c5d948c7644a7bbdf612e0bc726f180b20c35b0e611' ;;     x86_64) natsArch='amd64'; sha256='8f3a687c2bce0c5fb24755ed8ba2538dce7ac55b8d2076749da2660599abe883' ;;     x86) natsArch='386'; sha256='ce11d8c004c4ff1708925deef46c26a02ca110bd514431a4c040d6f84f7482ec' ;;     s390x) natsArch='s390x'; sha256='c7cc0112aa7ca1f09d8613cab74a216458c82c80bb6a26163efaf40343682de4' ;;     ppc64le) natsArch='ppc64le'; sha256='3f37147c8f72b77ca803c03b5c4a5bb0adf92f2329404f04b0161bb7da0249eb' ;;     loong64) natsArch='loong64'; sha256='c251283b8a0660f18b10959086adef67dfd0daa4f7643e785467d29aea923c00' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:39 GMT
+# Wed, 16 Dec 2026 02:17:28 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:625d94594761154890e58ef138754b6d04c92441864f1368bdb81c41c7618b1a`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 7.5 MB (7466423 bytes)  
+	-	`sha256:151e51a996e9ad475496537c285fc8049f5b45951901f21b99e656e95c45de14`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 7.5 MB (7466417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8e5d71d54fc26d140f22731077ff485baa9b2eca30630485a92cc21218254245`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 559.0 B  
+	-	`sha256:207e4b9397ff6e3a26d2dfb101a161932d94965acd41bb439aae0c6e73592f49`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b5bfa03d2fc2f200e3b621208ef76238827d6a1f5fcfd489fd9a4f4f5c4b47b`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
-		Size: 410.0 B  
+	-	`sha256:b8f7ebd2231b884abb1455aad60b3e8b4f87ca1fc689f5701a3f651c6ae1f3cf`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
+		Size: 411.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:5daf8547cb97ee623bd5649cb2de19ced98e5c690ad72b280f92ea409fa01eb5
+$ docker pull nats@sha256:f1ba3417c373afff12071ab0762452c22aac3d066201b5006aabcbc9d166b6ce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **14.3 KB (14289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c2deba24ad9a4d35418d2aad76cb0339aca063155d8b4dcb0e4ac53b8714a5b6`
+-	Image ID: `sha256:7181db10e582dd3894638717df9f68973577140e811c0adc0d27ea96cc6f7e23`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58b7f1cfec702a56453eba6e39acbe073f34490ee0eaadaf33b09f58f9c18891`  
-		Last Modified: Tue, 15 Dec 2026 20:25:43 GMT  
+	-	`sha256:701dc5ffb713ec975820a594b94751e08447ff70cdd73024e3b4e30a728a4d20`  
+		Last Modified: Wed, 16 Dec 2026 02:17:33 GMT  
 		Size: 14.3 KB (14289 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6359,7 +6359,7 @@ $ docker pull nats@sha256:1bbae10de01b61af3b4f0a22430d95c2e5ec572f95cbbfdcfeef5c
 ## `nats:2.14.11-linux`
 
 ```console
-$ docker pull nats@sha256:c24307ca30cf14ac801ac53c8dbc9bf350da5fd7a4f07444dc4ed6a6912dbfc6
+$ docker pull nats@sha256:e8189cd87edf1ba6729298689caa54b709c8f466f2efcab08adc426fb85e9c89
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6496,28 +6496,28 @@ $ docker pull nats@sha256:3909f568139bb588bbf62186a6413ad93ef9fbead0afb48562810a
 ### `nats:2.14.11-linux` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:86b6cf38dbaf4d6b6e335853350e427fdcfe72015a59d2d5b1cd1015fb7a5ab5
+$ docker pull nats@sha256:4e03eeaf9c142c622f52aba0ee2c321e0f7b5e7c2ca3beb3b684d23253694ace
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.1 MB (7051734 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:75fe77ded22144fdb105931cabe092d3e2dd5e38e7b2110abb1f15c1926a8144`
+-	Image ID: `sha256:55334042818d84598e7f971a0b1699bbed75b8fbe266800c9840d057d1584276`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -6526,28 +6526,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7051226 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0aac89be3a1ed9cde8d0dce7a16b3c394b3a783c64ac49d8be058695656e04b`  
-		Last Modified: Tue, 15 Dec 2026 20:44:53 GMT  
+	-	`sha256:bf63db2641144fc74421e4d905835f92abdc26d2ba543e979edada6bb444bdff`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:ce64f77e6aad392e6e7d50a3128161d00c0f6a4cba4eeb504378483c71624bfc
+$ docker pull nats@sha256:1c20f336290ccae0a604c28d2db7d6b8bdec9ece74f869e8ace81f9aba8013db
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.8 KB (8751 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f18f8b1c4bb152f3f9024772f900fc340be6b594deb5c4bc631bce30a5f49a8`
+-	Image ID: `sha256:e316f4aecd0e25dde7b8e404cb59d81409a5f30d852f18065ba88b6e0ce8cc60`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a418e159c8854c930f2d2947f8abb184bf61919a2ef3b0d129417b5d759ec3c`  
-		Last Modified: Tue, 15 Dec 2026 20:44:52 GMT  
+	-	`sha256:2531726fdbe1db4243e5524816b0dd11e8c987cb074abf6cea011b6f8b3fe5ae`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 8.8 KB (8751 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6612,28 +6612,28 @@ $ docker pull nats@sha256:a74720d2d5f39f6566feeb0ed86de3a528891f8ca00bd5d7475361
 ### `nats:2.14.11-linux` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:356caf97d8e3a6be048040a8b414c1a4660161200f2ad76022a05c9d559d9d71
+$ docker pull nats@sha256:613135a7d3ab524b30ed6aea66b363ce7f8ddc0eea33d7744dcd67ddeea6ebe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6687784 bytes)**  
+-	Total Size: **6.7 MB (6687783 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3415b82f8dcf892118052e7a6d673aab91e53165cd1caa844920e0c92c880aff`
+-	Image ID: `sha256:96ade8d353340d908e3604125fb759865959e0fa5a4064ae2de54c1da3b23b47`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -6642,56 +6642,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:25 GMT  
 		Size: 6.7 MB (6687275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de480d8d9fc43320a39d24d7a61b342396b87b98e0100fe314b6c5af058cda8f`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
-		Size: 509.0 B  
+	-	`sha256:bc402c94672f1dcca3a838321b0914f12062ea884262eda9fa511e9760667d34`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
+		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c0d17db62ef3952a900443acd32861499ddaa80e6f93fbdae159bf83ce8186e6
+$ docker pull nats@sha256:98c2b61a4f6431e24e5ac801b157f2588990725b86a5f9012a46b16af234b383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8722 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e3378daae915273faa3583be9d9a2f66dfdd5854fd532f6e5d6319937dcf79e4`
+-	Image ID: `sha256:01d63d6a813723447e97cf1d26c14b4306ea8066c94cf101a51d7d0a09ec6a5f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b792adab17d89d7500f69a6ff019d0f849df7beac5c27fbadd3165140a71405c`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
+	-	`sha256:36716e50f7a5edf02e8ce509b07adfb742eec034ccf9dc8e749d5f8da2373b9b`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
 		Size: 8.7 KB (8722 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.14.11-linux` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:d647acec25f7c4e13c4258ec3c396b19681d90ce976e67df10567ef34ecc6bdc
+$ docker pull nats@sha256:cd9d57b28c0d25f6fdbe99c4193c6fc48efa57580dc9bbb3b0ffd5e8296dffea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7105059 bytes)**  
+-	Total Size: **7.1 MB (7105060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d05c2695126eabe080c299a819ff438f64d42035aa9a24195b30d6c09447e8`
+-	Image ID: `sha256:f64613784a20f66b1f5f76738d44127242a1381a53f330072f48ecd79fd5b658`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -6700,28 +6700,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7104551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4338af27521361311803031ad095afaf96fa66ba019f176dbc3da2b660f9c8f3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:53 GMT  
-		Size: 508.0 B  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
+		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:4b269559365df0c84caaca7dfaeb76bc90976b504ee608e702606dd8667e1c45
+$ docker pull nats@sha256:f211e154951c4b1506e1a6dfe336947f78e17f23dd8a419c002613dbe5079f01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8668 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc2f9c9ca8098fb9d80c90dfe11c87a34fa35a7261a0e1440685a1bad2cc890f`
+-	Image ID: `sha256:bfd29e97fd383ff8e70ae20ead7b4a89845c0e8bfcfc51ff212c010977d400b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a93014d37994bb04f209e273cca98a1da575f0f9805a908a584b296cee51fd3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:52 GMT  
+	-	`sha256:385b89677988c541195d391fd484432a1e57f3de7261749974d59267cfdb0610`  
+		Last Modified: Wed, 16 Dec 2026 05:19:37 GMT  
 		Size: 8.7 KB (8668 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6870,7 +6870,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2.14.11-scratch`
 
 ```console
-$ docker pull nats@sha256:c24307ca30cf14ac801ac53c8dbc9bf350da5fd7a4f07444dc4ed6a6912dbfc6
+$ docker pull nats@sha256:e8189cd87edf1ba6729298689caa54b709c8f466f2efcab08adc426fb85e9c89
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7007,28 +7007,28 @@ $ docker pull nats@sha256:3909f568139bb588bbf62186a6413ad93ef9fbead0afb48562810a
 ### `nats:2.14.11-scratch` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:86b6cf38dbaf4d6b6e335853350e427fdcfe72015a59d2d5b1cd1015fb7a5ab5
+$ docker pull nats@sha256:4e03eeaf9c142c622f52aba0ee2c321e0f7b5e7c2ca3beb3b684d23253694ace
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.1 MB (7051734 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:75fe77ded22144fdb105931cabe092d3e2dd5e38e7b2110abb1f15c1926a8144`
+-	Image ID: `sha256:55334042818d84598e7f971a0b1699bbed75b8fbe266800c9840d057d1584276`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:48 GMT
+# Wed, 16 Dec 2026 03:24:21 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -7037,28 +7037,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7051226 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0aac89be3a1ed9cde8d0dce7a16b3c394b3a783c64ac49d8be058695656e04b`  
-		Last Modified: Tue, 15 Dec 2026 20:44:53 GMT  
+	-	`sha256:bf63db2641144fc74421e4d905835f92abdc26d2ba543e979edada6bb444bdff`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:ce64f77e6aad392e6e7d50a3128161d00c0f6a4cba4eeb504378483c71624bfc
+$ docker pull nats@sha256:1c20f336290ccae0a604c28d2db7d6b8bdec9ece74f869e8ace81f9aba8013db
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.8 KB (8751 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6f18f8b1c4bb152f3f9024772f900fc340be6b594deb5c4bc631bce30a5f49a8`
+-	Image ID: `sha256:e316f4aecd0e25dde7b8e404cb59d81409a5f30d852f18065ba88b6e0ce8cc60`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a418e159c8854c930f2d2947f8abb184bf61919a2ef3b0d129417b5d759ec3c`  
-		Last Modified: Tue, 15 Dec 2026 20:44:52 GMT  
+	-	`sha256:2531726fdbe1db4243e5524816b0dd11e8c987cb074abf6cea011b6f8b3fe5ae`  
+		Last Modified: Wed, 16 Dec 2026 03:24:25 GMT  
 		Size: 8.8 KB (8751 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7123,28 +7123,28 @@ $ docker pull nats@sha256:a74720d2d5f39f6566feeb0ed86de3a528891f8ca00bd5d7475361
 ### `nats:2.14.11-scratch` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:356caf97d8e3a6be048040a8b414c1a4660161200f2ad76022a05c9d559d9d71
+$ docker pull nats@sha256:613135a7d3ab524b30ed6aea66b363ce7f8ddc0eea33d7744dcd67ddeea6ebe4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6687784 bytes)**  
+-	Total Size: **6.7 MB (6687783 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3415b82f8dcf892118052e7a6d673aab91e53165cd1caa844920e0c92c880aff`
+-	Image ID: `sha256:96ade8d353340d908e3604125fb759865959e0fa5a4064ae2de54c1da3b23b47`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:05 GMT
+# Wed, 16 Dec 2026 07:00:58 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:06 GMT
+# Wed, 16 Dec 2026 07:00:59 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -7153,56 +7153,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:25 GMT  
 		Size: 6.7 MB (6687275 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de480d8d9fc43320a39d24d7a61b342396b87b98e0100fe314b6c5af058cda8f`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
-		Size: 509.0 B  
+	-	`sha256:bc402c94672f1dcca3a838321b0914f12062ea884262eda9fa511e9760667d34`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
+		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c0d17db62ef3952a900443acd32861499ddaa80e6f93fbdae159bf83ce8186e6
+$ docker pull nats@sha256:98c2b61a4f6431e24e5ac801b157f2588990725b86a5f9012a46b16af234b383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8722 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e3378daae915273faa3583be9d9a2f66dfdd5854fd532f6e5d6319937dcf79e4`
+-	Image ID: `sha256:01d63d6a813723447e97cf1d26c14b4306ea8066c94cf101a51d7d0a09ec6a5f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b792adab17d89d7500f69a6ff019d0f849df7beac5c27fbadd3165140a71405c`  
-		Last Modified: Tue, 15 Dec 2026 20:43:13 GMT  
+	-	`sha256:36716e50f7a5edf02e8ce509b07adfb742eec034ccf9dc8e749d5f8da2373b9b`  
+		Last Modified: Wed, 16 Dec 2026 07:01:06 GMT  
 		Size: 8.7 KB (8722 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.14.11-scratch` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:d647acec25f7c4e13c4258ec3c396b19681d90ce976e67df10567ef34ecc6bdc
+$ docker pull nats@sha256:cd9d57b28c0d25f6fdbe99c4193c6fc48efa57580dc9bbb3b0ffd5e8296dffea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **7.1 MB (7105059 bytes)**  
+-	Total Size: **7.1 MB (7105060 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d0d05c2695126eabe080c299a819ff438f64d42035aa9a24195b30d6c09447e8`
+-	Image ID: `sha256:f64613784a20f66b1f5f76738d44127242a1381a53f330072f48ecd79fd5b658`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:26 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:29 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -7211,28 +7211,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:27 GMT  
 		Size: 7.1 MB (7104551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4338af27521361311803031ad095afaf96fa66ba019f176dbc3da2b660f9c8f3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:53 GMT  
-		Size: 508.0 B  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
+		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.14.11-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:4b269559365df0c84caaca7dfaeb76bc90976b504ee608e702606dd8667e1c45
+$ docker pull nats@sha256:f211e154951c4b1506e1a6dfe336947f78e17f23dd8a419c002613dbe5079f01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **8.7 KB (8668 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cc2f9c9ca8098fb9d80c90dfe11c87a34fa35a7261a0e1440685a1bad2cc890f`
+-	Image ID: `sha256:bfd29e97fd383ff8e70ae20ead7b4a89845c0e8bfcfc51ff212c010977d400b6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1a93014d37994bb04f209e273cca98a1da575f0f9805a908a584b296cee51fd3`  
-		Last Modified: Tue, 15 Dec 2026 22:57:52 GMT  
+	-	`sha256:385b89677988c541195d391fd484432a1e57f3de7261749974d59267cfdb0610`  
+		Last Modified: Wed, 16 Dec 2026 05:19:37 GMT  
 		Size: 8.7 KB (8668 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7467,7 +7467,7 @@ CMD ["--config" "nats-server.conf"]
 ## `nats:2.15`
 
 ```console
-$ docker pull nats@sha256:b0b920f86439536bfa92b67c2b89fa126ab4db2650a24ebd9e5316a04f601ac8
+$ docker pull nats@sha256:a12897667ebef56d372cf2d3cc18bdea3491c1af362e641e28668f71e83fe23d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7605,28 +7605,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2.15` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -7635,29 +7635,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15` - linux; arm64 variant v8
@@ -7721,28 +7721,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2.15` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -7751,56 +7751,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -7809,28 +7809,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7898,7 +7898,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2.15-alpine`
 
 ```console
-$ docker pull nats@sha256:9d87459b262d93aded7f4cd00b68e4c7d8e3c86a232d8bde61597affabe62a13
+$ docker pull nats@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8067,75 +8067,75 @@ $ docker pull nats@sha256:24db4fc68526b0141f8e87f38ab16900d322482d64386cbe44e752
 ### `nats:2.15-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
+$ docker pull nats@sha256:eb1f1ee50f3c7d5bed6270fdc950b80bd47a18bf9917c7df51b7552daaebba5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.0 MB (11020587 bytes)**  
+-	Total Size: **11.0 MB (11021591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
+-	Image ID: `sha256:8a8d70d1921159828ab75e03b369788a3f9f9385a90c42af2f8afab3b7ef8c73`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENV NATS_SERVER=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
-		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
-		Size: 7.7 MB (7734102 bytes)  
+	-	`sha256:38d034e4cfebec645e319e18efd18ded93703cc632370efea88c8df03283de66`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 7.7 MB (7734094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 560.0 B  
+	-	`sha256:b68cb87ace3dcd63179297fabce9e212c456f4af0f5c5247b015f82c5c6ae143`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+	-	`sha256:62db2c061f6e53208ea6cc3f4f956b03cee35f3fad2a830125f488ee74f5a566`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15-alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
+$ docker pull nats@sha256:5585479ee779cb4c9acb3875a4e646a7f206b33e7ccf3cc96f6cfe79e9f67bbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15515 bytes)**  
+-	Total Size: **15.5 KB (15516 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
+-	Image ID: `sha256:85e1a82310ae7e9d68c9dbdc6a054742c7732d20c8cff55e1a63d7cbb96a0740`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 15.5 KB (15515 bytes)  
+	-	`sha256:686151d58aaacd4651a964bc78f833ea6e258e36abee10829db752896d2e8a23`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 15.5 KB (15516 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15-alpine` - linux; arm64 variant v8
@@ -8363,7 +8363,7 @@ $ docker pull nats@sha256:5f87a883f5bb4f89efcc871aa883bff5e8916767ee4cc9647a56ca
 ## `nats:2.15-alpine3.25`
 
 ```console
-$ docker pull nats@sha256:9d87459b262d93aded7f4cd00b68e4c7d8e3c86a232d8bde61597affabe62a13
+$ docker pull nats@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8532,75 +8532,75 @@ $ docker pull nats@sha256:24db4fc68526b0141f8e87f38ab16900d322482d64386cbe44e752
 ### `nats:2.15-alpine3.25` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
+$ docker pull nats@sha256:eb1f1ee50f3c7d5bed6270fdc950b80bd47a18bf9917c7df51b7552daaebba5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.0 MB (11020587 bytes)**  
+-	Total Size: **11.0 MB (11021591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
+-	Image ID: `sha256:8a8d70d1921159828ab75e03b369788a3f9f9385a90c42af2f8afab3b7ef8c73`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENV NATS_SERVER=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
-		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
-		Size: 7.7 MB (7734102 bytes)  
+	-	`sha256:38d034e4cfebec645e319e18efd18ded93703cc632370efea88c8df03283de66`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 7.7 MB (7734094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 560.0 B  
+	-	`sha256:b68cb87ace3dcd63179297fabce9e212c456f4af0f5c5247b015f82c5c6ae143`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+	-	`sha256:62db2c061f6e53208ea6cc3f4f956b03cee35f3fad2a830125f488ee74f5a566`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
+$ docker pull nats@sha256:5585479ee779cb4c9acb3875a4e646a7f206b33e7ccf3cc96f6cfe79e9f67bbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15515 bytes)**  
+-	Total Size: **15.5 KB (15516 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
+-	Image ID: `sha256:85e1a82310ae7e9d68c9dbdc6a054742c7732d20c8cff55e1a63d7cbb96a0740`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 15.5 KB (15515 bytes)  
+	-	`sha256:686151d58aaacd4651a964bc78f833ea6e258e36abee10829db752896d2e8a23`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 15.5 KB (15516 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15-alpine3.25` - linux; arm64 variant v8
@@ -8828,7 +8828,7 @@ $ docker pull nats@sha256:5f87a883f5bb4f89efcc871aa883bff5e8916767ee4cc9647a56ca
 ## `nats:2.15-linux`
 
 ```console
-$ docker pull nats@sha256:c715602927fdaa7a39512818f10463b4f1665f3c569a70390f3eb97fd3381b95
+$ docker pull nats@sha256:0991889c3f87631b510ecdf0cd0a93cc119bd4107c07f992419a1bd9349c6f7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8965,28 +8965,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2.15-linux` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -8995,29 +8995,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15-linux` - linux; arm64 variant v8
@@ -9081,28 +9081,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2.15-linux` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -9111,56 +9111,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15-linux` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -9169,28 +9169,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9339,7 +9339,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2.15-scratch`
 
 ```console
-$ docker pull nats@sha256:c715602927fdaa7a39512818f10463b4f1665f3c569a70390f3eb97fd3381b95
+$ docker pull nats@sha256:0991889c3f87631b510ecdf0cd0a93cc119bd4107c07f992419a1bd9349c6f7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9476,28 +9476,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2.15-scratch` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -9506,29 +9506,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15-scratch` - linux; arm64 variant v8
@@ -9592,28 +9592,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2.15-scratch` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -9622,56 +9622,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15-scratch` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -9680,28 +9680,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9936,7 +9936,7 @@ CMD ["--config" "nats-server.conf"]
 ## `nats:2.15.4`
 
 ```console
-$ docker pull nats@sha256:b0b920f86439536bfa92b67c2b89fa126ab4db2650a24ebd9e5316a04f601ac8
+$ docker pull nats@sha256:a12897667ebef56d372cf2d3cc18bdea3491c1af362e641e28668f71e83fe23d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10074,28 +10074,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2.15.4` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -10104,29 +10104,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15.4` - linux; arm64 variant v8
@@ -10190,28 +10190,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2.15.4` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -10220,56 +10220,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15.4` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -10278,28 +10278,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10367,7 +10367,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2.15.4-alpine`
 
 ```console
-$ docker pull nats@sha256:9d87459b262d93aded7f4cd00b68e4c7d8e3c86a232d8bde61597affabe62a13
+$ docker pull nats@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10536,75 +10536,75 @@ $ docker pull nats@sha256:24db4fc68526b0141f8e87f38ab16900d322482d64386cbe44e752
 ### `nats:2.15.4-alpine` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
+$ docker pull nats@sha256:eb1f1ee50f3c7d5bed6270fdc950b80bd47a18bf9917c7df51b7552daaebba5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.0 MB (11020587 bytes)**  
+-	Total Size: **11.0 MB (11021591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
+-	Image ID: `sha256:8a8d70d1921159828ab75e03b369788a3f9f9385a90c42af2f8afab3b7ef8c73`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENV NATS_SERVER=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
-		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
-		Size: 7.7 MB (7734102 bytes)  
+	-	`sha256:38d034e4cfebec645e319e18efd18ded93703cc632370efea88c8df03283de66`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 7.7 MB (7734094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 560.0 B  
+	-	`sha256:b68cb87ace3dcd63179297fabce9e212c456f4af0f5c5247b015f82c5c6ae143`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+	-	`sha256:62db2c061f6e53208ea6cc3f4f956b03cee35f3fad2a830125f488ee74f5a566`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4-alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
+$ docker pull nats@sha256:5585479ee779cb4c9acb3875a4e646a7f206b33e7ccf3cc96f6cfe79e9f67bbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15515 bytes)**  
+-	Total Size: **15.5 KB (15516 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
+-	Image ID: `sha256:85e1a82310ae7e9d68c9dbdc6a054742c7732d20c8cff55e1a63d7cbb96a0740`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 15.5 KB (15515 bytes)  
+	-	`sha256:686151d58aaacd4651a964bc78f833ea6e258e36abee10829db752896d2e8a23`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 15.5 KB (15516 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15.4-alpine` - linux; arm64 variant v8
@@ -10832,7 +10832,7 @@ $ docker pull nats@sha256:5f87a883f5bb4f89efcc871aa883bff5e8916767ee4cc9647a56ca
 ## `nats:2.15.4-alpine3.25`
 
 ```console
-$ docker pull nats@sha256:9d87459b262d93aded7f4cd00b68e4c7d8e3c86a232d8bde61597affabe62a13
+$ docker pull nats@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11001,75 +11001,75 @@ $ docker pull nats@sha256:24db4fc68526b0141f8e87f38ab16900d322482d64386cbe44e752
 ### `nats:2.15.4-alpine3.25` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
+$ docker pull nats@sha256:eb1f1ee50f3c7d5bed6270fdc950b80bd47a18bf9917c7df51b7552daaebba5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.0 MB (11020587 bytes)**  
+-	Total Size: **11.0 MB (11021591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
+-	Image ID: `sha256:8a8d70d1921159828ab75e03b369788a3f9f9385a90c42af2f8afab3b7ef8c73`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENV NATS_SERVER=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
-		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
-		Size: 7.7 MB (7734102 bytes)  
+	-	`sha256:38d034e4cfebec645e319e18efd18ded93703cc632370efea88c8df03283de66`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 7.7 MB (7734094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 560.0 B  
+	-	`sha256:b68cb87ace3dcd63179297fabce9e212c456f4af0f5c5247b015f82c5c6ae143`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+	-	`sha256:62db2c061f6e53208ea6cc3f4f956b03cee35f3fad2a830125f488ee74f5a566`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4-alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
+$ docker pull nats@sha256:5585479ee779cb4c9acb3875a4e646a7f206b33e7ccf3cc96f6cfe79e9f67bbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15515 bytes)**  
+-	Total Size: **15.5 KB (15516 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
+-	Image ID: `sha256:85e1a82310ae7e9d68c9dbdc6a054742c7732d20c8cff55e1a63d7cbb96a0740`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 15.5 KB (15515 bytes)  
+	-	`sha256:686151d58aaacd4651a964bc78f833ea6e258e36abee10829db752896d2e8a23`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 15.5 KB (15516 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15.4-alpine3.25` - linux; arm64 variant v8
@@ -11297,7 +11297,7 @@ $ docker pull nats@sha256:5f87a883f5bb4f89efcc871aa883bff5e8916767ee4cc9647a56ca
 ## `nats:2.15.4-linux`
 
 ```console
-$ docker pull nats@sha256:c715602927fdaa7a39512818f10463b4f1665f3c569a70390f3eb97fd3381b95
+$ docker pull nats@sha256:0991889c3f87631b510ecdf0cd0a93cc119bd4107c07f992419a1bd9349c6f7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11434,28 +11434,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2.15.4-linux` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -11464,29 +11464,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15.4-linux` - linux; arm64 variant v8
@@ -11550,28 +11550,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2.15.4-linux` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -11580,56 +11580,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15.4-linux` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -11638,28 +11638,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4-linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11808,7 +11808,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:2.15.4-scratch`
 
 ```console
-$ docker pull nats@sha256:c715602927fdaa7a39512818f10463b4f1665f3c569a70390f3eb97fd3381b95
+$ docker pull nats@sha256:0991889c3f87631b510ecdf0cd0a93cc119bd4107c07f992419a1bd9349c6f7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11945,28 +11945,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:2.15.4-scratch` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -11975,29 +11975,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15.4-scratch` - linux; arm64 variant v8
@@ -12061,28 +12061,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:2.15.4-scratch` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -12091,56 +12091,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:2.15.4-scratch` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -12149,28 +12149,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:2.15.4-scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -12405,7 +12405,7 @@ CMD ["--config" "nats-server.conf"]
 ## `nats:alpine`
 
 ```console
-$ docker pull nats@sha256:9d87459b262d93aded7f4cd00b68e4c7d8e3c86a232d8bde61597affabe62a13
+$ docker pull nats@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12574,75 +12574,75 @@ $ docker pull nats@sha256:24db4fc68526b0141f8e87f38ab16900d322482d64386cbe44e752
 ### `nats:alpine` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
+$ docker pull nats@sha256:eb1f1ee50f3c7d5bed6270fdc950b80bd47a18bf9917c7df51b7552daaebba5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.0 MB (11020587 bytes)**  
+-	Total Size: **11.0 MB (11021591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
+-	Image ID: `sha256:8a8d70d1921159828ab75e03b369788a3f9f9385a90c42af2f8afab3b7ef8c73`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENV NATS_SERVER=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
-		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
-		Size: 7.7 MB (7734102 bytes)  
+	-	`sha256:38d034e4cfebec645e319e18efd18ded93703cc632370efea88c8df03283de66`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 7.7 MB (7734094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 560.0 B  
+	-	`sha256:b68cb87ace3dcd63179297fabce9e212c456f4af0f5c5247b015f82c5c6ae143`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+	-	`sha256:62db2c061f6e53208ea6cc3f4f956b03cee35f3fad2a830125f488ee74f5a566`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:alpine` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
+$ docker pull nats@sha256:5585479ee779cb4c9acb3875a4e646a7f206b33e7ccf3cc96f6cfe79e9f67bbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15515 bytes)**  
+-	Total Size: **15.5 KB (15516 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
+-	Image ID: `sha256:85e1a82310ae7e9d68c9dbdc6a054742c7732d20c8cff55e1a63d7cbb96a0740`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 15.5 KB (15515 bytes)  
+	-	`sha256:686151d58aaacd4651a964bc78f833ea6e258e36abee10829db752896d2e8a23`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 15.5 KB (15516 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:alpine` - linux; arm64 variant v8
@@ -12870,7 +12870,7 @@ $ docker pull nats@sha256:5f87a883f5bb4f89efcc871aa883bff5e8916767ee4cc9647a56ca
 ## `nats:alpine3.25`
 
 ```console
-$ docker pull nats@sha256:9d87459b262d93aded7f4cd00b68e4c7d8e3c86a232d8bde61597affabe62a13
+$ docker pull nats@sha256:fa092d225d8f01cf6a2e8dd0cb51f2dc9457a4cabc47996c18eb1c0bd79aa523
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13039,75 +13039,75 @@ $ docker pull nats@sha256:24db4fc68526b0141f8e87f38ab16900d322482d64386cbe44e752
 ### `nats:alpine3.25` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:ae4d4291849ece291f3d8a3a84dd84acb88b3e849b4c6290cb10bb2096ba7014
+$ docker pull nats@sha256:eb1f1ee50f3c7d5bed6270fdc950b80bd47a18bf9917c7df51b7552daaebba5a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **11.0 MB (11020587 bytes)**  
+-	Total Size: **11.0 MB (11021591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2db7f0ed4779674b6ef399e6f2017010f68986a50d8e28186eb4e983f219e29c`
+-	Image ID: `sha256:8a8d70d1921159828ab75e03b369788a3f9f9385a90c42af2f8afab3b7ef8c73`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["nats-server","--config","\/etc\/nats\/nats-server.conf"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 01:22:24 GMT
-ADD alpine-minirootfs-3.25.0-armv7.tar.gz / # buildkit
-# Fri, 04 Dec 2026 01:22:24 GMT
+# Wed, 16 Dec 2026 01:25:59 GMT
+ADD alpine-minirootfs-3.25.1-armv7.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:25:59 GMT
 CMD ["/bin/sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENV NATS_SERVER=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 LABEL org.opencontainers.image.title=NATS Server org.opencontainers.image.description=NATS is an open-source, high-performance, cloud native messaging system. org.opencontainers.image.url=https://nats.io org.opencontainers.image.documentation=https://docs.nats.io org.opencontainers.image.source=https://github.com/nats-io/nats-docker org.opencontainers.image.vendor=NATS.io org.opencontainers.image.licenses=Apache-2.0 org.opencontainers.image.version=2.15.4
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 RUN set -eux;     apkArch="$(apk --print-arch)";     case "$apkArch" in     aarch64) natsArch='arm64'; sha256='8ce448e40add804c5ed7be3fffe6d0e821d62afe4206c3241dad5c1266434d93' ;;     armhf) natsArch='arm6'; sha256='c3b8d24c07c9d359dc7abd457a373d5293f6e538fb3c09f52010304f98e995d0' ;;     armv7) natsArch='arm7'; sha256='7994e06dd65e9afc2b98fcd716585873c06eff5e019c0934edd9e393ec455110' ;;     x86_64) natsArch='amd64'; sha256='f18e89a0646174fef4eae3ba9f6e8bec96f277657f089f1c2e6b51d3f37b9d85' ;;     x86) natsArch='386'; sha256='c087aef973aa7a694801dc6e40eac52e287e2d9ed91c03fe8e3a698ec85fc0c8' ;;     s390x) natsArch='s390x'; sha256='a167dfa2edf79278f30a05e9d37c4fbb9f3b42ca0489b577a74689cef6ef2f2e' ;;     ppc64le) natsArch='ppc64le'; sha256='23bedda072781833e9ae83d0a2c1d3b1a906ec856c746b036bcc4f49957aabc5' ;;     loong64) natsArch='loong64'; sha256='562e6738d8271a3f389042206c9d7c8a1b7f013a375300c06d59ab8acb188341' ;;     *) echo >&2 "error: $apkArch is not supported!"; exit 1 ;;     esac;         wget -O nats-server.tar.gz "https://github.com/nats-io/nats-server/releases/download/v${NATS_SERVER}/nats-server-v${NATS_SERVER}-linux-${natsArch}.tar.gz";     echo "${sha256} *nats-server.tar.gz" | sha256sum -c -;         apk add --no-cache ca-certificates tzdata;         tar -xf nats-server.tar.gz;     rm nats-server.tar.gz;     mv "nats-server-v${NATS_SERVER}-linux-${natsArch}/nats-server" /usr/local/bin;     rm -rf "nats-server-v${NATS_SERVER}-linux-${natsArch}"; # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY nats-server.conf /etc/nats/nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Tue, 15 Dec 2026 20:25:27 GMT
+# Wed, 16 Dec 2026 02:17:27 GMT
 CMD ["nats-server" "--config" "/etc/nats/nats-server.conf"]
 ```
 
 -	Layers:
-	-	`sha256:b03a6a637b37a567a0d97c6b3fed751c70b3c6dc182c96db1d99698bafa93463`  
-		Last Modified: Fri, 04 Dec 2026 01:22:30 GMT  
-		Size: 3.3 MB (3285517 bytes)  
+	-	`sha256:1e82f38c7010c64cedf5e9035ebf9cb0d2a8636a840a1a5b8eb1d4ccbab3bbb4`  
+		Last Modified: Wed, 16 Dec 2026 01:26:04 GMT  
+		Size: 3.3 MB (3286528 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6bac65bc4241d3923db3f66875ab11443bd160bb6bd5933daebe0aa0f1eaad9f`  
-		Last Modified: Tue, 15 Dec 2026 20:25:32 GMT  
-		Size: 7.7 MB (7734102 bytes)  
+	-	`sha256:38d034e4cfebec645e319e18efd18ded93703cc632370efea88c8df03283de66`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 7.7 MB (7734094 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:595d7669fd109235e6e405f681dcd67b353385ea40a256fb2fb9e2071786bbd8`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 560.0 B  
+	-	`sha256:b68cb87ace3dcd63179297fabce9e212c456f4af0f5c5247b015f82c5c6ae143`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
+		Size: 561.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61c6d32baea6d61f61cc7e87cedbc78e8fda25a79557c6d3cc61c2d1a1d70174`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
+	-	`sha256:62db2c061f6e53208ea6cc3f4f956b03cee35f3fad2a830125f488ee74f5a566`  
+		Last Modified: Wed, 16 Dec 2026 02:17:31 GMT  
 		Size: 408.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:51e6386f30cb4f9cce1cad8ebf3aa7d8cdb4d9765eec49402f63927df43eba84
+$ docker pull nats@sha256:5585479ee779cb4c9acb3875a4e646a7f206b33e7ccf3cc96f6cfe79e9f67bbe
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **15.5 KB (15515 bytes)**  
+-	Total Size: **15.5 KB (15516 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88feedf762f5ef4c7fb76f7cfddf0b2ebe4c9cebab9dea6a3870a870d257a549`
+-	Image ID: `sha256:85e1a82310ae7e9d68c9dbdc6a054742c7732d20c8cff55e1a63d7cbb96a0740`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ae1892bb9ef321ff39c9ac469efb6a62856c2bade121e599e1976651d2920c4`  
-		Last Modified: Tue, 15 Dec 2026 20:25:31 GMT  
-		Size: 15.5 KB (15515 bytes)  
+	-	`sha256:686151d58aaacd4651a964bc78f833ea6e258e36abee10829db752896d2e8a23`  
+		Last Modified: Wed, 16 Dec 2026 02:17:32 GMT  
+		Size: 15.5 KB (15516 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:alpine3.25` - linux; arm64 variant v8
@@ -13335,7 +13335,7 @@ $ docker pull nats@sha256:5f87a883f5bb4f89efcc871aa883bff5e8916767ee4cc9647a56ca
 ## `nats:latest`
 
 ```console
-$ docker pull nats@sha256:b0b920f86439536bfa92b67c2b89fa126ab4db2650a24ebd9e5316a04f601ac8
+$ docker pull nats@sha256:a12897667ebef56d372cf2d3cc18bdea3491c1af362e641e28668f71e83fe23d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13473,28 +13473,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:latest` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -13503,29 +13503,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:latest` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:latest` - linux; arm64 variant v8
@@ -13589,28 +13589,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:latest` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -13619,56 +13619,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:latest` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:latest` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -13677,28 +13677,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:latest` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -13766,7 +13766,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:linux`
 
 ```console
-$ docker pull nats@sha256:c715602927fdaa7a39512818f10463b4f1665f3c569a70390f3eb97fd3381b95
+$ docker pull nats@sha256:0991889c3f87631b510ecdf0cd0a93cc119bd4107c07f992419a1bd9349c6f7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13903,28 +13903,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:linux` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -13933,29 +13933,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:linux` - linux; arm64 variant v8
@@ -14019,28 +14019,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:linux` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -14049,56 +14049,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:linux` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -14107,28 +14107,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:linux` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -14277,7 +14277,7 @@ RUN cmd /S /C #(nop)  CMD ["--config" "nats-server.conf"]
 ## `nats:scratch`
 
 ```console
-$ docker pull nats@sha256:c715602927fdaa7a39512818f10463b4f1665f3c569a70390f3eb97fd3381b95
+$ docker pull nats@sha256:0991889c3f87631b510ecdf0cd0a93cc119bd4107c07f992419a1bd9349c6f7f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14414,28 +14414,28 @@ $ docker pull nats@sha256:522aadacbb68889b4b12b3e8b5299bbb4f6f854c56427ef5cea7e9
 ### `nats:scratch` - linux; arm variant v7
 
 ```console
-$ docker pull nats@sha256:17fd43ef639b9183162d0d1b4d88d1eb04f137962052fa302f3c1749b0e2f3dc
+$ docker pull nats@sha256:d76176535bf30402e84d4cb1009f92dc0073073f3e0346f8286d5f821cedc964
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.3 MB (7319579 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:233b355fffd5b8d0793dd6c9a25967e52af102c68fffa0d419679b9ff1d570e0`
+-	Image ID: `sha256:49ebed8636ff8502884e788ce31dad51a2f6529ffdacfb9b17a75cbf01c006e4`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:44:09 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:44:10 GMT
+# Wed, 16 Dec 2026 03:24:10 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -14444,29 +14444,29 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:31 GMT  
 		Size: 7.3 MB (7319070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:800d4ca08e7135637d9e309f20f3f80d18e71a8b1ba5dda496bb6161a60ad5fa`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
+	-	`sha256:65a325ac65d4dd21d110c8389acfb7cb915f3a47c90358fd66590459f9850cc5`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:99652ee9460a9a8130273cd41fa27cbf5cd432693e813d1605559e5ad8d55699
+$ docker pull nats@sha256:7d4c785e4c28542349cc3d41dd4c7c702680a71e5688bd57b280ccdf524a1290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.6 KB (10554 bytes)**  
+-	Total Size: **10.6 KB (10553 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f3d98e049785411514b2d2200bd73b333901b9e5d4babd0ab04f501191403494`
+-	Image ID: `sha256:d8e1196538289a12f8f691cf4d85de60087d97d3cc21dba27225180628339be8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ca12788a726163c39130ea4f9abcf2b7dc2682dda532a69ebb49c07a7ab41345`  
-		Last Modified: Tue, 15 Dec 2026 20:44:14 GMT  
-		Size: 10.6 KB (10554 bytes)  
+	-	`sha256:2670184c910f4bb6abc7584fba6540997a8c84cdbb305a1cd28e4c0c5460c681`  
+		Last Modified: Wed, 16 Dec 2026 03:24:14 GMT  
+		Size: 10.6 KB (10553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:scratch` - linux; arm64 variant v8
@@ -14530,28 +14530,28 @@ $ docker pull nats@sha256:67ddd84bb6b14642c1a1f2a6220693f299e22df120ea1ed20383aa
 ### `nats:scratch` - linux; ppc64le
 
 ```console
-$ docker pull nats@sha256:9bc21a326060a090552fadd79c5a15f3cf115b50694e68d268c5f836f627287c
+$ docker pull nats@sha256:6ef0f38af5aae163e90c6dc346270a9e3f62e4c9c7f0dd97aa18b73d4192484e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **6.9 MB (6948009 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33374e6f968ef99e0698aa762314580a575ab4f721fceba5b483d4ef0e0dbdbd`
+-	Image ID: `sha256:91f358f20884e482cd3f60e9985c36b491acd889764189c3a31dcecaefd7c177`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:31 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 20:43:03 GMT
+# Wed, 16 Dec 2026 07:00:33 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -14560,56 +14560,56 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 6.9 MB (6947501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67ac3082db63fb7c9c32cb282ff508e939dc690874442e8693ab104cc5e748ae`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:af85a6322de368d4a61068fdc92068d0fa7dc4324b3b6b16852d6395df6e2bdb`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 508.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:28df6ed9069490e53d1f4e67cd96686c0cbbce6af4d5db0836b6ff00208f3651
+$ docker pull nats@sha256:41e94e553a74e37e179a132e2f14b3643bbebb684cdfb4c108e134f3b2f9ef2b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.5 KB (10513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:452f47a1f918698646060e3cfcca8d534d0f53c486581cafdce8556a62667b83`
+-	Image ID: `sha256:288d0b22ee9045c5b093774d93a412d5e45a4d1eebdc4676428547a90de21b76`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48207171ef2bf18d06a233b303927d9df7734e05c8acecde0f8cd4499185c390`  
-		Last Modified: Tue, 15 Dec 2026 20:43:12 GMT  
+	-	`sha256:61a94d8115e99d390c84e7011685293dd8ec115e6037cc49df378badea8543c5`  
+		Last Modified: Wed, 16 Dec 2026 07:00:39 GMT  
 		Size: 10.5 KB (10513 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nats:scratch` - linux; s390x
 
 ```console
-$ docker pull nats@sha256:85e2aca2cadf938e4499a01a730b29faa72577fce72dbc6a29b0c20bdf4e71ef
+$ docker pull nats@sha256:b88ebbb8170ac13c1827ce9646bb5d37c8b0ab7e0c89a798e96ef43bc8cb6a28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **7.4 MB (7380520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ed94b5d69261befacccfcd14d1a9f5b864506908424628b43e4e68c4eaf9909`
+-	Image ID: `sha256:c9fa44428f50b5cb59e8cc9731b6c51daee663336068e8856821c2bf3b9ff9ae`
 -	Entrypoint: `["\/nats-server"]`
 -	Default Command: `["--config","nats-server.conf"]`
 
 ```dockerfile
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/
-# Tue, 15 Dec 2026 22:57:45 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY /usr/local/bin/nats-server /nats-server # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 COPY nats-server.conf /nats-server.conf # buildkit
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 EXPOSE map[4222/tcp:{} 6222/tcp:{} 8222/tcp:{}]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 ENTRYPOINT ["/nats-server"]
-# Tue, 15 Dec 2026 22:57:46 GMT
+# Wed, 16 Dec 2026 05:19:29 GMT
 CMD ["--config" "nats-server.conf"]
 ```
 
@@ -14618,28 +14618,28 @@ CMD ["--config" "nats-server.conf"]
 		Last Modified: Tue, 15 Dec 2026 14:49:34 GMT  
 		Size: 7.4 MB (7380011 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2844bb8974c9b6c2ad4c1f95363fe67101eb02b08b1df7c66abfb849adff6655`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:af3c1c923a21a011b2905140cff2b5c4d17e7d2f48b5f070bb88039d8b13db53`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 509.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nats:scratch` - unknown; unknown
 
 ```console
-$ docker pull nats@sha256:c58bbcd9f40456f75b7cdee25c677d163666a9fa4c71a41fdd92a4d93ac89578
+$ docker pull nats@sha256:f60cf3a352a207c550ecfa93709c8c3e1b2cf625880bb3333354820ece3a24fb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **10.4 KB (10423 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:dc0e6c63c7a6c2013f48869917c592db47bc3f8fae4c4b579c1e28100f3dae34`
+-	Image ID: `sha256:0ce03af5872048ac6095f88bce7dc0096c9535f2d9daa234c394e5ccf38c419f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a256ea748cf2dbb47fd4ff35aa45799c9e6e5865065c02b4e66a7467ecd95fec`  
-		Last Modified: Tue, 15 Dec 2026 22:58:07 GMT  
+	-	`sha256:bccb8b33943abf236c94337db9838bc844af8d07c841cedc1d2244140a9454cc`  
+		Last Modified: Wed, 16 Dec 2026 05:19:36 GMT  
 		Size: 10.4 KB (10423 bytes)  
 		MIME: application/vnd.in-toto+json
 
