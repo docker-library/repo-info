@@ -1,7 +1,7 @@
 ## `clickhouse:lts-jammy`
 
 ```console
-$ docker pull clickhouse@sha256:5da703ec83fc60d20bee181374e1a48638ae6819790a397d5bfd4038c01f175d
+$ docker pull clickhouse@sha256:64a861a57dd6c38f1e7dddfb7a43c1af1d69fb6f3a26d11e3fa237babd6e4b9e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -138,123 +138,123 @@ $ docker pull clickhouse@sha256:68ed9618650fc53cf7a231c4a75e616ac1e39ac55124f1b9
 ### `clickhouse:lts-jammy` - linux; arm64 variant v8
 
 ```console
-$ docker pull clickhouse@sha256:737b84be44369ababfa7537d3a10d161cd5021830b032db0ccd1cea926e0840e
+$ docker pull clickhouse@sha256:c765b82f908ed440700f813f5d4feafdd2127c5a3966bddedd019d9503d376f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **263.4 MB (263449096 bytes)**  
+-	Total Size: **263.3 MB (263259095 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0b31117defe83b1ed227fff22426934cb612e5d0f64e1b0d18f009d635e793a2`
+-	Image ID: `sha256:843bae9c0dd207c05646d98cf783a9aa8cecb689f4aefcb411de6ea9f7d94c3b`
 -	Entrypoint: `["\/entrypoint.sh"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 11 Dec 2026 20:15:04 GMT
+# Wed, 16 Dec 2026 02:26:15 GMT
 ARG DEBIAN_FRONTEND=noninteractive
-# Fri, 11 Dec 2026 20:15:04 GMT
+# Wed, 16 Dec 2026 02:26:15 GMT
 ARG apt_archive=http://archive.ubuntu.com
-# Fri, 11 Dec 2026 20:15:04 GMT
+# Wed, 16 Dec 2026 02:26:15 GMT
 ARG apt_ports_archive=http://ports.ubuntu.com
-# Fri, 11 Dec 2026 20:15:04 GMT
+# Wed, 16 Dec 2026 02:26:15 GMT
 # ARGS: DEBIAN_FRONTEND=noninteractive apt_archive=http://archive.ubuntu.com apt_ports_archive=http://ports.ubuntu.com
 RUN sed -i -e "s|http://archive.ubuntu.com|${apt_archive}|g" -e "s|http://ports.ubuntu.com|${apt_ports_archive}|g" /etc/apt/sources.list     && groupadd -r clickhouse --gid=101     && useradd -r -g clickhouse --uid=101 --home-dir=/var/lib/clickhouse --shell=/bin/bash clickhouse     && apt-get update     && apt-get install --yes --no-install-recommends         busybox         ca-certificates         locales         tzdata         wget     && busybox --install -s     && rm -rf /var/lib/apt/lists/* /var/cache/debconf /tmp/* # buildkit
-# Fri, 11 Dec 2026 20:15:04 GMT
+# Wed, 16 Dec 2026 02:26:15 GMT
 ARG REPO_CHANNEL=stable
-# Fri, 11 Dec 2026 20:15:04 GMT
+# Wed, 16 Dec 2026 02:26:15 GMT
 ARG REPOSITORY=deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg] https://packages.clickhouse.com/deb stable main
-# Fri, 11 Dec 2026 20:15:04 GMT
+# Wed, 16 Dec 2026 02:26:15 GMT
 ARG VERSION=26.8.61.11
-# Fri, 11 Dec 2026 20:15:04 GMT
+# Wed, 16 Dec 2026 02:26:15 GMT
 ARG PACKAGES=clickhouse-client clickhouse-server clickhouse-common-static
-# Fri, 11 Dec 2026 20:15:29 GMT
+# Wed, 16 Dec 2026 02:26:45 GMT
 # ARGS: DEBIAN_FRONTEND=noninteractive apt_archive=http://archive.ubuntu.com apt_ports_archive=http://ports.ubuntu.com REPO_CHANNEL=stable REPOSITORY=deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg] https://packages.clickhouse.com/deb stable main VERSION=26.8.61.11 PACKAGES=clickhouse-client clickhouse-server clickhouse-common-static
 RUN clickhouse local -q 'SELECT 1' >/dev/null 2>&1 && exit 0 || :     ; apt-get update     && apt-get install --yes --no-install-recommends         dirmngr         gnupg2     && mkdir -p /etc/apt/sources.list.d     && GNUPGHOME=$(mktemp -d)     && ( set +e;         for KEYSERVER in             hkp://keys.openpgp.org:80             hkp://pgp.mit.edu:80             hkp://keyserver.ubuntu.com:80; do             GNUPGHOME="$GNUPGHOME" gpg --batch --no-default-keyring                 --keyring /usr/share/keyrings/clickhouse-keyring.gpg                 --keyserver "$KEYSERVER"                 --recv-keys 3a9ea1193a97b548be1457d48919f6bd2b48d754 && break;         done || exit 1     )     && rm -rf "$GNUPGHOME"     && chmod +r /usr/share/keyrings/clickhouse-keyring.gpg     && echo "${REPOSITORY}" > /etc/apt/sources.list.d/clickhouse.list     && echo "installing from repository: ${REPOSITORY}"     && apt-get update     && for package in ${PACKAGES}; do         packages="${packages} ${package}=${VERSION}"     ; done     && apt-get install --yes --no-install-recommends ${packages} || exit 1     && rm -rf         /var/lib/apt/lists/*         /var/cache/debconf         /tmp/*     && apt-get autoremove --purge -yq dirmngr gnupg2     && chmod ugo+Xrw -R /etc/clickhouse-server /etc/clickhouse-client # buildkit
-# Fri, 11 Dec 2026 20:15:29 GMT
+# Wed, 16 Dec 2026 02:26:45 GMT
 # ARGS: DEBIAN_FRONTEND=noninteractive apt_archive=http://archive.ubuntu.com apt_ports_archive=http://ports.ubuntu.com REPO_CHANNEL=stable REPOSITORY=deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg] https://packages.clickhouse.com/deb stable main VERSION=26.8.61.11 PACKAGES=clickhouse-client clickhouse-server clickhouse-common-static
 RUN clickhouse-local -q 'SELECT * FROM system.build_options'     && mkdir -p /var/lib/clickhouse /var/log/clickhouse-server /etc/clickhouse-server /etc/clickhouse-client     && chmod ugo+Xrw -R /var/lib/clickhouse /var/log/clickhouse-server /etc/clickhouse-server /etc/clickhouse-client # buildkit
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 # ARGS: DEBIAN_FRONTEND=noninteractive apt_archive=http://archive.ubuntu.com apt_ports_archive=http://ports.ubuntu.com REPO_CHANNEL=stable REPOSITORY=deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg] https://packages.clickhouse.com/deb stable main VERSION=26.8.61.11 PACKAGES=clickhouse-client clickhouse-server clickhouse-common-static
 RUN locale-gen en_US.UTF-8 # buildkit
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 ENV LANG=en_US.UTF-8
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 ENV TZ=UTC
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 # ARGS: DEBIAN_FRONTEND=noninteractive apt_archive=http://archive.ubuntu.com apt_ports_archive=http://ports.ubuntu.com REPO_CHANNEL=stable REPOSITORY=deb [signed-by=/usr/share/keyrings/clickhouse-keyring.gpg] https://packages.clickhouse.com/deb stable main VERSION=26.8.61.11 PACKAGES=clickhouse-client clickhouse-server clickhouse-common-static
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 COPY docker_related_config.xml /etc/clickhouse-server/config.d/ # buildkit
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 COPY entrypoint.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 EXPOSE map[8123/tcp:{} 9000/tcp:{} 9009/tcp:{}]
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 VOLUME [/var/lib/clickhouse]
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 ENV CLICKHOUSE_CONFIG=/etc/clickhouse-server/config.xml
-# Fri, 11 Dec 2026 20:15:31 GMT
+# Wed, 16 Dec 2026 02:26:46 GMT
 ENTRYPOINT ["/entrypoint.sh"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1537055f263b81ca8d62c3e61873ff410011233474b22bfb7682bd8b47b95769`  
-		Last Modified: Fri, 11 Dec 2026 20:16:04 GMT  
-		Size: 7.5 MB (7514528 bytes)  
+	-	`sha256:4c80bf7515ff5dd17f3f7449ce92c6a5dd1641bc0785fa3da86ee8544b3466e8`  
+		Last Modified: Wed, 16 Dec 2026 02:27:08 GMT  
+		Size: 7.5 MB (7515552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8bc661cd7c0efd03e93fa1744446ed87492aa9a4dd65ececd9a750c4c4e98389`  
-		Last Modified: Fri, 11 Dec 2026 20:16:08 GMT  
-		Size: 227.1 MB (227063116 bytes)  
+	-	`sha256:6df6ec651984bfe8ec2d7c00648e26ee8f79247df8cb37798ab5f99c09a4fa46`  
+		Last Modified: Wed, 16 Dec 2026 02:27:12 GMT  
+		Size: 227.1 MB (227063124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c00ec3495cf4886641f21ba20ce7bf92aee6429c6901df4be7641033d6eb82a7`  
-		Last Modified: Fri, 11 Dec 2026 20:16:03 GMT  
-		Size: 186.0 B  
+	-	`sha256:1d17277dd9c9804eb7e24b1c1b352a1f2800e9457c737efd93dcd48ed008ad0a`  
+		Last Modified: Wed, 16 Dec 2026 02:27:08 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b9318cf5f407923c3a6da53c468024d186032daea4e5806f35476aa44187a317`  
-		Last Modified: Fri, 11 Dec 2026 20:16:03 GMT  
+	-	`sha256:258e2a2280a124f709f006c8ba52f088611f27c2f5217287c1f9570d3379f4b6`  
+		Last Modified: Wed, 16 Dec 2026 02:27:08 GMT  
 		Size: 865.8 KB (865750 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d465ef3774cb84e7ebed3024bb416729d50259da6e08309226232f900e5e8a56`  
-		Last Modified: Fri, 11 Dec 2026 20:16:04 GMT  
+	-	`sha256:e2aa249086e2846e629727215dcf3800348f84e0096b462b0d583d0ac1b942a2`  
+		Last Modified: Wed, 16 Dec 2026 02:27:09 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b46dd0ffb5f3fef09b18e103318c13f88d21b3014c820338e5aaf8b841cb65c`  
-		Last Modified: Fri, 11 Dec 2026 20:16:05 GMT  
-		Size: 362.0 B  
+	-	`sha256:033e881922af806dfe133efabed168d7018397c82822389ee8270a8fcb310ca3`  
+		Last Modified: Wed, 16 Dec 2026 02:27:09 GMT  
+		Size: 363.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7463960fc3ec554639a7d03284f3f18c622eef43bc0cd6148632858a8af70b06`  
-		Last Modified: Fri, 11 Dec 2026 20:16:05 GMT  
-		Size: 3.6 KB (3637 bytes)  
+	-	`sha256:49d3f6ad58709e3aabd4ed67dd0cbdd600da548b53479368c7223cf4cee58b0f`  
+		Last Modified: Wed, 16 Dec 2026 02:27:10 GMT  
+		Size: 3.6 KB (3638 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `clickhouse:lts-jammy` - unknown; unknown
 
 ```console
-$ docker pull clickhouse@sha256:823514ca9113cd794b59eb8f0ca17fbc0efe85747faa6ecba3efaffc92648eba
+$ docker pull clickhouse@sha256:8a54fe6d74e3d84cfcba9c5f79d95fea549a66cda19ec9331f6f4ad6fb9b3453
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **27.6 KB (27578 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b4dc45706262351205d751c6b0288b7e91fc21c7ef816e9099aca51f37e33b68`
+-	Image ID: `sha256:68e026866ab22e702dcebb142ba8bee9b195f7d81f5967aef967f802779730d3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d05a0b0753469a883efc72077daf273c8429cc38c085c4db27d920163c993caa`  
-		Last Modified: Fri, 11 Dec 2026 20:16:03 GMT  
+	-	`sha256:d5951da6692ada4bae206d2019eaabd7677dc39b183cceb2eb978e569ce6b253`  
+		Last Modified: Wed, 16 Dec 2026 02:27:08 GMT  
 		Size: 27.6 KB (27578 bytes)  
 		MIME: application/vnd.in-toto+json
