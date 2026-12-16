@@ -1,7 +1,7 @@
 ## `buildpack-deps:tenacious-curl`
 
 ```console
-$ docker pull buildpack-deps@sha256:0d36a7f53462988bfcbefef2f2a72c107a9d1e976b39b61a21b935e402ae3dec
+$ docker pull buildpack-deps@sha256:88b83cc66a1cf16bfa45a55ebfa32aacaaa7845ec989e575dcb0e859210f5b0f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20,81 +20,81 @@ $ docker pull buildpack-deps@sha256:0d36a7f53462988bfcbefef2f2a72c107a9d1e976b39
 ### `buildpack-deps:tenacious-curl` - linux; amd64
 
 ```console
-$ docker pull buildpack-deps@sha256:72e8b4f8228ecfde42d8ace3c78a46786bb4994054091bf28c1f0f375606b286
+$ docker pull buildpack-deps@sha256:2a1b86147690dea69c4a203ddf853b3c950e2f5407df15c99ab0d484e8fc7102
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.3 MB (60319847 bytes)**  
+-	Total Size: **60.5 MB (60502822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d925cc3a3a2098339e1bed943101ac162db02bbee5993d936699ae335022948a`
+-	Image ID: `sha256:aa29f2353fc9da40f3bd94e4c7f10a886a4b7345ae289eb41634113853120b5e`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Sun, 29 Nov 2026 16:10:35 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/.temp_layer.9006.tar --tag 27.04
-# Sun, 29 Nov 2026 16:10:36 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.entrypoint --clear=config.cmd
-# Sun, 29 Nov 2026 16:10:36 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.cmd --config.cmd /bin/bash
-# Sun, 29 Nov 2026 16:10:36 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sun, 29 Nov 2026 16:10:36 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.labels --config.label org.opencontainers.image.version=27.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-29T16:10:36.064010+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Tue, 15 Dec 2026 08:05:56 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/.temp_layer.9241.tar --tag 27.04
+# Tue, 15 Dec 2026 08:05:56 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.entrypoint --clear=config.cmd
+# Tue, 15 Dec 2026 08:05:56 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.cmd --config.cmd /bin/bash
+# Tue, 15 Dec 2026 08:05:56 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Tue, 15 Dec 2026 08:05:56 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.labels --config.label org.opencontainers.image.version=27.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-12-15T08:05:56.621457+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Sun, 29 Nov 2026 16:10:36 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=27.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-29T16:10:36.064010+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Tue, 15 Dec 2026 08:05:56 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=27.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-12-15T08:05:56.621457+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Sun, 29 Nov 2026 16:10:36 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/.temp_layer.control_data.9006.tar
-# Fri, 04 Dec 2026 21:39:02 GMT
+# Tue, 15 Dec 2026 08:05:56 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/.temp_layer.control_data.9241.tar
+# Wed, 16 Dec 2026 02:25:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 		tzdata 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:68b23ec0d07b38d3a5f2e9a784e6b6e06ef3dd2d54e2d9c06c27146605845fc2`  
-		Last Modified: Sun, 29 Nov 2026 21:27:38 GMT  
-		Size: 39.8 MB (39824751 bytes)  
+	-	`sha256:687cca50abbec36c2bbea8c11568cac630d4a6f723ae19ccd2d19a7eb1b0be52`  
+		Last Modified: Tue, 15 Dec 2026 10:04:24 GMT  
+		Size: 39.9 MB (39947561 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eaf947aaff29c5d977c9b6465d6c73e31576cca48d0a69d1caffdb32a97a2984`  
-		Last Modified: Sun, 29 Nov 2026 21:27:41 GMT  
-		Size: 407.0 B  
+	-	`sha256:1954df2c73711084787887c4ed4eb99c4405fa14ee1d14d31ec6c407b1026cc7`  
+		Last Modified: Tue, 15 Dec 2026 10:04:27 GMT  
+		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26a516b5f463a79c70973edf86d9d98db9a2079b0d437a6067c4dff71cf1a783`  
-		Last Modified: Fri, 04 Dec 2026 21:39:14 GMT  
-		Size: 20.5 MB (20494689 bytes)  
+	-	`sha256:81d8593b29afe67bdda995e724516f53f5ff938f2571ae1dbd59751a70270808`  
+		Last Modified: Wed, 16 Dec 2026 02:25:58 GMT  
+		Size: 20.6 MB (20554872 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:tenacious-curl` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:06e48697547ac2eb49d497ffbc6ed978d791879231050b5a535a706c3e97fdfa
+$ docker pull buildpack-deps@sha256:b8b8602a505507199090290a0304cc53d0b4165add4e8541a2184baaaaf95415
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4396650 bytes)**  
+-	Total Size: **4.6 MB (4551801 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9ec84b68ab7a568b95024f5360fc5af8aa28147ed731b1d168222accc471b8e1`
+-	Image ID: `sha256:4567e55be9feac174bbab113f5966c4e929578f09d33ba61f477426de0cc8bf0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:953ecf111123317e0068096d89256fa585f7933557ce5fd1e31c35deff6715d9`  
-		Last Modified: Fri, 04 Dec 2026 21:39:14 GMT  
-		Size: 4.4 MB (4389398 bytes)  
+	-	`sha256:0a42f20ce448cef8427f45b85f5ee87b4bb464371fc0e977b23f8fb473d2a6e7`  
+		Last Modified: Wed, 16 Dec 2026 02:25:58 GMT  
+		Size: 4.5 MB (4544549 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e79a218af8b96e1746a9657c2ac842cd435795a0432ac021f9511c87365575c1`  
-		Last Modified: Fri, 04 Dec 2026 21:39:13 GMT  
+	-	`sha256:bf944be44e68b871deb72f9a5f1816d032104e3ac03828f26a1add5401756964`  
+		Last Modified: Wed, 16 Dec 2026 02:25:57 GMT  
 		Size: 7.3 KB (7252 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -182,242 +182,242 @@ $ docker pull buildpack-deps@sha256:5d5c669e35afd373a9c19cf9f128da01a83c9c3b3c2c
 ### `buildpack-deps:tenacious-curl` - linux; arm64 variant v8
 
 ```console
-$ docker pull buildpack-deps@sha256:9e9dce66fca4e168b5c1e1b6f14e4c3c79f597483f836438d08dee15721ec291
+$ docker pull buildpack-deps@sha256:66cb74f97685ff11654ee984419158569fa420db59acaefd891f08afef1c9e9e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **58.9 MB (58884719 bytes)**  
+-	Total Size: **58.9 MB (58942591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55492c6f26eddc0c2c4e4631f11be2dbacfa68c44eaa6fae3a7b4aa9193c956b`
+-	Image ID: `sha256:f5ce94909e980a987aa0b6866a9187204c01225b4243d030d2645c4b4300858a`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Sun, 29 Nov 2026 16:15:01 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/.temp_layer.9095.tar --tag 27.04
-# Sun, 29 Nov 2026 16:15:02 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.entrypoint --clear=config.cmd
-# Sun, 29 Nov 2026 16:15:02 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.cmd --config.cmd /bin/bash
-# Sun, 29 Nov 2026 16:15:02 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sun, 29 Nov 2026 16:15:02 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.labels --config.label org.opencontainers.image.version=27.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-29T16:15:02.187559+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Tue, 15 Dec 2026 08:11:08 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/.temp_layer.9320.tar --tag 27.04
+# Tue, 15 Dec 2026 08:11:08 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.entrypoint --clear=config.cmd
+# Tue, 15 Dec 2026 08:11:08 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.cmd --config.cmd /bin/bash
+# Tue, 15 Dec 2026 08:11:08 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Tue, 15 Dec 2026 08:11:08 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.labels --config.label org.opencontainers.image.version=27.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-12-15T08:11:08.650257+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Sun, 29 Nov 2026 16:15:02 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=27.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-29T16:15:02.187559+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Tue, 15 Dec 2026 08:11:08 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=27.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-12-15T08:11:08.650257+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Sun, 29 Nov 2026 16:15:02 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/.temp_layer.control_data.9095.tar
-# Fri, 04 Dec 2026 21:39:15 GMT
+# Tue, 15 Dec 2026 08:11:08 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/.temp_layer.control_data.9320.tar
+# Wed, 16 Dec 2026 02:26:25 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 		tzdata 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:0e2b3b0bdd6750dd044bf532e793c5d35abe3d8317afbff4456c5d23e9782589`  
-		Last Modified: Sun, 29 Nov 2026 21:27:29 GMT  
-		Size: 39.0 MB (39013787 bytes)  
+	-	`sha256:e7219918f42846b5fa68e65941c67123580997e9fd5692a15d0e16957f890fb7`  
+		Last Modified: Tue, 15 Dec 2026 10:04:15 GMT  
+		Size: 39.0 MB (39048567 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:803b494dff11ef3f4d14caabe1669750b8723f2a63f06720a9bbc3be10f0393f`  
-		Last Modified: Sun, 29 Nov 2026 21:27:32 GMT  
+	-	`sha256:8c4f5522c347ebd8265a5eb524c218105434577b6fc18bf21c6f890334946743`  
+		Last Modified: Tue, 15 Dec 2026 10:04:17 GMT  
 		Size: 392.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1991e149bb12dd29a5a2596d4238f5f746cc50d130cacba646718ec59ecc1378`  
-		Last Modified: Fri, 04 Dec 2026 21:39:26 GMT  
-		Size: 19.9 MB (19870540 bytes)  
+	-	`sha256:9045b6fe43e8dfa92f2cf959aee801d0276ee3f0b9d1086edcfe2b00a36e688c`  
+		Last Modified: Wed, 16 Dec 2026 02:26:35 GMT  
+		Size: 19.9 MB (19893632 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:tenacious-curl` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:fc957ec7f33ee74554b0a6f646e65d3e6c291d6955b779cf0f9c13899de6c615
+$ docker pull buildpack-deps@sha256:8fe4868de0f0d7b2787b26c0d5acac8408f0a363d1352225814850ac690071b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4397850 bytes)**  
+-	Total Size: **4.6 MB (4553001 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53afd8f65d2976a56d7a51aaf2a34700f4dfeb75231bc0fd489d2b7ca39b1f59`
+-	Image ID: `sha256:3fe20ac509b96010e5b131a7e49a0aa6a8e9d62e1ca0fec1f50c5d4507ade28d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f328a2faf6bb23ef71612a3acc4aadd9e7ca01aa79490409a3a7b436f8b39568`  
-		Last Modified: Fri, 04 Dec 2026 21:39:26 GMT  
-		Size: 4.4 MB (4390518 bytes)  
+	-	`sha256:188d841032c4c140ec64cd0f6bbcffd893022dacfbcf49701fc64f28b4a0d428`  
+		Last Modified: Wed, 16 Dec 2026 02:26:35 GMT  
+		Size: 4.5 MB (4545669 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4eb3259bf08b26b8811bcff7f3a6fe53ff56d7269d534ed662e1bdf46b5171b8`  
-		Last Modified: Fri, 04 Dec 2026 21:39:26 GMT  
+	-	`sha256:fd67d7742d02a444d30456ed5d2511f22ae5f33facd5e0418a59d51307f92afd`  
+		Last Modified: Wed, 16 Dec 2026 02:26:35 GMT  
 		Size: 7.3 KB (7332 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `buildpack-deps:tenacious-curl` - linux; ppc64le
 
 ```console
-$ docker pull buildpack-deps@sha256:0f307468f064420208d852a36e725af04822b5d4d975af2ea098f733de5b12c4
+$ docker pull buildpack-deps@sha256:1d12e789571bc728f7b9378a666d7b7211691e152b558402a9972c7169ea7de8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **67.3 MB (67254873 bytes)**  
+-	Total Size: **67.3 MB (67320273 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fa149e3113e84ca3f7e40b4d3c61b2f867708ccb1f03880217cf8a0cfacdbb57`
+-	Image ID: `sha256:feeab704bb0aba412fda13e6463702bec28027c80732b4b87363666eacf40cd4`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Sun, 29 Nov 2026 16:13:41 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/.temp_layer.8962.tar --tag 27.04
-# Sun, 29 Nov 2026 16:13:42 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.entrypoint --clear=config.cmd
-# Sun, 29 Nov 2026 16:13:42 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.cmd --config.cmd /bin/bash
-# Sun, 29 Nov 2026 16:13:42 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sun, 29 Nov 2026 16:13:42 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.labels --config.label org.opencontainers.image.version=27.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-29T16:13:42.518266+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Tue, 15 Dec 2026 08:10:22 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/.temp_layer.9277.tar --tag 27.04
+# Tue, 15 Dec 2026 08:10:22 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.entrypoint --clear=config.cmd
+# Tue, 15 Dec 2026 08:10:22 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.cmd --config.cmd /bin/bash
+# Tue, 15 Dec 2026 08:10:22 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Tue, 15 Dec 2026 08:10:22 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.labels --config.label org.opencontainers.image.version=27.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-12-15T08:10:22.941082+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Sun, 29 Nov 2026 16:13:42 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=27.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-29T16:13:42.518266+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Tue, 15 Dec 2026 08:10:22 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=27.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-12-15T08:10:22.941082+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Sun, 29 Nov 2026 16:13:42 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/.temp_layer.control_data.8962.tar
-# Fri, 04 Dec 2026 21:52:35 GMT
+# Tue, 15 Dec 2026 08:10:22 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/.temp_layer.control_data.9277.tar
+# Wed, 16 Dec 2026 03:59:59 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 		tzdata 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:51da39a25c96e19217537ab7368b8176e6e1d074b915a2b3bad72e9e74f923a5`  
-		Last Modified: Sun, 29 Nov 2026 21:27:56 GMT  
-		Size: 44.0 MB (44036266 bytes)  
+	-	`sha256:0165e298fe1f357530dcff055fd885869103ea4b66823b99aa38d1a86701a065`  
+		Last Modified: Tue, 15 Dec 2026 10:04:34 GMT  
+		Size: 44.1 MB (44068333 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e3362a082fe7a849437e37385e592265bded2fa92ab6f7da677618af9c6e7685`  
-		Last Modified: Sun, 29 Nov 2026 21:27:59 GMT  
-		Size: 393.0 B  
+	-	`sha256:24b7d2460fe2c7bc9b65cef819dc5c14296d81e8cb245dcab7e69994fa75ee97`  
+		Last Modified: Tue, 15 Dec 2026 10:04:37 GMT  
+		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf80c7aa0d8c629d89d115596511236384b834a9de2b84c88d0be456ba020026`  
-		Last Modified: Fri, 04 Dec 2026 21:53:08 GMT  
-		Size: 23.2 MB (23218214 bytes)  
+	-	`sha256:f7433e6d3d218faef5a510d35602ed1e5d396b456db1b7dd8f58a61e1d9dfebd`  
+		Last Modified: Wed, 16 Dec 2026 04:00:25 GMT  
+		Size: 23.3 MB (23251551 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:tenacious-curl` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:89953d227b370f7e3d72eb9467f3bb0c6e2e4a90ecdedbd27d8c60d8a39960b1
+$ docker pull buildpack-deps@sha256:8ad796f3ed9a469dff66c714ea08f9d087a7321ddb2d05fa1da5d856a552c5ea
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4401611 bytes)**  
+-	Total Size: **4.6 MB (4556762 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3c1194ffb2880f84e8feb6600ccd0cbe8aa2376d4edb3e15ef237e5f62e9459f`
+-	Image ID: `sha256:9593df26a657cf130fd95ac47d6e0cc0fd07329a36ccf23599505f80a3287e1e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c88285597ff7b50299870348d9a9ec66f8d4561f912cb0544e5bd920c30dd19b`  
-		Last Modified: Fri, 04 Dec 2026 21:53:08 GMT  
-		Size: 4.4 MB (4394327 bytes)  
+	-	`sha256:0e2af4376af46e59d8a57c1a89bfd523befca2bdaf98d1ab5c27748fdbc9b0fc`  
+		Last Modified: Wed, 16 Dec 2026 04:00:24 GMT  
+		Size: 4.5 MB (4549478 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3291ed02ecc448f8f8ff7c691d30db30d1b3ccfdb2fa5daa9f2d2bbb239595b1`  
-		Last Modified: Fri, 04 Dec 2026 21:53:07 GMT  
+	-	`sha256:508f2b6c69b90fc587df1af3e4ee7a339a3aa44486540e9f1d26908c8fd7e393`  
+		Last Modified: Wed, 16 Dec 2026 04:00:24 GMT  
 		Size: 7.3 KB (7284 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `buildpack-deps:tenacious-curl` - linux; s390x
 
 ```console
-$ docker pull buildpack-deps@sha256:9d0d530325cd631c258132c5d19cc8ab2434ff83e8c9159983b7554f906e914b
+$ docker pull buildpack-deps@sha256:68099fd4b86ee3ca8729f35c452a780cd63dc86f7db62b941ab84acaf08c81a1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **59.8 MB (59787316 bytes)**  
+-	Total Size: **59.8 MB (59815813 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:31861f529d8c51db4b6b1ec67b46a05872949c213554cba42addda4bb5cf7782`
+-	Image ID: `sha256:2c26ac3de484a22a2389162343bf927428fd6978c5ccd74479e7a9a8374bc053`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Sun, 29 Nov 2026 16:13:06 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/.temp_layer.8978.tar --tag 27.04
-# Sun, 29 Nov 2026 16:13:06 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.entrypoint --clear=config.cmd
-# Sun, 29 Nov 2026 16:13:06 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.cmd --config.cmd /bin/bash
-# Sun, 29 Nov 2026 16:13:06 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sun, 29 Nov 2026 16:13:06 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=config.labels --config.label org.opencontainers.image.version=27.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-11-29T16:13:06.545787+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Tue, 15 Dec 2026 08:11:13 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:rockcraft-base /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/.temp_layer.9197.tar --tag 27.04
+# Tue, 15 Dec 2026 08:11:14 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.entrypoint --clear=config.cmd
+# Tue, 15 Dec 2026 08:11:14 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.cmd --config.cmd /bin/bash
+# Tue, 15 Dec 2026 08:11:14 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --config.env PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Tue, 15 Dec 2026 08:11:14 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=config.labels --config.label org.opencontainers.image.version=27.04 --config.label org.opencontainers.image.title=ubuntu --config.label org.opencontainers.image.created=2026-12-15T08:11:14.020061+00:00 --config.label org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Sun, 29 Nov 2026 16:13:06 GMT
-RUN umoci config --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=27.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-11-29T16:13:06.545787+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
+# Tue, 15 Dec 2026 08:11:14 GMT
+RUN umoci config --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 --clear=manifest.annotations --manifest.annotation org.opencontainers.image.version=27.04 --manifest.annotation org.opencontainers.image.title=ubuntu --manifest.annotation org.opencontainers.image.created=2026-12-15T08:11:14.020061+00:00 --manifest.annotation org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
 It is the world's most popular operating system across public clouds and OpenStack clouds.
 It is the number one platform for containers; from Docker to Kubernetes to LXD, Ubuntu can run your containers at scale.
 Fast, secure and simple, Ubuntu powers millions of PCs worldwide.
 
-# Sun, 29 Nov 2026 16:13:06 GMT
-RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/ubuntu:27.04 /home/buildd/rockcraft-ubuntu-862058b87b5190e336c123ac10f4bec9/images/.temp_layer.control_data.8978.tar
-# Fri, 04 Dec 2026 21:41:24 GMT
+# Tue, 15 Dec 2026 08:11:14 GMT
+RUN umoci raw add-layer --image /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/ubuntu:27.04 /home/buildd/rockcraft-ubuntu-32f6b118c29c554837583574ed509201/images/.temp_layer.control_data.9197.tar
+# Wed, 16 Dec 2026 04:00:43 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 		tzdata 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:6e1a23e42ab39a44428df2199cd4a95cded6a72f0f4baf2e13d75594c15dd110`  
-		Last Modified: Sun, 29 Nov 2026 21:28:05 GMT  
-		Size: 39.1 MB (39123411 bytes)  
+	-	`sha256:5958c15f2e79ff06656105d75bb7d830b5c13505ad87ecf73a0d36c7e6a85d87`  
+		Last Modified: Tue, 15 Dec 2026 10:04:45 GMT  
+		Size: 39.1 MB (39135876 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fd875111b0f72ee07575df1ed0f653ded72691c7f8375e9cac1407f479d10555`  
-		Last Modified: Sun, 29 Nov 2026 21:28:07 GMT  
-		Size: 391.0 B  
+	-	`sha256:4648e45a728b7935ac4f3ef225d60f9759ccd24a8da8eb4901ed3fdfbf804ab9`  
+		Last Modified: Tue, 15 Dec 2026 10:04:47 GMT  
+		Size: 389.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6da55aa2592393f8a80e39a384b12e854c4780baa6e58d6e87951a1386563e58`  
-		Last Modified: Fri, 04 Dec 2026 21:42:01 GMT  
-		Size: 20.7 MB (20663514 bytes)  
+	-	`sha256:ee7dfbc9e899d8f6b7ec778113f2554d3dde02363d9f849766e999b71fa7846a`  
+		Last Modified: Wed, 16 Dec 2026 04:01:02 GMT  
+		Size: 20.7 MB (20679548 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:tenacious-curl` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:37b5dea631e828f13bd5e2b036008ffacb7de32c19bb4bc347787909a00ab884
+$ docker pull buildpack-deps@sha256:dfa03d03255ea0ec60356f893aedfbe56dff1d6cc92869936ccf343f220754ee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.4 MB (4392305 bytes)**  
+-	Total Size: **4.5 MB (4547755 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:58463dae093803a9f6efa963e19a3f0e588ecaecd79452ace0d4a85af7f84544`
+-	Image ID: `sha256:cbb6483badf24904e2832f06728962220cd3f0bef496f12875779e36f81cbf75`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:df0d1ac0e73f8cd7d0cfdfbc36d0e527fadda1c6fa02dc28f553b726e2ec9c32`  
-		Last Modified: Fri, 04 Dec 2026 21:42:00 GMT  
-		Size: 4.4 MB (4385053 bytes)  
+	-	`sha256:9eeabf00d63b95b42285abb22c605190c91d2b9561ef60cdea76abac8175ac40`  
+		Last Modified: Wed, 16 Dec 2026 04:01:01 GMT  
+		Size: 4.5 MB (4540504 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2ab3d118fb561efd3ba61a96545f6847ec18fe527b8ed65b85da01d1b41d6062`  
-		Last Modified: Fri, 04 Dec 2026 21:42:00 GMT  
-		Size: 7.3 KB (7252 bytes)  
+	-	`sha256:35240d95282b1cc0bacf96ed732a20f70d630289229d4a5b98b7d116c906add4`  
+		Last Modified: Wed, 16 Dec 2026 04:00:59 GMT  
+		Size: 7.3 KB (7251 bytes)  
 		MIME: application/vnd.in-toto+json
