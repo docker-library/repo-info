@@ -1,7 +1,7 @@
 ## `tomee:11-jre17-Semeru-plume`
 
 ```console
-$ docker pull tomee@sha256:4fddfa09457c6c5622205b3c3695af41ba21eedd48549271f97c425ae7684d37
+$ docker pull tomee@sha256:45c24b884d4a006bb80fc6c56ba1e9c6b05d16dcb54d007f64ef4048ef7da347
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,241 +14,241 @@ $ docker pull tomee@sha256:4fddfa09457c6c5622205b3c3695af41ba21eedd48549271f97c4
 ### `tomee:11-jre17-Semeru-plume` - linux; amd64
 
 ```console
-$ docker pull tomee@sha256:6fe6f5744fb8d4c6edc259da7da63e5b6e0ae2625633976916e1d537f35fef18
+$ docker pull tomee@sha256:0d68e98ef4e1fcb853e0ba9c7a59e7b2f3b8a83e858eb605dfb5495ac1d533e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **190.0 MB (189971328 bytes)**  
+-	Total Size: **189.7 MB (189722513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:217e8da0cc6ddda9e7411fe07ef2e92f530a4164595f0ce52c8639a127d8ed74`
+-	Image ID: `sha256:a1e9f47cd0d831a7fb3a31012a279e74b4377dde90d3a34afdf59debfc0558fc`
 -	Default Command: `["catalina.sh","run"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:18:24 GMT
+# Mon, 14 Dec 2026 20:14:08 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:18:27 GMT
-ADD file:577abcbf057cdd5d520b6dbfa56d772c9fb1fa3dd63cb6db8942d63dfc9d902b in / 
-# Tue, 17 Nov 2026 09:18:27 GMT
+# Mon, 14 Dec 2026 20:14:13 GMT
+ADD file:ce53e00103d03b64ec318929664474576ed41d42faedfc5e39176cabf8dedb07 in / 
+# Mon, 14 Dec 2026 20:14:13 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:19:14 GMT
+# Wed, 16 Dec 2026 02:37:50 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 03:19:14 GMT
+# Wed, 16 Dec 2026 02:37:50 GMT
 RUN apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata curl ca-certificates fontconfig locales     && echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen     && locale-gen en_US.UTF-8     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:19:14 GMT
+# Wed, 16 Dec 2026 02:37:50 GMT
 ENV JAVA_VERSION=17.0.21.0
-# Fri, 20 Nov 2026 03:20:44 GMT
+# Wed, 16 Dec 2026 02:39:52 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        aarch64|arm64)          ESUM='0274bf384b6da61d5331b6c7aa50231484d530e03daa04b1c2e64fcbdc97d174';          BINARY_URL='https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_aarch64_linux_17.0.21.0.tar.gz';          ;;        ppc64el|ppc64le)          ESUM='6c8abb4b7d50a7fa540724dfd49710c5645b84618b227af91d1cc8f191e76306';          BINARY_URL='https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_ppc64le_linux_17.0.21.0.tar.gz';          ;;        amd64|x86_64)          ESUM='6a00eb5811845ba35401490932643c935f277c6c70ddcacef64ac043e7b8d0a9';          BINARY_URL='https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_x64_linux_17.0.21.0.tar.gz';          ;;        s390x)          ESUM='028be8c4e5c7b84a55ac83208fbee42c21bca3cc48ad20f05e4d98907b62b1de';          BINARY_URL='https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_s390x_linux_17.0.21.0.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     curl -LfsSo /tmp/openjdk.tar.gz ${BINARY_URL};     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p /opt/java/openjdk;     cd /opt/java/openjdk;     tar -xf /tmp/openjdk.tar.gz --strip-components=1;     rm -rf /tmp/openjdk.tar.gz; # buildkit
-# Fri, 20 Nov 2026 03:20:44 GMT
+# Wed, 16 Dec 2026 02:39:52 GMT
 ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 03:20:44 GMT
+# Wed, 16 Dec 2026 02:39:52 GMT
 ENV JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+PortableSharedCache -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal
-# Fri, 20 Nov 2026 03:21:47 GMT
+# Wed, 16 Dec 2026 02:40:55 GMT
 RUN set -eux;     unset OPENJ9_JAVA_OPTIONS;     SCC_SIZE="50m";     DOWNLOAD_PATH_TOMCAT=/tmp/tomcat;     INSTALL_PATH_TOMCAT=/opt/tomcat-home;     export CATALINA_PID=/opt/tomcat-home/tomcat.pid;     TOMCAT_CHECKSUM="64b1130e719399c0a409e6996081433b16af8d9c89266c7aaa9849af70a1815feca91e13896f5ccc41451dc5759716d1c84882682de955822c30509de102f290";     TOMCAT_VERSION="9.0.123";     TOMCAT_FILENAME="apache-tomcat-${TOMCAT_VERSION}.tar.gz";     SUCCESS=;         mkdir -p "${DOWNLOAD_PATH_TOMCAT}" "${INSTALL_PATH_TOMCAT}";     for baseUrl in         https://dlcdn.apache.org/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin         https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin     ; do         if curl -LfsSo "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz "${baseUrl}/${TOMCAT_FILENAME}" && [ -s "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz ]; then             SUCCESS=1;             break;         fi;     done;     [ -n "$SUCCESS" ];     echo "${TOMCAT_CHECKSUM}  ${DOWNLOAD_PATH_TOMCAT}/tomcat.tar.gz" | sha512sum -c -;     tar -xf "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz -C "${INSTALL_PATH_TOMCAT}" --strip-components=1;     rm -rf "${DOWNLOAD_PATH_TOMCAT}";         java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 15;     FULL=$( (java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     DST_CACHE=$(java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,destroy 2>&1 || true);     SCC_SIZE=$(echo $SCC_SIZE | sed 's/.$//');     SCC_SIZE=$(awk "BEGIN {print int($SCC_SIZE * $FULL / 100.0)}");     [ "${SCC_SIZE}" -eq 0 ] && SCC_SIZE=1;     SCC_SIZE="${SCC_SIZE}m";     java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     unset OPENJ9_JAVA_OPTIONS;         export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 5;     FULL=$( (java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     echo "SCC layer is $FULL% full.";     rm -rf "${INSTALL_PATH_TOMCAT}";     unset CATALINA_PID;     if [ -d "/opt/java/.scc" ]; then           chmod -R 0777 /opt/java/.scc;     fi;         echo "SCC generation phase completed"; # buildkit
-# Fri, 20 Nov 2026 04:37:23 GMT
+# Wed, 16 Dec 2026 04:04:49 GMT
 ENV PATH=/usr/local/tomee/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 04:37:23 GMT
+# Wed, 16 Dec 2026 04:04:49 GMT
 RUN mkdir -p /usr/local/tomee ~/.gnupg # buildkit
-# Fri, 20 Nov 2026 04:37:23 GMT
+# Wed, 16 Dec 2026 04:04:49 GMT
 WORKDIR /usr/local/tomee
-# Fri, 20 Nov 2026 04:37:29 GMT
+# Wed, 16 Dec 2026 04:04:55 GMT
 RUN apt-get update   && apt-get install -y --no-install-recommends gpg dirmngr gpg-agent   && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:37:39 GMT
+# Wed, 16 Dec 2026 04:05:05 GMT
 RUN set -xe;   for key in   9056B710F1E332780DE7AF34CBAEBE39A46C4CA1   F067B8140F5DD80E1D3B5D92318242FE9A0B1183   223D3A74B068ECA354DC385CE126833F9CF64915   DBCCD103B8B24F86FFAAB025C8BB472CD297D428   7A2744A8A9AAF063C23EB7868EBE7DBE8D050EEF   B8B301E6105DF628076BD92C5483E55897ABD9B9   FAA603D58B1BA4EDF65896D0ED340E0E6D545F97   A57DAF81C1B69921F4BA8723A8DE0A4DB863A7C1   82D8419BA697F0E7FB85916EE91287822FDB81B1   B7574789F5018690043E6DD9C212662E12F3E1DD   C23A3F6F595EBD0F960270CC997C8F1A5BE6E4C1   678F2D98F1FD9643811639FB622B8F2D043F71D8   BDD0BBEB753192957EFC5F896A62FC8EF17D8FEF   D11DF12CC2CA4894BDE638B967C1227A2678363C   C92604B0DEC5C62CFF5801E73D4683C24EDC64D1   626C542EDA7C113814B77AF09C04914D63645D20   3948829384B269D333CC5B98358807C52B4B0E23   B83D15E72253ED1104EB4FBBDAB472F0E5B8A431   871638A21A7F2C38066471420306A354336B4F0D   85FBBE98D6C37CDA8A7D8FF9F9FF83A48D339D37   ; do     gpg --batch --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys "$key" ||     gpg --batch --keyserver hkp://pgp.mit.edu:80 --recv-keys "$key" ;   done # buildkit
-# Fri, 20 Nov 2026 04:37:39 GMT
+# Wed, 16 Dec 2026 04:05:05 GMT
 ENV TOMEE_VER=11.0.0-M2
-# Fri, 20 Nov 2026 04:37:39 GMT
+# Wed, 16 Dec 2026 04:05:05 GMT
 ENV TOMEE_BUILD=plume
-# Fri, 20 Nov 2026 04:37:41 GMT
+# Wed, 16 Dec 2026 04:05:07 GMT
 RUN set -eux; 	ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if curl -fSL "$distUrl$distFile" -o "$f" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	};   ddist tomee.tar.gz.asc tomee/tomee-${TOMEE_VER}/apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz.asc   && ddist tomee.tar.gz.sha512 tomee/tomee-${TOMEE_VER}/apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz.sha512   && ddist apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz tomee/tomee-${TOMEE_VER}/apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz   && gpg --batch --verify tomee.tar.gz.asc apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz   && echo `cat tomee.tar.gz.sha512` | sha512sum -c -   && tar -zxf apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz   && mv apache-tomee-${TOMEE_BUILD}-${TOMEE_VER}/* /usr/local/tomee   && rm apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz   && rm -Rf apache-tomee-${TOMEE_BUILD}-${TOMEE_VER}   && rm bin/*.bat   && rm bin/*.exe   && rm bin/*.tar.gz*   && rm tomee.tar.gz.asc   && rm tomee.tar.gz* # buildkit
-# Fri, 20 Nov 2026 04:37:41 GMT
+# Wed, 16 Dec 2026 04:05:07 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 04:37:41 GMT
+# Wed, 16 Dec 2026 04:05:07 GMT
 CMD ["catalina.sh" "run"]
 ```
 
 -	Layers:
-	-	`sha256:ba082564e6605eeb2e1abc91a762985d2e8afea393433de08e798c1eee36d028`  
-		Last Modified: Tue, 17 Nov 2026 10:29:03 GMT  
-		Size: 30.1 MB (30069815 bytes)  
+	-	`sha256:c9d5474fbbdf42c1b4618ae53b4ed8653f0d60cf1e3bc0f062290a0c717df00a`  
+		Last Modified: Mon, 14 Dec 2026 21:35:32 GMT  
+		Size: 29.9 MB (29877208 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2504cf925abbebc381912d94809c3c263523a7f95f497ddb0623ccd95d46220f`  
-		Last Modified: Fri, 20 Nov 2026 03:20:33 GMT  
-		Size: 12.1 MB (12141114 bytes)  
+	-	`sha256:5480047c90c1c03a35aae2ba1294da149743b5bd7176d65995a47493a7885b0a`  
+		Last Modified: Wed, 16 Dec 2026 02:39:40 GMT  
+		Size: 12.1 MB (12137731 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:929bdd9715578dc042f795ea2a788ebb8704f72f2a7b10fcb24259ec31bab6b4`  
-		Last Modified: Fri, 20 Nov 2026 03:22:00 GMT  
-		Size: 56.4 MB (56372780 bytes)  
+	-	`sha256:6ee750acdf067ef7ebedbc0af1976bd657382b31a7a6a1e57bc942ead762e283`  
+		Last Modified: Wed, 16 Dec 2026 02:41:39 GMT  
+		Size: 56.4 MB (56372783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:55469c0fed04386f99747e4010a032db3c9e9623e57639a9807bb4772372e0b6`  
-		Last Modified: Fri, 20 Nov 2026 03:21:59 GMT  
-		Size: 5.1 MB (5070013 bytes)  
+	-	`sha256:f2ce1e9cae97d46748670ea4daf10ca114185ee90e1eb5e067a1d7c8a3529a4e`  
+		Last Modified: Wed, 16 Dec 2026 02:41:40 GMT  
+		Size: 5.0 MB (5016054 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:965d95094ff33badfaaabf9976ec1be85162da3156a535b8fce0f4309c17b25a`  
-		Last Modified: Fri, 20 Nov 2026 04:37:53 GMT  
-		Size: 171.0 B  
+	-	`sha256:6172593ee9c357fb4ea4ea142f7e7b7dfd5adbe369d2e9f5a70fc67f821334d1`  
+		Last Modified: Wed, 16 Dec 2026 04:05:56 GMT  
+		Size: 169.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:68c5aa7417f7fca109484b458ffea60dc824fee9a44ca193afd22a36a5e2db4e`  
-		Last Modified: Fri, 20 Nov 2026 04:37:53 GMT  
-		Size: 2.4 MB (2358544 bytes)  
+	-	`sha256:57684539345aab9248998c92432d66428c9aad571e58c04150c78a0ab6a69b37`  
+		Last Modified: Wed, 16 Dec 2026 04:05:56 GMT  
+		Size: 2.4 MB (2359705 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89ab05f4e1638198a82073e457d9d9af61e83a62e5b75585e0748da57f8e6245`  
-		Last Modified: Fri, 20 Nov 2026 04:37:53 GMT  
-		Size: 75.6 KB (75627 bytes)  
+	-	`sha256:cbb46ceddde3ecef4e4e17cf2751966fe5c4fafac6a7d485a7fd1a94e08defd8`  
+		Last Modified: Wed, 16 Dec 2026 04:05:56 GMT  
+		Size: 75.6 KB (75643 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0a3b11a247210ce9421bd15cab841cce6ec458c99d73839ff41c89915792d8e6`  
-		Last Modified: Fri, 20 Nov 2026 04:37:55 GMT  
-		Size: 83.9 MB (83883232 bytes)  
+	-	`sha256:509dcf1b5a851c6d3c4b3b637071b9169f30f8fb860f8d97a6209115d223303f`  
+		Last Modified: Wed, 16 Dec 2026 04:05:58 GMT  
+		Size: 83.9 MB (83883188 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `tomee:11-jre17-Semeru-plume` - unknown; unknown
 
 ```console
-$ docker pull tomee@sha256:99f7a963f8280bee62ff537f99a1c35a003a156d7b62ad7ba453630430d0b45d
+$ docker pull tomee@sha256:75334e4419cb38219870fc5ac5a66aefa4457db1cf9464fbfafeccf423e7479d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4240014 bytes)**  
+-	Total Size: **4.5 MB (4456193 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7c514084aaad8cca1c1c2e2206163e995791107a2802ae2c10cc572f5d4d288a`
+-	Image ID: `sha256:ac1f2a3a720d3a3ed5ad27ebc5968f993753839edb029acc8fb1fe57ab2c7569`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:48f1b3c440b15a50d72c3960ddfbc9577fe73a473237eb1cda88a86857da5c9c`  
-		Last Modified: Fri, 20 Nov 2026 04:37:53 GMT  
-		Size: 4.2 MB (4212953 bytes)  
+	-	`sha256:a52660cf686574d00c470f9d05b1170096027f04abd11a630cff2ec07d00514c`  
+		Last Modified: Wed, 16 Dec 2026 04:05:56 GMT  
+		Size: 4.4 MB (4429132 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b7c7dc0c7794d4de868643ca7463b12fd757175d12c96673de02f519bb41f88b`  
-		Last Modified: Fri, 20 Nov 2026 04:37:53 GMT  
+	-	`sha256:54c9c10385d9b2a6c142a651fb7b798a9dcee7c470d327c4d9b8f17ab8529a16`  
+		Last Modified: Wed, 16 Dec 2026 04:05:56 GMT  
 		Size: 27.1 KB (27061 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `tomee:11-jre17-Semeru-plume` - linux; arm64 variant v8
 
 ```console
-$ docker pull tomee@sha256:ea60f8d46b2829dda252bb502e44afa868b800c381faac081b914b5a543422e0
+$ docker pull tomee@sha256:9c577193d3c96cef012b0727017d366dfc02bd9c32f865a44d8154b1871f2fc2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **185.8 MB (185810697 bytes)**  
+-	Total Size: **185.6 MB (185623887 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:749fde6e6d9e6b540d7dd6ac554a2a15348740da18d0c7ef7e3dcdc74d56888f`
+-	Image ID: `sha256:a73985e5b16146f4ce620374a464503fbe09ec4e988d6125dc96bcef5e530ef4`
 -	Default Command: `["catalina.sh","run"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:19:59 GMT
+# Mon, 14 Dec 2026 20:15:56 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:20:01 GMT
-ADD file:6bce4fdebb10a8b24e53d16e55018c30492d5ee28cb2fef5f2d3c884f6604f00 in / 
-# Tue, 17 Nov 2026 09:20:01 GMT
+# Mon, 14 Dec 2026 20:15:59 GMT
+ADD file:99e6c8f4e8aecfe6da8f9637b2dae462ccb9c9596be91df01e01805e76a7057f in / 
+# Mon, 14 Dec 2026 20:15:59 GMT
 CMD ["/bin/bash"]
-# Fri, 20 Nov 2026 03:19:35 GMT
+# Wed, 16 Dec 2026 02:41:25 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 20 Nov 2026 03:19:35 GMT
+# Wed, 16 Dec 2026 02:41:25 GMT
 RUN apt-get update     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends tzdata curl ca-certificates fontconfig locales     && echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen     && locale-gen en_US.UTF-8     && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 03:19:35 GMT
+# Wed, 16 Dec 2026 02:41:25 GMT
 ENV JAVA_VERSION=17.0.21.0
-# Fri, 20 Nov 2026 03:21:13 GMT
+# Wed, 16 Dec 2026 02:41:28 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        aarch64|arm64)          ESUM='0274bf384b6da61d5331b6c7aa50231484d530e03daa04b1c2e64fcbdc97d174';          BINARY_URL='https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_aarch64_linux_17.0.21.0.tar.gz';          ;;        ppc64el|ppc64le)          ESUM='6c8abb4b7d50a7fa540724dfd49710c5645b84618b227af91d1cc8f191e76306';          BINARY_URL='https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_ppc64le_linux_17.0.21.0.tar.gz';          ;;        amd64|x86_64)          ESUM='6a00eb5811845ba35401490932643c935f277c6c70ddcacef64ac043e7b8d0a9';          BINARY_URL='https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_x64_linux_17.0.21.0.tar.gz';          ;;        s390x)          ESUM='028be8c4e5c7b84a55ac83208fbee42c21bca3cc48ad20f05e4d98907b62b1de';          BINARY_URL='https://github.com/ibmruntimes/semeru17-binaries/releases/download/jdk-17.0.21.0/ibm-semeru-open-jre_s390x_linux_17.0.21.0.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     curl -LfsSo /tmp/openjdk.tar.gz ${BINARY_URL};     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p /opt/java/openjdk;     cd /opt/java/openjdk;     tar -xf /tmp/openjdk.tar.gz --strip-components=1;     rm -rf /tmp/openjdk.tar.gz; # buildkit
-# Fri, 20 Nov 2026 03:21:13 GMT
+# Wed, 16 Dec 2026 02:41:28 GMT
 ENV JAVA_HOME=/opt/java/openjdk PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 03:21:13 GMT
+# Wed, 16 Dec 2026 02:41:28 GMT
 ENV JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+PortableSharedCache -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal
-# Fri, 20 Nov 2026 03:22:21 GMT
+# Wed, 16 Dec 2026 02:42:32 GMT
 RUN set -eux;     unset OPENJ9_JAVA_OPTIONS;     SCC_SIZE="50m";     DOWNLOAD_PATH_TOMCAT=/tmp/tomcat;     INSTALL_PATH_TOMCAT=/opt/tomcat-home;     export CATALINA_PID=/opt/tomcat-home/tomcat.pid;     TOMCAT_CHECKSUM="64b1130e719399c0a409e6996081433b16af8d9c89266c7aaa9849af70a1815feca91e13896f5ccc41451dc5759716d1c84882682de955822c30509de102f290";     TOMCAT_VERSION="9.0.123";     TOMCAT_FILENAME="apache-tomcat-${TOMCAT_VERSION}.tar.gz";     SUCCESS=;         mkdir -p "${DOWNLOAD_PATH_TOMCAT}" "${INSTALL_PATH_TOMCAT}";     for baseUrl in         https://dlcdn.apache.org/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin         https://archive.apache.org/dist/tomcat/tomcat-9/v${TOMCAT_VERSION}/bin     ; do         if curl -LfsSo "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz "${baseUrl}/${TOMCAT_FILENAME}" && [ -s "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz ]; then             SUCCESS=1;             break;         fi;     done;     [ -n "$SUCCESS" ];     echo "${TOMCAT_CHECKSUM}  ${DOWNLOAD_PATH_TOMCAT}/tomcat.tar.gz" | sha512sum -c -;     tar -xf "${DOWNLOAD_PATH_TOMCAT}"/tomcat.tar.gz -C "${INSTALL_PATH_TOMCAT}" --strip-components=1;     rm -rf "${DOWNLOAD_PATH_TOMCAT}";         java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 15;     FULL=$( (java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     DST_CACHE=$(java -Xshareclasses:name=dry_run_scc,cacheDir=/opt/java/.scc,destroy 2>&1 || true);     SCC_SIZE=$(echo $SCC_SIZE | sed 's/.$//');     SCC_SIZE=$(awk "BEGIN {print int($SCC_SIZE * $FULL / 100.0)}");     [ "${SCC_SIZE}" -eq 0 ] && SCC_SIZE=1;     SCC_SIZE="${SCC_SIZE}m";     java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal,createLayer -Xscmx$SCC_SIZE -version;     unset OPENJ9_JAVA_OPTIONS;         export OPENJ9_JAVA_OPTIONS="-XX:+IProfileDuringStartupPhase -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,bootClassesOnly,nonFatal";     "${INSTALL_PATH_TOMCAT}"/bin/startup.sh;     sleep 20;     "${INSTALL_PATH_TOMCAT}"/bin/shutdown.sh -force;     sleep 5;     FULL=$( (java -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,printallStats 2>&1 || true) | awk '/^Cache is [0-9.]*% .*full/ {print substr($3, 1, length($3)-1)}');     echo "SCC layer is $FULL% full.";     rm -rf "${INSTALL_PATH_TOMCAT}";     unset CATALINA_PID;     if [ -d "/opt/java/.scc" ]; then           chmod -R 0777 /opt/java/.scc;     fi;         echo "SCC generation phase completed"; # buildkit
-# Fri, 20 Nov 2026 04:38:03 GMT
+# Wed, 16 Dec 2026 04:35:38 GMT
 ENV PATH=/usr/local/tomee/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 20 Nov 2026 04:38:03 GMT
+# Wed, 16 Dec 2026 04:35:38 GMT
 RUN mkdir -p /usr/local/tomee ~/.gnupg # buildkit
-# Fri, 20 Nov 2026 04:38:03 GMT
+# Wed, 16 Dec 2026 04:35:38 GMT
 WORKDIR /usr/local/tomee
-# Fri, 20 Nov 2026 04:38:08 GMT
+# Wed, 16 Dec 2026 04:35:44 GMT
 RUN apt-get update   && apt-get install -y --no-install-recommends gpg dirmngr gpg-agent   && rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 20 Nov 2026 04:38:18 GMT
+# Wed, 16 Dec 2026 04:35:53 GMT
 RUN set -xe;   for key in   9056B710F1E332780DE7AF34CBAEBE39A46C4CA1   F067B8140F5DD80E1D3B5D92318242FE9A0B1183   223D3A74B068ECA354DC385CE126833F9CF64915   DBCCD103B8B24F86FFAAB025C8BB472CD297D428   7A2744A8A9AAF063C23EB7868EBE7DBE8D050EEF   B8B301E6105DF628076BD92C5483E55897ABD9B9   FAA603D58B1BA4EDF65896D0ED340E0E6D545F97   A57DAF81C1B69921F4BA8723A8DE0A4DB863A7C1   82D8419BA697F0E7FB85916EE91287822FDB81B1   B7574789F5018690043E6DD9C212662E12F3E1DD   C23A3F6F595EBD0F960270CC997C8F1A5BE6E4C1   678F2D98F1FD9643811639FB622B8F2D043F71D8   BDD0BBEB753192957EFC5F896A62FC8EF17D8FEF   D11DF12CC2CA4894BDE638B967C1227A2678363C   C92604B0DEC5C62CFF5801E73D4683C24EDC64D1   626C542EDA7C113814B77AF09C04914D63645D20   3948829384B269D333CC5B98358807C52B4B0E23   B83D15E72253ED1104EB4FBBDAB472F0E5B8A431   871638A21A7F2C38066471420306A354336B4F0D   85FBBE98D6C37CDA8A7D8FF9F9FF83A48D339D37   ; do     gpg --batch --keyserver hkp://keyserver.ubuntu.com:80 --recv-keys "$key" ||     gpg --batch --keyserver hkp://pgp.mit.edu:80 --recv-keys "$key" ;   done # buildkit
-# Fri, 20 Nov 2026 04:38:18 GMT
+# Wed, 16 Dec 2026 04:35:53 GMT
 ENV TOMEE_VER=11.0.0-M2
-# Fri, 20 Nov 2026 04:38:18 GMT
+# Wed, 16 Dec 2026 04:35:53 GMT
 ENV TOMEE_BUILD=plume
-# Fri, 20 Nov 2026 04:38:20 GMT
+# Wed, 16 Dec 2026 04:35:56 GMT
 RUN set -eux; 	ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if curl -fSL "$distUrl$distFile" -o "$f" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	};   ddist tomee.tar.gz.asc tomee/tomee-${TOMEE_VER}/apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz.asc   && ddist tomee.tar.gz.sha512 tomee/tomee-${TOMEE_VER}/apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz.sha512   && ddist apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz tomee/tomee-${TOMEE_VER}/apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz   && gpg --batch --verify tomee.tar.gz.asc apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz   && echo `cat tomee.tar.gz.sha512` | sha512sum -c -   && tar -zxf apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz   && mv apache-tomee-${TOMEE_BUILD}-${TOMEE_VER}/* /usr/local/tomee   && rm apache-tomee-${TOMEE_VER}-${TOMEE_BUILD}.tar.gz   && rm -Rf apache-tomee-${TOMEE_BUILD}-${TOMEE_VER}   && rm bin/*.bat   && rm bin/*.exe   && rm bin/*.tar.gz*   && rm tomee.tar.gz.asc   && rm tomee.tar.gz* # buildkit
-# Fri, 20 Nov 2026 04:38:20 GMT
+# Wed, 16 Dec 2026 04:35:56 GMT
 EXPOSE map[8080/tcp:{}]
-# Fri, 20 Nov 2026 04:38:20 GMT
+# Wed, 16 Dec 2026 04:35:56 GMT
 CMD ["catalina.sh" "run"]
 ```
 
 -	Layers:
-	-	`sha256:f74d428f3a50d80794f319eb7946ab24cf864bf8f7b5ce874517630417932f0c`  
-		Last Modified: Tue, 17 Nov 2026 10:29:10 GMT  
-		Size: 28.0 MB (28001401 bytes)  
+	-	`sha256:1d0ec1f7c4a7b50234a6cedf102270d045d296c725dcb79cb445006d136a81a1`  
+		Last Modified: Mon, 14 Dec 2026 21:35:39 GMT  
+		Size: 27.8 MB (27810367 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cba4c25fe32d0441d7f316d4c0925bb5851aef4a5070575810f1f8fffcd36844`  
-		Last Modified: Fri, 20 Nov 2026 03:21:01 GMT  
-		Size: 12.1 MB (12106457 bytes)  
+	-	`sha256:cdaf1f363ff9728354d97ffa7e801102d9a171c75ed23972c27cce00a2a97ad2`  
+		Last Modified: Wed, 16 Dec 2026 02:43:18 GMT  
+		Size: 12.1 MB (12105455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3027764bfa71b0a1eda4fa0b5cb1d498d05ed7d066c2c5e647462cb00761f4b0`  
-		Last Modified: Fri, 20 Nov 2026 03:22:35 GMT  
-		Size: 54.6 MB (54550867 bytes)  
+	-	`sha256:7896408250ffac2fcae2ef5222ec9895cc86087558e5a9ba6a6e1f1cf37e82cb`  
+		Last Modified: Wed, 16 Dec 2026 02:43:19 GMT  
+		Size: 54.6 MB (54550869 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a4b9f666b5cf82815c4aa402bc356bfc32df8e81ba228fe2c299192c20b06f9`  
-		Last Modified: Fri, 20 Nov 2026 03:22:34 GMT  
-		Size: 4.8 MB (4843105 bytes)  
+	-	`sha256:bdd6d213f7ea7bbc9336ea59e26aca89e866657339970b8b40aa4493aba60efc`  
+		Last Modified: Wed, 16 Dec 2026 02:43:17 GMT  
+		Size: 4.8 MB (4847245 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fac4cfe217478ddf203b84fe6c6d74fd2ca384fd5ae9d3571be9dda478439ee4`  
-		Last Modified: Fri, 20 Nov 2026 04:38:32 GMT  
-		Size: 170.0 B  
+	-	`sha256:6a7f96436b1c8525c439c288178c290e6e690727728bd9f5dd6fddf6523b38db`  
+		Last Modified: Wed, 16 Dec 2026 04:36:36 GMT  
+		Size: 172.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5a4daafba94bff56eb63e897fda9d196dfcd59f2d6ab98e29a0cce8479317e4`  
-		Last Modified: Fri, 20 Nov 2026 04:38:32 GMT  
-		Size: 2.3 MB (2349830 bytes)  
+	-	`sha256:8dfd75d2d992aac8f9c73cabd2585dfd52441a7acac3ef5b9b8612dc2e86de47`  
+		Last Modified: Wed, 16 Dec 2026 04:36:36 GMT  
+		Size: 2.4 MB (2350904 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:44b543840a029bf47d77c822c9da1dd634ec4a1840b4d977b443f1a1606cad1e`  
-		Last Modified: Fri, 20 Nov 2026 04:38:32 GMT  
-		Size: 75.6 KB (75637 bytes)  
+	-	`sha256:c112cbaa4ed3c36ad535529785afc709c18b3c9c369f4f4b86d8a616c2a15d20`  
+		Last Modified: Wed, 16 Dec 2026 04:36:36 GMT  
+		Size: 75.7 KB (75652 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66f60bc6c538a52f00aa1b6a49942bf757f6d9262bbe835fda3d123cce64da2b`  
-		Last Modified: Fri, 20 Nov 2026 04:38:34 GMT  
-		Size: 83.9 MB (83883198 bytes)  
+	-	`sha256:d42bb6bdb670934ac66fc3db5ca03480ad9abcfdfd4fa082af6ebc7f38013755`  
+		Last Modified: Wed, 16 Dec 2026 04:36:38 GMT  
+		Size: 83.9 MB (83883191 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `tomee:11-jre17-Semeru-plume` - unknown; unknown
 
 ```console
-$ docker pull tomee@sha256:83f919e1fc6ff342a059be1873cf740cb1a3085a6f10f37370640c386f98ffec
+$ docker pull tomee@sha256:5ec95fb859455dba691a1b729858cdf431a6e8285d522645b43fada135769e0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4237990 bytes)**  
+-	Total Size: **4.5 MB (4454169 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:97078d28a1d29a5090bff60076f3de8fb48a172179a476f03f93029e2cdf4776`
+-	Image ID: `sha256:e4df1a03b215d5bae2ef11a2a6b8bf401d3ec1f88a853f424a96f5504c8d760d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3fa7f3a92bf6ae67bb6a80707dc45d4976347d332dde959a0d3a0c09313b3f09`  
-		Last Modified: Fri, 20 Nov 2026 04:38:32 GMT  
-		Size: 4.2 MB (4210756 bytes)  
+	-	`sha256:6a6bfee9c459c3f74ce4ca5fb0bdf7db3dca571532d8c306ffa88ea67ac7701c`  
+		Last Modified: Wed, 16 Dec 2026 04:36:36 GMT  
+		Size: 4.4 MB (4426935 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:aaaacc501e50fe4890686d9f06c5f18e7506bc56104ce074eac8a83ec3b21fcd`  
-		Last Modified: Fri, 20 Nov 2026 04:38:32 GMT  
+	-	`sha256:15b9fa80de7b1d75cbbff94b494208a6251c15c16b7b7fb7648c0fa9b13a63d3`  
+		Last Modified: Wed, 16 Dec 2026 04:36:36 GMT  
 		Size: 27.2 KB (27234 bytes)  
 		MIME: application/vnd.in-toto+json
