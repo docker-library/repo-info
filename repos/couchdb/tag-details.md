@@ -13,7 +13,7 @@
 ## `couchdb:3`
 
 ```console
-$ docker pull couchdb@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece7dd9119470e17
+$ docker pull couchdb@sha256:7a230ebf27b5889f263108ea3d3bb37ae3337302c4a40520ded6571690425214
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26,52 +26,38 @@ $ docker pull couchdb@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece
 ### `couchdb:3` - linux; amd64
 
 ```console
-$ docker pull couchdb@sha256:ab6a15465b006104bb3c54c59ea4250ed6534cbc15f4f4ff02c98e6188e7d2eb
+$ docker pull couchdb@sha256:9200e623878bf4036fdf449355e83bd274a27d28384448cb0d52be7028be7e44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **150.8 MB (150819723 bytes)**  
+-	Total Size: **114.8 MB (114812500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c6945b9c3ac6d07e1a490766c83ee48b02577dbe8831973b4d052c163521acb5`
+-	Image ID: `sha256:f7712d6e4e8133784279e012ec50284c8a6b879942bb4a195e2a9057e09264af`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["\/opt\/couchdb\/bin\/couchdb"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 05:05:00 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 05:05:00 GMT
-RUN groupadd -g 5984 -r couchdb && useradd -u 5984 -d /opt/couchdb -g couchdb couchdb # buildkit
-# Tue, 24 Nov 2026 05:05:07 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:05:09 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 05:05:09 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 05:05:15 GMT
-RUN set -eux;     apt-get update;     apt-get install -y curl;     export GNUPGHOME="$(mktemp -d)";     curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import keys.asc;     gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     command -v gpgconf && gpgconf --kill all || :;     rm -rf "$GNUPGHOME";     apt purge -y --autoremove curl;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:05:15 GMT
-ENV COUCHDB_VERSION=3.5.3
-# Tue, 24 Nov 2026 05:05:15 GMT
-RUN . /etc/os-release;     echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ ${VERSION_CODENAME} main" |         tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-RUN set -eux;     apt-get update;         echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y couchdb="$COUCHDB_VERSION"~trixie ;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:15:35 GMT
+RUN set -eux;     groupadd -g 5984 -r couchdb;     useradd -u 5984 -d /opt/couchdb -g couchdb couchdb;         apt-get update;     apt-get install -y --no-install-recommends ca-certificates curl gnupg tini;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         couchdb="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean;         rm -rf /opt/couchdb/nouveau /opt/couchdb/etc/nouveau.yaml;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb         \( -path /opt/couchdb/bin -o -path '/opt/couchdb/erts-*' -o -path /opt/couchdb/lib             -o -path /opt/couchdb/releases -o -path /opt/couchdb/share \) -prune         -o \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
 COPY --chown=couchdb:couchdb 10-docker-default.ini /opt/couchdb/etc/default.d/ # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 COPY --chown=couchdb:couchdb vm.args /opt/couchdb/etc/ # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-RUN ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 VOLUME [/opt/couchdb/data]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 EXPOSE map[4369/tcp:{} 5984/tcp:{} 9100/tcp:{}]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 CMD ["/opt/couchdb/bin/couchdb"]
 ```
 
@@ -80,120 +66,82 @@ CMD ["/opt/couchdb/bin/couchdb"]
 		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
 		Size: 29.8 MB (29842182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b7d804ac57f8c2ec8b39e14b6ff572590f31545ac570d157e1b483c63a634a8`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 1.2 KB (1182 bytes)  
+	-	`sha256:dbd39e52efbe378398b937abdf747183b106fe8f4e3375994f759d0f887b80f6`  
+		Last Modified: Wed, 16 Dec 2026 01:15:53 GMT  
+		Size: 85.0 MB (84966554 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a09256f60abeed59e5ef8b75733c51eff510a91e269b7d7c13b3314c2f643d5e`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 7.5 MB (7491328 bytes)  
+	-	`sha256:c8b77172b559405bfed6284ad6c58e08d0a3b54515729009d8abfab01d1ea948`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 376.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:395e82df8563dcd53e4fcdaaf805f1b1d9a24666f3e6e45e72c0f011134e4294`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 417.4 KB (417442 bytes)  
+	-	`sha256:572c1885982f6131171aed5821d51d4bbd8c4b81fd764c22b7ff982ad21f984d`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 1.2 KB (1245 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0864d727290a0d179825b68b8cd3ec3a4c3ca0e4e768505141ebd2e99cf1254f`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 338.6 KB (338569 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f976b63bfd9cba2239d0c09cc9f9926adc2684fea5a465e7763e6d29ebc19a81`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 273.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d7ab6044c5b0238618cf72cf58bcd860faee3963b0f57b47c0929b686a35488`  
-		Last Modified: Tue, 24 Nov 2026 05:05:45 GMT  
-		Size: 112.7 MB (112724769 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8eb8bf0c92bb91d47ce626197ad38586fa67c32bb850ccfcc1f3ad9ee3b52873`  
-		Last Modified: Tue, 24 Nov 2026 05:05:43 GMT  
-		Size: 382.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43c71f8625e5f92c87d30bf9073c08d6764f1aba4376f66aa5a54943b182839d`  
-		Last Modified: Tue, 24 Nov 2026 05:05:43 GMT  
-		Size: 1.2 KB (1247 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a54d9470ef0c361868f9c19ad02b50cbf37742e309aff4e22c77020a65591fb`  
-		Last Modified: Tue, 24 Nov 2026 05:05:44 GMT  
-		Size: 2.2 KB (2227 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fdf8a1ef4938ec75ae0952bb3bd3bc91b2a5d144cf577bb6f684cd4f2dde99a7`  
-		Last Modified: Tue, 24 Nov 2026 05:05:44 GMT  
-		Size: 122.0 B  
+	-	`sha256:25d58b407bcfeb46dabf3d45917e29b9f4399e3cee04370249b2b58adb4ec0ad`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 2.1 KB (2143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:3` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:23215ce347546c2fb3d94fb4a84c2ae2b7ff1f7ec0e94312c302208edafed51b
+$ docker pull couchdb@sha256:664c5007bbe13acde8d0a9b6150571724786dba510198ec4af6c077c680b994c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4225992 bytes)**  
+-	Total Size: **3.6 MB (3593528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:74ab29d2d26b905b70ce00e1e6bb35f576701f0392a6a9563e0a80375019c933`
+-	Image ID: `sha256:4d5f4f3244473fcd3ba1422e417cc42e0d3248a160f304834da98f472a923863`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e74795fa0033756b4dfeca72816aea152323cc202dd52822cee62c49fa8237c`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 4.2 MB (4194635 bytes)  
+	-	`sha256:99e38b9319ff9776edc41624ef0f0fe89dd0b16ba80417010bdb55ae0a08f18c`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 3.6 MB (3572688 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57a52197e5ac8bea42071fe62214ebe9d1d165236813413c770388ee4b5255f5`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 31.4 KB (31357 bytes)  
+	-	`sha256:4d1acc609f5725178cf48bf2cc8d0d713cb0d0d8bb3cea1b624808d3f92d5f04`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 20.8 KB (20840 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `couchdb:3` - linux; arm64 variant v8
 
 ```console
-$ docker pull couchdb@sha256:f2dab0778256e208cf46b7fd1993ed6a82e11c31acbe0d735ab2497674e34b2a
+$ docker pull couchdb@sha256:16a42d63b9e19790f724054fc54bb9f00a114412ae37dcb9d90b83347dbaccc2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **150.5 MB (150539026 bytes)**  
+-	Total Size: **115.1 MB (115074237 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:635880af5f2510aed5ffb0dd4d68c9154afb0cdcf09deea501579ff682eb6504`
+-	Image ID: `sha256:6e6e9490eda80bba8a31278065e8cf8e418efca91825a95ba5c8ecba0cfcb057`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["\/opt\/couchdb\/bin\/couchdb"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:43:44 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 04:43:44 GMT
-RUN groupadd -g 5984 -r couchdb && useradd -u 5984 -d /opt/couchdb -g couchdb couchdb # buildkit
-# Tue, 24 Nov 2026 04:43:52 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:43:55 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 04:43:55 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 04:44:03 GMT
-RUN set -eux;     apt-get update;     apt-get install -y curl;     export GNUPGHOME="$(mktemp -d)";     curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import keys.asc;     gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     command -v gpgconf && gpgconf --kill all || :;     rm -rf "$GNUPGHOME";     apt purge -y --autoremove curl;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:44:03 GMT
-ENV COUCHDB_VERSION=3.5.3
-# Tue, 24 Nov 2026 04:44:03 GMT
-RUN . /etc/os-release;     echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ ${VERSION_CODENAME} main" |         tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-RUN set -eux;     apt-get update;         echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y couchdb="$COUCHDB_VERSION"~trixie ;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:17:47 GMT
+RUN set -eux;     groupadd -g 5984 -r couchdb;     useradd -u 5984 -d /opt/couchdb -g couchdb couchdb;         apt-get update;     apt-get install -y --no-install-recommends ca-certificates curl gnupg tini;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         couchdb="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean;         rm -rf /opt/couchdb/nouveau /opt/couchdb/etc/nouveau.yaml;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb         \( -path /opt/couchdb/bin -o -path '/opt/couchdb/erts-*' -o -path /opt/couchdb/lib             -o -path /opt/couchdb/releases -o -path /opt/couchdb/share \) -prune         -o \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
 COPY --chown=couchdb:couchdb 10-docker-default.ini /opt/couchdb/etc/default.d/ # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 COPY --chown=couchdb:couchdb vm.args /opt/couchdb/etc/ # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-RUN ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 VOLUME [/opt/couchdb/data]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 EXPOSE map[4369/tcp:{} 5984/tcp:{} 9100/tcp:{}]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 CMD ["/opt/couchdb/bin/couchdb"]
 ```
 
@@ -202,75 +150,51 @@ CMD ["/opt/couchdb/bin/couchdb"]
 		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
 		Size: 30.2 MB (30198034 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:319217f5f7adfac14c9bd1ac84f564e13d295d93a71d5fbb429db47100b212bd`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 1.2 KB (1181 bytes)  
+	-	`sha256:8e3fe215a4c155cb446c799e4bc90663b6205a70b2a14848488c70847b030620`  
+		Last Modified: Wed, 16 Dec 2026 01:18:04 GMT  
+		Size: 84.9 MB (84872436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1035deb607672672c69482f47895efafb47a8087f28d652edeca83745cd7ee5`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 7.3 MB (7257884 bytes)  
+	-	`sha256:312da8f4af9d5c399cf7786e02148b84b026c2948203f0fb8e3502a47b44af7a`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 378.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf1bcc9d65d2951ab9e2dacb84f57ebb617e9adb59b4fb1b31d3e8e58cbd2fcb`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 382.5 KB (382458 bytes)  
+	-	`sha256:8668a15fb18fbb83f8e58a4cac15a1a931f512980d80479ef595d4992cff042b`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 1.2 KB (1246 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6578e2838a5a4b187c9c2dc94ef02dea3ffa94f0752b4008d593b39f06e84a5`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 338.8 KB (338777 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5053d71057c4b3de56a591035c60236d90afbc836305b9eb242ce7c84c29afa`  
-		Last Modified: Tue, 24 Nov 2026 04:44:32 GMT  
-		Size: 273.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:60ebddc56fb7db6a9ac5bcf6eacf31eee9eb7c97b9f99f24726af21d4efda0f7`  
-		Last Modified: Tue, 24 Nov 2026 04:44:35 GMT  
-		Size: 112.4 MB (112356444 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae6fb4692978e557d96f74a54081e8edca12476c478a625236b643b9d968e3bc`  
-		Last Modified: Tue, 24 Nov 2026 04:44:32 GMT  
-		Size: 380.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5fb30c33e56efd270892d7c32d5840ae26ac2ed6b2a2c329f6fb6ff1b9d01245`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 1.2 KB (1244 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:553bc7988c099dab05030552a64278cd39bfd7dff4ddb26a09cd8b29a9cd9b92`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 2.2 KB (2229 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:649fab43f3d06ac32ac8e1952e238e42d5130142debe333b3c6f9b55062ae61c`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 122.0 B  
+	-	`sha256:2d8e03cda9265e8d3577a5ba7c0670abe1cd9f74f05d1b0c3c79bdf93bc92d40`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 2.1 KB (2143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:3` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:1d7656fd90f34f47dafca5ea81cca0a1d1db4962c69698c6cd398623757894ca
+$ docker pull couchdb@sha256:f3f463ded5dd4137f7e51840efd5c4cf5fd24ef9a1f983a20b8d27693d6fdd5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4226483 bytes)**  
+-	Total Size: **3.6 MB (3593949 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e993a5dca4ed188670b625968448b7424e2ec396e820e7094326bde4332b1f5c`
+-	Image ID: `sha256:b239e7e45823797463a3367dcf828547005316087ccd180c399ec73b53962b47`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:be4e7970f678830a3991c26eecb2e3e13303bf497efa14e5cae064e5e775cce1`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 4.2 MB (4194931 bytes)  
+	-	`sha256:b0dd7da6d9e9f94c54919b9c7989f2549bad3d35ccfcaa1aff554e8d26102c32`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 3.6 MB (3573005 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3406e6a572577420d57747f40c378e3741226cb62b4fe15d132e46577d0be902`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 31.6 KB (31552 bytes)  
+	-	`sha256:feac487c63bef136b8d88076c9e1675254787ca879a338409f3134c6b68ff1b9`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 20.9 KB (20944 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `couchdb:3-nouveau`
 
 ```console
-$ docker pull couchdb@sha256:204f85ffe8682260d0091ea4a77591ebdd2eb6fda01823a9d3a9599db76bca6b
+$ docker pull couchdb@sha256:29a5692d4cb5020634ee8941f7baf7ed34711cea27b8c73a44dcbf3739e2502e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -283,43 +207,34 @@ $ docker pull couchdb@sha256:204f85ffe8682260d0091ea4a77591ebdd2eb6fda01823a9d3a
 ### `couchdb:3-nouveau` - linux; amd64
 
 ```console
-$ docker pull couchdb@sha256:eff41ac7bc82fced58def301ecb9c37308d26d894efd8cd0b19189dbfb8a2e07
+$ docker pull couchdb@sha256:2915f6ce720ae91ca7a9ec7f62eab65861b5724eb0632f9a5a9105e851534213
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **151.1 MB (151110429 bytes)**  
+-	Total Size: **150.1 MB (150065626 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1f325d63c1c11c1b443bcc49c1dfc3eb09bdb141677acef6f68b131d5a5831ef`
+-	Image ID: `sha256:dc87d56680e8e3063e4995096f7aea2fa88e347709e2f1d329c36b273a4813cd`
+-	Entrypoint: `["tini","--"]`
 -	Default Command: `["\/usr\/bin\/java","-server","-Djava.awt.headless=true","-Xmx2g","-jar","\/opt\/nouveau\/lib\/nouveau-1.0-SNAPSHOT.jar","server","\/opt\/nouveau\/etc\/nouveau.yaml"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:24 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 04:39:24 GMT
-RUN groupadd -g 5984 -r nouveau && useradd -u 5984 -d /opt/nouveau -g nouveau nouveau # buildkit
-# Tue, 24 Nov 2026 04:39:30 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:39:35 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         openjdk-21-jre-headless      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:39:38 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Wed, 16 Dec 2026 01:15:39 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 04:39:43 GMT
-RUN set -eux;    apt-get update;    apt-get install -y curl;    export GNUPGHOME="$(mktemp -d)";    curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;    gpg --batch --import keys.asc;    gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;    command -v gpgconf && gpgconf --kill all || :;    rm -rf "$GNUPGHOME";    apt purge -y --autoremove curl;    rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:39:43 GMT
-RUN . /etc/os-release;    echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ trixie main" |        tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 04:39:48 GMT
-RUN set -eux;     apt-get update;         echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends             couchdb-nouveau=3.5.3~trixie;     rm -rf /var/lib/apt/lists/*;     chown -R nouveau:nouveau /opt/nouveau # buildkit
-# Tue, 24 Nov 2026 04:39:48 GMT
-COPY --chown=nouveau:nouveau nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
-# Tue, 24 Nov 2026 04:39:48 GMT
+# Wed, 16 Dec 2026 01:15:39 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:15:39 GMT
+RUN set -eux;     groupadd -g 5984 -r nouveau;     useradd -u 5984 -d /opt/nouveau -g nouveau nouveau;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         gnupg         openjdk-21-jre-headless         tini     ;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove curl gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends         couchdb-nouveau="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean # buildkit
+# Wed, 16 Dec 2026 01:15:39 GMT
+COPY nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
+# Wed, 16 Dec 2026 01:15:39 GMT
 VOLUME [/opt/nouveau/data]
-# Tue, 24 Nov 2026 04:39:48 GMT
+# Wed, 16 Dec 2026 01:15:39 GMT
 EXPOSE map[5987/tcp:{} 5988/tcp:{}]
-# Tue, 24 Nov 2026 04:39:48 GMT
+# Wed, 16 Dec 2026 01:15:39 GMT
+ENTRYPOINT ["tini" "--"]
+# Wed, 16 Dec 2026 01:15:39 GMT
 CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/nouveau/lib/nouveau-1.0-SNAPSHOT.jar" "server" "/opt/nouveau/etc/nouveau.yaml"]
 ```
 
@@ -328,103 +243,70 @@ CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/
 		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
 		Size: 29.8 MB (29842182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:63076bbfc752a4c1a59329122a4291a10523474e16770ae4d8653b754746b1e5`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 1.2 KB (1180 bytes)  
+	-	`sha256:3b13f1ecbe521c9ed31f70b45c03c4b0d707c1c8e39c9f20b779dbf209577ed3`  
+		Last Modified: Wed, 16 Dec 2026 01:16:41 GMT  
+		Size: 120.2 MB (120223026 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:455f75e18d0c284faad48d9204a392d5e37b8ce06b28240b96904f279e87af05`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 7.5 MB (7491318 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:345201dd8bf7edcb8616b5527fa9610abd654711d480c38acf3dc7a921fed9fb`  
-		Last Modified: Tue, 24 Nov 2026 04:40:03 GMT  
-		Size: 70.2 MB (70193391 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2590974fb91977ca6ed7658ff5fefb31cd865cda2dc60d4bab9b55c7823e016f`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 425.8 KB (425800 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f088a1159ba18abc8657a5110e868328c5b53c7d80ce8e456be86cef30a40dd7`  
-		Last Modified: Tue, 24 Nov 2026 04:40:03 GMT  
-		Size: 347.4 KB (347391 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8efa3ec1af941e90af94268d0ff74f59c254eb1753107d134798fca02afd7e65`  
-		Last Modified: Tue, 24 Nov 2026 04:40:03 GMT  
-		Size: 273.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70732e1fe2bb360cff6993aff900956c3d92b90afb3ea01f59c276ba8ebc3766`  
-		Last Modified: Tue, 24 Nov 2026 04:40:04 GMT  
-		Size: 42.8 MB (42808476 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ffb451a89b95759c3299b004dc1e04fe07674f341b4b105a418fb73f353f999`  
-		Last Modified: Tue, 24 Nov 2026 04:40:04 GMT  
+	-	`sha256:03b2f4d741984e098647f702f9b1bfeb78715ce191a4c7b862f8b4cbbd903c36`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
 		Size: 418.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:3-nouveau` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:24707176dce3fcafd78ea2b8d26a51051ee34b35a6381d50fe975d0f9a8c4b15
+$ docker pull couchdb@sha256:1fcfe1b0ca57e34a231d40752bad37661d7da36077aed527f89f4ed821e6d125
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3393373 bytes)**  
+-	Total Size: **3.0 MB (3004812 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5da8aadd4ec22427bdf98d4f5e1d9d9ba955cc0a30934b820bd1ed132a934cd2`
+-	Image ID: `sha256:e5cdb163f32f7d20fadb20da1af9450fb4b78c5cbfa2b0ca4414709da8bc5cac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:185fd5011ff29757e6d79e36f89eb2af18efaee6f0ddd6bf4c74d105150b7f96`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 3.4 MB (3369116 bytes)  
+	-	`sha256:42c94d52464798c468367fee3dd961ea5c3ca35c57d58b8368efd9125b069344`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
+		Size: 3.0 MB (2990670 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4b3e593462608ce551b8ce90a656682e943e3d7390bb2322fbbb0b03a0b57884`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 24.3 KB (24257 bytes)  
+	-	`sha256:0ad4bdd23f7221cb6cdd20cea0d64b84a07be70c8318a3c6dad7689c0e5e0c0f`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
+		Size: 14.1 KB (14142 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `couchdb:3-nouveau` - linux; arm64 variant v8
 
 ```console
-$ docker pull couchdb@sha256:55f8a443d7fef54e8a9d2e2e8510676efd0ae48e3ac59b294b26662b86677e5d
+$ docker pull couchdb@sha256:c4a821cd27350a0c7ac02a3b33fcb4a8674a5015d975f95438bbef9cb7fed4dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **150.3 MB (150261960 bytes)**  
+-	Total Size: **149.8 MB (149771026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf244d79e661ef9d756e81ec447cad74bc54e68f872cc494e45dc153da3cea2b`
+-	Image ID: `sha256:832bbdc26db60ea7cec12dc7d25b393293f040755ffe3b461677e3cdd2715f14`
+-	Entrypoint: `["tini","--"]`
 -	Default Command: `["\/usr\/bin\/java","-server","-Djava.awt.headless=true","-Xmx2g","-jar","\/opt\/nouveau\/lib\/nouveau-1.0-SNAPSHOT.jar","server","\/opt\/nouveau\/etc\/nouveau.yaml"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:43:44 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 04:43:44 GMT
-RUN groupadd -g 5984 -r nouveau && useradd -u 5984 -d /opt/nouveau -g nouveau nouveau # buildkit
-# Tue, 24 Nov 2026 04:43:52 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:43:58 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         openjdk-21-jre-headless      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:44:01 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 04:44:01 GMT
+# Wed, 16 Dec 2026 01:17:56 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 04:44:06 GMT
-RUN set -eux;    apt-get update;    apt-get install -y curl;    export GNUPGHOME="$(mktemp -d)";    curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;    gpg --batch --import keys.asc;    gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;    command -v gpgconf && gpgconf --kill all || :;    rm -rf "$GNUPGHOME";    apt purge -y --autoremove curl;    rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:44:06 GMT
-RUN . /etc/os-release;    echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ trixie main" |        tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 04:44:12 GMT
-RUN set -eux;     apt-get update;         echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends             couchdb-nouveau=3.5.3~trixie;     rm -rf /var/lib/apt/lists/*;     chown -R nouveau:nouveau /opt/nouveau # buildkit
-# Tue, 24 Nov 2026 04:44:12 GMT
-COPY --chown=nouveau:nouveau nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
-# Tue, 24 Nov 2026 04:44:12 GMT
+# Wed, 16 Dec 2026 01:17:56 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:17:56 GMT
+RUN set -eux;     groupadd -g 5984 -r nouveau;     useradd -u 5984 -d /opt/nouveau -g nouveau nouveau;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         gnupg         openjdk-21-jre-headless         tini     ;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove curl gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends         couchdb-nouveau="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean # buildkit
+# Wed, 16 Dec 2026 01:17:56 GMT
+COPY nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
+# Wed, 16 Dec 2026 01:17:56 GMT
 VOLUME [/opt/nouveau/data]
-# Tue, 24 Nov 2026 04:44:12 GMT
+# Wed, 16 Dec 2026 01:17:56 GMT
 EXPOSE map[5987/tcp:{} 5988/tcp:{}]
-# Tue, 24 Nov 2026 04:44:12 GMT
+# Wed, 16 Dec 2026 01:17:56 GMT
+ENTRYPOINT ["tini" "--"]
+# Wed, 16 Dec 2026 01:17:56 GMT
 CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/nouveau/lib/nouveau-1.0-SNAPSHOT.jar" "server" "/opt/nouveau/etc/nouveau.yaml"]
 ```
 
@@ -433,67 +315,43 @@ CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/
 		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
 		Size: 30.2 MB (30198034 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a787192fe9dd3f920558c9cd62a77369e1d02186c358c60f63f772ef4fe3ecef`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 1.2 KB (1180 bytes)  
+	-	`sha256:19f17a442f94b3417f64211ce406eb0fa5cd94d7f0eb7b27c07dba11c703c280`  
+		Last Modified: Wed, 16 Dec 2026 01:18:44 GMT  
+		Size: 119.6 MB (119572572 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:11c6690598d5cf1b8205fc00bc47e45b8104a6a25557e43339e14fd5dc0f35f4`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 7.3 MB (7257809 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf5248b411efc6e978acefcf537252f542dc676f20cea2e41702d984bb117d47`  
-		Last Modified: Tue, 24 Nov 2026 04:44:28 GMT  
-		Size: 69.3 MB (69334420 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6344422b1214d85e670a29748ff17b3494905fced38ee585db6a4581c65a745`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 390.2 KB (390175 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:662940857aca4cec7d4b2ec30ad12156f1cb43c0909ad037c04599603a494a62`  
-		Last Modified: Tue, 24 Nov 2026 04:44:27 GMT  
-		Size: 347.4 KB (347371 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66fbcdd4d6f0c43ca39ca1bbe1fb2ffe9b47945b0a8f15b4253b5407fb72f434`  
-		Last Modified: Tue, 24 Nov 2026 04:44:27 GMT  
-		Size: 274.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b048491b930ac8c0cad5857347d231806bccae6fa81a6a49d9af6017404b34e`  
-		Last Modified: Tue, 24 Nov 2026 04:44:29 GMT  
-		Size: 42.7 MB (42732279 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61d1856427162d91aed3d1b5bd17f469456cd6f069a9f8d135cad5c46bb5086d`  
-		Last Modified: Tue, 24 Nov 2026 04:44:28 GMT  
-		Size: 418.0 B  
+	-	`sha256:4398f5a2542f38c9ed4c363a94fa2f9548c86e716e0b38e3f8df73d2275d8c13`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 420.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:3-nouveau` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:1cf9511839fc0add52346e50133f01ce4713e06f6623369deab4d342fe62d25b
+$ docker pull couchdb@sha256:f513096165cc54b362151aca75383756f8814232b72fd3f50f1353b33326fbb7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3392196 bytes)**  
+-	Total Size: **3.0 MB (3003558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd5103fb5ea8c6c8292c6d05a71bb101ed37ca98297a37408d18f00c11caab41`
+-	Image ID: `sha256:48b21282eb35c1f93e1b525326ead0dc6283c9f04241b27ed262d0caac2b64fa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bd844683cdea16e90b9b1e3aba31e7084bb94b7611e2596c16f363077f6a716b`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 3.4 MB (3367757 bytes)  
+	-	`sha256:0b09258816c600c9bf012bae396465b3045a03095cf09bc45c9e0a2df340b58a`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 3.0 MB (2989324 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fc9b37b0f63d78a77e26dfce287c469e558354e61adc1aa2e5bf1bc4494a584c`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 24.4 KB (24439 bytes)  
+	-	`sha256:5f637e574d346b4b9854a5f3ff1a0326785a92796c11ab8f0bbbe1f20675d0c1`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 14.2 KB (14234 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `couchdb:3.5`
 
 ```console
-$ docker pull couchdb@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece7dd9119470e17
+$ docker pull couchdb@sha256:7a230ebf27b5889f263108ea3d3bb37ae3337302c4a40520ded6571690425214
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -506,52 +364,38 @@ $ docker pull couchdb@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece
 ### `couchdb:3.5` - linux; amd64
 
 ```console
-$ docker pull couchdb@sha256:ab6a15465b006104bb3c54c59ea4250ed6534cbc15f4f4ff02c98e6188e7d2eb
+$ docker pull couchdb@sha256:9200e623878bf4036fdf449355e83bd274a27d28384448cb0d52be7028be7e44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **150.8 MB (150819723 bytes)**  
+-	Total Size: **114.8 MB (114812500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c6945b9c3ac6d07e1a490766c83ee48b02577dbe8831973b4d052c163521acb5`
+-	Image ID: `sha256:f7712d6e4e8133784279e012ec50284c8a6b879942bb4a195e2a9057e09264af`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["\/opt\/couchdb\/bin\/couchdb"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 05:05:00 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 05:05:00 GMT
-RUN groupadd -g 5984 -r couchdb && useradd -u 5984 -d /opt/couchdb -g couchdb couchdb # buildkit
-# Tue, 24 Nov 2026 05:05:07 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:05:09 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 05:05:09 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 05:05:15 GMT
-RUN set -eux;     apt-get update;     apt-get install -y curl;     export GNUPGHOME="$(mktemp -d)";     curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import keys.asc;     gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     command -v gpgconf && gpgconf --kill all || :;     rm -rf "$GNUPGHOME";     apt purge -y --autoremove curl;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:05:15 GMT
-ENV COUCHDB_VERSION=3.5.3
-# Tue, 24 Nov 2026 05:05:15 GMT
-RUN . /etc/os-release;     echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ ${VERSION_CODENAME} main" |         tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-RUN set -eux;     apt-get update;         echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y couchdb="$COUCHDB_VERSION"~trixie ;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:15:35 GMT
+RUN set -eux;     groupadd -g 5984 -r couchdb;     useradd -u 5984 -d /opt/couchdb -g couchdb couchdb;         apt-get update;     apt-get install -y --no-install-recommends ca-certificates curl gnupg tini;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         couchdb="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean;         rm -rf /opt/couchdb/nouveau /opt/couchdb/etc/nouveau.yaml;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb         \( -path /opt/couchdb/bin -o -path '/opt/couchdb/erts-*' -o -path /opt/couchdb/lib             -o -path /opt/couchdb/releases -o -path /opt/couchdb/share \) -prune         -o \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
 COPY --chown=couchdb:couchdb 10-docker-default.ini /opt/couchdb/etc/default.d/ # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 COPY --chown=couchdb:couchdb vm.args /opt/couchdb/etc/ # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-RUN ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 VOLUME [/opt/couchdb/data]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 EXPOSE map[4369/tcp:{} 5984/tcp:{} 9100/tcp:{}]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 CMD ["/opt/couchdb/bin/couchdb"]
 ```
 
@@ -560,120 +404,82 @@ CMD ["/opt/couchdb/bin/couchdb"]
 		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
 		Size: 29.8 MB (29842182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b7d804ac57f8c2ec8b39e14b6ff572590f31545ac570d157e1b483c63a634a8`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 1.2 KB (1182 bytes)  
+	-	`sha256:dbd39e52efbe378398b937abdf747183b106fe8f4e3375994f759d0f887b80f6`  
+		Last Modified: Wed, 16 Dec 2026 01:15:53 GMT  
+		Size: 85.0 MB (84966554 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a09256f60abeed59e5ef8b75733c51eff510a91e269b7d7c13b3314c2f643d5e`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 7.5 MB (7491328 bytes)  
+	-	`sha256:c8b77172b559405bfed6284ad6c58e08d0a3b54515729009d8abfab01d1ea948`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 376.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:395e82df8563dcd53e4fcdaaf805f1b1d9a24666f3e6e45e72c0f011134e4294`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 417.4 KB (417442 bytes)  
+	-	`sha256:572c1885982f6131171aed5821d51d4bbd8c4b81fd764c22b7ff982ad21f984d`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 1.2 KB (1245 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0864d727290a0d179825b68b8cd3ec3a4c3ca0e4e768505141ebd2e99cf1254f`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 338.6 KB (338569 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f976b63bfd9cba2239d0c09cc9f9926adc2684fea5a465e7763e6d29ebc19a81`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 273.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d7ab6044c5b0238618cf72cf58bcd860faee3963b0f57b47c0929b686a35488`  
-		Last Modified: Tue, 24 Nov 2026 05:05:45 GMT  
-		Size: 112.7 MB (112724769 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8eb8bf0c92bb91d47ce626197ad38586fa67c32bb850ccfcc1f3ad9ee3b52873`  
-		Last Modified: Tue, 24 Nov 2026 05:05:43 GMT  
-		Size: 382.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43c71f8625e5f92c87d30bf9073c08d6764f1aba4376f66aa5a54943b182839d`  
-		Last Modified: Tue, 24 Nov 2026 05:05:43 GMT  
-		Size: 1.2 KB (1247 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a54d9470ef0c361868f9c19ad02b50cbf37742e309aff4e22c77020a65591fb`  
-		Last Modified: Tue, 24 Nov 2026 05:05:44 GMT  
-		Size: 2.2 KB (2227 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fdf8a1ef4938ec75ae0952bb3bd3bc91b2a5d144cf577bb6f684cd4f2dde99a7`  
-		Last Modified: Tue, 24 Nov 2026 05:05:44 GMT  
-		Size: 122.0 B  
+	-	`sha256:25d58b407bcfeb46dabf3d45917e29b9f4399e3cee04370249b2b58adb4ec0ad`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 2.1 KB (2143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:3.5` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:23215ce347546c2fb3d94fb4a84c2ae2b7ff1f7ec0e94312c302208edafed51b
+$ docker pull couchdb@sha256:664c5007bbe13acde8d0a9b6150571724786dba510198ec4af6c077c680b994c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4225992 bytes)**  
+-	Total Size: **3.6 MB (3593528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:74ab29d2d26b905b70ce00e1e6bb35f576701f0392a6a9563e0a80375019c933`
+-	Image ID: `sha256:4d5f4f3244473fcd3ba1422e417cc42e0d3248a160f304834da98f472a923863`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e74795fa0033756b4dfeca72816aea152323cc202dd52822cee62c49fa8237c`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 4.2 MB (4194635 bytes)  
+	-	`sha256:99e38b9319ff9776edc41624ef0f0fe89dd0b16ba80417010bdb55ae0a08f18c`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 3.6 MB (3572688 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57a52197e5ac8bea42071fe62214ebe9d1d165236813413c770388ee4b5255f5`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 31.4 KB (31357 bytes)  
+	-	`sha256:4d1acc609f5725178cf48bf2cc8d0d713cb0d0d8bb3cea1b624808d3f92d5f04`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 20.8 KB (20840 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `couchdb:3.5` - linux; arm64 variant v8
 
 ```console
-$ docker pull couchdb@sha256:f2dab0778256e208cf46b7fd1993ed6a82e11c31acbe0d735ab2497674e34b2a
+$ docker pull couchdb@sha256:16a42d63b9e19790f724054fc54bb9f00a114412ae37dcb9d90b83347dbaccc2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **150.5 MB (150539026 bytes)**  
+-	Total Size: **115.1 MB (115074237 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:635880af5f2510aed5ffb0dd4d68c9154afb0cdcf09deea501579ff682eb6504`
+-	Image ID: `sha256:6e6e9490eda80bba8a31278065e8cf8e418efca91825a95ba5c8ecba0cfcb057`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["\/opt\/couchdb\/bin\/couchdb"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:43:44 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 04:43:44 GMT
-RUN groupadd -g 5984 -r couchdb && useradd -u 5984 -d /opt/couchdb -g couchdb couchdb # buildkit
-# Tue, 24 Nov 2026 04:43:52 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:43:55 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 04:43:55 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 04:44:03 GMT
-RUN set -eux;     apt-get update;     apt-get install -y curl;     export GNUPGHOME="$(mktemp -d)";     curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import keys.asc;     gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     command -v gpgconf && gpgconf --kill all || :;     rm -rf "$GNUPGHOME";     apt purge -y --autoremove curl;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:44:03 GMT
-ENV COUCHDB_VERSION=3.5.3
-# Tue, 24 Nov 2026 04:44:03 GMT
-RUN . /etc/os-release;     echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ ${VERSION_CODENAME} main" |         tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-RUN set -eux;     apt-get update;         echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y couchdb="$COUCHDB_VERSION"~trixie ;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:17:47 GMT
+RUN set -eux;     groupadd -g 5984 -r couchdb;     useradd -u 5984 -d /opt/couchdb -g couchdb couchdb;         apt-get update;     apt-get install -y --no-install-recommends ca-certificates curl gnupg tini;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         couchdb="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean;         rm -rf /opt/couchdb/nouveau /opt/couchdb/etc/nouveau.yaml;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb         \( -path /opt/couchdb/bin -o -path '/opt/couchdb/erts-*' -o -path /opt/couchdb/lib             -o -path /opt/couchdb/releases -o -path /opt/couchdb/share \) -prune         -o \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
 COPY --chown=couchdb:couchdb 10-docker-default.ini /opt/couchdb/etc/default.d/ # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 COPY --chown=couchdb:couchdb vm.args /opt/couchdb/etc/ # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-RUN ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 VOLUME [/opt/couchdb/data]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 EXPOSE map[4369/tcp:{} 5984/tcp:{} 9100/tcp:{}]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 CMD ["/opt/couchdb/bin/couchdb"]
 ```
 
@@ -682,75 +488,51 @@ CMD ["/opt/couchdb/bin/couchdb"]
 		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
 		Size: 30.2 MB (30198034 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:319217f5f7adfac14c9bd1ac84f564e13d295d93a71d5fbb429db47100b212bd`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 1.2 KB (1181 bytes)  
+	-	`sha256:8e3fe215a4c155cb446c799e4bc90663b6205a70b2a14848488c70847b030620`  
+		Last Modified: Wed, 16 Dec 2026 01:18:04 GMT  
+		Size: 84.9 MB (84872436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1035deb607672672c69482f47895efafb47a8087f28d652edeca83745cd7ee5`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 7.3 MB (7257884 bytes)  
+	-	`sha256:312da8f4af9d5c399cf7786e02148b84b026c2948203f0fb8e3502a47b44af7a`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 378.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf1bcc9d65d2951ab9e2dacb84f57ebb617e9adb59b4fb1b31d3e8e58cbd2fcb`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 382.5 KB (382458 bytes)  
+	-	`sha256:8668a15fb18fbb83f8e58a4cac15a1a931f512980d80479ef595d4992cff042b`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 1.2 KB (1246 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6578e2838a5a4b187c9c2dc94ef02dea3ffa94f0752b4008d593b39f06e84a5`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 338.8 KB (338777 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5053d71057c4b3de56a591035c60236d90afbc836305b9eb242ce7c84c29afa`  
-		Last Modified: Tue, 24 Nov 2026 04:44:32 GMT  
-		Size: 273.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:60ebddc56fb7db6a9ac5bcf6eacf31eee9eb7c97b9f99f24726af21d4efda0f7`  
-		Last Modified: Tue, 24 Nov 2026 04:44:35 GMT  
-		Size: 112.4 MB (112356444 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae6fb4692978e557d96f74a54081e8edca12476c478a625236b643b9d968e3bc`  
-		Last Modified: Tue, 24 Nov 2026 04:44:32 GMT  
-		Size: 380.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5fb30c33e56efd270892d7c32d5840ae26ac2ed6b2a2c329f6fb6ff1b9d01245`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 1.2 KB (1244 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:553bc7988c099dab05030552a64278cd39bfd7dff4ddb26a09cd8b29a9cd9b92`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 2.2 KB (2229 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:649fab43f3d06ac32ac8e1952e238e42d5130142debe333b3c6f9b55062ae61c`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 122.0 B  
+	-	`sha256:2d8e03cda9265e8d3577a5ba7c0670abe1cd9f74f05d1b0c3c79bdf93bc92d40`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 2.1 KB (2143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:3.5` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:1d7656fd90f34f47dafca5ea81cca0a1d1db4962c69698c6cd398623757894ca
+$ docker pull couchdb@sha256:f3f463ded5dd4137f7e51840efd5c4cf5fd24ef9a1f983a20b8d27693d6fdd5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4226483 bytes)**  
+-	Total Size: **3.6 MB (3593949 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e993a5dca4ed188670b625968448b7424e2ec396e820e7094326bde4332b1f5c`
+-	Image ID: `sha256:b239e7e45823797463a3367dcf828547005316087ccd180c399ec73b53962b47`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:be4e7970f678830a3991c26eecb2e3e13303bf497efa14e5cae064e5e775cce1`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 4.2 MB (4194931 bytes)  
+	-	`sha256:b0dd7da6d9e9f94c54919b9c7989f2549bad3d35ccfcaa1aff554e8d26102c32`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 3.6 MB (3573005 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3406e6a572577420d57747f40c378e3741226cb62b4fe15d132e46577d0be902`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 31.6 KB (31552 bytes)  
+	-	`sha256:feac487c63bef136b8d88076c9e1675254787ca879a338409f3134c6b68ff1b9`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 20.9 KB (20944 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `couchdb:3.5-nouveau`
 
 ```console
-$ docker pull couchdb@sha256:204f85ffe8682260d0091ea4a77591ebdd2eb6fda01823a9d3a9599db76bca6b
+$ docker pull couchdb@sha256:29a5692d4cb5020634ee8941f7baf7ed34711cea27b8c73a44dcbf3739e2502e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -763,43 +545,34 @@ $ docker pull couchdb@sha256:204f85ffe8682260d0091ea4a77591ebdd2eb6fda01823a9d3a
 ### `couchdb:3.5-nouveau` - linux; amd64
 
 ```console
-$ docker pull couchdb@sha256:eff41ac7bc82fced58def301ecb9c37308d26d894efd8cd0b19189dbfb8a2e07
+$ docker pull couchdb@sha256:2915f6ce720ae91ca7a9ec7f62eab65861b5724eb0632f9a5a9105e851534213
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **151.1 MB (151110429 bytes)**  
+-	Total Size: **150.1 MB (150065626 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1f325d63c1c11c1b443bcc49c1dfc3eb09bdb141677acef6f68b131d5a5831ef`
+-	Image ID: `sha256:dc87d56680e8e3063e4995096f7aea2fa88e347709e2f1d329c36b273a4813cd`
+-	Entrypoint: `["tini","--"]`
 -	Default Command: `["\/usr\/bin\/java","-server","-Djava.awt.headless=true","-Xmx2g","-jar","\/opt\/nouveau\/lib\/nouveau-1.0-SNAPSHOT.jar","server","\/opt\/nouveau\/etc\/nouveau.yaml"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:24 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 04:39:24 GMT
-RUN groupadd -g 5984 -r nouveau && useradd -u 5984 -d /opt/nouveau -g nouveau nouveau # buildkit
-# Tue, 24 Nov 2026 04:39:30 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:39:35 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         openjdk-21-jre-headless      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:39:38 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Wed, 16 Dec 2026 01:15:39 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 04:39:43 GMT
-RUN set -eux;    apt-get update;    apt-get install -y curl;    export GNUPGHOME="$(mktemp -d)";    curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;    gpg --batch --import keys.asc;    gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;    command -v gpgconf && gpgconf --kill all || :;    rm -rf "$GNUPGHOME";    apt purge -y --autoremove curl;    rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:39:43 GMT
-RUN . /etc/os-release;    echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ trixie main" |        tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 04:39:48 GMT
-RUN set -eux;     apt-get update;         echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends             couchdb-nouveau=3.5.3~trixie;     rm -rf /var/lib/apt/lists/*;     chown -R nouveau:nouveau /opt/nouveau # buildkit
-# Tue, 24 Nov 2026 04:39:48 GMT
-COPY --chown=nouveau:nouveau nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
-# Tue, 24 Nov 2026 04:39:48 GMT
+# Wed, 16 Dec 2026 01:15:39 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:15:39 GMT
+RUN set -eux;     groupadd -g 5984 -r nouveau;     useradd -u 5984 -d /opt/nouveau -g nouveau nouveau;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         gnupg         openjdk-21-jre-headless         tini     ;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove curl gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends         couchdb-nouveau="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean # buildkit
+# Wed, 16 Dec 2026 01:15:39 GMT
+COPY nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
+# Wed, 16 Dec 2026 01:15:39 GMT
 VOLUME [/opt/nouveau/data]
-# Tue, 24 Nov 2026 04:39:48 GMT
+# Wed, 16 Dec 2026 01:15:39 GMT
 EXPOSE map[5987/tcp:{} 5988/tcp:{}]
-# Tue, 24 Nov 2026 04:39:48 GMT
+# Wed, 16 Dec 2026 01:15:39 GMT
+ENTRYPOINT ["tini" "--"]
+# Wed, 16 Dec 2026 01:15:39 GMT
 CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/nouveau/lib/nouveau-1.0-SNAPSHOT.jar" "server" "/opt/nouveau/etc/nouveau.yaml"]
 ```
 
@@ -808,103 +581,70 @@ CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/
 		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
 		Size: 29.8 MB (29842182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:63076bbfc752a4c1a59329122a4291a10523474e16770ae4d8653b754746b1e5`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 1.2 KB (1180 bytes)  
+	-	`sha256:3b13f1ecbe521c9ed31f70b45c03c4b0d707c1c8e39c9f20b779dbf209577ed3`  
+		Last Modified: Wed, 16 Dec 2026 01:16:41 GMT  
+		Size: 120.2 MB (120223026 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:455f75e18d0c284faad48d9204a392d5e37b8ce06b28240b96904f279e87af05`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 7.5 MB (7491318 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:345201dd8bf7edcb8616b5527fa9610abd654711d480c38acf3dc7a921fed9fb`  
-		Last Modified: Tue, 24 Nov 2026 04:40:03 GMT  
-		Size: 70.2 MB (70193391 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2590974fb91977ca6ed7658ff5fefb31cd865cda2dc60d4bab9b55c7823e016f`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 425.8 KB (425800 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f088a1159ba18abc8657a5110e868328c5b53c7d80ce8e456be86cef30a40dd7`  
-		Last Modified: Tue, 24 Nov 2026 04:40:03 GMT  
-		Size: 347.4 KB (347391 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8efa3ec1af941e90af94268d0ff74f59c254eb1753107d134798fca02afd7e65`  
-		Last Modified: Tue, 24 Nov 2026 04:40:03 GMT  
-		Size: 273.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70732e1fe2bb360cff6993aff900956c3d92b90afb3ea01f59c276ba8ebc3766`  
-		Last Modified: Tue, 24 Nov 2026 04:40:04 GMT  
-		Size: 42.8 MB (42808476 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ffb451a89b95759c3299b004dc1e04fe07674f341b4b105a418fb73f353f999`  
-		Last Modified: Tue, 24 Nov 2026 04:40:04 GMT  
+	-	`sha256:03b2f4d741984e098647f702f9b1bfeb78715ce191a4c7b862f8b4cbbd903c36`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
 		Size: 418.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:3.5-nouveau` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:24707176dce3fcafd78ea2b8d26a51051ee34b35a6381d50fe975d0f9a8c4b15
+$ docker pull couchdb@sha256:1fcfe1b0ca57e34a231d40752bad37661d7da36077aed527f89f4ed821e6d125
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3393373 bytes)**  
+-	Total Size: **3.0 MB (3004812 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5da8aadd4ec22427bdf98d4f5e1d9d9ba955cc0a30934b820bd1ed132a934cd2`
+-	Image ID: `sha256:e5cdb163f32f7d20fadb20da1af9450fb4b78c5cbfa2b0ca4414709da8bc5cac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:185fd5011ff29757e6d79e36f89eb2af18efaee6f0ddd6bf4c74d105150b7f96`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 3.4 MB (3369116 bytes)  
+	-	`sha256:42c94d52464798c468367fee3dd961ea5c3ca35c57d58b8368efd9125b069344`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
+		Size: 3.0 MB (2990670 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4b3e593462608ce551b8ce90a656682e943e3d7390bb2322fbbb0b03a0b57884`  
-		Last Modified: Tue, 24 Nov 2026 04:40:01 GMT  
-		Size: 24.3 KB (24257 bytes)  
+	-	`sha256:0ad4bdd23f7221cb6cdd20cea0d64b84a07be70c8318a3c6dad7689c0e5e0c0f`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
+		Size: 14.1 KB (14142 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `couchdb:3.5-nouveau` - linux; arm64 variant v8
 
 ```console
-$ docker pull couchdb@sha256:55f8a443d7fef54e8a9d2e2e8510676efd0ae48e3ac59b294b26662b86677e5d
+$ docker pull couchdb@sha256:c4a821cd27350a0c7ac02a3b33fcb4a8674a5015d975f95438bbef9cb7fed4dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **150.3 MB (150261960 bytes)**  
+-	Total Size: **149.8 MB (149771026 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cf244d79e661ef9d756e81ec447cad74bc54e68f872cc494e45dc153da3cea2b`
+-	Image ID: `sha256:832bbdc26db60ea7cec12dc7d25b393293f040755ffe3b461677e3cdd2715f14`
+-	Entrypoint: `["tini","--"]`
 -	Default Command: `["\/usr\/bin\/java","-server","-Djava.awt.headless=true","-Xmx2g","-jar","\/opt\/nouveau\/lib\/nouveau-1.0-SNAPSHOT.jar","server","\/opt\/nouveau\/etc\/nouveau.yaml"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:43:44 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 04:43:44 GMT
-RUN groupadd -g 5984 -r nouveau && useradd -u 5984 -d /opt/nouveau -g nouveau nouveau # buildkit
-# Tue, 24 Nov 2026 04:43:52 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:43:58 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         openjdk-21-jre-headless      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:44:01 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 04:44:01 GMT
+# Wed, 16 Dec 2026 01:17:56 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 04:44:06 GMT
-RUN set -eux;    apt-get update;    apt-get install -y curl;    export GNUPGHOME="$(mktemp -d)";    curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;    gpg --batch --import keys.asc;    gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;    command -v gpgconf && gpgconf --kill all || :;    rm -rf "$GNUPGHOME";    apt purge -y --autoremove curl;    rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:44:06 GMT
-RUN . /etc/os-release;    echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ trixie main" |        tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 04:44:12 GMT
-RUN set -eux;     apt-get update;         echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends             couchdb-nouveau=3.5.3~trixie;     rm -rf /var/lib/apt/lists/*;     chown -R nouveau:nouveau /opt/nouveau # buildkit
-# Tue, 24 Nov 2026 04:44:12 GMT
-COPY --chown=nouveau:nouveau nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
-# Tue, 24 Nov 2026 04:44:12 GMT
+# Wed, 16 Dec 2026 01:17:56 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:17:56 GMT
+RUN set -eux;     groupadd -g 5984 -r nouveau;     useradd -u 5984 -d /opt/nouveau -g nouveau nouveau;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         gnupg         openjdk-21-jre-headless         tini     ;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove curl gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends         couchdb-nouveau="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean # buildkit
+# Wed, 16 Dec 2026 01:17:56 GMT
+COPY nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
+# Wed, 16 Dec 2026 01:17:56 GMT
 VOLUME [/opt/nouveau/data]
-# Tue, 24 Nov 2026 04:44:12 GMT
+# Wed, 16 Dec 2026 01:17:56 GMT
 EXPOSE map[5987/tcp:{} 5988/tcp:{}]
-# Tue, 24 Nov 2026 04:44:12 GMT
+# Wed, 16 Dec 2026 01:17:56 GMT
+ENTRYPOINT ["tini" "--"]
+# Wed, 16 Dec 2026 01:17:56 GMT
 CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/nouveau/lib/nouveau-1.0-SNAPSHOT.jar" "server" "/opt/nouveau/etc/nouveau.yaml"]
 ```
 
@@ -913,75 +653,381 @@ CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/
 		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
 		Size: 30.2 MB (30198034 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a787192fe9dd3f920558c9cd62a77369e1d02186c358c60f63f772ef4fe3ecef`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 1.2 KB (1180 bytes)  
+	-	`sha256:19f17a442f94b3417f64211ce406eb0fa5cd94d7f0eb7b27c07dba11c703c280`  
+		Last Modified: Wed, 16 Dec 2026 01:18:44 GMT  
+		Size: 119.6 MB (119572572 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:11c6690598d5cf1b8205fc00bc47e45b8104a6a25557e43339e14fd5dc0f35f4`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 7.3 MB (7257809 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf5248b411efc6e978acefcf537252f542dc676f20cea2e41702d984bb117d47`  
-		Last Modified: Tue, 24 Nov 2026 04:44:28 GMT  
-		Size: 69.3 MB (69334420 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6344422b1214d85e670a29748ff17b3494905fced38ee585db6a4581c65a745`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 390.2 KB (390175 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:662940857aca4cec7d4b2ec30ad12156f1cb43c0909ad037c04599603a494a62`  
-		Last Modified: Tue, 24 Nov 2026 04:44:27 GMT  
-		Size: 347.4 KB (347371 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66fbcdd4d6f0c43ca39ca1bbe1fb2ffe9b47945b0a8f15b4253b5407fb72f434`  
-		Last Modified: Tue, 24 Nov 2026 04:44:27 GMT  
-		Size: 274.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b048491b930ac8c0cad5857347d231806bccae6fa81a6a49d9af6017404b34e`  
-		Last Modified: Tue, 24 Nov 2026 04:44:29 GMT  
-		Size: 42.7 MB (42732279 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61d1856427162d91aed3d1b5bd17f469456cd6f069a9f8d135cad5c46bb5086d`  
-		Last Modified: Tue, 24 Nov 2026 04:44:28 GMT  
-		Size: 418.0 B  
+	-	`sha256:4398f5a2542f38c9ed4c363a94fa2f9548c86e716e0b38e3f8df73d2275d8c13`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 420.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:3.5-nouveau` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:1cf9511839fc0add52346e50133f01ce4713e06f6623369deab4d342fe62d25b
+$ docker pull couchdb@sha256:f513096165cc54b362151aca75383756f8814232b72fd3f50f1353b33326fbb7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3392196 bytes)**  
+-	Total Size: **3.0 MB (3003558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd5103fb5ea8c6c8292c6d05a71bb101ed37ca98297a37408d18f00c11caab41`
+-	Image ID: `sha256:48b21282eb35c1f93e1b525326ead0dc6283c9f04241b27ed262d0caac2b64fa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bd844683cdea16e90b9b1e3aba31e7084bb94b7611e2596c16f363077f6a716b`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 3.4 MB (3367757 bytes)  
+	-	`sha256:0b09258816c600c9bf012bae396465b3045a03095cf09bc45c9e0a2df340b58a`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 3.0 MB (2989324 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fc9b37b0f63d78a77e26dfce287c469e558354e61adc1aa2e5bf1bc4494a584c`  
-		Last Modified: Tue, 24 Nov 2026 04:44:26 GMT  
-		Size: 24.4 KB (24439 bytes)  
+	-	`sha256:5f637e574d346b4b9854a5f3ff1a0326785a92796c11ab8f0bbbe1f20675d0c1`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 14.2 KB (14234 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `couchdb:3.5.4`
 
-**does not exist** (yet?)
+```console
+$ docker pull couchdb@sha256:7a230ebf27b5889f263108ea3d3bb37ae3337302c4a40520ded6571690425214
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `couchdb:3.5.4` - linux; amd64
+
+```console
+$ docker pull couchdb@sha256:9200e623878bf4036fdf449355e83bd274a27d28384448cb0d52be7028be7e44
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **114.8 MB (114812500 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f7712d6e4e8133784279e012ec50284c8a6b879942bb4a195e2a9057e09264af`
+-	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
+-	Default Command: `["\/opt\/couchdb\/bin\/couchdb"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
+# Wed, 16 Dec 2026 01:15:35 GMT
+ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
+# Wed, 16 Dec 2026 01:15:35 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:15:35 GMT
+RUN set -eux;     groupadd -g 5984 -r couchdb;     useradd -u 5984 -d /opt/couchdb -g couchdb couchdb;         apt-get update;     apt-get install -y --no-install-recommends ca-certificates curl gnupg tini;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         couchdb="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean;         rm -rf /opt/couchdb/nouveau /opt/couchdb/etc/nouveau.yaml;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb         \( -path /opt/couchdb/bin -o -path '/opt/couchdb/erts-*' -o -path /opt/couchdb/lib             -o -path /opt/couchdb/releases -o -path /opt/couchdb/share \) -prune         -o \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
+COPY --chown=couchdb:couchdb 10-docker-default.ini /opt/couchdb/etc/default.d/ # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
+COPY --chown=couchdb:couchdb vm.args /opt/couchdb/etc/ # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
+ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
+# Wed, 16 Dec 2026 01:15:35 GMT
+VOLUME [/opt/couchdb/data]
+# Wed, 16 Dec 2026 01:15:35 GMT
+EXPOSE map[4369/tcp:{} 5984/tcp:{} 9100/tcp:{}]
+# Wed, 16 Dec 2026 01:15:35 GMT
+CMD ["/opt/couchdb/bin/couchdb"]
+```
+
+-	Layers:
+	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
+		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
+		Size: 29.8 MB (29842182 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dbd39e52efbe378398b937abdf747183b106fe8f4e3375994f759d0f887b80f6`  
+		Last Modified: Wed, 16 Dec 2026 01:15:53 GMT  
+		Size: 85.0 MB (84966554 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c8b77172b559405bfed6284ad6c58e08d0a3b54515729009d8abfab01d1ea948`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 376.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:572c1885982f6131171aed5821d51d4bbd8c4b81fd764c22b7ff982ad21f984d`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 1.2 KB (1245 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:25d58b407bcfeb46dabf3d45917e29b9f4399e3cee04370249b2b58adb4ec0ad`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 2.1 KB (2143 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `couchdb:3.5.4` - unknown; unknown
+
+```console
+$ docker pull couchdb@sha256:664c5007bbe13acde8d0a9b6150571724786dba510198ec4af6c077c680b994c
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.6 MB (3593528 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:4d5f4f3244473fcd3ba1422e417cc42e0d3248a160f304834da98f472a923863`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:99e38b9319ff9776edc41624ef0f0fe89dd0b16ba80417010bdb55ae0a08f18c`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 3.6 MB (3572688 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:4d1acc609f5725178cf48bf2cc8d0d713cb0d0d8bb3cea1b624808d3f92d5f04`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 20.8 KB (20840 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `couchdb:3.5.4` - linux; arm64 variant v8
+
+```console
+$ docker pull couchdb@sha256:16a42d63b9e19790f724054fc54bb9f00a114412ae37dcb9d90b83347dbaccc2
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **115.1 MB (115074237 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:6e6e9490eda80bba8a31278065e8cf8e418efca91825a95ba5c8ecba0cfcb057`
+-	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
+-	Default Command: `["\/opt\/couchdb\/bin\/couchdb"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
+# Wed, 16 Dec 2026 01:17:47 GMT
+ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
+# Wed, 16 Dec 2026 01:17:47 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:17:47 GMT
+RUN set -eux;     groupadd -g 5984 -r couchdb;     useradd -u 5984 -d /opt/couchdb -g couchdb couchdb;         apt-get update;     apt-get install -y --no-install-recommends ca-certificates curl gnupg tini;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         couchdb="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean;         rm -rf /opt/couchdb/nouveau /opt/couchdb/etc/nouveau.yaml;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb         \( -path /opt/couchdb/bin -o -path '/opt/couchdb/erts-*' -o -path /opt/couchdb/lib             -o -path /opt/couchdb/releases -o -path /opt/couchdb/share \) -prune         -o \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
+COPY --chown=couchdb:couchdb 10-docker-default.ini /opt/couchdb/etc/default.d/ # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
+COPY --chown=couchdb:couchdb vm.args /opt/couchdb/etc/ # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
+ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
+# Wed, 16 Dec 2026 01:17:47 GMT
+VOLUME [/opt/couchdb/data]
+# Wed, 16 Dec 2026 01:17:47 GMT
+EXPOSE map[4369/tcp:{} 5984/tcp:{} 9100/tcp:{}]
+# Wed, 16 Dec 2026 01:17:47 GMT
+CMD ["/opt/couchdb/bin/couchdb"]
+```
+
+-	Layers:
+	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
+		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
+		Size: 30.2 MB (30198034 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8e3fe215a4c155cb446c799e4bc90663b6205a70b2a14848488c70847b030620`  
+		Last Modified: Wed, 16 Dec 2026 01:18:04 GMT  
+		Size: 84.9 MB (84872436 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:312da8f4af9d5c399cf7786e02148b84b026c2948203f0fb8e3502a47b44af7a`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 378.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:8668a15fb18fbb83f8e58a4cac15a1a931f512980d80479ef595d4992cff042b`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 1.2 KB (1246 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:2d8e03cda9265e8d3577a5ba7c0670abe1cd9f74f05d1b0c3c79bdf93bc92d40`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 2.1 KB (2143 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `couchdb:3.5.4` - unknown; unknown
+
+```console
+$ docker pull couchdb@sha256:f3f463ded5dd4137f7e51840efd5c4cf5fd24ef9a1f983a20b8d27693d6fdd5f
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.6 MB (3593949 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b239e7e45823797463a3367dcf828547005316087ccd180c399ec73b53962b47`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:b0dd7da6d9e9f94c54919b9c7989f2549bad3d35ccfcaa1aff554e8d26102c32`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 3.6 MB (3573005 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:feac487c63bef136b8d88076c9e1675254787ca879a338409f3134c6b68ff1b9`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 20.9 KB (20944 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `couchdb:3.5.4-nouveau`
 
-**does not exist** (yet?)
+```console
+$ docker pull couchdb@sha256:29a5692d4cb5020634ee8941f7baf7ed34711cea27b8c73a44dcbf3739e2502e
+```
+
+-	Manifest MIME: `application/vnd.oci.image.index.v1+json`
+-	Platforms: 4
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `couchdb:3.5.4-nouveau` - linux; amd64
+
+```console
+$ docker pull couchdb@sha256:2915f6ce720ae91ca7a9ec7f62eab65861b5724eb0632f9a5a9105e851534213
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **150.1 MB (150065626 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:dc87d56680e8e3063e4995096f7aea2fa88e347709e2f1d329c36b273a4813cd`
+-	Entrypoint: `["tini","--"]`
+-	Default Command: `["\/usr\/bin\/java","-server","-Djava.awt.headless=true","-Xmx2g","-jar","\/opt\/nouveau\/lib\/nouveau-1.0-SNAPSHOT.jar","server","\/opt\/nouveau\/etc\/nouveau.yaml"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
+# Wed, 16 Dec 2026 01:15:39 GMT
+ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
+# Wed, 16 Dec 2026 01:15:39 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:15:39 GMT
+RUN set -eux;     groupadd -g 5984 -r nouveau;     useradd -u 5984 -d /opt/nouveau -g nouveau nouveau;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         gnupg         openjdk-21-jre-headless         tini     ;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove curl gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends         couchdb-nouveau="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean # buildkit
+# Wed, 16 Dec 2026 01:15:39 GMT
+COPY nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
+# Wed, 16 Dec 2026 01:15:39 GMT
+VOLUME [/opt/nouveau/data]
+# Wed, 16 Dec 2026 01:15:39 GMT
+EXPOSE map[5987/tcp:{} 5988/tcp:{}]
+# Wed, 16 Dec 2026 01:15:39 GMT
+ENTRYPOINT ["tini" "--"]
+# Wed, 16 Dec 2026 01:15:39 GMT
+CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/nouveau/lib/nouveau-1.0-SNAPSHOT.jar" "server" "/opt/nouveau/etc/nouveau.yaml"]
+```
+
+-	Layers:
+	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
+		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
+		Size: 29.8 MB (29842182 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:3b13f1ecbe521c9ed31f70b45c03c4b0d707c1c8e39c9f20b779dbf209577ed3`  
+		Last Modified: Wed, 16 Dec 2026 01:16:41 GMT  
+		Size: 120.2 MB (120223026 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:03b2f4d741984e098647f702f9b1bfeb78715ce191a4c7b862f8b4cbbd903c36`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
+		Size: 418.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `couchdb:3.5.4-nouveau` - unknown; unknown
+
+```console
+$ docker pull couchdb@sha256:1fcfe1b0ca57e34a231d40752bad37661d7da36077aed527f89f4ed821e6d125
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.0 MB (3004812 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:e5cdb163f32f7d20fadb20da1af9450fb4b78c5cbfa2b0ca4414709da8bc5cac`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:42c94d52464798c468367fee3dd961ea5c3ca35c57d58b8368efd9125b069344`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
+		Size: 3.0 MB (2990670 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:0ad4bdd23f7221cb6cdd20cea0d64b84a07be70c8318a3c6dad7689c0e5e0c0f`  
+		Last Modified: Wed, 16 Dec 2026 01:16:38 GMT  
+		Size: 14.1 KB (14142 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `couchdb:3.5.4-nouveau` - linux; arm64 variant v8
+
+```console
+$ docker pull couchdb@sha256:c4a821cd27350a0c7ac02a3b33fcb4a8674a5015d975f95438bbef9cb7fed4dc
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **149.8 MB (149771026 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:832bbdc26db60ea7cec12dc7d25b393293f040755ffe3b461677e3cdd2715f14`
+-	Entrypoint: `["tini","--"]`
+-	Default Command: `["\/usr\/bin\/java","-server","-Djava.awt.headless=true","-Xmx2g","-jar","\/opt\/nouveau\/lib\/nouveau-1.0-SNAPSHOT.jar","server","\/opt\/nouveau\/etc\/nouveau.yaml"]`
+
+```dockerfile
+# Mon, 23 Nov 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
+# Wed, 16 Dec 2026 01:17:56 GMT
+ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
+# Wed, 16 Dec 2026 01:17:56 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:17:56 GMT
+RUN set -eux;     groupadd -g 5984 -r nouveau;     useradd -u 5984 -d /opt/nouveau -g nouveau nouveau;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         gnupg         openjdk-21-jre-headless         tini     ;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove curl gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb-nouveau couchdb-nouveau/enable select false" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive COUCHDB_NOUVEAU_ENABLE=1 apt-get install -y --no-install-recommends         couchdb-nouveau="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean # buildkit
+# Wed, 16 Dec 2026 01:17:56 GMT
+COPY nouveau.yaml /opt/nouveau/etc/nouveau.yaml # buildkit
+# Wed, 16 Dec 2026 01:17:56 GMT
+VOLUME [/opt/nouveau/data]
+# Wed, 16 Dec 2026 01:17:56 GMT
+EXPOSE map[5987/tcp:{} 5988/tcp:{}]
+# Wed, 16 Dec 2026 01:17:56 GMT
+ENTRYPOINT ["tini" "--"]
+# Wed, 16 Dec 2026 01:17:56 GMT
+CMD ["/usr/bin/java" "-server" "-Djava.awt.headless=true" "-Xmx2g" "-jar" "/opt/nouveau/lib/nouveau-1.0-SNAPSHOT.jar" "server" "/opt/nouveau/etc/nouveau.yaml"]
+```
+
+-	Layers:
+	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
+		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
+		Size: 30.2 MB (30198034 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:19f17a442f94b3417f64211ce406eb0fa5cd94d7f0eb7b27c07dba11c703c280`  
+		Last Modified: Wed, 16 Dec 2026 01:18:44 GMT  
+		Size: 119.6 MB (119572572 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4398f5a2542f38c9ed4c363a94fa2f9548c86e716e0b38e3f8df73d2275d8c13`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 420.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `couchdb:3.5.4-nouveau` - unknown; unknown
+
+```console
+$ docker pull couchdb@sha256:f513096165cc54b362151aca75383756f8814232b72fd3f50f1353b33326fbb7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.0 MB (3003558 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:48b21282eb35c1f93e1b525326ead0dc6283c9f04241b27ed262d0caac2b64fa`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:0b09258816c600c9bf012bae396465b3045a03095cf09bc45c9e0a2df340b58a`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 3.0 MB (2989324 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:5f637e574d346b4b9854a5f3ff1a0326785a92796c11ab8f0bbbe1f20675d0c1`  
+		Last Modified: Wed, 16 Dec 2026 01:18:41 GMT  
+		Size: 14.2 KB (14234 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `couchdb:latest`
 
 ```console
-$ docker pull couchdb@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece7dd9119470e17
+$ docker pull couchdb@sha256:7a230ebf27b5889f263108ea3d3bb37ae3337302c4a40520ded6571690425214
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -994,52 +1040,38 @@ $ docker pull couchdb@sha256:0ba6b4b8dd823232185fa2c7de04634b925be62f97c9b7cbece
 ### `couchdb:latest` - linux; amd64
 
 ```console
-$ docker pull couchdb@sha256:ab6a15465b006104bb3c54c59ea4250ed6534cbc15f4f4ff02c98e6188e7d2eb
+$ docker pull couchdb@sha256:9200e623878bf4036fdf449355e83bd274a27d28384448cb0d52be7028be7e44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **150.8 MB (150819723 bytes)**  
+-	Total Size: **114.8 MB (114812500 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c6945b9c3ac6d07e1a490766c83ee48b02577dbe8831973b4d052c163521acb5`
+-	Image ID: `sha256:f7712d6e4e8133784279e012ec50284c8a6b879942bb4a195e2a9057e09264af`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["\/opt\/couchdb\/bin\/couchdb"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 05:05:00 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 05:05:00 GMT
-RUN groupadd -g 5984 -r couchdb && useradd -u 5984 -d /opt/couchdb -g couchdb couchdb # buildkit
-# Tue, 24 Nov 2026 05:05:07 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:05:09 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 05:05:09 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 05:05:15 GMT
-RUN set -eux;     apt-get update;     apt-get install -y curl;     export GNUPGHOME="$(mktemp -d)";     curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import keys.asc;     gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     command -v gpgconf && gpgconf --kill all || :;     rm -rf "$GNUPGHOME";     apt purge -y --autoremove curl;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 05:05:15 GMT
-ENV COUCHDB_VERSION=3.5.3
-# Tue, 24 Nov 2026 05:05:15 GMT
-RUN . /etc/os-release;     echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ ${VERSION_CODENAME} main" |         tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-RUN set -eux;     apt-get update;         echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y couchdb="$COUCHDB_VERSION"~trixie ;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:15:35 GMT
+RUN set -eux;     groupadd -g 5984 -r couchdb;     useradd -u 5984 -d /opt/couchdb -g couchdb couchdb;         apt-get update;     apt-get install -y --no-install-recommends ca-certificates curl gnupg tini;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         couchdb="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean;         rm -rf /opt/couchdb/nouveau /opt/couchdb/etc/nouveau.yaml;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb         \( -path /opt/couchdb/bin -o -path '/opt/couchdb/erts-*' -o -path /opt/couchdb/lib             -o -path /opt/couchdb/releases -o -path /opt/couchdb/share \) -prune         -o \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
 COPY --chown=couchdb:couchdb 10-docker-default.ini /opt/couchdb/etc/default.d/ # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 COPY --chown=couchdb:couchdb vm.args /opt/couchdb/etc/ # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
-RUN ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Wed, 16 Dec 2026 01:15:35 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 VOLUME [/opt/couchdb/data]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 EXPOSE map[4369/tcp:{} 5984/tcp:{} 9100/tcp:{}]
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Wed, 16 Dec 2026 01:15:35 GMT
 CMD ["/opt/couchdb/bin/couchdb"]
 ```
 
@@ -1048,120 +1080,82 @@ CMD ["/opt/couchdb/bin/couchdb"]
 		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
 		Size: 29.8 MB (29842182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b7d804ac57f8c2ec8b39e14b6ff572590f31545ac570d157e1b483c63a634a8`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 1.2 KB (1182 bytes)  
+	-	`sha256:dbd39e52efbe378398b937abdf747183b106fe8f4e3375994f759d0f887b80f6`  
+		Last Modified: Wed, 16 Dec 2026 01:15:53 GMT  
+		Size: 85.0 MB (84966554 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a09256f60abeed59e5ef8b75733c51eff510a91e269b7d7c13b3314c2f643d5e`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 7.5 MB (7491328 bytes)  
+	-	`sha256:c8b77172b559405bfed6284ad6c58e08d0a3b54515729009d8abfab01d1ea948`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 376.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:395e82df8563dcd53e4fcdaaf805f1b1d9a24666f3e6e45e72c0f011134e4294`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 417.4 KB (417442 bytes)  
+	-	`sha256:572c1885982f6131171aed5821d51d4bbd8c4b81fd764c22b7ff982ad21f984d`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 1.2 KB (1245 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0864d727290a0d179825b68b8cd3ec3a4c3ca0e4e768505141ebd2e99cf1254f`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 338.6 KB (338569 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f976b63bfd9cba2239d0c09cc9f9926adc2684fea5a465e7763e6d29ebc19a81`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 273.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d7ab6044c5b0238618cf72cf58bcd860faee3963b0f57b47c0929b686a35488`  
-		Last Modified: Tue, 24 Nov 2026 05:05:45 GMT  
-		Size: 112.7 MB (112724769 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8eb8bf0c92bb91d47ce626197ad38586fa67c32bb850ccfcc1f3ad9ee3b52873`  
-		Last Modified: Tue, 24 Nov 2026 05:05:43 GMT  
-		Size: 382.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:43c71f8625e5f92c87d30bf9073c08d6764f1aba4376f66aa5a54943b182839d`  
-		Last Modified: Tue, 24 Nov 2026 05:05:43 GMT  
-		Size: 1.2 KB (1247 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a54d9470ef0c361868f9c19ad02b50cbf37742e309aff4e22c77020a65591fb`  
-		Last Modified: Tue, 24 Nov 2026 05:05:44 GMT  
-		Size: 2.2 KB (2227 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fdf8a1ef4938ec75ae0952bb3bd3bc91b2a5d144cf577bb6f684cd4f2dde99a7`  
-		Last Modified: Tue, 24 Nov 2026 05:05:44 GMT  
-		Size: 122.0 B  
+	-	`sha256:25d58b407bcfeb46dabf3d45917e29b9f4399e3cee04370249b2b58adb4ec0ad`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 2.1 KB (2143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:latest` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:23215ce347546c2fb3d94fb4a84c2ae2b7ff1f7ec0e94312c302208edafed51b
+$ docker pull couchdb@sha256:664c5007bbe13acde8d0a9b6150571724786dba510198ec4af6c077c680b994c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4225992 bytes)**  
+-	Total Size: **3.6 MB (3593528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:74ab29d2d26b905b70ce00e1e6bb35f576701f0392a6a9563e0a80375019c933`
+-	Image ID: `sha256:4d5f4f3244473fcd3ba1422e417cc42e0d3248a160f304834da98f472a923863`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4e74795fa0033756b4dfeca72816aea152323cc202dd52822cee62c49fa8237c`  
-		Last Modified: Tue, 24 Nov 2026 05:05:42 GMT  
-		Size: 4.2 MB (4194635 bytes)  
+	-	`sha256:99e38b9319ff9776edc41624ef0f0fe89dd0b16ba80417010bdb55ae0a08f18c`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 3.6 MB (3572688 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:57a52197e5ac8bea42071fe62214ebe9d1d165236813413c770388ee4b5255f5`  
-		Last Modified: Tue, 24 Nov 2026 05:05:41 GMT  
-		Size: 31.4 KB (31357 bytes)  
+	-	`sha256:4d1acc609f5725178cf48bf2cc8d0d713cb0d0d8bb3cea1b624808d3f92d5f04`  
+		Last Modified: Wed, 16 Dec 2026 01:15:51 GMT  
+		Size: 20.8 KB (20840 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `couchdb:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull couchdb@sha256:f2dab0778256e208cf46b7fd1993ed6a82e11c31acbe0d735ab2497674e34b2a
+$ docker pull couchdb@sha256:16a42d63b9e19790f724054fc54bb9f00a114412ae37dcb9d90b83347dbaccc2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **150.5 MB (150539026 bytes)**  
+-	Total Size: **115.1 MB (115074237 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:635880af5f2510aed5ffb0dd4d68c9154afb0cdcf09deea501579ff682eb6504`
+-	Image ID: `sha256:6e6e9490eda80bba8a31278065e8cf8e418efca91825a95ba5c8ecba0cfcb057`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["\/opt\/couchdb\/bin\/couchdb"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:43:44 GMT
-LABEL maintainer=CouchDB Developers dev@couchdb.apache.org
-# Tue, 24 Nov 2026 04:43:44 GMT
-RUN groupadd -g 5984 -r couchdb && useradd -u 5984 -d /opt/couchdb -g couchdb couchdb # buildkit
-# Tue, 24 Nov 2026 04:43:52 GMT
-RUN set -ex;     apt-get update;     apt-get install -y --no-install-recommends         apt-transport-https         ca-certificates         dirmngr         gnupg      ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:43:55 GMT
-RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends tini;     rm -rf /var/lib/apt/lists/*;     tini --version # buildkit
-# Tue, 24 Nov 2026 04:43:55 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 ENV GPG_COUCH_KEY=390EF70BB1EA12B2773962950EE62FB37A00258D
-# Tue, 24 Nov 2026 04:44:03 GMT
-RUN set -eux;     apt-get update;     apt-get install -y curl;     export GNUPGHOME="$(mktemp -d)";     curl -fL -o keys.asc https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import keys.asc;     gpg --batch --export "${GPG_COUCH_KEY}" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     command -v gpgconf && gpgconf --kill all || :;     rm -rf "$GNUPGHOME";     apt purge -y --autoremove curl;     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:44:03 GMT
-ENV COUCHDB_VERSION=3.5.3
-# Tue, 24 Nov 2026 04:44:03 GMT
-RUN . /etc/os-release;     echo "deb [signed-by=/usr/share/keyrings/couchdb-archive-keyring.gpg] https://apache.jfrog.io/artifactory/couchdb-deb/ ${VERSION_CODENAME} main" |         tee /etc/apt/sources.list.d/couchdb.list >/dev/null # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-RUN set -eux;     apt-get update;         echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y couchdb="$COUCHDB_VERSION"~trixie ;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
+ENV COUCHDB_VERSION=3.5.4.2
+# Wed, 16 Dec 2026 01:17:47 GMT
+RUN set -eux;     groupadd -g 5984 -r couchdb;     useradd -u 5984 -d /opt/couchdb -g couchdb couchdb;         apt-get update;     apt-get install -y --no-install-recommends ca-certificates curl gnupg tini;     tini --version;         export GNUPGHOME="$(mktemp -d)";     curl -fsSL -o "$GNUPGHOME/keys.asc" https://couchdb.apache.org/repo/keys.asc;     gpg --batch --import "$GNUPGHOME/keys.asc";     gpg --batch --export "$GPG_COUCH_KEY" > /usr/share/keyrings/couchdb-archive-keyring.gpg;     gpgconf --kill all;     rm -rf "$GNUPGHOME";     apt-get purge -y --auto-remove gnupg;         . /etc/os-release;     {         echo 'Types: deb';         echo 'URIs: https://apache.jfrog.io/artifactory/couchdb-deb/';         echo "Suites: $VERSION_CODENAME";         echo 'Components: main';         echo 'Signed-By: /usr/share/keyrings/couchdb-archive-keyring.gpg';     } > /etc/apt/sources.list.d/couchdb.sources;     apt-get update;     echo "couchdb couchdb/mode select none" | debconf-set-selections;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         couchdb="$COUCHDB_VERSION~$VERSION_CODENAME";     apt-get dist-clean;         rm -rf /opt/couchdb/nouveau /opt/couchdb/etc/nouveau.yaml;     rmdir /var/lib/couchdb /var/log/couchdb;     rm /opt/couchdb/data /opt/couchdb/var/log;     mkdir -p /opt/couchdb/data /opt/couchdb/var/log;     chown couchdb:couchdb /opt/couchdb/data /opt/couchdb/var/log;     chmod 777 /opt/couchdb/data /opt/couchdb/var/log;     rm /opt/couchdb/etc/default.d/10-filelog.ini;     find /opt/couchdb         \( -path /opt/couchdb/bin -o -path '/opt/couchdb/erts-*' -o -path /opt/couchdb/lib             -o -path /opt/couchdb/releases -o -path /opt/couchdb/share \) -prune         -o \! \( -user couchdb -group couchdb \) -exec chown -f couchdb:couchdb '{}' +;     find /opt/couchdb/etc -type d ! -perm 0755 -exec chmod -f 0755 '{}' +;     find /opt/couchdb/etc -type f ! -perm 0644 -exec chmod -f 0644 '{}' +;     chmod -f 0777 /opt/couchdb/etc/local.d;     ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
 COPY --chown=couchdb:couchdb 10-docker-default.ini /opt/couchdb/etc/default.d/ # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 COPY --chown=couchdb:couchdb vm.args /opt/couchdb/etc/ # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-COPY docker-entrypoint.sh /usr/local/bin # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
-RUN ln -s usr/local/bin/docker-entrypoint.sh /docker-entrypoint.sh # backwards compat # buildkit
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
+COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
+# Wed, 16 Dec 2026 01:17:47 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 VOLUME [/opt/couchdb/data]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 EXPOSE map[4369/tcp:{} 5984/tcp:{} 9100/tcp:{}]
-# Tue, 24 Nov 2026 04:44:17 GMT
+# Wed, 16 Dec 2026 01:17:47 GMT
 CMD ["/opt/couchdb/bin/couchdb"]
 ```
 
@@ -1170,67 +1164,43 @@ CMD ["/opt/couchdb/bin/couchdb"]
 		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
 		Size: 30.2 MB (30198034 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:319217f5f7adfac14c9bd1ac84f564e13d295d93a71d5fbb429db47100b212bd`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 1.2 KB (1181 bytes)  
+	-	`sha256:8e3fe215a4c155cb446c799e4bc90663b6205a70b2a14848488c70847b030620`  
+		Last Modified: Wed, 16 Dec 2026 01:18:04 GMT  
+		Size: 84.9 MB (84872436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1035deb607672672c69482f47895efafb47a8087f28d652edeca83745cd7ee5`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 7.3 MB (7257884 bytes)  
+	-	`sha256:312da8f4af9d5c399cf7786e02148b84b026c2948203f0fb8e3502a47b44af7a`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 378.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf1bcc9d65d2951ab9e2dacb84f57ebb617e9adb59b4fb1b31d3e8e58cbd2fcb`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 382.5 KB (382458 bytes)  
+	-	`sha256:8668a15fb18fbb83f8e58a4cac15a1a931f512980d80479ef595d4992cff042b`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 1.2 KB (1246 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6578e2838a5a4b187c9c2dc94ef02dea3ffa94f0752b4008d593b39f06e84a5`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 338.8 KB (338777 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5053d71057c4b3de56a591035c60236d90afbc836305b9eb242ce7c84c29afa`  
-		Last Modified: Tue, 24 Nov 2026 04:44:32 GMT  
-		Size: 273.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:60ebddc56fb7db6a9ac5bcf6eacf31eee9eb7c97b9f99f24726af21d4efda0f7`  
-		Last Modified: Tue, 24 Nov 2026 04:44:35 GMT  
-		Size: 112.4 MB (112356444 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae6fb4692978e557d96f74a54081e8edca12476c478a625236b643b9d968e3bc`  
-		Last Modified: Tue, 24 Nov 2026 04:44:32 GMT  
-		Size: 380.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5fb30c33e56efd270892d7c32d5840ae26ac2ed6b2a2c329f6fb6ff1b9d01245`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 1.2 KB (1244 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:553bc7988c099dab05030552a64278cd39bfd7dff4ddb26a09cd8b29a9cd9b92`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 2.2 KB (2229 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:649fab43f3d06ac32ac8e1952e238e42d5130142debe333b3c6f9b55062ae61c`  
-		Last Modified: Tue, 24 Nov 2026 04:44:33 GMT  
-		Size: 122.0 B  
+	-	`sha256:2d8e03cda9265e8d3577a5ba7c0670abe1cd9f74f05d1b0c3c79bdf93bc92d40`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 2.1 KB (2143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `couchdb:latest` - unknown; unknown
 
 ```console
-$ docker pull couchdb@sha256:1d7656fd90f34f47dafca5ea81cca0a1d1db4962c69698c6cd398623757894ca
+$ docker pull couchdb@sha256:f3f463ded5dd4137f7e51840efd5c4cf5fd24ef9a1f983a20b8d27693d6fdd5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.2 MB (4226483 bytes)**  
+-	Total Size: **3.6 MB (3593949 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e993a5dca4ed188670b625968448b7424e2ec396e820e7094326bde4332b1f5c`
+-	Image ID: `sha256:b239e7e45823797463a3367dcf828547005316087ccd180c399ec73b53962b47`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:be4e7970f678830a3991c26eecb2e3e13303bf497efa14e5cae064e5e775cce1`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 4.2 MB (4194931 bytes)  
+	-	`sha256:b0dd7da6d9e9f94c54919b9c7989f2549bad3d35ccfcaa1aff554e8d26102c32`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 3.6 MB (3573005 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3406e6a572577420d57747f40c378e3741226cb62b4fe15d132e46577d0be902`  
-		Last Modified: Tue, 24 Nov 2026 04:44:31 GMT  
-		Size: 31.6 KB (31552 bytes)  
+	-	`sha256:feac487c63bef136b8d88076c9e1675254787ca879a338409f3134c6b68ff1b9`  
+		Last Modified: Wed, 16 Dec 2026 01:18:02 GMT  
+		Size: 20.9 KB (20944 bytes)  
 		MIME: application/vnd.in-toto+json
