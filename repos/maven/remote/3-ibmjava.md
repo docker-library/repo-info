@@ -1,7 +1,7 @@
 ## `maven:3-ibmjava`
 
 ```console
-$ docker pull maven@sha256:4ee0f7734cd2255f454ee27d639c122fa8e3c9fb4e9ce19329841830a0482ea6
+$ docker pull maven@sha256:6d5aa794ffece97902f86716d4383fa6e232ec340118605e67ec1cb259d6a5f6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16,13 +16,13 @@ $ docker pull maven@sha256:4ee0f7734cd2255f454ee27d639c122fa8e3c9fb4e9ce19329841
 ### `maven:3-ibmjava` - linux; amd64
 
 ```console
-$ docker pull maven@sha256:df0c5d79fa241c7ff4f2b664f5fc8f4a38ea387e11812cfb792e1132bd55cf23
+$ docker pull maven@sha256:9a826bc26d4444bc5ba95230b1c30e08b923da536b0b182936c68904eb953126
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **218.0 MB (217969380 bytes)**  
+-	Total Size: **218.0 MB (218019564 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d253ab3edcecf8cdaa34d9742af3574101111a1db71ad3767ec9c80f61f8a97a`
+-	Image ID: `sha256:54edefb5f5b6c1a85769ea2bc7cbc81c6beb017f9753582c458a707f0bea04b4`
 -	Entrypoint: `["\/usr\/local\/bin\/mvn-entrypoint.sh"]`
 -	Default Command: `["mvn"]`
 
@@ -47,31 +47,31 @@ ENV JAVA_VERSION=8.0.8.76
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fbd9e50f46e3dd51374fa55394ef6e46469a57a2700a73056ba134a3fe6a1348';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='76c3ec1437c5362e44f2ba33745fcb3309b2c18fbdf5b838a6db4d50f7124495';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='b123a5b81896cad28071beb422f3f7d467a9a403097db4525187c2020063b9ee';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
 # Wed, 16 Dec 2026 02:44:28 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 RUN apt-get update   && apt-get install -y ca-certificates curl openssh-client --no-install-recommends   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 LABEL org.opencontainers.image.title=Apache Maven
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 LABEL org.opencontainers.image.source=https://github.com/carlossg/docker-maven
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 LABEL org.opencontainers.image.url=https://github.com/carlossg/docker-maven
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 LABEL org.opencontainers.image.description=Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 ENV MAVEN_HOME=/usr/share/maven
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 COPY /usr/share/maven /usr/share/maven # buildkit
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 RUN ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 ARG USER_HOME_DIR=/root
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 ENV MAVEN_CONFIG=/root/.m2
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 ENTRYPOINT ["/usr/local/bin/mvn-entrypoint.sh"]
-# Wed, 16 Dec 2026 06:13:28 GMT
+# Thu, 17 Dec 2026 02:10:30 GMT
 CMD ["mvn"]
 ```
 
@@ -88,57 +88,57 @@ CMD ["mvn"]
 		Last Modified: Wed, 16 Dec 2026 02:45:19 GMT  
 		Size: 174.2 MB (174227752 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d67c2d2ef333c36d2a54579d570db80ac0c4d929fda3c1a7465a2df1cfe3db7d`  
-		Last Modified: Wed, 16 Dec 2026 06:14:02 GMT  
-		Size: 3.1 MB (3123354 bytes)  
+	-	`sha256:f8b711f0212fc261a85139ebd0a9589533cf14491723fa683861700a533bfeba`  
+		Last Modified: Thu, 17 Dec 2026 02:11:13 GMT  
+		Size: 3.1 MB (3123299 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f05d5056a3b18899a2ff26df364109b92a5c5281ec96a6d6806f817b45e0591f`  
-		Last Modified: Wed, 16 Dec 2026 06:14:02 GMT  
-		Size: 9.4 MB (9351272 bytes)  
+	-	`sha256:f4286b696e7668f35851af4f59a6bc0ee6ee6fdf1f39ffa82761be6b2d398d63`  
+		Last Modified: Thu, 17 Dec 2026 02:11:13 GMT  
+		Size: 9.4 MB (9401484 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:94d5c6294dd13c40c12a5c60550bad99a74ff7691c517594494497b783126ff5`  
-		Last Modified: Wed, 16 Dec 2026 06:14:01 GMT  
-		Size: 850.0 B  
+	-	`sha256:45596792761145dbed980c45b4a603b9a68879503f07496511ab75ba2e5ee0b5`  
+		Last Modified: Thu, 17 Dec 2026 02:11:12 GMT  
+		Size: 876.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4301765e37de1df2cdb20e870edd2ce8149c6bdbde50c594829fdea6283bd623`  
-		Last Modified: Wed, 16 Dec 2026 06:14:01 GMT  
-		Size: 153.0 B  
+	-	`sha256:5156fa7b23b55f6d08dca47dd8903331da4ae0dde9d1cdf6058ff093765ee34c`  
+		Last Modified: Thu, 17 Dec 2026 02:11:12 GMT  
+		Size: 154.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `maven:3-ibmjava` - unknown; unknown
 
 ```console
-$ docker pull maven@sha256:7409c74dd62ffaddaa7a29a4916f6aee0196e8a2af02ef73990726db3f2c1ce0
+$ docker pull maven@sha256:2c30b4ce1ca45274daba03c3c1f985b0c8b510387757ae3a41e440542ee7c660
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3380225 bytes)**  
+-	Total Size: **3.4 MB (3380237 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6747fa17622705f8f7e5e97f00fd253ac1b5c48964da696acff3a02098cff8b4`
+-	Image ID: `sha256:044bb341278e2eb5dc421f4ceb252106915f5a27348ab32a5c5e8dcb8423b572`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eac1dd2345ad8e8dd7e432d2956350fef1a4ba18ea0d2090610c12f9dbf37005`  
-		Last Modified: Wed, 16 Dec 2026 06:14:02 GMT  
-		Size: 3.4 MB (3363442 bytes)  
+	-	`sha256:bbed0a140847787163a65d61d76a2c2baf03597722d4a7b9d0e51ebd3f8f4437`  
+		Last Modified: Thu, 17 Dec 2026 02:11:13 GMT  
+		Size: 3.4 MB (3363454 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:88b1ca800e5ec05cdf328836de03fcedc9d2290819e1ed3c0b771074b8b8bc63`  
-		Last Modified: Wed, 16 Dec 2026 06:14:01 GMT  
+	-	`sha256:42ddbfa79503238cf83a955f1f83e4e53fdb65b5d520a5b0b0d57ba75e88c322`  
+		Last Modified: Thu, 17 Dec 2026 02:11:12 GMT  
 		Size: 16.8 KB (16783 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `maven:3-ibmjava` - linux; ppc64le
 
 ```console
-$ docker pull maven@sha256:e66b4d05391c08f83f92093c38d2321d43eba6fe9b7a371ceaccf939092e8be1
+$ docker pull maven@sha256:f32d02abdf2c40d0a918eba941834ae978d935047672e1c2aee06fa6f80c94b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **224.6 MB (224618432 bytes)**  
+-	Total Size: **224.7 MB (224668691 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d5ef7be522712e82d6a9f66f5bcccd32eb097002bdbbc851324317f1898df15`
+-	Image ID: `sha256:aa1e135fa62affc06d84b7b69d367dfb52502ada0e1bbf386801813019010278`
 -	Entrypoint: `["\/usr\/local\/bin\/mvn-entrypoint.sh"]`
 -	Default Command: `["mvn"]`
 
@@ -165,29 +165,29 @@ RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in    
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
 # Wed, 16 Dec 2026 15:18:11 GMT
 RUN apt-get update   && apt-get install -y ca-certificates curl openssh-client --no-install-recommends   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 15:18:11 GMT
+# Thu, 17 Dec 2026 02:15:22 GMT
 LABEL org.opencontainers.image.title=Apache Maven
-# Wed, 16 Dec 2026 15:18:11 GMT
+# Thu, 17 Dec 2026 02:15:22 GMT
 LABEL org.opencontainers.image.source=https://github.com/carlossg/docker-maven
-# Wed, 16 Dec 2026 15:18:11 GMT
+# Thu, 17 Dec 2026 02:15:22 GMT
 LABEL org.opencontainers.image.url=https://github.com/carlossg/docker-maven
-# Wed, 16 Dec 2026 15:18:11 GMT
+# Thu, 17 Dec 2026 02:15:22 GMT
 LABEL org.opencontainers.image.description=Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
-# Wed, 16 Dec 2026 15:18:11 GMT
+# Thu, 17 Dec 2026 02:15:22 GMT
 ENV MAVEN_HOME=/usr/share/maven
-# Wed, 16 Dec 2026 15:18:11 GMT
+# Thu, 17 Dec 2026 02:15:22 GMT
 COPY /usr/share/maven /usr/share/maven # buildkit
-# Wed, 16 Dec 2026 15:18:11 GMT
+# Thu, 17 Dec 2026 02:15:23 GMT
 COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
-# Wed, 16 Dec 2026 15:18:12 GMT
+# Thu, 17 Dec 2026 02:15:23 GMT
 RUN ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
-# Wed, 16 Dec 2026 15:18:12 GMT
+# Thu, 17 Dec 2026 02:15:23 GMT
 ARG USER_HOME_DIR=/root
-# Wed, 16 Dec 2026 15:18:12 GMT
+# Thu, 17 Dec 2026 02:15:23 GMT
 ENV MAVEN_CONFIG=/root/.m2
-# Wed, 16 Dec 2026 15:18:12 GMT
+# Thu, 17 Dec 2026 02:15:23 GMT
 ENTRYPOINT ["/usr/local/bin/mvn-entrypoint.sh"]
-# Wed, 16 Dec 2026 15:18:12 GMT
+# Thu, 17 Dec 2026 02:15:23 GMT
 CMD ["mvn"]
 ```
 
@@ -208,53 +208,53 @@ CMD ["mvn"]
 		Last Modified: Wed, 16 Dec 2026 15:19:18 GMT  
 		Size: 3.9 MB (3933474 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bdc428c055e2affb5f8a87e47dd87e72d2d2a7ddf68c923b8dd9fd95c7710a0a`  
-		Last Modified: Wed, 16 Dec 2026 15:19:18 GMT  
-		Size: 9.4 MB (9351261 bytes)  
+	-	`sha256:31099e5c5c03385ac7e7d6e6c1c8ba49228313eff483e273770da44cdaf66ee1`  
+		Last Modified: Thu, 17 Dec 2026 02:16:58 GMT  
+		Size: 9.4 MB (9401497 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b7f3f617991b62214acd44631c7fee1d56bc6485cf56c1ba1c095e44d2b3aa2e`  
-		Last Modified: Wed, 16 Dec 2026 15:19:18 GMT  
-		Size: 850.0 B  
+	-	`sha256:7733691d4809ed4aeb2b440b67611cb200ec2273abf38644e1c08142e1549e95`  
+		Last Modified: Thu, 17 Dec 2026 02:16:58 GMT  
+		Size: 874.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:31d19bf056c23f21a8b8803484c73d2da3f08fc497d241595d0e18dd3b71e9ad`  
-		Last Modified: Wed, 16 Dec 2026 15:19:18 GMT  
-		Size: 155.0 B  
+	-	`sha256:75b332fa1c9004d71691e78bdf134e402f1646537180001006d7a23275d3023f`  
+		Last Modified: Thu, 17 Dec 2026 02:16:58 GMT  
+		Size: 154.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `maven:3-ibmjava` - unknown; unknown
 
 ```console
-$ docker pull maven@sha256:e5dfbdeb88a3a3d093e6f519f32e7a02699a5a48e5f9449f8c5088ffbc3c394e
+$ docker pull maven@sha256:026817fb4d1de2e2541a79e9e4623e33a607bc371811c92cde509e1313ff059a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.4 MB (3365996 bytes)**  
+-	Total Size: **3.4 MB (3366008 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ddaca1208dadf92a2a16ac8f7cb2a2ab581d431f8673512e2485b090aeff2bc7`
+-	Image ID: `sha256:8ed621aa1c9e5cd58ecf9de0fa10aed4abea53a936a5ef9e042bbaf0aee6505a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:72fb6f1056e2505be5c8e6983a989e5baa7f9063c78a1d1d13a972a559241934`  
-		Last Modified: Wed, 16 Dec 2026 15:19:18 GMT  
-		Size: 3.3 MB (3349139 bytes)  
+	-	`sha256:476ecc93013555b92e1977a37b4a06b5ee72e14cf2d47b36c9b5ba6bc5b40173`  
+		Last Modified: Thu, 17 Dec 2026 02:16:58 GMT  
+		Size: 3.3 MB (3349151 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c4ed6c7be41963c26cbadfb18ff15e20418ecc1f04e36058a32dd6d9e7b9f3cf`  
-		Last Modified: Wed, 16 Dec 2026 15:19:18 GMT  
+	-	`sha256:3c00fd34ade6a3d40f48712a5348867ce6b4c9d35b61636268dcf298f0188b6d`  
+		Last Modified: Thu, 17 Dec 2026 02:16:58 GMT  
 		Size: 16.9 KB (16857 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `maven:3-ibmjava` - linux; s390x
 
 ```console
-$ docker pull maven@sha256:ac0ce1da56663289a6a69a0e04cad715c6dcbca174c1c37cd6889e52852d832d
+$ docker pull maven@sha256:836d2c224c99883fcbe19110bbaedb2a77e2af001b64a88bbf315e41c5549497
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **211.0 MB (210961840 bytes)**  
+-	Total Size: **211.0 MB (211012065 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a21cb0f9c53f47efd1fd0a4ec1decd8515b027646f66d62b73f14ec9103dbc1`
+-	Image ID: `sha256:ffc247e5060700532a6870679378a57e3ecf80afbe4af591d34d2e501ce14ae2`
 -	Entrypoint: `["\/usr\/local\/bin\/mvn-entrypoint.sh"]`
 -	Default Command: `["mvn"]`
 
@@ -279,31 +279,31 @@ ENV JAVA_VERSION=8.0.8.76
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64|x86_64)          ESUM='fbd9e50f46e3dd51374fa55394ef6e46469a57a2700a73056ba134a3fe6a1348';          YML_FILE='8.0/sdk/linux/x86_64/index.yml';          ;;        ppc64el|ppc64le)          ESUM='76c3ec1437c5362e44f2ba33745fcb3309b2c18fbdf5b838a6db4d50f7124495';          YML_FILE='8.0/sdk/linux/ppc64le/index.yml';          ;;        s390x)          ESUM='b123a5b81896cad28071beb422f3f7d467a9a403097db4525187c2020063b9ee';          YML_FILE='8.0/sdk/linux/s390x/index.yml';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     BASE_URL="https://public.dhe.ibm.com/ibmdl/export/pub/systems/cloud/runtimes/java/meta/";     wget -q -U UA_IBM_JAVA_Docker -O /tmp/index.yml ${BASE_URL}/${YML_FILE};     JAVA_URL=$(sed -n '/^'${JAVA_VERSION}:'/{n;s/\s*uri:\s//p}'< /tmp/index.yml);     wget -q -U UA_IBM_JAVA_Docker -O /tmp/ibm-java.tgz ${JAVA_URL};     echo "${ESUM}  /tmp/ibm-java.tgz" | sha256sum -c -;     mkdir -p /opt/ibm/java;     tar -xf /tmp/ibm-java.tgz -C /opt/ibm/java --strip-components=1;     rm -f /tmp/index.yml;     rm -f /tmp/ibm-java.tgz; # buildkit
 # Wed, 16 Dec 2026 04:18:15 GMT
 ENV JAVA_HOME=/opt/ibm/java/jre PATH=/opt/ibm/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin IBM_JAVA_OPTIONS=-XX:+UseContainerSupport
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 RUN apt-get update   && apt-get install -y ca-certificates curl openssh-client --no-install-recommends   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 LABEL org.opencontainers.image.title=Apache Maven
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 LABEL org.opencontainers.image.source=https://github.com/carlossg/docker-maven
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 LABEL org.opencontainers.image.url=https://github.com/carlossg/docker-maven
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 LABEL org.opencontainers.image.description=Apache Maven is a software project management and comprehension tool. Based on the concept of a project object model (POM), Maven can manage a project's build, reporting and documentation from a central piece of information.
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 ENV MAVEN_HOME=/usr/share/maven
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 COPY /usr/share/maven /usr/share/maven # buildkit
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 COPY /usr/local/bin/mvn-entrypoint.sh /usr/local/bin/mvn-entrypoint.sh # buildkit
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 RUN ln -s ${MAVEN_HOME}/bin/mvn /usr/bin/mvn # buildkit
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 ARG USER_HOME_DIR=/root
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 ENV MAVEN_CONFIG=/root/.m2
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 ENTRYPOINT ["/usr/local/bin/mvn-entrypoint.sh"]
-# Wed, 16 Dec 2026 08:12:25 GMT
+# Thu, 17 Dec 2026 02:09:15 GMT
 CMD ["mvn"]
 ```
 
@@ -320,43 +320,43 @@ CMD ["mvn"]
 		Last Modified: Wed, 16 Dec 2026 04:19:05 GMT  
 		Size: 168.8 MB (168801961 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69d4bc047d34af7ead6a87feaa5fe31abadf0f88dc47b1ec0c86ae4f3af9a099`  
-		Last Modified: Wed, 16 Dec 2026 08:13:16 GMT  
-		Size: 3.1 MB (3065044 bytes)  
+	-	`sha256:b39288e86abc226e6af14fb98fcb7b22b9a94aea9ce3ff8dab51f03a10fc9836`  
+		Last Modified: Thu, 17 Dec 2026 02:10:07 GMT  
+		Size: 3.1 MB (3065015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbc6d7a306716a78311e2896d983494940ff7912ca7c6073e8f161e82715d2b8`  
-		Last Modified: Wed, 16 Dec 2026 08:13:16 GMT  
-		Size: 9.4 MB (9351266 bytes)  
+	-	`sha256:3455d01b29d8e297160b692d15b2d352e72f48f6bf9713d28dc1232d0ddfd154`  
+		Last Modified: Thu, 17 Dec 2026 02:10:07 GMT  
+		Size: 9.4 MB (9401496 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70ccfc26c67fda919eeb873644d7e7c52eba639f4698f9f8be5212e6e7fd0f5d`  
-		Last Modified: Wed, 16 Dec 2026 08:13:16 GMT  
-		Size: 850.0 B  
+	-	`sha256:a06a8281005ebd36871511e4d640fcbb68adc2b2115ec4afc9af5eb40c792dce`  
+		Last Modified: Thu, 17 Dec 2026 02:10:07 GMT  
+		Size: 874.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9049d60018aed23a4f598b9eac7ceb4d85955b5967c6b89064d61b57c2de30ad`  
-		Last Modified: Wed, 16 Dec 2026 08:13:16 GMT  
+	-	`sha256:82a1720b8af29f4a3e8b0509bd734e95e6a25940dc34cc1a95c137ff4c8cda0b`  
+		Last Modified: Thu, 17 Dec 2026 02:10:07 GMT  
 		Size: 154.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `maven:3-ibmjava` - unknown; unknown
 
 ```console
-$ docker pull maven@sha256:18395f0b2a2895cd4ee9bf9c135a851ee57e2276f5769ddf175c24432dc552e4
+$ docker pull maven@sha256:b7bfb9e3db67405a0178158e450fe92d7f305a1bb1e0568185d118dafc0d93e5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3029125 bytes)**  
+-	Total Size: **3.0 MB (3029137 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8bbda73502a982ca731c714d83b8a7a7cda427e81c3faaffb5adb11d2fefca72`
+-	Image ID: `sha256:c0dd6ac5e938847832ed25e16733f5780510901d69a29c0453a3a0170a266d94`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:892a82bd305de13902d4eb8f012b4abe7fddd693ce658ead734a7fa4a2e6b741`  
-		Last Modified: Wed, 16 Dec 2026 08:13:16 GMT  
-		Size: 3.0 MB (3012342 bytes)  
+	-	`sha256:eaab206a76b4f6cfc5184d47cf50f5b4419f2f4242b632106c176866c9935e4e`  
+		Last Modified: Thu, 17 Dec 2026 02:10:07 GMT  
+		Size: 3.0 MB (3012354 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2ee4677b96907623cca2dc03e6488bfe9da690913217060b637e6154d017fbbc`  
-		Last Modified: Wed, 16 Dec 2026 08:13:15 GMT  
+	-	`sha256:fc57cb2f2627795aba78e5044ccab20c8c881f33d41a2ea4d90829bcd5a88cda`  
+		Last Modified: Thu, 17 Dec 2026 02:10:07 GMT  
 		Size: 16.8 KB (16783 bytes)  
 		MIME: application/vnd.in-toto+json
