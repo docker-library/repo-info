@@ -1,7 +1,7 @@
 ## `buildpack-deps:jammy-curl`
 
 ```console
-$ docker pull buildpack-deps@sha256:118d2c27a53f1e4d4e7b5404618c0fcd6bc3c92714a0b2a0a642d1baa86efc80
+$ docker pull buildpack-deps@sha256:7ffb201b4d17c94f131d020656f5d1fba684a9f9eb3f63d92ebc7ff173d9ea91
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -266,62 +266,62 @@ $ docker pull buildpack-deps@sha256:395d2b8df5c0f3a1199c91a6e1238b13d8d2fefb0360
 ### `buildpack-deps:jammy-curl` - linux; riscv64
 
 ```console
-$ docker pull buildpack-deps@sha256:ae7fca9e26e9ae7f3e2936640e9d160f520dbd1f19db12527f52a8d04b6f9bdd
+$ docker pull buildpack-deps@sha256:7f1ac91483a97fbd9f812edf833b30751ad2e64bb10b49b026446deaab6adbbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **34.7 MB (34693171 bytes)**  
+-	Total Size: **34.5 MB (34485143 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07266cf91bdf13755538c5e7dd7be57315669c0a803681a74a68906593d9dca1`
+-	Image ID: `sha256:a66b3ffd0361bb668995c6e978694f2302e6b379f40acb372934821c8748d603`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:48:46 GMT
+# Mon, 14 Dec 2026 21:25:44 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:48:46 GMT
+# Mon, 14 Dec 2026 21:25:44 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:48:47 GMT
+# Mon, 14 Dec 2026 21:25:45 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:49:47 GMT
-ADD file:5cb55490ea5f3b03b8adabd666a708215955e91df90b627429a5fd2bfc0b56cf in / 
-# Tue, 17 Nov 2026 09:49:52 GMT
+# Mon, 14 Dec 2026 21:26:22 GMT
+ADD file:9df05b520497eab31aa04e9efbcb1a9706ece27d7914d3ac3b8dd9c5504e8b13 in / 
+# Mon, 14 Dec 2026 21:26:25 GMT
 CMD ["/bin/bash"]
-# Tue, 24 Nov 2026 06:36:17 GMT
+# Thu, 17 Dec 2026 18:54:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 ```
 
 -	Layers:
-	-	`sha256:57f7480e5d470d9469c16ae82de1e28ee3e3a55326c6c3318db95aeace42add5`  
-		Last Modified: Tue, 17 Nov 2026 10:29:33 GMT  
-		Size: 27.6 MB (27618859 bytes)  
+	-	`sha256:efc888c63f6f5375be71e5281173e84a8141a358df54135e85482b249b4718c7`  
+		Last Modified: Mon, 14 Dec 2026 21:35:58 GMT  
+		Size: 27.4 MB (27425117 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aa88174789ae5df45b7644617411dd9729562614526dcc816beda933be3ae4a`  
-		Last Modified: Tue, 24 Nov 2026 06:37:20 GMT  
-		Size: 7.1 MB (7074312 bytes)  
+	-	`sha256:c85bc25dee5e90c928209c11810d4727e11f92fc31a0f819cc8899c26f0ba635`  
+		Last Modified: Thu, 17 Dec 2026 18:55:41 GMT  
+		Size: 7.1 MB (7060026 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:jammy-curl` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:f28fc6103bf70b77a9d9b55de22839d1f6ce8fc41bd5783aae5ec93814cc32ab
+$ docker pull buildpack-deps@sha256:6112b529e5ed10599bb2a8254c76796312ba13d6445daa3cd1a36935a1d4b323
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 MB (3191172 bytes)**  
+-	Total Size: **3.2 MB (3212598 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3b6e3e151fdba2d82e59f34cb95524e94ff7e5b0d3449bf37101cd1826f1b530`
+-	Image ID: `sha256:2effa3652e437b3ce4ed8c873b9e33dc6b7a0dfd6a4ed20e9ba93ec76e2ce2cd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0c2b94363d0bde835f6537d77951f652f9cb44fc2abab17f1b0477bac52c22af`  
-		Last Modified: Tue, 24 Nov 2026 06:37:19 GMT  
-		Size: 3.2 MB (3184259 bytes)  
+	-	`sha256:cc142f71a5d30672989a42fcace01356e913ceb7384e77fa3f861dcb80f056fd`  
+		Last Modified: Thu, 17 Dec 2026 18:55:41 GMT  
+		Size: 3.2 MB (3205686 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a70a74880dfb715a0c644ef12354a5722b2581fa49162b5e74a78d785afa995e`  
-		Last Modified: Tue, 24 Nov 2026 06:37:18 GMT  
-		Size: 6.9 KB (6913 bytes)  
+	-	`sha256:ea642fb73baaebdfa6a9c394b40a8da4a642afcf3a8af16886db072efe58a133`  
+		Last Modified: Thu, 17 Dec 2026 18:55:40 GMT  
+		Size: 6.9 KB (6912 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `buildpack-deps:jammy-curl` - linux; s390x
