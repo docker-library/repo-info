@@ -2,16 +2,16 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:e0a858d7ce49e16bc76c3e91ff32aae4a33c27fbb51317306d7ab9299cbc12a1`
-- Created: `1970-01-01T00:00:00Z`
-- Virtual Size: ~ 97.27 Mb  
+- Image ID: `sha256:6cd75b2a5432a3c5a9ab695f39d201ab97e0f5689b59fc426593f9ecc84acdda`
+- Created: `2026-12-15T08:05:56.621457Z`
+- Virtual Size: ~ 97.39 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["/bin/bash"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
 - Labels:
-  - `org.opencontainers.image.created=2026-11-29T16:10:36.064010+00:00`
+  - `org.opencontainers.image.created=2026-12-15T08:05:56.621457+00:00`
   - `org.opencontainers.image.description=The Ubuntu container image maintained by Canonical
 
 Ubuntu is a Debian-based Linux operating system that runs from the desktop to the cloud, to all your internet connected things.
@@ -70,12 +70,12 @@ $ apt-get source -qq --print-uris apt=3.3.7
 'http://archive.ubuntu.com/ubuntu/pool/main/a/apt/apt_3.3.7.tar.xz' apt_3.3.7.tar.xz 2568596 SHA512:7fb3ca9b5a041f4414943d8c3813ae02c6397e7ee652c5debffad6fef56bc45c171b2b357d787b0163b6cf1f67b3d187bb4e007895364db60340def5e798d238
 ```
 
-### `dpkg` source package: `audit=1:4.1.2-1ubuntu1`
+### `dpkg` source package: `audit=1:4.2.1-1.1.2ubuntu1`
 
 Binary Packages:
 
-- `libaudit-common=1:4.1.2-1ubuntu1`
-- `libaudit1:amd64=1:4.1.2-1ubuntu1`
+- `libaudit-common=1:4.2.1-1.1.2ubuntu1`
+- `libaudit1:amd64=1:4.2.1-1.1.2ubuntu1`
 
 Licenses: (parsed from: `/usr/share/doc/libaudit-common/copyright`, `/usr/share/doc/libaudit1/copyright`)
 
@@ -165,14 +165,9 @@ Licenses: (parsed from: `/usr/share/doc/libbz2-1.0/copyright`)
 - `BSD-variant`
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris bzip2=1.0.8-6build2
-'http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8.orig.tar.gz' bzip2_1.0.8.orig.tar.gz 810029 SHA512:083f5e675d73f3233c7930ebe20425a533feedeaaa9d8cc86831312a6581cefbe6ed0d08d2fa89be81082f2a5abdabca8b3c080bf97218a1bd59dc118a30b9f3
-'http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-6build2.debian.tar.bz2' bzip2_1.0.8-6build2.debian.tar.bz2 27136 SHA512:a7efd355101eb9751a90ad9d0d068a105f5ead3d69faa85074c31bb2ca61e7892270d40c476167814942765e7401b137a580d3eea5f2b67e0f6fefd309eb3072
-'http://archive.ubuntu.com/ubuntu/pool/main/b/bzip2/bzip2_1.0.8-6build2.dsc' bzip2_1.0.8-6build2.dsc 2205 SHA512:e8422344d455bce7894722f57089c62ca441fec37a69e33c6444b05eb141ad6ed74dc6a86dd8d637d98f31ac2111900a113c29d7062687a4c7db07bb53b9eb7c
-```
 
 ### `dpkg` source package: `cdebconf=0.283ubuntu1`
 
@@ -342,11 +337,11 @@ $ apt-get source -qq --print-uris diffutils=1:3.12-1ubuntu2
 'http://archive.ubuntu.com/ubuntu/pool/main/d/diffutils/diffutils_3.12-1ubuntu2.dsc' diffutils_3.12-1ubuntu2.dsc 2342 SHA512:731b5b46889b00ef059f40d3ee5b2544f97def1ba32ffcd64d1d77024c6fdcd1755985a244cfebcc483f129487eaf22f13d718a48a1dcb16951772a145405d4e
 ```
 
-### `dpkg` source package: `dpkg=1.23.7ubuntu2`
+### `dpkg` source package: `dpkg=1.23.12ubuntu1`
 
 Binary Packages:
 
-- `dpkg=1.23.7ubuntu2`
+- `dpkg=1.23.12ubuntu1`
 
 Licenses: (parsed from: `/usr/share/doc/dpkg/copyright`)
 
@@ -354,9 +349,13 @@ Licenses: (parsed from: `/usr/share/doc/dpkg/copyright`)
 - `GPL-2+`
 - `public-domain-s-s-d`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris dpkg=1.23.12ubuntu1
+'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.12ubuntu1.tar.xz' dpkg_1.23.12ubuntu1.tar.xz 5821128 SHA512:a6051079e3c57bc2394a5ee8b94ede2afb2f33fadd95d81318a17e273c75f5e489f736e72c7800c7eb50345523eb283cb669b500beee63f6e1eab69b54629bf1
+'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.23.12ubuntu1.dsc' dpkg_1.23.12ubuntu1.dsc 3539 SHA512:dbc1c382cf7bb2f834ffc26ed5901377ad191d866c100b5f8e148a4fad3e8f14c19dae45b246c09268805b53f7de32cea53d891c032cf63e5cd89fb1002c7343
+```
 
 ### `dpkg` source package: `e2fsprogs=1.47.4-1`
 
@@ -440,13 +439,13 @@ $ apt-get source -qq --print-uris findutils=4.11.0-3
 'http://archive.ubuntu.com/ubuntu/pool/main/f/findutils/findutils_4.11.0-3.debian.tar.xz' findutils_4.11.0-3.debian.tar.xz 36056 SHA512:2be38e1bcb419515aa3a4c9a5ea752fbc3ec3b6c9a85dea73ababda2b62d040d091a40c31bbdef6563eec9dae698c1c8a04caa548af2400bb86ab9c203597af1
 ```
 
-### `dpkg` source package: `gcc-16=16.2.0-4ubuntu1`
+### `dpkg` source package: `gcc-16=16.2.0-8ubuntu1`
 
 Binary Packages:
 
-- `gcc-16-base:amd64=16.2.0-4ubuntu1`
-- `libgcc-s1:amd64=16.2.0-4ubuntu1`
-- `libstdc++6:amd64=16.2.0-4ubuntu1`
+- `gcc-16-base:amd64=16.2.0-8ubuntu1`
+- `libgcc-s1:amd64=16.2.0-8ubuntu1`
+- `libstdc++6:amd64=16.2.0-8ubuntu1`
 
 Licenses: (parsed from: `/usr/share/doc/gcc-16-base/copyright`, `/usr/share/doc/libgcc-s1/copyright`, `/usr/share/doc/libstdc++6/copyright`)
 
@@ -457,17 +456,22 @@ Licenses: (parsed from: `/usr/share/doc/gcc-16-base/copyright`, `/usr/share/doc/
 - `GPL-3`
 - `LGPL`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris gcc-16=16.2.0-8ubuntu1
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16.2.0.orig.tar.gz' gcc-16_16.2.0.orig.tar.gz 112184330 SHA512:6eb6fb95b7d08335b4036f20c8794b1c009d5f8e0f227c2f3503813b48e8512a13044c639d7c409072d8c49a294a0d21d420349ec69c168a85adcede9604c8e2
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16.2.0-8ubuntu1.debian.tar.xz' gcc-16_16.2.0-8ubuntu1.debian.tar.xz 3961280 SHA512:b8702be9709d953f1225bb56e101208c52b0f83cf4dd5df77d4310935f2758f94e014cb5ea31e341d9744fa8cf638c2828561efec394286fe2a842cebdd689e3
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-16/gcc-16_16.2.0-8ubuntu1.dsc' gcc-16_16.2.0-8ubuntu1.dsc 52982 SHA512:b1256fba62c73d4b8b1a007e1f69392af0a32f1348906e6bbc615a68ec70db2c3edfbf778e4a8214af45f11ef5d9f6b1ef9788d4967eec8ffdfd53d0978a7332
+```
 
-### `dpkg` source package: `glibc=2.44-1ubuntu2`
+### `dpkg` source package: `glibc=2.44-1ubuntu3`
 
 Binary Packages:
 
-- `libc-bin=2.44-1ubuntu2`
-- `libc-gconv-modules-extra:amd64=2.44-1ubuntu2`
-- `libc6:amd64=2.44-1ubuntu2`
+- `libc-bin=2.44-1ubuntu3`
+- `libc-gconv-modules-extra:amd64=2.44-1ubuntu3`
+- `libc6:amd64=2.44-1ubuntu3`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-gconv-modules-extra/copyright`, `/usr/share/doc/libc6/copyright`)
 
@@ -505,9 +509,15 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `Univ-Coimbra`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris glibc=2.44-1ubuntu3
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.44.orig.tar.xz' glibc_2.44.orig.tar.xz 20620544 SHA512:963dc0275f7738653379909b64ee32e28f13cca77440f2cf9bd0ab82cb183f6cd1f7376d25cc5442de69b972713bd81bf0e38dbcca9b2a4d6649843e76fd50a5
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.44.orig.tar.xz.asc' glibc_2.44.orig.tar.xz.asc 870 SHA512:e2034e369d2c233c9f9e155d6bc4b5e7472cace8a000253514a08b4dac3be6ed59cafe9aa6ceea2bdd07678291528c7937b358f43ab02a6f09422e7498837494
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.44-1ubuntu3.debian.tar.xz' glibc_2.44-1ubuntu3.debian.tar.xz 482084 SHA512:d9b82c52d714b1929a58faeb7bf42722bfcf533ef27867fd37f4ae94b2af600aa7f582f08f3a9db67f112a80d8f25b6d7e8de5a1f627e4bc3365ec1411fc1830
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.44-1ubuntu3.dsc' glibc_2.44-1ubuntu3.dsc 9066 SHA512:e445574885cb6c1b09b75eaabb7e9fe7f03150fe8cc6d3ae24910d7085bbc2a9202379115d8195bf1cdc518d940a7ab8758c186c5eb27f608afa167cd850f27a
+```
 
 ### `dpkg` source package: `grep=3.12-1`
 
@@ -550,11 +560,11 @@ $ apt-get source -qq --print-uris grep=3.12-1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/grep/grep_3.12-1.debian.tar.xz' grep_3.12-1.debian.tar.xz 24160 SHA512:b7e3aed1874a943a8fcef27e55040f64304c3ecd505b20e6dbec4ce9b5ec658de1b5434c21afe4f4cde31115cab5532ed728311b19c4ee99537697cd7ddb6ba0
 ```
 
-### `dpkg` source package: `gzip=1.14-1~exp2ubuntu3`
+### `dpkg` source package: `gzip=1.14-1ubuntu1`
 
 Binary Packages:
 
-- `gzip=1.14-1~exp2ubuntu3`
+- `gzip=1.14-1ubuntu1`
 
 Licenses: (parsed from: `/usr/share/doc/gzip/copyright`)
 
@@ -567,10 +577,10 @@ Licenses: (parsed from: `/usr/share/doc/gzip/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris gzip=1.14-1~exp2ubuntu3
+$ apt-get source -qq --print-uris gzip=1.14-1ubuntu1
 'http://archive.ubuntu.com/ubuntu/pool/main/g/gzip/gzip_1.14.orig.tar.xz' gzip_1.14.orig.tar.xz 885748 SHA512:82aef53188b3e69b51b7ddab5b8c44a11a5b73c0039b22a315a0c7d244694feab0146748add4265901eb1b4c0cee8a9eb69594995f098830d964091af97079c5
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gzip/gzip_1.14-1%7eexp2ubuntu3.debian.tar.xz' gzip_1.14-1~exp2ubuntu3.debian.tar.xz 23876 SHA512:b49413b2fda234a58f7a1fc615c3c2c962db5052271ef69dca6cbc8a06c2b1b55757d4c038b636a813b25645c0638559039a89ae54202b46f3b98e2ccff1ba18
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gzip/gzip_1.14-1%7eexp2ubuntu3.dsc' gzip_1.14-1~exp2ubuntu3.dsc 1953 SHA512:1d4b4dfa2133c2af4d4a8d3ad5f29883dc209bd708c8ae2636c350f7ef3bf1a7697c588e83d07a952208262eb7592c26a4085755189c1019248986b7e59b0dde
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gzip/gzip_1.14-1ubuntu1.debian.tar.xz' gzip_1.14-1ubuntu1.debian.tar.xz 24836 SHA512:f43d926b023beb21e5d44d2387927c477a2385ae412df2217979257f541f50878c907e09958892d657f1ddc447dc68a480b3c625bb0d59adba42424ffe8b5469
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gzip/gzip_1.14-1ubuntu1.dsc' gzip_1.14-1ubuntu1.dsc 1933 SHA512:5b0bc15e0ba1dfebfcf1de94fe228549a50182bc67227995160872cdf305a2e0fe3c3755600f76e05cde1cea14fece03f9c78d9e72aaf9236d49d34659ac553c
 ```
 
 ### `dpkg` source package: `hostname=3.25build1`
@@ -696,11 +706,11 @@ $ apt-get source -qq --print-uris libmd=1.3.0-1
 'http://archive.ubuntu.com/ubuntu/pool/main/libm/libmd/libmd_1.3.0-1.debian.tar.xz' libmd_1.3.0-1.debian.tar.xz 8820 SHA512:47b91f814192358fbfd2e5ed2f074601f36a5a661129d4d9fe929227dd2bdccd44129ed3002a77a0b620ea84aa3dcc505737197827dccba9f648cb59697ba549
 ```
 
-### `dpkg` source package: `libseccomp=2.6.1-1ubuntu2`
+### `dpkg` source package: `libseccomp=2.6.2-2ubuntu1`
 
 Binary Packages:
 
-- `libseccomp2:amd64=2.6.1-1ubuntu2`
+- `libseccomp2:amd64=2.6.2-2ubuntu1`
 
 Licenses: (parsed from: `/usr/share/doc/libseccomp2/copyright`)
 
@@ -709,11 +719,11 @@ Licenses: (parsed from: `/usr/share/doc/libseccomp2/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libseccomp=2.6.1-1ubuntu2
-'http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.1.orig.tar.gz' libseccomp_2.6.1.orig.tar.gz 656231 SHA512:468404874ee013177f048611a4fefef87f4ee01b83d991f8bf9026c8fdb8506badd613e0355ad8222c5a7f51162b6829de6d72fc53222a56e0e123d5e85f73c4
-'http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.1.orig.tar.gz.asc' libseccomp_2.6.1.orig.tar.gz.asc 833 SHA512:2ca5e1d4dac4d1394bd8518504ee9fa4febb269e3105270b7fe4091d4ae16b4a0003c8a64ef9b373d85728c2335ed826415cca1f55821a394fe6a7a7863ea60d
-'http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.1-1ubuntu2.debian.tar.xz' libseccomp_2.6.1-1ubuntu2.debian.tar.xz 25716 SHA512:b588f97c0f58fcdde20e4852496e410aa00423ccff2ca5e152ae2e0fb824d305b901c263c8e2443e9f430b6929b811d53c1b14ae6546c7bc00f7049f50b7d611
-'http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.1-1ubuntu2.dsc' libseccomp_2.6.1-1ubuntu2.dsc 2766 SHA512:1256819f2f474b21afd720b0ee351b92b00bd058410a81a8221f4643b51b36d3fa1e12ce2426335bcb4cd7ebfc9c5e206dffd32f23535943f9d53817cde902f6
+$ apt-get source -qq --print-uris libseccomp=2.6.2-2ubuntu1
+'http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.2.orig.tar.gz' libseccomp_2.6.2.orig.tar.gz 660276 SHA512:fffad60003ba2e098d0a3e7df6bf194eaf38fd597b0711c02c9c52e5263f680a1effbc34e11d9b200691b60784e911fc08c21f0b478f964cc185e8a1c86f9bd8
+'http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.2.orig.tar.gz.asc' libseccomp_2.6.2.orig.tar.gz.asc 833 SHA512:8c3605beed114c3d45f0cab4a9877287c40e397d1b6b7e7e7f7dc95a92c5faab3d4080aecb317602d1eb8f671b34573ed42be893243aee83f63f6ad360ce9ff9
+'http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.2-2ubuntu1.debian.tar.xz' libseccomp_2.6.2-2ubuntu1.debian.tar.xz 26348 SHA512:6dcea5c4ba09d514af89d52238f5ce478ce7b61212dfdd04dbf20a216d365896469e75c6f57a8d474e3b0168437f7303c8d7cf51cc7857e81e96993359eb29a8
+'http://archive.ubuntu.com/ubuntu/pool/main/libs/libseccomp/libseccomp_2.6.2-2ubuntu1.dsc' libseccomp_2.6.2-2ubuntu1.dsc 2766 SHA512:0e30f303fd958483d4fdfb73814ba9ec9628915d9b49ed12c0066a9599ff7a2b7c688f4bd56371273cb0e12240b34073c1ceaf8ea33007ee58470368c1414381
 ```
 
 ### `dpkg` source package: `libselinux=3.11-2.1build1`
@@ -759,11 +769,11 @@ $ apt-get source -qq --print-uris libsemanage=3.11-1build1
 'http://archive.ubuntu.com/ubuntu/pool/main/libs/libsemanage/libsemanage_3.11-1build1.dsc' libsemanage_3.11-1build1.dsc 2795 SHA512:a980ccea47a0a8a5cddedd8e4cecb71ddbadd476b6fc2d1b7e72d00290b110229725aa6660fb359b2df9e46b9537eae90038e3831c0b8e4860195f1819f27d4f
 ```
 
-### `dpkg` source package: `libsepol=3.11-1`
+### `dpkg` source package: `libsepol=3.12-1`
 
 Binary Packages:
 
-- `libsepol2:amd64=3.11-1`
+- `libsepol2:amd64=3.12-1`
 
 Licenses: (parsed from: `/usr/share/doc/libsepol2/copyright`)
 
@@ -773,13 +783,14 @@ Licenses: (parsed from: `/usr/share/doc/libsepol2/copyright`)
 - `LGPL-2.1+`
 - `Zlib`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
-
-- http://snapshot.debian.org/package/libsepol/3.11-1/
-
+```console
+$ apt-get source -qq --print-uris libsepol=3.12-1
+'http://archive.ubuntu.com/ubuntu/pool/main/libs/libsepol/libsepol_3.12-1.dsc' libsepol_3.12-1.dsc 2139 SHA512:c81d9f6940a77b31439cbc21aad481eb4281f75127594a7dca99a287822fa44f4a1a6d71e71b4c4674c13677040b8b37d970fa4c6eb654619b53e81a0223ae73
+'http://archive.ubuntu.com/ubuntu/pool/main/libs/libsepol/libsepol_3.12.orig.tar.gz' libsepol_3.12.orig.tar.gz 543486 SHA512:4e020b22ab31246af37ea53e4e2deb7dc2ef53865f7da33c5ac59e5a6e3fc35e8e553f031d4224a835a62aae5c6f70b1fb71f3b6a1de95472be8f30078223119
+'http://archive.ubuntu.com/ubuntu/pool/main/libs/libsepol/libsepol_3.12-1.debian.tar.xz' libsepol_3.12-1.debian.tar.xz 21712 SHA512:23e3600f8e23564acef6248755b19269c00626b6fc5e5be2113123bf61ac4a25533a08a621f6fedaf8e9655344a2fd6ff348959cbf8fbb79bc35b87571a0b297
+```
 
 ### `dpkg` source package: `libxcrypt=1:4.5.2+20251210-1`
 
@@ -1179,14 +1190,9 @@ Licenses: (parsed from: `/usr/share/doc/libsystemd0/copyright`, `/usr/share/doc/
 - `Unlicense`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris systemd=262.1-1ubuntu1
-'http://archive.ubuntu.com/ubuntu/pool/main/s/systemd/systemd_262.1.orig.tar.gz' systemd_262.1.orig.tar.gz 19088198 SHA512:a4d696dc03d096b815b6780f910fab4e79e01b8414b26529a8585b437b27a50b10c1082e534f1cdcb8bbec330a2af0f98fdcacf189e75f64a157c8bbc4774976
-'http://archive.ubuntu.com/ubuntu/pool/main/s/systemd/systemd_262.1-1ubuntu1.debian.tar.xz' systemd_262.1-1ubuntu1.debian.tar.xz 243640 SHA512:9f82dc4d4480adf13bc55e15ce6ab51b2365b7dfd26f1c6ec97a7885c8c9953272c8aa1302e7c22f4d8d855816bcdbaf4763c5ba4be89fbac801971babe4ec71
-'http://archive.ubuntu.com/ubuntu/pool/main/s/systemd/systemd_262.1-1ubuntu1.dsc' systemd_262.1-1ubuntu1.dsc 9466 SHA512:662a6c7c9e50d62b8af4a0f438e6a6007ea9d969c1d218130c1ce549e7ec07a29a77837c8f7fb5c2143ab211cc159b8eee71f7562023a359e2ed32e4637c080e
-```
 
 ### `dpkg` source package: `sysvinit=3.18-1ubuntu1`
 
@@ -1361,11 +1367,6 @@ Licenses: (parsed from: `/usr/share/doc/zlib1g/copyright`)
 
 - `Zlib`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris zlib=1:1.3.dfsg+really1.3.2-3ubuntu1
-'http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.3.dfsg%2breally1.3.2.orig.tar.gz' zlib_1.3.dfsg+really1.3.2.orig.tar.gz 1295859 SHA512:6e537c18904e5f7e7495666202c0d731b9374e6b6969fd2d5283801e9d90a177caf6bd28aa6d10162fa0bec0ed1bb05d87f8486326706bb62fec3d191151613e
-'http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.3.dfsg%2breally1.3.2-3ubuntu1.debian.tar.xz' zlib_1.3.dfsg+really1.3.2-3ubuntu1.debian.tar.xz 22392 SHA512:75195fb471f6c2e82f1ce93e51855b18689a67b28beeea797da59c5ecbbcec205b5f4c327a4b20e20a69e605e15e16c8baa57e231801907a72033c1fa7e1a1fe
-'http://archive.ubuntu.com/ubuntu/pool/main/z/zlib/zlib_1.3.dfsg%2breally1.3.2-3ubuntu1.dsc' zlib_1.3.dfsg+really1.3.2-3ubuntu1.dsc 3375 SHA512:c1145b6e96baf43deb2a56c0e05c4e889ec794f6810ff3269da1cf9ab705ac000d2c0016ab3611a45378a756379f7796ec47b3a0d9941bb6934365f29f06ec70
-```
