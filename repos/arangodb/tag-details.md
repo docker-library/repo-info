@@ -3,13 +3,13 @@
 # Tags of `arangodb`
 
 -	[`arangodb:3.12`](#arangodb312)
--	[`arangodb:3.12.14`](#arangodb31214)
+-	[`arangodb:3.12.15`](#arangodb31215)
 -	[`arangodb:latest`](#arangodblatest)
 
 ## `arangodb:3.12`
 
 ```console
-$ docker pull arangodb@sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec087bd5d886a2cec
+$ docker pull arangodb@sha256:057850a585157fb7d70817a39ee42242155780379573e5d8638d1f2ce593b38e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22,13 +22,13 @@ $ docker pull arangodb@sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec0
 ### `arangodb:3.12` - linux; amd64
 
 ```console
-$ docker pull arangodb@sha256:b3a7b110e12770ea9558e125b34d672703daf2473bdad5447f026364cb338899
+$ docker pull arangodb@sha256:93c1d1d36b7e6882f85b9b6fc4c48d2a724f25be4608d54497b481cfdaa56975
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **284.4 MB (284362788 bytes)**  
+-	Total Size: **285.9 MB (285883126 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9ed3fd4a1f4827d792bdb3dd8c26a6a6074370ab2076e4b925799d312c51684`
+-	Image ID: `sha256:265d76ceb8bace293a4b098be5d70ce4a0082494d3413f6d32ca38515445e898`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["arangod"]`
 
@@ -37,25 +37,25 @@ $ docker pull arangodb@sha256:b3a7b110e12770ea9558e125b34d672703daf2473bdad5447f
 ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:28 GMT
 CMD ["/bin/sh"]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 MAINTAINER Frank Celler <info@arangodb.com>
-# Mon, 23 Nov 2026 19:10:49 GMT
-ENV ARANGO_VERSION=3.12.14
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
+ENV ARANGO_VERSION=3.12.15
+# Thu, 17 Dec 2026 19:49:16 GMT
 RUN apk add --no-cache gnupg pwgen binutils numactl numactl-tools &&     gpg --batch --keyserver keys.openpgp.org --recv-keys 8003EDF6F05459984878D4A6C04AD0FD86FEC04D &&     mkdir /docker-entrypoint-initdb.d &&     cd /tmp                                &&     arch="$(apk --print-arch)"             &&     case "$arch" in                                   x86_64)  dpkgArch='amd64'          ;;         aarch64) dpkgArch='arm64'          ;;         *) echo >&2 "unsupported: $arch" && exit 1 ;;     esac                                   &&     ARANGO_URL="https://download.arangodb.com/9c169fe900ff79790395784287bfa82f0dc0059375a34a2881b9b745c8efd42e/arangodb312/DEBIAN/$dpkgArch" &&     ARANGO_PACKAGE="arangodb3e_${ARANGO_VERSION}-1_${dpkgArch}.deb" &&     ARANGO_PACKAGE_URL="${ARANGO_URL}/${ARANGO_PACKAGE}" &&     ARANGO_SIGNATURE_URL="${ARANGO_PACKAGE_URL}.asc" &&     wget ${ARANGO_SIGNATURE_URL}           &&     wget ${ARANGO_PACKAGE_URL}             &&     gpg --verify ${ARANGO_PACKAGE}.asc     &&     ar x ${ARANGO_PACKAGE} data.tar.gz     &&     tar -C / -x -z -f data.tar.gz          &&     sed -ri         -e 's!127\.0\.0\.1!0.0.0.0!g'         -e 's!^(file\s*=\s*).*!\1 -!'         -e 's!^\s*uid\s*=.*!!'         /etc/arangodb3/arangod.conf        &&     chgrp -R 0 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     chmod -R 775 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     rm -f ${ARANGO_PACKAGE}* data.tar.gz &&     apk del gnupg # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 ENV GLIBCXX_FORCE_NEW=1
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 RUN echo "UTC" > /etc/timezone # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 VOLUME [/var/lib/arangodb3 /var/lib/arangodb3-apps]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 EXPOSE map[8529/tcp:{}]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 CMD ["arangod"]
 ```
 
@@ -64,53 +64,53 @@ CMD ["arangod"]
 		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
 		Size: 3.9 MB (3853673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f98b0c010ceb27a23f2ec530de8bd49159afe4460f53d86a8408e01db2923727`  
-		Last Modified: Mon, 23 Nov 2026 19:11:26 GMT  
-		Size: 280.5 MB (280506961 bytes)  
+	-	`sha256:f9c308ec72d071425eb034d495434ff018a1f29e889b510f184ac10264cc1f9a`  
+		Last Modified: Thu, 17 Dec 2026 19:49:50 GMT  
+		Size: 282.0 MB (282027299 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:702dcdaf2afbb989ce3e5900a08bef5ae9f5cc72f9c8dea9a224d0682ebb0920`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:7368631f6fd8ca89f1fb610a88e66d7bd28a7ec2bc9a9ccc661acdbb701de7bb`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb9d485a6fd38c8214521b00852138792ea59aa3eb02ca3de80f6f0c44a49c2f`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:747f812ab35ac3b297be0393353419fbce9676a7d8cbf4872af6d6246fec2846`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 2.0 KB (2014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `arangodb:3.12` - unknown; unknown
 
 ```console
-$ docker pull arangodb@sha256:3bb109286e61359d405fe83bd447d7fd220ddcec70c73540bcf85ad02f3d77d2
+$ docker pull arangodb@sha256:dc2824e18de0a26c8a474661958ab8ad19ff2ce39a272499a640878356f4c04b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **580.8 KB (580813 bytes)**  
+-	Total Size: **914.8 KB (914778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da5f7bae9c5f72a9242c3890ef986c8d9756ba8a604f8c610dfa6853e0b7a3b8`
+-	Image ID: `sha256:c8d8905c638b7e64bcceda2df3bf1f17a5554465e81c24c03472fbfc3e2794a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8165ff344c612c740ef9b8ad7489612dd969ca4370fecd47a14f771f3302a918`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
-		Size: 566.3 KB (566290 bytes)  
+	-	`sha256:2aa086235e5e7430a2dd5b088932d23ca60cca7de5ebea83a2a110698b35c881`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
+		Size: 900.3 KB (900255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f9dd459cf931f4ad6ebec9776b308f2933ba92d79f231436620fdc0ce99bc514`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:b3e38cbfaae4a94b885b4ec01df1d3e918c3d09c333bd8b897b426a6555f212c`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 14.5 KB (14523 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `arangodb:3.12` - linux; arm64 variant v8
 
 ```console
-$ docker pull arangodb@sha256:2fca5a15db2903edd4f562601d33ad4edd977e069f2be834695127fe3b029fa3
+$ docker pull arangodb@sha256:9872bf633924b71f9d53d318d98f5aa66b813e0151ecd1567ab03509e8051453
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **276.0 MB (276031733 bytes)**  
+-	Total Size: **277.3 MB (277333025 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:827e46cff9786dc1d2ebd2633585d11ec5f40a067f9d62ac64f9881cf916ea8f`
+-	Image ID: `sha256:e07c287133da5e6229461c76a9ab22db36300fc1e39705041dee8691ce72d2e1`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["arangod"]`
 
@@ -119,25 +119,25 @@ $ docker pull arangodb@sha256:2fca5a15db2903edd4f562601d33ad4edd977e069f2be83469
 ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:31 GMT
 CMD ["/bin/sh"]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 MAINTAINER Frank Celler <info@arangodb.com>
-# Mon, 23 Nov 2026 19:11:36 GMT
-ENV ARANGO_VERSION=3.12.14
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
+ENV ARANGO_VERSION=3.12.15
+# Thu, 17 Dec 2026 19:49:37 GMT
 RUN apk add --no-cache gnupg pwgen binutils numactl numactl-tools &&     gpg --batch --keyserver keys.openpgp.org --recv-keys 8003EDF6F05459984878D4A6C04AD0FD86FEC04D &&     mkdir /docker-entrypoint-initdb.d &&     cd /tmp                                &&     arch="$(apk --print-arch)"             &&     case "$arch" in                                   x86_64)  dpkgArch='amd64'          ;;         aarch64) dpkgArch='arm64'          ;;         *) echo >&2 "unsupported: $arch" && exit 1 ;;     esac                                   &&     ARANGO_URL="https://download.arangodb.com/9c169fe900ff79790395784287bfa82f0dc0059375a34a2881b9b745c8efd42e/arangodb312/DEBIAN/$dpkgArch" &&     ARANGO_PACKAGE="arangodb3e_${ARANGO_VERSION}-1_${dpkgArch}.deb" &&     ARANGO_PACKAGE_URL="${ARANGO_URL}/${ARANGO_PACKAGE}" &&     ARANGO_SIGNATURE_URL="${ARANGO_PACKAGE_URL}.asc" &&     wget ${ARANGO_SIGNATURE_URL}           &&     wget ${ARANGO_PACKAGE_URL}             &&     gpg --verify ${ARANGO_PACKAGE}.asc     &&     ar x ${ARANGO_PACKAGE} data.tar.gz     &&     tar -C / -x -z -f data.tar.gz          &&     sed -ri         -e 's!127\.0\.0\.1!0.0.0.0!g'         -e 's!^(file\s*=\s*).*!\1 -!'         -e 's!^\s*uid\s*=.*!!'         /etc/arangodb3/arangod.conf        &&     chgrp -R 0 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     chmod -R 775 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     rm -f ${ARANGO_PACKAGE}* data.tar.gz &&     apk del gnupg # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 ENV GLIBCXX_FORCE_NEW=1
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 RUN echo "UTC" > /etc/timezone # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 VOLUME [/var/lib/arangodb3 /var/lib/arangodb3-apps]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 EXPOSE map[8529/tcp:{}]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 CMD ["arangod"]
 ```
 
@@ -146,47 +146,47 @@ CMD ["arangod"]
 		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
 		Size: 4.2 MB (4190595 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f86b4c53fc509b3648caed19029ae8a196da19029bfed5d3d4aabe1e5511bf5f`  
-		Last Modified: Mon, 23 Nov 2026 19:12:10 GMT  
-		Size: 271.8 MB (271838984 bytes)  
+	-	`sha256:14f1c80ee0e1539cda91b4f07d4571b9847a20769ca4e72b688be3cf7b7672be`  
+		Last Modified: Thu, 17 Dec 2026 19:50:09 GMT  
+		Size: 273.1 MB (273140276 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1b49258948e36ef1b680a75f5fe21338bf95370189809a53e3c8e8acceeb5452`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
+	-	`sha256:99ba1e63d762fbbcf37996ade40ed14fa3d5aa9a7ea01e4e1b00a1020e97d0e9`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
 		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4c9c6a8addaa804b4e785a716f5011dc8e286cb9d59b88b4101e2e891b3ac89`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
+	-	`sha256:820142d76641b957396b4d7e056a110b7bfe994985adee9e586d69c6587276e6`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
 		Size: 2.0 KB (2014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `arangodb:3.12` - unknown; unknown
 
 ```console
-$ docker pull arangodb@sha256:ad9cb6f55d0cef9d49d9c3aff1688f209f2b987ea4b6366e54fadc39116b3174
+$ docker pull arangodb@sha256:24a97a39daaae1f5a0b5c34ec9c56714f57f22dff1ec51e6c5b32a132051b21c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **730.9 KB (730889 bytes)**  
+-	Total Size: **1.1 MB (1064885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c381b0390530e80ba5af4d1459b9b2d8b83be7ba7138c36b581739bb398820e8`
+-	Image ID: `sha256:d01b4428f612261003adecf21ff2a48a75a5de4ea44bd959d55a1fb6faaf8c29`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7725115c137213b03d394216cacab36921c9643f1b45ce83b1ae8c75c98f14df`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
-		Size: 716.3 KB (716260 bytes)  
+	-	`sha256:eac53c98f3c0daed082decb42a67cca2582e28bb9ae2e82bc846469a63b71c87`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
+		Size: 1.1 MB (1050255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:baffd4ea718622d0a6f7088f60490147dabe6d77ad61259e6ec6ac0bc0b2c70c`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
-		Size: 14.6 KB (14629 bytes)  
+	-	`sha256:29a7695cc30b9d8773d2ffa45451facde86fff6a9498796784b0b3877a526092`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
+		Size: 14.6 KB (14630 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `arangodb:3.12.14`
+## `arangodb:3.12.15`
 
 ```console
-$ docker pull arangodb@sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec087bd5d886a2cec
+$ docker pull arangodb@sha256:057850a585157fb7d70817a39ee42242155780379573e5d8638d1f2ce593b38e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -196,16 +196,16 @@ $ docker pull arangodb@sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec0
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `arangodb:3.12.14` - linux; amd64
+### `arangodb:3.12.15` - linux; amd64
 
 ```console
-$ docker pull arangodb@sha256:b3a7b110e12770ea9558e125b34d672703daf2473bdad5447f026364cb338899
+$ docker pull arangodb@sha256:93c1d1d36b7e6882f85b9b6fc4c48d2a724f25be4608d54497b481cfdaa56975
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **284.4 MB (284362788 bytes)**  
+-	Total Size: **285.9 MB (285883126 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9ed3fd4a1f4827d792bdb3dd8c26a6a6074370ab2076e4b925799d312c51684`
+-	Image ID: `sha256:265d76ceb8bace293a4b098be5d70ce4a0082494d3413f6d32ca38515445e898`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["arangod"]`
 
@@ -214,25 +214,25 @@ $ docker pull arangodb@sha256:b3a7b110e12770ea9558e125b34d672703daf2473bdad5447f
 ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:28 GMT
 CMD ["/bin/sh"]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 MAINTAINER Frank Celler <info@arangodb.com>
-# Mon, 23 Nov 2026 19:10:49 GMT
-ENV ARANGO_VERSION=3.12.14
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
+ENV ARANGO_VERSION=3.12.15
+# Thu, 17 Dec 2026 19:49:16 GMT
 RUN apk add --no-cache gnupg pwgen binutils numactl numactl-tools &&     gpg --batch --keyserver keys.openpgp.org --recv-keys 8003EDF6F05459984878D4A6C04AD0FD86FEC04D &&     mkdir /docker-entrypoint-initdb.d &&     cd /tmp                                &&     arch="$(apk --print-arch)"             &&     case "$arch" in                                   x86_64)  dpkgArch='amd64'          ;;         aarch64) dpkgArch='arm64'          ;;         *) echo >&2 "unsupported: $arch" && exit 1 ;;     esac                                   &&     ARANGO_URL="https://download.arangodb.com/9c169fe900ff79790395784287bfa82f0dc0059375a34a2881b9b745c8efd42e/arangodb312/DEBIAN/$dpkgArch" &&     ARANGO_PACKAGE="arangodb3e_${ARANGO_VERSION}-1_${dpkgArch}.deb" &&     ARANGO_PACKAGE_URL="${ARANGO_URL}/${ARANGO_PACKAGE}" &&     ARANGO_SIGNATURE_URL="${ARANGO_PACKAGE_URL}.asc" &&     wget ${ARANGO_SIGNATURE_URL}           &&     wget ${ARANGO_PACKAGE_URL}             &&     gpg --verify ${ARANGO_PACKAGE}.asc     &&     ar x ${ARANGO_PACKAGE} data.tar.gz     &&     tar -C / -x -z -f data.tar.gz          &&     sed -ri         -e 's!127\.0\.0\.1!0.0.0.0!g'         -e 's!^(file\s*=\s*).*!\1 -!'         -e 's!^\s*uid\s*=.*!!'         /etc/arangodb3/arangod.conf        &&     chgrp -R 0 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     chmod -R 775 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     rm -f ${ARANGO_PACKAGE}* data.tar.gz &&     apk del gnupg # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 ENV GLIBCXX_FORCE_NEW=1
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 RUN echo "UTC" > /etc/timezone # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 VOLUME [/var/lib/arangodb3 /var/lib/arangodb3-apps]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 EXPOSE map[8529/tcp:{}]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 CMD ["arangod"]
 ```
 
@@ -241,53 +241,53 @@ CMD ["arangod"]
 		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
 		Size: 3.9 MB (3853673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f98b0c010ceb27a23f2ec530de8bd49159afe4460f53d86a8408e01db2923727`  
-		Last Modified: Mon, 23 Nov 2026 19:11:26 GMT  
-		Size: 280.5 MB (280506961 bytes)  
+	-	`sha256:f9c308ec72d071425eb034d495434ff018a1f29e889b510f184ac10264cc1f9a`  
+		Last Modified: Thu, 17 Dec 2026 19:49:50 GMT  
+		Size: 282.0 MB (282027299 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:702dcdaf2afbb989ce3e5900a08bef5ae9f5cc72f9c8dea9a224d0682ebb0920`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:7368631f6fd8ca89f1fb610a88e66d7bd28a7ec2bc9a9ccc661acdbb701de7bb`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb9d485a6fd38c8214521b00852138792ea59aa3eb02ca3de80f6f0c44a49c2f`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:747f812ab35ac3b297be0393353419fbce9676a7d8cbf4872af6d6246fec2846`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 2.0 KB (2014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `arangodb:3.12.14` - unknown; unknown
+### `arangodb:3.12.15` - unknown; unknown
 
 ```console
-$ docker pull arangodb@sha256:3bb109286e61359d405fe83bd447d7fd220ddcec70c73540bcf85ad02f3d77d2
+$ docker pull arangodb@sha256:dc2824e18de0a26c8a474661958ab8ad19ff2ce39a272499a640878356f4c04b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **580.8 KB (580813 bytes)**  
+-	Total Size: **914.8 KB (914778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da5f7bae9c5f72a9242c3890ef986c8d9756ba8a604f8c610dfa6853e0b7a3b8`
+-	Image ID: `sha256:c8d8905c638b7e64bcceda2df3bf1f17a5554465e81c24c03472fbfc3e2794a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8165ff344c612c740ef9b8ad7489612dd969ca4370fecd47a14f771f3302a918`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
-		Size: 566.3 KB (566290 bytes)  
+	-	`sha256:2aa086235e5e7430a2dd5b088932d23ca60cca7de5ebea83a2a110698b35c881`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
+		Size: 900.3 KB (900255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f9dd459cf931f4ad6ebec9776b308f2933ba92d79f231436620fdc0ce99bc514`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:b3e38cbfaae4a94b885b4ec01df1d3e918c3d09c333bd8b897b426a6555f212c`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 14.5 KB (14523 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `arangodb:3.12.14` - linux; arm64 variant v8
+### `arangodb:3.12.15` - linux; arm64 variant v8
 
 ```console
-$ docker pull arangodb@sha256:2fca5a15db2903edd4f562601d33ad4edd977e069f2be834695127fe3b029fa3
+$ docker pull arangodb@sha256:9872bf633924b71f9d53d318d98f5aa66b813e0151ecd1567ab03509e8051453
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **276.0 MB (276031733 bytes)**  
+-	Total Size: **277.3 MB (277333025 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:827e46cff9786dc1d2ebd2633585d11ec5f40a067f9d62ac64f9881cf916ea8f`
+-	Image ID: `sha256:e07c287133da5e6229461c76a9ab22db36300fc1e39705041dee8691ce72d2e1`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["arangod"]`
 
@@ -296,25 +296,25 @@ $ docker pull arangodb@sha256:2fca5a15db2903edd4f562601d33ad4edd977e069f2be83469
 ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:31 GMT
 CMD ["/bin/sh"]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 MAINTAINER Frank Celler <info@arangodb.com>
-# Mon, 23 Nov 2026 19:11:36 GMT
-ENV ARANGO_VERSION=3.12.14
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
+ENV ARANGO_VERSION=3.12.15
+# Thu, 17 Dec 2026 19:49:37 GMT
 RUN apk add --no-cache gnupg pwgen binutils numactl numactl-tools &&     gpg --batch --keyserver keys.openpgp.org --recv-keys 8003EDF6F05459984878D4A6C04AD0FD86FEC04D &&     mkdir /docker-entrypoint-initdb.d &&     cd /tmp                                &&     arch="$(apk --print-arch)"             &&     case "$arch" in                                   x86_64)  dpkgArch='amd64'          ;;         aarch64) dpkgArch='arm64'          ;;         *) echo >&2 "unsupported: $arch" && exit 1 ;;     esac                                   &&     ARANGO_URL="https://download.arangodb.com/9c169fe900ff79790395784287bfa82f0dc0059375a34a2881b9b745c8efd42e/arangodb312/DEBIAN/$dpkgArch" &&     ARANGO_PACKAGE="arangodb3e_${ARANGO_VERSION}-1_${dpkgArch}.deb" &&     ARANGO_PACKAGE_URL="${ARANGO_URL}/${ARANGO_PACKAGE}" &&     ARANGO_SIGNATURE_URL="${ARANGO_PACKAGE_URL}.asc" &&     wget ${ARANGO_SIGNATURE_URL}           &&     wget ${ARANGO_PACKAGE_URL}             &&     gpg --verify ${ARANGO_PACKAGE}.asc     &&     ar x ${ARANGO_PACKAGE} data.tar.gz     &&     tar -C / -x -z -f data.tar.gz          &&     sed -ri         -e 's!127\.0\.0\.1!0.0.0.0!g'         -e 's!^(file\s*=\s*).*!\1 -!'         -e 's!^\s*uid\s*=.*!!'         /etc/arangodb3/arangod.conf        &&     chgrp -R 0 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     chmod -R 775 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     rm -f ${ARANGO_PACKAGE}* data.tar.gz &&     apk del gnupg # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 ENV GLIBCXX_FORCE_NEW=1
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 RUN echo "UTC" > /etc/timezone # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 VOLUME [/var/lib/arangodb3 /var/lib/arangodb3-apps]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 EXPOSE map[8529/tcp:{}]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 CMD ["arangod"]
 ```
 
@@ -323,47 +323,47 @@ CMD ["arangod"]
 		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
 		Size: 4.2 MB (4190595 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f86b4c53fc509b3648caed19029ae8a196da19029bfed5d3d4aabe1e5511bf5f`  
-		Last Modified: Mon, 23 Nov 2026 19:12:10 GMT  
-		Size: 271.8 MB (271838984 bytes)  
+	-	`sha256:14f1c80ee0e1539cda91b4f07d4571b9847a20769ca4e72b688be3cf7b7672be`  
+		Last Modified: Thu, 17 Dec 2026 19:50:09 GMT  
+		Size: 273.1 MB (273140276 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1b49258948e36ef1b680a75f5fe21338bf95370189809a53e3c8e8acceeb5452`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
+	-	`sha256:99ba1e63d762fbbcf37996ade40ed14fa3d5aa9a7ea01e4e1b00a1020e97d0e9`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
 		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4c9c6a8addaa804b4e785a716f5011dc8e286cb9d59b88b4101e2e891b3ac89`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
+	-	`sha256:820142d76641b957396b4d7e056a110b7bfe994985adee9e586d69c6587276e6`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
 		Size: 2.0 KB (2014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `arangodb:3.12.14` - unknown; unknown
+### `arangodb:3.12.15` - unknown; unknown
 
 ```console
-$ docker pull arangodb@sha256:ad9cb6f55d0cef9d49d9c3aff1688f209f2b987ea4b6366e54fadc39116b3174
+$ docker pull arangodb@sha256:24a97a39daaae1f5a0b5c34ec9c56714f57f22dff1ec51e6c5b32a132051b21c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **730.9 KB (730889 bytes)**  
+-	Total Size: **1.1 MB (1064885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c381b0390530e80ba5af4d1459b9b2d8b83be7ba7138c36b581739bb398820e8`
+-	Image ID: `sha256:d01b4428f612261003adecf21ff2a48a75a5de4ea44bd959d55a1fb6faaf8c29`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7725115c137213b03d394216cacab36921c9643f1b45ce83b1ae8c75c98f14df`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
-		Size: 716.3 KB (716260 bytes)  
+	-	`sha256:eac53c98f3c0daed082decb42a67cca2582e28bb9ae2e82bc846469a63b71c87`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
+		Size: 1.1 MB (1050255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:baffd4ea718622d0a6f7088f60490147dabe6d77ad61259e6ec6ac0bc0b2c70c`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
-		Size: 14.6 KB (14629 bytes)  
+	-	`sha256:29a7695cc30b9d8773d2ffa45451facde86fff6a9498796784b0b3877a526092`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
+		Size: 14.6 KB (14630 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `arangodb:latest`
 
 ```console
-$ docker pull arangodb@sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec087bd5d886a2cec
+$ docker pull arangodb@sha256:057850a585157fb7d70817a39ee42242155780379573e5d8638d1f2ce593b38e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -376,13 +376,13 @@ $ docker pull arangodb@sha256:c9e1107262f21ebc3b09ac9b3b3dcf70ad99a29f65a3b88ec0
 ### `arangodb:latest` - linux; amd64
 
 ```console
-$ docker pull arangodb@sha256:b3a7b110e12770ea9558e125b34d672703daf2473bdad5447f026364cb338899
+$ docker pull arangodb@sha256:93c1d1d36b7e6882f85b9b6fc4c48d2a724f25be4608d54497b481cfdaa56975
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **284.4 MB (284362788 bytes)**  
+-	Total Size: **285.9 MB (285883126 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9ed3fd4a1f4827d792bdb3dd8c26a6a6074370ab2076e4b925799d312c51684`
+-	Image ID: `sha256:265d76ceb8bace293a4b098be5d70ce4a0082494d3413f6d32ca38515445e898`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["arangod"]`
 
@@ -391,25 +391,25 @@ $ docker pull arangodb@sha256:b3a7b110e12770ea9558e125b34d672703daf2473bdad5447f
 ADD alpine-minirootfs-3.24.4-x86_64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:28 GMT
 CMD ["/bin/sh"]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 MAINTAINER Frank Celler <info@arangodb.com>
-# Mon, 23 Nov 2026 19:10:49 GMT
-ENV ARANGO_VERSION=3.12.14
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
+ENV ARANGO_VERSION=3.12.15
+# Thu, 17 Dec 2026 19:49:16 GMT
 RUN apk add --no-cache gnupg pwgen binutils numactl numactl-tools &&     gpg --batch --keyserver keys.openpgp.org --recv-keys 8003EDF6F05459984878D4A6C04AD0FD86FEC04D &&     mkdir /docker-entrypoint-initdb.d &&     cd /tmp                                &&     arch="$(apk --print-arch)"             &&     case "$arch" in                                   x86_64)  dpkgArch='amd64'          ;;         aarch64) dpkgArch='arm64'          ;;         *) echo >&2 "unsupported: $arch" && exit 1 ;;     esac                                   &&     ARANGO_URL="https://download.arangodb.com/9c169fe900ff79790395784287bfa82f0dc0059375a34a2881b9b745c8efd42e/arangodb312/DEBIAN/$dpkgArch" &&     ARANGO_PACKAGE="arangodb3e_${ARANGO_VERSION}-1_${dpkgArch}.deb" &&     ARANGO_PACKAGE_URL="${ARANGO_URL}/${ARANGO_PACKAGE}" &&     ARANGO_SIGNATURE_URL="${ARANGO_PACKAGE_URL}.asc" &&     wget ${ARANGO_SIGNATURE_URL}           &&     wget ${ARANGO_PACKAGE_URL}             &&     gpg --verify ${ARANGO_PACKAGE}.asc     &&     ar x ${ARANGO_PACKAGE} data.tar.gz     &&     tar -C / -x -z -f data.tar.gz          &&     sed -ri         -e 's!127\.0\.0\.1!0.0.0.0!g'         -e 's!^(file\s*=\s*).*!\1 -!'         -e 's!^\s*uid\s*=.*!!'         /etc/arangodb3/arangod.conf        &&     chgrp -R 0 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     chmod -R 775 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     rm -f ${ARANGO_PACKAGE}* data.tar.gz &&     apk del gnupg # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 ENV GLIBCXX_FORCE_NEW=1
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 RUN echo "UTC" > /etc/timezone # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 VOLUME [/var/lib/arangodb3 /var/lib/arangodb3-apps]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 EXPOSE map[8529/tcp:{}]
-# Mon, 23 Nov 2026 19:10:49 GMT
+# Thu, 17 Dec 2026 19:49:16 GMT
 CMD ["arangod"]
 ```
 
@@ -418,53 +418,53 @@ CMD ["arangod"]
 		Last Modified: Thu, 05 Nov 2026 18:00:35 GMT  
 		Size: 3.9 MB (3853673 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f98b0c010ceb27a23f2ec530de8bd49159afe4460f53d86a8408e01db2923727`  
-		Last Modified: Mon, 23 Nov 2026 19:11:26 GMT  
-		Size: 280.5 MB (280506961 bytes)  
+	-	`sha256:f9c308ec72d071425eb034d495434ff018a1f29e889b510f184ac10264cc1f9a`  
+		Last Modified: Thu, 17 Dec 2026 19:49:50 GMT  
+		Size: 282.0 MB (282027299 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:702dcdaf2afbb989ce3e5900a08bef5ae9f5cc72f9c8dea9a224d0682ebb0920`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:7368631f6fd8ca89f1fb610a88e66d7bd28a7ec2bc9a9ccc661acdbb701de7bb`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb9d485a6fd38c8214521b00852138792ea59aa3eb02ca3de80f6f0c44a49c2f`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:747f812ab35ac3b297be0393353419fbce9676a7d8cbf4872af6d6246fec2846`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 2.0 KB (2014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `arangodb:latest` - unknown; unknown
 
 ```console
-$ docker pull arangodb@sha256:3bb109286e61359d405fe83bd447d7fd220ddcec70c73540bcf85ad02f3d77d2
+$ docker pull arangodb@sha256:dc2824e18de0a26c8a474661958ab8ad19ff2ce39a272499a640878356f4c04b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **580.8 KB (580813 bytes)**  
+-	Total Size: **914.8 KB (914778 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da5f7bae9c5f72a9242c3890ef986c8d9756ba8a604f8c610dfa6853e0b7a3b8`
+-	Image ID: `sha256:c8d8905c638b7e64bcceda2df3bf1f17a5554465e81c24c03472fbfc3e2794a2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8165ff344c612c740ef9b8ad7489612dd969ca4370fecd47a14f771f3302a918`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
-		Size: 566.3 KB (566290 bytes)  
+	-	`sha256:2aa086235e5e7430a2dd5b088932d23ca60cca7de5ebea83a2a110698b35c881`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
+		Size: 900.3 KB (900255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f9dd459cf931f4ad6ebec9776b308f2933ba92d79f231436620fdc0ce99bc514`  
-		Last Modified: Mon, 23 Nov 2026 19:11:18 GMT  
+	-	`sha256:b3e38cbfaae4a94b885b4ec01df1d3e918c3d09c333bd8b897b426a6555f212c`  
+		Last Modified: Thu, 17 Dec 2026 19:49:45 GMT  
 		Size: 14.5 KB (14523 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `arangodb:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull arangodb@sha256:2fca5a15db2903edd4f562601d33ad4edd977e069f2be834695127fe3b029fa3
+$ docker pull arangodb@sha256:9872bf633924b71f9d53d318d98f5aa66b813e0151ecd1567ab03509e8051453
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **276.0 MB (276031733 bytes)**  
+-	Total Size: **277.3 MB (277333025 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:827e46cff9786dc1d2ebd2633585d11ec5f40a067f9d62ac64f9881cf916ea8f`
+-	Image ID: `sha256:e07c287133da5e6229461c76a9ab22db36300fc1e39705041dee8691ce72d2e1`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["arangod"]`
 
@@ -473,25 +473,25 @@ $ docker pull arangodb@sha256:2fca5a15db2903edd4f562601d33ad4edd977e069f2be83469
 ADD alpine-minirootfs-3.24.4-aarch64.tar.gz / # buildkit
 # Thu, 05 Nov 2026 18:00:31 GMT
 CMD ["/bin/sh"]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 MAINTAINER Frank Celler <info@arangodb.com>
-# Mon, 23 Nov 2026 19:11:36 GMT
-ENV ARANGO_VERSION=3.12.14
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
+ENV ARANGO_VERSION=3.12.15
+# Thu, 17 Dec 2026 19:49:37 GMT
 RUN apk add --no-cache gnupg pwgen binutils numactl numactl-tools &&     gpg --batch --keyserver keys.openpgp.org --recv-keys 8003EDF6F05459984878D4A6C04AD0FD86FEC04D &&     mkdir /docker-entrypoint-initdb.d &&     cd /tmp                                &&     arch="$(apk --print-arch)"             &&     case "$arch" in                                   x86_64)  dpkgArch='amd64'          ;;         aarch64) dpkgArch='arm64'          ;;         *) echo >&2 "unsupported: $arch" && exit 1 ;;     esac                                   &&     ARANGO_URL="https://download.arangodb.com/9c169fe900ff79790395784287bfa82f0dc0059375a34a2881b9b745c8efd42e/arangodb312/DEBIAN/$dpkgArch" &&     ARANGO_PACKAGE="arangodb3e_${ARANGO_VERSION}-1_${dpkgArch}.deb" &&     ARANGO_PACKAGE_URL="${ARANGO_URL}/${ARANGO_PACKAGE}" &&     ARANGO_SIGNATURE_URL="${ARANGO_PACKAGE_URL}.asc" &&     wget ${ARANGO_SIGNATURE_URL}           &&     wget ${ARANGO_PACKAGE_URL}             &&     gpg --verify ${ARANGO_PACKAGE}.asc     &&     ar x ${ARANGO_PACKAGE} data.tar.gz     &&     tar -C / -x -z -f data.tar.gz          &&     sed -ri         -e 's!127\.0\.0\.1!0.0.0.0!g'         -e 's!^(file\s*=\s*).*!\1 -!'         -e 's!^\s*uid\s*=.*!!'         /etc/arangodb3/arangod.conf        &&     chgrp -R 0 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     chmod -R 775 /var/lib/arangodb3 /var/lib/arangodb3-apps &&     rm -f ${ARANGO_PACKAGE}* data.tar.gz &&     apk del gnupg # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 ENV GLIBCXX_FORCE_NEW=1
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 RUN echo "UTC" > /etc/timezone # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 VOLUME [/var/lib/arangodb3 /var/lib/arangodb3-apps]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 EXPOSE map[8529/tcp:{}]
-# Mon, 23 Nov 2026 19:11:36 GMT
+# Thu, 17 Dec 2026 19:49:37 GMT
 CMD ["arangod"]
 ```
 
@@ -500,39 +500,39 @@ CMD ["arangod"]
 		Last Modified: Thu, 05 Nov 2026 18:00:38 GMT  
 		Size: 4.2 MB (4190595 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f86b4c53fc509b3648caed19029ae8a196da19029bfed5d3d4aabe1e5511bf5f`  
-		Last Modified: Mon, 23 Nov 2026 19:12:10 GMT  
-		Size: 271.8 MB (271838984 bytes)  
+	-	`sha256:14f1c80ee0e1539cda91b4f07d4571b9847a20769ca4e72b688be3cf7b7672be`  
+		Last Modified: Thu, 17 Dec 2026 19:50:09 GMT  
+		Size: 273.1 MB (273140276 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1b49258948e36ef1b680a75f5fe21338bf95370189809a53e3c8e8acceeb5452`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
+	-	`sha256:99ba1e63d762fbbcf37996ade40ed14fa3d5aa9a7ea01e4e1b00a1020e97d0e9`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
 		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b4c9c6a8addaa804b4e785a716f5011dc8e286cb9d59b88b4101e2e891b3ac89`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
+	-	`sha256:820142d76641b957396b4d7e056a110b7bfe994985adee9e586d69c6587276e6`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
 		Size: 2.0 KB (2014 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `arangodb:latest` - unknown; unknown
 
 ```console
-$ docker pull arangodb@sha256:ad9cb6f55d0cef9d49d9c3aff1688f209f2b987ea4b6366e54fadc39116b3174
+$ docker pull arangodb@sha256:24a97a39daaae1f5a0b5c34ec9c56714f57f22dff1ec51e6c5b32a132051b21c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **730.9 KB (730889 bytes)**  
+-	Total Size: **1.1 MB (1064885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c381b0390530e80ba5af4d1459b9b2d8b83be7ba7138c36b581739bb398820e8`
+-	Image ID: `sha256:d01b4428f612261003adecf21ff2a48a75a5de4ea44bd959d55a1fb6faaf8c29`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7725115c137213b03d394216cacab36921c9643f1b45ce83b1ae8c75c98f14df`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
-		Size: 716.3 KB (716260 bytes)  
+	-	`sha256:eac53c98f3c0daed082decb42a67cca2582e28bb9ae2e82bc846469a63b71c87`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
+		Size: 1.1 MB (1050255 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:baffd4ea718622d0a6f7088f60490147dabe6d77ad61259e6ec6ac0bc0b2c70c`  
-		Last Modified: Mon, 23 Nov 2026 19:12:05 GMT  
-		Size: 14.6 KB (14629 bytes)  
+	-	`sha256:29a7695cc30b9d8773d2ffa45451facde86fff6a9498796784b0b3877a526092`  
+		Last Modified: Thu, 17 Dec 2026 19:50:04 GMT  
+		Size: 14.6 KB (14630 bytes)  
 		MIME: application/vnd.in-toto+json
