@@ -1,7 +1,7 @@
 ## `joomla:5-php8.2-apache`
 
 ```console
-$ docker pull joomla@sha256:a80861f21e5ad502a4e4daa44e71582b607ab1f9e31fb005e23da3631985f480
+$ docker pull joomla@sha256:10ac23c03a5a9bc3dbcde608c17c5040a00684a38970f21b17fe5bb1015363d9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -460,111 +460,111 @@ $ docker pull joomla@sha256:86cbcd0adca4ae1d4f84037b1fed598bfcd040e9dbdc12bac8d8
 ### `joomla:5-php8.2-apache` - linux; arm variant v7
 
 ```console
-$ docker pull joomla@sha256:e54619ae1562553c53553824293db0a8c6eb43165c17c267bf170e95de5a7e8a
+$ docker pull joomla@sha256:877c2fbcc9200fc8ce6c4ad0bd14cf58637d992b2717508be3f55c728ed5e822
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **217.6 MB (217556876 bytes)**  
+-	Total Size: **225.1 MB (225139092 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7e6b4a2c4d19d5f80ece8e4227cdbc9fea16ba7ce0415b857ea1531eac882134`
+-	Image ID: `sha256:19d1946c326c4a686a77381d40e9cbd4097b21b49bc4b098ae3ed52804fd032d`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:24:26 GMT
+# Thu, 17 Dec 2026 15:05:58 GMT
 RUN set -eux; 	{ 		echo 'Package: php*'; 		echo 'Pin: release *'; 		echo 'Pin-Priority: -1'; 	} > /etc/apt/preferences.d/no-debian-php # buildkit
-# Tue, 24 Nov 2026 04:24:43 GMT
-ENV PHPIZE_DEPS=autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkg-config 		re2c
-# Tue, 24 Nov 2026 04:24:43 GMT
+# Thu, 17 Dec 2026 15:06:18 GMT
+ENV PHPIZE_DEPS=autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkgconf 		re2c
+# Thu, 17 Dec 2026 15:06:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		$PHPIZE_DEPS 		ca-certificates 		curl 		xz-utils 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:24:43 GMT
+# Thu, 17 Dec 2026 15:06:18 GMT
 ENV PHP_INI_DIR=/usr/local/etc/php
-# Tue, 24 Nov 2026 04:24:44 GMT
+# Thu, 17 Dec 2026 15:06:18 GMT
 RUN set -eux; 	mkdir -p "$PHP_INI_DIR/conf.d"; 	[ ! -d /var/www/html ]; 	mkdir -p /var/www/html; 	chown www-data:www-data /var/www/html; 	chmod 1777 /var/www/html # buildkit
-# Tue, 24 Nov 2026 04:24:44 GMT
+# Thu, 17 Dec 2026 15:06:18 GMT
 ENV APACHE_CONFDIR=/etc/apache2
-# Tue, 24 Nov 2026 04:24:44 GMT
+# Thu, 17 Dec 2026 15:06:18 GMT
 ENV APACHE_ENVVARS=/etc/apache2/envvars
-# Tue, 24 Nov 2026 04:50:07 GMT
+# Thu, 17 Dec 2026 15:16:11 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends apache2; 	apt-get dist-clean; 		sed -ri 's/^export ([^=]+)=(.*)$/: ${\1:=\2}\nexport \1/' "$APACHE_ENVVARS"; 		. "$APACHE_ENVVARS"; 	for dir in 		"$APACHE_LOCK_DIR" 		"$APACHE_RUN_DIR" 		"$APACHE_LOG_DIR" 		"$APACHE_RUN_DIR/socks" 	; do 		rm -rvf "$dir"; 		mkdir -p "$dir"; 		chown "$APACHE_RUN_USER:$APACHE_RUN_GROUP" "$dir"; 		chmod 1777 "$dir"; 	done; 		rm -rvf /var/www/html/*; 		ln -sfT /dev/stderr "$APACHE_LOG_DIR/error.log"; 	ln -sfT /dev/stdout "$APACHE_LOG_DIR/access.log"; 	ln -sfT /dev/stdout "$APACHE_LOG_DIR/other_vhosts_access.log"; 	chown -R --no-dereference "$APACHE_RUN_USER:$APACHE_RUN_GROUP" "$APACHE_LOG_DIR" # buildkit
-# Tue, 24 Nov 2026 04:50:07 GMT
+# Thu, 17 Dec 2026 15:16:11 GMT
 RUN a2dismod mpm_event && a2enmod mpm_prefork # buildkit
-# Tue, 24 Nov 2026 04:50:07 GMT
+# Thu, 17 Dec 2026 15:16:11 GMT
 RUN { 		echo '<FilesMatch \.php$>'; 		echo '\tSetHandler application/x-httpd-php'; 		echo '</FilesMatch>'; 		echo; 		echo 'DirectoryIndex disabled'; 		echo 'DirectoryIndex index.php index.html'; 		echo; 		echo '<Directory /var/www/>'; 		echo '\tOptions -Indexes'; 		echo '\tAllowOverride All'; 		echo '</Directory>'; 	} | tee "$APACHE_CONFDIR/conf-available/docker-php.conf" 	&& a2enconf docker-php # buildkit
-# Tue, 24 Nov 2026 04:50:07 GMT
+# Thu, 17 Dec 2026 15:16:11 GMT
 ENV PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
-# Tue, 24 Nov 2026 04:50:07 GMT
+# Thu, 17 Dec 2026 15:16:11 GMT
 ENV PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
-# Tue, 24 Nov 2026 04:50:07 GMT
+# Thu, 17 Dec 2026 15:16:11 GMT
 ENV PHP_LDFLAGS=-Wl,-O1 -pie
-# Tue, 24 Nov 2026 04:50:07 GMT
+# Thu, 17 Dec 2026 15:16:11 GMT
 ENV GPG_KEYS=39B641343D8C104B2B146DC3F9C39DC0B9698544 E60913E4DF209907D8E30D96659A97C9CF2A795A 1198C0117593497A5EC5C199286AF1F9897469DC
-# Tue, 24 Nov 2026 04:50:07 GMT
-ENV PHP_VERSION=8.2.36
-# Tue, 24 Nov 2026 04:50:07 GMT
-ENV PHP_URL=https://www.php.net/distributions/php-8.2.36.tar.xz PHP_ASC_URL=https://www.php.net/distributions/php-8.2.36.tar.xz.asc
-# Tue, 24 Nov 2026 04:50:07 GMT
-ENV PHP_SHA256=df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa
-# Tue, 24 Nov 2026 04:50:17 GMT
+# Thu, 17 Dec 2026 15:16:11 GMT
+ENV PHP_VERSION=8.2.37
+# Thu, 17 Dec 2026 15:16:11 GMT
+ENV PHP_URL=https://www.php.net/distributions/php-8.2.37.tar.xz PHP_ASC_URL=https://www.php.net/distributions/php-8.2.37.tar.xz.asc
+# Thu, 17 Dec 2026 15:16:11 GMT
+ENV PHP_SHA256=aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263
+# Thu, 17 Dec 2026 15:16:21 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends gnupg; 	apt-get dist-clean; 		mkdir -p /usr/src; 	cd /usr/src; 		curl -fsSL -o php.tar.xz "$PHP_URL"; 		if [ -n "$PHP_SHA256" ]; then 		echo "$PHP_SHA256 *php.tar.xz" | sha256sum -c -; 	fi; 		curl -fsSL -o php.tar.xz.asc "$PHP_ASC_URL"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify php.tar.xz.asc php.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false # buildkit
-# Tue, 24 Nov 2026 04:50:17 GMT
+# Thu, 17 Dec 2026 15:16:21 GMT
 COPY docker-php-source /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		apache2-dev 		libargon2-dev 		libcurl4-openssl-dev 		libonig-dev 		libreadline-dev 		libsodium-dev 		libsqlite3-dev 		libssl-dev 		libxml2-dev 		zlib1g-dev 	; 		export 		CFLAGS="$PHP_CFLAGS" 		CPPFLAGS="$PHP_CPPFLAGS" 		LDFLAGS="$PHP_LDFLAGS" 		PHP_BUILD_PROVIDER='https://github.com/docker-library/php' 		PHP_UNAME='Linux - Docker' 	; 	docker-php-source extract; 	cd /usr/src/php; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	if [ ! -d /usr/include/curl ]; then 		ln -sT "/usr/include/$debMultiarch/curl" /usr/local/include/curl; 	fi; 	case "$gnuArch" in 		'i686-linux-'*) 			export 				CFLAGS="$CFLAGS -msse2 -mfpmath=sse" 				CPPFLAGS="$CPPFLAGS -msse2 -mfpmath=sse" 			; 			;; 	esac; 	test "$PHP_INI_DIR" != "${PHP_INI_DIR%/php}"; 	./configure 		--build="$gnuArch" 		--sysconfdir="${PHP_INI_DIR%/php}" 		--with-config-file-path="$PHP_INI_DIR" 		--with-config-file-scan-dir="$PHP_INI_DIR/conf.d" 				--enable-option-checking=fatal 				--with-mhash 				--with-pic 				--enable-mbstring 		--enable-mysqlnd 		--with-password-argon2 		--with-sodium=shared 		--with-pdo-sqlite=/usr 		--with-sqlite3=/usr 				--with-curl 		--with-iconv 		--with-openssl 		--with-readline 		--with-zlib 				--disable-phpdbg 				--with-pear 				$(test "$gnuArch" = 'riscv64-linux-gnu' && echo '--without-pcre-jit') 		--with-libdir="lib/$debMultiarch" 				--disable-cgi 				--with-apxs2 	; 	make -j "$(nproc)"; 	find -type f -name '*.a' -delete; 	make install; 	find 		/usr/local 		-type f 		-perm '/0111' 		-exec sh -euxc ' 			strip --strip-all "$@" || : 		' -- '{}' + 	; 	make clean; 		cp -v php.ini-* "$PHP_INI_DIR/"; 		cd /; 	docker-php-source delete; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		pecl update-channels; 	rm -rf /tmp/pear ~/.pearrc; 		php --version # buildkit
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 COPY docker-php-ext-* docker-php-entrypoint /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 RUN docker-php-ext-enable opcache # buildkit
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 RUN docker-php-ext-enable sodium # buildkit
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 ENTRYPOINT ["docker-php-entrypoint"]
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 COPY apache2-foreground /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:52:52 GMT
+# Thu, 17 Dec 2026 15:18:59 GMT
 CMD ["apache2-foreground"]
-# Tue, 01 Dec 2026 21:52:42 GMT
+# Thu, 17 Dec 2026 16:12:03 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 01 Dec 2026 21:52:42 GMT
+# Thu, 17 Dec 2026 16:12:03 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 01 Dec 2026 21:52:42 GMT
+# Thu, 17 Dec 2026 16:12:03 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 01 Dec 2026 21:52:42 GMT
+# Thu, 17 Dec 2026 16:12:03 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 01 Dec 2026 21:52:42 GMT
+# Thu, 17 Dec 2026 16:12:03 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.26; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.3.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.2.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 21:52:43 GMT
+# Thu, 17 Dec 2026 16:12:04 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/etc/apache2/conf-available 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	printf '%s\n' 		'RemoteIPHeader X-Forwarded-For' 		'RemoteIPInternalProxy 10.0.0.0/8' 		'RemoteIPInternalProxy 172.16.0.0/12' 		'RemoteIPInternalProxy 192.168.0.0/16' 		'RemoteIPInternalProxy 169.254.0.0/16' 		'RemoteIPInternalProxy 127.0.0.0/8' 		> /etc/apache2/conf-available/remoteip.conf; 	a2enmod rewrite expires remoteip; 	a2enconf remoteip; 	find /etc/apache2 -type f -name '*.conf' -exec sed -ri 's/([[:space:]]*LogFormat[[:space:]]+"[^"]*)%h([^"]*")/\1%a\2/g' '{}' +; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	apache2ctl -t # buildkit
-# Tue, 01 Dec 2026 21:52:43 GMT
+# Thu, 17 Dec 2026 16:12:04 GMT
 ENV JOOMLA_VERSION=5.4.12
-# Tue, 01 Dec 2026 21:52:43 GMT
+# Thu, 17 Dec 2026 16:12:04 GMT
 ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
-# Tue, 01 Dec 2026 21:52:43 GMT
+# Thu, 17 Dec 2026 16:12:04 GMT
 ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
-# Tue, 01 Dec 2026 21:52:52 GMT
+# Thu, 17 Dec 2026 16:12:13 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 21:52:52 GMT
+# Thu, 17 Dec 2026 16:12:13 GMT
 VOLUME [/var/www/html]
-# Tue, 01 Dec 2026 21:52:52 GMT
+# Thu, 17 Dec 2026 16:12:13 GMT
 WORKDIR /var/www/html
-# Tue, 01 Dec 2026 21:52:52 GMT
+# Thu, 17 Dec 2026 16:12:13 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 01 Dec 2026 21:52:52 GMT
+# Thu, 17 Dec 2026 16:12:13 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 01 Dec 2026 21:52:52 GMT
+# Thu, 17 Dec 2026 16:12:13 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 01 Dec 2026 21:52:52 GMT
+# Thu, 17 Dec 2026 16:12:13 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -573,105 +573,105 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 24 Nov 2026 03:40:47 GMT  
 		Size: 26.3 MB (26262460 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a8f9b7d88d72ca701f72832b28fc3b2ff31ed3efcf6c480347726ba56b4dcb0`  
-		Last Modified: Tue, 24 Nov 2026 04:27:44 GMT  
+	-	`sha256:c1b839b86d0f9c1f7170ce703cee7dbb631e08749f534c3a254576a102f9ecc1`  
+		Last Modified: Thu, 17 Dec 2026 15:09:28 GMT  
 		Size: 225.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:24f2d4482a736b8c1e05c65bc649604fecf1283bb8d5ff50e5eca73aa4d4d14e`  
-		Last Modified: Tue, 24 Nov 2026 04:27:48 GMT  
-		Size: 86.3 MB (86257206 bytes)  
+	-	`sha256:5f39aa6d7726225fa781202ab7b1e036e58a40ff76cb78597f87869b290471be`  
+		Last Modified: Thu, 17 Dec 2026 15:09:32 GMT  
+		Size: 93.8 MB (93776518 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97eb76d571b821562a95b7e06dc35b6017829a3dbb1491b1a96e99579979b5a3`  
-		Last Modified: Tue, 24 Nov 2026 04:27:44 GMT  
+	-	`sha256:289604b7d8927e3d38555b8b3a73338c65619e08ef2ac6213a3faaf091d8cc06`  
+		Last Modified: Thu, 17 Dec 2026 15:09:28 GMT  
 		Size: 225.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ec8391f2ddef1d36da1aff2472e7335d08acaf1132c10f21b97cc119610a785`  
-		Last Modified: Tue, 24 Nov 2026 04:53:03 GMT  
-		Size: 3.8 MB (3768108 bytes)  
+	-	`sha256:4eacc4b8caee2a49279381f87f6566df91e3b27a6fab80cc64e9fcdff25b5144`  
+		Last Modified: Thu, 17 Dec 2026 15:19:12 GMT  
+		Size: 3.8 MB (3783144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f969225cbf1ec564284e50ad24c13aa368b3cbce31c6005a385bf1fbeb0c745`  
-		Last Modified: Tue, 24 Nov 2026 04:53:02 GMT  
-		Size: 433.0 B  
+	-	`sha256:1cde885891f796e0a1af141afd0a887283dee1f88ccf140378bf57399d560759`  
+		Last Modified: Thu, 17 Dec 2026 15:19:11 GMT  
+		Size: 431.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:55cabfde3344530c0178fcedcbed27c802f5475b21354dd6d6b1f44657918479`  
-		Last Modified: Tue, 24 Nov 2026 04:53:02 GMT  
+	-	`sha256:be340d0b4741b240f6d15f701f352c58c1ac2e29219b4a110ed1a3131618e767`  
+		Last Modified: Thu, 17 Dec 2026 15:19:12 GMT  
 		Size: 484.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:88ac7fd8601058a0c0d9dee18307ee562d67db37a1089826d0aa75d0d38059f6`  
-		Last Modified: Tue, 24 Nov 2026 04:53:03 GMT  
-		Size: 12.4 MB (12393898 bytes)  
+	-	`sha256:b473ab87d541ead8bb1549d3887ea76aa605460afddacf52e15ced5baa60518b`  
+		Last Modified: Thu, 17 Dec 2026 15:19:12 GMT  
+		Size: 12.4 MB (12419708 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:96eae80e96ea4008e22282606ac57854f06e1a142c33362e9bc6a3a6484debd3`  
-		Last Modified: Tue, 24 Nov 2026 04:53:03 GMT  
-		Size: 486.0 B  
+	-	`sha256:71633c16b6fdd5978a9cadfd85aae859424ad44c208855cb89378ecf8dda2ee2`  
+		Last Modified: Thu, 17 Dec 2026 15:19:13 GMT  
+		Size: 488.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5494cc7b944f792cc635a7186ab294882a054f80d4f5672c81f2558be67408bb`  
-		Last Modified: Tue, 24 Nov 2026 04:53:04 GMT  
-		Size: 9.9 MB (9883429 bytes)  
+	-	`sha256:4d2e37723380f5d1700ac25948eab57911c29ef56b4efcf03d3b5c153968d5fb`  
+		Last Modified: Thu, 17 Dec 2026 15:19:13 GMT  
+		Size: 10.2 MB (10185724 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3088b41f6a245b2d41a5dbeafc278108eb630608170b7edc01420d5dcb0cd90b`  
-		Last Modified: Tue, 24 Nov 2026 04:53:04 GMT  
+	-	`sha256:d3d757a96c2615af599ccc562907ea499d125cba3f26e5f03a4c4b0b82a96ce5`  
+		Last Modified: Thu, 17 Dec 2026 15:19:13 GMT  
 		Size: 2.5 KB (2461 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07828c2c01929c164114c00d35651c6de07c59cb0dcb28c8c8a6543304d66ebf`  
-		Last Modified: Tue, 24 Nov 2026 04:53:04 GMT  
-		Size: 251.0 B  
+	-	`sha256:1b2c4e3799eaea171a9dc10c7342d231b83d2cd41149944728ba50a30e3db170`  
+		Last Modified: Thu, 17 Dec 2026 15:19:14 GMT  
+		Size: 254.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f864c6d33bf80f953954465bb0bc742cb60bb95ff36fcb1eef3f3ee8ce5a28d`  
-		Last Modified: Tue, 24 Nov 2026 04:53:05 GMT  
-		Size: 246.0 B  
+	-	`sha256:324ab33c750dd1cef3e0381ba2cd38725491a9c630bc0977fcb96bddb564cb25`  
+		Last Modified: Thu, 17 Dec 2026 15:19:14 GMT  
+		Size: 248.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0446c45ff986f701c7d219db3988b4295b014d405e0b9e0a526cec57de9ff31`  
-		Last Modified: Tue, 24 Nov 2026 04:53:05 GMT  
+	-	`sha256:f59e7979ee030153bb77264b26fa0bf4a391b9c1d83f55f63b6797ac578006e5`  
+		Last Modified: Thu, 17 Dec 2026 15:19:14 GMT  
 		Size: 892.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7d3fedc4934132655cc95982de577ec334657df361efe3694a714fb4ce3edf4`  
-		Last Modified: Tue, 01 Dec 2026 21:53:03 GMT  
-		Size: 50.5 MB (50528822 bytes)  
+	-	`sha256:e833d1630b9b1fd92b2b117436f3f3b6fa64c5eaae527152a8883aef5ea9578a`  
+		Last Modified: Thu, 17 Dec 2026 16:12:24 GMT  
+		Size: 50.2 MB (50248236 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d881be182b1bfa478b3b6f73a927343d7a8d63020da1a3032e49180076e1ffcf`  
-		Last Modified: Tue, 01 Dec 2026 21:53:01 GMT  
-		Size: 19.4 KB (19407 bytes)  
+	-	`sha256:398ac0953c62b029e8413d27346b89a88c5ae15c328d9df78c96869807f12162`  
+		Last Modified: Thu, 17 Dec 2026 16:12:22 GMT  
+		Size: 19.4 KB (19409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:edb2bb145b97f0f04305f19975f4296aa2e04092cad0c287cd36a3a401a7dcba`  
-		Last Modified: Tue, 01 Dec 2026 21:53:02 GMT  
-		Size: 28.4 MB (28430995 bytes)  
+	-	`sha256:89bf9872e05c78f87c52432fbb2fdbcc29918c9adee02934f95ca331b650807f`  
+		Last Modified: Thu, 17 Dec 2026 16:12:24 GMT  
+		Size: 28.4 MB (28431343 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c17727639c198773f0ae719b9824bb6650c452e7ec5f4071836697ea4a255c7`  
-		Last Modified: Tue, 01 Dec 2026 21:53:01 GMT  
-		Size: 5.5 KB (5516 bytes)  
+	-	`sha256:7d36f1293aae70bff5934ac09a74c9cc2114161f907e9540575719fd40de7cd1`  
+		Last Modified: Thu, 17 Dec 2026 16:12:22 GMT  
+		Size: 5.5 KB (5512 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7d29e8edd8a05ff300847a35e8fd3cd4e33a5df80a73742732a1d17831125905`  
-		Last Modified: Tue, 01 Dec 2026 21:53:02 GMT  
-		Size: 1.3 KB (1268 bytes)  
+	-	`sha256:e3d5ee9ff5c27397f58ade7d0766616caefe54ecf5e3d96578aae410e4085cf3`  
+		Last Modified: Thu, 17 Dec 2026 16:12:24 GMT  
+		Size: 1.3 KB (1266 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.2-apache` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:ed185f8ef426c3c37977f62a6d43a0d886e9e3cfc1b34d88bbe8c94bd315f765
+$ docker pull joomla@sha256:4134627a6df433223055bcd7592ef091b21af909aa520442ebb1e27247019738
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **52.9 KB (52860 bytes)**  
+-	Total Size: **52.9 KB (52857 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:839ca57866962de6bb630baddb01f53a52301e83ec1a5019669de945a55f3eb0`
+-	Image ID: `sha256:a0c2e1da569da5adf68d61b07abfdbda59bd53425983f29c4f78cd74cb82b3da`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8b8ef14a414f02e0810a83eac2ee38b44ca9cec38b03469667ea6647623b50d0`  
-		Last Modified: Tue, 01 Dec 2026 21:53:00 GMT  
-		Size: 52.9 KB (52860 bytes)  
+	-	`sha256:402856be855a7b7128dbb730cdf0056594090bcb1672fcaeea6643487c15677a`  
+		Last Modified: Thu, 17 Dec 2026 16:12:22 GMT  
+		Size: 52.9 KB (52857 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `joomla:5-php8.2-apache` - linux; arm64 variant v8
@@ -1545,111 +1545,111 @@ $ docker pull joomla@sha256:7c7805a212267f3ef96b2550395a2c236c4cc7e1bb0d67fa98e5
 ### `joomla:5-php8.2-apache` - linux; s390x
 
 ```console
-$ docker pull joomla@sha256:fbd80a09daf95cb56ea20f77bba3846e7dd089877b157ce2a4318d89ed9ad892
+$ docker pull joomla@sha256:0b05a3650ec3310815b12ab4de21213d249ec0888dd4beaaa895355f56ad8ce6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **233.0 MB (233020237 bytes)**  
+-	Total Size: **241.0 MB (240968383 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2abd3c096eaf570ffb7be8679ee5f99845b2802ada578448781e02d211998bce`
+-	Image ID: `sha256:3efb298dacf5e4f8f9c8212c83fcc73b705a3f975c8c3dedcc03aeafc06b2b2b`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 's390x' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:18:31 GMT
+# Tue, 24 Nov 2026 04:16:22 GMT
 RUN set -eux; 	{ 		echo 'Package: php*'; 		echo 'Pin: release *'; 		echo 'Pin-Priority: -1'; 	} > /etc/apt/preferences.d/no-debian-php # buildkit
-# Tue, 24 Nov 2026 04:18:44 GMT
-ENV PHPIZE_DEPS=autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkg-config 		re2c
-# Tue, 24 Nov 2026 04:18:44 GMT
+# Thu, 17 Dec 2026 14:39:35 GMT
+ENV PHPIZE_DEPS=autoconf 		dpkg-dev 		file 		g++ 		gcc 		libc-dev 		make 		pkgconf 		re2c
+# Thu, 17 Dec 2026 14:39:35 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		$PHPIZE_DEPS 		ca-certificates 		curl 		xz-utils 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:18:44 GMT
+# Thu, 17 Dec 2026 14:39:35 GMT
 ENV PHP_INI_DIR=/usr/local/etc/php
-# Tue, 24 Nov 2026 04:18:44 GMT
+# Thu, 17 Dec 2026 14:39:35 GMT
 RUN set -eux; 	mkdir -p "$PHP_INI_DIR/conf.d"; 	[ ! -d /var/www/html ]; 	mkdir -p /var/www/html; 	chown www-data:www-data /var/www/html; 	chmod 1777 /var/www/html # buildkit
-# Tue, 24 Nov 2026 04:18:44 GMT
+# Thu, 17 Dec 2026 14:39:35 GMT
 ENV APACHE_CONFDIR=/etc/apache2
-# Tue, 24 Nov 2026 04:18:44 GMT
+# Thu, 17 Dec 2026 14:39:35 GMT
 ENV APACHE_ENVVARS=/etc/apache2/envvars
-# Tue, 24 Nov 2026 04:18:50 GMT
+# Thu, 17 Dec 2026 14:50:14 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends apache2; 	apt-get dist-clean; 		sed -ri 's/^export ([^=]+)=(.*)$/: ${\1:=\2}\nexport \1/' "$APACHE_ENVVARS"; 		. "$APACHE_ENVVARS"; 	for dir in 		"$APACHE_LOCK_DIR" 		"$APACHE_RUN_DIR" 		"$APACHE_LOG_DIR" 		"$APACHE_RUN_DIR/socks" 	; do 		rm -rvf "$dir"; 		mkdir -p "$dir"; 		chown "$APACHE_RUN_USER:$APACHE_RUN_GROUP" "$dir"; 		chmod 1777 "$dir"; 	done; 		rm -rvf /var/www/html/*; 		ln -sfT /dev/stderr "$APACHE_LOG_DIR/error.log"; 	ln -sfT /dev/stdout "$APACHE_LOG_DIR/access.log"; 	ln -sfT /dev/stdout "$APACHE_LOG_DIR/other_vhosts_access.log"; 	chown -R --no-dereference "$APACHE_RUN_USER:$APACHE_RUN_GROUP" "$APACHE_LOG_DIR" # buildkit
-# Tue, 24 Nov 2026 04:18:50 GMT
+# Thu, 17 Dec 2026 14:50:14 GMT
 RUN a2dismod mpm_event && a2enmod mpm_prefork # buildkit
-# Tue, 24 Nov 2026 04:18:50 GMT
+# Thu, 17 Dec 2026 14:50:15 GMT
 RUN { 		echo '<FilesMatch \.php$>'; 		echo '\tSetHandler application/x-httpd-php'; 		echo '</FilesMatch>'; 		echo; 		echo 'DirectoryIndex disabled'; 		echo 'DirectoryIndex index.php index.html'; 		echo; 		echo '<Directory /var/www/>'; 		echo '\tOptions -Indexes'; 		echo '\tAllowOverride All'; 		echo '</Directory>'; 	} | tee "$APACHE_CONFDIR/conf-available/docker-php.conf" 	&& a2enconf docker-php # buildkit
-# Tue, 24 Nov 2026 04:18:50 GMT
+# Thu, 17 Dec 2026 14:50:15 GMT
 ENV PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
-# Tue, 24 Nov 2026 04:18:50 GMT
+# Thu, 17 Dec 2026 14:50:15 GMT
 ENV PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64
-# Tue, 24 Nov 2026 04:18:50 GMT
+# Thu, 17 Dec 2026 14:50:15 GMT
 ENV PHP_LDFLAGS=-Wl,-O1 -pie
-# Tue, 24 Nov 2026 04:18:50 GMT
+# Thu, 17 Dec 2026 14:50:15 GMT
 ENV GPG_KEYS=39B641343D8C104B2B146DC3F9C39DC0B9698544 E60913E4DF209907D8E30D96659A97C9CF2A795A 1198C0117593497A5EC5C199286AF1F9897469DC
-# Tue, 24 Nov 2026 04:18:50 GMT
-ENV PHP_VERSION=8.2.36
-# Tue, 24 Nov 2026 04:18:50 GMT
-ENV PHP_URL=https://www.php.net/distributions/php-8.2.36.tar.xz PHP_ASC_URL=https://www.php.net/distributions/php-8.2.36.tar.xz.asc
-# Tue, 24 Nov 2026 04:18:50 GMT
-ENV PHP_SHA256=df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa
-# Tue, 24 Nov 2026 04:33:31 GMT
+# Thu, 17 Dec 2026 14:50:15 GMT
+ENV PHP_VERSION=8.2.37
+# Thu, 17 Dec 2026 14:50:15 GMT
+ENV PHP_URL=https://www.php.net/distributions/php-8.2.37.tar.xz PHP_ASC_URL=https://www.php.net/distributions/php-8.2.37.tar.xz.asc
+# Thu, 17 Dec 2026 14:50:15 GMT
+ENV PHP_SHA256=aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263
+# Thu, 17 Dec 2026 15:32:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends gnupg; 	apt-get dist-clean; 		mkdir -p /usr/src; 	cd /usr/src; 		curl -fsSL -o php.tar.xz "$PHP_URL"; 		if [ -n "$PHP_SHA256" ]; then 		echo "$PHP_SHA256 *php.tar.xz" | sha256sum -c -; 	fi; 		curl -fsSL -o php.tar.xz.asc "$PHP_ASC_URL"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify php.tar.xz.asc php.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false # buildkit
-# Tue, 24 Nov 2026 04:33:31 GMT
+# Thu, 17 Dec 2026 15:32:19 GMT
 COPY docker-php-source /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		apache2-dev 		libargon2-dev 		libcurl4-openssl-dev 		libonig-dev 		libreadline-dev 		libsodium-dev 		libsqlite3-dev 		libssl-dev 		libxml2-dev 		zlib1g-dev 	; 		export 		CFLAGS="$PHP_CFLAGS" 		CPPFLAGS="$PHP_CPPFLAGS" 		LDFLAGS="$PHP_LDFLAGS" 		PHP_BUILD_PROVIDER='https://github.com/docker-library/php' 		PHP_UNAME='Linux - Docker' 	; 	docker-php-source extract; 	cd /usr/src/php; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	if [ ! -d /usr/include/curl ]; then 		ln -sT "/usr/include/$debMultiarch/curl" /usr/local/include/curl; 	fi; 	case "$gnuArch" in 		'i686-linux-'*) 			export 				CFLAGS="$CFLAGS -msse2 -mfpmath=sse" 				CPPFLAGS="$CPPFLAGS -msse2 -mfpmath=sse" 			; 			;; 	esac; 	test "$PHP_INI_DIR" != "${PHP_INI_DIR%/php}"; 	./configure 		--build="$gnuArch" 		--sysconfdir="${PHP_INI_DIR%/php}" 		--with-config-file-path="$PHP_INI_DIR" 		--with-config-file-scan-dir="$PHP_INI_DIR/conf.d" 				--enable-option-checking=fatal 				--with-mhash 				--with-pic 				--enable-mbstring 		--enable-mysqlnd 		--with-password-argon2 		--with-sodium=shared 		--with-pdo-sqlite=/usr 		--with-sqlite3=/usr 				--with-curl 		--with-iconv 		--with-openssl 		--with-readline 		--with-zlib 				--disable-phpdbg 				--with-pear 				$(test "$gnuArch" = 'riscv64-linux-gnu' && echo '--without-pcre-jit') 		--with-libdir="lib/$debMultiarch" 				--disable-cgi 				--with-apxs2 	; 	make -j "$(nproc)"; 	find -type f -name '*.a' -delete; 	make install; 	find 		/usr/local 		-type f 		-perm '/0111' 		-exec sh -euxc ' 			strip --strip-all "$@" || : 		' -- '{}' + 	; 	make clean; 		cp -v php.ini-* "$PHP_INI_DIR/"; 		cd /; 	docker-php-source delete; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		pecl update-channels; 	rm -rf /tmp/pear ~/.pearrc; 		php --version # buildkit
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 COPY docker-php-ext-* docker-php-entrypoint /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 RUN docker-php-ext-enable opcache # buildkit
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 RUN docker-php-ext-enable sodium # buildkit
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 ENTRYPOINT ["docker-php-entrypoint"]
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 STOPSIGNAL SIGWINCH
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 COPY apache2-foreground /usr/local/bin/ # buildkit
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 WORKDIR /var/www/html
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 EXPOSE map[80/tcp:{}]
-# Tue, 24 Nov 2026 04:36:08 GMT
+# Thu, 17 Dec 2026 15:36:06 GMT
 CMD ["apache2-foreground"]
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 LABEL org.opencontainers.image.authors=Llewellyn van der Merwe <llewellyn.van-der-merwe@community.joomla.org> (@Llewellynvdm), Harald Leithner <harald.leithner@community.joomla.org> (@HLeithner)
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 ENV JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 ARG PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 ARG PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ghostscript; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get install -y --no-install-recommends $PHPIZE_DEPS 		libbz2-dev 		libgmp-dev 		libicu-dev 		libfreetype6-dev 		libjpeg-dev 		libldap2-dev 		libmemcached-dev 		libmagickwand-dev 		libpq-dev 		libpng-dev 		libwebp-dev 		libzip-dev 		automake 		libtool 		zlib1g-dev 		unzip; 	DEB_BUILD_MULTIARCH="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg --with-webp; 	docker-php-ext-configure ldap --with-libdir=lib/"${DEB_BUILD_MULTIARCH}"; 	docker-php-ext-install -j "$(nproc)" 		bz2 		bcmath 		exif 		gd 		gmp 		intl 		ldap 		mysqli 		pdo_mysql 		pdo_pgsql 		pgsql 		zip; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$PIE_URL" --output /tmp/pie; 	printf '%s *%s\n' "$PIE_SHA256" /tmp/pie | sha256sum -c -; 	chmod 0755 /tmp/pie; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" apcu/apcu:5.1.26; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" imagick/imagick:3.8.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" php-memcached/php-memcached:3.3.0; 	PIE_WORKING_DIRECTORY=/tmp/joomla-pie /tmp/pie install --no-interaction --no-cache --make-parallel-jobs="$(nproc)" phpredis/phpredis:6.2.0; 	docker-php-ext-enable 		opcache; 	rm -rf /tmp/pie /tmp/joomla-pie /tmp/joomla-npm /tmp/pear /root/.cache; 	extDir="$(php-config --extension-dir)"; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$extDir"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print "*" so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7
 RUN set -eux; 	mkdir -p 		/etc/apache2/conf-available 		/usr/local/etc/php 		/usr/local/etc/php/conf.d; 	printf '%s\n' 		'error_reporting = E_ERROR | E_WARNING | E_PARSE | E_CORE_ERROR | E_CORE_WARNING | E_COMPILE_ERROR | E_COMPILE_WARNING | E_RECOVERABLE_ERROR' 		'display_errors = Off' 		'display_startup_errors = Off' 		'log_errors = On' 		'error_log = /dev/stderr' 		'ignore_repeated_errors = On' 		'ignore_repeated_source = Off' 		'html_errors = Off' 		> /usr/local/etc/php/conf.d/error-logging.ini; 	printf '%s\n' 		'expose_php = Off' 		> /usr/local/etc/php/conf.d/expose-php.ini; 	printf '%s\n' 		opcache.memory_consumption=128 		opcache.interned_strings_buffer=8 		opcache.max_accelerated_files=4000 		opcache.revalidate_freq=2 		> /usr/local/etc/php/conf.d/opcache-recommended.ini; 	printf '%s\n' 		'; Opt-in PHP hardening.' 		'; Retained outside conf.d; the entrypoint copies it when JOOMLA_SECURITY_HARDENED=true.' 		'expose_php = Off' 		'session.cookie_httponly = On' 		'session.cookie_secure = On' 		'session.use_strict_mode = On' 		'session.use_cookies = On' 		'session.use_only_cookies = On' 		'session.cookie_samesite = Lax' 		'allow_url_include = Off' 		'zend.exception_ignore_args = On' 		'session.upload_progress.enabled = Off' 		> /usr/local/etc/php/joomla-hardening.ini; 	printf '%s\n' 		'RemoteIPHeader X-Forwarded-For' 		'RemoteIPInternalProxy 10.0.0.0/8' 		'RemoteIPInternalProxy 172.16.0.0/12' 		'RemoteIPInternalProxy 192.168.0.0/16' 		'RemoteIPInternalProxy 169.254.0.0/16' 		'RemoteIPInternalProxy 127.0.0.0/8' 		> /etc/apache2/conf-available/remoteip.conf; 	a2enmod rewrite expires remoteip; 	a2enconf remoteip; 	find /etc/apache2 -type f -name '*.conf' -exec sed -ri 's/([[:space:]]*LogFormat[[:space:]]+"[^"]*)%h([^"]*")/\1%a\2/g' '{}' +; 	if ! php --version 2> /tmp/php-startup-errors.txt; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	if [ -s /tmp/php-startup-errors.txt ]; then cat /tmp/php-startup-errors.txt >&2; exit 1; fi; 	php --ri 'Zend OPcache' > /dev/null; 	php --ri apcu > /dev/null; 	php --ri bcmath > /dev/null; 	php --ri bz2 > /dev/null; 	php --ri exif > /dev/null; 	php --ri gd > /dev/null; 	php --ri gmp > /dev/null; 	php --ri imagick > /dev/null; 	php --ri intl > /dev/null; 	php --ri ldap > /dev/null; 	php --ri memcached > /dev/null; 	php --ri mysqli > /dev/null; 	php --ri pdo_mysql > /dev/null; 	php --ri pdo_pgsql > /dev/null; 	php --ri pgsql > /dev/null; 	php --ri redis > /dev/null; 	php --ri zip > /dev/null; 	rm -f /tmp/php-startup-errors.txt; 	apache2ctl -t # buildkit
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 ENV JOOMLA_VERSION=5.4.12
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 ARG JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
-# Tue, 01 Dec 2026 21:51:15 GMT
+# Thu, 17 Dec 2026 16:10:28 GMT
 ENV JOOMLA_SHA512=d3c058f6e0123d338f7bc11b2a3a689124385d1bd84f4633b705c4b2214933b2f2cd34981e0f2c7be3cc0ecf9ae59ef68e33cd94f9719c8c444df17b1604268f
-# Tue, 01 Dec 2026 21:51:23 GMT
+# Thu, 17 Dec 2026 16:10:35 GMT
 # ARGS: PIE_URL=https://github.com/php/pie/releases/download/1.5.2/pie.phar PIE_SHA256=fe70c59738cf56ec00a818cf9cb9593da171aac86f5f1f859995b8839dfd2cc7 JOOMLA_URL=https://github.com/joomla/joomla-cms/releases/download/5.4.12/Joomla_5.4.12-Stable-Full_Package.tar.zst
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		zstd; 	curl --fail --show-error --silent --location 		--retry 3 --retry-all-errors --connect-timeout 15 --max-time 300 		--proto '=https' --proto-redir '=https' 		"$JOOMLA_URL" --output /tmp/joomla.tar.zst; 	printf '%s *%s\n' "$JOOMLA_SHA512" /tmp/joomla.tar.zst | sha512sum -c -; 	mkdir -p /usr/src/joomla; 	tar --zstd -xf /tmp/joomla.tar.zst -C /usr/src/joomla --no-same-owner; 	test -s /usr/src/joomla/index.php; 	test -s /usr/src/joomla/cli/joomla.php; 	chown -R www-data:www-data /usr/src/joomla; 	rm -f /tmp/joomla.tar.zst; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 01 Dec 2026 21:51:23 GMT
+# Thu, 17 Dec 2026 16:10:35 GMT
 VOLUME [/var/www/html]
-# Tue, 01 Dec 2026 21:51:23 GMT
+# Thu, 17 Dec 2026 16:10:35 GMT
 WORKDIR /var/www/html
-# Tue, 01 Dec 2026 21:51:23 GMT
+# Thu, 17 Dec 2026 16:10:35 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 01 Dec 2026 21:51:23 GMT
+# Thu, 17 Dec 2026 16:10:35 GMT
 COPY makedb.php /makedb.php # buildkit
-# Tue, 01 Dec 2026 21:51:23 GMT
+# Thu, 17 Dec 2026 16:10:35 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 01 Dec 2026 21:51:23 GMT
+# Thu, 17 Dec 2026 16:10:35 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -1658,103 +1658,103 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 24 Nov 2026 03:40:01 GMT  
 		Size: 29.9 MB (29910026 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a6bfd27867ac5802021565697ab0897467504e4a65b9f929f99273bacf2f6bf`  
-		Last Modified: Tue, 24 Nov 2026 04:21:56 GMT  
-		Size: 224.0 B  
+	-	`sha256:da60e8f79b2858fb492441512f76f2c49057b0d1abb4f9de6b2dc867dafcc063`  
+		Last Modified: Tue, 24 Nov 2026 04:19:36 GMT  
+		Size: 225.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e3c3f3ff419c28570f18be04fd665c1977caea6eddfc5b8ef7963c019fdb802`  
-		Last Modified: Tue, 24 Nov 2026 04:21:59 GMT  
-		Size: 92.6 MB (92570215 bytes)  
+	-	`sha256:ad65eb8a88df51b1bfd4773f936b2944b18e9fce6278b51019d7bdf8c4d5d333`  
+		Last Modified: Thu, 17 Dec 2026 14:44:23 GMT  
+		Size: 100.4 MB (100397351 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b1c923551b2af2cedf706d0dc449049ff776b90aa00186377df3c9f6c6db0f79`  
-		Last Modified: Tue, 24 Nov 2026 04:21:56 GMT  
-		Size: 222.0 B  
+	-	`sha256:739dc1de7b56504abf6544ee8f2d5f71f2d3e33bccb2b9d06448630a0bba7f26`  
+		Last Modified: Thu, 17 Dec 2026 14:44:21 GMT  
+		Size: 223.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93fe6077739cd3fcf30c6873d77a8bef92798ae1c9bc959ad6fc9ff10110beee`  
-		Last Modified: Tue, 24 Nov 2026 04:21:57 GMT  
-		Size: 4.3 MB (4341583 bytes)  
+	-	`sha256:643b8877008f8b3adf08409ef6ca77ba62fb5dcb916e2c62776c17242bc3a35e`  
+		Last Modified: Thu, 17 Dec 2026 14:54:58 GMT  
+		Size: 4.4 MB (4375067 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3456861bf2446284ee35f943aa3017703cf9ae83d8a1f81d05f840e4e911d6e8`  
-		Last Modified: Tue, 24 Nov 2026 04:21:57 GMT  
-		Size: 429.0 B  
+	-	`sha256:b5cfdf5b3e7115c23b797b6a14dacb1624438c78e3dae10fc345fd3c4814853e`  
+		Last Modified: Thu, 17 Dec 2026 14:54:58 GMT  
+		Size: 432.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:426d13257f977758da45c56f5237901ff6f1f12efd9abd1bf56c0aed00f91a36`  
-		Last Modified: Tue, 24 Nov 2026 04:21:58 GMT  
-		Size: 480.0 B  
+	-	`sha256:3b9527f7c68ef9605f70eb297c898028add8851b50ac163e9198cc87525570f6`  
+		Last Modified: Thu, 17 Dec 2026 14:54:58 GMT  
+		Size: 487.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6cd023130588f97f322e802e514896ea6f025be2c2a77f7f1230582b099b3575`  
-		Last Modified: Tue, 24 Nov 2026 04:36:24 GMT  
-		Size: 12.4 MB (12394679 bytes)  
+	-	`sha256:89dc8bdfbac1d0eb10ef706b5f18b5eab60d88b79f51cb5b3f9f4974db918cf7`  
+		Last Modified: Thu, 17 Dec 2026 15:36:26 GMT  
+		Size: 12.4 MB (12429159 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4e98cc030431b4cf5ac3d24cc9ff293322ea8c5e1462ff2ddafd4e52fedcfc86`  
-		Last Modified: Tue, 24 Nov 2026 04:36:23 GMT  
-		Size: 486.0 B  
+	-	`sha256:66f2793f4805c09061187bff934681afa8f63835e614cf721b2b76975f78ff92`  
+		Last Modified: Thu, 17 Dec 2026 15:36:26 GMT  
+		Size: 484.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac0434fa9ff1492ec1dd7725ac4e2e71b137e661f4a808e00aef334cd99a2c2d`  
-		Last Modified: Tue, 24 Nov 2026 04:36:24 GMT  
-		Size: 11.4 MB (11376431 bytes)  
+	-	`sha256:b1bc22c6f0d76c5875fa10b114faee979936a39c7f57849b07d314eaa3d5efa2`  
+		Last Modified: Thu, 17 Dec 2026 15:36:26 GMT  
+		Size: 11.8 MB (11806958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:16d2e42deb30228b500fa6c2dd378915ff5f7df5135409bdf061db457cb28643`  
-		Last Modified: Tue, 24 Nov 2026 04:36:23 GMT  
-		Size: 2.5 KB (2459 bytes)  
+	-	`sha256:a3c9100d1c97c09313464bbecda723727ea1a2f82de5e66b69f893730ff8c88d`  
+		Last Modified: Thu, 17 Dec 2026 15:36:26 GMT  
+		Size: 2.5 KB (2458 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9d69d487ad1c71f0d4d04c47feb08c0293aa449aeb224f26729f362138a55b9f`  
-		Last Modified: Tue, 24 Nov 2026 04:36:24 GMT  
-		Size: 250.0 B  
+	-	`sha256:5bcb9f51de9a2aadac146bfad2b3c5f169b4686d0e0c51a21e37b787fa560d8f`  
+		Last Modified: Thu, 17 Dec 2026 15:36:27 GMT  
+		Size: 247.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7fd71d4508b2a1bdea201ee3e62211dd0226fa054fa1f9dac910085792c8b349`  
-		Last Modified: Tue, 24 Nov 2026 04:36:24 GMT  
-		Size: 245.0 B  
+	-	`sha256:8e6287fa30f6ad007ac1ba3a8d255a2497f4734102812986c88ebbbbad5f41c0`  
+		Last Modified: Thu, 17 Dec 2026 15:36:27 GMT  
+		Size: 242.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f6a8f6f8b670fe0ef3d2d6a4fd5d2223e15f41c376f75e162f9ff806b098895e`  
-		Last Modified: Tue, 24 Nov 2026 04:36:25 GMT  
-		Size: 889.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
-		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
-		Size: 32.0 B  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b92d8e834149526ca149e1d9f3dd9e308498be98ffa034b823e6e50a534de26d`  
-		Last Modified: Tue, 01 Dec 2026 21:51:41 GMT  
-		Size: 54.0 MB (53964374 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2790e431dd5a2eb823c0a6272ffd1babf287569446a40b46bae57004ecb7948`  
-		Last Modified: Tue, 01 Dec 2026 21:51:40 GMT  
-		Size: 19.4 KB (19400 bytes)  
-		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b348aad7f1f9e1777d56a3b897ef9ecac2fd3d70a58ab982bfd81539b0ee0f69`  
-		Last Modified: Tue, 01 Dec 2026 21:51:41 GMT  
-		Size: 28.4 MB (28431003 bytes)  
+	-	`sha256:721ed95d28fe6724c2f5982b7a6c6f787085217b1885c4fa1a0c2bbd8450fe8d`  
+		Last Modified: Thu, 17 Dec 2026 15:36:27 GMT  
+		Size: 888.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b68507509a6035cb813cf1f30c90c2b910c7b0faa7d31e304a933b46b6217219`  
-		Last Modified: Tue, 01 Dec 2026 21:51:40 GMT  
-		Size: 5.5 KB (5512 bytes)  
+	-	`sha256:39caec5aa6c66a5a519f9652d9301ad40c199fe0afe49705f68355c565e59842`  
+		Last Modified: Thu, 17 Dec 2026 16:10:50 GMT  
+		Size: 53.6 MB (53586523 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3f4ce6ce6d629a985c718bc94eba30834d1297940770855042e66aff4c2c801`  
-		Last Modified: Tue, 01 Dec 2026 21:51:41 GMT  
-		Size: 1.3 KB (1266 bytes)  
+	-	`sha256:f37fa8776b2b7e3eebd52b75cdd7693ee1d367e4536d9720fd6fa3135e62a59a`  
+		Last Modified: Thu, 17 Dec 2026 16:10:48 GMT  
+		Size: 19.4 KB (19404 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:7b61a55332fb8c764876205916b393bf4e0dd33ec3db3c17b936193d80b9a714`  
+		Last Modified: Thu, 17 Dec 2026 16:10:49 GMT  
+		Size: 28.4 MB (28431364 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:981e95646b4b024c67a8c94d19e7dbcbad4e512b5249dc47a0f2941e30ba797b`  
+		Last Modified: Thu, 17 Dec 2026 16:10:48 GMT  
+		Size: 5.5 KB (5514 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ee7369758fa5f0768f9f31b86e5affa8ecf407b1269b4affb36290fc4a30db88`  
+		Last Modified: Thu, 17 Dec 2026 16:10:49 GMT  
+		Size: 1.3 KB (1267 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `joomla:5-php8.2-apache` - unknown; unknown
 
 ```console
-$ docker pull joomla@sha256:201761b167c4640891fbce2b9359a35a887f013ae8d145415b1477cb6fb7c7b6
+$ docker pull joomla@sha256:5131e8ce31bfbefb409d08ee080235fc00735014975331124acd320e66d2fd56
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **52.8 KB (52769 bytes)**  
+-	Total Size: **52.8 KB (52766 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2791a1b8f166a650b917e4bcd3d7ae02120908cb19e9043ecb8c689f70cc03c1`
+-	Image ID: `sha256:a4ff5a659431bfc0ebbc240aab38835101cfb335e7f7b3a939a33b42470849f5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a27fb6848646ae1f875116ac451c1cff46b485fd106865b4c74382dce75d8c4a`  
-		Last Modified: Tue, 01 Dec 2026 21:51:40 GMT  
-		Size: 52.8 KB (52769 bytes)  
+	-	`sha256:7273880fa15ec75a41ec6261be0488dc66554a630c9e04d47e49217584a056f2`  
+		Last Modified: Thu, 17 Dec 2026 16:10:48 GMT  
+		Size: 52.8 KB (52766 bytes)  
 		MIME: application/vnd.in-toto+json
