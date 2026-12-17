@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:f20f2082b5191669e8c610dd3af7fedd2fdb32b207f3090c342ea8568e86924e`
-- Created: `2026-12-08T01:22:22.883940207Z`
-- Virtual Size: ~ 313.02 Mb  
+- Image ID: `sha256:b838805d68250526417b3ca62f97654ccb7a851c41690bd8fd6befcac0b9ba4c`
+- Created: `2026-12-16T00:58:48.487299124Z`
+- Virtual Size: ~ 313.03 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -262,16 +262,16 @@ MIT
 ### `apk` package: `krb5-libs`
 
 ```console
-krb5-libs-1.22.3-r0 description:
+krb5-libs-1.22.4-r0 description:
 The shared libraries used by Kerberos 5
 
-krb5-libs-1.22.3-r0 webpage:
+krb5-libs-1.22.4-r0 webpage:
 https://web.mit.edu/kerberos/www/
 
-krb5-libs-1.22.3-r0 installed size:
-1751 KiB
+krb5-libs-1.22.4-r0 installed size:
+1759 KiB
 
-krb5-libs-1.22.3-r0 license:
+krb5-libs-1.22.4-r0 license:
 MIT
 
 ```
@@ -347,16 +347,16 @@ BSD-3-Clause
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.8.2-r0 description:
+libffi-3.8.3-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.8.2-r0 webpage:
+libffi-3.8.3-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.8.2-r0 installed size:
+libffi-3.8.3-r0 installed size:
 42 KiB
 
-libffi-3.8.2-r0 license:
+libffi-3.8.3-r0 license:
 MIT
 
 ```
