@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:f66e6b20a38e18f1bf7d7e9be7f90e592fe441386e3742944a06437ef9e973a4`
-- Created: `2026-12-11T00:32:26.361944086Z`
+- Image ID: `sha256:ee0e6d6676608e48f6d7211d41a3e9fede59f48f81f51d8618635a82e154760c`
+- Created: `2026-12-14T21:42:28.39536948Z`
 - Virtual Size: ~ 867.47 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -19,7 +19,7 @@
   - `LANG=C.UTF-8`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-10T14:04:01Z`
+  - `build-date=2026-12-14T06:18:20Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -34,12 +34,12 @@
   - `io.openshift.tags=minimal rhel10`
   - `maintainer=Red Hat, Inc.`
   - `name=ubi10/ubi-minimal`
-  - `org.opencontainers.image.created=2026-12-10T14:04:01Z`
-  - `org.opencontainers.image.revision=2336a28ac561e696932b26acf927b27fed384a62`
-  - `release=1796911023`
+  - `org.opencontainers.image.created=2026-12-14T06:18:20Z`
+  - `org.opencontainers.image.revision=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7`
+  - `release=1797228972`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=2336a28ac561e696932b26acf927b27fed384a62`
+  - `vcs-ref=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`
@@ -298,12 +298,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): MIT
 
-Source:
-
-```console
-$ dnf --quiet download --source --url expat-2.7.3-2.el10_3.8
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/e/expat-2.7.3-2.el10_3.8.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `file-libs-5.45-12.el10.x86_64`
 
@@ -371,25 +366,30 @@ $ dnf --quiet download --source --url gdbm-libs-1.23-12.el10_0
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/g/gdbm-1.23-12.el10_0.src.rpm
 ```
 
-### `rpm` package: `glib2-2.80.4-22.el10_3.23.x86_64`
+### `rpm` package: `glib2-2.80.4-22.el10_3.24.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `glibc-2.39-147.0.1.el10_3.x86_64`
+```console
+$ dnf --quiet download --source --url glib2-2.80.4-22.el10_3.24
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/g/glib2-2.80.4-22.el10_3.24.src.rpm
+```
+
+### `rpm` package: `glibc-2.39-147.0.1.el10_3.2.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `glibc-common-2.39-147.0.1.el10_3.x86_64`
+### `rpm` package: `glibc-common-2.39-147.0.1.el10_3.2.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `glibc-langpack-en-2.39-147.0.1.el10_3.x86_64`
+### `rpm` package: `glibc-langpack-en-2.39-147.0.1.el10_3.2.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
@@ -968,12 +968,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): MIT AND ISC-Veillard AND W3C
 
-Source:
-
-```console
-$ dnf --quiet download --source --url libxml2-2.12.5-15.el10_3.2
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/l/libxml2-2.12.5-15.el10_3.2.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `libyaml-0.2.5-16.el10.x86_64`
 
@@ -986,11 +981,16 @@ $ dnf --quiet download --source --url libyaml-0.2.5-16.el10
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/l/libyaml-0.2.5-16.el10.src.rpm
 ```
 
-### `rpm` package: `libzstd-1.5.5-9.el10.x86_64`
+### `rpm` package: `libzstd-1.5.5-9.el10_3.1.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause AND GPL-2.0-only
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url libzstd-1.5.5-9.el10_3.1
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/z/zstd-1.5.5-9.el10_3.1.src.rpm
+```
 
 ### `rpm` package: `lua-libs-5.4.8-1.el10.x86_64`
 
@@ -1099,7 +1099,7 @@ Licenses (from `rpm --query`): ASL 2.0
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `openssl-libs-3.5.9-1.0.1.el10_3.x86_64`
+### `rpm` package: `openssl-libs-3.5.10-1.0.1.el10_3.x86_64`
 
 Licenses (from `rpm --query`): Apache-2.0
 
@@ -1297,11 +1297,16 @@ $ dnf --quiet download --source --url python3-pip-wheel-23.3.2-11.el10_2.noarch
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/p/python-pip-23.3.2-11.el10_2.src.rpm
 ```
 
-### `rpm` package: `python3-rpm-4.19.1.1-29.el10_3.x86_64`
+### `rpm` package: `python3-rpm-4.19.1.1-31.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url python3-rpm-4.19.1.1-31.el10_3
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-31.el10_3.src.rpm
+```
 
 ### `rpm` package: `python3-six-1.16.0-16.el10.noarch`
 
@@ -1353,34 +1358,49 @@ $ dnf --quiet download --source --url rootfiles-8.1-54.el10.noarch
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rootfiles-8.1-54.el10.src.rpm
 ```
 
-### `rpm` package: `rpm-4.19.1.1-29.el10_3.x86_64`
+### `rpm` package: `rpm-4.19.1.1-31.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
 Source:
 
 ```console
-$ dnf --quiet download --source --url rpm-4.19.1.1-29.el10_3
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-29.el10_3.src.rpm
+$ dnf --quiet download --source --url rpm-4.19.1.1-31.el10_3
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-31.el10_3.src.rpm
 ```
 
-### `rpm` package: `rpm-build-libs-4.19.1.1-29.el10_3.x86_64`
+### `rpm` package: `rpm-build-libs-4.19.1.1-31.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `rpm-libs-4.19.1.1-29.el10_3.x86_64`
+```console
+$ dnf --quiet download --source --url rpm-build-libs-4.19.1.1-31.el10_3
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-31.el10_3.src.rpm
+```
+
+### `rpm` package: `rpm-libs-4.19.1.1-31.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later OR LGPL-2.1-or-later
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
 
-### `rpm` package: `rpm-plugin-syslog-4.19.1.1-29.el10_3.x86_64`
+```console
+$ dnf --quiet download --source --url rpm-libs-4.19.1.1-31.el10_3
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-31.el10_3.src.rpm
+```
+
+### `rpm` package: `rpm-plugin-syslog-4.19.1.1-31.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url rpm-plugin-syslog-4.19.1.1-31.el10_3
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-31.el10_3.src.rpm
+```
 
 ### `rpm` package: `rpm-sequoia-1.10.2.3-1.el10.x86_64`
 
@@ -1393,11 +1413,16 @@ $ dnf --quiet download --source --url rpm-sequoia-1.10.2.3-1.el10
 https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rust-rpm-sequoia-1.10.2.3-1.el10.src.rpm
 ```
 
-### `rpm` package: `rpm-sign-libs-4.19.1.1-29.el10_3.x86_64`
+### `rpm` package: `rpm-sign-libs-4.19.1.1-31.el10_3.x86_64`
 
 Licenses (from `rpm --query`): GPL-2.0-or-later
 
-**WARNING:** unable to find source (`dnf download` failed or returned no results)!
+Source:
+
+```console
+$ dnf --quiet download --source --url rpm-sign-libs-4.19.1.1-31.el10_3
+https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/r/rpm-4.19.1.1-31.el10_3.src.rpm
+```
 
 ### `rpm` package: `rsyslog-8.2604.0-5.el10_3.4.x86_64`
 
