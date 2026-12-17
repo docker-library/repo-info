@@ -1,7 +1,7 @@
 ## `matomo:apache`
 
 ```console
-$ docker pull matomo@sha256:c910520f0006f49d7e7679dfcd22f9e593b237c0a3761a7a6dbb20ed6b710e3b
+$ docker pull matomo@sha256:cdf9dcd07e9135977af0eabe8f0222d71093f283faf6325db37f43223c9252ec
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26,13 +26,13 @@ $ docker pull matomo@sha256:c910520f0006f49d7e7679dfcd22f9e593b237c0a3761a7a6dbb
 ### `matomo:apache` - linux; amd64
 
 ```console
-$ docker pull matomo@sha256:6cb93e56232cf748ef8158eb872dc93e82d4969899f4b2e1ddbbbc931c9da899
+$ docker pull matomo@sha256:1331d580f875480a8849775c58897446dec6a7cef3e1437e80607a753b141a6c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **205.7 MB (205686435 bytes)**  
+-	Total Size: **205.7 MB (205726047 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5e28d65bf8d8f42ea7e2d040a14dfe465ce68843fca12cc7e6ef123ee203de38`
+-	Image ID: `sha256:db2eb167ba992a19466ed384202739e04de315c2a99fe509b67e921fca1edbc0`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -97,25 +97,25 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:25:07 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:30:03 GMT
+# Thu, 17 Dec 2026 00:30:54 GMT
 ENV PHP_MEMORY_LIMIT=256M
-# Tue, 24 Nov 2026 05:30:03 GMT
+# Thu, 17 Dec 2026 00:30:54 GMT
 RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libfreetype-dev 		libjpeg-dev 		libldap2-dev 		libpng-dev 		libzip-dev 		procps 	; 		debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg; 	docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch"; 	docker-php-ext-install -j "$(nproc)" 		gd 		bcmath 		ldap 		mysqli 		pdo_mysql 		zip 	; 		pecl install APCu-5.1.28; 	pecl install redis-6.3.0; 		docker-php-ext-enable 		apcu 		redis 	; 	rm -r /tmp/pear; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:30:03 GMT
+# Thu, 17 Dec 2026 00:30:54 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 		echo 'opcache.fast_shutdown=1'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 24 Nov 2026 05:30:03 GMT
-ENV MATOMO_VERSION=6.0.0
-# Tue, 24 Nov 2026 05:30:13 GMT
+# Thu, 17 Dec 2026 00:30:54 GMT
+ENV MATOMO_VERSION=6.0.1
+# Thu, 17 Dec 2026 00:31:21 GMT
 RUN set -ex; 	fetchDeps=" 		dirmngr 		gnupg 	"; 	apt-get update; 	apt-get install -y --no-install-recommends 		$fetchDeps 	; 		curl -fsSL -o matomo.tar.gz 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz"; 	curl -fsSL -o matomo.tar.gz.asc 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys F529A27008477483777FC23D63BB30D0E5D2C749; 	gpg --batch --verify matomo.tar.gz.asc matomo.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" matomo.tar.gz.asc; 	tar -xzf matomo.tar.gz -C /usr/src/; 	rm matomo.tar.gz; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:30:13 GMT
+# Thu, 17 Dec 2026 00:31:21 GMT
 COPY php.ini /usr/local/etc/php/conf.d/php-matomo.ini # buildkit
-# Tue, 24 Nov 2026 05:30:13 GMT
+# Thu, 17 Dec 2026 00:31:21 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 05:30:13 GMT
+# Thu, 17 Dec 2026 00:31:21 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:30:13 GMT
+# Thu, 17 Dec 2026 00:31:21 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:30:13 GMT
+# Thu, 17 Dec 2026 00:31:21 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -180,57 +180,57 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2250c49aa3bf48465c99f309b3105bbeeb38947e7c5947ad5999ce0d65811073`  
-		Last Modified: Tue, 24 Nov 2026 05:30:20 GMT  
-		Size: 2.7 MB (2721644 bytes)  
+	-	`sha256:ae84bc15d403b47e5689fb283d5563f64e70afcdb6cba3eb24513b4949d10a0d`  
+		Last Modified: Thu, 17 Dec 2026 00:31:28 GMT  
+		Size: 2.7 MB (2736591 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ca5ad092d5101ac18834c0b8f88fccb5005093d3f24e29d198bfe1dafe10cf4`  
-		Last Modified: Tue, 24 Nov 2026 05:30:20 GMT  
-		Size: 323.0 B  
+	-	`sha256:1372487caea95c8e4e23d38d93ff460090cec01294a0b2f4cf0125ce1ffdb7c9`  
+		Last Modified: Thu, 17 Dec 2026 00:31:28 GMT  
+		Size: 326.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b60ef549f4629b120a9ae5142c3732cbce1ab8b0252931b167f91243d5909b3`  
-		Last Modified: Tue, 24 Nov 2026 05:30:21 GMT  
-		Size: 23.2 MB (23185588 bytes)  
+	-	`sha256:880598a0345270e25834b5745d5d4f27546435043e18e3ffae8eb376ab6966bb`  
+		Last Modified: Thu, 17 Dec 2026 00:31:29 GMT  
+		Size: 23.2 MB (23210246 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:683efdd6785a91071678efba7d1a39ae1089832398357bbb7f2bb2df82b8b64c`  
-		Last Modified: Tue, 24 Nov 2026 05:30:20 GMT  
-		Size: 339.0 B  
+	-	`sha256:9ccbc72fa94336f5227e730104cf66e1c66f174e2c3c4a613a1bd060f584d2b8`  
+		Last Modified: Thu, 17 Dec 2026 00:31:28 GMT  
+		Size: 342.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b7bc67f190fe1be4aa67131d2d25bfeed04fda0f295c2ed5bd1e9dd6f73cbef`  
-		Last Modified: Tue, 24 Nov 2026 05:30:21 GMT  
-		Size: 823.0 B  
+	-	`sha256:bb270c1a308cc9ae7a37547db27acf5a5d95a22c5eb4a2691ee37bcae61fc764`  
+		Last Modified: Thu, 17 Dec 2026 00:31:30 GMT  
+		Size: 824.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `matomo:apache` - unknown; unknown
 
 ```console
-$ docker pull matomo@sha256:e58c330388cb62de1ed8baab81e5ea4f11137f670bf634d3d7bfa238c71de8f6
+$ docker pull matomo@sha256:2d73f7d161ef9386460138e134557dca973faef73ff1d62977f7bdc189098f45
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **37.5 KB (37471 bytes)**  
+-	Total Size: **37.5 KB (37472 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:01df1cb9ee55bde3c0bb13af6965be81c5552c60444fb775044b861a8a1e00aa`
+-	Image ID: `sha256:ed10f260e0934375d025ad378de5fb2df6461ff995287445d9eff61fe5c00081`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9a44b451b5291f45f974c06fc7c9922b6178e45bd262836fa1eebe935ecc052a`  
-		Last Modified: Tue, 24 Nov 2026 05:30:20 GMT  
-		Size: 37.5 KB (37471 bytes)  
+	-	`sha256:65f2cb35d8b78b0a354c5872e4bf45cbef4aa57416316bd92eba626a667c8720`  
+		Last Modified: Thu, 17 Dec 2026 00:31:28 GMT  
+		Size: 37.5 KB (37472 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `matomo:apache` - linux; arm variant v5
 
 ```console
-$ docker pull matomo@sha256:dafb5cd3f060096b4a390828c68a79b7fb1d8b76b790d8b5b6467ac0cc8507ca
+$ docker pull matomo@sha256:1bed0f76791b46299e98cd953901c61ef7192c81db2285aee19f0e152095ece9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **179.2 MB (179175573 bytes)**  
+-	Total Size: **179.2 MB (179215926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f7e217775a06fc4850426eba4b50f5588e9b0e744976158f7e4e5a92cafa00c6`
+-	Image ID: `sha256:2ee70e57d6be31981069abcb4cc729e15fe4d8ec27138e5fe93c2310bfa73fec`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -295,25 +295,25 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:24:59 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 06:07:14 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
 ENV PHP_MEMORY_LIMIT=256M
-# Tue, 24 Nov 2026 06:07:14 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
 RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libfreetype-dev 		libjpeg-dev 		libldap2-dev 		libpng-dev 		libzip-dev 		procps 	; 		debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg; 	docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch"; 	docker-php-ext-install -j "$(nproc)" 		gd 		bcmath 		ldap 		mysqli 		pdo_mysql 		zip 	; 		pecl install APCu-5.1.28; 	pecl install redis-6.3.0; 		docker-php-ext-enable 		apcu 		redis 	; 	rm -r /tmp/pear; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:07:14 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 		echo 'opcache.fast_shutdown=1'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 24 Nov 2026 06:07:14 GMT
-ENV MATOMO_VERSION=6.0.0
-# Tue, 24 Nov 2026 06:07:31 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
+ENV MATOMO_VERSION=6.0.1
+# Thu, 17 Dec 2026 00:31:39 GMT
 RUN set -ex; 	fetchDeps=" 		dirmngr 		gnupg 	"; 	apt-get update; 	apt-get install -y --no-install-recommends 		$fetchDeps 	; 		curl -fsSL -o matomo.tar.gz 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz"; 	curl -fsSL -o matomo.tar.gz.asc 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys F529A27008477483777FC23D63BB30D0E5D2C749; 	gpg --batch --verify matomo.tar.gz.asc matomo.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" matomo.tar.gz.asc; 	tar -xzf matomo.tar.gz -C /usr/src/; 	rm matomo.tar.gz; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:07:31 GMT
+# Thu, 17 Dec 2026 00:31:39 GMT
 COPY php.ini /usr/local/etc/php/conf.d/php-matomo.ini # buildkit
-# Tue, 24 Nov 2026 06:07:31 GMT
+# Thu, 17 Dec 2026 00:31:40 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 06:07:31 GMT
+# Thu, 17 Dec 2026 00:31:40 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 06:07:31 GMT
+# Thu, 17 Dec 2026 00:31:40 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 06:07:31 GMT
+# Thu, 17 Dec 2026 00:31:40 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -378,57 +378,57 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:017a9a2ebdc32797d5ac4f19d5b408c8a5b26196909c2d3e0a16b4ce2b89e429`  
-		Last Modified: Tue, 24 Nov 2026 06:07:38 GMT  
-		Size: 2.5 MB (2547805 bytes)  
+	-	`sha256:ed88df7c35647571e45e504268b44900f73e8ac2782000e710a6e37b4a1dd3f6`  
+		Last Modified: Thu, 17 Dec 2026 00:31:48 GMT  
+		Size: 2.6 MB (2563478 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d2e55bc1b6874a96d2c2e4b4752235963575d771e9e15f8a9f5295caeae0664`  
-		Last Modified: Tue, 24 Nov 2026 06:07:38 GMT  
-		Size: 325.0 B  
+	-	`sha256:d9a036983db338b0f0f4273578e4f47036781a071bcec72c4296c5daa7f5b3b8`  
+		Last Modified: Thu, 17 Dec 2026 00:31:48 GMT  
+		Size: 328.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f69b6ec102e18dfea3981b2e555429dc12b706a2c80cdb175e28c9ea8d11579c`  
-		Last Modified: Tue, 24 Nov 2026 06:07:39 GMT  
-		Size: 23.2 MB (23182701 bytes)  
+	-	`sha256:6fe21eccc5512138c4717069309a71c40dc1d7fcc043c2a04d725b851c186bed`  
+		Last Modified: Thu, 17 Dec 2026 00:31:48 GMT  
+		Size: 23.2 MB (23207377 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce0cf2b8e2fea4ffff9a969aef8f3429d9fedba56a08ca95da9a09e0a559d8fd`  
-		Last Modified: Tue, 24 Nov 2026 06:07:38 GMT  
-		Size: 341.0 B  
+	-	`sha256:e01c9cc2a24db41e6247aaa8eb1a77153a1de99cc578c71623a4405dc613f661`  
+		Last Modified: Thu, 17 Dec 2026 00:31:48 GMT  
+		Size: 342.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e0947da7f3e4b9a6ac76fe2f662f69e4c881f9da6bf6ee1fdd0a0c808288808`  
-		Last Modified: Tue, 24 Nov 2026 06:07:39 GMT  
+	-	`sha256:3dfc4a5aa253bc35f58d65b148b621929e28535ecfa6002b95314b62b557a34b`  
+		Last Modified: Thu, 17 Dec 2026 00:31:49 GMT  
 		Size: 824.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `matomo:apache` - unknown; unknown
 
 ```console
-$ docker pull matomo@sha256:26935af004d2bdfe2e879e35de21e139dad7b530dd8c4536e21c1e4329365451
+$ docker pull matomo@sha256:5f5c2cb3610697376804a914872781559f5a7ad03171c0c5e47188d76b8f7366
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **37.6 KB (37604 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:43be737ccceb994e3386b46e2adb9121fe78b675e6bd43f89fef7cadcaf0bdb8`
+-	Image ID: `sha256:9265c3ba3a1885b54a964e1d60a805e354e71024c2a17b3a39141dbdee5eb7c9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c69faa8954437342f8e429a0b84114a714c36b44ea5f8bd6eb98faf2993c1a1f`  
-		Last Modified: Tue, 24 Nov 2026 06:07:38 GMT  
+	-	`sha256:a358100c26b22d1a72e31040af30cd4de94268f13cc613c3c6ab7ca27fa45768`  
+		Last Modified: Thu, 17 Dec 2026 00:31:47 GMT  
 		Size: 37.6 KB (37604 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `matomo:apache` - linux; arm variant v7
 
 ```console
-$ docker pull matomo@sha256:c45f4a7d1f32b0f278975c5908fe1cd3fa7bd5261254550c10fff6d27a56b94a
+$ docker pull matomo@sha256:0ec3ce3a766a4da45c164087e68464afbfdb4674e5bf5614d7523986e5711808
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **167.8 MB (167750750 bytes)**  
+-	Total Size: **167.8 MB (167790688 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b605eb2a8fb7d0528eafca918d92fbdd5c75ffad34efec31624bf55d59c4670`
+-	Image ID: `sha256:87e22a8fffe76867e1031f6aec3b69df11f5ccdac0d57c22de546d093c06f266`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -493,25 +493,25 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:39:00 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 06:31:29 GMT
+# Thu, 17 Dec 2026 00:32:38 GMT
 ENV PHP_MEMORY_LIMIT=256M
-# Tue, 24 Nov 2026 06:31:29 GMT
+# Thu, 17 Dec 2026 00:32:38 GMT
 RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libfreetype-dev 		libjpeg-dev 		libldap2-dev 		libpng-dev 		libzip-dev 		procps 	; 		debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg; 	docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch"; 	docker-php-ext-install -j "$(nproc)" 		gd 		bcmath 		ldap 		mysqli 		pdo_mysql 		zip 	; 		pecl install APCu-5.1.28; 	pecl install redis-6.3.0; 		docker-php-ext-enable 		apcu 		redis 	; 	rm -r /tmp/pear; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:31:29 GMT
+# Thu, 17 Dec 2026 00:32:38 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 		echo 'opcache.fast_shutdown=1'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 24 Nov 2026 06:31:29 GMT
-ENV MATOMO_VERSION=6.0.0
-# Tue, 24 Nov 2026 06:31:42 GMT
+# Thu, 17 Dec 2026 00:32:38 GMT
+ENV MATOMO_VERSION=6.0.1
+# Thu, 17 Dec 2026 00:32:51 GMT
 RUN set -ex; 	fetchDeps=" 		dirmngr 		gnupg 	"; 	apt-get update; 	apt-get install -y --no-install-recommends 		$fetchDeps 	; 		curl -fsSL -o matomo.tar.gz 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz"; 	curl -fsSL -o matomo.tar.gz.asc 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys F529A27008477483777FC23D63BB30D0E5D2C749; 	gpg --batch --verify matomo.tar.gz.asc matomo.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" matomo.tar.gz.asc; 	tar -xzf matomo.tar.gz -C /usr/src/; 	rm matomo.tar.gz; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:31:42 GMT
+# Thu, 17 Dec 2026 00:32:52 GMT
 COPY php.ini /usr/local/etc/php/conf.d/php-matomo.ini # buildkit
-# Tue, 24 Nov 2026 06:31:42 GMT
+# Thu, 17 Dec 2026 00:32:52 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 06:31:42 GMT
+# Thu, 17 Dec 2026 00:32:52 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 06:31:42 GMT
+# Thu, 17 Dec 2026 00:32:52 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 06:31:42 GMT
+# Thu, 17 Dec 2026 00:32:52 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -576,57 +576,57 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a362ec948dd9a1a07c55a28f15fbc985cb9858f18ebe828fa4e0d982223817ff`  
-		Last Modified: Tue, 24 Nov 2026 06:31:50 GMT  
-		Size: 2.4 MB (2427077 bytes)  
+	-	`sha256:3bc86a82845cc6d01f152ad3dcfeb998b59fd7d682a46ee0f3e0e2347b2a795e`  
+		Last Modified: Thu, 17 Dec 2026 00:32:59 GMT  
+		Size: 2.4 MB (2442340 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:370777b4840a213e5dab326c23115702d1accb17154f27139b6919041e3eef3f`  
-		Last Modified: Tue, 24 Nov 2026 06:31:50 GMT  
-		Size: 325.0 B  
+	-	`sha256:b886a2c7d0a31fdd62daf509ac351dbb7b4278bc65eee3d863054096bfac5eb0`  
+		Last Modified: Thu, 17 Dec 2026 00:32:59 GMT  
+		Size: 328.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1ff686243099120923ae6fdd1cee9fbc927796af37651cf857805f0df3dbc0a0`  
-		Last Modified: Tue, 24 Nov 2026 06:31:50 GMT  
-		Size: 23.2 MB (23182929 bytes)  
+	-	`sha256:6370386252d7776fc20a92eb8cef7287c18e73b63d08fd75db9566c7cb0e8842`  
+		Last Modified: Thu, 17 Dec 2026 00:33:00 GMT  
+		Size: 23.2 MB (23207599 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:449ee8717148b5bc6711e49c6a3feb59e2952262a5085a85d74d0f9494d46b89`  
-		Last Modified: Tue, 24 Nov 2026 06:31:49 GMT  
-		Size: 342.0 B  
+	-	`sha256:24e956c3c2d835c2fe47fde02ca16d35c063711ed43b116d465d2335e645c6d9`  
+		Last Modified: Thu, 17 Dec 2026 00:32:59 GMT  
+		Size: 344.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e2e0d7114f7e1e76167a6491c304226198f34e388b281eba2feb65bd7d37abfe`  
-		Last Modified: Tue, 24 Nov 2026 06:31:50 GMT  
+	-	`sha256:9fff0f8774e1fcbad6ad432d40a3b2f7feff37d597dbc943a80228871845400e`  
+		Last Modified: Thu, 17 Dec 2026 00:33:00 GMT  
 		Size: 823.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `matomo:apache` - unknown; unknown
 
 ```console
-$ docker pull matomo@sha256:b649e8b0f2f21feaf070b6ae314b9a3290739ac013f0d393d07478c81ffd08d3
+$ docker pull matomo@sha256:84b645caa229ef32ac1ca7ab43076bb6d9a49a8088ecec291f759041be4941c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **37.6 KB (37603 bytes)**  
+-	Total Size: **37.6 KB (37604 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33d36b1900a82c8ffaded04abb0f0a1ed87b0da3f4c72c50682db518fe434c6d`
+-	Image ID: `sha256:dc1a21065f9dbcd87e58dbe99bca9c7c515cb75d04d638939bbfe81d16d78ffc`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4f08ad941dab9c70add6afaad2c430ea9217f7ad30f4e70bda15bf96407b02c3`  
-		Last Modified: Tue, 24 Nov 2026 06:31:49 GMT  
-		Size: 37.6 KB (37603 bytes)  
+	-	`sha256:82b5151aafb985c638dcd8c89cd036bf3949018223ce1360d0be01dde450c2de`  
+		Last Modified: Thu, 17 Dec 2026 00:32:59 GMT  
+		Size: 37.6 KB (37604 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `matomo:apache` - linux; arm64 variant v8
 
 ```console
-$ docker pull matomo@sha256:9904c32ff9fe4d011812a25e506b6657359141a36a6ddc48515bbfdcde028f14
+$ docker pull matomo@sha256:e3c1176d256b6e49e3f0c73676a8516cf75635261b49a1283d7b24ae789d48e0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **198.1 MB (198093742 bytes)**  
+-	Total Size: **198.1 MB (198133180 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1ab00473f28a023a062e23f53a831bcb820dbef8fca6b05018338b9dc8345e40`
+-	Image ID: `sha256:3c5491533c50abf8cc14241b5cb34b554feeaf58d5330d0e4e1ddc0209c0491e`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -691,25 +691,25 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:26:05 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:42:03 GMT
+# Thu, 17 Dec 2026 00:31:00 GMT
 ENV PHP_MEMORY_LIMIT=256M
-# Tue, 24 Nov 2026 05:42:03 GMT
+# Thu, 17 Dec 2026 00:31:00 GMT
 RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libfreetype-dev 		libjpeg-dev 		libldap2-dev 		libpng-dev 		libzip-dev 		procps 	; 		debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg; 	docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch"; 	docker-php-ext-install -j "$(nproc)" 		gd 		bcmath 		ldap 		mysqli 		pdo_mysql 		zip 	; 		pecl install APCu-5.1.28; 	pecl install redis-6.3.0; 		docker-php-ext-enable 		apcu 		redis 	; 	rm -r /tmp/pear; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:42:03 GMT
+# Thu, 17 Dec 2026 00:31:00 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 		echo 'opcache.fast_shutdown=1'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 24 Nov 2026 05:42:03 GMT
-ENV MATOMO_VERSION=6.0.0
-# Tue, 24 Nov 2026 05:42:15 GMT
+# Thu, 17 Dec 2026 00:31:00 GMT
+ENV MATOMO_VERSION=6.0.1
+# Thu, 17 Dec 2026 00:31:12 GMT
 RUN set -ex; 	fetchDeps=" 		dirmngr 		gnupg 	"; 	apt-get update; 	apt-get install -y --no-install-recommends 		$fetchDeps 	; 		curl -fsSL -o matomo.tar.gz 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz"; 	curl -fsSL -o matomo.tar.gz.asc 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys F529A27008477483777FC23D63BB30D0E5D2C749; 	gpg --batch --verify matomo.tar.gz.asc matomo.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" matomo.tar.gz.asc; 	tar -xzf matomo.tar.gz -C /usr/src/; 	rm matomo.tar.gz; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:42:15 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
 COPY php.ini /usr/local/etc/php/conf.d/php-matomo.ini # buildkit
-# Tue, 24 Nov 2026 05:42:15 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 05:42:15 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:42:15 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:42:15 GMT
+# Thu, 17 Dec 2026 00:31:12 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -774,57 +774,57 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:329be60be5ef79b1c232c86e0bb8820514c5d1a6fb91d493f5a787a427057424`  
-		Last Modified: Tue, 24 Nov 2026 05:42:22 GMT  
-		Size: 2.7 MB (2703923 bytes)  
+	-	`sha256:6514a06030dff664e6ada3a3a925a5c8af61d3ace8abdb729aa4cbf315b14cfa`  
+		Last Modified: Thu, 17 Dec 2026 00:31:19 GMT  
+		Size: 2.7 MB (2718734 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ae303be4ca32eca1dc6490d24487a6fd942a8391c552518aa55655fe2d4e1ecd`  
-		Last Modified: Tue, 24 Nov 2026 05:42:22 GMT  
-		Size: 325.0 B  
+	-	`sha256:044f25da3012e76edcea9c87de1e6200c13969f4b571ecf94c5755292dcb5ea5`  
+		Last Modified: Thu, 17 Dec 2026 00:31:19 GMT  
+		Size: 327.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3b6f564c33f1a75571141202b1742e068230cf94bc0cdd14c3ecc580376a9960`  
-		Last Modified: Tue, 24 Nov 2026 05:42:23 GMT  
-		Size: 23.2 MB (23185146 bytes)  
+	-	`sha256:0531d51b67c6db576f62c40fbc54d7d28a77c7d765b9c5ffee86512dba882814`  
+		Last Modified: Thu, 17 Dec 2026 00:31:20 GMT  
+		Size: 23.2 MB (23209768 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb852447df901a7fb5bbacd31c203ac5383527cf0d0550da1789db8aee5e8842`  
-		Last Modified: Tue, 24 Nov 2026 05:42:22 GMT  
-		Size: 341.0 B  
+	-	`sha256:151318c194be087d96166633a42163019973349a375b62099ac4893c6f0cce22`  
+		Last Modified: Thu, 17 Dec 2026 00:31:19 GMT  
+		Size: 344.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f23fb7efa0ebf7ca2635e5bd4fcad5e7a4f5c7489c74629b2e8ca063f33d2575`  
-		Last Modified: Tue, 24 Nov 2026 05:42:23 GMT  
+	-	`sha256:50409b8d5fb6c0f76b6e269158ab94b02d8bec121dbef926e923217bbe818f82`  
+		Last Modified: Thu, 17 Dec 2026 00:31:21 GMT  
 		Size: 823.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `matomo:apache` - unknown; unknown
 
 ```console
-$ docker pull matomo@sha256:8e42626fbac945af343f0732e888a9ef72dd8575eb5ae042f8b15bc77d019858
+$ docker pull matomo@sha256:7073464ba2bee46582ec0e383efd67aa833f2eb94314d151bfa143b264227b18
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **37.7 KB (37654 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e591dc88dc72e79f2fb386e7fb5ece97d1bab5e615e9c94b8036d39df39cad78`
+-	Image ID: `sha256:b812006810cc022036026535109ffd7ffbf2040d1f910ffd2d3bb597a4fd1491`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6dc6ea0cf5de378fb5572aa896d6ba8ca8f6aafea94a1081ff926286c821518b`  
-		Last Modified: Tue, 24 Nov 2026 05:42:22 GMT  
+	-	`sha256:75b10448fab5adeb73d9571168d4a31aa42748e32b18f43b0cf25b2d3ff45bd7`  
+		Last Modified: Thu, 17 Dec 2026 00:31:19 GMT  
 		Size: 37.7 KB (37654 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `matomo:apache` - linux; 386
 
 ```console
-$ docker pull matomo@sha256:a48b55133fc67d171d0e356457df31db8e936c03aba995eb276f8bd8443293de
+$ docker pull matomo@sha256:2f69a07b4b671281bd6606a57dab29cf90a0af8b0420bd290f96a60edfd16a4e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **206.1 MB (206088746 bytes)**  
+-	Total Size: **206.1 MB (206128821 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:536c2339356037f5cd9e9e959cd806a399013533dc1bb49fff7218cee35b84d1`
+-	Image ID: `sha256:4bafcbbe1c71892b524eff7743f4d8c86e88381746eb33a7d34220967c5b19f6`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -889,25 +889,25 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:25:40 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:33:05 GMT
+# Thu, 17 Dec 2026 00:31:02 GMT
 ENV PHP_MEMORY_LIMIT=256M
-# Tue, 24 Nov 2026 05:33:05 GMT
+# Thu, 17 Dec 2026 00:31:02 GMT
 RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libfreetype-dev 		libjpeg-dev 		libldap2-dev 		libpng-dev 		libzip-dev 		procps 	; 		debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg; 	docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch"; 	docker-php-ext-install -j "$(nproc)" 		gd 		bcmath 		ldap 		mysqli 		pdo_mysql 		zip 	; 		pecl install APCu-5.1.28; 	pecl install redis-6.3.0; 		docker-php-ext-enable 		apcu 		redis 	; 	rm -r /tmp/pear; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:33:05 GMT
+# Thu, 17 Dec 2026 00:31:02 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 		echo 'opcache.fast_shutdown=1'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 24 Nov 2026 05:33:05 GMT
-ENV MATOMO_VERSION=6.0.0
-# Tue, 24 Nov 2026 05:33:16 GMT
+# Thu, 17 Dec 2026 00:31:02 GMT
+ENV MATOMO_VERSION=6.0.1
+# Thu, 17 Dec 2026 00:31:14 GMT
 RUN set -ex; 	fetchDeps=" 		dirmngr 		gnupg 	"; 	apt-get update; 	apt-get install -y --no-install-recommends 		$fetchDeps 	; 		curl -fsSL -o matomo.tar.gz 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz"; 	curl -fsSL -o matomo.tar.gz.asc 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys F529A27008477483777FC23D63BB30D0E5D2C749; 	gpg --batch --verify matomo.tar.gz.asc matomo.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" matomo.tar.gz.asc; 	tar -xzf matomo.tar.gz -C /usr/src/; 	rm matomo.tar.gz; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:33:16 GMT
+# Thu, 17 Dec 2026 00:31:14 GMT
 COPY php.ini /usr/local/etc/php/conf.d/php-matomo.ini # buildkit
-# Tue, 24 Nov 2026 05:33:16 GMT
+# Thu, 17 Dec 2026 00:31:14 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 05:33:16 GMT
+# Thu, 17 Dec 2026 00:31:14 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:33:16 GMT
+# Thu, 17 Dec 2026 00:31:14 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:33:16 GMT
+# Thu, 17 Dec 2026 00:31:14 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -972,57 +972,57 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4931e26f02219afdc2e5d3d8bad23e9e7cd30485169858e493eb5eae18298456`  
-		Last Modified: Tue, 24 Nov 2026 05:33:23 GMT  
-		Size: 2.7 MB (2699550 bytes)  
+	-	`sha256:63927f8e1ce1b660322ea523206ff42c19a16832fb0f937ec39ab13207624df5`  
+		Last Modified: Thu, 17 Dec 2026 00:31:22 GMT  
+		Size: 2.7 MB (2714878 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f2b327d765d1ec98e8f79025f7ecc5bce0666fe39a75b6d61d93b5c7e1495304`  
-		Last Modified: Tue, 24 Nov 2026 05:33:23 GMT  
-		Size: 326.0 B  
+	-	`sha256:95026578161dca1c4b3b760143c288c90a61cff2ec1972aaa33fa81a8dc7f056`  
+		Last Modified: Thu, 17 Dec 2026 00:31:22 GMT  
+		Size: 328.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b22ce3c1ddec86c5c446732de540a61fb8017e75866a82d098cb967f4b09a171`  
-		Last Modified: Tue, 24 Nov 2026 05:33:24 GMT  
-		Size: 23.2 MB (23184244 bytes)  
+	-	`sha256:91b54abfad1a0304acc29316ef1f0b5afab9822e763fb9112c4b4fb5a1225bfb`  
+		Last Modified: Thu, 17 Dec 2026 00:31:22 GMT  
+		Size: 23.2 MB (23208986 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0e9bb4ae8763e163e9d14f0f473b738df11b86c882e3d19ecf31424143e9693`  
-		Last Modified: Tue, 24 Nov 2026 05:33:23 GMT  
-		Size: 341.0 B  
+	-	`sha256:d41acdfff0e2649b22a2ff45f05a7c21f6a26e8a30a09ba5ec7bfd06328ddf8c`  
+		Last Modified: Thu, 17 Dec 2026 00:31:22 GMT  
+		Size: 342.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f46e8856eab9ee8474bdfecbb94b7875d57a4277b83a19ab69d2122c797a4eb2`  
-		Last Modified: Tue, 24 Nov 2026 05:33:24 GMT  
-		Size: 823.0 B  
+	-	`sha256:07f934cea4940c26aa038760bc48988af97de0cd3d1e3c9f51ee8be6173d1390`  
+		Last Modified: Thu, 17 Dec 2026 00:31:23 GMT  
+		Size: 825.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `matomo:apache` - unknown; unknown
 
 ```console
-$ docker pull matomo@sha256:90a53365af358a2a5e3c252ed68b0abfd550e0586f4f05bd06d7d91fbcfd7fa1
+$ docker pull matomo@sha256:8e32502f0d5d75bfb7412af9717ad8ff476aa91bf241e5df0e017b74b70e55b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **37.4 KB (37416 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a03d1633c9869a0789373c8f50d9f16286a0f0484ec7db89072f477d336c914e`
+-	Image ID: `sha256:db78ebc0210d7057a7fc52ed1a85539657667fa1dc68d94d6fa57ae551086322`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e8bac5bd1843f087d9611d26bf88bca34a383f596345d6a8a43c6bfce7685cd8`  
-		Last Modified: Tue, 24 Nov 2026 05:33:23 GMT  
+	-	`sha256:60987dd42704acc9aacfdcb81adc91bc88f62ba0558749d8131285d1debdb8ab`  
+		Last Modified: Thu, 17 Dec 2026 00:31:21 GMT  
 		Size: 37.4 KB (37416 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `matomo:apache` - linux; ppc64le
 
 ```console
-$ docker pull matomo@sha256:4dc16e9a2164f1229d5d6178775694a5e8a31f58f5f80296a7e2abf091dd29b4
+$ docker pull matomo@sha256:29be58df87484fcc05c93a1d54e0aec0585e974f008d11d042c403a057411a68
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **202.6 MB (202597431 bytes)**  
+-	Total Size: **202.6 MB (202622232 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ad0289b53540d68035680ab931b1072b3a7f4a030642aea64ec11de95b93c5ff`
+-	Image ID: `sha256:b5631e2836bb9a2fed3c53eb3d09a7b091a0e9f25c7f32a71b7f152c863fabc6`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -1087,25 +1087,25 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 05:29:03 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 15:30:32 GMT
+# Thu, 17 Dec 2026 00:31:22 GMT
 ENV PHP_MEMORY_LIMIT=256M
-# Tue, 24 Nov 2026 15:30:32 GMT
+# Thu, 17 Dec 2026 00:31:22 GMT
 RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libfreetype-dev 		libjpeg-dev 		libldap2-dev 		libpng-dev 		libzip-dev 		procps 	; 		debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg; 	docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch"; 	docker-php-ext-install -j "$(nproc)" 		gd 		bcmath 		ldap 		mysqli 		pdo_mysql 		zip 	; 		pecl install APCu-5.1.28; 	pecl install redis-6.3.0; 		docker-php-ext-enable 		apcu 		redis 	; 	rm -r /tmp/pear; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 15:30:32 GMT
+# Thu, 17 Dec 2026 00:31:23 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 		echo 'opcache.fast_shutdown=1'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 24 Nov 2026 15:30:32 GMT
-ENV MATOMO_VERSION=6.0.0
-# Tue, 24 Nov 2026 15:30:54 GMT
+# Thu, 17 Dec 2026 00:31:23 GMT
+ENV MATOMO_VERSION=6.0.1
+# Thu, 17 Dec 2026 00:31:47 GMT
 RUN set -ex; 	fetchDeps=" 		dirmngr 		gnupg 	"; 	apt-get update; 	apt-get install -y --no-install-recommends 		$fetchDeps 	; 		curl -fsSL -o matomo.tar.gz 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz"; 	curl -fsSL -o matomo.tar.gz.asc 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys F529A27008477483777FC23D63BB30D0E5D2C749; 	gpg --batch --verify matomo.tar.gz.asc matomo.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" matomo.tar.gz.asc; 	tar -xzf matomo.tar.gz -C /usr/src/; 	rm matomo.tar.gz; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 15:30:55 GMT
+# Thu, 17 Dec 2026 00:31:48 GMT
 COPY php.ini /usr/local/etc/php/conf.d/php-matomo.ini # buildkit
-# Tue, 24 Nov 2026 15:30:55 GMT
+# Thu, 17 Dec 2026 00:31:48 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 15:30:55 GMT
+# Thu, 17 Dec 2026 00:31:48 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 15:30:55 GMT
+# Thu, 17 Dec 2026 00:31:48 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 15:30:55 GMT
+# Thu, 17 Dec 2026 00:31:48 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -1170,44 +1170,44 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5981ae3fe2741dc2425e33c81e0767d3bad4b7800b954995f2a78789a9e6ef3`  
-		Last Modified: Tue, 24 Nov 2026 15:31:08 GMT  
-		Size: 3.0 MB (2985670 bytes)  
+	-	`sha256:4c486a380e409a5e345bb289ff2dd7ea6119fcb385ae6f0f752035d2b697d23a`  
+		Last Modified: Thu, 17 Dec 2026 00:32:05 GMT  
+		Size: 3.0 MB (2985774 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b579227503ccb797809daa215d84b792fd11344ddb10b683b736e384975e57ab`  
-		Last Modified: Tue, 24 Nov 2026 15:31:08 GMT  
-		Size: 326.0 B  
+	-	`sha256:3ed6aed36308e53c3b3a615583d762b9f8e25589bba6c8eb820f02e6cc8aa044`  
+		Last Modified: Thu, 17 Dec 2026 00:32:06 GMT  
+		Size: 328.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b7829501430592b82c3980fcbbe288bd25e8f39a637bed0ee872dd519c7107ac`  
-		Last Modified: Tue, 24 Nov 2026 15:31:09 GMT  
-		Size: 23.2 MB (23184834 bytes)  
+	-	`sha256:e9e88aed4f79c1902452e5640b0403db08cd930bf857543e0ba8e80699336f30`  
+		Last Modified: Thu, 17 Dec 2026 00:32:06 GMT  
+		Size: 23.2 MB (23209527 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc63a96eabf35e5b34610fb398210bea05eeee081b661829d2b42d204bdf2c56`  
-		Last Modified: Tue, 24 Nov 2026 15:31:08 GMT  
-		Size: 342.0 B  
+	-	`sha256:33314fc2ae9a377762ad484c7c79d49e5d9b14377b3f281ccc12d9a47f45f590`  
+		Last Modified: Thu, 17 Dec 2026 00:32:06 GMT  
+		Size: 344.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8de781d44e6901d30854e1f829418bc524b6cbc17a6f6f5e05f8777249bce6a9`  
-		Last Modified: Tue, 24 Nov 2026 15:31:09 GMT  
+	-	`sha256:70760ef16aab4385990dd6b169ca5fd7d4a74504fccb9c6c9703e71b1d5793fb`  
+		Last Modified: Thu, 17 Dec 2026 00:32:07 GMT  
 		Size: 823.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `matomo:apache` - unknown; unknown
 
 ```console
-$ docker pull matomo@sha256:76e56b30e8cc3168105ab276c80a4e57446df1fe777809b5ab8b7d4797b20a17
+$ docker pull matomo@sha256:8760abffefe288e155ac06a0f384dd4030aeedc3a47814fda7516e804b02fc32
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **37.5 KB (37544 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7da8e5c1118e648f54daf255f1298918db6a1f3bdcec8884ccc29fd5a21ff95e`
+-	Image ID: `sha256:c057df6dc538e0aa4b2dad01b821e210b7d5b1967e94094a1c4d0c672123988c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5fefff70fc1a67ad06d0cddad28435238c9f63cf2bcc33d4929e4e7d04988515`  
-		Last Modified: Tue, 24 Nov 2026 15:31:08 GMT  
+	-	`sha256:ef45aa7e0833e9bcbfcf60b360245520ae72c898857fe903a368b23b4fe9b741`  
+		Last Modified: Thu, 17 Dec 2026 00:32:05 GMT  
 		Size: 37.5 KB (37544 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1412,13 +1412,13 @@ $ docker pull matomo@sha256:76a47398b3c667835538fd946d95837d28612a80d8ca98f00635
 ### `matomo:apache` - linux; s390x
 
 ```console
-$ docker pull matomo@sha256:c0dd1eac8b83cf6c781648d66e6439e476a783d392f0e64e8e85c06043a7c839
+$ docker pull matomo@sha256:7041c8cc7fe942e7080302e78f069e08a53f71e07c5a277f8da314a8a9467bba
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **180.4 MB (180365020 bytes)**  
+-	Total Size: **180.4 MB (180405148 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5f371212110f5010eceb91c5dbe95f2137b8bee90fb18341dd859d12de6ceaa8`
+-	Image ID: `sha256:8d47c369c5b7380edab409f6ae4ef52be5d9e8dd13ea808c63036cf66fcfa879`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["apache2-foreground"]`
 
@@ -1483,25 +1483,25 @@ WORKDIR /var/www/html
 EXPOSE map[80/tcp:{}]
 # Tue, 24 Nov 2026 04:29:24 GMT
 CMD ["apache2-foreground"]
-# Tue, 24 Nov 2026 05:56:35 GMT
+# Thu, 17 Dec 2026 00:29:57 GMT
 ENV PHP_MEMORY_LIMIT=256M
-# Tue, 24 Nov 2026 05:56:35 GMT
+# Thu, 17 Dec 2026 00:29:57 GMT
 RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 		apt-get update; 	apt-get install -y --no-install-recommends 		libfreetype-dev 		libjpeg-dev 		libldap2-dev 		libpng-dev 		libzip-dev 		procps 	; 		debMultiarch="$(dpkg-architecture --query DEB_BUILD_MULTIARCH)"; 	docker-php-ext-configure gd --with-freetype --with-jpeg; 	docker-php-ext-configure ldap --with-libdir="lib/$debMultiarch"; 	docker-php-ext-install -j "$(nproc)" 		gd 		bcmath 		ldap 		mysqli 		pdo_mysql 		zip 	; 		pecl install APCu-5.1.28; 	pecl install redis-6.3.0; 		docker-php-ext-enable 		apcu 		redis 	; 	rm -r /tmp/pear; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	ldd "$(php -r 'echo ini_get("extension_dir");')"/*.so 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -rt apt-mark manual; 		apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:56:36 GMT
+# Thu, 17 Dec 2026 00:29:57 GMT
 RUN { 		echo 'opcache.memory_consumption=128'; 		echo 'opcache.interned_strings_buffer=8'; 		echo 'opcache.max_accelerated_files=4000'; 		echo 'opcache.revalidate_freq=2'; 		echo 'opcache.fast_shutdown=1'; 	} > /usr/local/etc/php/conf.d/opcache-recommended.ini # buildkit
-# Tue, 24 Nov 2026 05:56:36 GMT
-ENV MATOMO_VERSION=6.0.0
-# Tue, 24 Nov 2026 05:56:44 GMT
+# Thu, 17 Dec 2026 00:29:57 GMT
+ENV MATOMO_VERSION=6.0.1
+# Thu, 17 Dec 2026 00:30:08 GMT
 RUN set -ex; 	fetchDeps=" 		dirmngr 		gnupg 	"; 	apt-get update; 	apt-get install -y --no-install-recommends 		$fetchDeps 	; 		curl -fsSL -o matomo.tar.gz 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz"; 	curl -fsSL -o matomo.tar.gz.asc 		"https://builds.matomo.org/matomo-${MATOMO_VERSION}.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys F529A27008477483777FC23D63BB30D0E5D2C749; 	gpg --batch --verify matomo.tar.gz.asc matomo.tar.gz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" matomo.tar.gz.asc; 	tar -xzf matomo.tar.gz -C /usr/src/; 	rm matomo.tar.gz; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false $fetchDeps; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:56:44 GMT
+# Thu, 17 Dec 2026 00:30:08 GMT
 COPY php.ini /usr/local/etc/php/conf.d/php-matomo.ini # buildkit
-# Tue, 24 Nov 2026 05:56:44 GMT
+# Thu, 17 Dec 2026 00:30:08 GMT
 COPY docker-entrypoint.sh /entrypoint.sh # buildkit
-# Tue, 24 Nov 2026 05:56:44 GMT
+# Thu, 17 Dec 2026 00:30:08 GMT
 VOLUME [/var/www/html]
-# Tue, 24 Nov 2026 05:56:44 GMT
+# Thu, 17 Dec 2026 00:30:08 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:56:44 GMT
+# Thu, 17 Dec 2026 00:30:08 GMT
 CMD ["apache2-foreground"]
 ```
 
@@ -1566,43 +1566,43 @@ CMD ["apache2-foreground"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4936525ed8afb8ff9a0864b858fa70835b6f6234dc97d0a83da52091bd7ff4c`  
-		Last Modified: Tue, 24 Nov 2026 05:56:55 GMT  
-		Size: 2.8 MB (2753921 bytes)  
+	-	`sha256:070a137040262e5c2108a7a1b007d2b8190b80ef66d40b9bb8aae9968ff67731`  
+		Last Modified: Thu, 17 Dec 2026 00:30:18 GMT  
+		Size: 2.8 MB (2769442 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5f884243ffe261e5299997d581801b537354aa8498a5d3af3f25ba5bae8f3371`  
-		Last Modified: Tue, 24 Nov 2026 05:56:55 GMT  
+	-	`sha256:ad0863af5f9b6ecf7e036489f9b2cff2c55506ca7e3855841b57e196d0847394`  
+		Last Modified: Thu, 17 Dec 2026 00:30:18 GMT  
 		Size: 323.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b38cb2dee18c80a190ac0261d9b9f9c78259a98050ae8191cb8e55f343affb4d`  
-		Last Modified: Tue, 24 Nov 2026 05:56:55 GMT  
-		Size: 23.2 MB (23183833 bytes)  
+	-	`sha256:d30c5616186c176d37e96eeb6b6420e5bf360f1d4a0712298566edbe57dc9a8f`  
+		Last Modified: Thu, 17 Dec 2026 00:30:19 GMT  
+		Size: 23.2 MB (23208439 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:44ea469d513a2d108fcdbc897842dda6163ee698c26265734d1a7c29e6020a91`  
-		Last Modified: Tue, 24 Nov 2026 05:56:55 GMT  
-		Size: 338.0 B  
+	-	`sha256:526c042167f0fdf16b99a39e2adffe0f9b359cdede91656dc5494659aa14dbc8`  
+		Last Modified: Thu, 17 Dec 2026 00:30:18 GMT  
+		Size: 340.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:136afc0bde4b42f1f8d6171484d64c48b2fb13b42f8e6278dbd03375f8143100`  
-		Last Modified: Tue, 24 Nov 2026 05:56:56 GMT  
-		Size: 824.0 B  
+	-	`sha256:accd0e18be9718e9851fe15e98490edf0ec63dfed2314207619a224115d0da87`  
+		Last Modified: Thu, 17 Dec 2026 00:30:19 GMT  
+		Size: 823.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `matomo:apache` - unknown; unknown
 
 ```console
-$ docker pull matomo@sha256:4d855aa9753504d1f71e8ae825faa6e294c76ab4aa5ca2ffb3655246aa3a7411
+$ docker pull matomo@sha256:ab8840bd95b6a2446a1e2638f66b064dbfd2a1a83874ef4a69d51eef3e3ffede
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **37.5 KB (37466 bytes)**  
+-	Total Size: **37.5 KB (37465 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:48d0924b095a3b739e21a46ec81f82ce3615c786b9a5737c88a5a03c0f286c20`
+-	Image ID: `sha256:e2de7b3cc1ac4328fc221afe639a9678cb25466815063ff205fb6ea289137098`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fb676f74fe31e1ee7d91299bf9b6257abcc6ce1d870e73b52a04c6a399b24e54`  
-		Last Modified: Tue, 24 Nov 2026 05:56:55 GMT  
-		Size: 37.5 KB (37466 bytes)  
+	-	`sha256:8f4dddcf514c6384bbbca0103de32630a37377febbcaca544b74c4f291bb877e`  
+		Last Modified: Thu, 17 Dec 2026 00:30:18 GMT  
+		Size: 37.5 KB (37465 bytes)  
 		MIME: application/vnd.in-toto+json
