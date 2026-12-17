@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:8b45f26d754dfa89e2a9bb8bd5b80899f4dead53a7fac173ec56b2d29a950cb9`
-- Created: `2026-12-10T00:39:15.07191988Z`
-- Virtual Size: ~ 446.82 Mb  
+- Image ID: `sha256:fd7f9db44a99262e515e79b25ee1260e2d002e00ab04cd906d4fc0c5684d9db3`
+- Created: `2026-12-16T04:13:48.567338158Z`
+- Virtual Size: ~ 447.45 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
@@ -82,16 +82,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.25.0-r0 description:
+alpine-release-3.25.1-r0 description:
 Alpine release data
 
-alpine-release-3.25.0-r0 webpage:
+alpine-release-3.25.1-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.25.0-r0 installed size:
+alpine-release-3.25.1-r0 installed size:
 343 B
 
-alpine-release-3.25.0-r0 license:
+alpine-release-3.25.1-r0 license:
 MIT
 
 ```
@@ -99,16 +99,16 @@ MIT
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.11-r0 description:
+apk-tools-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.11-r0 webpage:
+apk-tools-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.11-r0 installed size:
+apk-tools-3.0.12-r0 installed size:
 112 KiB
 
-apk-tools-3.0.11-r0 license:
+apk-tools-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
@@ -320,16 +320,16 @@ MPL-2.0 AND MIT
 ### `apk` package: `cups-libs`
 
 ```console
-cups-libs-2.4.20-r1 description:
+cups-libs-2.4.21-r0 description:
 CUPS libraries
 
-cups-libs-2.4.20-r1 webpage:
+cups-libs-2.4.21-r0 webpage:
 https://github.com/OpenPrinting/cups/
 
-cups-libs-2.4.20-r1 installed size:
-563 KiB
+cups-libs-2.4.21-r0 installed size:
+567 KiB
 
-cups-libs-2.4.20-r1 license:
+cups-libs-2.4.21-r0 license:
 Apache-2.0
 
 ```
@@ -626,16 +626,16 @@ MIT
 ### `apk` package: `imagemagick`
 
 ```console
-imagemagick-7.1.2.36-r0 description:
+imagemagick-7.1.2.37-r0 description:
 Collection of tools and libraries for many image formats
 
-imagemagick-7.1.2.36-r0 webpage:
+imagemagick-7.1.2.37-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-7.1.2.36-r0 installed size:
-3777 KiB
+imagemagick-7.1.2.37-r0 installed size:
+3758 KiB
 
-imagemagick-7.1.2.36-r0 license:
+imagemagick-7.1.2.37-r0 license:
 ImageMagick
 
 ```
@@ -643,16 +643,16 @@ ImageMagick
 ### `apk` package: `imagemagick-jp2`
 
 ```console
-imagemagick-jp2-7.1.2.36-r0 description:
+imagemagick-jp2-7.1.2.37-r0 description:
 Collection of tools and libraries for many image formats (JPEG2000 support modules)
 
-imagemagick-jp2-7.1.2.36-r0 webpage:
+imagemagick-jp2-7.1.2.37-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-jp2-7.1.2.36-r0 installed size:
+imagemagick-jp2-7.1.2.37-r0 installed size:
 26 KiB
 
-imagemagick-jp2-7.1.2.36-r0 license:
+imagemagick-jp2-7.1.2.37-r0 license:
 ImageMagick
 
 ```
@@ -660,16 +660,16 @@ ImageMagick
 ### `apk` package: `imagemagick-jpeg`
 
 ```console
-imagemagick-jpeg-7.1.2.36-r0 description:
+imagemagick-jpeg-7.1.2.37-r0 description:
 Collection of tools and libraries for many image formats (JPEG support modules)
 
-imagemagick-jpeg-7.1.2.36-r0 webpage:
+imagemagick-jpeg-7.1.2.37-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-jpeg-7.1.2.36-r0 installed size:
+imagemagick-jpeg-7.1.2.37-r0 installed size:
 62 KiB
 
-imagemagick-jpeg-7.1.2.36-r0 license:
+imagemagick-jpeg-7.1.2.37-r0 license:
 ImageMagick
 
 ```
@@ -677,16 +677,16 @@ ImageMagick
 ### `apk` package: `imagemagick-libs`
 
 ```console
-imagemagick-libs-7.1.2.36-r0 description:
+imagemagick-libs-7.1.2.37-r0 description:
 Collection of tools and libraries for many image formats (libraries)
 
-imagemagick-libs-7.1.2.36-r0 webpage:
+imagemagick-libs-7.1.2.37-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-libs-7.1.2.36-r0 installed size:
-4325 KiB
+imagemagick-libs-7.1.2.37-r0 installed size:
+4445 KiB
 
-imagemagick-libs-7.1.2.36-r0 license:
+imagemagick-libs-7.1.2.37-r0 license:
 ImageMagick
 
 ```
@@ -694,16 +694,16 @@ ImageMagick
 ### `apk` package: `imagemagick-pdf`
 
 ```console
-imagemagick-pdf-7.1.2.36-r0 description:
+imagemagick-pdf-7.1.2.37-r0 description:
 Collection of tools and libraries for many image formats (PDF support modules)
 
-imagemagick-pdf-7.1.2.36-r0 webpage:
+imagemagick-pdf-7.1.2.37-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-pdf-7.1.2.36-r0 installed size:
+imagemagick-pdf-7.1.2.37-r0 installed size:
 133 KiB
 
-imagemagick-pdf-7.1.2.36-r0 license:
+imagemagick-pdf-7.1.2.37-r0 license:
 ImageMagick
 
 ```
@@ -711,16 +711,16 @@ ImageMagick
 ### `apk` package: `imagemagick-tiff`
 
 ```console
-imagemagick-tiff-7.1.2.36-r0 description:
+imagemagick-tiff-7.1.2.37-r0 description:
 Collection of tools and libraries for many image formats (TIFF support modules)
 
-imagemagick-tiff-7.1.2.36-r0 webpage:
+imagemagick-tiff-7.1.2.37-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-tiff-7.1.2.36-r0 installed size:
+imagemagick-tiff-7.1.2.37-r0 installed size:
 119 KiB
 
-imagemagick-tiff-7.1.2.36-r0 license:
+imagemagick-tiff-7.1.2.37-r0 license:
 ImageMagick
 
 ```
@@ -728,16 +728,16 @@ ImageMagick
 ### `apk` package: `imagemagick-webp`
 
 ```console
-imagemagick-webp-7.1.2.36-r0 description:
+imagemagick-webp-7.1.2.37-r0 description:
 Collection of tools and libraries for many image formats (WebP support modules)
 
-imagemagick-webp-7.1.2.36-r0 webpage:
+imagemagick-webp-7.1.2.37-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-webp-7.1.2.36-r0 installed size:
+imagemagick-webp-7.1.2.37-r0 installed size:
 30 KiB
 
-imagemagick-webp-7.1.2.36-r0 license:
+imagemagick-webp-7.1.2.37-r0 license:
 ImageMagick
 
 ```
@@ -779,16 +779,16 @@ MIT
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.11-r0 description:
+libapk-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.11-r0 webpage:
+libapk-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.11-r0 installed size:
-282 KiB
+libapk-3.0.12-r0 installed size:
+286 KiB
 
-libapk-3.0.11-r0 license:
+libapk-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
@@ -864,16 +864,16 @@ Apache-2.0
 ### `apk` package: `libcurl`
 
 ```console
-libcurl-8.23.0-r0 description:
+libcurl-8.24.0-r0 description:
 The multiprotocol file transfer library
 
-libcurl-8.23.0-r0 webpage:
+libcurl-8.24.0-r0 webpage:
 https://curl.se/
 
-libcurl-8.23.0-r0 installed size:
-733 KiB
+libcurl-8.24.0-r0 installed size:
+753 KiB
 
-libcurl-8.23.0-r0 license:
+libcurl-8.24.0-r0 license:
 curl
 
 ```
@@ -932,16 +932,16 @@ MIT
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.8.2-r1 description:
+libffi-3.8.3-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.8.2-r1 webpage:
+libffi-3.8.3-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.8.2-r1 installed size:
+libffi-3.8.3-r0 installed size:
 42 KiB
 
-libffi-3.8.2-r1 license:
+libffi-3.8.3-r0 license:
 MIT
 
 ```
