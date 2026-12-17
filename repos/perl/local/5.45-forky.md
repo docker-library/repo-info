@@ -1283,13 +1283,20 @@ Licenses: (parsed from: `/usr/share/doc/cpp-16/copyright`, `/usr/share/doc/cpp-1
 - `GPL-3`
 - `LGPL`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
-The source package *may* still be available for download from:
+```console
+$ apt-get source -qq --print-uris gcc-16=16.2.0-5
+'http://deb.debian.org/debian/pool/main/g/gcc-16/gcc-16_16.2.0-5.dsc' gcc-16_16.2.0-5.dsc 52568 SHA256:a4635721524de2de746141758503fc4478bb0f118298c9111b6041ca4c24d0f9
+'http://deb.debian.org/debian/pool/main/g/gcc-16/gcc-16_16.2.0.orig.tar.gz' gcc-16_16.2.0.orig.tar.gz 107365398 SHA256:1f12db4797c619339c7285ce109b35888cafad2487a388430e62f03b65e9ed64
+'http://deb.debian.org/debian/pool/main/g/gcc-16/gcc-16_16.2.0-5.debian.tar.xz' gcc-16_16.2.0-5.debian.tar.xz 3497532 SHA256:56f1acc636e2e0da1f3dc2b204eb78cd6f78f4be633fe193cad2d2d0c319ea5a
+```
 
-- http://snapshot.debian.org/package/gcc-16/16.2.0-5/
+Other potentially useful URLs:
 
+- https://sources.debian.net/src/gcc-16/16.2.0-5/ (for browsing the source)
+- https://sources.debian.net/src/gcc-16/16.2.0-5/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/gcc-16/16.2.0-5/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gcc-defaults=1.234`
 
@@ -3820,20 +3827,13 @@ Licenses: (parsed from: `/usr/share/doc/libmariadb-dev/copyright`, `/usr/share/d
 - `public-domain`
 - `zlib/libpng`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris mariadb=1:11.8.9+ds-4
-'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2bds-4.dsc' mariadb_11.8.9+ds-4.dsc 5410 SHA256:855dc35dfc13ed8a1014ae09c00f14f05f42d824a91dc0b8ec853b8b52a2d675
-'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2bds.orig.tar.xz' mariadb_11.8.9+ds.orig.tar.xz 42060036 SHA256:af102b8ca599d764b74788a95ce14b737b17441811fea6e49392cf2890d2dc28
-'http://deb.debian.org/debian/pool/main/m/mariadb/mariadb_11.8.9%2bds-4.debian.tar.xz' mariadb_11.8.9+ds-4.debian.tar.xz 306356 SHA256:4b873dbd2d4c6666e97ee7a97d6fe78b7cc9c547ac7ab640f4bbe884072457cd
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/mariadb/1:11.8.9+ds-4/
 
-- https://sources.debian.net/src/mariadb/1:11.8.9+ds-4/ (for browsing the source)
-- https://sources.debian.net/src/mariadb/1:11.8.9+ds-4/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/mariadb/1:11.8.9+ds-4/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `mawk=1.3.4.20260302-2`
 
@@ -4893,20 +4893,13 @@ Licenses: (parsed from: `/usr/share/doc/libpython3.14-minimal/copyright`, `/usr/
 - `use in source`
 - `without`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris python3.14=3.14.10-1
-'http://deb.debian.org/debian/pool/main/p/python3.14/python3.14_3.14.10-1.dsc' python3.14_3.14.10-1.dsc 3494 SHA256:f43aca95f4d225c20dc56fb202306bcb1774afcf62d8b4fb6d8ba33a27c4c029
-'http://deb.debian.org/debian/pool/main/p/python3.14/python3.14_3.14.10.orig.tar.xz' python3.14_3.14.10.orig.tar.xz 24240392 SHA256:de414a57119abef52784d8993e341d53aed635fc2b05c2607d9f98a2c5b72032
-'http://deb.debian.org/debian/pool/main/p/python3.14/python3.14_3.14.10-1.debian.tar.xz' python3.14_3.14.10-1.debian.tar.xz 260764 SHA256:012f240a2ce09bbb6b72b996ba9d2e35ec660877a5e5be5d672ec7641b7fd27a
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/python3.14/3.14.10-1/
 
-- https://sources.debian.net/src/python3.14/3.14.10-1/ (for browsing the source)
-- https://sources.debian.net/src/python3.14/3.14.10-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/python3.14/3.14.10-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `readline=8.3-4`
 
@@ -5426,21 +5419,13 @@ Licenses: (parsed from: `/usr/share/doc/libunbound8/copyright`)
 - `ISC`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris unbound=1.26.2-1
-'http://deb.debian.org/debian/pool/main/u/unbound/unbound_1.26.2-1.dsc' unbound_1.26.2-1.dsc 3221 SHA256:e38ffe6d162c8efff86f02ba637f3e34e95688583d8a8f91ca420783bcc193e4
-'http://deb.debian.org/debian/pool/main/u/unbound/unbound_1.26.2.orig.tar.gz' unbound_1.26.2.orig.tar.gz 6949796 SHA256:d8ee7aa6bbb3ff1be7d9e57637d0d0ec2f18273a8efff1a0afe2c665858b96f7
-'http://deb.debian.org/debian/pool/main/u/unbound/unbound_1.26.2.orig.tar.gz.asc' unbound_1.26.2.orig.tar.gz.asc 659 SHA256:0f128cf96c9bd86be12a45082e6f518c5dc09d1c3bd93dccbdc53627e6c5cdf9
-'http://deb.debian.org/debian/pool/main/u/unbound/unbound_1.26.2-1.debian.tar.xz' unbound_1.26.2-1.debian.tar.xz 31760 SHA256:2cd9607c0888920302edc7ab37ebd5f050f89eb64381cf46df1b616836185658
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/unbound/1.26.2-1/
 
-- https://sources.debian.net/src/unbound/1.26.2-1/ (for browsing the source)
-- https://sources.debian.net/src/unbound/1.26.2-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/unbound/1.26.2-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `unzip=6.0-32`
 
