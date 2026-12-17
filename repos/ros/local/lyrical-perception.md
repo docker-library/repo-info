@@ -451,14 +451,9 @@ Licenses: (parsed from: `/usr/share/doc/libavahi-client3/copyright`, `/usr/share
 - `GPL-2`
 - `LGPL-2.1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris avahi=0.8-18ubuntu1.1
-'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8.orig.tar.gz' avahi_0.8.orig.tar.gz 1591458 SHA512:c6ba76feb6e92f70289f94b3bf12e5f5c66c11628ce0aeb3cadfb72c13a5d1a9bd56d71bdf3072627a76cd103b9b056d9131aa49ffe11fa334c24ab3b596c7de
-'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-18ubuntu1.1.debian.tar.xz' avahi_0.8-18ubuntu1.1.debian.tar.xz 65132 SHA512:1418fb6a0f665a63cef26805523bfb90fbf241d3f59cf57413070e70c14fa591000d77696ab74fb94bee9fab913f87d42f5064a90540ac9766dbf5d2e8054dc7
-'http://archive.ubuntu.com/ubuntu/pool/main/a/avahi/avahi_0.8-18ubuntu1.1.dsc' avahi_0.8-18ubuntu1.1.dsc 4427 SHA512:1d080854c1d93888f0cc08ed965e2217e0641512aec8e93763506466aa89437bf1b5381643ad77db3e1d19a611c5e80b011fe37dde62f59fd0ceeeb30a5c4605
-```
 
 ### `dpkg` source package: `base-files=14ubuntu6.3`
 
@@ -547,14 +542,9 @@ Licenses: (parsed from: `/usr/share/doc/binutils/copyright`, `/usr/share/doc/bin
 - `GPL`
 - `LGPL`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris binutils=2.46-3ubuntu2.1
-'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.46.orig.tar.xz' binutils_2.46.orig.tar.xz 29830224 SHA512:20540d217cd57c53bc51151046b3e406ee75b80917c9b0b6c37aafaf61702ea4caec533b5554f4dea12e6e211452a6adbaa02004fec12c56e0ef31028acc427a
-'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.46-3ubuntu2.1.debian.tar.xz' binutils_2.46-3ubuntu2.1.debian.tar.xz 148676 SHA512:dd91e784385d2c2e8dc403c80698fce9f16485db7a239e66123c6d3da3f1c94c19b875ee33350803ee3578fad83e75def90fed537475e46b8c18566bcc8a250b
-'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.46-3ubuntu2.1.dsc' binutils_2.46-3ubuntu2.1.dsc 9151 SHA512:c00a9e761d575d182f097e99c2736534929223a0ffcb14a7a306b6f6d72031fc7da6f64a7a46283d4c8031cce92a929f9bca817a567d5b9a4424fda9f8453f69
-```
 
 ### `dpkg` source package: `boost-defaults=1.90.0.1ubuntu3`
 
@@ -1284,15 +1274,9 @@ Licenses: (parsed from: `/usr/share/doc/libcups2t64/copyright`)
 - `FSFUL`
 - `Zlib`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris cups=2.4.16-1ubuntu1.3
-'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16.orig.tar.gz' cups_2.4.16.orig.tar.gz 8159166 SHA512:ee0d2afdba7b713c8249912dd738c4fa87efb6f7cdb0a48a48be299d03ae4b1a02773418d6ffc4f7c5731bbae2c859bcc39695f9b93cc422ec6124b7ba179734
-'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16.orig.tar.gz.asc' cups_2.4.16.orig.tar.gz.asc 228 SHA512:79e6b97d30822e55d75d52fc19aa24a7a3c6f8ed3703c2ebb8447e02d1e3892aa97416687f47451d5db1c2c4a49a3b728d5173fa55ed765b91fc8a1930a83c8d
-'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.3.debian.tar.xz' cups_2.4.16-1ubuntu1.3.debian.tar.xz 415068 SHA512:8f1a5ab0115a7f9d78ad6a1046abeb86c511c147afd9849d3a029c55fee01f49bed0aed52b97a18731d074de4dde93418a776c859ce5f2a84da4409df2481378
-'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.16-1ubuntu1.3.dsc' cups_2.4.16-1ubuntu1.3.dsc 3447 SHA512:9d342c88290a9717a3c04e9e89bef066049518927a75efbadcb1e428efe690603e99b409ef004a26e5876526736590d86468ace74e7daa50b932e56b1132f784
-```
 
 ### `dpkg` source package: `curl=8.18.0-1ubuntu2.8`
 
@@ -3106,15 +3090,9 @@ Licenses: (parsed from: `/usr/share/doc/libgstreamer1.0-0/copyright`)
 - `MPL-2.0`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris gstreamer1.0=1.28.2-1ubuntu0.1
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2.orig.tar.xz' gstreamer1.0_1.28.2.orig.tar.xz 1932984 SHA512:35119aa759d2e81331f35977cbf791594c74ce19643663e093b01a65adedb9a4aadbea39f26057501647be0c00bed8bbfcae2d1fad8ba71586cc817aed70af69
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2.orig.tar.xz.asc' gstreamer1.0_1.28.2.orig.tar.xz.asc 833 SHA512:075c10ea8f427c7e6a1fbe143a2fc88dfbcf9e6a78088b597ff4f4b97ce1688e3d4a86f1ab49a9c5d5df3966ceac80f6f06b84f66e0432ce9ec0c156b341e983
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2-1ubuntu0.1.debian.tar.xz' gstreamer1.0_1.28.2-1ubuntu0.1.debian.tar.xz 59112 SHA512:5fe2103021437d595880f83528c9251a1b71be1949b9938b609355731c342a45e91ec504c8b9eba096c1cfb65e2cdbb8b7d89e274065a664905673cd5c4f2949
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.28.2-1ubuntu0.1.dsc' gstreamer1.0_1.28.2-1ubuntu0.1.dsc 3110 SHA512:b26c8294a46b23bb65cabcac44eeaaf8c41e13030e42af0bc94f867d92376a92c7253b3fccbe116b018d6a88f6f7f9b5a0685518e85c8e37b6dc25709cbee4bb
-```
 
 ### `dpkg` source package: `gtk+3.0=3.24.52-0ubuntu1`
 
@@ -3866,15 +3844,9 @@ Licenses: (parsed from: `/usr/share/doc/libarchive-dev/copyright`, `/usr/share/d
 - `OpenSSL+SSLeay`
 - `PD`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libarchive=3.8.5-1ubuntu2.3
-'http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5.orig.tar.xz' libarchive_3.8.5.orig.tar.xz 6009124 SHA512:b050ca8488143503bdec38ffcab7a5010af61f1b93c1207a3fa006d72d643b84aa8c1ab267e890eb39966ccaedd6e18db8fe5b02f2789bbd1b318a3c4cf138f3
-'http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5.orig.tar.xz.asc' libarchive_3.8.5.orig.tar.xz.asc 833 SHA512:80b155e86d9f93efd3f2e65655c1fe66fb0b9b937888fd5b24e65b26418f01ee6fbd66c649079b8591c15ae593980ece3de49778bb1215eaecd9af0f2823fb71
-'http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5-1ubuntu2.3.debian.tar.xz' libarchive_3.8.5-1ubuntu2.3.debian.tar.xz 33796 SHA512:fbf67de255f140ed1c6747c0ae81dba2407090b0fe76ec309633852b98f5c443edf3937ac02fc3c932d3a6a3d4057923301d41659b34cc20cc6e8226aa784a09
-'http://archive.ubuntu.com/ubuntu/pool/main/liba/libarchive/libarchive_3.8.5-1ubuntu2.3.dsc' libarchive_3.8.5-1ubuntu2.3.dsc 2812 SHA512:85c0487ace72e29c7cc39f179635c865394932e07391e1eedc16f8124eb556cabc0140234dff4dff6252232a2c9e9b496b6c0394e77e589da748d02328cd8215
-```
 
 ### `dpkg` source package: `libassuan=3.0.2-2build1`
 
@@ -4639,15 +4611,9 @@ Licenses: (parsed from: `/usr/share/doc/libgphoto2-6t64/copyright`, `/usr/share/
 - `public-domain`
 - `public-domain-1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libgphoto2=2.5.33-1ubuntu1.2
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33.orig.tar.xz' libgphoto2_2.5.33.orig.tar.xz 6958144 SHA512:249338968d0cbe36a3a400719794a738f5c28ea4e5d9540e0c5b1ed27592071d5fdd499845ef7ef5826a9314c95e43b3a1ee5d5c92efa320729af6ec3f5cb925
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33.orig.tar.xz.asc' libgphoto2_2.5.33.orig.tar.xz.asc 833 SHA512:3b6cb2beac8f03df47ff9f44aba6e8dfd7db2e5119b176eb84b723252fc37ff2f8482f37076be85794a9cbe00725525a727f86ca9248dda8d8ebdaa146e8a9ae
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33-1ubuntu1.2.debian.tar.xz' libgphoto2_2.5.33-1ubuntu1.2.debian.tar.xz 106388 SHA512:c50aa0ecccdda7de714a0cf6d75a1d03e9a88f6cdf9e9262c739a2eb6f420d6b59e78bc205918db9f1dcbf8cd1db76b6a5729b2667b01cd297ed00c356e9e8a0
-'http://archive.ubuntu.com/ubuntu/pool/main/libg/libgphoto2/libgphoto2_2.5.33-1ubuntu1.2.dsc' libgphoto2_2.5.33-1ubuntu1.2.dsc 3034 SHA512:088ccc414f83f3e5ed33b0f429ebe9c544b7617d154b70c472af0cd9ce876238fb871c51312e13a50e0f6e57d2e651600de7f49479521d1bce7dfd62b53223e8
-```
 
 ### `dpkg` source package: `libgsm=1.0.23-2`
 
@@ -4737,14 +4703,9 @@ Licenses: (parsed from: `/usr/share/doc/libheif-dev/copyright`, `/usr/share/doc/
 - `LGPL-3`
 - `LGPL-3+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libheif=1.21.2-3ubuntu0.7
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.21.2.orig.tar.gz' libheif_1.21.2.orig.tar.gz 1859435 SHA512:ec7cf3a1ceafc6df01fa57b488c763da8b88971f01b71385d377036e4301d1145d743af942654e5b741468fd9d0c8ab520a9bf205c5a7d3cdd60767cec4df232
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.21.2-3ubuntu0.7.debian.tar.xz' libheif_1.21.2-3ubuntu0.7.debian.tar.xz 58776 SHA512:cabaaa42547481ff1c2dd5530da1bc60ca6d8cba257d0cc0401c22f8357e4e61cd0c28418e96e74558d697a7acd4deaa80a977a0be43409bbd960638baaeff8f
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.21.2-3ubuntu0.7.dsc' libheif_1.21.2-3ubuntu0.7.dsc 3989 SHA512:9db6c368c6f4d018c70d37e39421aa135405e553bd965031bbdb1eac6098be2d9c24d381d89f029ad8be3911c0a504effbe57f409369baea6bc74e208d60edcc
-```
 
 ### `dpkg` source package: `libice=2:1.1.1-1build1`
 
@@ -6201,15 +6162,9 @@ Binary Packages:
 If source is available (seen below), check the contents of `debian/copyright` within it.
 
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libxi=2:1.8.2-2ubuntu0.26.04.1
-'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.2.orig.tar.gz' libxi_1.8.2.orig.tar.gz 611246 SHA512:bbfdcd17338afce956cd50768a4b81e7aa102209d64d14f44c2d8c81f79fa770c14b8d5a31d75c4992a448fcc3c46c2533cc8afcd893ae654600fdf4a6ea81a2
-'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.2.orig.tar.gz.asc' libxi_1.8.2.orig.tar.gz.asc 195 SHA512:6afdb89e370eda646c21829a9870feabd2338e38291b2280f6fe24794016738734f552c085283f3074607139adf7423a2cf739c411320b1930f3603acda969e9
-'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.2-2ubuntu0.26.04.1.diff.gz' libxi_1.8.2-2ubuntu0.26.04.1.diff.gz 31677 SHA512:1625f1a3b9403548203b18471587f22d5b7676a3ee50d2724526fbb97792cf592e4e11173b7c7c0235d9adb885a83abbcd46078e09dff719c850c132de3a253a
-'http://archive.ubuntu.com/ubuntu/pool/main/libx/libxi/libxi_1.8.2-2ubuntu0.26.04.1.dsc' libxi_1.8.2-2ubuntu0.26.04.1.dsc 2456 SHA512:242b974a716a34c9f67890914b061c63da11f90aebfdcff36d0c2c7614f8963123e0217f826de62a1959d5e53cf31d24535c7e340be1bddd65a35d13db3260a3
-```
 
 ### `dpkg` source package: `libxinerama=2:1.1.4-3build2`
 
@@ -13246,15 +13201,9 @@ Licenses: (parsed from: `/usr/share/doc/rust-coreutils/copyright`)
 - `MIT`
 - `permissive`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris rust-coreutils=0.10.0-1ubuntu2~26.04.1
-'http://archive.ubuntu.com/ubuntu/pool/main/r/rust-coreutils/rust-coreutils_0.10.0.orig-l10n.tar.gz' rust-coreutils_0.10.0.orig-l10n.tar.gz 780526 SHA512:8d0b8c9053cc80033324d71ec57b7c3f5249eeff69978a759e81c7774e62ca74893708d583918a62dc448f4889d91d71aed37be2fd57ec683c717c78eecdbaa9
-'http://archive.ubuntu.com/ubuntu/pool/main/r/rust-coreutils/rust-coreutils_0.10.0.orig.tar.gz' rust-coreutils_0.10.0.orig.tar.gz 2671039 SHA512:cd5bc2b491ad36e559678aa45578c1646d48f4421abb1944195282acea4e5c6c1f9556c3fd2758cc7e37a1995fd5e2e1b94dfb91b6826f4e4c9bf8ddb7e50fd8
-'http://archive.ubuntu.com/ubuntu/pool/main/r/rust-coreutils/rust-coreutils_0.10.0-1ubuntu2%7e26.04.1.debian.tar.xz' rust-coreutils_0.10.0-1ubuntu2~26.04.1.debian.tar.xz 22541108 SHA512:b93fad2afd099bc04c9b78182d67e1e6f32e9c36833a3f74bb8d826e2a9e1393e37d05403974178ccda684246d665b21608fbfcd44178a050415368e18e44c41
-'http://archive.ubuntu.com/ubuntu/pool/main/r/rust-coreutils/rust-coreutils_0.10.0-1ubuntu2%7e26.04.1.dsc' rust-coreutils_0.10.0-1ubuntu2~26.04.1.dsc 8746 SHA512:16fe14c002607a30152a41bb6cd658ad7c2c341fe5178aa82b07cb1fabbf3cb042dec817c8fc195790b87ac7c035694b57cb3dffe86b4f498e7637c69591f8f0
-```
 
 ### `dpkg` source package: `rust-rav1e=0.8.1-7`
 
@@ -13672,15 +13621,9 @@ Licenses: (parsed from: `/usr/share/doc/sudo/copyright`)
 - `other`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sudo=1.9.17p2-1ubuntu3.2
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.17p2.orig.tar.gz' sudo_1.9.17p2.orig.tar.gz 5451682 SHA512:c8abd6ca56e54a081c9ef1e9f6579d1db5b93ff857e60d1f58d1f425d7dc23c31c58d40b7819780688f66dfdf87a1f3bbe0a78387b007e2beb1b0e546203ea93
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.17p2.orig.tar.gz.asc' sudo_1.9.17p2.orig.tar.gz.asc 566 SHA512:7ca1949a7ffe0481d7c0f9215fdeae54fff34f0156f06c72a090515b1a97d052e63ce94cffe5a92ca23a723ddd0b0186fabc957cdc22120482c6f9f87d65a5f6
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.17p2-1ubuntu3.2.debian.tar.xz' sudo_1.9.17p2-1ubuntu3.2.debian.tar.xz 65720 SHA512:7748b07992abae2888d048a17f0ee92871a3693228a48d0590b9a18a312ea7d209e78cf9b463e3b9fc7f87173446fa02a3e5ccf27ecd7432171ea104f0b3ba9f
-'http://archive.ubuntu.com/ubuntu/pool/main/s/sudo/sudo_1.9.17p2-1ubuntu3.2.dsc' sudo_1.9.17p2-1ubuntu3.2.dsc 2735 SHA512:abe5c96b53477b7765061ae27072b7719215a5bfcd527158490e9208f86c4638bf17b560c0c6881f4d637d6ac4c5b6de8fb6ebe70f0106aac7d39a081b59f9ce
-```
 
 ### `dpkg` source package: `superlu=7.0.1+dfsg1-2build1`
 
@@ -13805,14 +13748,9 @@ Licenses: (parsed from: `/usr/share/doc/tar/copyright`)
 - `LGPL-3`
 - `LGPL-3+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris tar=1.35+dfsg-4ubuntu0.4
-'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg.orig.tar.xz' tar_1.35+dfsg.orig.tar.xz 2111608 SHA512:3aea32b5c8de229131308420d8a7aa57f7fd1b376980456dd1aa66f97509572750c3833ab9cc2edc6fdea51f802033598c83a0d6e7f18680b1638996f0acaae7
-'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg-4ubuntu0.4.debian.tar.xz' tar_1.35+dfsg-4ubuntu0.4.debian.tar.xz 52824 SHA512:44493db9d25f2bebf7c65c7e44eedec35efcc7e07c41f0c45833b4f11d9712b64002f8d611fe5390d03f4a436142b18fe769d6f8d8da7c289e0cd5724fbdb280
-'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg-4ubuntu0.4.dsc' tar_1.35+dfsg-4ubuntu0.4.dsc 2124 SHA512:e07a3f1d08e737f295ab61ae81e3e80fd26b14ca7e809d321a2df037a8498f36fa230017f3db395cbeeac112a482550242310f69c9b40695c8bd467584e57d60
-```
 
 ### `dpkg` source package: `tesseract=5.5.0-1build1`
 
