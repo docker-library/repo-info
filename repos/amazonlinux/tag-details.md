@@ -3,17 +3,17 @@
 # Tags of `amazonlinux`
 
 -	[`amazonlinux:2`](#amazonlinux2)
--	[`amazonlinux:2.0.20261209.0`](#amazonlinux20202612090)
+-	[`amazonlinux:2.0.20261217.0`](#amazonlinux20202612170)
 -	[`amazonlinux:2023`](#amazonlinux2023)
--	[`amazonlinux:2023.12.20261209.0`](#amazonlinux202312202612090)
+-	[`amazonlinux:2023.12.20261217.0`](#amazonlinux202312202612170)
 -	[`amazonlinux:2027`](#amazonlinux2027)
--	[`amazonlinux:2027.0.20261209.0`](#amazonlinux20270202612090)
+-	[`amazonlinux:2027.0.20261217.0`](#amazonlinux20270202612170)
 -	[`amazonlinux:latest`](#amazonlinuxlatest)
 
 ## `amazonlinux:2`
 
 ```console
-$ docker pull amazonlinux@sha256:4f04955a61a5cefbb9532a04c8e3e1a28d74e031a4098900904771e4d23c5c68
+$ docker pull amazonlinux@sha256:a75c060456a6a3094f8fe957328953abf10840a9342f1e3054ef0527c3c5aabb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26,105 +26,105 @@ $ docker pull amazonlinux@sha256:4f04955a61a5cefbb9532a04c8e3e1a28d74e031a409890
 ### `amazonlinux:2` - linux; amd64
 
 ```console
-$ docker pull amazonlinux@sha256:913b8df928597a7dd5ce1d11130cc23a5aa0c9da15007c5a96d0452b372b869b
+$ docker pull amazonlinux@sha256:5a27c010e2e6332b959171456e180fd537018191fcbfca5d3c91ecdee3e066f3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.9 MB (62939669 bytes)**  
+-	Total Size: **62.9 MB (62935114 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70456a49c33cf273920f92b9697eb5fe7a51c4b9632f460ac5c52ff8a833f6b5`
+-	Image ID: `sha256:3b9348646dd05a9afc60511afa6fa38ebad84431384f9a153bfb1741d7074b67`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:55 GMT
+# Thu, 17 Dec 2026 21:28:05 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:55 GMT
+# Thu, 17 Dec 2026 21:28:05 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:4db862cedc11d7c3d5142dd16b518bfc644c518d20526846b48b2d8fa0548285`  
-		Last Modified: Fri, 11 Dec 2026 23:59:19 GMT  
-		Size: 62.9 MB (62939669 bytes)  
+	-	`sha256:7cd24d2c62dd0359663b300a6b4afbfcdcd6d077bb9cc1b4c3641c305dd806e1`  
+		Last Modified: Thu, 17 Dec 2026 21:28:19 GMT  
+		Size: 62.9 MB (62935114 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazonlinux:2` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:78a1c9aaf5fdbdd5a8199fadc4bb8b1006ee8c1a7f4408dd05a8cd04a339e929
+$ docker pull amazonlinux@sha256:ccecd8c7db246d12f1f3d6f912118e296a2f490cc4c10164d9c4f7aca7791e01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5124078 bytes)**  
+-	Total Size: **5.1 MB (5124081 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:97872496a2ff5ab0c2cbae8ccedf0b07144bc7d47f24561ba370b9b7506ae43a`
+-	Image ID: `sha256:c9305a257d0b0eda4341dafbbee44e0c6a9acce38300a716ea68025dd1cee361`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7da605d4199faae85d7c8d1fb4da1a35f0f4a9f878b06799c28d269b7d309cb6`  
-		Last Modified: Wed, 16 Dec 2026 02:12:09 GMT  
-		Size: 5.1 MB (5115631 bytes)  
+	-	`sha256:7e94a3cb9dcd61ae356dce0441f35ce923427e4ef058ffb5d2421ca84750be6d`  
+		Last Modified: Thu, 17 Dec 2026 21:28:17 GMT  
+		Size: 5.1 MB (5115633 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d01372f527d6b726c127a49484d1aa85e34727a6385f676c553ca40bbd319d1b`  
-		Last Modified: Wed, 16 Dec 2026 02:12:08 GMT  
-		Size: 8.4 KB (8447 bytes)  
+	-	`sha256:68bf6f6e1c68f79de2b019c7d996cf70cebaece7b42325a412f76d1e5e0faaab`  
+		Last Modified: Thu, 17 Dec 2026 21:28:17 GMT  
+		Size: 8.4 KB (8448 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `amazonlinux:2` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazonlinux@sha256:7a8c39544ba7d18fa5a9e62bdcc8af40b76574326c5769ee66e0b91bc49e8703
+$ docker pull amazonlinux@sha256:2f9df303f363f3235c161a0695c4a3f447dca176152e43a55f023088d14c8517
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.8 MB (64799461 bytes)**  
+-	Total Size: **64.8 MB (64794584 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:25d134cec322e4974274482010dd18ff8d0f4caeb739728adee84a9b0b67349f`
+-	Image ID: `sha256:28ca59b153e38f9b01fe81b29e9bb306ae1366c1aed9b580d447ec9b9beceffb`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:40 GMT
+# Thu, 17 Dec 2026 21:28:16 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:40 GMT
+# Thu, 17 Dec 2026 21:28:16 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:aecbe54e7ab85323d86c9decf7f9f97cf449c12d32c8302ab027ff104173930e`  
-		Last Modified: Sat, 12 Dec 2026 00:00:18 GMT  
-		Size: 64.8 MB (64799461 bytes)  
+	-	`sha256:27ebd922e123dc79effe978003dca9348faf4fea95b78af8c98cd791c25cb894`  
+		Last Modified: Thu, 17 Dec 2026 21:28:31 GMT  
+		Size: 64.8 MB (64794584 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazonlinux:2` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:4f64afe4dca1bbdfa9bfcac7df7b3b0205c16b668a4458ab4ae37befc42fcbe7
+$ docker pull amazonlinux@sha256:b579f819a8a8e1ee5233fb7a501387dc4b4f80605b9f6b1f1d5cde954c29d890
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5123582 bytes)**  
+-	Total Size: **5.1 MB (5123584 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:948f02921402202f0bd958a15a416e1fc7100301a92f56f821b10b825a807ce2`
+-	Image ID: `sha256:2da3db2332159bec291ea0db7c8729e7c3007b5bc7eacc370ac3865da8a092e2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b9d2ff29ae81888ed23163de90b145a97d640af3afaf3fbf1646fe1d1e679444`  
-		Last Modified: Wed, 16 Dec 2026 02:11:54 GMT  
-		Size: 5.1 MB (5115053 bytes)  
+	-	`sha256:f8abfa545bb33d0b01436d68079e62d85e56d5a58d6daf74a38182ec66bb8296`  
+		Last Modified: Thu, 17 Dec 2026 21:28:30 GMT  
+		Size: 5.1 MB (5115055 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4943a52021fc1b502c2fd02478563c7633da92bdbe6869c0594721480482ee44`  
-		Last Modified: Wed, 16 Dec 2026 02:11:54 GMT  
+	-	`sha256:8d333621f181d23cac0808e8d4f5b993fcc21e31f35b2b5a2e12001f5439feb1`  
+		Last Modified: Thu, 17 Dec 2026 21:28:29 GMT  
 		Size: 8.5 KB (8529 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `amazonlinux:2.0.20261209.0`
+## `amazonlinux:2.0.20261217.0`
 
 ```console
-$ docker pull amazonlinux@sha256:4f04955a61a5cefbb9532a04c8e3e1a28d74e031a4098900904771e4d23c5c68
+$ docker pull amazonlinux@sha256:a75c060456a6a3094f8fe957328953abf10840a9342f1e3054ef0527c3c5aabb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -134,108 +134,108 @@ $ docker pull amazonlinux@sha256:4f04955a61a5cefbb9532a04c8e3e1a28d74e031a409890
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `amazonlinux:2.0.20261209.0` - linux; amd64
+### `amazonlinux:2.0.20261217.0` - linux; amd64
 
 ```console
-$ docker pull amazonlinux@sha256:913b8df928597a7dd5ce1d11130cc23a5aa0c9da15007c5a96d0452b372b869b
+$ docker pull amazonlinux@sha256:5a27c010e2e6332b959171456e180fd537018191fcbfca5d3c91ecdee3e066f3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.9 MB (62939669 bytes)**  
+-	Total Size: **62.9 MB (62935114 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70456a49c33cf273920f92b9697eb5fe7a51c4b9632f460ac5c52ff8a833f6b5`
+-	Image ID: `sha256:3b9348646dd05a9afc60511afa6fa38ebad84431384f9a153bfb1741d7074b67`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:55 GMT
+# Thu, 17 Dec 2026 21:28:05 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:55 GMT
+# Thu, 17 Dec 2026 21:28:05 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:4db862cedc11d7c3d5142dd16b518bfc644c518d20526846b48b2d8fa0548285`  
-		Last Modified: Fri, 11 Dec 2026 23:59:19 GMT  
-		Size: 62.9 MB (62939669 bytes)  
+	-	`sha256:7cd24d2c62dd0359663b300a6b4afbfcdcd6d077bb9cc1b4c3641c305dd806e1`  
+		Last Modified: Thu, 17 Dec 2026 21:28:19 GMT  
+		Size: 62.9 MB (62935114 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `amazonlinux:2.0.20261209.0` - unknown; unknown
+### `amazonlinux:2.0.20261217.0` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:78a1c9aaf5fdbdd5a8199fadc4bb8b1006ee8c1a7f4408dd05a8cd04a339e929
+$ docker pull amazonlinux@sha256:ccecd8c7db246d12f1f3d6f912118e296a2f490cc4c10164d9c4f7aca7791e01
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5124078 bytes)**  
+-	Total Size: **5.1 MB (5124081 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:97872496a2ff5ab0c2cbae8ccedf0b07144bc7d47f24561ba370b9b7506ae43a`
+-	Image ID: `sha256:c9305a257d0b0eda4341dafbbee44e0c6a9acce38300a716ea68025dd1cee361`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7da605d4199faae85d7c8d1fb4da1a35f0f4a9f878b06799c28d269b7d309cb6`  
-		Last Modified: Wed, 16 Dec 2026 02:12:09 GMT  
-		Size: 5.1 MB (5115631 bytes)  
+	-	`sha256:7e94a3cb9dcd61ae356dce0441f35ce923427e4ef058ffb5d2421ca84750be6d`  
+		Last Modified: Thu, 17 Dec 2026 21:28:17 GMT  
+		Size: 5.1 MB (5115633 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d01372f527d6b726c127a49484d1aa85e34727a6385f676c553ca40bbd319d1b`  
-		Last Modified: Wed, 16 Dec 2026 02:12:08 GMT  
-		Size: 8.4 KB (8447 bytes)  
+	-	`sha256:68bf6f6e1c68f79de2b019c7d996cf70cebaece7b42325a412f76d1e5e0faaab`  
+		Last Modified: Thu, 17 Dec 2026 21:28:17 GMT  
+		Size: 8.4 KB (8448 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `amazonlinux:2.0.20261209.0` - linux; arm64 variant v8
+### `amazonlinux:2.0.20261217.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazonlinux@sha256:7a8c39544ba7d18fa5a9e62bdcc8af40b76574326c5769ee66e0b91bc49e8703
+$ docker pull amazonlinux@sha256:2f9df303f363f3235c161a0695c4a3f447dca176152e43a55f023088d14c8517
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.8 MB (64799461 bytes)**  
+-	Total Size: **64.8 MB (64794584 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:25d134cec322e4974274482010dd18ff8d0f4caeb739728adee84a9b0b67349f`
+-	Image ID: `sha256:28ca59b153e38f9b01fe81b29e9bb306ae1366c1aed9b580d447ec9b9beceffb`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:40 GMT
+# Thu, 17 Dec 2026 21:28:16 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:40 GMT
+# Thu, 17 Dec 2026 21:28:16 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:aecbe54e7ab85323d86c9decf7f9f97cf449c12d32c8302ab027ff104173930e`  
-		Last Modified: Sat, 12 Dec 2026 00:00:18 GMT  
-		Size: 64.8 MB (64799461 bytes)  
+	-	`sha256:27ebd922e123dc79effe978003dca9348faf4fea95b78af8c98cd791c25cb894`  
+		Last Modified: Thu, 17 Dec 2026 21:28:31 GMT  
+		Size: 64.8 MB (64794584 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `amazonlinux:2.0.20261209.0` - unknown; unknown
+### `amazonlinux:2.0.20261217.0` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:4f64afe4dca1bbdfa9bfcac7df7b3b0205c16b668a4458ab4ae37befc42fcbe7
+$ docker pull amazonlinux@sha256:b579f819a8a8e1ee5233fb7a501387dc4b4f80605b9f6b1f1d5cde954c29d890
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5123582 bytes)**  
+-	Total Size: **5.1 MB (5123584 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:948f02921402202f0bd958a15a416e1fc7100301a92f56f821b10b825a807ce2`
+-	Image ID: `sha256:2da3db2332159bec291ea0db7c8729e7c3007b5bc7eacc370ac3865da8a092e2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b9d2ff29ae81888ed23163de90b145a97d640af3afaf3fbf1646fe1d1e679444`  
-		Last Modified: Wed, 16 Dec 2026 02:11:54 GMT  
-		Size: 5.1 MB (5115053 bytes)  
+	-	`sha256:f8abfa545bb33d0b01436d68079e62d85e56d5a58d6daf74a38182ec66bb8296`  
+		Last Modified: Thu, 17 Dec 2026 21:28:30 GMT  
+		Size: 5.1 MB (5115055 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4943a52021fc1b502c2fd02478563c7633da92bdbe6869c0594721480482ee44`  
-		Last Modified: Wed, 16 Dec 2026 02:11:54 GMT  
+	-	`sha256:8d333621f181d23cac0808e8d4f5b993fcc21e31f35b2b5a2e12001f5439feb1`  
+		Last Modified: Thu, 17 Dec 2026 21:28:29 GMT  
 		Size: 8.5 KB (8529 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `amazonlinux:2023`
 
 ```console
-$ docker pull amazonlinux@sha256:12e746b09180b77a55e59eff415133b76363a3353088c934bba86094cf96d8fb
+$ docker pull amazonlinux@sha256:420626b3a88df1e5f87b9edb925aabe5ba35d1637b7ada340221f84895b61586
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -248,105 +248,105 @@ $ docker pull amazonlinux@sha256:12e746b09180b77a55e59eff415133b76363a3353088c93
 ### `amazonlinux:2023` - linux; amd64
 
 ```console
-$ docker pull amazonlinux@sha256:9c9a76af4f4c96ccfa85f5a0ac89d1d3bcb433d12146b301419165992f1a686a
+$ docker pull amazonlinux@sha256:2c31e8c003651b82e6aefae0b7cc4cd745d4bf63f6ee4dda5e5e6c083294fb6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **54.6 MB (54623891 bytes)**  
+-	Total Size: **54.6 MB (54648184 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4abfd5dae54cb9b22e02af4f4ec42f171c0bfef0184c23d1a92fc53bc774d188`
+-	Image ID: `sha256:c35737a199e4985a39ca81c2c3dae65aeb388a005c5b873ac6d8bac0844c2888`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:31 GMT
+# Thu, 17 Dec 2026 21:27:21 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:31 GMT
+# Thu, 17 Dec 2026 21:27:21 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:a7caf38424348cf245e3eb239b4cd9aa80cb046ecc56de494cc9790864795cfe`  
-		Last Modified: Thu, 10 Dec 2026 00:07:06 GMT  
-		Size: 54.6 MB (54623891 bytes)  
+	-	`sha256:b52244fcf21e830b83a8fd2e45af35f3382a49fc941249c6cabcc915a75e7951`  
+		Last Modified: Thu, 17 Dec 2026 17:05:01 GMT  
+		Size: 54.6 MB (54648184 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazonlinux:2023` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:43534d2e98c0bc63b0dfe51c568d91e7f0a48feea48bf5df1a871fe5ce866a0e
+$ docker pull amazonlinux@sha256:e85b5ee98acd966c6f0d13ed7ba0b207d3f43b5829841b6a0d48a25823a47bce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4720343 bytes)**  
+-	Total Size: **4.7 MB (4720345 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0313ed447f238595fdeafe255848f8663a0d188c913b87c1fd855bb62dbab6c6`
+-	Image ID: `sha256:7b195ce3cde6811d970db738eb9c2c34c41701102258b743f5582744295bdb37`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6a8ed3327ec61d67c08de575c2789652f3c78032a3b63ac7ed1c5e1cf95298bd`  
-		Last Modified: Wed, 16 Dec 2026 02:11:44 GMT  
-		Size: 4.7 MB (4711546 bytes)  
+	-	`sha256:3bd965387c6346d3c5b096e6f56905f26be18ae9de4fe8554125aa66ee7c454d`  
+		Last Modified: Thu, 17 Dec 2026 21:27:33 GMT  
+		Size: 4.7 MB (4711548 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ad2f36cee265648454480f0c5c3cdeb93c5d44e65941bacc2770a9a74aabbb3e`  
-		Last Modified: Wed, 16 Dec 2026 02:11:44 GMT  
+	-	`sha256:2ae975e5dec3f605f1b242da882a5e9cce2592f0b4851884008e784a7c4006e5`  
+		Last Modified: Thu, 17 Dec 2026 21:27:33 GMT  
 		Size: 8.8 KB (8797 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `amazonlinux:2023` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazonlinux@sha256:f80b1019054b951067ad468a974e94a333eccbe5ce0266db4810a25e7ae9955e
+$ docker pull amazonlinux@sha256:d9aefa29165fbbceb2a7a92c4f9ea8e097e8921ba3eb26cced13b55219b7075d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.5 MB (53487794 bytes)**  
+-	Total Size: **53.5 MB (53511173 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a984f214cd47a6b83517e74a1e11471e18eb9329c77c8c5f4ee183b4edee6e7`
+-	Image ID: `sha256:3b3d2735d14418c535fbd03f5cc5937e01754583fa35e2ccf4bfaabe9c26438b`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:27 GMT
+# Thu, 17 Dec 2026 21:27:19 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:27 GMT
+# Thu, 17 Dec 2026 21:27:19 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:00016ca5cecd76d13bbe45e08bca94fa0a7be70b29a34441c17287d12f60e84a`  
-		Last Modified: Thu, 10 Dec 2026 01:06:54 GMT  
-		Size: 53.5 MB (53487794 bytes)  
+	-	`sha256:e69191c878a3526d09d284c14afa5fff86a67186733d5cb9ce253c6b6dd4c6f9`  
+		Last Modified: Thu, 17 Dec 2026 17:04:52 GMT  
+		Size: 53.5 MB (53511173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazonlinux:2023` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:30b28a5cc49d7fdef4149b5165f1c6d7aecc676808e10fa3594ad24730f222b6
+$ docker pull amazonlinux@sha256:95941ec78176501a50dfc782d9acf3d1acef3a77a97c2cb62e908170b73355cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4719943 bytes)**  
+-	Total Size: **4.7 MB (4719944 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8925963193b885c13d1fa2bc0d3a1902b46f00e530b1a809cefa69bfd0b91e85`
+-	Image ID: `sha256:86c3b5e59397263ec10560e2e744b6af76c50efad3924753e2e1ccef4f5785f6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0278c00adb115477790d29175b6174fd158a7f3bfb4b9bb226824d2e6f0fb8de`  
-		Last Modified: Wed, 16 Dec 2026 02:11:42 GMT  
-		Size: 4.7 MB (4711053 bytes)  
+	-	`sha256:64e3b5b2f7ea62faadd421906b8767234a5909c0f6884c8025838df045016d18`  
+		Last Modified: Thu, 17 Dec 2026 21:27:32 GMT  
+		Size: 4.7 MB (4711055 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:07c6665e120fa9483ddac55716d35c88b1ba34157c3e1fc728e77e9dea889cc9`  
-		Last Modified: Wed, 16 Dec 2026 02:11:42 GMT  
-		Size: 8.9 KB (8890 bytes)  
+	-	`sha256:372b03a1d29d7b949ccb6c20dd33ab25c5a7d3d9728d873db204666a6de7a924`  
+		Last Modified: Thu, 17 Dec 2026 21:27:31 GMT  
+		Size: 8.9 KB (8889 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `amazonlinux:2023.12.20261209.0`
+## `amazonlinux:2023.12.20261217.0`
 
 ```console
-$ docker pull amazonlinux@sha256:12e746b09180b77a55e59eff415133b76363a3353088c934bba86094cf96d8fb
+$ docker pull amazonlinux@sha256:420626b3a88df1e5f87b9edb925aabe5ba35d1637b7ada340221f84895b61586
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -356,108 +356,108 @@ $ docker pull amazonlinux@sha256:12e746b09180b77a55e59eff415133b76363a3353088c93
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `amazonlinux:2023.12.20261209.0` - linux; amd64
+### `amazonlinux:2023.12.20261217.0` - linux; amd64
 
 ```console
-$ docker pull amazonlinux@sha256:9c9a76af4f4c96ccfa85f5a0ac89d1d3bcb433d12146b301419165992f1a686a
+$ docker pull amazonlinux@sha256:2c31e8c003651b82e6aefae0b7cc4cd745d4bf63f6ee4dda5e5e6c083294fb6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **54.6 MB (54623891 bytes)**  
+-	Total Size: **54.6 MB (54648184 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4abfd5dae54cb9b22e02af4f4ec42f171c0bfef0184c23d1a92fc53bc774d188`
+-	Image ID: `sha256:c35737a199e4985a39ca81c2c3dae65aeb388a005c5b873ac6d8bac0844c2888`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:31 GMT
+# Thu, 17 Dec 2026 21:27:21 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:31 GMT
+# Thu, 17 Dec 2026 21:27:21 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:a7caf38424348cf245e3eb239b4cd9aa80cb046ecc56de494cc9790864795cfe`  
-		Last Modified: Thu, 10 Dec 2026 00:07:06 GMT  
-		Size: 54.6 MB (54623891 bytes)  
+	-	`sha256:b52244fcf21e830b83a8fd2e45af35f3382a49fc941249c6cabcc915a75e7951`  
+		Last Modified: Thu, 17 Dec 2026 17:05:01 GMT  
+		Size: 54.6 MB (54648184 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `amazonlinux:2023.12.20261209.0` - unknown; unknown
+### `amazonlinux:2023.12.20261217.0` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:43534d2e98c0bc63b0dfe51c568d91e7f0a48feea48bf5df1a871fe5ce866a0e
+$ docker pull amazonlinux@sha256:e85b5ee98acd966c6f0d13ed7ba0b207d3f43b5829841b6a0d48a25823a47bce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4720343 bytes)**  
+-	Total Size: **4.7 MB (4720345 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0313ed447f238595fdeafe255848f8663a0d188c913b87c1fd855bb62dbab6c6`
+-	Image ID: `sha256:7b195ce3cde6811d970db738eb9c2c34c41701102258b743f5582744295bdb37`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6a8ed3327ec61d67c08de575c2789652f3c78032a3b63ac7ed1c5e1cf95298bd`  
-		Last Modified: Wed, 16 Dec 2026 02:11:44 GMT  
-		Size: 4.7 MB (4711546 bytes)  
+	-	`sha256:3bd965387c6346d3c5b096e6f56905f26be18ae9de4fe8554125aa66ee7c454d`  
+		Last Modified: Thu, 17 Dec 2026 21:27:33 GMT  
+		Size: 4.7 MB (4711548 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ad2f36cee265648454480f0c5c3cdeb93c5d44e65941bacc2770a9a74aabbb3e`  
-		Last Modified: Wed, 16 Dec 2026 02:11:44 GMT  
+	-	`sha256:2ae975e5dec3f605f1b242da882a5e9cce2592f0b4851884008e784a7c4006e5`  
+		Last Modified: Thu, 17 Dec 2026 21:27:33 GMT  
 		Size: 8.8 KB (8797 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `amazonlinux:2023.12.20261209.0` - linux; arm64 variant v8
+### `amazonlinux:2023.12.20261217.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazonlinux@sha256:f80b1019054b951067ad468a974e94a333eccbe5ce0266db4810a25e7ae9955e
+$ docker pull amazonlinux@sha256:d9aefa29165fbbceb2a7a92c4f9ea8e097e8921ba3eb26cced13b55219b7075d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.5 MB (53487794 bytes)**  
+-	Total Size: **53.5 MB (53511173 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a984f214cd47a6b83517e74a1e11471e18eb9329c77c8c5f4ee183b4edee6e7`
+-	Image ID: `sha256:3b3d2735d14418c535fbd03f5cc5937e01754583fa35e2ccf4bfaabe9c26438b`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:27 GMT
+# Thu, 17 Dec 2026 21:27:19 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:27 GMT
+# Thu, 17 Dec 2026 21:27:19 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:00016ca5cecd76d13bbe45e08bca94fa0a7be70b29a34441c17287d12f60e84a`  
-		Last Modified: Thu, 10 Dec 2026 01:06:54 GMT  
-		Size: 53.5 MB (53487794 bytes)  
+	-	`sha256:e69191c878a3526d09d284c14afa5fff86a67186733d5cb9ce253c6b6dd4c6f9`  
+		Last Modified: Thu, 17 Dec 2026 17:04:52 GMT  
+		Size: 53.5 MB (53511173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `amazonlinux:2023.12.20261209.0` - unknown; unknown
+### `amazonlinux:2023.12.20261217.0` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:30b28a5cc49d7fdef4149b5165f1c6d7aecc676808e10fa3594ad24730f222b6
+$ docker pull amazonlinux@sha256:95941ec78176501a50dfc782d9acf3d1acef3a77a97c2cb62e908170b73355cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4719943 bytes)**  
+-	Total Size: **4.7 MB (4719944 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8925963193b885c13d1fa2bc0d3a1902b46f00e530b1a809cefa69bfd0b91e85`
+-	Image ID: `sha256:86c3b5e59397263ec10560e2e744b6af76c50efad3924753e2e1ccef4f5785f6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0278c00adb115477790d29175b6174fd158a7f3bfb4b9bb226824d2e6f0fb8de`  
-		Last Modified: Wed, 16 Dec 2026 02:11:42 GMT  
-		Size: 4.7 MB (4711053 bytes)  
+	-	`sha256:64e3b5b2f7ea62faadd421906b8767234a5909c0f6884c8025838df045016d18`  
+		Last Modified: Thu, 17 Dec 2026 21:27:32 GMT  
+		Size: 4.7 MB (4711055 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:07c6665e120fa9483ddac55716d35c88b1ba34157c3e1fc728e77e9dea889cc9`  
-		Last Modified: Wed, 16 Dec 2026 02:11:42 GMT  
-		Size: 8.9 KB (8890 bytes)  
+	-	`sha256:372b03a1d29d7b949ccb6c20dd33ab25c5a7d3d9728d873db204666a6de7a924`  
+		Last Modified: Thu, 17 Dec 2026 21:27:31 GMT  
+		Size: 8.9 KB (8889 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `amazonlinux:2027`
 
 ```console
-$ docker pull amazonlinux@sha256:49ec1c0d3db70af1d0fa79343852e9cc458805f3cb3c589a51d5b29765ad2eb3
+$ docker pull amazonlinux@sha256:8befd268d88e5ee7d32a4284bd38cf024ebdfdb89d709b53e961b0a5b89591d5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -470,105 +470,105 @@ $ docker pull amazonlinux@sha256:49ec1c0d3db70af1d0fa79343852e9cc458805f3cb3c589
 ### `amazonlinux:2027` - linux; amd64
 
 ```console
-$ docker pull amazonlinux@sha256:33041dbfcf1ef715144c725b7cde608493ad853612172d9680c7ab2560ceb5b6
+$ docker pull amazonlinux@sha256:da7b7e324aa8cb4e7c8d415231c38a56dd222175452ed35fa7a4c0072bb06771
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **45.8 MB (45764865 bytes)**  
+-	Total Size: **45.8 MB (45760057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:10ccf07a7ef63f006932719c40b4c89be6c1a7d661479dd322f6c280f3894320`
+-	Image ID: `sha256:adf921c1cfaa29fd55472fe4d3f7f0713101c916a381b8f8143df4bef550fd7d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:56 GMT
+# Thu, 17 Dec 2026 21:27:43 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:56 GMT
+# Thu, 17 Dec 2026 21:27:43 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:41147aa73d2ec65b5ac6804dd8ae13a67e5061d169ce9c9a81e9ab0571232597`  
-		Last Modified: Fri, 11 Dec 2026 23:59:15 GMT  
-		Size: 45.8 MB (45764865 bytes)  
+	-	`sha256:68919e20c69c94f869c1fda3630cd21758dec14176dd344ef1d5a67fd50b8627`  
+		Last Modified: Thu, 17 Dec 2026 21:27:54 GMT  
+		Size: 45.8 MB (45760057 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazonlinux:2027` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:90032e006e71489d950e69679f002d4b804062fa6ef22fd74da1fdcdc0e8a3e3
+$ docker pull amazonlinux@sha256:3112174d31f9db9a06b4838896800f718680838e96b7aac2c2a028a2f9e52b6d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2600271 bytes)**  
+-	Total Size: **2.6 MB (2591843 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ada0cfb08f394b387e06e9ad95e8cf5e3f7995e1de4d2b8c1e0845f6045bc9b`
+-	Image ID: `sha256:c9ee393188b6d3571b7f7bb1ba8919404a99cf3414ba15467b81d624d4e4cde9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2878876b5242e5ab8304e1f95a8f9bc04e0a0769d9f7ddbb65f1f56cbdccef9b`  
-		Last Modified: Wed, 16 Dec 2026 02:12:07 GMT  
-		Size: 2.6 MB (2591589 bytes)  
+	-	`sha256:d7208cc456043029c80a26fc397ea035928ebe6fe31d97a8f229e0a8146d80ca`  
+		Last Modified: Thu, 17 Dec 2026 21:27:53 GMT  
+		Size: 2.6 MB (2583161 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38a27508f1e3fea530f1bc24d58a2b97f71f35ca0595855afae9473ed270183`  
-		Last Modified: Wed, 16 Dec 2026 02:12:07 GMT  
+	-	`sha256:483978318e9654d6cdd3ef7f7ff36500bb7ecc68691db7f66b035288cd40d9a0`  
+		Last Modified: Thu, 17 Dec 2026 21:27:52 GMT  
 		Size: 8.7 KB (8682 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `amazonlinux:2027` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazonlinux@sha256:57ad6b4be64090edcc5e50660c5eac3c1e2812984775b601661499eecd7d0079
+$ docker pull amazonlinux@sha256:0012e5b2fe92b96439165828d4c7b9afd2fc53bd06dd4d05d300acb0266459c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **42.7 MB (42746504 bytes)**  
+-	Total Size: **42.8 MB (42750477 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45443d45daf326958650343d89e892f21c6b8fe135a2b048a30c72492223ee94`
+-	Image ID: `sha256:485a508280941b4247bacc2592dc05cc08de44355745c198c5a3a59564c129f3`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:56 GMT
+# Thu, 17 Dec 2026 21:27:42 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:56 GMT
+# Thu, 17 Dec 2026 21:27:42 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:0ce5b4efd64fb212fe2ca9758b7cb51af51652334e6583f6d207409193195b9c`  
-		Last Modified: Sat, 12 Dec 2026 00:00:12 GMT  
-		Size: 42.7 MB (42746504 bytes)  
+	-	`sha256:b7a18cb321c0448e205c261cc482fc72438008c533492a02da52c4be08f13418`  
+		Last Modified: Thu, 17 Dec 2026 21:27:54 GMT  
+		Size: 42.8 MB (42750477 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazonlinux:2027` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:0ce8eafe188d35c605ccf958a615b7a59dbc80f6dde9c4744cc79aed28c39521
+$ docker pull amazonlinux@sha256:c6a1f6c448b32585b34f45990c8b2639619875cebf5eece0868dc7ace950732a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2600382 bytes)**  
+-	Total Size: **2.6 MB (2591954 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f20cadee8cf60c95411604de1095b9e31b2f09014be6f62572e3ecff5fbbefe1`
+-	Image ID: `sha256:787d4c960b907b43703cf14478782c8259e8b44b59e5429981b3ac35a0185ee6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf45edb1e6bca3b0ae2b77e782da3e8b5f2cffa96f44525d6c486f626d426379`  
-		Last Modified: Wed, 16 Dec 2026 02:12:07 GMT  
-		Size: 2.6 MB (2591619 bytes)  
+	-	`sha256:e2f154c834198b01ddebe2bb7a0ccde1705fcad2b26104c715b0663541161402`  
+		Last Modified: Thu, 17 Dec 2026 21:27:53 GMT  
+		Size: 2.6 MB (2583191 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:18560e9cb462912b01a46c6a2afdf96ca5d4750a087cf91a08c61e9aa1d78ebd`  
-		Last Modified: Wed, 16 Dec 2026 02:12:07 GMT  
+	-	`sha256:8b3f03c9bd5354361b0a44f54179a7636c9d5de41c40c19447e8f38b81df4f0a`  
+		Last Modified: Thu, 17 Dec 2026 21:27:52 GMT  
 		Size: 8.8 KB (8763 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `amazonlinux:2027.0.20261209.0`
+## `amazonlinux:2027.0.20261217.0`
 
 ```console
-$ docker pull amazonlinux@sha256:49ec1c0d3db70af1d0fa79343852e9cc458805f3cb3c589a51d5b29765ad2eb3
+$ docker pull amazonlinux@sha256:8befd268d88e5ee7d32a4284bd38cf024ebdfdb89d709b53e961b0a5b89591d5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -578,108 +578,108 @@ $ docker pull amazonlinux@sha256:49ec1c0d3db70af1d0fa79343852e9cc458805f3cb3c589
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `amazonlinux:2027.0.20261209.0` - linux; amd64
+### `amazonlinux:2027.0.20261217.0` - linux; amd64
 
 ```console
-$ docker pull amazonlinux@sha256:33041dbfcf1ef715144c725b7cde608493ad853612172d9680c7ab2560ceb5b6
+$ docker pull amazonlinux@sha256:da7b7e324aa8cb4e7c8d415231c38a56dd222175452ed35fa7a4c0072bb06771
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **45.8 MB (45764865 bytes)**  
+-	Total Size: **45.8 MB (45760057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:10ccf07a7ef63f006932719c40b4c89be6c1a7d661479dd322f6c280f3894320`
+-	Image ID: `sha256:adf921c1cfaa29fd55472fe4d3f7f0713101c916a381b8f8143df4bef550fd7d`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:56 GMT
+# Thu, 17 Dec 2026 21:27:43 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:56 GMT
+# Thu, 17 Dec 2026 21:27:43 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:41147aa73d2ec65b5ac6804dd8ae13a67e5061d169ce9c9a81e9ab0571232597`  
-		Last Modified: Fri, 11 Dec 2026 23:59:15 GMT  
-		Size: 45.8 MB (45764865 bytes)  
+	-	`sha256:68919e20c69c94f869c1fda3630cd21758dec14176dd344ef1d5a67fd50b8627`  
+		Last Modified: Thu, 17 Dec 2026 21:27:54 GMT  
+		Size: 45.8 MB (45760057 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `amazonlinux:2027.0.20261209.0` - unknown; unknown
+### `amazonlinux:2027.0.20261217.0` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:90032e006e71489d950e69679f002d4b804062fa6ef22fd74da1fdcdc0e8a3e3
+$ docker pull amazonlinux@sha256:3112174d31f9db9a06b4838896800f718680838e96b7aac2c2a028a2f9e52b6d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2600271 bytes)**  
+-	Total Size: **2.6 MB (2591843 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ada0cfb08f394b387e06e9ad95e8cf5e3f7995e1de4d2b8c1e0845f6045bc9b`
+-	Image ID: `sha256:c9ee393188b6d3571b7f7bb1ba8919404a99cf3414ba15467b81d624d4e4cde9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2878876b5242e5ab8304e1f95a8f9bc04e0a0769d9f7ddbb65f1f56cbdccef9b`  
-		Last Modified: Wed, 16 Dec 2026 02:12:07 GMT  
-		Size: 2.6 MB (2591589 bytes)  
+	-	`sha256:d7208cc456043029c80a26fc397ea035928ebe6fe31d97a8f229e0a8146d80ca`  
+		Last Modified: Thu, 17 Dec 2026 21:27:53 GMT  
+		Size: 2.6 MB (2583161 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e38a27508f1e3fea530f1bc24d58a2b97f71f35ca0595855afae9473ed270183`  
-		Last Modified: Wed, 16 Dec 2026 02:12:07 GMT  
+	-	`sha256:483978318e9654d6cdd3ef7f7ff36500bb7ecc68691db7f66b035288cd40d9a0`  
+		Last Modified: Thu, 17 Dec 2026 21:27:52 GMT  
 		Size: 8.7 KB (8682 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `amazonlinux:2027.0.20261209.0` - linux; arm64 variant v8
+### `amazonlinux:2027.0.20261217.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazonlinux@sha256:57ad6b4be64090edcc5e50660c5eac3c1e2812984775b601661499eecd7d0079
+$ docker pull amazonlinux@sha256:0012e5b2fe92b96439165828d4c7b9afd2fc53bd06dd4d05d300acb0266459c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **42.7 MB (42746504 bytes)**  
+-	Total Size: **42.8 MB (42750477 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:45443d45daf326958650343d89e892f21c6b8fe135a2b048a30c72492223ee94`
+-	Image ID: `sha256:485a508280941b4247bacc2592dc05cc08de44355745c198c5a3a59564c129f3`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:56 GMT
+# Thu, 17 Dec 2026 21:27:42 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:56 GMT
+# Thu, 17 Dec 2026 21:27:42 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:0ce5b4efd64fb212fe2ca9758b7cb51af51652334e6583f6d207409193195b9c`  
-		Last Modified: Sat, 12 Dec 2026 00:00:12 GMT  
-		Size: 42.7 MB (42746504 bytes)  
+	-	`sha256:b7a18cb321c0448e205c261cc482fc72438008c533492a02da52c4be08f13418`  
+		Last Modified: Thu, 17 Dec 2026 21:27:54 GMT  
+		Size: 42.8 MB (42750477 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `amazonlinux:2027.0.20261209.0` - unknown; unknown
+### `amazonlinux:2027.0.20261217.0` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:0ce8eafe188d35c605ccf958a615b7a59dbc80f6dde9c4744cc79aed28c39521
+$ docker pull amazonlinux@sha256:c6a1f6c448b32585b34f45990c8b2639619875cebf5eece0868dc7ace950732a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2600382 bytes)**  
+-	Total Size: **2.6 MB (2591954 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f20cadee8cf60c95411604de1095b9e31b2f09014be6f62572e3ecff5fbbefe1`
+-	Image ID: `sha256:787d4c960b907b43703cf14478782c8259e8b44b59e5429981b3ac35a0185ee6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cf45edb1e6bca3b0ae2b77e782da3e8b5f2cffa96f44525d6c486f626d426379`  
-		Last Modified: Wed, 16 Dec 2026 02:12:07 GMT  
-		Size: 2.6 MB (2591619 bytes)  
+	-	`sha256:e2f154c834198b01ddebe2bb7a0ccde1705fcad2b26104c715b0663541161402`  
+		Last Modified: Thu, 17 Dec 2026 21:27:53 GMT  
+		Size: 2.6 MB (2583191 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:18560e9cb462912b01a46c6a2afdf96ca5d4750a087cf91a08c61e9aa1d78ebd`  
-		Last Modified: Wed, 16 Dec 2026 02:12:07 GMT  
+	-	`sha256:8b3f03c9bd5354361b0a44f54179a7636c9d5de41c40c19447e8f38b81df4f0a`  
+		Last Modified: Thu, 17 Dec 2026 21:27:52 GMT  
 		Size: 8.8 KB (8763 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `amazonlinux:latest`
 
 ```console
-$ docker pull amazonlinux@sha256:12e746b09180b77a55e59eff415133b76363a3353088c934bba86094cf96d8fb
+$ docker pull amazonlinux@sha256:420626b3a88df1e5f87b9edb925aabe5ba35d1637b7ada340221f84895b61586
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -692,97 +692,97 @@ $ docker pull amazonlinux@sha256:12e746b09180b77a55e59eff415133b76363a3353088c93
 ### `amazonlinux:latest` - linux; amd64
 
 ```console
-$ docker pull amazonlinux@sha256:9c9a76af4f4c96ccfa85f5a0ac89d1d3bcb433d12146b301419165992f1a686a
+$ docker pull amazonlinux@sha256:2c31e8c003651b82e6aefae0b7cc4cd745d4bf63f6ee4dda5e5e6c083294fb6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **54.6 MB (54623891 bytes)**  
+-	Total Size: **54.6 MB (54648184 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4abfd5dae54cb9b22e02af4f4ec42f171c0bfef0184c23d1a92fc53bc774d188`
+-	Image ID: `sha256:c35737a199e4985a39ca81c2c3dae65aeb388a005c5b873ac6d8bac0844c2888`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:31 GMT
+# Thu, 17 Dec 2026 21:27:21 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:31 GMT
+# Thu, 17 Dec 2026 21:27:21 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:a7caf38424348cf245e3eb239b4cd9aa80cb046ecc56de494cc9790864795cfe`  
-		Last Modified: Thu, 10 Dec 2026 00:07:06 GMT  
-		Size: 54.6 MB (54623891 bytes)  
+	-	`sha256:b52244fcf21e830b83a8fd2e45af35f3382a49fc941249c6cabcc915a75e7951`  
+		Last Modified: Thu, 17 Dec 2026 17:05:01 GMT  
+		Size: 54.6 MB (54648184 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazonlinux:latest` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:43534d2e98c0bc63b0dfe51c568d91e7f0a48feea48bf5df1a871fe5ce866a0e
+$ docker pull amazonlinux@sha256:e85b5ee98acd966c6f0d13ed7ba0b207d3f43b5829841b6a0d48a25823a47bce
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4720343 bytes)**  
+-	Total Size: **4.7 MB (4720345 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0313ed447f238595fdeafe255848f8663a0d188c913b87c1fd855bb62dbab6c6`
+-	Image ID: `sha256:7b195ce3cde6811d970db738eb9c2c34c41701102258b743f5582744295bdb37`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6a8ed3327ec61d67c08de575c2789652f3c78032a3b63ac7ed1c5e1cf95298bd`  
-		Last Modified: Wed, 16 Dec 2026 02:11:44 GMT  
-		Size: 4.7 MB (4711546 bytes)  
+	-	`sha256:3bd965387c6346d3c5b096e6f56905f26be18ae9de4fe8554125aa66ee7c454d`  
+		Last Modified: Thu, 17 Dec 2026 21:27:33 GMT  
+		Size: 4.7 MB (4711548 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ad2f36cee265648454480f0c5c3cdeb93c5d44e65941bacc2770a9a74aabbb3e`  
-		Last Modified: Wed, 16 Dec 2026 02:11:44 GMT  
+	-	`sha256:2ae975e5dec3f605f1b242da882a5e9cce2592f0b4851884008e784a7c4006e5`  
+		Last Modified: Thu, 17 Dec 2026 21:27:33 GMT  
 		Size: 8.8 KB (8797 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `amazonlinux:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull amazonlinux@sha256:f80b1019054b951067ad468a974e94a333eccbe5ce0266db4810a25e7ae9955e
+$ docker pull amazonlinux@sha256:d9aefa29165fbbceb2a7a92c4f9ea8e097e8921ba3eb26cced13b55219b7075d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **53.5 MB (53487794 bytes)**  
+-	Total Size: **53.5 MB (53511173 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a984f214cd47a6b83517e74a1e11471e18eb9329c77c8c5f4ee183b4edee6e7`
+-	Image ID: `sha256:3b3d2735d14418c535fbd03f5cc5937e01754583fa35e2ccf4bfaabe9c26438b`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Wed, 16 Dec 2026 02:11:27 GMT
+# Thu, 17 Dec 2026 21:27:19 GMT
 COPY /rootfs/ / # buildkit
-# Wed, 16 Dec 2026 02:11:27 GMT
+# Thu, 17 Dec 2026 21:27:19 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:00016ca5cecd76d13bbe45e08bca94fa0a7be70b29a34441c17287d12f60e84a`  
-		Last Modified: Thu, 10 Dec 2026 01:06:54 GMT  
-		Size: 53.5 MB (53487794 bytes)  
+	-	`sha256:e69191c878a3526d09d284c14afa5fff86a67186733d5cb9ce253c6b6dd4c6f9`  
+		Last Modified: Thu, 17 Dec 2026 17:04:52 GMT  
+		Size: 53.5 MB (53511173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `amazonlinux:latest` - unknown; unknown
 
 ```console
-$ docker pull amazonlinux@sha256:30b28a5cc49d7fdef4149b5165f1c6d7aecc676808e10fa3594ad24730f222b6
+$ docker pull amazonlinux@sha256:95941ec78176501a50dfc782d9acf3d1acef3a77a97c2cb62e908170b73355cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4719943 bytes)**  
+-	Total Size: **4.7 MB (4719944 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8925963193b885c13d1fa2bc0d3a1902b46f00e530b1a809cefa69bfd0b91e85`
+-	Image ID: `sha256:86c3b5e59397263ec10560e2e744b6af76c50efad3924753e2e1ccef4f5785f6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0278c00adb115477790d29175b6174fd158a7f3bfb4b9bb226824d2e6f0fb8de`  
-		Last Modified: Wed, 16 Dec 2026 02:11:42 GMT  
-		Size: 4.7 MB (4711053 bytes)  
+	-	`sha256:64e3b5b2f7ea62faadd421906b8767234a5909c0f6884c8025838df045016d18`  
+		Last Modified: Thu, 17 Dec 2026 21:27:32 GMT  
+		Size: 4.7 MB (4711055 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:07c6665e120fa9483ddac55716d35c88b1ba34157c3e1fc728e77e9dea889cc9`  
-		Last Modified: Wed, 16 Dec 2026 02:11:42 GMT  
-		Size: 8.9 KB (8890 bytes)  
+	-	`sha256:372b03a1d29d7b949ccb6c20dd33ab25c5a7d3d9728d873db204666a6de7a924`  
+		Last Modified: Thu, 17 Dec 2026 21:27:31 GMT  
+		Size: 8.9 KB (8889 bytes)  
 		MIME: application/vnd.in-toto+json
