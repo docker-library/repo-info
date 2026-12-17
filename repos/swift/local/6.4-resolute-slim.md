@@ -1,10 +1,10 @@
-# `swift:6.4.3-slim`
+# `swift:6.4.4-slim`
 
 ## Docker Metadata
 
-- Image ID: `sha256:c6c6a409daf1e4e5904c2c5ee48d9d6b8963cdd5224a3ba055fe50887ad27c1c`
-- Created: `2026-12-02T05:24:13.758671053Z`
-- Virtual Size: ~ 287.85 Mb  
+- Image ID: `sha256:cf0b482d247ba781fb8655a8628f26f6403195742e80fc79ba2b025766410630`
+- Created: `2026-12-15T19:09:04.368374895Z`
+- Virtual Size: ~ 287.92 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["/bin/bash"]`
@@ -12,8 +12,8 @@
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F`
   - `SWIFT_PLATFORM=ubuntu26.04`
-  - `SWIFT_BRANCH=swift-6.4.3-release`
-  - `SWIFT_VERSION=swift-6.4.3-RELEASE`
+  - `SWIFT_BRANCH=swift-6.4.4-release`
+  - `SWIFT_VERSION=swift-6.4.4-RELEASE`
   - `SWIFT_WEBROOT=https://download.swift.org`
 - Labels:
   - `description=Docker Container for the Swift programming language`
@@ -1500,11 +1500,11 @@ $ apt-get source -qq --print-uris nettle=3.10.2-1
 'http://archive.ubuntu.com/ubuntu/pool/main/n/nettle/nettle_3.10.2-1.debian.tar.xz' nettle_3.10.2-1.debian.tar.xz 25052 SHA256:6f5be658d8bfbc5ffd3c75bd15b8a40fd51c5dd4ae10519d7835be135944f0a7
 ```
 
-### `dpkg` source package: `nghttp2=1.68.0-2ubuntu0.2`
+### `dpkg` source package: `nghttp2=1.68.0-2ubuntu0.3`
 
 Binary Packages:
 
-- `libnghttp2-14:amd64=1.68.0-2ubuntu0.2`
+- `libnghttp2-14:amd64=1.68.0-2ubuntu0.3`
 
 Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`)
 
@@ -1515,16 +1515,22 @@ Licenses: (parsed from: `/usr/share/doc/libnghttp2-14/copyright`)
 - `MIT`
 - `all-permissive`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris nghttp2=1.68.0-2ubuntu0.3
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0.orig.tar.gz' nghttp2_1.68.0.orig.tar.gz 2638098 SHA512:5f9204463b7a97060ff8ca2edbb1576ec194cb8c545bd4b90a3a35d72eb2a1c39bb588f85f7e21bfb31396552e90a47c5c8ecada5273d49b7e81b23d08eb0fa5
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0.orig.tar.gz.asc' nghttp2_1.68.0.orig.tar.gz.asc 833 SHA512:93eba11415c29789dac80874b2cb4f6341195f52d2b43ab9a00542bf7bf8c96d4ed776a0f91c8803998e6dea337a0635bc0a93835a5284e921867f6de1fa2581
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.3.debian.tar.xz' nghttp2_1.68.0-2ubuntu0.3.debian.tar.xz 18556 SHA512:7d73d2151b1be466c1087cd69d2bac85da9827e8fdae7d5498ab57b0b507a99209636d73ae2b5c55005b6881d61e6ac52f411503dc53f27ccb00dfa920c179e6
+'http://archive.ubuntu.com/ubuntu/pool/main/n/nghttp2/nghttp2_1.68.0-2ubuntu0.3.dsc' nghttp2_1.68.0-2ubuntu0.3.dsc 2868 SHA512:8101c3d61217b5059a011cb9cd3f770681fe33162acd5a1cb04461edaf89427c9a4b8179cb04eff85b4fb6ec0aaa78629d0f3489badd1ead2f437776f2a859d5
+```
 
-### `dpkg` source package: `openldap=2.6.10+dfsg-1ubuntu5`
+### `dpkg` source package: `openldap=2.6.13+dfsg-0ubuntu0.26.04.1`
 
 Binary Packages:
 
-- `libldap-common=2.6.10+dfsg-1ubuntu5`
-- `libldap2:amd64=2.6.10+dfsg-1ubuntu5`
+- `libldap-common=2.6.13+dfsg-0ubuntu0.26.04.1`
+- `libldap2:amd64=2.6.13+dfsg-0ubuntu0.26.04.1`
 
 Licenses: (parsed from: `/usr/share/doc/libldap-common/copyright`, `/usr/share/doc/libldap2/copyright`)
 
@@ -1556,10 +1562,10 @@ Licenses: (parsed from: `/usr/share/doc/libldap-common/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris openldap=2.6.10+dfsg-1ubuntu5
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg.orig.tar.xz' openldap_2.6.10+dfsg.orig.tar.xz 3754560 SHA256:e871102bda1e42155fd4d6be4825a297e1c593cb0907b84fc7dde888dc847877
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg-1ubuntu5.debian.tar.xz' openldap_2.6.10+dfsg-1ubuntu5.debian.tar.xz 189056 SHA256:73927f8ff5e24076cbee78701c2ed6e5d5060b85c5f79f0341386c2790624c88
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.10%2bdfsg-1ubuntu5.dsc' openldap_2.6.10+dfsg-1ubuntu5.dsc 3426 SHA256:88dcaf31dac1a493430427d7d9ff2cb5c4138b1e0ab6c53c5be7c1d9c87f403c
+$ apt-get source -qq --print-uris openldap=2.6.13+dfsg-0ubuntu0.26.04.1
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg.orig.tar.xz' openldap_2.6.13+dfsg.orig.tar.xz 3801012 SHA512:738fdac5c2b3f5a61afc33725af3d6e4acd1381bfa948aa284641c2b344183531bc25de971fbdde849d011547a0430556071a7fda8ad76c2477018ed8efc10c3
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg-0ubuntu0.26.04.1.debian.tar.xz' openldap_2.6.13+dfsg-0ubuntu0.26.04.1.debian.tar.xz 190072 SHA512:426d6a7ccf37328e0b8920ef5f1d2f85bdba3f78f9e6a75ff540fefc0e0d051c76982d4bc29947489b52d93aa6e1676b381834bebeb1d2cc993d61c81804daae
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openldap/openldap_2.6.13%2bdfsg-0ubuntu0.26.04.1.dsc' openldap_2.6.13+dfsg-0ubuntu0.26.04.1.dsc 2968 SHA512:63ce84fad1e33158f7ccfb5b58992305845273542e1b21574d77418ebdbff1c714a8ab4b969984afe3bf096809bd41a0c47d447cde624b24f993f60b25e19ae6
 ```
 
 ### `dpkg` source package: `openssl=3.5.5-1ubuntu3.7`
@@ -1567,10 +1573,9 @@ $ apt-get source -qq --print-uris openldap=2.6.10+dfsg-1ubuntu5
 Binary Packages:
 
 - `libssl3t64:amd64=3.5.5-1ubuntu3.7`
-- `openssl=3.5.5-1ubuntu3.7`
 - `openssl-provider-legacy=3.5.5-1ubuntu3.7`
 
-Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/openssl/copyright`, `/usr/share/doc/openssl-provider-legacy/copyright`)
+Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/openssl-provider-legacy/copyright`)
 
 - `Apache-2.0`
 - `Artistic`
@@ -1580,6 +1585,29 @@ Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/o
 **WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
 This is *usually* due to a new package version being released and the old version being removed.
 
+
+### `dpkg` source package: `openssl=3.5.5-1ubuntu3.8`
+
+Binary Packages:
+
+- `openssl=3.5.5-1ubuntu3.8`
+
+Licenses: (parsed from: `/usr/share/doc/openssl/copyright`)
+
+- `Apache-2.0`
+- `Artistic`
+- `GPL-1`
+- `GPL-1+`
+
+Source:
+
+```console
+$ apt-get source -qq --print-uris openssl=3.5.5-1ubuntu3.8
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5.orig.tar.gz' openssl_3.5.5.orig.tar.gz 53104821 SHA512:7cf0eb91bac175f7fe0adcafef457790d43fe7f98e2d4bef681c2fd5ca365e1fa5b562c645a60ab602365adedf9d91c074624eea66d3d7e155639fc50d5861ec
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5.orig.tar.gz.asc' openssl_3.5.5.orig.tar.gz.asc 833 SHA512:82645f4fb427467b1e52f096ef6c6ccbdaa5aefcd28c8d3149a92f7c7711d0936e1e097f4168db6196809c19f83c1b85068d327cc1f0c5ad9f33d9d3686003d7
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5-1ubuntu3.8.debian.tar.xz' openssl_3.5.5-1ubuntu3.8.debian.tar.xz 205888 SHA512:1cd85026ded5d1d6c93e2f1f4c7f1be06639309008f6a36a2c737b3bed8d90da073d06cc9f4f80b95d6eac4b8e186f4069977dd417b9fc45b033f490c111b4a2
+'http://archive.ubuntu.com/ubuntu/pool/main/o/openssl/openssl_3.5.5-1ubuntu3.8.dsc' openssl_3.5.5-1ubuntu3.8.dsc 2742 SHA512:9ddfaa03d224eb98af80ed52d285848177efb53cf8dc6f1c5746cd639827abcedc33e19860a5a6110fe0579236c15f0b3a8a5658c38146a19025d968257d6491
+```
 
 ### `dpkg` source package: `p11-kit=0.26.2-2`
 

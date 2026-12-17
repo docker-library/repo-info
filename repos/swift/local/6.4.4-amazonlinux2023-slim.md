@@ -1,10 +1,10 @@
-# `swift:6.4.3-amazonlinux2023-slim`
+# `swift:6.4.4-amazonlinux2023-slim`
 
 ## Docker Metadata
 
-- Image ID: `sha256:1afd170de839afb969da99b2aef8a8a66ac37a25d6b038f52091c1fa7fe3a67c`
-- Created: `2026-12-12T00:12:36.778336224Z`
-- Virtual Size: ~ 645.63 Mb  
+- Image ID: `sha256:abeea699e82dc93e5267d3ed813a9b07b7b0502038afdb0cd3683d9c2b619635`
+- Created: `2026-12-16T03:56:39.888785086Z`
+- Virtual Size: ~ 645.71 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["/bin/bash"]`
@@ -12,8 +12,8 @@
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F`
   - `SWIFT_PLATFORM=amazonlinux2023`
-  - `SWIFT_BRANCH=swift-6.4.3-release`
-  - `SWIFT_VERSION=swift-6.4.3-RELEASE`
+  - `SWIFT_BRANCH=swift-6.4.4-release`
+  - `SWIFT_VERSION=swift-6.4.4-RELEASE`
   - `SWIFT_WEBROOT=https://download.swift.org`
 - Labels:
   - `description=Docker Container for the Swift programming language`

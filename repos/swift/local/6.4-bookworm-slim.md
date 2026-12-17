@@ -1,10 +1,10 @@
-# `swift:6.4.3-bookworm-slim`
+# `swift:6.4.4-bookworm-slim`
 
 ## Docker Metadata
 
-- Image ID: `sha256:1d0459bc38a8df3f5da619ee9fe79f2ccdcdecf8d90b8884441b90787aaf1b05`
-- Created: `2026-11-24T05:05:59.178979925Z`
-- Virtual Size: ~ 335.99 Mb  
+- Image ID: `sha256:76ec0705e29486fc1234ca7a362cf58db4cf27c0809224ca7d1f8f6d86a2be0a`
+- Created: `2026-12-15T19:09:32.242208409Z`
+- Virtual Size: ~ 336.08 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
@@ -12,8 +12,8 @@
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
   - `SWIFT_SIGNING_KEY=52BB7E3DE28A71BE22EC05FFEF80A866B47A981F`
   - `SWIFT_PLATFORM=debian12`
-  - `SWIFT_BRANCH=swift-6.4.3-release`
-  - `SWIFT_VERSION=swift-6.4.3-RELEASE`
+  - `SWIFT_BRANCH=swift-6.4.4-release`
+  - `SWIFT_VERSION=swift-6.4.4-RELEASE`
   - `SWIFT_WEBROOT=https://download.swift.org`
 - Labels:
   - `description=Docker Container for the Swift programming language`
