@@ -1,7 +1,7 @@
 ## `node:lithium-trixie-slim`
 
 ```console
-$ docker pull node@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818
+$ docker pull node@sha256:733cc443cf6497f7bbaa3e522c0367f36a806b53713eae68cbc28bfbc5e8849b
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18,30 +18,30 @@ $ docker pull node@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f4
 ### `node:lithium-trixie-slim` - linux; amd64
 
 ```console
-$ docker pull node@sha256:162e49f454d1aae9f0eaf79a79b81d26bb1adc3f0a8d696c1edeee2247bd5ca3
+$ docker pull node@sha256:8cf60bce16b71bf85b235e5f64d78b7c50cafc8010443995c034c5d62b33126b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **89.8 MB (89802177 bytes)**  
+-	Total Size: **90.1 MB (90068837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0c01b4516c4f340caf96746f8a06aed38c479dac14045d304d79e35b072381e1`
+-	Image ID: `sha256:6c4b3b130b748dc629a7ed65045c7d4cb79283076824eb028a989f1e605a07e5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 17:24:22 GMT
+# Thu, 17 Dec 2026 18:20:19 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:24:44 GMT
-ENV NODE_VERSION=26.15.0
-# Wed, 09 Dec 2026 17:24:44 GMT
-RUN ARCH= OPENSSL_ARCH= && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch##*-}" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       *) echo "unsupported architecture"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME="$(mktemp -d)"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:24:44 GMT
+# Thu, 17 Dec 2026 18:21:23 GMT
+ENV NODE_VERSION=26.15.1
+# Thu, 17 Dec 2026 18:21:23 GMT
+RUN ARCH= OPENSSL_ARCH= && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch##*-}" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       *) echo "unsupported architecture"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME="$(mktemp -d)"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit
+# Thu, 17 Dec 2026 18:21:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:24:44 GMT
+# Thu, 17 Dec 2026 18:21:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:24:44 GMT
+# Thu, 17 Dec 2026 18:21:23 GMT
 CMD ["node"]
 ```
 
@@ -50,70 +50,70 @@ CMD ["node"]
 		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
 		Size: 29.8 MB (29842182 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6f7f5bb49fcfebe8508ca4d64985af88ee0a00a900231b56f20ab2884e38acd1`  
-		Last Modified: Wed, 09 Dec 2026 17:24:59 GMT  
-		Size: 3.3 KB (3308 bytes)  
+	-	`sha256:a8c0c5a6d0fa8c2b07b9fcc9855ec1aafd88b2b5dc673e23dd1b56308e037f32`  
+		Last Modified: Thu, 17 Dec 2026 18:20:55 GMT  
+		Size: 3.3 KB (3312 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1ee02a3b7c47c7722a7c9776c95f4d6bfe10d6da3a202709cf9b4d2bf9b4297f`  
-		Last Modified: Wed, 09 Dec 2026 17:25:02 GMT  
-		Size: 60.0 MB (59956244 bytes)  
+	-	`sha256:fc475c29db560ff4b31db1e05999018a610d59c746936c7e83c3b853e4159675`  
+		Last Modified: Thu, 17 Dec 2026 18:21:39 GMT  
+		Size: 60.2 MB (60222898 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d164993d51b2b1a1190534ab2b501cdc94f208c0d1915fbc7ab35fcfcbf26b32`  
-		Last Modified: Wed, 09 Dec 2026 17:24:59 GMT  
-		Size: 443.0 B  
+	-	`sha256:d13c958e5d2c1871b842d6c7bc623a8d628322e91b65389db5b2cfc771d8112a`  
+		Last Modified: Thu, 17 Dec 2026 18:21:37 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-trixie-slim` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:f7ccf7f45355371f74ee2c83ee02712a83cf306fc36806cfa62769cf77b791ea
+$ docker pull node@sha256:1f6a0aab9e061f3308768fff7bab9d4d59d05468c116ab8a6ee80f0d742b45b0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2229946 bytes)**  
+-	Total Size: **2.2 MB (2247883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d3cd8bf3638c7a589e5adbbd53fb2b0d551703d687fb3e3ed07fc809a9b0cb2`
+-	Image ID: `sha256:ff032a59f356e744f3908a16f499ec61e6c0c97af33b2e46eb808e3ee607f87d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ed61a6d9c2b579d458f067961035a6d5c5d5e74251e0340b96814b834338723d`  
-		Last Modified: Wed, 09 Dec 2026 17:25:00 GMT  
-		Size: 2.2 MB (2208766 bytes)  
+	-	`sha256:464106f72424449d831af58a49c4ec3c46d5e74c635da75e3c9877ba9ec3d50f`  
+		Last Modified: Thu, 17 Dec 2026 18:21:37 GMT  
+		Size: 2.2 MB (2226854 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:751ab194bda4d343c8a7e6c7c547a864db85e254fdb9da4b574f229ed18544b2`  
-		Last Modified: Wed, 09 Dec 2026 17:25:00 GMT  
-		Size: 21.2 KB (21180 bytes)  
+	-	`sha256:345d9255911a663ea04ab519ed2b330b3e95c3a46c3d790661f5d00aee116f96`  
+		Last Modified: Thu, 17 Dec 2026 18:21:37 GMT  
+		Size: 21.0 KB (21029 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lithium-trixie-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull node@sha256:bc6888a882c92c66903381d198ff30ca6be6350d75ebded629d6d0687ef8b7b0
+$ docker pull node@sha256:3f1389bfb6b39d3df0859f58606a2d6757a900a123f58109611a4c5cb18e015c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **90.0 MB (90026173 bytes)**  
+-	Total Size: **90.3 MB (90284298 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a2d8fd426477cc4715b9d5eced88680daa35552c1838880884453381c80d43e9`
+-	Image ID: `sha256:8caf812a4cc1baf875798f7e8012c0eee32572637dc412289f843dc0ae624c4f`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 17:23:29 GMT
+# Thu, 17 Dec 2026 18:20:53 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:23:52 GMT
-ENV NODE_VERSION=26.15.0
-# Wed, 09 Dec 2026 17:23:52 GMT
-RUN ARCH= OPENSSL_ARCH= && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch##*-}" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       *) echo "unsupported architecture"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME="$(mktemp -d)"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:23:52 GMT
+# Thu, 17 Dec 2026 18:21:16 GMT
+ENV NODE_VERSION=26.15.1
+# Thu, 17 Dec 2026 18:21:16 GMT
+RUN ARCH= OPENSSL_ARCH= && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch##*-}" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       *) echo "unsupported architecture"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME="$(mktemp -d)"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit
+# Thu, 17 Dec 2026 18:21:16 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:23:52 GMT
+# Thu, 17 Dec 2026 18:21:16 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:23:52 GMT
+# Thu, 17 Dec 2026 18:21:16 GMT
 CMD ["node"]
 ```
 
@@ -122,70 +122,70 @@ CMD ["node"]
 		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
 		Size: 30.2 MB (30198034 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:428cea4ca6d1d895f3c950d70fc5f20ca1b2be9e5371cd363d2c88c206898740`  
-		Last Modified: Wed, 09 Dec 2026 17:24:08 GMT  
-		Size: 3.3 KB (3313 bytes)  
+	-	`sha256:418148ddfc073df59105236bf32a5fc847b189ea46fe985480782e6f087565e3`  
+		Last Modified: Thu, 17 Dec 2026 18:21:33 GMT  
+		Size: 3.3 KB (3312 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a4f8f92a169592b4c21a3544f3bd0195be4414717abe09953fac5a3777636e9`  
-		Last Modified: Wed, 09 Dec 2026 17:24:10 GMT  
-		Size: 59.8 MB (59824380 bytes)  
+	-	`sha256:c2f32d4e149064d3b012c0dce0a7b5ace279c49e90268b923fa805a5fd00b057`  
+		Last Modified: Thu, 17 Dec 2026 18:21:35 GMT  
+		Size: 60.1 MB (60082507 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:01d87699a5baa01ed2059cd3b365e19cef7088139445c7c63ee15173308d7181`  
-		Last Modified: Wed, 09 Dec 2026 17:24:08 GMT  
-		Size: 446.0 B  
+	-	`sha256:e8b049c2654464c3e6bb901871c9b3d9a1083dbc0031d89e54e272367c1b0350`  
+		Last Modified: Thu, 17 Dec 2026 18:21:33 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-trixie-slim` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:84c98c05ff04354e8ed6ff8c536b4cd7d3e5950cf59562d87097e81a30c941d5
+$ docker pull node@sha256:2f9ee0d2e68f568fbb1b95768e0c14207c92161063c320189b57e604df0a943f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2230556 bytes)**  
+-	Total Size: **2.2 MB (2248519 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:010820f302970ee1e094ca0a54faa00dcc9ed6beb0e6d51f155a1c2537e959ec`
+-	Image ID: `sha256:5280251e4243fd71ff1e66fb78c3be08ffdcedfe2f0e7c3abd80f71f478ae995`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8ddc38c5f855db739b577233ec0f88149da0117cb5b094faf894dd53630e5610`  
-		Last Modified: Wed, 09 Dec 2026 17:24:08 GMT  
-		Size: 2.2 MB (2209137 bytes)  
+	-	`sha256:2ed1b9f51df34e5c321b7f9bcde0e1656faae8806ef3e300e6061369bfc08ffc`  
+		Last Modified: Thu, 17 Dec 2026 18:21:33 GMT  
+		Size: 2.2 MB (2227253 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:db7d99d9a61c7d1f9452aae95d84dd8dfa4353eaa487c2a78e397b51af5da06a`  
-		Last Modified: Wed, 09 Dec 2026 17:24:08 GMT  
-		Size: 21.4 KB (21419 bytes)  
+	-	`sha256:e4648a2cab3c02f04fe00059c805824ecfa090043d23fb5072c548cc6f4e291a`  
+		Last Modified: Thu, 17 Dec 2026 18:21:33 GMT  
+		Size: 21.3 KB (21266 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lithium-trixie-slim` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a167c4d9e868120ce8d8fd283ae9e2f4ce278b6b0e0c009da312d2511d8d6bef
+$ docker pull node@sha256:7f129a7e185e7a90ccf2eeaf0ee9a342402b06370f55fb36ecc9bb6382593fa9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **95.8 MB (95848477 bytes)**  
+-	Total Size: **96.1 MB (96149065 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f2917c6403fa43be31414605da2c53d5bb088a1b501c2435b647ac054b40a514`
+-	Image ID: `sha256:d3b365e0439cedd1ae2a7cefc9459fece5f55fb870b5295761d18cfc4cc21149`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Fri, 27 Nov 2026 18:46:08 GMT
+# Thu, 17 Dec 2026 22:37:46 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:24:37 GMT
-ENV NODE_VERSION=26.15.0
-# Wed, 09 Dec 2026 17:24:37 GMT
-RUN ARCH= OPENSSL_ARCH= && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch##*-}" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       *) echo "unsupported architecture"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME="$(mktemp -d)"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:24:37 GMT
+# Thu, 17 Dec 2026 22:42:13 GMT
+ENV NODE_VERSION=26.15.1
+# Thu, 17 Dec 2026 22:42:13 GMT
+RUN ARCH= OPENSSL_ARCH= && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch##*-}" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       *) echo "unsupported architecture"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME="$(mktemp -d)"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit
+# Thu, 17 Dec 2026 22:42:13 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:24:37 GMT
+# Thu, 17 Dec 2026 22:42:13 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:24:37 GMT
+# Thu, 17 Dec 2026 22:42:13 GMT
 CMD ["node"]
 ```
 
@@ -194,70 +194,70 @@ CMD ["node"]
 		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
 		Size: 33.7 MB (33652639 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e19b07c95cc2e3843d0b6c5fc56f706ac5415014beb2f020c413ebedeec9d3d7`  
-		Last Modified: Fri, 27 Nov 2026 18:47:33 GMT  
-		Size: 3.3 KB (3315 bytes)  
+	-	`sha256:d45196645783ef6ae98c0a70a1908774a888a998c211878f4d5963dbe348ee1d`  
+		Last Modified: Thu, 17 Dec 2026 22:39:15 GMT  
+		Size: 3.3 KB (3311 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4fb721e9f4700b646bdfee7e166ef660355742f9817a66487a0ef4b4ddf68405`  
-		Last Modified: Wed, 09 Dec 2026 17:25:21 GMT  
-		Size: 62.2 MB (62192075 bytes)  
+	-	`sha256:ba834d7d55a2bca67f4759a8dd126c52f5ecb72aeca4fdcc1d28267e58e3a67d`  
+		Last Modified: Thu, 17 Dec 2026 22:43:07 GMT  
+		Size: 62.5 MB (62492667 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:31bdf65af98bc0ed3c80d94a0e0e79880de0ce7b40c8936ecc68d86a1f009a36`  
-		Last Modified: Wed, 09 Dec 2026 17:25:20 GMT  
+	-	`sha256:8aed53ad00530ef999b150c73448623bd6bc0da32ebb2e52bf8da68b0ec1bfb7`  
+		Last Modified: Thu, 17 Dec 2026 22:43:05 GMT  
 		Size: 448.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-trixie-slim` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:1bdf550c1c870b7374d7cafcea59d61d87f52208e2e876cf046f46e822461551
+$ docker pull node@sha256:69e494990722008df234562d04bea346ee6b2717f0256be74be491bbf98c357b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2233632 bytes)**  
+-	Total Size: **2.3 MB (2251727 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b13a869688571b37d8e4ccf5b8914ada2d124d0ada3536752940b7e7785b9c66`
+-	Image ID: `sha256:ffeb4bf797e52594a3fd95c311a6b82ed5497c29542d0f72b26d3370a96a0951`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9dbab35365cf9f5d1afdcdc3d5a2c25f59665707fb645e1c24d8f89421437df7`  
-		Last Modified: Wed, 09 Dec 2026 17:25:20 GMT  
-		Size: 2.2 MB (2212346 bytes)  
+	-	`sha256:8a360c7526be15d916c9c661f26f4f8afee3b1d790d2679b312d152125beeff5`  
+		Last Modified: Thu, 17 Dec 2026 22:43:05 GMT  
+		Size: 2.2 MB (2230592 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fdfa2d44ab6d7ee9a334d4d67b831c016aeaa0379cd68cdc2fc2e67e22890b58`  
-		Last Modified: Wed, 09 Dec 2026 17:25:19 GMT  
-		Size: 21.3 KB (21286 bytes)  
+	-	`sha256:e650b5c55d6c31bb7e13dd72b5fc536bb5949de50b2cc5facb47067f33194c33`  
+		Last Modified: Thu, 17 Dec 2026 22:43:05 GMT  
+		Size: 21.1 KB (21135 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lithium-trixie-slim` - linux; s390x
 
 ```console
-$ docker pull node@sha256:8fbb5cdec96bcd9ea645b52e6fbe847c8ea6a6e7c3079d9f2974bcf622b54826
+$ docker pull node@sha256:44fecefee6ca7cbe8702b1340f0b14d0eba04bdd5c5a1c380b31f6bd8422b92c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **91.0 MB (91032045 bytes)**  
+-	Total Size: **91.3 MB (91343279 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5d4b97c962891d9b5ef265bb8c6aaacdb7dbd3bdc0122f43c71602714d1bc24`
+-	Image ID: `sha256:d1313ffa6c7042f2309058e8e74becc671e77d79cde34d8f74e12e0ee14dec95`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 's390x' out/ 'trixie' '@1795392000'
-# Fri, 27 Nov 2026 18:44:30 GMT
+# Thu, 17 Dec 2026 18:18:31 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:22:23 GMT
-ENV NODE_VERSION=26.15.0
-# Wed, 09 Dec 2026 17:22:23 GMT
-RUN ARCH= OPENSSL_ARCH= && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch##*-}" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       *) echo "unsupported architecture"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME="$(mktemp -d)"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       CC68F5A3106FF448322E48ED27F5E38D5B0A215F       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:22:23 GMT
+# Thu, 17 Dec 2026 18:18:52 GMT
+ENV NODE_VERSION=26.15.1
+# Thu, 17 Dec 2026 18:18:52 GMT
+RUN ARCH= OPENSSL_ARCH= && dpkgArch="$(dpkg --print-architecture)"     && case "${dpkgArch##*-}" in       amd64) ARCH='x64' OPENSSL_ARCH='linux-x86_64';;       ppc64el) ARCH='ppc64le' OPENSSL_ARCH='linux-ppc64le';;       s390x) ARCH='s390x' OPENSSL_ARCH='linux*-s390x';;       arm64) ARCH='arm64' OPENSSL_ARCH='linux-aarch64';;       *) echo "unsupported architecture"; exit 1 ;;     esac     && set -ex     && apt-get update && apt-get install -y ca-certificates curl wget gnupg dirmngr xz-utils libatomic1 --no-install-recommends     && rm -rf /var/lib/apt/lists/*     && export GNUPGHOME="$(mktemp -d)"     && for key in       5BE8A3F6C8A5C01D106C0AD820B1A390B168D356       DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7       890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4       C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C       108F52B48DB57BB0CC439B2997B01419BD92F80A       655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD       A363A499291CBBC940DD62E41F10027AF002F8B0     ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;     done     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"     && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"     && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc     && gpgconf --kill all     && rm -rf "$GNUPGHOME"     && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -     && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner     && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt     && find /usr/local/include/node/openssl/archs -mindepth 1 -maxdepth 1 ! -name "$OPENSSL_ARCH" -exec rm -rf {} \;     && apt-mark auto '.*' > /dev/null     && find /usr/local -type f -executable -exec ldd '{}' ';'       | awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); print so }'       | sort -u       | xargs -r dpkg-query --search       | cut -d: -f1       | sort -u       | xargs -r apt-mark manual     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && ln -s /usr/local/bin/node /usr/local/bin/nodejs     && node --version     && npm --version     && rm -rf /tmp/* # buildkit
+# Thu, 17 Dec 2026 18:18:52 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:22:23 GMT
+# Thu, 17 Dec 2026 18:18:52 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:22:23 GMT
+# Thu, 17 Dec 2026 18:18:52 GMT
 CMD ["node"]
 ```
 
@@ -266,39 +266,39 @@ CMD ["node"]
 		Last Modified: Tue, 24 Nov 2026 03:40:01 GMT  
 		Size: 29.9 MB (29910026 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4e62b05818d26d4fce4d761800f48de4dea601d61d17435eefb8dec66a97915d`  
-		Last Modified: Fri, 27 Nov 2026 18:45:18 GMT  
-		Size: 3.3 KB (3313 bytes)  
+	-	`sha256:7632de9d8f7cd0e3d488275738d1d458d0789db6c7a46fa38388141cad624f87`  
+		Last Modified: Thu, 17 Dec 2026 18:19:21 GMT  
+		Size: 3.3 KB (3310 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f411fb42cd69425c11d7717421b8bfceff504bdd3af88fa23e0ec1b79e219d0`  
-		Last Modified: Wed, 09 Dec 2026 17:22:58 GMT  
-		Size: 61.1 MB (61118259 bytes)  
+	-	`sha256:2fefadeb3a23a68997edc69b47e30fc33fc1dd824ffbe0010d94111551cd5254`  
+		Last Modified: Thu, 17 Dec 2026 18:19:22 GMT  
+		Size: 61.4 MB (61429497 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb023794584b513c19b27ab54ac7241f1615d8bda91237a727c38811a0b3b41f`  
-		Last Modified: Wed, 09 Dec 2026 17:22:55 GMT  
-		Size: 447.0 B  
+	-	`sha256:2c68887da9e532cb3ccecb5681328104887d9bf3fff761b967bf6a29abe5fe1c`  
+		Last Modified: Thu, 17 Dec 2026 18:19:21 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-trixie-slim` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:cdf7cff54c1972bf04baa7c8861d73d1f49362ee5d4cae34db9121e7feefa524
+$ docker pull node@sha256:e6d03b10f81d2d4e93c51cc732f30087901755ff91eb95ca34ef5260637ae228
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2231392 bytes)**  
+-	Total Size: **2.2 MB (2249329 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca43c1ee614ea5a0e38f7ecf0f6827b13663a43acd2a3ec422a32007d4da6cfe`
+-	Image ID: `sha256:8cc6f3d318c0a3253c3a50e5cd64e9fb1a2dde2242068852fa46d0a62af904ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3cf9ec1f4aa123c901e2e350b9c33b9432a1edfb817058c739dbb9e67fbba6e4`  
-		Last Modified: Wed, 09 Dec 2026 17:22:55 GMT  
-		Size: 2.2 MB (2210212 bytes)  
+	-	`sha256:2a27a11b297f756d60bf7d2b01050840bc0c4f62580d3b4fae59435fb074ff8d`  
+		Last Modified: Thu, 17 Dec 2026 18:19:21 GMT  
+		Size: 2.2 MB (2228300 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:de79ad7181a7d0ebaaad3366c3be02e4c8a12449502f198aa1ebf13e828717af`  
-		Last Modified: Wed, 09 Dec 2026 17:22:55 GMT  
-		Size: 21.2 KB (21180 bytes)  
+	-	`sha256:893cd69f088112d7ee8a6d7efd66ea23cea5ace558f6bdd2318d62680802c7dd`  
+		Last Modified: Thu, 17 Dec 2026 18:19:21 GMT  
+		Size: 21.0 KB (21029 bytes)  
 		MIME: application/vnd.in-toto+json
