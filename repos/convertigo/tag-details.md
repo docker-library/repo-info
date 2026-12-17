@@ -3,13 +3,13 @@
 # Tags of `convertigo`
 
 -	[`convertigo:8.4`](#convertigo84)
--	[`convertigo:8.4.8`](#convertigo848)
+-	[`convertigo:8.4.9`](#convertigo849)
 -	[`convertigo:latest`](#convertigolatest)
 
 ## `convertigo:8.4`
 
 ```console
-$ docker pull convertigo@sha256:aa0cd875d2ce21d78f4f3f03bf76ae0734c90c6d03839a290bb115cc66b8b084
+$ docker pull convertigo@sha256:19fa98b133645a2eee727fef90063422e03447301bc544502433a748922b141d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22,13 +22,13 @@ $ docker pull convertigo@sha256:aa0cd875d2ce21d78f4f3f03bf76ae0734c90c6d03839a29
 ### `convertigo:8.4` - linux; amd64
 
 ```console
-$ docker pull convertigo@sha256:1332cabdf49dc63a4926dd6400fa5b21b0f0d94bdc979bfcba86f484a34d6aff
+$ docker pull convertigo@sha256:4d2bbc616c80e2b5cb004c561c39a63e3de288943f49774c26a9c9e2e2869bfb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **328.7 MB (328733522 bytes)**  
+-	Total Size: **326.4 MB (326430321 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d947425d58e63a4570ff0f8bfb868e5cd312d242bf68ca8dd1791baf0b6d8c4f`
+-	Image ID: `sha256:11ff5287cc46efbd94e61b202e9b2204b4c69893ffaefaefe8fd798a365b71cf`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["convertigo"]`
 
@@ -91,41 +91,41 @@ EXPOSE map[8080/tcp:{}]
 ENTRYPOINT []
 # Wed, 16 Dec 2026 04:01:26 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 ENV SWT_GTK3=0
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:36 GMT
 RUN apt-get update -y   && apt-get install -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg     sudo     tini     unzip   && apt-get remove -y --purge libfreetype6   && apt-get autoremove -y   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:36 GMT
 RUN groupmod -n convertigo ubuntu   && usermod -l convertigo -d /home/convertigo -m ubuntu   && mkdir -p /workspace   && chown -R 1000:1000 /workspace   && chmod -R 777 /workspace   && echo "convertigo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/convertigo   && chmod 0440 /etc/sudoers.d/convertigo # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:37 GMT
 RUN sed -i.bak         -e '/protocol="AJP/d'         -e '/JasperListener/d'         -e 's,VersionLoggerListener" />,VersionLoggerListener" logArgs="false" />,'         -e 's/port="8080"/port="28080" maxThreads="64000" relaxedQueryChars="{}[]|"/'         -e 's,</Host>,  <Valve className="org.apache.catalina.valves.RemoteIpValve" />\n        <Valve className="org.apache.catalina.valves.ErrorReportValve"  errorCode.404="webapps/convertigo/404.html" errorCode.0="webapps/convertigo/error.html" showReport="false" showServerInfo="false" />\n      </Host>,'         -e 's,</Service>,<!--SSL<Connector port="28443" protocol="org.apache.coyote.http11.Http11AprProtocol" SSLEnabled="true" maxThreads="64000" relaxedQueryChars="{}[]|">\n      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />\n      <SSLHostConfig>\n        <Certificate certificateKeyFile="/certs/key.pem"\n                     certificateFile="/certs/cert.pem"\n                     certificateChainFile="/certs/chain.pem"\n                     type="RSA" />\n      </SSLHostConfig>\n    </Connector>SSL-->\n  </Service>,'         conf/server.xml     && sed -i.bak         -e 's,<Context>,<Context sessionCookiePath="/">,'         -e 's,</Context>,<Manager pathname="" /><CookieProcessor sameSiteCookies="unset" /></Context>,'         conf/context.xml     && rm -rf webapps/* bin/*.bat conf/server.xml.bak /tmp/*     && mkdir webapps/ROOT     && chown -R convertigo:convertigo conf temp work logs     && chmod -w conf/*     && chmod 777 conf/context.xml conf/server.xml # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
-ENV CONVERTIGO_VERSION=8.4.8
-# Wed, 16 Dec 2026 05:12:10 GMT
-ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.8/convertigo-8.4.8.war
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:37 GMT
+ENV CONVERTIGO_VERSION=8.4.9
+# Thu, 17 Dec 2026 19:51:37 GMT
+ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.9/convertigo-8.4.9.war
+# Thu, 17 Dec 2026 19:51:37 GMT
 ENV CONVERTIGO_GPG_KEYS=6A7779BB78FE368DF74B708FD4DA8FBEB64BF75F
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 RUN export GNUPGHOME="$(mktemp -d)"     && ( gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$CONVERTIGO_GPG_KEYS"     || gpg --batch --keyserver keyserver.pgp.com --recv-keys "$CONVERTIGO_GPG_KEYS" )     && curl -fSL -o /tmp/convertigo.war $CONVERTIGO_WAR_URL     && curl -fSL -o /tmp/convertigo.war.asc $CONVERTIGO_WAR_URL.asc     && gpg --batch --verify /tmp/convertigo.war.asc /tmp/convertigo.war     && mkdir -p webapps/ROOT webapps/convertigo     && mkdir /certs && chmod 777 /certs     && (cd webapps/convertigo         && unzip -q /tmp/convertigo.war         && chmod 777 WEB-INF/web.xml WEB-INF/lib WEB-INF/classes         && chmod -R a+rX WEB-INF/lib WEB-INF/classes         && rm -rf /tmp/*) # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 COPY ./root-index.html webapps/ROOT/index.html # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 COPY ./docker-entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 WORKDIR /workspace
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 VOLUME [/workspace]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 EXPOSE map[28080/tcp:{}]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 CMD ["convertigo"]
 ```
 
@@ -174,28 +174,28 @@ CMD ["convertigo"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:935b342d07a82c5f350a5865a1960796e0a3dc05d6445c41f6968bc1d7677e5e`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 6.8 MB (6846053 bytes)  
+	-	`sha256:70cd482ddc2d904fa34834bba88c995d52ffab32c39438467c318c1e09d85b97`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 6.8 MB (6846013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea4b232353135fd4b79217a26034581267798cc86aeb68a362c99a59002895bd`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 3.6 KB (3620 bytes)  
+	-	`sha256:6201ab12bc7ec50b4f19f7d971362a3f246a95e22e8f1f5db257560cefc50711`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 3.6 KB (3621 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2606ab401ffde3d11902c5de7374a16c4a6d1a4575695e10837cc002d13ac980`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 28.1 KB (28067 bytes)  
+	-	`sha256:eba0f92c586d3d21f5fb17f2343f12f8f0bceedbc6021e8fe9f768e43d148f15`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 28.1 KB (28066 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ddd6aa12d29c9a76e9ec48fc06f10904a9ad627554c7c909281fa5eecfcd1210`  
-		Last Modified: Wed, 16 Dec 2026 05:13:13 GMT  
-		Size: 164.5 MB (164502769 bytes)  
+	-	`sha256:7dfbbac68a1ac928180c27c48a6c0471be4ce8d760f4383fe7cef4f460a5aa1d`  
+		Last Modified: Thu, 17 Dec 2026 19:52:38 GMT  
+		Size: 162.2 MB (162199607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:75a206f6ab7fe9eb0a61f0fe0272442b0e006160390578650c6a2fedc5a91794`  
-		Last Modified: Wed, 16 Dec 2026 05:13:10 GMT  
-		Size: 449.0 B  
+	-	`sha256:1a3cbf502ff5c9f0dda6e2f06d3601db11c9369770b0ecd7f9ac1856e64e4649`  
+		Last Modified: Thu, 17 Dec 2026 19:52:36 GMT  
+		Size: 450.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cec767939a21393ae2fbb658d934bffd125d3939ea6d404d18cdd094af03dc86`  
-		Last Modified: Wed, 16 Dec 2026 05:13:10 GMT  
+	-	`sha256:496e3702073285ab739069a9068be8edc7fbb23f1a61c3805ca6ccdc0ca59c32`  
+		Last Modified: Thu, 17 Dec 2026 19:52:36 GMT  
 		Size: 2.8 KB (2819 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -206,37 +206,37 @@ CMD ["convertigo"]
 ### `convertigo:8.4` - unknown; unknown
 
 ```console
-$ docker pull convertigo@sha256:a7608512e95442c4d8df13eb2619ea19db268e0b3c0297c5e6b40449af4bec58
+$ docker pull convertigo@sha256:355eba04cbdf5d328e15ba6ae9348959bb188f40d3fc4dec6ad347f44744b0dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3854739 bytes)**  
+-	Total Size: **3.9 MB (3852944 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ee2f6446dd5340773d278bb7e67e153beb3884d30979b2339bd7ff3f8894d921`
+-	Image ID: `sha256:5a5dcf1cdd894dab89f965c506905e64976d194e82f8b87d9316834b2da86290`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:74941aea80d12d6b8fd95166add536615edc3361238fb06a31b673bc07d4a566`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 3.8 MB (3809153 bytes)  
+	-	`sha256:ae7ae5c488a2cd8bae4feda7b6cf0aa71ac42e0df56838545624b9ce7f663596`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 3.8 MB (3807358 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:602b9eb14b3c458f84712c744f176a29c860b33d476bd6bc712799bb9af5b9b1`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
+	-	`sha256:ac2c7579b704b224e9bbedf25dc4c2b30a944e90b3444c05458403875b1713b8`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
 		Size: 45.6 KB (45586 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `convertigo:8.4` - linux; arm64 variant v8
 
 ```console
-$ docker pull convertigo@sha256:026d3c6866b3f13da91f426706475c0cfdedcc9c2a2640d2b7dec163bdc05f64
+$ docker pull convertigo@sha256:7160508d639cbad7e29a5a533a57bd5543ecdff5b67137987bf85e026bf57a30
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **327.9 MB (327937143 bytes)**  
+-	Total Size: **325.6 MB (325634066 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:77325c1a7fc6f2667ea3a59e390c7b280f39b56865dd56fadd8ae6e7660b3ca9`
+-	Image ID: `sha256:6625edb592a961ac8f1147aa52918ecb3d1bf0d11e97c0a09985c42d5d32f62d`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["convertigo"]`
 
@@ -299,41 +299,41 @@ EXPOSE map[8080/tcp:{}]
 ENTRYPOINT []
 # Wed, 16 Dec 2026 04:31:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 ENV SWT_GTK3=0
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 16 Dec 2026 05:48:37 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN apt-get update -y   && apt-get install -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg     sudo     tini     unzip   && apt-get remove -y --purge libfreetype6   && apt-get autoremove -y   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN groupmod -n convertigo ubuntu   && usermod -l convertigo -d /home/convertigo -m ubuntu   && mkdir -p /workspace   && chown -R 1000:1000 /workspace   && chmod -R 777 /workspace   && echo "convertigo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/convertigo   && chmod 0440 /etc/sudoers.d/convertigo # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN sed -i.bak         -e '/protocol="AJP/d'         -e '/JasperListener/d'         -e 's,VersionLoggerListener" />,VersionLoggerListener" logArgs="false" />,'         -e 's/port="8080"/port="28080" maxThreads="64000" relaxedQueryChars="{}[]|"/'         -e 's,</Host>,  <Valve className="org.apache.catalina.valves.RemoteIpValve" />\n        <Valve className="org.apache.catalina.valves.ErrorReportValve"  errorCode.404="webapps/convertigo/404.html" errorCode.0="webapps/convertigo/error.html" showReport="false" showServerInfo="false" />\n      </Host>,'         -e 's,</Service>,<!--SSL<Connector port="28443" protocol="org.apache.coyote.http11.Http11AprProtocol" SSLEnabled="true" maxThreads="64000" relaxedQueryChars="{}[]|">\n      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />\n      <SSLHostConfig>\n        <Certificate certificateKeyFile="/certs/key.pem"\n                     certificateFile="/certs/cert.pem"\n                     certificateChainFile="/certs/chain.pem"\n                     type="RSA" />\n      </SSLHostConfig>\n    </Connector>SSL-->\n  </Service>,'         conf/server.xml     && sed -i.bak         -e 's,<Context>,<Context sessionCookiePath="/">,'         -e 's,</Context>,<Manager pathname="" /><CookieProcessor sameSiteCookies="unset" /></Context>,'         conf/context.xml     && rm -rf webapps/* bin/*.bat conf/server.xml.bak /tmp/*     && mkdir webapps/ROOT     && chown -R convertigo:convertigo conf temp work logs     && chmod -w conf/*     && chmod 777 conf/context.xml conf/server.xml # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
-ENV CONVERTIGO_VERSION=8.4.8
-# Wed, 16 Dec 2026 05:48:38 GMT
-ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.8/convertigo-8.4.8.war
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
+ENV CONVERTIGO_VERSION=8.4.9
+# Thu, 17 Dec 2026 19:52:03 GMT
+ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.9/convertigo-8.4.9.war
+# Thu, 17 Dec 2026 19:52:03 GMT
 ENV CONVERTIGO_GPG_KEYS=6A7779BB78FE368DF74B708FD4DA8FBEB64BF75F
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 RUN export GNUPGHOME="$(mktemp -d)"     && ( gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$CONVERTIGO_GPG_KEYS"     || gpg --batch --keyserver keyserver.pgp.com --recv-keys "$CONVERTIGO_GPG_KEYS" )     && curl -fSL -o /tmp/convertigo.war $CONVERTIGO_WAR_URL     && curl -fSL -o /tmp/convertigo.war.asc $CONVERTIGO_WAR_URL.asc     && gpg --batch --verify /tmp/convertigo.war.asc /tmp/convertigo.war     && mkdir -p webapps/ROOT webapps/convertigo     && mkdir /certs && chmod 777 /certs     && (cd webapps/convertigo         && unzip -q /tmp/convertigo.war         && chmod 777 WEB-INF/web.xml WEB-INF/lib WEB-INF/classes         && chmod -R a+rX WEB-INF/lib WEB-INF/classes         && rm -rf /tmp/*) # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 COPY ./root-index.html webapps/ROOT/index.html # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 COPY ./docker-entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 WORKDIR /workspace
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 VOLUME [/workspace]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 EXPOSE map[28080/tcp:{}]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 CMD ["convertigo"]
 ```
 
@@ -382,28 +382,28 @@ CMD ["convertigo"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a8568e71975379959ae38844c0190047638e2e15b4cc2cf46718585ec581c69`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 6.8 MB (6776044 bytes)  
+	-	`sha256:92a5fb4fc5c0ed9b67974822f7b2ab13c14ffc5177a082519a4b6ed3ef911f61`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 6.8 MB (6776116 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:15e6cd79f16f797f167d60f60d062d395ffc75afa859a8a4895039a0370d2373`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 3.6 KB (3619 bytes)  
+	-	`sha256:be24b2bcfea0e17ccb09758ffb3f44a4d7bdff1bb0bea08e85a217528c60afbf`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 3.6 KB (3618 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bee21a2e1485b318fcab3e56529524a9fab4dd1df9f56a1b6d2b3155f01fb8a0`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
+	-	`sha256:ddd0c4fa1a9fa2bd0cb2768a5a0bb7446e11628ddcec7b38fb7ee26e95e7a5c2`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
 		Size: 28.1 KB (28066 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:706bb5c0723bc383d37e6afc1e4bdf97c338cbd68b0ebf614287efb40f2aebb9`  
-		Last Modified: Wed, 16 Dec 2026 05:49:38 GMT  
-		Size: 164.5 MB (164502753 bytes)  
+	-	`sha256:2c21dad4585b638dff2e0b30c72312dfc84d68617f5e2ef86a62b8c8d1911a18`  
+		Last Modified: Thu, 17 Dec 2026 19:53:03 GMT  
+		Size: 162.2 MB (162199602 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2c41564453ad117c25b93939385e53c7c2fea52b35334e2896e89ee5583a37a9`  
-		Last Modified: Wed, 16 Dec 2026 05:49:35 GMT  
-		Size: 446.0 B  
+	-	`sha256:d4f5922f73f6677fc1561fcf489c8af818e31cba8535862fbbf4defed7fc6a89`  
+		Last Modified: Thu, 17 Dec 2026 19:53:00 GMT  
+		Size: 449.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f93c3000d096e50a11df78cd7ceff0cf35d500d34f665190c7c5252a10ec83b`  
-		Last Modified: Wed, 16 Dec 2026 05:49:35 GMT  
+	-	`sha256:51de25893b120b84bc3f529d2d74c91766a6c7be9bcda85f53dc1d73ebfb2337`  
+		Last Modified: Thu, 17 Dec 2026 19:53:00 GMT  
 		Size: 2.8 KB (2819 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -414,31 +414,31 @@ CMD ["convertigo"]
 ### `convertigo:8.4` - unknown; unknown
 
 ```console
-$ docker pull convertigo@sha256:5d92ec9aefe141c61d96995c2d2cdf196d601d4906072b220e8cc698f2284087
+$ docker pull convertigo@sha256:d3679f8fc89154b0a72a1adb4da99ec76e3a7ed4070d79c96bb19f79c98e62ae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.0 MB (3986394 bytes)**  
+-	Total Size: **4.0 MB (3984599 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6539e96cd6f3c04279b0351cd94b9b1396c179acb565853e5306af548ced0de0`
+-	Image ID: `sha256:09ae9356292ddda6c707338be3cca766cead435e7dc769310e8751eaf8bb6f36`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ea6b6e55439990431a405beb020e4fbb0affc177802009e29268404f484606b`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 3.9 MB (3940656 bytes)  
+	-	`sha256:c70d0dc4fa11fa3f3617fa8b8b1dc0e585717e7f04e7fea9dc9257f530e88bc4`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 3.9 MB (3938861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c138efcaec94bce38472b5cf694ec78752d7db77da6c7627e785b71c84901481`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
+	-	`sha256:7ef8a20d5c4515d52743ae059c4088234236c206ae3356cccccbea0614e53698`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
 		Size: 45.7 KB (45738 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `convertigo:8.4.8`
+## `convertigo:8.4.9`
 
 ```console
-$ docker pull convertigo@sha256:aa0cd875d2ce21d78f4f3f03bf76ae0734c90c6d03839a290bb115cc66b8b084
+$ docker pull convertigo@sha256:19fa98b133645a2eee727fef90063422e03447301bc544502433a748922b141d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -448,16 +448,16 @@ $ docker pull convertigo@sha256:aa0cd875d2ce21d78f4f3f03bf76ae0734c90c6d03839a29
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `convertigo:8.4.8` - linux; amd64
+### `convertigo:8.4.9` - linux; amd64
 
 ```console
-$ docker pull convertigo@sha256:1332cabdf49dc63a4926dd6400fa5b21b0f0d94bdc979bfcba86f484a34d6aff
+$ docker pull convertigo@sha256:4d2bbc616c80e2b5cb004c561c39a63e3de288943f49774c26a9c9e2e2869bfb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **328.7 MB (328733522 bytes)**  
+-	Total Size: **326.4 MB (326430321 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d947425d58e63a4570ff0f8bfb868e5cd312d242bf68ca8dd1791baf0b6d8c4f`
+-	Image ID: `sha256:11ff5287cc46efbd94e61b202e9b2204b4c69893ffaefaefe8fd798a365b71cf`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["convertigo"]`
 
@@ -520,41 +520,41 @@ EXPOSE map[8080/tcp:{}]
 ENTRYPOINT []
 # Wed, 16 Dec 2026 04:01:26 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 ENV SWT_GTK3=0
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:36 GMT
 RUN apt-get update -y   && apt-get install -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg     sudo     tini     unzip   && apt-get remove -y --purge libfreetype6   && apt-get autoremove -y   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:36 GMT
 RUN groupmod -n convertigo ubuntu   && usermod -l convertigo -d /home/convertigo -m ubuntu   && mkdir -p /workspace   && chown -R 1000:1000 /workspace   && chmod -R 777 /workspace   && echo "convertigo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/convertigo   && chmod 0440 /etc/sudoers.d/convertigo # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:37 GMT
 RUN sed -i.bak         -e '/protocol="AJP/d'         -e '/JasperListener/d'         -e 's,VersionLoggerListener" />,VersionLoggerListener" logArgs="false" />,'         -e 's/port="8080"/port="28080" maxThreads="64000" relaxedQueryChars="{}[]|"/'         -e 's,</Host>,  <Valve className="org.apache.catalina.valves.RemoteIpValve" />\n        <Valve className="org.apache.catalina.valves.ErrorReportValve"  errorCode.404="webapps/convertigo/404.html" errorCode.0="webapps/convertigo/error.html" showReport="false" showServerInfo="false" />\n      </Host>,'         -e 's,</Service>,<!--SSL<Connector port="28443" protocol="org.apache.coyote.http11.Http11AprProtocol" SSLEnabled="true" maxThreads="64000" relaxedQueryChars="{}[]|">\n      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />\n      <SSLHostConfig>\n        <Certificate certificateKeyFile="/certs/key.pem"\n                     certificateFile="/certs/cert.pem"\n                     certificateChainFile="/certs/chain.pem"\n                     type="RSA" />\n      </SSLHostConfig>\n    </Connector>SSL-->\n  </Service>,'         conf/server.xml     && sed -i.bak         -e 's,<Context>,<Context sessionCookiePath="/">,'         -e 's,</Context>,<Manager pathname="" /><CookieProcessor sameSiteCookies="unset" /></Context>,'         conf/context.xml     && rm -rf webapps/* bin/*.bat conf/server.xml.bak /tmp/*     && mkdir webapps/ROOT     && chown -R convertigo:convertigo conf temp work logs     && chmod -w conf/*     && chmod 777 conf/context.xml conf/server.xml # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
-ENV CONVERTIGO_VERSION=8.4.8
-# Wed, 16 Dec 2026 05:12:10 GMT
-ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.8/convertigo-8.4.8.war
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:37 GMT
+ENV CONVERTIGO_VERSION=8.4.9
+# Thu, 17 Dec 2026 19:51:37 GMT
+ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.9/convertigo-8.4.9.war
+# Thu, 17 Dec 2026 19:51:37 GMT
 ENV CONVERTIGO_GPG_KEYS=6A7779BB78FE368DF74B708FD4DA8FBEB64BF75F
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 RUN export GNUPGHOME="$(mktemp -d)"     && ( gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$CONVERTIGO_GPG_KEYS"     || gpg --batch --keyserver keyserver.pgp.com --recv-keys "$CONVERTIGO_GPG_KEYS" )     && curl -fSL -o /tmp/convertigo.war $CONVERTIGO_WAR_URL     && curl -fSL -o /tmp/convertigo.war.asc $CONVERTIGO_WAR_URL.asc     && gpg --batch --verify /tmp/convertigo.war.asc /tmp/convertigo.war     && mkdir -p webapps/ROOT webapps/convertigo     && mkdir /certs && chmod 777 /certs     && (cd webapps/convertigo         && unzip -q /tmp/convertigo.war         && chmod 777 WEB-INF/web.xml WEB-INF/lib WEB-INF/classes         && chmod -R a+rX WEB-INF/lib WEB-INF/classes         && rm -rf /tmp/*) # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 COPY ./root-index.html webapps/ROOT/index.html # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 COPY ./docker-entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 WORKDIR /workspace
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 VOLUME [/workspace]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 EXPOSE map[28080/tcp:{}]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 CMD ["convertigo"]
 ```
 
@@ -603,28 +603,28 @@ CMD ["convertigo"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:935b342d07a82c5f350a5865a1960796e0a3dc05d6445c41f6968bc1d7677e5e`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 6.8 MB (6846053 bytes)  
+	-	`sha256:70cd482ddc2d904fa34834bba88c995d52ffab32c39438467c318c1e09d85b97`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 6.8 MB (6846013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea4b232353135fd4b79217a26034581267798cc86aeb68a362c99a59002895bd`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 3.6 KB (3620 bytes)  
+	-	`sha256:6201ab12bc7ec50b4f19f7d971362a3f246a95e22e8f1f5db257560cefc50711`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 3.6 KB (3621 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2606ab401ffde3d11902c5de7374a16c4a6d1a4575695e10837cc002d13ac980`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 28.1 KB (28067 bytes)  
+	-	`sha256:eba0f92c586d3d21f5fb17f2343f12f8f0bceedbc6021e8fe9f768e43d148f15`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 28.1 KB (28066 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ddd6aa12d29c9a76e9ec48fc06f10904a9ad627554c7c909281fa5eecfcd1210`  
-		Last Modified: Wed, 16 Dec 2026 05:13:13 GMT  
-		Size: 164.5 MB (164502769 bytes)  
+	-	`sha256:7dfbbac68a1ac928180c27c48a6c0471be4ce8d760f4383fe7cef4f460a5aa1d`  
+		Last Modified: Thu, 17 Dec 2026 19:52:38 GMT  
+		Size: 162.2 MB (162199607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:75a206f6ab7fe9eb0a61f0fe0272442b0e006160390578650c6a2fedc5a91794`  
-		Last Modified: Wed, 16 Dec 2026 05:13:10 GMT  
-		Size: 449.0 B  
+	-	`sha256:1a3cbf502ff5c9f0dda6e2f06d3601db11c9369770b0ecd7f9ac1856e64e4649`  
+		Last Modified: Thu, 17 Dec 2026 19:52:36 GMT  
+		Size: 450.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cec767939a21393ae2fbb658d934bffd125d3939ea6d404d18cdd094af03dc86`  
-		Last Modified: Wed, 16 Dec 2026 05:13:10 GMT  
+	-	`sha256:496e3702073285ab739069a9068be8edc7fbb23f1a61c3805ca6ccdc0ca59c32`  
+		Last Modified: Thu, 17 Dec 2026 19:52:36 GMT  
 		Size: 2.8 KB (2819 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -632,40 +632,40 @@ CMD ["convertigo"]
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `convertigo:8.4.8` - unknown; unknown
+### `convertigo:8.4.9` - unknown; unknown
 
 ```console
-$ docker pull convertigo@sha256:a7608512e95442c4d8df13eb2619ea19db268e0b3c0297c5e6b40449af4bec58
+$ docker pull convertigo@sha256:355eba04cbdf5d328e15ba6ae9348959bb188f40d3fc4dec6ad347f44744b0dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3854739 bytes)**  
+-	Total Size: **3.9 MB (3852944 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ee2f6446dd5340773d278bb7e67e153beb3884d30979b2339bd7ff3f8894d921`
+-	Image ID: `sha256:5a5dcf1cdd894dab89f965c506905e64976d194e82f8b87d9316834b2da86290`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:74941aea80d12d6b8fd95166add536615edc3361238fb06a31b673bc07d4a566`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 3.8 MB (3809153 bytes)  
+	-	`sha256:ae7ae5c488a2cd8bae4feda7b6cf0aa71ac42e0df56838545624b9ce7f663596`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 3.8 MB (3807358 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:602b9eb14b3c458f84712c744f176a29c860b33d476bd6bc712799bb9af5b9b1`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
+	-	`sha256:ac2c7579b704b224e9bbedf25dc4c2b30a944e90b3444c05458403875b1713b8`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
 		Size: 45.6 KB (45586 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `convertigo:8.4.8` - linux; arm64 variant v8
+### `convertigo:8.4.9` - linux; arm64 variant v8
 
 ```console
-$ docker pull convertigo@sha256:026d3c6866b3f13da91f426706475c0cfdedcc9c2a2640d2b7dec163bdc05f64
+$ docker pull convertigo@sha256:7160508d639cbad7e29a5a533a57bd5543ecdff5b67137987bf85e026bf57a30
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **327.9 MB (327937143 bytes)**  
+-	Total Size: **325.6 MB (325634066 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:77325c1a7fc6f2667ea3a59e390c7b280f39b56865dd56fadd8ae6e7660b3ca9`
+-	Image ID: `sha256:6625edb592a961ac8f1147aa52918ecb3d1bf0d11e97c0a09985c42d5d32f62d`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["convertigo"]`
 
@@ -728,41 +728,41 @@ EXPOSE map[8080/tcp:{}]
 ENTRYPOINT []
 # Wed, 16 Dec 2026 04:31:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 ENV SWT_GTK3=0
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 16 Dec 2026 05:48:37 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN apt-get update -y   && apt-get install -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg     sudo     tini     unzip   && apt-get remove -y --purge libfreetype6   && apt-get autoremove -y   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN groupmod -n convertigo ubuntu   && usermod -l convertigo -d /home/convertigo -m ubuntu   && mkdir -p /workspace   && chown -R 1000:1000 /workspace   && chmod -R 777 /workspace   && echo "convertigo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/convertigo   && chmod 0440 /etc/sudoers.d/convertigo # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN sed -i.bak         -e '/protocol="AJP/d'         -e '/JasperListener/d'         -e 's,VersionLoggerListener" />,VersionLoggerListener" logArgs="false" />,'         -e 's/port="8080"/port="28080" maxThreads="64000" relaxedQueryChars="{}[]|"/'         -e 's,</Host>,  <Valve className="org.apache.catalina.valves.RemoteIpValve" />\n        <Valve className="org.apache.catalina.valves.ErrorReportValve"  errorCode.404="webapps/convertigo/404.html" errorCode.0="webapps/convertigo/error.html" showReport="false" showServerInfo="false" />\n      </Host>,'         -e 's,</Service>,<!--SSL<Connector port="28443" protocol="org.apache.coyote.http11.Http11AprProtocol" SSLEnabled="true" maxThreads="64000" relaxedQueryChars="{}[]|">\n      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />\n      <SSLHostConfig>\n        <Certificate certificateKeyFile="/certs/key.pem"\n                     certificateFile="/certs/cert.pem"\n                     certificateChainFile="/certs/chain.pem"\n                     type="RSA" />\n      </SSLHostConfig>\n    </Connector>SSL-->\n  </Service>,'         conf/server.xml     && sed -i.bak         -e 's,<Context>,<Context sessionCookiePath="/">,'         -e 's,</Context>,<Manager pathname="" /><CookieProcessor sameSiteCookies="unset" /></Context>,'         conf/context.xml     && rm -rf webapps/* bin/*.bat conf/server.xml.bak /tmp/*     && mkdir webapps/ROOT     && chown -R convertigo:convertigo conf temp work logs     && chmod -w conf/*     && chmod 777 conf/context.xml conf/server.xml # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
-ENV CONVERTIGO_VERSION=8.4.8
-# Wed, 16 Dec 2026 05:48:38 GMT
-ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.8/convertigo-8.4.8.war
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
+ENV CONVERTIGO_VERSION=8.4.9
+# Thu, 17 Dec 2026 19:52:03 GMT
+ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.9/convertigo-8.4.9.war
+# Thu, 17 Dec 2026 19:52:03 GMT
 ENV CONVERTIGO_GPG_KEYS=6A7779BB78FE368DF74B708FD4DA8FBEB64BF75F
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 RUN export GNUPGHOME="$(mktemp -d)"     && ( gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$CONVERTIGO_GPG_KEYS"     || gpg --batch --keyserver keyserver.pgp.com --recv-keys "$CONVERTIGO_GPG_KEYS" )     && curl -fSL -o /tmp/convertigo.war $CONVERTIGO_WAR_URL     && curl -fSL -o /tmp/convertigo.war.asc $CONVERTIGO_WAR_URL.asc     && gpg --batch --verify /tmp/convertigo.war.asc /tmp/convertigo.war     && mkdir -p webapps/ROOT webapps/convertigo     && mkdir /certs && chmod 777 /certs     && (cd webapps/convertigo         && unzip -q /tmp/convertigo.war         && chmod 777 WEB-INF/web.xml WEB-INF/lib WEB-INF/classes         && chmod -R a+rX WEB-INF/lib WEB-INF/classes         && rm -rf /tmp/*) # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 COPY ./root-index.html webapps/ROOT/index.html # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 COPY ./docker-entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 WORKDIR /workspace
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 VOLUME [/workspace]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 EXPOSE map[28080/tcp:{}]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 CMD ["convertigo"]
 ```
 
@@ -811,28 +811,28 @@ CMD ["convertigo"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a8568e71975379959ae38844c0190047638e2e15b4cc2cf46718585ec581c69`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 6.8 MB (6776044 bytes)  
+	-	`sha256:92a5fb4fc5c0ed9b67974822f7b2ab13c14ffc5177a082519a4b6ed3ef911f61`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 6.8 MB (6776116 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:15e6cd79f16f797f167d60f60d062d395ffc75afa859a8a4895039a0370d2373`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 3.6 KB (3619 bytes)  
+	-	`sha256:be24b2bcfea0e17ccb09758ffb3f44a4d7bdff1bb0bea08e85a217528c60afbf`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 3.6 KB (3618 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bee21a2e1485b318fcab3e56529524a9fab4dd1df9f56a1b6d2b3155f01fb8a0`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
+	-	`sha256:ddd0c4fa1a9fa2bd0cb2768a5a0bb7446e11628ddcec7b38fb7ee26e95e7a5c2`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
 		Size: 28.1 KB (28066 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:706bb5c0723bc383d37e6afc1e4bdf97c338cbd68b0ebf614287efb40f2aebb9`  
-		Last Modified: Wed, 16 Dec 2026 05:49:38 GMT  
-		Size: 164.5 MB (164502753 bytes)  
+	-	`sha256:2c21dad4585b638dff2e0b30c72312dfc84d68617f5e2ef86a62b8c8d1911a18`  
+		Last Modified: Thu, 17 Dec 2026 19:53:03 GMT  
+		Size: 162.2 MB (162199602 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2c41564453ad117c25b93939385e53c7c2fea52b35334e2896e89ee5583a37a9`  
-		Last Modified: Wed, 16 Dec 2026 05:49:35 GMT  
-		Size: 446.0 B  
+	-	`sha256:d4f5922f73f6677fc1561fcf489c8af818e31cba8535862fbbf4defed7fc6a89`  
+		Last Modified: Thu, 17 Dec 2026 19:53:00 GMT  
+		Size: 449.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f93c3000d096e50a11df78cd7ceff0cf35d500d34f665190c7c5252a10ec83b`  
-		Last Modified: Wed, 16 Dec 2026 05:49:35 GMT  
+	-	`sha256:51de25893b120b84bc3f529d2d74c91766a6c7be9bcda85f53dc1d73ebfb2337`  
+		Last Modified: Thu, 17 Dec 2026 19:53:00 GMT  
 		Size: 2.8 KB (2819 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -840,34 +840,34 @@ CMD ["convertigo"]
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `convertigo:8.4.8` - unknown; unknown
+### `convertigo:8.4.9` - unknown; unknown
 
 ```console
-$ docker pull convertigo@sha256:5d92ec9aefe141c61d96995c2d2cdf196d601d4906072b220e8cc698f2284087
+$ docker pull convertigo@sha256:d3679f8fc89154b0a72a1adb4da99ec76e3a7ed4070d79c96bb19f79c98e62ae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.0 MB (3986394 bytes)**  
+-	Total Size: **4.0 MB (3984599 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6539e96cd6f3c04279b0351cd94b9b1396c179acb565853e5306af548ced0de0`
+-	Image ID: `sha256:09ae9356292ddda6c707338be3cca766cead435e7dc769310e8751eaf8bb6f36`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ea6b6e55439990431a405beb020e4fbb0affc177802009e29268404f484606b`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 3.9 MB (3940656 bytes)  
+	-	`sha256:c70d0dc4fa11fa3f3617fa8b8b1dc0e585717e7f04e7fea9dc9257f530e88bc4`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 3.9 MB (3938861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c138efcaec94bce38472b5cf694ec78752d7db77da6c7627e785b71c84901481`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
+	-	`sha256:7ef8a20d5c4515d52743ae059c4088234236c206ae3356cccccbea0614e53698`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
 		Size: 45.7 KB (45738 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `convertigo:latest`
 
 ```console
-$ docker pull convertigo@sha256:aa0cd875d2ce21d78f4f3f03bf76ae0734c90c6d03839a290bb115cc66b8b084
+$ docker pull convertigo@sha256:19fa98b133645a2eee727fef90063422e03447301bc544502433a748922b141d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -880,13 +880,13 @@ $ docker pull convertigo@sha256:aa0cd875d2ce21d78f4f3f03bf76ae0734c90c6d03839a29
 ### `convertigo:latest` - linux; amd64
 
 ```console
-$ docker pull convertigo@sha256:1332cabdf49dc63a4926dd6400fa5b21b0f0d94bdc979bfcba86f484a34d6aff
+$ docker pull convertigo@sha256:4d2bbc616c80e2b5cb004c561c39a63e3de288943f49774c26a9c9e2e2869bfb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **328.7 MB (328733522 bytes)**  
+-	Total Size: **326.4 MB (326430321 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d947425d58e63a4570ff0f8bfb868e5cd312d242bf68ca8dd1791baf0b6d8c4f`
+-	Image ID: `sha256:11ff5287cc46efbd94e61b202e9b2204b4c69893ffaefaefe8fd798a365b71cf`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["convertigo"]`
 
@@ -949,41 +949,41 @@ EXPOSE map[8080/tcp:{}]
 ENTRYPOINT []
 # Wed, 16 Dec 2026 04:01:26 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 ENV SWT_GTK3=0
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 16 Dec 2026 05:11:40 GMT
+# Thu, 17 Dec 2026 19:50:55 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:36 GMT
 RUN apt-get update -y   && apt-get install -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg     sudo     tini     unzip   && apt-get remove -y --purge libfreetype6   && apt-get autoremove -y   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:36 GMT
 RUN groupmod -n convertigo ubuntu   && usermod -l convertigo -d /home/convertigo -m ubuntu   && mkdir -p /workspace   && chown -R 1000:1000 /workspace   && chmod -R 777 /workspace   && echo "convertigo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/convertigo   && chmod 0440 /etc/sudoers.d/convertigo # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:37 GMT
 RUN sed -i.bak         -e '/protocol="AJP/d'         -e '/JasperListener/d'         -e 's,VersionLoggerListener" />,VersionLoggerListener" logArgs="false" />,'         -e 's/port="8080"/port="28080" maxThreads="64000" relaxedQueryChars="{}[]|"/'         -e 's,</Host>,  <Valve className="org.apache.catalina.valves.RemoteIpValve" />\n        <Valve className="org.apache.catalina.valves.ErrorReportValve"  errorCode.404="webapps/convertigo/404.html" errorCode.0="webapps/convertigo/error.html" showReport="false" showServerInfo="false" />\n      </Host>,'         -e 's,</Service>,<!--SSL<Connector port="28443" protocol="org.apache.coyote.http11.Http11AprProtocol" SSLEnabled="true" maxThreads="64000" relaxedQueryChars="{}[]|">\n      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />\n      <SSLHostConfig>\n        <Certificate certificateKeyFile="/certs/key.pem"\n                     certificateFile="/certs/cert.pem"\n                     certificateChainFile="/certs/chain.pem"\n                     type="RSA" />\n      </SSLHostConfig>\n    </Connector>SSL-->\n  </Service>,'         conf/server.xml     && sed -i.bak         -e 's,<Context>,<Context sessionCookiePath="/">,'         -e 's,</Context>,<Manager pathname="" /><CookieProcessor sameSiteCookies="unset" /></Context>,'         conf/context.xml     && rm -rf webapps/* bin/*.bat conf/server.xml.bak /tmp/*     && mkdir webapps/ROOT     && chown -R convertigo:convertigo conf temp work logs     && chmod -w conf/*     && chmod 777 conf/context.xml conf/server.xml # buildkit
-# Wed, 16 Dec 2026 05:12:10 GMT
-ENV CONVERTIGO_VERSION=8.4.8
-# Wed, 16 Dec 2026 05:12:10 GMT
-ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.8/convertigo-8.4.8.war
-# Wed, 16 Dec 2026 05:12:10 GMT
+# Thu, 17 Dec 2026 19:51:37 GMT
+ENV CONVERTIGO_VERSION=8.4.9
+# Thu, 17 Dec 2026 19:51:37 GMT
+ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.9/convertigo-8.4.9.war
+# Thu, 17 Dec 2026 19:51:37 GMT
 ENV CONVERTIGO_GPG_KEYS=6A7779BB78FE368DF74B708FD4DA8FBEB64BF75F
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 RUN export GNUPGHOME="$(mktemp -d)"     && ( gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$CONVERTIGO_GPG_KEYS"     || gpg --batch --keyserver keyserver.pgp.com --recv-keys "$CONVERTIGO_GPG_KEYS" )     && curl -fSL -o /tmp/convertigo.war $CONVERTIGO_WAR_URL     && curl -fSL -o /tmp/convertigo.war.asc $CONVERTIGO_WAR_URL.asc     && gpg --batch --verify /tmp/convertigo.war.asc /tmp/convertigo.war     && mkdir -p webapps/ROOT webapps/convertigo     && mkdir /certs && chmod 777 /certs     && (cd webapps/convertigo         && unzip -q /tmp/convertigo.war         && chmod 777 WEB-INF/web.xml WEB-INF/lib WEB-INF/classes         && chmod -R a+rX WEB-INF/lib WEB-INF/classes         && rm -rf /tmp/*) # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 COPY ./root-index.html webapps/ROOT/index.html # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 COPY ./docker-entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 WORKDIR /workspace
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 VOLUME [/workspace]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 EXPOSE map[28080/tcp:{}]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 05:12:19 GMT
+# Thu, 17 Dec 2026 19:51:44 GMT
 CMD ["convertigo"]
 ```
 
@@ -1032,28 +1032,28 @@ CMD ["convertigo"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:935b342d07a82c5f350a5865a1960796e0a3dc05d6445c41f6968bc1d7677e5e`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 6.8 MB (6846053 bytes)  
+	-	`sha256:70cd482ddc2d904fa34834bba88c995d52ffab32c39438467c318c1e09d85b97`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 6.8 MB (6846013 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea4b232353135fd4b79217a26034581267798cc86aeb68a362c99a59002895bd`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 3.6 KB (3620 bytes)  
+	-	`sha256:6201ab12bc7ec50b4f19f7d971362a3f246a95e22e8f1f5db257560cefc50711`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 3.6 KB (3621 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2606ab401ffde3d11902c5de7374a16c4a6d1a4575695e10837cc002d13ac980`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 28.1 KB (28067 bytes)  
+	-	`sha256:eba0f92c586d3d21f5fb17f2343f12f8f0bceedbc6021e8fe9f768e43d148f15`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 28.1 KB (28066 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ddd6aa12d29c9a76e9ec48fc06f10904a9ad627554c7c909281fa5eecfcd1210`  
-		Last Modified: Wed, 16 Dec 2026 05:13:13 GMT  
-		Size: 164.5 MB (164502769 bytes)  
+	-	`sha256:7dfbbac68a1ac928180c27c48a6c0471be4ce8d760f4383fe7cef4f460a5aa1d`  
+		Last Modified: Thu, 17 Dec 2026 19:52:38 GMT  
+		Size: 162.2 MB (162199607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:75a206f6ab7fe9eb0a61f0fe0272442b0e006160390578650c6a2fedc5a91794`  
-		Last Modified: Wed, 16 Dec 2026 05:13:10 GMT  
-		Size: 449.0 B  
+	-	`sha256:1a3cbf502ff5c9f0dda6e2f06d3601db11c9369770b0ecd7f9ac1856e64e4649`  
+		Last Modified: Thu, 17 Dec 2026 19:52:36 GMT  
+		Size: 450.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cec767939a21393ae2fbb658d934bffd125d3939ea6d404d18cdd094af03dc86`  
-		Last Modified: Wed, 16 Dec 2026 05:13:10 GMT  
+	-	`sha256:496e3702073285ab739069a9068be8edc7fbb23f1a61c3805ca6ccdc0ca59c32`  
+		Last Modified: Thu, 17 Dec 2026 19:52:36 GMT  
 		Size: 2.8 KB (2819 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -1064,37 +1064,37 @@ CMD ["convertigo"]
 ### `convertigo:latest` - unknown; unknown
 
 ```console
-$ docker pull convertigo@sha256:a7608512e95442c4d8df13eb2619ea19db268e0b3c0297c5e6b40449af4bec58
+$ docker pull convertigo@sha256:355eba04cbdf5d328e15ba6ae9348959bb188f40d3fc4dec6ad347f44744b0dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3854739 bytes)**  
+-	Total Size: **3.9 MB (3852944 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ee2f6446dd5340773d278bb7e67e153beb3884d30979b2339bd7ff3f8894d921`
+-	Image ID: `sha256:5a5dcf1cdd894dab89f965c506905e64976d194e82f8b87d9316834b2da86290`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:74941aea80d12d6b8fd95166add536615edc3361238fb06a31b673bc07d4a566`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
-		Size: 3.8 MB (3809153 bytes)  
+	-	`sha256:ae7ae5c488a2cd8bae4feda7b6cf0aa71ac42e0df56838545624b9ce7f663596`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
+		Size: 3.8 MB (3807358 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:602b9eb14b3c458f84712c744f176a29c860b33d476bd6bc712799bb9af5b9b1`  
-		Last Modified: Wed, 16 Dec 2026 05:13:09 GMT  
+	-	`sha256:ac2c7579b704b224e9bbedf25dc4c2b30a944e90b3444c05458403875b1713b8`  
+		Last Modified: Thu, 17 Dec 2026 19:52:34 GMT  
 		Size: 45.6 KB (45586 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `convertigo:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull convertigo@sha256:026d3c6866b3f13da91f426706475c0cfdedcc9c2a2640d2b7dec163bdc05f64
+$ docker pull convertigo@sha256:7160508d639cbad7e29a5a533a57bd5543ecdff5b67137987bf85e026bf57a30
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **327.9 MB (327937143 bytes)**  
+-	Total Size: **325.6 MB (325634066 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:77325c1a7fc6f2667ea3a59e390c7b280f39b56865dd56fadd8ae6e7660b3ca9`
+-	Image ID: `sha256:6625edb592a961ac8f1147aa52918ecb3d1bf0d11e97c0a09985c42d5d32f62d`
 -	Entrypoint: `["tini","--","\/docker-entrypoint.sh"]`
 -	Default Command: `["convertigo"]`
 
@@ -1157,41 +1157,41 @@ EXPOSE map[8080/tcp:{}]
 ENTRYPOINT []
 # Wed, 16 Dec 2026 04:31:42 GMT
 CMD ["catalina.sh" "run"]
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 ENV SWT_GTK3=0
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 ENV CATALINA_HOME=/usr/local/tomcat
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 RUN mkdir -p "$CATALINA_HOME" # buildkit
-# Wed, 16 Dec 2026 05:48:07 GMT
+# Thu, 17 Dec 2026 19:51:13 GMT
 WORKDIR /usr/local/tomcat
-# Wed, 16 Dec 2026 05:48:37 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN apt-get update -y   && apt-get install -y --no-install-recommends     ca-certificates     curl     dirmngr     gnupg     sudo     tini     unzip   && apt-get remove -y --purge libfreetype6   && apt-get autoremove -y   && rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN groupmod -n convertigo ubuntu   && usermod -l convertigo -d /home/convertigo -m ubuntu   && mkdir -p /workspace   && chown -R 1000:1000 /workspace   && chmod -R 777 /workspace   && echo "convertigo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/convertigo   && chmod 0440 /etc/sudoers.d/convertigo # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
 RUN sed -i.bak         -e '/protocol="AJP/d'         -e '/JasperListener/d'         -e 's,VersionLoggerListener" />,VersionLoggerListener" logArgs="false" />,'         -e 's/port="8080"/port="28080" maxThreads="64000" relaxedQueryChars="{}[]|"/'         -e 's,</Host>,  <Valve className="org.apache.catalina.valves.RemoteIpValve" />\n        <Valve className="org.apache.catalina.valves.ErrorReportValve"  errorCode.404="webapps/convertigo/404.html" errorCode.0="webapps/convertigo/error.html" showReport="false" showServerInfo="false" />\n      </Host>,'         -e 's,</Service>,<!--SSL<Connector port="28443" protocol="org.apache.coyote.http11.Http11AprProtocol" SSLEnabled="true" maxThreads="64000" relaxedQueryChars="{}[]|">\n      <UpgradeProtocol className="org.apache.coyote.http2.Http2Protocol" />\n      <SSLHostConfig>\n        <Certificate certificateKeyFile="/certs/key.pem"\n                     certificateFile="/certs/cert.pem"\n                     certificateChainFile="/certs/chain.pem"\n                     type="RSA" />\n      </SSLHostConfig>\n    </Connector>SSL-->\n  </Service>,'         conf/server.xml     && sed -i.bak         -e 's,<Context>,<Context sessionCookiePath="/">,'         -e 's,</Context>,<Manager pathname="" /><CookieProcessor sameSiteCookies="unset" /></Context>,'         conf/context.xml     && rm -rf webapps/* bin/*.bat conf/server.xml.bak /tmp/*     && mkdir webapps/ROOT     && chown -R convertigo:convertigo conf temp work logs     && chmod -w conf/*     && chmod 777 conf/context.xml conf/server.xml # buildkit
-# Wed, 16 Dec 2026 05:48:38 GMT
-ENV CONVERTIGO_VERSION=8.4.8
-# Wed, 16 Dec 2026 05:48:38 GMT
-ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.8/convertigo-8.4.8.war
-# Wed, 16 Dec 2026 05:48:38 GMT
+# Thu, 17 Dec 2026 19:52:03 GMT
+ENV CONVERTIGO_VERSION=8.4.9
+# Thu, 17 Dec 2026 19:52:03 GMT
+ENV CONVERTIGO_WAR_URL=https://github.com/convertigo/convertigo/releases/download/8.4.9/convertigo-8.4.9.war
+# Thu, 17 Dec 2026 19:52:03 GMT
 ENV CONVERTIGO_GPG_KEYS=6A7779BB78FE368DF74B708FD4DA8FBEB64BF75F
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 RUN export GNUPGHOME="$(mktemp -d)"     && ( gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$CONVERTIGO_GPG_KEYS"     || gpg --batch --keyserver keyserver.pgp.com --recv-keys "$CONVERTIGO_GPG_KEYS" )     && curl -fSL -o /tmp/convertigo.war $CONVERTIGO_WAR_URL     && curl -fSL -o /tmp/convertigo.war.asc $CONVERTIGO_WAR_URL.asc     && gpg --batch --verify /tmp/convertigo.war.asc /tmp/convertigo.war     && mkdir -p webapps/ROOT webapps/convertigo     && mkdir /certs && chmod 777 /certs     && (cd webapps/convertigo         && unzip -q /tmp/convertigo.war         && chmod 777 WEB-INF/web.xml WEB-INF/lib WEB-INF/classes         && chmod -R a+rX WEB-INF/lib WEB-INF/classes         && rm -rf /tmp/*) # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 COPY ./root-index.html webapps/ROOT/index.html # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 COPY ./docker-entrypoint.sh / # buildkit
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 WORKDIR /workspace
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 VOLUME [/workspace]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 EXPOSE map[28080/tcp:{}]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 ENTRYPOINT ["tini" "--" "/docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 05:48:42 GMT
+# Thu, 17 Dec 2026 19:52:08 GMT
 CMD ["convertigo"]
 ```
 
@@ -1240,28 +1240,28 @@ CMD ["convertigo"]
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a8568e71975379959ae38844c0190047638e2e15b4cc2cf46718585ec581c69`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 6.8 MB (6776044 bytes)  
+	-	`sha256:92a5fb4fc5c0ed9b67974822f7b2ab13c14ffc5177a082519a4b6ed3ef911f61`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 6.8 MB (6776116 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:15e6cd79f16f797f167d60f60d062d395ffc75afa859a8a4895039a0370d2373`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 3.6 KB (3619 bytes)  
+	-	`sha256:be24b2bcfea0e17ccb09758ffb3f44a4d7bdff1bb0bea08e85a217528c60afbf`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 3.6 KB (3618 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bee21a2e1485b318fcab3e56529524a9fab4dd1df9f56a1b6d2b3155f01fb8a0`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
+	-	`sha256:ddd0c4fa1a9fa2bd0cb2768a5a0bb7446e11628ddcec7b38fb7ee26e95e7a5c2`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
 		Size: 28.1 KB (28066 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:706bb5c0723bc383d37e6afc1e4bdf97c338cbd68b0ebf614287efb40f2aebb9`  
-		Last Modified: Wed, 16 Dec 2026 05:49:38 GMT  
-		Size: 164.5 MB (164502753 bytes)  
+	-	`sha256:2c21dad4585b638dff2e0b30c72312dfc84d68617f5e2ef86a62b8c8d1911a18`  
+		Last Modified: Thu, 17 Dec 2026 19:53:03 GMT  
+		Size: 162.2 MB (162199602 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2c41564453ad117c25b93939385e53c7c2fea52b35334e2896e89ee5583a37a9`  
-		Last Modified: Wed, 16 Dec 2026 05:49:35 GMT  
-		Size: 446.0 B  
+	-	`sha256:d4f5922f73f6677fc1561fcf489c8af818e31cba8535862fbbf4defed7fc6a89`  
+		Last Modified: Thu, 17 Dec 2026 19:53:00 GMT  
+		Size: 449.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f93c3000d096e50a11df78cd7ceff0cf35d500d34f665190c7c5252a10ec83b`  
-		Last Modified: Wed, 16 Dec 2026 05:49:35 GMT  
+	-	`sha256:51de25893b120b84bc3f529d2d74c91766a6c7be9bcda85f53dc1d73ebfb2337`  
+		Last Modified: Thu, 17 Dec 2026 19:53:00 GMT  
 		Size: 2.8 KB (2819 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
@@ -1272,23 +1272,23 @@ CMD ["convertigo"]
 ### `convertigo:latest` - unknown; unknown
 
 ```console
-$ docker pull convertigo@sha256:5d92ec9aefe141c61d96995c2d2cdf196d601d4906072b220e8cc698f2284087
+$ docker pull convertigo@sha256:d3679f8fc89154b0a72a1adb4da99ec76e3a7ed4070d79c96bb19f79c98e62ae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.0 MB (3986394 bytes)**  
+-	Total Size: **4.0 MB (3984599 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6539e96cd6f3c04279b0351cd94b9b1396c179acb565853e5306af548ced0de0`
+-	Image ID: `sha256:09ae9356292ddda6c707338be3cca766cead435e7dc769310e8751eaf8bb6f36`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0ea6b6e55439990431a405beb020e4fbb0affc177802009e29268404f484606b`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
-		Size: 3.9 MB (3940656 bytes)  
+	-	`sha256:c70d0dc4fa11fa3f3617fa8b8b1dc0e585717e7f04e7fea9dc9257f530e88bc4`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
+		Size: 3.9 MB (3938861 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c138efcaec94bce38472b5cf694ec78752d7db77da6c7627e785b71c84901481`  
-		Last Modified: Wed, 16 Dec 2026 05:49:34 GMT  
+	-	`sha256:7ef8a20d5c4515d52743ae059c4088234236c206ae3356cccccbea0614e53698`  
+		Last Modified: Thu, 17 Dec 2026 19:52:59 GMT  
 		Size: 45.7 KB (45738 bytes)  
 		MIME: application/vnd.in-toto+json
