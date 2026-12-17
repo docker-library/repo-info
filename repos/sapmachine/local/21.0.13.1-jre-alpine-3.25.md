@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:2e45d2ec8079a6a60f07e3691b7ec04c517e4e037c09f9d12c29bf245dac5342`
-- Created: `2026-12-08T22:24:49.874975804Z`
+- Image ID: `sha256:8c24c7db776376ffb991a799a4e2e634df4792c0fcb1ab388bd16d2a4e1ee985`
+- Created: `2026-12-16T03:01:26.8619584Z`
 - Virtual Size: ~ 192.25 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -68,16 +68,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.25.0-r0 description:
+alpine-release-3.25.1-r0 description:
 Alpine release data
 
-alpine-release-3.25.0-r0 webpage:
+alpine-release-3.25.1-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.25.0-r0 installed size:
+alpine-release-3.25.1-r0 installed size:
 343 B
 
-alpine-release-3.25.0-r0 license:
+alpine-release-3.25.1-r0 license:
 MIT
 
 ```
@@ -102,16 +102,16 @@ LGPL-2.1-or-later
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.11-r0 description:
+apk-tools-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.11-r0 webpage:
+apk-tools-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.11-r0 installed size:
+apk-tools-3.0.12-r0 installed size:
 112 KiB
 
-apk-tools-3.0.11-r0 license:
+apk-tools-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
@@ -238,16 +238,16 @@ GPL-2.0-or-later
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.11-r0 description:
+libapk-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.11-r0 webpage:
+libapk-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.11-r0 installed size:
-282 KiB
+libapk-3.0.12-r0 installed size:
+286 KiB
 
-libapk-3.0.11-r0 license:
+libapk-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
