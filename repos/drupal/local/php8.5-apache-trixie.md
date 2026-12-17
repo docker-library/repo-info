@@ -1,10 +1,10 @@
-# `drupal:12.0.0-php8.5-apache-trixie`
+# `drupal:12.0.1-php8.5-apache-trixie`
 
 ## Docker Metadata
 
-- Image ID: `sha256:3f6a5c458a9b955b7b1f13bdfdfe6f46c94b1d48e1e4fc591fbee23cf32a1909`
-- Created: `2026-12-12T00:17:04.848853309Z`
-- Virtual Size: ~ 638.29 Mb  
+- Image ID: `sha256:90203bb0a90a7f1a3d646d81e3b6a4ff05ba30e0a14ac679573a51f9203281c6`
+- Created: `2026-12-16T23:37:54.621742596Z`
+- Virtual Size: ~ 638.42 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-php-entrypoint"]`
@@ -23,7 +23,7 @@
   - `PHP_URL=https://www.php.net/distributions/php-8.5.13.tar.xz`
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.5.13.tar.xz.asc`
   - `PHP_SHA256=607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f`
-  - `DRUPAL_VERSION=12.0.0`
+  - `DRUPAL_VERSION=12.0.1`
   - `COMPOSER_ALLOW_SUPERUSER=1`
 
 ## `dpkg` (`.deb`-based packages)
