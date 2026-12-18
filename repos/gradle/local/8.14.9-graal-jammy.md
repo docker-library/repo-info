@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:0a661ed9783b091272185e2c50f58bf2b0c123d105a44c76eb546013cc2b0bf0`
-- Created: `2026-12-10T19:26:43.394753306Z`
-- Virtual Size: ~ 1.22 Gb  
+- Image ID: `sha256:869afdf197d98aa586f7b07c76f40b0bf4f0861db29e45b04b430c724fb401b8`
+- Created: `2026-12-16T02:36:25.846443997Z`
+- Virtual Size: ~ 1.2 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["gradle"]`
@@ -564,13 +564,9 @@ Licenses: (parsed from: `/usr/share/doc/dpkg/copyright`)
 - `public-domain-md5`
 - `public-domain-s-s-d`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris dpkg=1.21.1ubuntu2.6
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.21.1ubuntu2.6.tar.xz' dpkg_1.21.1ubuntu2.6.tar.xz 5017128 SHA512:2eb70e5ca3e2d0cafe460eb5236e81c3312e84426d5732cbc64952702e8e81fe9119d06a51fed1e9b72c58db8a9d4484ca6dddf5b92be351eb5a2c75ddd3c06c
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.21.1ubuntu2.6.dsc' dpkg_1.21.1ubuntu2.6.dsc 2254 SHA512:e5d28c73b84700cdbeb0f9f204e328538972dddd110fb6623eb1bdf0d85988000799408d564cb2b3c4af94b4d9bacf1a8eafb312a1e676bdd6518340082e44a4
-```
 
 ### `dpkg` source package: `dulwich=0.20.31-1.1build1`
 
@@ -735,16 +731,16 @@ $ apt-get source -qq --print-uris freetype=2.11.1+dfsg-1ubuntu0.4
 'http://archive.ubuntu.com/ubuntu/pool/main/f/freetype/freetype_2.11.1%2bdfsg-1ubuntu0.4.dsc' freetype_2.11.1+dfsg-1ubuntu0.4.dsc 3791 SHA512:58d98222ef011e25bbc46524f683e86dfa91464f2907833b2949de6ad05dd606494bf4738488e1d16747378024ddd7ac7c5285427454ba721367ad0cd1fd741e
 ```
 
-### `dpkg` source package: `gcc-11=11.4.0-1ubuntu1~22.04.3`
+### `dpkg` source package: `gcc-11=11.4.0-1ubuntu1~22.04.5`
 
 Binary Packages:
 
-- `cpp-11=11.4.0-1ubuntu1~22.04.3`
-- `gcc-11=11.4.0-1ubuntu1~22.04.3`
-- `gcc-11-base:amd64=11.4.0-1ubuntu1~22.04.3`
-- `libasan6:amd64=11.4.0-1ubuntu1~22.04.3`
-- `libgcc-11-dev:amd64=11.4.0-1ubuntu1~22.04.3`
-- `libtsan0:amd64=11.4.0-1ubuntu1~22.04.3`
+- `cpp-11=11.4.0-1ubuntu1~22.04.5`
+- `gcc-11=11.4.0-1ubuntu1~22.04.5`
+- `gcc-11-base:amd64=11.4.0-1ubuntu1~22.04.5`
+- `libasan6:amd64=11.4.0-1ubuntu1~22.04.5`
+- `libgcc-11-dev:amd64=11.4.0-1ubuntu1~22.04.5`
+- `libtsan0:amd64=11.4.0-1ubuntu1~22.04.5`
 
 Licenses: (parsed from: `/usr/share/doc/cpp-11/copyright`, `/usr/share/doc/gcc-11/copyright`, `/usr/share/doc/gcc-11-base/copyright`, `/usr/share/doc/libasan6/copyright`, `/usr/share/doc/libgcc-11-dev/copyright`, `/usr/share/doc/libtsan0/copyright`)
 
@@ -758,26 +754,26 @@ Licenses: (parsed from: `/usr/share/doc/cpp-11/copyright`, `/usr/share/doc/gcc-1
 Source:
 
 ```console
-$ apt-get source -qq --print-uris gcc-11=11.4.0-1ubuntu1~22.04.3
+$ apt-get source -qq --print-uris gcc-11=11.4.0-1ubuntu1~22.04.5
 'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-11/gcc-11_11.4.0.orig.tar.gz' gcc-11_11.4.0.orig.tar.gz 86949353 SHA512:c6fd2066dd230c7b4d4db75bb414dca062eb7f0565c8ea531183a51abd75c229ac0badeb5a959a09fc1a35de4ce5282cdb8142fe356f567da1fa50b1525983a5
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-11/gcc-11_11.4.0-1ubuntu1%7e22.04.3.debian.tar.xz' gcc-11_11.4.0-1ubuntu1~22.04.3.debian.tar.xz 554748 SHA512:c3516604b419adbc68cd424e41a7a78bc59b30b9b63c3148b5393330dd0c8bd2355febfecdb86fbaa743d3659aac1a407a5b35961cb1c5b8bf69bd14fba23593
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-11/gcc-11_11.4.0-1ubuntu1%7e22.04.3.dsc' gcc-11_11.4.0-1ubuntu1~22.04.3.dsc 22819 SHA512:611575cf26119643663ecf7cdb6967f1dcd084fdf55b68a155bed6ba4694cef7e0d6e9b27c58c544f62081311f2150e7651e519b3928490a901767bf2af790d8
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-11/gcc-11_11.4.0-1ubuntu1%7e22.04.5.debian.tar.xz' gcc-11_11.4.0-1ubuntu1~22.04.5.debian.tar.xz 557672 SHA512:f7699862e681b94c1b54ac5db602f9984aab41619effb6b3cc272bb1e87afccf34b60e5b539b950f24c499ef4246e4a4c79928d7254033d2aae77cee4aa15f6f
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-11/gcc-11_11.4.0-1ubuntu1%7e22.04.5.dsc' gcc-11_11.4.0-1ubuntu1~22.04.5.dsc 22645 SHA512:b78ca6ef9e9d20e000056ca676c9c485b57d48aab3efe1cd86c8cda43f6228ee1716fa232491f6390921df2eaf2b1c24f315ead2c1626f9974141579a3b84d7f
 ```
 
-### `dpkg` source package: `gcc-12=12.3.0-1ubuntu1~22.04.3`
+### `dpkg` source package: `gcc-12=12.3.0-1ubuntu1~22.04.5`
 
 Binary Packages:
 
-- `gcc-12-base:amd64=12.3.0-1ubuntu1~22.04.3`
-- `libatomic1:amd64=12.3.0-1ubuntu1~22.04.3`
-- `libcc1-0:amd64=12.3.0-1ubuntu1~22.04.3`
-- `libgcc-s1:amd64=12.3.0-1ubuntu1~22.04.3`
-- `libgomp1:amd64=12.3.0-1ubuntu1~22.04.3`
-- `libitm1:amd64=12.3.0-1ubuntu1~22.04.3`
-- `liblsan0:amd64=12.3.0-1ubuntu1~22.04.3`
-- `libquadmath0:amd64=12.3.0-1ubuntu1~22.04.3`
-- `libstdc++6:amd64=12.3.0-1ubuntu1~22.04.3`
-- `libubsan1:amd64=12.3.0-1ubuntu1~22.04.3`
+- `gcc-12-base:amd64=12.3.0-1ubuntu1~22.04.5`
+- `libatomic1:amd64=12.3.0-1ubuntu1~22.04.5`
+- `libcc1-0:amd64=12.3.0-1ubuntu1~22.04.5`
+- `libgcc-s1:amd64=12.3.0-1ubuntu1~22.04.5`
+- `libgomp1:amd64=12.3.0-1ubuntu1~22.04.5`
+- `libitm1:amd64=12.3.0-1ubuntu1~22.04.5`
+- `liblsan0:amd64=12.3.0-1ubuntu1~22.04.5`
+- `libquadmath0:amd64=12.3.0-1ubuntu1~22.04.5`
+- `libstdc++6:amd64=12.3.0-1ubuntu1~22.04.5`
+- `libubsan1:amd64=12.3.0-1ubuntu1~22.04.5`
 
 Licenses: (parsed from: `/usr/share/doc/gcc-12-base/copyright`, `/usr/share/doc/libatomic1/copyright`, `/usr/share/doc/libcc1-0/copyright`, `/usr/share/doc/libgcc-s1/copyright`, `/usr/share/doc/libgomp1/copyright`, `/usr/share/doc/libitm1/copyright`, `/usr/share/doc/liblsan0/copyright`, `/usr/share/doc/libquadmath0/copyright`, `/usr/share/doc/libstdc++6/copyright`, `/usr/share/doc/libubsan1/copyright`)
 
@@ -791,10 +787,10 @@ Licenses: (parsed from: `/usr/share/doc/gcc-12-base/copyright`, `/usr/share/doc/
 Source:
 
 ```console
-$ apt-get source -qq --print-uris gcc-12=12.3.0-1ubuntu1~22.04.3
+$ apt-get source -qq --print-uris gcc-12=12.3.0-1ubuntu1~22.04.5
 'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0.orig.tar.gz' gcc-12_12.3.0.orig.tar.gz 91555468 SHA512:a33ce506594e13cf96f0419e6d62b71f8906c87c69426218bf8679d281865f1b170bc2f7379216ae1d6ad9f6bdbf5819c34c65c7537fdb74179c27b0d4ab7b48
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1%7e22.04.3.debian.tar.xz' gcc-12_12.3.0-1ubuntu1~22.04.3.debian.tar.xz 587456 SHA512:d7721ad3f05f4918ac658b7df557db130cd5549b138578a212f616dec53485d4e80a59c4ef2afc7b46ddd66e51dd77a4036d57e8f99a44a4c4be3eff854f62e3
-'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1%7e22.04.3.dsc' gcc-12_12.3.0-1ubuntu1~22.04.3.dsc 27845 SHA512:8e4d9743dc772aefc525a1ee04055e6c814e0a36b929ee2d2660bb341d44c06641b860fd567a750bc4fb3e90f1f5f9b6480931018a1681a6a87326e2200baffa
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1%7e22.04.5.debian.tar.xz' gcc-12_12.3.0-1ubuntu1~22.04.5.debian.tar.xz 590296 SHA512:bfcaccef984923190855ea3c230802b626dbe0e70fbabbeaf47421fd6e1515e51b1dc061f8651fc8826d67733634f013af7abd91f93e016971a267965834e0da
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-12/gcc-12_12.3.0-1ubuntu1%7e22.04.5.dsc' gcc-12_12.3.0-1ubuntu1~22.04.5.dsc 27671 SHA512:4ecd28c394e82c1543b955255ba2bb90757620545ee3b470349c65da7c6e8dd3df7d7d15d00e2c1a547d31d8982de69ed26d1246c4849884710971e260e2c17f
 ```
 
 ### `dpkg` source package: `gcc-defaults=1.193ubuntu1`
@@ -896,32 +892,17 @@ $ apt-get source -qq --print-uris git=1:2.34.1-1ubuntu1.20
 'http://archive.ubuntu.com/ubuntu/pool/main/g/git/git_2.34.1-1ubuntu1.20.dsc' git_2.34.1-1ubuntu1.20.dsc 2976 SHA512:8931e28c0013964c4fc54ee844b9433f0ea154fcc833a17912ff2544ea584e4c2de12b1e6d0381dd132c814f6b8acc98712ba727afa70c8e1700434be2b7e96c
 ```
 
-### `dpkg` source package: `glibc=2.35-0ubuntu3.18`
-
-Binary Packages:
-
-- `libc-bin=2.35-0ubuntu3.18`
-
-Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`)
-
-- `GFDL-1.3`
-- `GPL-2`
-- `LGPL-2.1`
-
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
-
-
 ### `dpkg` source package: `glibc=2.35-0ubuntu3.19`
 
 Binary Packages:
 
+- `libc-bin=2.35-0ubuntu3.19`
 - `libc-dev-bin=2.35-0ubuntu3.19`
 - `libc6:amd64=2.35-0ubuntu3.19`
 - `libc6-dev:amd64=2.35-0ubuntu3.19`
 - `locales=2.35-0ubuntu3.19`
 
-Licenses: (parsed from: `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`, `/usr/share/doc/locales/copyright`)
+Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`, `/usr/share/doc/locales/copyright`)
 
 - `GFDL-1.3`
 - `GPL-2`
@@ -1148,22 +1129,27 @@ $ apt-get source -qq --print-uris keyutils=1.6.1-2ubuntu3
 'http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.1-2ubuntu3.debian.tar.xz' keyutils_1.6.1-2ubuntu3.debian.tar.xz 18936 SHA512:16f390f0fc3154a77c8ca3666d44881a6ca2f0d11cfe0398cd82b57b6f552af85c156de358d0b87e39f301331897d72de058050e3cb53720a76b5b5ebf07aa3d
 ```
 
-### `dpkg` source package: `krb5=1.19.2-2ubuntu0.10`
+### `dpkg` source package: `krb5=1.19.2-2ubuntu0.12`
 
 Binary Packages:
 
-- `libgssapi-krb5-2:amd64=1.19.2-2ubuntu0.10`
-- `libk5crypto3:amd64=1.19.2-2ubuntu0.10`
-- `libkrb5-3:amd64=1.19.2-2ubuntu0.10`
-- `libkrb5support0:amd64=1.19.2-2ubuntu0.10`
+- `libgssapi-krb5-2:amd64=1.19.2-2ubuntu0.12`
+- `libk5crypto3:amd64=1.19.2-2ubuntu0.12`
+- `libkrb5-3:amd64=1.19.2-2ubuntu0.12`
+- `libkrb5support0:amd64=1.19.2-2ubuntu0.12`
 
 Licenses: (parsed from: `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share/doc/libk5crypto3/copyright`, `/usr/share/doc/libkrb5-3/copyright`, `/usr/share/doc/libkrb5support0/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris krb5=1.19.2-2ubuntu0.12
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2.orig.tar.gz' krb5_1.19.2.orig.tar.gz 8741053 SHA512:b90d6ed0e1e8a87eb5cb2c36d88b823a6a6caabf85e5d419adb8a930f7eea09a5f8491464e7e454cca7ba88be09d19415962fe0036ad2e31fc584f9fc0bbd470
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.12.debian.tar.xz' krb5_1.19.2-2ubuntu0.12.debian.tar.xz 145892 SHA512:2b31080da26699ef76445501488c74daee04d6a0f1344fb6d3f2a20eb218a1d4c59976f910287758d4221f691345e79d8a022cc3b156ff05bac85c71af7ec06b
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.12.dsc' krb5_1.19.2-2ubuntu0.12.dsc 3656 SHA512:1122ec44edcadd7c06474f5d2737d0abd153ea460d63efeb7263c1b42ffd32b89f9c97b339e69a5bf6317c19afe5b42ee4376b023a1a8c5c15033578d40a3833
+```
 
 ### `dpkg` source package: `libbsd=0.11.5-1`
 
@@ -1950,15 +1936,15 @@ $ apt-get source -qq --print-uris mpfr4=4.1.0-3build3
 'http://archive.ubuntu.com/ubuntu/pool/main/m/mpfr4/mpfr4_4.1.0-3build3.debian.tar.xz' mpfr4_4.1.0-3build3.debian.tar.xz 12580 SHA512:1126a59104a9556f7ebd622b050b52899bd92442673e6ecbb04e80bc873107b4b61a356373d14b1fff5681090b177e0d3a9a4f212b0f38c347d01ac408222bd0
 ```
 
-### `dpkg` source package: `ncurses=6.3-2ubuntu0.3`
+### `dpkg` source package: `ncurses=6.3-2ubuntu0.4`
 
 Binary Packages:
 
-- `libncurses6:amd64=6.3-2ubuntu0.3`
-- `libncursesw6:amd64=6.3-2ubuntu0.3`
-- `libtinfo6:amd64=6.3-2ubuntu0.3`
-- `ncurses-base=6.3-2ubuntu0.3`
-- `ncurses-bin=6.3-2ubuntu0.3`
+- `libncurses6:amd64=6.3-2ubuntu0.4`
+- `libncursesw6:amd64=6.3-2ubuntu0.4`
+- `libtinfo6:amd64=6.3-2ubuntu0.4`
+- `ncurses-base=6.3-2ubuntu0.4`
+- `ncurses-bin=6.3-2ubuntu0.4`
 
 Licenses: (parsed from: `/usr/share/doc/libncurses6/copyright`, `/usr/share/doc/libncursesw6/copyright`, `/usr/share/doc/libtinfo6/copyright`, `/usr/share/doc/ncurses-base/copyright`, `/usr/share/doc/ncurses-bin/copyright`)
 
@@ -1966,9 +1952,15 @@ Licenses: (parsed from: `/usr/share/doc/libncurses6/copyright`, `/usr/share/doc/
 - `MIT/X11`
 - `X11`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris ncurses=6.3-2ubuntu0.4
+'http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3.orig.tar.gz' ncurses_6.3.orig.tar.gz 3583550 SHA512:5373f228cba6b7869210384a607a2d7faecfcbfef6dbfcd7c513f4e84fbd8bcad53ac7db2e7e84b95582248c1039dcfc7c4db205a618f7da22a166db482f0105
+'http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3.orig.tar.gz.asc' ncurses_6.3.orig.tar.gz.asc 729 SHA512:5673088e7d6af580e8f1e163687146adb51261cd3c75be9ea61368c7590efc0e5e4bc1c2ae76d717f289ff6609089c5ca1f7e4a572266d7b6c5daba98eabed2e
+'http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3-2ubuntu0.4.debian.tar.xz' ncurses_6.3-2ubuntu0.4.debian.tar.xz 58004 SHA512:ee5a40bcc7f80359458894b6294cf7d38963a90459b3018d90841a2a715efb4931ad08869790b1b4ca324bdc511124c1810202c1fd76c8975325168f8cd4f591
+'http://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/ncurses_6.3-2ubuntu0.4.dsc' ncurses_6.3-2ubuntu0.4.dsc 4292 SHA512:d1f55914429661b58c0081732c1783ed41bf502b3a3848c24716ddf3a5940b5d5aff4780bbdc87f287a1e32b303915d4dc86b989922da9a9acefad26f7c048b1
+```
 
 ### `dpkg` source package: `nettle=3.7.3-1build2`
 
@@ -2071,30 +2063,14 @@ $ apt-get source -qq --print-uris openssh=1:8.9p1-3ubuntu0.18
 'http://archive.ubuntu.com/ubuntu/pool/main/o/openssh/openssh_8.9p1-3ubuntu0.18.dsc' openssh_8.9p1-3ubuntu0.18.dsc 3380 SHA512:b31983b88e43174a4644a7e18e49cfed6c323162f31bba965c2fa239695b8874671971727ac8f67bf27ea7f386f7d9f26525c06df09b1ff0b9ff40b2476df147
 ```
 
-### `dpkg` source package: `openssl=3.0.2-0ubuntu1.30`
-
-Binary Packages:
-
-- `libssl3:amd64=3.0.2-0ubuntu1.30`
-
-Licenses: (parsed from: `/usr/share/doc/libssl3/copyright`)
-
-- `Apache-2.0`
-- `Artistic`
-- `GPL-1`
-- `GPL-1+`
-
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
-
-
 ### `dpkg` source package: `openssl=3.0.2-0ubuntu1.31`
 
 Binary Packages:
 
+- `libssl3:amd64=3.0.2-0ubuntu1.31`
 - `openssl=3.0.2-0ubuntu1.31`
 
-Licenses: (parsed from: `/usr/share/doc/openssl/copyright`)
+Licenses: (parsed from: `/usr/share/doc/libssl3/copyright`, `/usr/share/doc/openssl/copyright`)
 
 - `Apache-2.0`
 - `Artistic`
@@ -2258,15 +2234,9 @@ Licenses: (parsed from: `/usr/share/doc/libperl5.34/copyright`, `/usr/share/doc/
 - `Unicode`
 - `ZLIB`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris perl=5.34.0-3ubuntu1.11
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig-regen-configure.tar.xz' perl_5.34.0.orig-regen-configure.tar.xz 415412 SHA512:2581152e0747105314c4fa4167f1f97d286436b996341b9b75e4099ba18f15eb0d2b42888622fbe9b5499d3fe304bc8aa9ad207a945f590135beccfb68ea28b0
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0.orig.tar.xz' perl_5.34.0.orig.tar.xz 12881416 SHA512:691b4b31eacec357191fba777612b4e3eae59e946a22998a50766697c0d61db1d42a9b3bc1e41abf0d1ca1893e4a7c06d7bf3290480cf03d7f79befd7a8a3267
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.11.debian.tar.xz' perl_5.34.0-3ubuntu1.11.debian.tar.xz 214388 SHA512:664d941412365d96b6b2abf56c4bdd0cf9a7e46e206afa41056a2fe1cbc407cddcd26a444fb120da8f8d0eab90ecc129e9ea59cc2bb5ba920b302ebed88d6b91
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.34.0-3ubuntu1.11.dsc' perl_5.34.0-3ubuntu1.11.dsc 2980 SHA512:4b15584e38835fd677fb4a44518f54fc7c0f49ea672a1f277c624e3f2a3cf6877535db0dbb384d2d0fdb9ba2ed4cb5f72f14fe555ec01f30b727abd121598c95
-```
 
 ### `dpkg` source package: `procps=2:3.3.17-6ubuntu2.1`
 
@@ -2539,20 +2509,25 @@ Licenses: (parsed from: `/usr/share/doc/libserf-1-1/copyright`)
 This is *usually* due to a new package version being released and the old version being removed.
 
 
-### `dpkg` source package: `shadow=1:4.8.1-2ubuntu2.2`
+### `dpkg` source package: `shadow=1:4.8.1-2ubuntu2.3`
 
 Binary Packages:
 
-- `login=1:4.8.1-2ubuntu2.2`
-- `passwd=1:4.8.1-2ubuntu2.2`
+- `login=1:4.8.1-2ubuntu2.3`
+- `passwd=1:4.8.1-2ubuntu2.3`
 
 Licenses: (parsed from: `/usr/share/doc/login/copyright`, `/usr/share/doc/passwd/copyright`)
 
 - `GPL-2`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris shadow=1:4.8.1-2ubuntu2.3
+'http://archive.ubuntu.com/ubuntu/pool/main/s/shadow/shadow_4.8.1.orig.tar.xz' shadow_4.8.1.orig.tar.xz 1611196 SHA512:780a983483d847ed3c91c82064a0fa902b6f4185225978241bc3bc03fcc3aa143975b46aee43151c6ba43efcfdb1819516b76ba7ad3d1d3c34fcc38ea42e917b
+'http://archive.ubuntu.com/ubuntu/pool/main/s/shadow/shadow_4.8.1-2ubuntu2.3.debian.tar.xz' shadow_4.8.1-2ubuntu2.3.debian.tar.xz 99288 SHA512:602f9da8d3f2b1eeaa45f6521d8a3b4101e585a1617dd0b1c138f1fa90cd5924180d5380c44dfc8733a6f216a7d235e77caf4c33dda27de82483f654a2484a9d
+'http://archive.ubuntu.com/ubuntu/pool/main/s/shadow/shadow_4.8.1-2ubuntu2.3.dsc' shadow_4.8.1-2ubuntu2.3.dsc 2356 SHA512:8166b7498e3e1d0500ff34c7742c56f7324efedf0cb777db8f4cfe0a63cfab663acd1911003bb64f34d8e66083e28fed355a4655c506061db08985f78f80fde1
+```
 
 ### `dpkg` source package: `six=1.16.0-3ubuntu1`
 
@@ -2690,9 +2665,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris tar=1.34+dfsg-1ubuntu0.1.22.04.7
-'http://security.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34%2bdfsg.orig.tar.xz' tar_1.34+dfsg.orig.tar.xz 1981736 SHA512:ec5553c53c4a5f523f872a8095f699c17bf41400fbe2f0f8b45291ccbaf9ac51dea8445c81bd95697f8853c95dcad3250071d23dbbcab857a428ee92e647bde9
-'http://security.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34%2bdfsg-1ubuntu0.1.22.04.7.debian.tar.xz' tar_1.34+dfsg-1ubuntu0.1.22.04.7.debian.tar.xz 63392 SHA512:8625f91986214f5f3aad9000c254061b7f9e9a25969aa2b656859b55697fff963479baa2306b38d0019dd91a21d375b55fb991b995ced37d1520360bee1a1aa4
-'http://security.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34%2bdfsg-1ubuntu0.1.22.04.7.dsc' tar_1.34+dfsg-1ubuntu0.1.22.04.7.dsc 2182 SHA512:9c90fb36937957220a7d40192b0d650460ae71fc857ccee8d3f467777de5f6da2085aac57e33cb557b5a75b69dc8f576572d5de1db5ea4d9d603b53d05decab2
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34%2bdfsg.orig.tar.xz' tar_1.34+dfsg.orig.tar.xz 1981736 SHA512:ec5553c53c4a5f523f872a8095f699c17bf41400fbe2f0f8b45291ccbaf9ac51dea8445c81bd95697f8853c95dcad3250071d23dbbcab857a428ee92e647bde9
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34%2bdfsg-1ubuntu0.1.22.04.7.debian.tar.xz' tar_1.34+dfsg-1ubuntu0.1.22.04.7.debian.tar.xz 63392 SHA512:8625f91986214f5f3aad9000c254061b7f9e9a25969aa2b656859b55697fff963479baa2306b38d0019dd91a21d375b55fb991b995ced37d1520360bee1a1aa4
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.34%2bdfsg-1ubuntu0.1.22.04.7.dsc' tar_1.34+dfsg-1ubuntu0.1.22.04.7.dsc 2182 SHA512:9c90fb36937957220a7d40192b0d650460ae71fc857ccee8d3f467777de5f6da2085aac57e33cb557b5a75b69dc8f576572d5de1db5ea4d9d603b53d05decab2
 ```
 
 ### `dpkg` source package: `tzdata=2026f-0ubuntu0.22.04.1`
@@ -2861,15 +2836,9 @@ Licenses: (parsed from: `/usr/share/doc/wget/copyright`)
 - `GFDL-1.2`
 - `GPL-3`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris wget=1.21.2-2ubuntu1.5
-'http://archive.ubuntu.com/ubuntu/pool/main/w/wget/wget_1.21.2.orig.tar.gz' wget_1.21.2.orig.tar.gz 5004576 SHA512:3e35f92604486ca459f26df97d392579f1d83a9254519e8ce249b410bacf70dddf716d6caa3b29fd4865163f60410b2b8ad1ca1f7bb3dbb2456386b7647b988d
-'http://archive.ubuntu.com/ubuntu/pool/main/w/wget/wget_1.21.2.orig.tar.gz.asc' wget_1.21.2.orig.tar.gz.asc 833 SHA512:c5349ed20902d4e4d76e681b9e14370d5c1f07d1ba9e600a82af67ac24fe79051b3beabbe563e6967c429cc344ee1bc46aff57c1ab0eb2db8d70e907df49c953
-'http://archive.ubuntu.com/ubuntu/pool/main/w/wget/wget_1.21.2-2ubuntu1.5.debian.tar.xz' wget_1.21.2-2ubuntu1.5.debian.tar.xz 70124 SHA512:9ef9148da7e4c6e556f1c4b952f58f58112545405f1cf43e1df95ea353594d376c86f3ad112bff06c9fbf407b24b1e3e03fd5c058b664e50d0dd79991e78cf0a
-'http://archive.ubuntu.com/ubuntu/pool/main/w/wget/wget_1.21.2-2ubuntu1.5.dsc' wget_1.21.2-2ubuntu1.5.dsc 2288 SHA512:bbe75fb6243384d78f1fcd14cbca58d16e5a07f967fb4a5f2f97392d0e91d9b398645c49400d4ef32af656b3231ac06c78d58a4f77756fccc6030e7577bb154c
-```
 
 ### `dpkg` source package: `xxhash=0.8.1-1`
 
