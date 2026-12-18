@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:ac93a4ef1d6b985ab0c3b997d862fed30d29efbaef20f98ba53eb054ef1f0240`
-- Created: `2026-11-30T20:18:28.386959123Z`
-- Virtual Size: ~ 929.11 Mb  
+- Image ID: `sha256:bec52fbde938488546f305a43ec70cac665ac8c057c681038cbf1934af3d8fb2`
+- Created: `2026-12-17T22:35:54.243723554Z`
+- Virtual Size: ~ 952.52 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
@@ -694,14 +694,14 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/gcc-defaults/1.220/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/gcc-defaults/1.220/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `glibc=2.41-12+deb13u5`
+### `dpkg` source package: `glibc=2.41-12+deb13u6`
 
 Binary Packages:
 
-- `libc-bin=2.41-12+deb13u5`
-- `libc-dev-bin=2.41-12+deb13u5`
-- `libc6:amd64=2.41-12+deb13u5`
-- `libc6-dev:amd64=2.41-12+deb13u5`
+- `libc-bin=2.41-12+deb13u6`
+- `libc-dev-bin=2.41-12+deb13u6`
+- `libc6:amd64=2.41-12+deb13u6`
+- `libc6-dev:amd64=2.41-12+deb13u6`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`)
 
@@ -741,17 +741,17 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 Source:
 
 ```console
-$ apt-get source -qq --print-uris glibc=2.41-12+deb13u5
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41-12%2bdeb13u5.dsc' glibc_2.41-12+deb13u5.dsc 7576 SHA256:eba607a62d96947f8b7dbef8606d2e0c87f115393105bcf0f5bc1cee882a1e63
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41.orig.tar.xz' glibc_2.41.orig.tar.xz 20323540 SHA256:f24aa441021121a79266f0d75242706cab8843a47901fefe74527491807f1998
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.41-12%2bdeb13u5.debian.tar.xz' glibc_2.41-12+deb13u5.debian.tar.xz 522972 SHA256:9f2cc9eaafec40954c7120e593376d6c964f531d596005529409dbaffdba16a6
+$ apt-get source -qq --print-uris glibc=2.41-12+deb13u6
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.41-12%2bdeb13u6.dsc' glibc_2.41-12+deb13u6.dsc 7576 SHA256:9d517f8d3de5e02723cae4a72cecb6716c12124650a1a5b64512cea6b5193bb3
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.41.orig.tar.xz' glibc_2.41.orig.tar.xz 20323540 SHA256:f24aa441021121a79266f0d75242706cab8843a47901fefe74527491807f1998
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.41-12%2bdeb13u6.debian.tar.xz' glibc_2.41-12+deb13u6.debian.tar.xz 538464 SHA256:04dbed3792de0b90cef921e4c52720f62b1706703943dc3883d8249ecc2bf1e0
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/glibc/2.41-12+deb13u5/ (for browsing the source)
-- https://sources.debian.net/src/glibc/2.41-12+deb13u5/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/glibc/2.41-12+deb13u5/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/glibc/2.41-12+deb13u6/ (for browsing the source)
+- https://sources.debian.net/src/glibc/2.41-12+deb13u6/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/glibc/2.41-12+deb13u6/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-3`
 
@@ -1322,11 +1322,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libzstd/1.5.7+dfsg-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libzstd/1.5.7+dfsg-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `linux=6.12.118-1`
+### `dpkg` source package: `linux=6.12.122-1`
 
 Binary Packages:
 
-- `linux-libc-dev=6.12.118-1`
+- `linux-libc-dev=6.12.122-1`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -1340,17 +1340,17 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=6.12.118-1
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.118-1.dsc' linux_6.12.118-1.dsc 290418 SHA256:c0d49c11a1121881a1bdec865a6c980ba500aaf46fdd8c1a80d998ec5b2b41da
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.118.orig.tar.xz' linux_6.12.118.orig.tar.xz 151944636 SHA256:f2ea408932fc885642003e5e38c0907e9f76947f1cd62674655d9a0d54c0c992
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.118-1.debian.tar.xz' linux_6.12.118-1.debian.tar.xz 2010944 SHA256:b7d97f5313ee73c35f6c64f18c4810a2872e329f63de143d3043ef29330984f5
+$ apt-get source -qq --print-uris linux=6.12.122-1
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.122-1.dsc' linux_6.12.122-1.dsc 290424 SHA256:fdda8f8dbdf5eb09a1c3c05dadac2f7666c0cc11fadaefec352c796496c01c25
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.122.orig.tar.xz' linux_6.12.122.orig.tar.xz 152162596 SHA256:3fea74c2b35232d805ab085dfae85cb606a99f42153ea42a2794fb29c60f8a4f
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.122-1.debian.tar.xz' linux_6.12.122-1.debian.tar.xz 2067960 SHA256:ce9ec9253b83ac663b10b5ee82ffb8a79bf4545a829b7286ac5b19d33c0e676d
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/linux/6.12.118-1/ (for browsing the source)
-- https://sources.debian.net/src/linux/6.12.118-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/linux/6.12.118-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/linux/6.12.122-1/ (for browsing the source)
+- https://sources.debian.net/src/linux/6.12.122-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/linux/6.12.122-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `lz4=1.10.0-4`
 
@@ -1525,13 +1525,13 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/nettle/3.10.1-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/nettle/3.10.1-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `openssl=3.5.9-1~deb13u1`
+### `dpkg` source package: `openssl=3.5.10-1~deb13u1`
 
 Binary Packages:
 
-- `libssl3t64:amd64=3.5.9-1~deb13u1`
-- `openssl=3.5.9-1~deb13u1`
-- `openssl-provider-legacy=3.5.9-1~deb13u1`
+- `libssl3t64:amd64=3.5.10-1~deb13u1`
+- `openssl=3.5.10-1~deb13u1`
+- `openssl-provider-legacy=3.5.10-1~deb13u1`
 
 Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/openssl/copyright`, `/usr/share/doc/openssl-provider-legacy/copyright`)
 
@@ -1543,18 +1543,18 @@ Licenses: (parsed from: `/usr/share/doc/libssl3t64/copyright`, `/usr/share/doc/o
 Source:
 
 ```console
-$ apt-get source -qq --print-uris openssl=3.5.9-1~deb13u1
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9-1%7edeb13u1.dsc' openssl_3.5.9-1~deb13u1.dsc 2707 SHA256:b038dfab5ee111242b7439e07c820d228519273e7fd1f514014b039e929aad9f
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9.orig.tar.gz' openssl_3.5.9.orig.tar.gz 53279637 SHA256:603f5602e2eef00d77fbd429d34dcd5822bb301757a1bc9cdb24c670f1eb859a
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9.orig.tar.gz.asc' openssl_3.5.9.orig.tar.gz.asc 931 SHA256:bdccf2057a7c4ae377b40e832cb8c632ae8b532d4fb64cc7b843066eee748f89
-'http://deb.debian.org/debian/pool/main/o/openssl/openssl_3.5.9-1%7edeb13u1.debian.tar.xz' openssl_3.5.9-1~deb13u1.debian.tar.xz 54612 SHA256:7d5158a87cd24641316b050de419be4ebddb1f180afd7ebaa3bc990036c38ec6
+$ apt-get source -qq --print-uris openssl=3.5.10-1~deb13u1
+'http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10-1%7edeb13u1.dsc' openssl_3.5.10-1~deb13u1.dsc 2717 SHA256:6f27da43277909bd1552ee6b8e3b004d42d49f3482366fb5a87338f354771b8f
+'http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10.orig.tar.gz' openssl_3.5.10.orig.tar.gz 53337293 SHA256:809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03
+'http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10.orig.tar.gz.asc' openssl_3.5.10.orig.tar.gz.asc 931 SHA256:4e5d2a47208b18db1859b1c612bdb09b57a53c2941b643ace215081a0582798d
+'http://deb.debian.org/debian-security/pool/updates/main/o/openssl/openssl_3.5.10-1%7edeb13u1.debian.tar.xz' openssl_3.5.10-1~deb13u1.debian.tar.xz 55316 SHA256:f7070b93df6b523fedf2c54e1e4e9d7081e01d9bc1d34f8a305ba82390648d50
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/openssl/3.5.9-1~deb13u1/ (for browsing the source)
-- https://sources.debian.net/src/openssl/3.5.9-1~deb13u1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/openssl/3.5.9-1~deb13u1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/openssl/3.5.10-1~deb13u1/ (for browsing the source)
+- https://sources.debian.net/src/openssl/3.5.10-1~deb13u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/openssl/3.5.10-1~deb13u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `pam=1.7.0-5`
 

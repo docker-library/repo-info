@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:6245ad56f2f81cb3ab02bf726bbd997cd8674dace8597d45b91c90cec71b30df`
-- Created: `2026-11-30T20:18:18.863098958Z`
-- Virtual Size: ~ 917.62 Mb  
+- Image ID: `sha256:3b5052c29e4ff23a9286535db4c2a5685f2ee4105cce33ce4d34e38fd084f1af`
+- Created: `2026-12-17T22:35:49.283266554Z`
+- Virtual Size: ~ 933.35 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
@@ -752,14 +752,14 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/gcc-defaults/1.203/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/gcc-defaults/1.203/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `glibc=2.36-9+deb12u14`
+### `dpkg` source package: `glibc=2.36-9+deb12u15`
 
 Binary Packages:
 
-- `libc-bin=2.36-9+deb12u14`
-- `libc-dev-bin=2.36-9+deb12u14`
-- `libc6:amd64=2.36-9+deb12u14`
-- `libc6-dev:amd64=2.36-9+deb12u14`
+- `libc-bin=2.36-9+deb12u15`
+- `libc-dev-bin=2.36-9+deb12u15`
+- `libc6:amd64=2.36-9+deb12u15`
+- `libc6-dev:amd64=2.36-9+deb12u15`
 
 Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc-dev-bin/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/libc6-dev/copyright`)
 
@@ -769,17 +769,17 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 Source:
 
 ```console
-$ apt-get source -qq --print-uris glibc=2.36-9+deb12u14
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.36-9%2bdeb12u14.dsc' glibc_2.36-9+deb12u14.dsc 9765 SHA256:cfe1f0b8dc1fa211ce5a45b3725cc38b29f88667f1140ebdca6de35cf9c6f1fd
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.36.orig.tar.xz' glibc_2.36.orig.tar.xz 19363988 SHA256:a543c02070d46ccaf866957efd13f10c924daa74c86a90a0254db09a92a708ee
-'http://deb.debian.org/debian/pool/main/g/glibc/glibc_2.36-9%2bdeb12u14.debian.tar.xz' glibc_2.36-9+deb12u14.debian.tar.xz 918488 SHA256:cf4ac9cd98185452cae3ef34e2e4ee12753e3d93fd0c62c61396d4a47eec902f
+$ apt-get source -qq --print-uris glibc=2.36-9+deb12u15
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.36-9%2bdeb12u15.dsc' glibc_2.36-9+deb12u15.dsc 9765 SHA256:9990603d1c3cb9c732d6a78d47f01311cf6b874db1bb859f74744ab8033a6500
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.36.orig.tar.xz' glibc_2.36.orig.tar.xz 19363988 SHA256:a543c02070d46ccaf866957efd13f10c924daa74c86a90a0254db09a92a708ee
+'http://deb.debian.org/debian-security/pool/updates/main/g/glibc/glibc_2.36-9%2bdeb12u15.debian.tar.xz' glibc_2.36-9+deb12u15.debian.tar.xz 935296 SHA256:d1c14cfb165f1c81f5adf11a8bc49f51362ca476ff411f7569401c57e0677ed1
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/glibc/2.36-9+deb12u14/ (for browsing the source)
-- https://sources.debian.net/src/glibc/2.36-9+deb12u14/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/glibc/2.36-9+deb12u14/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/glibc/2.36-9+deb12u15/ (for browsing the source)
+- https://sources.debian.net/src/glibc/2.36-9+deb12u15/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/glibc/2.36-9+deb12u15/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gmp=2:6.2.1+dfsg1-1.1`
 
@@ -1620,11 +1620,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libzstd/1.5.4+dfsg2-5/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libzstd/1.5.4+dfsg2-5/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `linux=6.1.192-3`
+### `dpkg` source package: `linux=6.1.195-1`
 
 Binary Packages:
 
-- `linux-libc-dev:amd64=6.1.192-3`
+- `linux-libc-dev:amd64=6.1.195-1`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -1639,17 +1639,17 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=6.1.192-3
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192-3.dsc' linux_6.1.192-3.dsc 399396 SHA256:935ea63f59b054c1b1f686f2ed5812c240ee7455959627157c872df57bd9c122
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192.orig.tar.xz' linux_6.1.192.orig.tar.xz 138014500 SHA256:22c0dd635fead7dcba91baf1893e6569634df86ffe6b7b96a201624cc0e88efe
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.192-3.debian.tar.xz' linux_6.1.192-3.debian.tar.xz 1977048 SHA256:1a93e6c24ac6ac14f757dc4dc103b908b5f77eb9727ed5664551479482c91aa8
+$ apt-get source -qq --print-uris linux=6.1.195-1
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.195-1.dsc' linux_6.1.195-1.dsc 399396 SHA256:a9d37af2fdc423145f620618f19c709851221f9a39c0fc1de92517004f6dab6a
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.195.orig.tar.xz' linux_6.1.195.orig.tar.xz 138767144 SHA256:4fc0d60867bad992a0e23f419bb9957b45b5f6d4710c32f69d75b5a3f106e9dc
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.195-1.debian.tar.xz' linux_6.1.195-1.debian.tar.xz 2044408 SHA256:bcd3ce96db9394fea2d35e2c5b7efbefecaf6a1de8951164b657a8b2a6a26b25
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/linux/6.1.192-3/ (for browsing the source)
-- https://sources.debian.net/src/linux/6.1.192-3/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/linux/6.1.192-3/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/linux/6.1.195-1/ (for browsing the source)
+- https://sources.debian.net/src/linux/6.1.195-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/linux/6.1.195-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `lz4=1.9.4-1`
 
