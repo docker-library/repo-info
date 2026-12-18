@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:40613ddf9c1c6c0c27680385aca6b9517ede651ea16f0d1e5b3ed64343e979f3`
-- Created: `2026-12-11T20:15:21.531844703Z`
-- Virtual Size: ~ 906.62 Mb  
+- Image ID: `sha256:6e766a3dc75f9e85efce53f3af169377c127f2e97699a1646cc5770506be2680`
+- Created: `2026-12-16T02:26:13.106927337Z`
+- Virtual Size: ~ 906.44 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/entrypoint.sh"]`
