@@ -1,7 +1,7 @@
 ## `rust:1-slim-bookworm`
 
 ```console
-$ docker pull rust@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc
+$ docker pull rust@sha256:2894403668800b13e1f4fb1bc7ef3e24698c7521f25881f689eca511ee1a961e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20,24 +20,24 @@ $ docker pull rust@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e9
 ### `rust:1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull rust@sha256:7f55bdacb9854ccd96333fc949abd7a6d8b8eff9e0e50463b4980dd2b30eba57
+$ docker pull rust@sha256:83fbd0fb2f4e891b0a773115237212785203263a5f5bb7dc8e1c7dfbc85029a1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **322.9 MB (322903844 bytes)**  
+-	Total Size: **328.9 MB (328904325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6245ad56f2f81cb3ab02bf726bbd997cd8674dace8597d45b91c90cec71b30df`
+-	Image ID: `sha256:3b5052c29e4ff23a9286535db4c2a5685f2ee4105cce33ce4d34e38fd084f1af`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:18:18 GMT
+# Thu, 17 Dec 2026 22:35:49 GMT
 LABEL org.opencontainers.image.source=https://github.com/rust-lang/docker-rust
-# Mon, 30 Nov 2026 20:18:18 GMT
+# Thu, 17 Dec 2026 22:35:49 GMT
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_VERSION=1.100.1
-# Mon, 30 Nov 2026 20:18:18 GMT
-RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='3d5771c716551ee55368be40e02859705f06d725b31df07c15e3593be2d2a5de';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='ef58377096e940ed8ba0d7f8841e6d125922d9d218e04897a05b7f667cf6f5c5';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='d5b321db031525fbee38b736846f07a16df22b354a1964bbb79ff83495dbc0c9';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.3/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
+# Thu, 17 Dec 2026 22:35:49 GMT
+RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='b36e6cef201ba6415b5297efa92ad8eac704a9ce20a3e976ee233bb03b88018b';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='09a2d27c8ff885f355a83bf66cd1a40954db00515a6951dc47fae9512a3f9f78';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='63d4cd9ce9ed3378f2860aa1b2a1a2dad0670af1351666c6b504cd5d60c3bd23';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.4/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
 ```
 
 -	Layers:
@@ -45,56 +45,56 @@ RUN set -eux;         apt-get update;     apt-get install -y --no-install-recomm
 		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
 		Size: 28.2 MB (28247960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4214085fd7e02f385b6419b089372442f4863c80fb2af702332a6be784d3b9d1`  
-		Last Modified: Mon, 30 Nov 2026 20:18:59 GMT  
-		Size: 294.7 MB (294655884 bytes)  
+	-	`sha256:4d81a5bfe2e4ac3663fc8ec13706266c9ac22ddf5df52b6ab15a6a37dacd8aa1`  
+		Last Modified: Thu, 17 Dec 2026 22:36:56 GMT  
+		Size: 300.7 MB (300656365 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `rust:1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull rust@sha256:b96f737bdb9fe47ccb9360b09f8eea7a1f24dfa5da7c90153286b28981f0102d
+$ docker pull rust@sha256:c3b8a83ae24a18f7526f4341dbc30d22993a928a08891ead8e33306f9a47def5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4111521 bytes)**  
+-	Total Size: **4.2 MB (4153188 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b1297e7a62261b3c15a299e7562a0462a3d8a21753c83ca4e7c52ea39b40c41`
+-	Image ID: `sha256:994a29928a8c6b8a5d2243bb523e1c848dbdd985676ec7ba6c7e6f60755f7b5b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:160038d608f085b7f8885e6d34acee1ffb0bd821376ce8ef19b850b7b6c13170`  
-		Last Modified: Mon, 30 Nov 2026 20:18:54 GMT  
-		Size: 4.1 MB (4098206 bytes)  
+	-	`sha256:a987322f2382f893fa6ab8763b3a2f79e5e3dcb2f50da0a0ab221c35f87b100f`  
+		Last Modified: Thu, 17 Dec 2026 22:36:49 GMT  
+		Size: 4.1 MB (4139870 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:407956420c84f684c20a935f2754c9e812baeb3c090267d853a9e0847b66c56f`  
-		Last Modified: Mon, 30 Nov 2026 20:18:53 GMT  
-		Size: 13.3 KB (13315 bytes)  
+	-	`sha256:8c02cbf633b348cf1680f7876f0b5fc8eedc82e9fd58043a0fa7d2608ed219fb`  
+		Last Modified: Thu, 17 Dec 2026 22:36:49 GMT  
+		Size: 13.3 KB (13318 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `rust:1-slim-bookworm` - linux; arm variant v7
 
 ```console
-$ docker pull rust@sha256:147faf6e5ef01c6d8a9dec0018fcb9544177bb9fabc3b509fe0bdf38f3897b59
+$ docker pull rust@sha256:1a69c3fd38f6f01ade362a31bdd7db2691d38c4b503f1eff4d4ec8f7f524938d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **335.1 MB (335075309 bytes)**  
+-	Total Size: **339.6 MB (339644109 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:17c2182cc0a64ef593f353d5dfb52367a4e9d236635f69cb4d6b3f0e1e1ccd42`
+-	Image ID: `sha256:4b55cba3fb863d237886d36cab8772064b5b4bbcc938c7246f394b6455caa7fe`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:21:56 GMT
+# Thu, 17 Dec 2026 22:33:38 GMT
 LABEL org.opencontainers.image.source=https://github.com/rust-lang/docker-rust
-# Mon, 30 Nov 2026 20:21:56 GMT
+# Thu, 17 Dec 2026 22:33:38 GMT
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_VERSION=1.100.1
-# Mon, 30 Nov 2026 20:21:56 GMT
-RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='3d5771c716551ee55368be40e02859705f06d725b31df07c15e3593be2d2a5de';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='ef58377096e940ed8ba0d7f8841e6d125922d9d218e04897a05b7f667cf6f5c5';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='d5b321db031525fbee38b736846f07a16df22b354a1964bbb79ff83495dbc0c9';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.3/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
+# Thu, 17 Dec 2026 22:33:38 GMT
+RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='b36e6cef201ba6415b5297efa92ad8eac704a9ce20a3e976ee233bb03b88018b';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='09a2d27c8ff885f355a83bf66cd1a40954db00515a6951dc47fae9512a3f9f78';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='63d4cd9ce9ed3378f2860aa1b2a1a2dad0670af1351666c6b504cd5d60c3bd23';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.4/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
 ```
 
 -	Layers:
@@ -102,56 +102,56 @@ RUN set -eux;         apt-get update;     apt-get install -y --no-install-recomm
 		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
 		Size: 24.0 MB (23961330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:52ad5f514d00efbed8888c2321ad6b583565635a7fe2d5c585b34c3f38356673`  
-		Last Modified: Mon, 30 Nov 2026 20:22:36 GMT  
-		Size: 311.1 MB (311113979 bytes)  
+	-	`sha256:a29cba51b145d9415f7cc042ac01380af045493ad15711ba81610a06e0068925`  
+		Last Modified: Thu, 17 Dec 2026 22:34:43 GMT  
+		Size: 315.7 MB (315682779 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `rust:1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull rust@sha256:2f75c567054e7d3f44992621f619daff187b4d3b9cd7bf597f2f8809f1e4813e
+$ docker pull rust@sha256:beaedf26f5f3f3116359a6472cfa959dcd63bacdef3c9d580daac6f38b3fe576
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.9 MB (3925989 bytes)**  
+-	Total Size: **4.0 MB (3959783 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3e13020677d0bb56ddb8bc56e7e5fa293635a4b309afef4fbbf86f4887ef59a8`
+-	Image ID: `sha256:1dba5ef22a79ebdfc948c88a3275c8a34a202790bcacf79c2333ba45638b6766`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cdbfb1f5452bcd4c2c8a1fcf2992a689b6b386ecd2a0632452656e1e56fbe831`  
-		Last Modified: Mon, 30 Nov 2026 20:22:30 GMT  
-		Size: 3.9 MB (3912593 bytes)  
+	-	`sha256:9b939dd7ceeec7857c23780d8bc16e2303baa323dc03f4a59b14f1576c00add1`  
+		Last Modified: Thu, 17 Dec 2026 22:34:37 GMT  
+		Size: 3.9 MB (3946386 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f0975961eeed82cb527cf152c119208e5ea9d7f48980b19998661dab0b168d2f`  
-		Last Modified: Mon, 30 Nov 2026 20:22:30 GMT  
-		Size: 13.4 KB (13396 bytes)  
+	-	`sha256:04b23b5912716437ab1d313d90c6c06d720c1402b97039531ae8774de23932c7`  
+		Last Modified: Thu, 17 Dec 2026 22:34:37 GMT  
+		Size: 13.4 KB (13397 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `rust:1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull rust@sha256:84f97561042dd55e7468b69947699e96dd6bbc2471f7b7912f0623a3a7baf5b8
+$ docker pull rust@sha256:b0f47eabe48a5dae84c2c0d9b5fba726e6705ea8b2d7b49e76f609fc7e3ff7c0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **283.3 MB (283281142 bytes)**  
+-	Total Size: **289.3 MB (289300131 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d74fe4adc6bba7052a2356c9762cc9a459e2b973d10f5cd54812a9d43a956350`
+-	Image ID: `sha256:73b8168545fc6c62057772d046e4044addcf7bd46020e984de1b931bda4f97fa`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 21:08:18 GMT
+# Thu, 17 Dec 2026 22:35:42 GMT
 LABEL org.opencontainers.image.source=https://github.com/rust-lang/docker-rust
-# Mon, 30 Nov 2026 21:08:18 GMT
+# Thu, 17 Dec 2026 22:35:42 GMT
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_VERSION=1.100.1
-# Mon, 30 Nov 2026 21:08:18 GMT
-RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='3d5771c716551ee55368be40e02859705f06d725b31df07c15e3593be2d2a5de';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='ef58377096e940ed8ba0d7f8841e6d125922d9d218e04897a05b7f667cf6f5c5';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='d5b321db031525fbee38b736846f07a16df22b354a1964bbb79ff83495dbc0c9';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.3/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
+# Thu, 17 Dec 2026 22:35:42 GMT
+RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='b36e6cef201ba6415b5297efa92ad8eac704a9ce20a3e976ee233bb03b88018b';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='09a2d27c8ff885f355a83bf66cd1a40954db00515a6951dc47fae9512a3f9f78';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='63d4cd9ce9ed3378f2860aa1b2a1a2dad0670af1351666c6b504cd5d60c3bd23';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.4/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
 ```
 
 -	Layers:
@@ -159,56 +159,56 @@ RUN set -eux;         apt-get update;     apt-get install -y --no-install-recomm
 		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
 		Size: 28.1 MB (28144305 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ba363d51cb1c997daec0e442760e89ceb0a07815ffd4ddf9581d7f76ade1387`  
-		Last Modified: Mon, 30 Nov 2026 21:08:55 GMT  
-		Size: 255.1 MB (255136837 bytes)  
+	-	`sha256:55953d672730c089ede2c8b56f696dcd85ba585a0b523c6a35b248fcade7385b`  
+		Last Modified: Thu, 17 Dec 2026 22:36:41 GMT  
+		Size: 261.2 MB (261155826 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `rust:1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull rust@sha256:a49cb704d3389aacdabec2f27e5549e0f34a11d13ec25bcc0ed63d91ee494f97
+$ docker pull rust@sha256:f7c5f2eef30e6f2c6a791444cf976dc6f5d9750b0470ae029c8ccb077bfe87a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4133920 bytes)**  
+-	Total Size: **4.2 MB (4175585 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:201bf319c4ff877e18b21d279ea814d5588f8ef6381e3e3b73b426f1de18fc52`
+-	Image ID: `sha256:e4e36db9c0b7fbe35fce7299c0cd40caaf8336c731cb779b2e4a0ec66a8fb243`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eb96f835888494da1aed2fd8bcd217781d558b405bd7a8342219327b3ca6a709`  
-		Last Modified: Mon, 30 Nov 2026 21:08:50 GMT  
-		Size: 4.1 MB (4120500 bytes)  
+	-	`sha256:d4a551a5312a1bc9eafc5e59a3ada48800518acb11369fcb12da9e1b5275ca40`  
+		Last Modified: Thu, 17 Dec 2026 22:36:37 GMT  
+		Size: 4.2 MB (4162165 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a3abde4cf921965156a0ae9d0eb43a5d79f9eff3cc2441e326227edfb5675f76`  
-		Last Modified: Mon, 30 Nov 2026 21:08:50 GMT  
+	-	`sha256:53eebd229b4eeb5e7acfcbcdb54fd13bcd4ada09a2add653ed680f9600036ba9`  
+		Last Modified: Thu, 17 Dec 2026 22:36:36 GMT  
 		Size: 13.4 KB (13420 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `rust:1-slim-bookworm` - linux; 386
 
 ```console
-$ docker pull rust@sha256:368f391de4a456fc7556464ccad989af0df5b246a6b116fc493bdc95ee12b7ae
+$ docker pull rust@sha256:6cd57c3f9038e366168b0dfe12ba218944cb4cc8ce2eacbcd8c41f1b15875408
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **345.8 MB (345759983 bytes)**  
+-	Total Size: **351.4 MB (351359436 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:474675558008fb50153da44d9a146c212e0f00e8f610d97a202ab89bd7a9dd2b`
+-	Image ID: `sha256:0edcd55aade892956cf453844dd900d9bce08eca80d3a8ae4a53de1302261087`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:16:40 GMT
+# Thu, 17 Dec 2026 22:33:48 GMT
 LABEL org.opencontainers.image.source=https://github.com/rust-lang/docker-rust
-# Mon, 30 Nov 2026 20:16:40 GMT
+# Thu, 17 Dec 2026 22:33:48 GMT
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_VERSION=1.100.1
-# Mon, 30 Nov 2026 20:16:40 GMT
-RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='3d5771c716551ee55368be40e02859705f06d725b31df07c15e3593be2d2a5de';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='ef58377096e940ed8ba0d7f8841e6d125922d9d218e04897a05b7f667cf6f5c5';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='d5b321db031525fbee38b736846f07a16df22b354a1964bbb79ff83495dbc0c9';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.3/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
+# Thu, 17 Dec 2026 22:33:48 GMT
+RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='b36e6cef201ba6415b5297efa92ad8eac704a9ce20a3e976ee233bb03b88018b';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='09a2d27c8ff885f355a83bf66cd1a40954db00515a6951dc47fae9512a3f9f78';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='63d4cd9ce9ed3378f2860aa1b2a1a2dad0670af1351666c6b504cd5d60c3bd23';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.4/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
 ```
 
 -	Layers:
@@ -216,56 +216,56 @@ RUN set -eux;         apt-get update;     apt-get install -y --no-install-recomm
 		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
 		Size: 29.2 MB (29239212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f1b8371f311d4f145da29a979b414fc40991f26c7b07966980bd6f45d43ccef`  
-		Last Modified: Mon, 30 Nov 2026 20:17:25 GMT  
-		Size: 316.5 MB (316520771 bytes)  
+	-	`sha256:ab0ec48d96f4410b6d0d3b0fda4dfd89610373899b968a6d870473e336d8505b`  
+		Last Modified: Thu, 17 Dec 2026 22:34:50 GMT  
+		Size: 322.1 MB (322120224 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `rust:1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull rust@sha256:2038bbcc0250db0732be45b89f0638f084208e55ac3b6d02b250bb1a7d53d67e
+$ docker pull rust@sha256:62c912e88bc4d4ade9fe44254eef2bd2bde9e36b84430b6cf9089431bb984d63
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4092176 bytes)**  
+-	Total Size: **4.1 MB (4130538 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a136ea99e1adbacb52b6105651411accace5cee0dbf6af7bfedaf2b4cfec892e`
+-	Image ID: `sha256:a328de01971125a13a2c88e46e8b7fbabdb6dc14133cfe796b2eb0958c6a3ed7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1de70dd0fe219e3ab54848e0db3b554a025b6684f3ba192cc8f8eaae8c064dc5`  
-		Last Modified: Mon, 30 Nov 2026 20:17:20 GMT  
-		Size: 4.1 MB (4078892 bytes)  
+	-	`sha256:713824552cef77178d35941db8cb6bb2a90aec6aca66b4601fce12c83a14f2ad`  
+		Last Modified: Thu, 17 Dec 2026 22:34:45 GMT  
+		Size: 4.1 MB (4117252 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:950cf74d73d166f449f114a1ccb958c5ca83ebd24e96e40cd740a2efbabe411f`  
-		Last Modified: Mon, 30 Nov 2026 20:17:19 GMT  
-		Size: 13.3 KB (13284 bytes)  
+	-	`sha256:7499f78355a9cb9d17cc263069dc62e18fda5282fb362073bf8c70700a48d6e1`  
+		Last Modified: Thu, 17 Dec 2026 22:34:44 GMT  
+		Size: 13.3 KB (13286 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `rust:1-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull rust@sha256:1ea7edbfadb764a3aa71c8188f3778d11b6620eece76ae989c26f85852d7d30c
+$ docker pull rust@sha256:73fa2880bfad96db506417243cb067c9542226175e5f80999e4952f8ed127bd6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **400.7 MB (400695509 bytes)**  
+-	Total Size: **407.5 MB (407542971 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e848febe1d31d89d88bb7012ef8fc9e70dfa2abecfa5f91756967d519f11de8e`
+-	Image ID: `sha256:830fbdd9419f461c6eb6f91e79b2c96734eece4b020a8c55745eaeabe2b25970`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Mon, 23 Nov 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 21:31:56 GMT
+# Fri, 18 Dec 2026 00:16:51 GMT
 LABEL org.opencontainers.image.source=https://github.com/rust-lang/docker-rust
-# Mon, 30 Nov 2026 21:31:56 GMT
+# Fri, 18 Dec 2026 00:16:51 GMT
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_VERSION=1.100.1
-# Mon, 30 Nov 2026 21:31:56 GMT
-RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='3d5771c716551ee55368be40e02859705f06d725b31df07c15e3593be2d2a5de';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='9f608c142e0e38a78957d0661ba1dfaf0b6fb37184cfaa4b9a0aa57af6184282';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='ef58377096e940ed8ba0d7f8841e6d125922d9d218e04897a05b7f667cf6f5c5';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='d5b321db031525fbee38b736846f07a16df22b354a1964bbb79ff83495dbc0c9';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.3/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
+# Fri, 18 Dec 2026 00:16:51 GMT
+RUN set -eux;         apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         gcc         libc6-dev         wget         ;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='b36e6cef201ba6415b5297efa92ad8eac704a9ce20a3e976ee233bb03b88018b';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='09a2d27c8ff885f355a83bf66cd1a40954db00515a6951dc47fae9512a3f9f78';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='63d4cd9ce9ed3378f2860aa1b2a1a2dad0670af1351666c6b504cd5d60c3bd23';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.4/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         apt-get remove -y --auto-remove         wget         ;     rm -rf /var/lib/apt/lists/*;         rustup --version;     cargo --version;     rustc --version; # buildkit
 ```
 
 -	Layers:
@@ -273,31 +273,31 @@ RUN set -eux;         apt-get update;     apt-get install -y --no-install-recomm
 		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
 		Size: 32.1 MB (32093504 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad16e10115b9b23a60073e9aa2a3f0d49a74413307acecc6adaed719b69ccafb`  
-		Last Modified: Mon, 30 Nov 2026 21:33:36 GMT  
-		Size: 368.6 MB (368602005 bytes)  
+	-	`sha256:3db61968e431b99857321af6763608e1bdf7cfbe6fe37b2d397b0c37125f045f`  
+		Last Modified: Fri, 18 Dec 2026 00:19:50 GMT  
+		Size: 375.4 MB (375449467 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `rust:1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull rust@sha256:6125fd0fa5cd6ed73b50203c0cf82b3b2fde925d796f14ed786e1a84f763ceb1
+$ docker pull rust@sha256:6f4dee5a87a2244435194908df57df45d21776df828aef72cb838b1749e3e021
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.1 MB (4085158 bytes)**  
+-	Total Size: **4.1 MB (4125563 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fa0bbe31e69843d730d00b5550ac9cc4bc7c0fa66577699568255a5efadbd047`
+-	Image ID: `sha256:98da9f16d125696b41d6b684ebfb8fc543fbcc78c97a5220a2377f0dc46b51bb`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:840a94f74eba0fdc196c113d8f5ee58f6f28e51e186a4a1252dfa4d52b700b15`  
-		Last Modified: Mon, 30 Nov 2026 21:33:29 GMT  
-		Size: 4.1 MB (4071798 bytes)  
+	-	`sha256:1769a1e244304b5e6ccefa4bc73038444c47aaa6efa00fe51d35ab73b2f68712`  
+		Last Modified: Fri, 18 Dec 2026 00:19:42 GMT  
+		Size: 4.1 MB (4112201 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:7b72778cd3fad7ae3739f42f8abd9c4ec4e834d2480b4f55541167ae712fd804`  
-		Last Modified: Mon, 30 Nov 2026 21:33:28 GMT  
-		Size: 13.4 KB (13360 bytes)  
+	-	`sha256:1dd67c4bd9216733d6808506078998ae9caa81087032023300a5a19bda214d21`  
+		Last Modified: Fri, 18 Dec 2026 00:19:42 GMT  
+		Size: 13.4 KB (13362 bytes)  
 		MIME: application/vnd.in-toto+json
