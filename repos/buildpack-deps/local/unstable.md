@@ -402,20 +402,13 @@ Licenses: (parsed from: `/usr/share/doc/binutils/copyright`, `/usr/share/doc/bin
 - `GPL`
 - `LGPL`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris binutils=2.47.50.20261204-2
-'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261204-2.dsc' binutils_2.47.50.20261204-2.dsc 11619 SHA256:7ba95a748731f999f1e02ae2781be713fda5a9c3ada1c49b254c11e5214cf8cf
-'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261204.orig.tar.xz' binutils_2.47.50.20261204.orig.tar.xz 25195148 SHA256:109b5420f9d18fef781b8e62f60d43288d44f6798193de78d321dacfd6dc5927
-'http://deb.debian.org/debian/pool/main/b/binutils/binutils_2.47.50.20261204-2.debian.tar.xz' binutils_2.47.50.20261204-2.debian.tar.xz 124536 SHA256:6b42204fb7d9b3c4ff57120d4be4809f5baabb44e448a9ff0ccb36d6997ee928
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/binutils/2.47.50.20261204-2/
 
-- https://sources.debian.net/src/binutils/2.47.50.20261204-2/ (for browsing the source)
-- https://sources.debian.net/src/binutils/2.47.50.20261204-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/binutils/2.47.50.20261204-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `brotli=1.2.1-1`
 
@@ -1305,19 +1298,13 @@ Licenses: (parsed from: `/usr/share/doc/cpp/copyright`, `/usr/share/doc/cpp-x86-
 
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris gcc-defaults=1.234
-'http://deb.debian.org/debian/pool/main/g/gcc-defaults/gcc-defaults_1.234.dsc' gcc-defaults_1.234.dsc 37032 SHA256:f494dc77b930ba5eebbb733dfa68bcff9c9a41b1bc5aee60bc8269a44e11c3c3
-'http://deb.debian.org/debian/pool/main/g/gcc-defaults/gcc-defaults_1.234.tar.xz' gcc-defaults_1.234.tar.xz 55548 SHA256:6a9148bc6e7e5dc93a5a87b7ac0e59ab660ccef93c08cbf8b185f853a4b3781c
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/gcc-defaults/1.234/
 
-- https://sources.debian.net/src/gcc-defaults/1.234/ (for browsing the source)
-- https://sources.debian.net/src/gcc-defaults/1.234/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/gcc-defaults/1.234/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `gdbm=1.26-1`
 
@@ -3619,21 +3606,13 @@ Binary Packages:
 If source is available (seen below), check the contents of `debian/copyright` within it.
 
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libxt=1:1.2.1-1.3
-'http://deb.debian.org/debian/pool/main/libx/libxt/libxt_1.2.1-1.3.dsc' libxt_1.2.1-1.3.dsc 2359 SHA256:29cbda6ae719fdb74bfcc925b5b477c28e233062cd1e0c44195799c29693826b
-'http://deb.debian.org/debian/pool/main/libx/libxt/libxt_1.2.1.orig.tar.gz' libxt_1.2.1.orig.tar.gz 1024473 SHA256:6da1bfa9dd0ed87430a5ce95b129485086394df308998ebe34d98e378e3dfb33
-'http://deb.debian.org/debian/pool/main/libx/libxt/libxt_1.2.1.orig.tar.gz.asc' libxt_1.2.1.orig.tar.gz.asc 358 SHA256:da406cc94c25ca6773bb37c2055e2eb5665491f7ca6dfc9ea04f0f30ea3fd098
-'http://deb.debian.org/debian/pool/main/libx/libxt/libxt_1.2.1-1.3.diff.gz' libxt_1.2.1-1.3.diff.gz 46408 SHA256:1823454f1a0f59f222beea7e37843987181fdce9232b87c23165a18e93586516
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libxt/1:1.2.1-1.3/
 
-- https://sources.debian.net/src/libxt/1:1.2.1-1.3/ (for browsing the source)
-- https://sources.debian.net/src/libxt/1:1.2.1-1.3/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libxt/1:1.2.1-1.3/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libyaml=0.2.7-1`
 
@@ -3676,20 +3655,13 @@ Licenses: (parsed from: `/usr/share/doc/libzstd-dev/copyright`, `/usr/share/doc/
 - `GPL-2`
 - `zlib`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libzstd=1.6.0+dfsg-0.4
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg-0.4.dsc' libzstd_1.6.0+dfsg-0.4.dsc 2442 SHA256:e2183a6eeee67c3b81e0c6a979ccb949890055c72ea5128a1761fc7eee0b2d5e
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg.orig.tar.xz' libzstd_1.6.0+dfsg.orig.tar.xz 1930696 SHA256:48a893bf7b1a2e216a1d6710604ffd447d1d5b7b857da50fd347f70f5d6cd204
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg-0.4.debian.tar.xz' libzstd_1.6.0+dfsg-0.4.debian.tar.xz 25224 SHA256:5ce61f764e1d4acfa6d324e8bc49c450c3e4755be73193ae593d944aa05e1cf9
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libzstd/1.6.0+dfsg-0.4/
 
-- https://sources.debian.net/src/libzstd/1.6.0+dfsg-0.4/ (for browsing the source)
-- https://sources.debian.net/src/libzstd/1.6.0+dfsg-0.4/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libzstd/1.6.0+dfsg-0.4/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `linux=7.3.7-1`
 
@@ -4541,20 +4513,13 @@ Licenses: (parsed from: `/usr/share/doc/libpango-1.0-0/copyright`, `/usr/share/d
 - `TCL`
 - `Unicode`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris pango1.0=1.58.2-1
-'http://deb.debian.org/debian/pool/main/p/pango1.0/pango1.0_1.58.2-1.dsc' pango1.0_1.58.2-1.dsc 3667 SHA256:a7e9b54ef7ad1c2ffdaada58fd7bcd1f15b69651143e4727b27f0da169667664
-'http://deb.debian.org/debian/pool/main/p/pango1.0/pango1.0_1.58.2.orig.tar.xz' pango1.0_1.58.2.orig.tar.xz 1918112 SHA256:342385b6ca3b7c73455d7c80a13b7dbe4489e00bc3bd4c5bd6ed4dce421e374a
-'http://deb.debian.org/debian/pool/main/p/pango1.0/pango1.0_1.58.2-1.debian.tar.xz' pango1.0_1.58.2-1.debian.tar.xz 44012 SHA256:eb0e45d48da38fc1a5aeaec28e09b1e34128eb04575f02e573b4412dee9fd973
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/pango1.0/1.58.2-1/
 
-- https://sources.debian.net/src/pango1.0/1.58.2-1/ (for browsing the source)
-- https://sources.debian.net/src/pango1.0/1.58.2-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/pango1.0/1.58.2-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `patch=2.8.1-1`
 
@@ -5273,20 +5238,13 @@ Licenses: (parsed from: `/usr/share/doc/sysvinit-utils/copyright`)
 - `LGPL-2.1`
 - `LGPL-2.1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sysvinit=3.18-2
-'http://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.18-2.dsc' sysvinit_3.18-2.dsc 2379 SHA256:d1f03ad259a7d54fd0db40ed146395c38ebc6d890c1a55df0d93b4e943eb45ac
-'http://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.18.orig.tar.gz' sysvinit_3.18.orig.tar.gz 512421 SHA256:be9fdd55f2c1d1469a1f9d69e9d6abf47a2c0003df987b72605c653e92e5bb14
-'http://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.18-2.debian.tar.xz' sysvinit_3.18-2.debian.tar.xz 123020 SHA256:da8692af83cb61b2af015cc8ad329b5635be8e822ff9bec18c8a38967e9b8c63
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/sysvinit/3.18-2/
 
-- https://sources.debian.net/src/sysvinit/3.18-2/ (for browsing the source)
-- https://sources.debian.net/src/sysvinit/3.18-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/sysvinit/3.18-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `tar=1.35+dfsg-7`
 
@@ -5714,21 +5672,13 @@ Licenses: (parsed from: `/usr/share/doc/liblzma-dev/copyright`, `/usr/share/doc/
 - `none`
 - `permissive-nowarranty`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris xz-utils=5.8.5-1
-'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5-1.dsc' xz-utils_5.8.5-1.dsc 2549 SHA256:906c5a23dedc8affc7ffa3a6fad827d3a7820ab18ccbfae6ed116cc5684fa8e0
-'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5.orig.tar.xz' xz-utils_5.8.5.orig.tar.xz 1677716 SHA256:753b33d20371fc0765e202763ef7771000b255fcb0b73951cf8c2baa86be47d2
-'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5.orig.tar.xz.asc' xz-utils_5.8.5.orig.tar.xz.asc 877 SHA256:f4090094e0c53111f13559044b724ea2d326aa60331518139bf1e6821caa09e4
-'http://deb.debian.org/debian/pool/main/x/xz-utils/xz-utils_5.8.5-1.debian.tar.xz' xz-utils_5.8.5-1.debian.tar.xz 26692 SHA256:076daaf604a60b14bd7e1cd424ab326249d00eac46dae1798e0548ed50defccc
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/xz-utils/5.8.5-1/
 
-- https://sources.debian.net/src/xz-utils/5.8.5-1/ (for browsing the source)
-- https://sources.debian.net/src/xz-utils/5.8.5-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/xz-utils/5.8.5-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `zlib=1:1.3.dfsg+really1.3.2-4`
 

@@ -318,14 +318,9 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris curl=8.20.0-2ubuntu11.1
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.20.0.orig.tar.gz' curl_8.20.0.orig.tar.gz 4220899 SHA512:0d8798d854a32d86ec260fdfabbcf983521a56589d8e5963543a88119e57d231c4a5f3e64737cff61845d837684c73ef58eff92f9c921ef03d87c1d37531e6bf
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.20.0-2ubuntu11.1.debian.tar.xz' curl_8.20.0-2ubuntu11.1.debian.tar.xz 102548 SHA512:e009aec38b4257a708f15b9e56b1c9a93d1053fd006c5c467ae35e21549cea26a0d25f71009181252819b35d0fa4a8908a0c515a68f0007a9f6b9f82fe4d52f8
-'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.20.0-2ubuntu11.1.dsc' curl_8.20.0-2ubuntu11.1.dsc 3090 SHA512:e127394592b5fa99d4cddb711cec3bb04afb8035182a7dce3d636090acdc00d6a418222cd984bb78b2b24c3a444e76ece821ac5141ee0fad6971fcee2ef5f48c
-```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-11ubuntu2`
 
@@ -1743,15 +1738,9 @@ Licenses: (parsed from: `/usr/share/doc/perl-base/copyright`)
 - `Unicode`
 - `ZLIB`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris perl=5.42.3-1ubuntu0.1
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.42.3.orig-regen-configure.tar.xz' perl_5.42.3.orig-regen-configure.tar.xz 421372 SHA512:ed18fed5a0da26679517fef0a7f7257d93f3516e20ec8a71991db03a065c7aad4956317f26779da11794ac2b273fbcee0b549ff8fd67c9f9489f616e2f6e91f4
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.42.3.orig.tar.xz' perl_5.42.3.orig.tar.xz 14495300 SHA512:1b4596bf8bd537514121dec30657d015b5bae7e993d3ada91481aa15483e725308bbbd846d24cf93b278d13be154dc4d20849a216b7aecafe852009aa50150a9
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.42.3-1ubuntu0.1.debian.tar.xz' perl_5.42.3-1ubuntu0.1.debian.tar.xz 169352 SHA512:179d97aa9e4c0d1a4852089c9fe2dd2d568ef7f921a13c4a75b1ffa27fe4ece25af819ee4027cf51d6a87c09a28fd31a0ccee3a02ac51684e6f2d52f4fff608a
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.42.3-1ubuntu0.1.dsc' perl_5.42.3-1ubuntu0.1.dsc 3052 SHA512:f0bbb7a7894e9a7eeb8fdd9b4fadf564a920c391162ee39a2d25d948656b1af346dec51b58d3f50b4ed6f1febf857c045417f35d6540865a7bbda92cf1150d4c
-```
 
 ### `dpkg` source package: `pinentry=1.3.3-2ubuntu1`
 
