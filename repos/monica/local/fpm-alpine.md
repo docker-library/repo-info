@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:56680d6093bf2b27a70e6fb5356a7440a865e3b422abee4ba805c8b6e6045a07`
-- Created: `2026-12-08T01:33:06.86927781Z`
-- Virtual Size: ~ 247.7 Mb  
+- Image ID: `sha256:ab0f1462dfa9dab7ee537b8d166c93ee7f5d944a2e37d3abd13b9a3b6355c602`
+- Created: `2026-12-17T15:30:46.192505872Z`
+- Virtual Size: ~ 247.76 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/usr/local/bin/entrypoint.sh"]`
@@ -17,10 +17,10 @@
   - `PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_LDFLAGS=-Wl,-O1 -pie`
   - `GPG_KEYS=39B641343D8C104B2B146DC3F9C39DC0B9698544 E60913E4DF209907D8E30D96659A97C9CF2A795A 1198C0117593497A5EC5C199286AF1F9897469DC`
-  - `PHP_VERSION=8.2.36`
-  - `PHP_URL=https://www.php.net/distributions/php-8.2.36.tar.xz`
-  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.2.36.tar.xz.asc`
-  - `PHP_SHA256=df50a00d2b453096608bf2bd98a9fab9a3df8678a77b93011b65c3cfe9a018fa`
+  - `PHP_VERSION=8.2.37`
+  - `PHP_URL=https://www.php.net/distributions/php-8.2.37.tar.xz`
+  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.2.37.tar.xz.asc`
+  - `PHP_SHA256=aa378de49f461ec66f17e9f6ed6df755452744680fad67275df60e70b40c4263`
   - `PHP_OPCACHE_VALIDATE_TIMESTAMPS=0`
   - `PHP_OPCACHE_MAX_ACCELERATED_FILES=20000`
   - `PHP_OPCACHE_MEMORY_CONSUMPTION=192`
@@ -111,16 +111,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.25.0-r0 description:
+alpine-release-3.25.1-r0 description:
 Alpine release data
 
-alpine-release-3.25.0-r0 webpage:
+alpine-release-3.25.1-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.25.0-r0 installed size:
+alpine-release-3.25.1-r0 installed size:
 343 B
 
-alpine-release-3.25.0-r0 license:
+alpine-release-3.25.1-r0 license:
 MIT
 
 ```
@@ -128,16 +128,16 @@ MIT
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.11-r0 description:
+apk-tools-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.11-r0 webpage:
+apk-tools-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.11-r0 installed size:
+apk-tools-3.0.12-r0 installed size:
 112 KiB
 
-apk-tools-3.0.11-r0 license:
+apk-tools-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
@@ -349,16 +349,16 @@ GPL-3.0-or-later
 ### `apk` package: `curl`
 
 ```console
-curl-8.23.0-r0 description:
+curl-8.24.0-r0 description:
 URL retrieval utility and library
 
-curl-8.23.0-r0 webpage:
+curl-8.24.0-r0 webpage:
 https://curl.se/
 
-curl-8.23.0-r0 installed size:
-278 KiB
+curl-8.24.0-r0 installed size:
+282 KiB
 
-curl-8.23.0-r0 license:
+curl-8.24.0-r0 license:
 curl
 
 ```
@@ -468,16 +468,16 @@ ICU
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.11-r0 description:
+libapk-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.11-r0 webpage:
+libapk-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.11-r0 installed size:
-282 KiB
+libapk-3.0.12-r0 installed size:
+286 KiB
 
-libapk-3.0.11-r0 license:
+libapk-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
@@ -536,16 +536,16 @@ Apache-2.0
 ### `apk` package: `libcurl`
 
 ```console
-libcurl-8.23.0-r0 description:
+libcurl-8.24.0-r0 description:
 The multiprotocol file transfer library
 
-libcurl-8.23.0-r0 webpage:
+libcurl-8.24.0-r0 webpage:
 https://curl.se/
 
-libcurl-8.23.0-r0 installed size:
-733 KiB
+libcurl-8.24.0-r0 installed size:
+753 KiB
 
-libcurl-8.23.0-r0 license:
+libcurl-8.24.0-r0 license:
 curl
 
 ```
@@ -995,16 +995,16 @@ ISC
 ### `apk` package: `sqlite-libs`
 
 ```console
-sqlite-libs-3.54.1-r0 description:
+sqlite-libs-3.54.1-r1 description:
 C library that implements an SQL database engine (libraries)
 
-sqlite-libs-3.54.1-r0 webpage:
+sqlite-libs-3.54.1-r1 webpage:
 https://www.sqlite.org/
 
-sqlite-libs-3.54.1-r0 installed size:
+sqlite-libs-3.54.1-r1 installed size:
 1625 KiB
 
-sqlite-libs-3.54.1-r0 license:
+sqlite-libs-3.54.1-r1 license:
 blessing
 
 ```

@@ -1,10 +1,10 @@
-# `monica:5.0.0-beta.5-fpm-alpine`
+# `monica:6.0.0-preview.2-fpm-alpine3.25`
 
 ## Docker Metadata
 
-- Image ID: `sha256:820e515a2b74c422d839342669caacf25f87e3baee144af84fe6f210623d3615`
-- Created: `2026-12-08T01:33:08.284573793Z`
-- Virtual Size: ~ 241.76 Mb  
+- Image ID: `sha256:cc7f648633d5dee2bc7a109c4191c1de90824094970df7cd8b8531838f37578f`
+- Created: `2026-12-17T15:30:44.680225569Z`
+- Virtual Size: ~ 300.3 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["entrypoint.sh"]`
@@ -16,27 +16,27 @@
   - `PHP_CFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_LDFLAGS=-Wl,-O1 -pie`
-  - `GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC C28D937575603EB4ABB725861C0779DC5C0A9DE4 AFD8691FDAEDF03BDF6E460563F15A9B715376CA`
-  - `PHP_VERSION=8.3.37`
-  - `PHP_URL=https://www.php.net/distributions/php-8.3.37.tar.xz`
-  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.3.37.tar.xz.asc`
-  - `PHP_SHA256=0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb`
+  - `GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC 49D9AF6BC72A80D6691719C8AA23F5BE9C7097D4 D95C03BC702BE9515344AE3374E44BC9067701A5`
+  - `PHP_VERSION=8.5.14`
+  - `PHP_URL=https://www.php.net/distributions/php-8.5.14.tar.xz`
+  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.5.14.tar.xz.asc`
+  - `PHP_SHA256=1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e`
   - `PHP_OPCACHE_VALIDATE_TIMESTAMPS=0`
   - `PHP_OPCACHE_MAX_ACCELERATED_FILES=20000`
   - `PHP_OPCACHE_MEMORY_CONSUMPTION=192`
   - `PHP_OPCACHE_MAX_WASTED_PERCENTAGE=10`
   - `PHP_MEMORY_LIMIT=512M`
   - `PHP_UPLOAD_LIMIT=512M`
-  - `MONICA_VERSION=v5.0.0-beta.5`
+  - `MONICA_VERSION=v6.0.0-preview.2`
 - Labels:
   - `org.opencontainers.image.authors=Alexis Saettler <alexis@saettler.org>`
   - `org.opencontainers.image.description=This is MonicaHQ, your personal memory! MonicaHQ is like a CRM but for the friends, family, and acquaintances around you.`
-  - `org.opencontainers.image.revision=0c9a7dd1405f71fc46ea97f87b6c4ae67a423df3`
+  - `org.opencontainers.image.revision=1ee9cabc506de8192280ed9bd4e738955c49aa8f`
   - `org.opencontainers.image.source=https://github.com/monicahq/docker`
   - `org.opencontainers.image.title=MonicaHQ, the Personal Relationship Manager`
   - `org.opencontainers.image.url=https://monicahq.com`
   - `org.opencontainers.image.vendor=Monica`
-  - `org.opencontainers.image.version=v5.0.0-beta.5`
+  - `org.opencontainers.image.version=v6.0.0-preview.2`
 
 ## `apk` (`.apk`-based packages)
 
@@ -111,16 +111,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.25.0-r0 description:
+alpine-release-3.25.1-r0 description:
 Alpine release data
 
-alpine-release-3.25.0-r0 webpage:
+alpine-release-3.25.1-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.25.0-r0 installed size:
+alpine-release-3.25.1-r0 installed size:
 343 B
 
-alpine-release-3.25.0-r0 license:
+alpine-release-3.25.1-r0 license:
 MIT
 
 ```
@@ -128,16 +128,16 @@ MIT
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.11-r0 description:
+apk-tools-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.11-r0 webpage:
+apk-tools-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.11-r0 installed size:
+apk-tools-3.0.12-r0 installed size:
 112 KiB
 
-apk-tools-3.0.11-r0 license:
+apk-tools-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
@@ -278,87 +278,19 @@ MPL-2.0 AND MIT
 
 ```
 
-### `apk` package: `coreutils`
-
-```console
-coreutils-9.11-r3 description:
-The basic file, shell and text manipulation utilities
-
-coreutils-9.11-r3 webpage:
-https://www.gnu.org/software/coreutils/
-
-coreutils-9.11-r3 installed size:
-1125 KiB
-
-coreutils-9.11-r3 license:
-GPL-3.0-or-later
-
-```
-
-### `apk` package: `coreutils-env`
-
-```console
-coreutils-env-9.11-r3 description:
-The basic file, shell and text manipulation utilities
-
-coreutils-env-9.11-r3 webpage:
-https://www.gnu.org/software/coreutils/
-
-coreutils-env-9.11-r3 installed size:
-38 KiB
-
-coreutils-env-9.11-r3 license:
-GPL-3.0-or-later
-
-```
-
-### `apk` package: `coreutils-fmt`
-
-```console
-coreutils-fmt-9.11-r3 description:
-The basic file, shell and text manipulation utilities
-
-coreutils-fmt-9.11-r3 webpage:
-https://www.gnu.org/software/coreutils/
-
-coreutils-fmt-9.11-r3 installed size:
-34 KiB
-
-coreutils-fmt-9.11-r3 license:
-GPL-3.0-or-later
-
-```
-
-### `apk` package: `coreutils-sha512sum`
-
-```console
-coreutils-sha512sum-9.11-r3 description:
-The basic file, shell and text manipulation utilities
-
-coreutils-sha512sum-9.11-r3 webpage:
-https://www.gnu.org/software/coreutils/
-
-coreutils-sha512sum-9.11-r3 installed size:
-34 KiB
-
-coreutils-sha512sum-9.11-r3 license:
-GPL-3.0-or-later
-
-```
-
 ### `apk` package: `curl`
 
 ```console
-curl-8.23.0-r0 description:
+curl-8.24.0-r0 description:
 URL retrieval utility and library
 
-curl-8.23.0-r0 webpage:
+curl-8.24.0-r0 webpage:
 https://curl.se/
 
-curl-8.23.0-r0 installed size:
-278 KiB
+curl-8.24.0-r0 installed size:
+282 KiB
 
-curl-8.23.0-r0 license:
+curl-8.24.0-r0 license:
 curl
 
 ```
@@ -468,34 +400,17 @@ ICU
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.11-r0 description:
+libapk-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.11-r0 webpage:
+libapk-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.11-r0 installed size:
-282 KiB
+libapk-3.0.12-r0 installed size:
+286 KiB
 
-libapk-3.0.11-r0 license:
+libapk-3.0.12-r0 license:
 GPL-2.0-only
-
-```
-
-### `apk` package: `libattr`
-
-```console
-libattr-2.5.2-r2 description:
-utilities for managing filesystem extended attributes (libraries)
-
-libattr-2.5.2-r2 webpage:
-https://savannah.nongnu.org/projects/attr
-
-libattr-2.5.2-r2 installed size:
-21 KiB
-
-libattr-2.5.2-r2 license:
-LGPL-2.1-or-later
 
 ```
 
@@ -536,16 +451,16 @@ Apache-2.0
 ### `apk` package: `libcurl`
 
 ```console
-libcurl-8.23.0-r0 description:
+libcurl-8.24.0-r0 description:
 The multiprotocol file transfer library
 
-libcurl-8.23.0-r0 webpage:
+libcurl-8.24.0-r0 webpage:
 https://curl.se/
 
-libcurl-8.23.0-r0 installed size:
-733 KiB
+libcurl-8.24.0-r0 installed size:
+753 KiB
 
-libcurl-8.23.0-r0 license:
+libcurl-8.24.0-r0 license:
 curl
 
 ```
@@ -839,6 +754,23 @@ BSD-3-Clause
 
 ```
 
+### `apk` package: `lz4-libs`
+
+```console
+lz4-libs-1.10.0-r1 description:
+LZ4 is lossless compression algorithm with fast decoder @ multiple GB/s per core. (libraries)
+
+lz4-libs-1.10.0-r1 webpage:
+https://github.com/lz4/lz4
+
+lz4-libs-1.10.0-r1 installed size:
+165 KiB
+
+lz4-libs-1.10.0-r1 license:
+BSD-2-Clause AND GPL-2.0-or-later
+
+```
+
 ### `apk` package: `musl`
 
 ```console
@@ -975,36 +907,19 @@ GPL-2.0-only
 
 ```
 
-### `apk` package: `skalibs-libs`
-
-```console
-skalibs-libs-2.16.0.0-r0 description:
-Set of general-purpose C programming libraries for skarnet.org software. (libraries)
-
-skalibs-libs-2.16.0.0-r0 webpage:
-https://skarnet.org/software/skalibs/
-
-skalibs-libs-2.16.0.0-r0 installed size:
-207 KiB
-
-skalibs-libs-2.16.0.0-r0 license:
-ISC
-
-```
-
 ### `apk` package: `sqlite-libs`
 
 ```console
-sqlite-libs-3.54.1-r0 description:
+sqlite-libs-3.54.1-r1 description:
 C library that implements an SQL database engine (libraries)
 
-sqlite-libs-3.54.1-r0 webpage:
+sqlite-libs-3.54.1-r1 webpage:
 https://www.sqlite.org/
 
-sqlite-libs-3.54.1-r0 installed size:
+sqlite-libs-3.54.1-r1 installed size:
 1625 KiB
 
-sqlite-libs-3.54.1-r0 license:
+sqlite-libs-3.54.1-r1 license:
 blessing
 
 ```
@@ -1040,23 +955,6 @@ tar-1.35-r5 installed size:
 
 tar-1.35-r5 license:
 GPL-3.0-or-later
-
-```
-
-### `apk` package: `utmps-libs`
-
-```console
-utmps-libs-0.1.3.4-r1 description:
-A secure utmp/wtmp implementation (libraries)
-
-utmps-libs-0.1.3.4-r1 webpage:
-https://skarnet.org/software/utmps/
-
-utmps-libs-0.1.3.4-r1 installed size:
-17 KiB
-
-utmps-libs-0.1.3.4-r1 license:
-ISC
 
 ```
 
