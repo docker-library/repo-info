@@ -2534,7 +2534,7 @@ $ docker pull percona@sha256:75950c59d2a96c374cc92cf7eeea25d0298590c4843864c3596
 ## `percona:psmdb-6.0`
 
 ```console
-$ docker pull percona@sha256:5ba9a53564d9dabef7a2daa0b33fd867c0ceb2bbb1a52fa908a6f173bb8eff66
+$ docker pull percona@sha256:8f839d54daca71a0c02c744eefbe2499b2c9101e63a14c95e60d6edda0cff5c1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2545,179 +2545,179 @@ $ docker pull percona@sha256:5ba9a53564d9dabef7a2daa0b33fd867c0ceb2bbb1a52fa908a
 ### `percona:psmdb-6.0` - linux; amd64
 
 ```console
-$ docker pull percona@sha256:cafc0d40970a6cb1bd3a4a31cc2a38f94b2ae4dec8c53029ded16b8d12601dbb
+$ docker pull percona@sha256:f2ac9bc4426bd04005519b52a365ba58746c03945f35019587199b2784f42945
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **280.8 MB (280833545 bytes)**  
+-	Total Size: **280.8 MB (280804941 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:83640528b213a8c25217b49e736370d759cf24df74da5181559cce353cb603ea`
+-	Image ID: `sha256:809db2b8da0f8f77bd195e06d9414cd56a6937f6f75e2ec5dd57c358963308e6`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 ENV container oci
-# Thu, 10 Dec 2026 05:54:16 GMT
-COPY dir:dc3fe4d7676ff4ed49f02b81ee826539e4d56e9e65f5cd990533271e6efe8e2a in /      
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
+COPY dir:57fc1d144984b8b54218bc8ba1b9669482a2a80ed89df3e0a983771dd11124e5 in /      
+# Thu, 17 Dec 2026 08:29:39 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 05:54:17 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /root/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T05:53:54Z" "org.opencontainers.image.revision"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "build-date"="2026-12-10T05:53:54Z" "architecture"="x86_64" "vcs-ref"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "vcs-type"="git" "release"="1796881798"org.opencontainers.image.created=2026-12-10T05:53:54Z,org.opencontainers.image.revision=d20a1f59b3590312861c55fb4a04c9a4c0e91d0d
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /usr/share/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /root/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+LABEL "org.opencontainers.image.created"="2026-12-17T08:28:39Z" "org.opencontainers.image.revision"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "build-date"="2026-12-17T08:28:39Z" "architecture"="x86_64" "vcs-ref"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "vcs-type"="git" "release"="1797496055"org.opencontainers.image.created=2026-12-17T08:28:39Z,org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524
+# Fri, 18 Dec 2026 21:26:56 GMT
 LABEL org.opencontainers.image.authors=info@percona.com
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 RUN set -ex;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4D1BB29D63D98E422B2113B19334A25F8507EFA5 99DB70FAE1D7CE227FB6488205B555B38483C65D 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 3E6D826D3FBAB389C2F38E34BC4D06A08D8B756F;     gpg --batch --export --armor 4D1BB29D63D98E422B2113B19334A25F8507EFA5 > ${GNUPGHOME}/PERCONA-PACKAGING-KEY;     gpg --batch --export --armor 99DB70FAE1D7CE227FB6488205B555B38483C65D > ${GNUPGHOME}/RPM-GPG-KEY-centosofficial;     gpg --batch --export --armor 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 > ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     gpg --batch --export --armor 3E6D826D3FBAB389C2F38E34BC4D06A08D8B756F > ${GNUPGHOME}/RPM-GPG-KEY-oracle;     rpmkeys --import ${GNUPGHOME}/PERCONA-PACKAGING-KEY ${GNUPGHOME}/RPM-GPG-KEY-centosofficial ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9 ${GNUPGHOME}/RPM-GPG-KEY-oracle;     curl -Lf -o /tmp/percona-release.rpm https://repo.percona.com/yum/percona-release-latest.noarch.rpm;     rpmkeys --checksig /tmp/percona-release.rpm;     microdnf install -y findutils;     rpm -i /tmp/percona-release.rpm;     rm -rf "$GNUPGHOME" /tmp/percona-release.rpm;     rpm --import /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY # buildkit
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV PSMDB_VERSION=6.0.29-23
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV OS_VER=el9
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV FULL_PERCONA_VERSION=6.0.29-23.el9
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV K8S_TOOLS_VERSION=0.5.0
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV PSMDB_REPO=release
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV CALL_HOME_VERSION=0.1
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ARG PERCONA_TELEMETRY_DISABLE=1
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     percona-release enable psmdb-60 ${PSMDB_REPO};     microdnf -y update libgcrypt;     microdnf -y install         percona-server-mongodb-mongos-${FULL_PERCONA_VERSION}         percona-server-mongodb-tools-${FULL_PERCONA_VERSION}         percona-mongodb-mongosh         numactl         numactl-libs         procps-ng         jq         tar         oniguruma         cyrus-sasl-gssapi         cyrus-sasl-plain         libcap         krb5-libs         policycoreutils;             curl -Lf -o /tmp/Percona-Server-MongoDB-server.rpm http://repo.percona.com/psmdb-60/yum/${PSMDB_REPO}/9/RPMS/x86_64/percona-server-mongodb-server-${FULL_PERCONA_VERSION}.x86_64.rpm;     rpmkeys --checksig /tmp/Percona-Server-MongoDB-server.rpm;     rpm -iv /tmp/Percona-Server-MongoDB-server.rpm --nodeps;     rm -rf /tmp/Percona-Server-MongoDB-server.rpm;     microdnf clean all;     rm -rf /var/cache/dnf /var/cache/yum /data/db && mkdir -p /data/db;     chown -R 1001:0 /data/db # buildkit
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN useradd -u 1001 -r -g 0 -m -s /sbin/nologin             -c "Default Application User" mongodb;     chmod g+rwx /var/log/mongo;     chown :0 /var/log/mongo # buildkit
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 COPY LICENSE /licenses/LICENSE.Dockerfile # buildkit
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN cp /usr/share/doc/percona-server-mongodb-server/LICENSE-Community.txt /licenses/LICENSE.Percona-Server-for-MongoDB # buildkit
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 ENV GOSU_VERSION=1.11
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -Lf -o /usr/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64;     curl -Lf -o /usr/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64.asc;         export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4;     gpg --batch --verify /usr/bin/gosu.asc /usr/bin/gosu;     rm -rf "$GNUPGHOME" /usr/bin/gosu.asc;         chmod +x /usr/bin/gosu;     curl -f -o /licenses/LICENSE.gosu https://raw.githubusercontent.com/tianon/gosu/${GOSU_VERSION}/LICENSE # buildkit
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 VOLUME [/data/db]
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     curl -fSL https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js -o /js-yaml.js;     echo "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7  /js-yaml.js" | sha256sum -c - # buildkit
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -fL "https://github.com/percona/telemetry-agent/archive/refs/tags/phase-$CALL_HOME_VERSION.tar.gz" -o "phase-$CALL_HOME_VERSION.tar.gz";     echo "$CALL_HOME_DOWNLOAD_SHA256 phase-$CALL_HOME_VERSION.tar.gz" | sha256sum --strict --check;     tar -xvf phase-$CALL_HOME_VERSION.tar.gz;     cp telemetry-agent-phase-$CALL_HOME_VERSION/call-home.sh .;    rm -rf telemetry-agent-phase-$CALL_HOME_VERSION phase-$CALL_HOME_VERSION.tar.gz;     chmod a+rx /call-home.sh;     mkdir -p /usr/local/percona;     chown 1001:1001 /usr/local/percona # buildkit
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 ENV CALL_HOME_OPTIONAL_PARAMS= -s el9
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 COPY ps-entry-dockerhub.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 EXPOSE map[27017/tcp:{}]
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 USER 1001
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:5105ca326b6d956b4ccdac5338421e70461f540035f860036904d275bb5f3e40`  
-		Last Modified: Thu, 10 Dec 2026 06:29:40 GMT  
-		Size: 40.6 MB (40633430 bytes)  
+	-	`sha256:d3041c8c36b9ca88f7f3c057ccdea2c6344c88098556e25e902dc6474ed420fe`  
+		Last Modified: Thu, 17 Dec 2026 09:31:53 GMT  
+		Size: 40.6 MB (40629284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c34e2e4e0f01772935e138e1ca6de834913ea91d20771f1184f27d4f513edba3`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 9.3 MB (9270320 bytes)  
+	-	`sha256:029e903bcaeb18a6bc9d7e2f6641e3d70d6f91a75b7cb999c308f120d192167f`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 9.2 MB (9239739 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de008380bb2ee9f983327f33cd24c4092c07c07c159a728a88d66b48713df1ee`  
-		Last Modified: Fri, 11 Dec 2026 00:29:44 GMT  
-		Size: 230.0 MB (229976821 bytes)  
+	-	`sha256:8161a8b9d613212d00bb67bbe25bf85dfdab5824f992df68028565e6287feaa5`  
+		Last Modified: Fri, 18 Dec 2026 21:27:50 GMT  
+		Size: 230.0 MB (229982941 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:032faa9def6b31241442b72e19b58a187cf4d52270491404699b02304ffd7a9e`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 1.7 KB (1675 bytes)  
+	-	`sha256:f0de215c076b3372a5e138f12e716825929983d799bad33ec9f639beeda0f562`  
+		Last Modified: Fri, 18 Dec 2026 21:27:44 GMT  
+		Size: 1.7 KB (1677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1ec6e9f4f0977a381b1ccbbd4c2ab8722bb12a21f76895e069d4f5863912eb07`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
+	-	`sha256:a68a5a55a6d09e44c95d8274338ff35b45e1ea5e0572424faa2ff7cbaad12bca`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
 		Size: 4.1 KB (4073 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b6ca01ce9d4a4085b78c07b7835e76598cd89a506ef60d9793b18c1f073f59f`  
-		Last Modified: Fri, 11 Dec 2026 00:29:41 GMT  
+	-	`sha256:cdb38d5fe581c9ba806013779501066beeaed0a34b310a4aa499fd762f3a0ca8`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
 		Size: 10.6 KB (10577 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb29216004a41f3994861313f1f380e2d1c3baba81e173f3b19d90cdf6e69909`  
-		Last Modified: Fri, 11 Dec 2026 00:29:41 GMT  
-		Size: 914.5 KB (914517 bytes)  
+	-	`sha256:4e3014ab808aa4cef35f9ff79c23033cc01b9c093e366a16a1aa15c723ab5e96`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
+		Size: 914.5 KB (914519 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd31f09673f19c157f0a53ed2e2335eb09287dc7be9717acbe3a2c88f1b019d5`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 13.2 KB (13205 bytes)  
+	-	`sha256:0329c0998abe33e2125d55cecec89952999a9bd394dad23b2ec73a109f7eb500`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
+		Size: 13.2 KB (13204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b940109eede88e1e2d0fc2d5b8579326d8451a86ef73e3d3c9ecd647ae057145`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 4.0 KB (3959 bytes)  
+	-	`sha256:df07b21a242c29e4194f9e69be8afee31f44ce536538ffe3089b2cd9485629f8`  
+		Last Modified: Fri, 18 Dec 2026 21:27:47 GMT  
+		Size: 4.0 KB (3961 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e31d3b5875565152c8febc31135b097dfae12060ac5704853569b0619c4f97b8`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 5.0 KB (4968 bytes)  
+	-	`sha256:e18048f75bce89dd294078bf4c8857083ebceae5f87b62e517b009899c6f8250`  
+		Last Modified: Fri, 18 Dec 2026 21:27:47 GMT  
+		Size: 5.0 KB (4966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `percona:psmdb-6.0` - unknown; unknown
 
 ```console
-$ docker pull percona@sha256:24689c90a38415664d3e640d29eb363b14268992033372d39aba4ccf485a4179
+$ docker pull percona@sha256:d1549aa47efb619cc90da60fece0e01f714ca6cf79b5bcc636aaec00e7c5718b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **32.9 KB (32939 bytes)**  
+-	Total Size: **32.9 KB (32938 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ed06508da09203b0fbb17e46175e319aca3b2892ae91c4d2bb3e60bdc193a0c`
+-	Image ID: `sha256:577e240871d4953ff401c83edd242d20cf4deaf769e7cddc53bc8dcf0d071eb9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:55568f6e1f308577e90aa3d2168124e95a54315de9abd5ce8da1a303bbc55803`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 32.9 KB (32939 bytes)  
+	-	`sha256:3d8873e45aaf6f3b0e14e4d5c6cfd1d1e8bcb7b810468bc2d3206ba0a4f9657c`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 32.9 KB (32938 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `percona:psmdb-6.0.29`
 
 ```console
-$ docker pull percona@sha256:5ba9a53564d9dabef7a2daa0b33fd867c0ceb2bbb1a52fa908a6f173bb8eff66
+$ docker pull percona@sha256:8f839d54daca71a0c02c744eefbe2499b2c9101e63a14c95e60d6edda0cff5c1
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2728,179 +2728,179 @@ $ docker pull percona@sha256:5ba9a53564d9dabef7a2daa0b33fd867c0ceb2bbb1a52fa908a
 ### `percona:psmdb-6.0.29` - linux; amd64
 
 ```console
-$ docker pull percona@sha256:cafc0d40970a6cb1bd3a4a31cc2a38f94b2ae4dec8c53029ded16b8d12601dbb
+$ docker pull percona@sha256:f2ac9bc4426bd04005519b52a365ba58746c03945f35019587199b2784f42945
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **280.8 MB (280833545 bytes)**  
+-	Total Size: **280.8 MB (280804941 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:83640528b213a8c25217b49e736370d759cf24df74da5181559cce353cb603ea`
+-	Image ID: `sha256:809db2b8da0f8f77bd195e06d9414cd56a6937f6f75e2ec5dd57c358963308e6`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 ENV container oci
-# Thu, 10 Dec 2026 05:54:16 GMT
-COPY dir:dc3fe4d7676ff4ed49f02b81ee826539e4d56e9e65f5cd990533271e6efe8e2a in /      
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
+COPY dir:57fc1d144984b8b54218bc8ba1b9669482a2a80ed89df3e0a983771dd11124e5 in /      
+# Thu, 17 Dec 2026 08:29:39 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 05:54:17 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /root/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T05:53:54Z" "org.opencontainers.image.revision"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "build-date"="2026-12-10T05:53:54Z" "architecture"="x86_64" "vcs-ref"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "vcs-type"="git" "release"="1796881798"org.opencontainers.image.created=2026-12-10T05:53:54Z,org.opencontainers.image.revision=d20a1f59b3590312861c55fb4a04c9a4c0e91d0d
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /usr/share/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /root/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+LABEL "org.opencontainers.image.created"="2026-12-17T08:28:39Z" "org.opencontainers.image.revision"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "build-date"="2026-12-17T08:28:39Z" "architecture"="x86_64" "vcs-ref"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "vcs-type"="git" "release"="1797496055"org.opencontainers.image.created=2026-12-17T08:28:39Z,org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524
+# Fri, 18 Dec 2026 21:26:56 GMT
 LABEL org.opencontainers.image.authors=info@percona.com
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 RUN set -ex;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4D1BB29D63D98E422B2113B19334A25F8507EFA5 99DB70FAE1D7CE227FB6488205B555B38483C65D 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 3E6D826D3FBAB389C2F38E34BC4D06A08D8B756F;     gpg --batch --export --armor 4D1BB29D63D98E422B2113B19334A25F8507EFA5 > ${GNUPGHOME}/PERCONA-PACKAGING-KEY;     gpg --batch --export --armor 99DB70FAE1D7CE227FB6488205B555B38483C65D > ${GNUPGHOME}/RPM-GPG-KEY-centosofficial;     gpg --batch --export --armor 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 > ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     gpg --batch --export --armor 3E6D826D3FBAB389C2F38E34BC4D06A08D8B756F > ${GNUPGHOME}/RPM-GPG-KEY-oracle;     rpmkeys --import ${GNUPGHOME}/PERCONA-PACKAGING-KEY ${GNUPGHOME}/RPM-GPG-KEY-centosofficial ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9 ${GNUPGHOME}/RPM-GPG-KEY-oracle;     curl -Lf -o /tmp/percona-release.rpm https://repo.percona.com/yum/percona-release-latest.noarch.rpm;     rpmkeys --checksig /tmp/percona-release.rpm;     microdnf install -y findutils;     rpm -i /tmp/percona-release.rpm;     rm -rf "$GNUPGHOME" /tmp/percona-release.rpm;     rpm --import /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY # buildkit
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV PSMDB_VERSION=6.0.29-23
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV OS_VER=el9
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV FULL_PERCONA_VERSION=6.0.29-23.el9
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV K8S_TOOLS_VERSION=0.5.0
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV PSMDB_REPO=release
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ENV CALL_HOME_VERSION=0.1
-# Fri, 11 Dec 2026 00:28:51 GMT
+# Fri, 18 Dec 2026 21:26:56 GMT
 ARG PERCONA_TELEMETRY_DISABLE=1
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     percona-release enable psmdb-60 ${PSMDB_REPO};     microdnf -y update libgcrypt;     microdnf -y install         percona-server-mongodb-mongos-${FULL_PERCONA_VERSION}         percona-server-mongodb-tools-${FULL_PERCONA_VERSION}         percona-mongodb-mongosh         numactl         numactl-libs         procps-ng         jq         tar         oniguruma         cyrus-sasl-gssapi         cyrus-sasl-plain         libcap         krb5-libs         policycoreutils;             curl -Lf -o /tmp/Percona-Server-MongoDB-server.rpm http://repo.percona.com/psmdb-60/yum/${PSMDB_REPO}/9/RPMS/x86_64/percona-server-mongodb-server-${FULL_PERCONA_VERSION}.x86_64.rpm;     rpmkeys --checksig /tmp/Percona-Server-MongoDB-server.rpm;     rpm -iv /tmp/Percona-Server-MongoDB-server.rpm --nodeps;     rm -rf /tmp/Percona-Server-MongoDB-server.rpm;     microdnf clean all;     rm -rf /var/cache/dnf /var/cache/yum /data/db && mkdir -p /data/db;     chown -R 1001:0 /data/db # buildkit
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN useradd -u 1001 -r -g 0 -m -s /sbin/nologin             -c "Default Application User" mongodb;     chmod g+rwx /var/log/mongo;     chown :0 /var/log/mongo # buildkit
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 COPY LICENSE /licenses/LICENSE.Dockerfile # buildkit
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN cp /usr/share/doc/percona-server-mongodb-server/LICENSE-Community.txt /licenses/LICENSE.Percona-Server-for-MongoDB # buildkit
-# Fri, 11 Dec 2026 00:29:12 GMT
+# Fri, 18 Dec 2026 21:27:16 GMT
 ENV GOSU_VERSION=1.11
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -Lf -o /usr/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64;     curl -Lf -o /usr/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64.asc;         export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4;     gpg --batch --verify /usr/bin/gosu.asc /usr/bin/gosu;     rm -rf "$GNUPGHOME" /usr/bin/gosu.asc;         chmod +x /usr/bin/gosu;     curl -f -o /licenses/LICENSE.gosu https://raw.githubusercontent.com/tianon/gosu/${GOSU_VERSION}/LICENSE # buildkit
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 VOLUME [/data/db]
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     curl -fSL https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js -o /js-yaml.js;     echo "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7  /js-yaml.js" | sha256sum -c - # buildkit
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -fL "https://github.com/percona/telemetry-agent/archive/refs/tags/phase-$CALL_HOME_VERSION.tar.gz" -o "phase-$CALL_HOME_VERSION.tar.gz";     echo "$CALL_HOME_DOWNLOAD_SHA256 phase-$CALL_HOME_VERSION.tar.gz" | sha256sum --strict --check;     tar -xvf phase-$CALL_HOME_VERSION.tar.gz;     cp telemetry-agent-phase-$CALL_HOME_VERSION/call-home.sh .;    rm -rf telemetry-agent-phase-$CALL_HOME_VERSION phase-$CALL_HOME_VERSION.tar.gz;     chmod a+rx /call-home.sh;     mkdir -p /usr/local/percona;     chown 1001:1001 /usr/local/percona # buildkit
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 ENV CALL_HOME_OPTIONAL_PARAMS= -s el9
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 COPY ps-entry-dockerhub.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 EXPOSE map[27017/tcp:{}]
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 USER 1001
-# Fri, 11 Dec 2026 00:29:14 GMT
+# Fri, 18 Dec 2026 21:27:18 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:5105ca326b6d956b4ccdac5338421e70461f540035f860036904d275bb5f3e40`  
-		Last Modified: Thu, 10 Dec 2026 06:29:40 GMT  
-		Size: 40.6 MB (40633430 bytes)  
+	-	`sha256:d3041c8c36b9ca88f7f3c057ccdea2c6344c88098556e25e902dc6474ed420fe`  
+		Last Modified: Thu, 17 Dec 2026 09:31:53 GMT  
+		Size: 40.6 MB (40629284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c34e2e4e0f01772935e138e1ca6de834913ea91d20771f1184f27d4f513edba3`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 9.3 MB (9270320 bytes)  
+	-	`sha256:029e903bcaeb18a6bc9d7e2f6641e3d70d6f91a75b7cb999c308f120d192167f`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 9.2 MB (9239739 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de008380bb2ee9f983327f33cd24c4092c07c07c159a728a88d66b48713df1ee`  
-		Last Modified: Fri, 11 Dec 2026 00:29:44 GMT  
-		Size: 230.0 MB (229976821 bytes)  
+	-	`sha256:8161a8b9d613212d00bb67bbe25bf85dfdab5824f992df68028565e6287feaa5`  
+		Last Modified: Fri, 18 Dec 2026 21:27:50 GMT  
+		Size: 230.0 MB (229982941 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:032faa9def6b31241442b72e19b58a187cf4d52270491404699b02304ffd7a9e`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 1.7 KB (1675 bytes)  
+	-	`sha256:f0de215c076b3372a5e138f12e716825929983d799bad33ec9f639beeda0f562`  
+		Last Modified: Fri, 18 Dec 2026 21:27:44 GMT  
+		Size: 1.7 KB (1677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1ec6e9f4f0977a381b1ccbbd4c2ab8722bb12a21f76895e069d4f5863912eb07`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
+	-	`sha256:a68a5a55a6d09e44c95d8274338ff35b45e1ea5e0572424faa2ff7cbaad12bca`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
 		Size: 4.1 KB (4073 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b6ca01ce9d4a4085b78c07b7835e76598cd89a506ef60d9793b18c1f073f59f`  
-		Last Modified: Fri, 11 Dec 2026 00:29:41 GMT  
+	-	`sha256:cdb38d5fe581c9ba806013779501066beeaed0a34b310a4aa499fd762f3a0ca8`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
 		Size: 10.6 KB (10577 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb29216004a41f3994861313f1f380e2d1c3baba81e173f3b19d90cdf6e69909`  
-		Last Modified: Fri, 11 Dec 2026 00:29:41 GMT  
-		Size: 914.5 KB (914517 bytes)  
+	-	`sha256:4e3014ab808aa4cef35f9ff79c23033cc01b9c093e366a16a1aa15c723ab5e96`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
+		Size: 914.5 KB (914519 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd31f09673f19c157f0a53ed2e2335eb09287dc7be9717acbe3a2c88f1b019d5`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 13.2 KB (13205 bytes)  
+	-	`sha256:0329c0998abe33e2125d55cecec89952999a9bd394dad23b2ec73a109f7eb500`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
+		Size: 13.2 KB (13204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b940109eede88e1e2d0fc2d5b8579326d8451a86ef73e3d3c9ecd647ae057145`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 4.0 KB (3959 bytes)  
+	-	`sha256:df07b21a242c29e4194f9e69be8afee31f44ce536538ffe3089b2cd9485629f8`  
+		Last Modified: Fri, 18 Dec 2026 21:27:47 GMT  
+		Size: 4.0 KB (3961 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e31d3b5875565152c8febc31135b097dfae12060ac5704853569b0619c4f97b8`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 5.0 KB (4968 bytes)  
+	-	`sha256:e18048f75bce89dd294078bf4c8857083ebceae5f87b62e517b009899c6f8250`  
+		Last Modified: Fri, 18 Dec 2026 21:27:47 GMT  
+		Size: 5.0 KB (4966 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `percona:psmdb-6.0.29` - unknown; unknown
 
 ```console
-$ docker pull percona@sha256:24689c90a38415664d3e640d29eb363b14268992033372d39aba4ccf485a4179
+$ docker pull percona@sha256:d1549aa47efb619cc90da60fece0e01f714ca6cf79b5bcc636aaec00e7c5718b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **32.9 KB (32939 bytes)**  
+-	Total Size: **32.9 KB (32938 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7ed06508da09203b0fbb17e46175e319aca3b2892ae91c4d2bb3e60bdc193a0c`
+-	Image ID: `sha256:577e240871d4953ff401c83edd242d20cf4deaf769e7cddc53bc8dcf0d071eb9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:55568f6e1f308577e90aa3d2168124e95a54315de9abd5ce8da1a303bbc55803`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 32.9 KB (32939 bytes)  
+	-	`sha256:3d8873e45aaf6f3b0e14e4d5c6cfd1d1e8bcb7b810468bc2d3206ba0a4f9657c`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 32.9 KB (32938 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `percona:psmdb-7.0`
 
 ```console
-$ docker pull percona@sha256:31697944c37f304a4d5c7349d38e266f234f1902d5c10b1fb1903b07eb470e9f
+$ docker pull percona@sha256:edbb2d142931575216ccf558de75e006f7aac5f0d9b7687c61aad56cf0e17044
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2911,187 +2911,187 @@ $ docker pull percona@sha256:31697944c37f304a4d5c7349d38e266f234f1902d5c10b1fb19
 ### `percona:psmdb-7.0` - linux; amd64
 
 ```console
-$ docker pull percona@sha256:9de9a93a03fd09ba87dfed3f312efb8b1ee913e8914c90042061758d65b7650d
+$ docker pull percona@sha256:9eefe83bf44dcfe6daf828ec637e15580f174ca4b4c35353c72860398961bf3d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **305.3 MB (305319345 bytes)**  
+-	Total Size: **305.3 MB (305291050 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:596422044fc2bf9b1ce9024c30ba71c7d3f3430920d0bdd84cb6bfde1d173857`
+-	Image ID: `sha256:659969fec7504f435cb6dcb0c6aa1b09c01b42f0b1f6fff186a3c410855d7359`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 ENV container oci
-# Thu, 10 Dec 2026 05:54:16 GMT
-COPY dir:dc3fe4d7676ff4ed49f02b81ee826539e4d56e9e65f5cd990533271e6efe8e2a in /      
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
+COPY dir:57fc1d144984b8b54218bc8ba1b9669482a2a80ed89df3e0a983771dd11124e5 in /      
+# Thu, 17 Dec 2026 08:29:39 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 05:54:17 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /root/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T05:53:54Z" "org.opencontainers.image.revision"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "build-date"="2026-12-10T05:53:54Z" "architecture"="x86_64" "vcs-ref"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "vcs-type"="git" "release"="1796881798"org.opencontainers.image.created=2026-12-10T05:53:54Z,org.opencontainers.image.revision=d20a1f59b3590312861c55fb4a04c9a4c0e91d0d
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /usr/share/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /root/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+LABEL "org.opencontainers.image.created"="2026-12-17T08:28:39Z" "org.opencontainers.image.revision"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "build-date"="2026-12-17T08:28:39Z" "architecture"="x86_64" "vcs-ref"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "vcs-type"="git" "release"="1797496055"org.opencontainers.image.created=2026-12-17T08:28:39Z,org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524
+# Fri, 18 Dec 2026 21:26:46 GMT
 LABEL org.opencontainers.image.authors=info@percona.com
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 RUN set -ex;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4D1BB29D63D98E422B2113B19334A25F8507EFA5 99DB70FAE1D7CE227FB6488205B555B38483C65D 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1;     gpg --batch --export --armor 4D1BB29D63D98E422B2113B19334A25F8507EFA5 > ${GNUPGHOME}/PERCONA-PACKAGING-KEY;     gpg --batch --export --armor 99DB70FAE1D7CE227FB6488205B555B38483C65D > ${GNUPGHOME}/RPM-GPG-KEY-centosofficial;     gpg --batch --export --armor 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 > ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     rpmkeys --import ${GNUPGHOME}/PERCONA-PACKAGING-KEY ${GNUPGHOME}/RPM-GPG-KEY-centosofficial ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     curl -Lf -o /tmp/percona-release.rpm https://repo.percona.com/yum/percona-release-latest.noarch.rpm;     rpmkeys --checksig /tmp/percona-release.rpm;     microdnf install -y findutils;     rpm -i /tmp/percona-release.rpm;     rm -rf "$GNUPGHOME" /tmp/percona-release.rpm;     rpm --import /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY # buildkit
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV PSMDB_VERSION=7.0.45-24
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV OS_VER=el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV FULL_PERCONA_VERSION=7.0.45-24.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV MONGO_TOOLS_VERSION=100.19.1-2
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV FULL_MONGO_TOOLS_VERSION=100.19.1-2.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV MONGOSH_VERSION=2.13.0-1
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV FULL_MONGOSH_VERSION=2.13.0-1.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV K8S_TOOLS_VERSION=0.5.0
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV PSMDB_REPO=release
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV CALL_HOME_VERSION=0.1
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ARG PERCONA_TELEMETRY_DISABLE=1
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     percona-release enable psmdb-70 ${PSMDB_REPO};     microdnf -y update libgcrypt;     microdnf -y install         percona-server-mongodb-mongos-${FULL_PERCONA_VERSION}         percona-server-mongodb-tools-${FULL_MONGO_TOOLS_VERSION}         percona-mongodb-mongosh-${FULL_MONGOSH_VERSION}         numactl         numactl-libs         procps-ng         jq         tar         oniguruma         cyrus-sasl-gssapi         cyrus-sasl-plain         krb5-libs         curl-minimal         policycoreutils;             curl -Lf -o /tmp/Percona-Server-MongoDB-server.rpm http://repo.percona.com/psmdb-70/yum/${PSMDB_REPO}/9/RPMS/x86_64/percona-server-mongodb-server-${FULL_PERCONA_VERSION}.x86_64.rpm;     rpmkeys --checksig /tmp/Percona-Server-MongoDB-server.rpm;     rpm -iv /tmp/Percona-Server-MongoDB-server.rpm --nodeps;     rm -rf /tmp/Percona-Server-MongoDB-server.rpm;     microdnf clean all;     rm -rf /var/cache/dnf /var/cache/yum /data/db && mkdir -p /data/db;     chown -R 1001:0 /data/db # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN useradd -u 1001 -r -g 0 -m -s /sbin/nologin             -c "Default Application User" mongodb;     chmod g+rwx /var/log/mongo;     chown :0 /var/log/mongo # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 COPY LICENSE /licenses/LICENSE.Dockerfile # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:07 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN cp /usr/share/doc/percona-server-mongodb-server/LICENSE-Community.txt /licenses/LICENSE.Percona-Server-for-MongoDB # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:07 GMT
 ENV GOSU_VERSION=1.11
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:08 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -Lf -o /usr/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64;     curl -Lf -o /usr/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64.asc;         export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4;     gpg --batch --verify /usr/bin/gosu.asc /usr/bin/gosu;     rm -rf "$GNUPGHOME" /usr/bin/gosu.asc;         chmod +x /usr/bin/gosu;     curl -f -o /licenses/LICENSE.gosu https://raw.githubusercontent.com/tianon/gosu/${GOSU_VERSION}/LICENSE # buildkit
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:08 GMT
 VOLUME [/data/db]
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     curl -fSL https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js -o /js-yaml.js;     echo "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7  /js-yaml.js" | sha256sum -c - # buildkit
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -fL "https://github.com/percona/telemetry-agent/archive/refs/tags/phase-$CALL_HOME_VERSION.tar.gz" -o "phase-$CALL_HOME_VERSION.tar.gz";     echo "$CALL_HOME_DOWNLOAD_SHA256 phase-$CALL_HOME_VERSION.tar.gz" | sha256sum --strict --check;     tar -xvf phase-$CALL_HOME_VERSION.tar.gz;     cp telemetry-agent-phase-$CALL_HOME_VERSION/call-home.sh .;    rm -rf telemetry-agent-phase-$CALL_HOME_VERSION phase-$CALL_HOME_VERSION.tar.gz;     chmod a+rx /call-home.sh;     mkdir -p /usr/local/percona;     chown 1001:1001 /usr/local/percona # buildkit
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 ENV CALL_HOME_OPTIONAL_PARAMS= -s el9
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 COPY ps-entry-dockerhub.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 EXPOSE map[27017/tcp:{}]
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 USER 1001
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:5105ca326b6d956b4ccdac5338421e70461f540035f860036904d275bb5f3e40`  
-		Last Modified: Thu, 10 Dec 2026 06:29:40 GMT  
-		Size: 40.6 MB (40633430 bytes)  
+	-	`sha256:d3041c8c36b9ca88f7f3c057ccdea2c6344c88098556e25e902dc6474ed420fe`  
+		Last Modified: Thu, 17 Dec 2026 09:31:53 GMT  
+		Size: 40.6 MB (40629284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:465dde499a46fe92fa23bccfd3875b05b45ef3556b55565968e66c265f4442d4`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 9.3 MB (9266061 bytes)  
+	-	`sha256:df64b75d3af3a37e436bcd8bd16e8f9b018c80fa965b16e0bc4b89009005c5f1`  
+		Last Modified: Fri, 18 Dec 2026 21:27:40 GMT  
+		Size: 9.2 MB (9235454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b17c976acdd0b92c341a2afb1441a4068818d73a17a96b8c163c1a5a6881dd8f`  
-		Last Modified: Fri, 11 Dec 2026 00:29:38 GMT  
-		Size: 254.5 MB (254466881 bytes)  
+	-	`sha256:c68c4853597c998fe0505c9e1bdfb4865239b0eea81198ff1448588777ec67f4`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 254.5 MB (254473341 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d8197e3c67284f4a01a87fd5b8e21711201bcae91fe883f50b086da06d52ad9b`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 1.7 KB (1674 bytes)  
+	-	`sha256:b6e6e4a7b2c48b0766c07def5f4ffc1fb79bb23f3bc5297f9256103be8dd827d`  
+		Last Modified: Fri, 18 Dec 2026 21:27:40 GMT  
+		Size: 1.7 KB (1676 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f76751da230766eb5f6f7cdc861264a3e8f72dfed711804b40d6a8b19219f275`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 4.1 KB (4074 bytes)  
+	-	`sha256:357b203da4d555ba19697321000cb3f23c97ead6f38fbdd7c7c4b87f3d56029e`  
+		Last Modified: Fri, 18 Dec 2026 21:27:40 GMT  
+		Size: 4.1 KB (4072 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:58257c09ab8d8fd0389ee2f3729fca70ac059505aaa2053e3a3319e7a9ddf6c6`  
-		Last Modified: Fri, 11 Dec 2026 00:29:33 GMT  
+	-	`sha256:9183f31f467696f7a6d12e10546df65a01e6649a00453ea297221b7d3c1a0d09`  
+		Last Modified: Fri, 18 Dec 2026 21:27:41 GMT  
 		Size: 10.6 KB (10577 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:21d692527acba75e22f96735186976fcb4ab39f95b27c5491b1994e7bc8a986c`  
-		Last Modified: Fri, 11 Dec 2026 00:29:33 GMT  
-		Size: 914.5 KB (914516 bytes)  
+	-	`sha256:381d127f248e1f668368100f81508c7e48db2abb3b0eb7817e326c40504ac5bb`  
+		Last Modified: Fri, 18 Dec 2026 21:27:41 GMT  
+		Size: 914.5 KB (914517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b5725da8afef3d48ab5528844b4939a6399e85e8e837494d64d4b7f3191adff`  
-		Last Modified: Fri, 11 Dec 2026 00:29:34 GMT  
+	-	`sha256:860cbb1b41dea8e800d4df13a3c6ddeeff2c16c14c614453132820428a0ccab2`  
+		Last Modified: Fri, 18 Dec 2026 21:27:41 GMT  
 		Size: 13.2 KB (13204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4efbf680b7499edaa1b6cabdc5f84534ab5b3210311058fd7b472ff1a0b685f4`  
-		Last Modified: Fri, 11 Dec 2026 00:29:34 GMT  
-		Size: 4.0 KB (3959 bytes)  
+	-	`sha256:fa548e725d99c635f192fce4a199d1db9c5da8a606c1da921095073c82c5a16a`  
+		Last Modified: Fri, 18 Dec 2026 21:27:42 GMT  
+		Size: 4.0 KB (3958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a8efaf6786a379965edb9c01936750ecaa0fff09faae33369a01e98ff0b5e3e`  
-		Last Modified: Fri, 11 Dec 2026 00:29:34 GMT  
-		Size: 5.0 KB (4969 bytes)  
+	-	`sha256:c78969731623b4288e780ff889458b29a0bf5167a04dbffe51e0eb6542c62bf2`  
+		Last Modified: Fri, 18 Dec 2026 21:27:42 GMT  
+		Size: 5.0 KB (4967 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `percona:psmdb-7.0` - unknown; unknown
 
 ```console
-$ docker pull percona@sha256:2ce4c52ad98b9933c7037138a7194b82dd6dda873084667368044a123af5c644
+$ docker pull percona@sha256:4a90b3fcf9a256492c6280221b9e671db2b8af26993c7ab4cce0a3311b1e4d94
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **33.7 KB (33662 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b7b48730d58c1b3e2077d055b5f46abd32eba6f656d14d2c1cc4f0ae725c6e47`
+-	Image ID: `sha256:0c9d90b4ef1d262878f3a31e33fa5623f74e24f0b74a38b2fb71b88545eba45b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:132c7606b508ea0f3905c815306f262ee2baf76a3894da92f520a0cc45876e04`  
-		Last Modified: Fri, 11 Dec 2026 00:29:31 GMT  
+	-	`sha256:591f3695fca7e48ee6e53f33ca09321f060fd425d91c2b43ee0f98bf01b05cba`  
+		Last Modified: Fri, 18 Dec 2026 21:27:39 GMT  
 		Size: 33.7 KB (33662 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `percona:psmdb-7.0.45`
 
 ```console
-$ docker pull percona@sha256:31697944c37f304a4d5c7349d38e266f234f1902d5c10b1fb1903b07eb470e9f
+$ docker pull percona@sha256:edbb2d142931575216ccf558de75e006f7aac5f0d9b7687c61aad56cf0e17044
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3102,187 +3102,187 @@ $ docker pull percona@sha256:31697944c37f304a4d5c7349d38e266f234f1902d5c10b1fb19
 ### `percona:psmdb-7.0.45` - linux; amd64
 
 ```console
-$ docker pull percona@sha256:9de9a93a03fd09ba87dfed3f312efb8b1ee913e8914c90042061758d65b7650d
+$ docker pull percona@sha256:9eefe83bf44dcfe6daf828ec637e15580f174ca4b4c35353c72860398961bf3d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **305.3 MB (305319345 bytes)**  
+-	Total Size: **305.3 MB (305291050 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:596422044fc2bf9b1ce9024c30ba71c7d3f3430920d0bdd84cb6bfde1d173857`
+-	Image ID: `sha256:659969fec7504f435cb6dcb0c6aa1b09c01b42f0b1f6fff186a3c410855d7359`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 ENV container oci
-# Thu, 10 Dec 2026 05:54:16 GMT
-COPY dir:dc3fe4d7676ff4ed49f02b81ee826539e4d56e9e65f5cd990533271e6efe8e2a in /      
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
+COPY dir:57fc1d144984b8b54218bc8ba1b9669482a2a80ed89df3e0a983771dd11124e5 in /      
+# Thu, 17 Dec 2026 08:29:39 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 05:54:17 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /root/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T05:53:54Z" "org.opencontainers.image.revision"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "build-date"="2026-12-10T05:53:54Z" "architecture"="x86_64" "vcs-ref"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "vcs-type"="git" "release"="1796881798"org.opencontainers.image.created=2026-12-10T05:53:54Z,org.opencontainers.image.revision=d20a1f59b3590312861c55fb4a04c9a4c0e91d0d
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /usr/share/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /root/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+LABEL "org.opencontainers.image.created"="2026-12-17T08:28:39Z" "org.opencontainers.image.revision"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "build-date"="2026-12-17T08:28:39Z" "architecture"="x86_64" "vcs-ref"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "vcs-type"="git" "release"="1797496055"org.opencontainers.image.created=2026-12-17T08:28:39Z,org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524
+# Fri, 18 Dec 2026 21:26:46 GMT
 LABEL org.opencontainers.image.authors=info@percona.com
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 RUN set -ex;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4D1BB29D63D98E422B2113B19334A25F8507EFA5 99DB70FAE1D7CE227FB6488205B555B38483C65D 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1;     gpg --batch --export --armor 4D1BB29D63D98E422B2113B19334A25F8507EFA5 > ${GNUPGHOME}/PERCONA-PACKAGING-KEY;     gpg --batch --export --armor 99DB70FAE1D7CE227FB6488205B555B38483C65D > ${GNUPGHOME}/RPM-GPG-KEY-centosofficial;     gpg --batch --export --armor 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 > ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     rpmkeys --import ${GNUPGHOME}/PERCONA-PACKAGING-KEY ${GNUPGHOME}/RPM-GPG-KEY-centosofficial ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     curl -Lf -o /tmp/percona-release.rpm https://repo.percona.com/yum/percona-release-latest.noarch.rpm;     rpmkeys --checksig /tmp/percona-release.rpm;     microdnf install -y findutils;     rpm -i /tmp/percona-release.rpm;     rm -rf "$GNUPGHOME" /tmp/percona-release.rpm;     rpm --import /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY # buildkit
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV PSMDB_VERSION=7.0.45-24
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV OS_VER=el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV FULL_PERCONA_VERSION=7.0.45-24.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV MONGO_TOOLS_VERSION=100.19.1-2
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV FULL_MONGO_TOOLS_VERSION=100.19.1-2.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV MONGOSH_VERSION=2.13.0-1
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV FULL_MONGOSH_VERSION=2.13.0-1.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV K8S_TOOLS_VERSION=0.5.0
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV PSMDB_REPO=release
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ENV CALL_HOME_VERSION=0.1
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:46 GMT
 ARG PERCONA_TELEMETRY_DISABLE=1
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     percona-release enable psmdb-70 ${PSMDB_REPO};     microdnf -y update libgcrypt;     microdnf -y install         percona-server-mongodb-mongos-${FULL_PERCONA_VERSION}         percona-server-mongodb-tools-${FULL_MONGO_TOOLS_VERSION}         percona-mongodb-mongosh-${FULL_MONGOSH_VERSION}         numactl         numactl-libs         procps-ng         jq         tar         oniguruma         cyrus-sasl-gssapi         cyrus-sasl-plain         krb5-libs         curl-minimal         policycoreutils;             curl -Lf -o /tmp/Percona-Server-MongoDB-server.rpm http://repo.percona.com/psmdb-70/yum/${PSMDB_REPO}/9/RPMS/x86_64/percona-server-mongodb-server-${FULL_PERCONA_VERSION}.x86_64.rpm;     rpmkeys --checksig /tmp/Percona-Server-MongoDB-server.rpm;     rpm -iv /tmp/Percona-Server-MongoDB-server.rpm --nodeps;     rm -rf /tmp/Percona-Server-MongoDB-server.rpm;     microdnf clean all;     rm -rf /var/cache/dnf /var/cache/yum /data/db && mkdir -p /data/db;     chown -R 1001:0 /data/db # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN useradd -u 1001 -r -g 0 -m -s /sbin/nologin             -c "Default Application User" mongodb;     chmod g+rwx /var/log/mongo;     chown :0 /var/log/mongo # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 COPY LICENSE /licenses/LICENSE.Dockerfile # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:07 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN cp /usr/share/doc/percona-server-mongodb-server/LICENSE-Community.txt /licenses/LICENSE.Percona-Server-for-MongoDB # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:07 GMT
 ENV GOSU_VERSION=1.11
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:08 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -Lf -o /usr/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64;     curl -Lf -o /usr/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64.asc;         export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4;     gpg --batch --verify /usr/bin/gosu.asc /usr/bin/gosu;     rm -rf "$GNUPGHOME" /usr/bin/gosu.asc;         chmod +x /usr/bin/gosu;     curl -f -o /licenses/LICENSE.gosu https://raw.githubusercontent.com/tianon/gosu/${GOSU_VERSION}/LICENSE # buildkit
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:08 GMT
 VOLUME [/data/db]
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     curl -fSL https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js -o /js-yaml.js;     echo "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7  /js-yaml.js" | sha256sum -c - # buildkit
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -fL "https://github.com/percona/telemetry-agent/archive/refs/tags/phase-$CALL_HOME_VERSION.tar.gz" -o "phase-$CALL_HOME_VERSION.tar.gz";     echo "$CALL_HOME_DOWNLOAD_SHA256 phase-$CALL_HOME_VERSION.tar.gz" | sha256sum --strict --check;     tar -xvf phase-$CALL_HOME_VERSION.tar.gz;     cp telemetry-agent-phase-$CALL_HOME_VERSION/call-home.sh .;    rm -rf telemetry-agent-phase-$CALL_HOME_VERSION phase-$CALL_HOME_VERSION.tar.gz;     chmod a+rx /call-home.sh;     mkdir -p /usr/local/percona;     chown 1001:1001 /usr/local/percona # buildkit
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 ENV CALL_HOME_OPTIONAL_PARAMS= -s el9
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 COPY ps-entry-dockerhub.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 EXPOSE map[27017/tcp:{}]
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 USER 1001
-# Fri, 11 Dec 2026 00:29:01 GMT
+# Fri, 18 Dec 2026 21:27:09 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:5105ca326b6d956b4ccdac5338421e70461f540035f860036904d275bb5f3e40`  
-		Last Modified: Thu, 10 Dec 2026 06:29:40 GMT  
-		Size: 40.6 MB (40633430 bytes)  
+	-	`sha256:d3041c8c36b9ca88f7f3c057ccdea2c6344c88098556e25e902dc6474ed420fe`  
+		Last Modified: Thu, 17 Dec 2026 09:31:53 GMT  
+		Size: 40.6 MB (40629284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:465dde499a46fe92fa23bccfd3875b05b45ef3556b55565968e66c265f4442d4`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 9.3 MB (9266061 bytes)  
+	-	`sha256:df64b75d3af3a37e436bcd8bd16e8f9b018c80fa965b16e0bc4b89009005c5f1`  
+		Last Modified: Fri, 18 Dec 2026 21:27:40 GMT  
+		Size: 9.2 MB (9235454 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b17c976acdd0b92c341a2afb1441a4068818d73a17a96b8c163c1a5a6881dd8f`  
-		Last Modified: Fri, 11 Dec 2026 00:29:38 GMT  
-		Size: 254.5 MB (254466881 bytes)  
+	-	`sha256:c68c4853597c998fe0505c9e1bdfb4865239b0eea81198ff1448588777ec67f4`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 254.5 MB (254473341 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d8197e3c67284f4a01a87fd5b8e21711201bcae91fe883f50b086da06d52ad9b`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 1.7 KB (1674 bytes)  
+	-	`sha256:b6e6e4a7b2c48b0766c07def5f4ffc1fb79bb23f3bc5297f9256103be8dd827d`  
+		Last Modified: Fri, 18 Dec 2026 21:27:40 GMT  
+		Size: 1.7 KB (1676 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f76751da230766eb5f6f7cdc861264a3e8f72dfed711804b40d6a8b19219f275`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 4.1 KB (4074 bytes)  
+	-	`sha256:357b203da4d555ba19697321000cb3f23c97ead6f38fbdd7c7c4b87f3d56029e`  
+		Last Modified: Fri, 18 Dec 2026 21:27:40 GMT  
+		Size: 4.1 KB (4072 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:58257c09ab8d8fd0389ee2f3729fca70ac059505aaa2053e3a3319e7a9ddf6c6`  
-		Last Modified: Fri, 11 Dec 2026 00:29:33 GMT  
+	-	`sha256:9183f31f467696f7a6d12e10546df65a01e6649a00453ea297221b7d3c1a0d09`  
+		Last Modified: Fri, 18 Dec 2026 21:27:41 GMT  
 		Size: 10.6 KB (10577 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:21d692527acba75e22f96735186976fcb4ab39f95b27c5491b1994e7bc8a986c`  
-		Last Modified: Fri, 11 Dec 2026 00:29:33 GMT  
-		Size: 914.5 KB (914516 bytes)  
+	-	`sha256:381d127f248e1f668368100f81508c7e48db2abb3b0eb7817e326c40504ac5bb`  
+		Last Modified: Fri, 18 Dec 2026 21:27:41 GMT  
+		Size: 914.5 KB (914517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b5725da8afef3d48ab5528844b4939a6399e85e8e837494d64d4b7f3191adff`  
-		Last Modified: Fri, 11 Dec 2026 00:29:34 GMT  
+	-	`sha256:860cbb1b41dea8e800d4df13a3c6ddeeff2c16c14c614453132820428a0ccab2`  
+		Last Modified: Fri, 18 Dec 2026 21:27:41 GMT  
 		Size: 13.2 KB (13204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4efbf680b7499edaa1b6cabdc5f84534ab5b3210311058fd7b472ff1a0b685f4`  
-		Last Modified: Fri, 11 Dec 2026 00:29:34 GMT  
-		Size: 4.0 KB (3959 bytes)  
+	-	`sha256:fa548e725d99c635f192fce4a199d1db9c5da8a606c1da921095073c82c5a16a`  
+		Last Modified: Fri, 18 Dec 2026 21:27:42 GMT  
+		Size: 4.0 KB (3958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a8efaf6786a379965edb9c01936750ecaa0fff09faae33369a01e98ff0b5e3e`  
-		Last Modified: Fri, 11 Dec 2026 00:29:34 GMT  
-		Size: 5.0 KB (4969 bytes)  
+	-	`sha256:c78969731623b4288e780ff889458b29a0bf5167a04dbffe51e0eb6542c62bf2`  
+		Last Modified: Fri, 18 Dec 2026 21:27:42 GMT  
+		Size: 5.0 KB (4967 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `percona:psmdb-7.0.45` - unknown; unknown
 
 ```console
-$ docker pull percona@sha256:2ce4c52ad98b9933c7037138a7194b82dd6dda873084667368044a123af5c644
+$ docker pull percona@sha256:4a90b3fcf9a256492c6280221b9e671db2b8af26993c7ab4cce0a3311b1e4d94
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **33.7 KB (33662 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b7b48730d58c1b3e2077d055b5f46abd32eba6f656d14d2c1cc4f0ae725c6e47`
+-	Image ID: `sha256:0c9d90b4ef1d262878f3a31e33fa5623f74e24f0b74a38b2fb71b88545eba45b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:132c7606b508ea0f3905c815306f262ee2baf76a3894da92f520a0cc45876e04`  
-		Last Modified: Fri, 11 Dec 2026 00:29:31 GMT  
+	-	`sha256:591f3695fca7e48ee6e53f33ca09321f060fd425d91c2b43ee0f98bf01b05cba`  
+		Last Modified: Fri, 18 Dec 2026 21:27:39 GMT  
 		Size: 33.7 KB (33662 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `percona:psmdb-8.0`
 
 ```console
-$ docker pull percona@sha256:6e815e57803353d9182f11e47d5373c8c23c5925a5e8480b550673092cf30bea
+$ docker pull percona@sha256:1e91050ddd54c77dd17929f0473072fcef67da80a0ab22cdadc2be1d6ea60076
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3293,189 +3293,189 @@ $ docker pull percona@sha256:6e815e57803353d9182f11e47d5373c8c23c5925a5e8480b550
 ### `percona:psmdb-8.0` - linux; amd64
 
 ```console
-$ docker pull percona@sha256:bcea99147fe52ca5203e8949d56d8b4d0f80ca1a0eb12c7e179002673fa68891
+$ docker pull percona@sha256:452e1eb636ae2e128bc41d1c6aa64db187dedc50260471e89d6772e5b7a89cbd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **325.7 MB (325718461 bytes)**  
+-	Total Size: **325.7 MB (325698434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36c1f54029187ecc10c46f0caca40c6309415ed78927f56900275a497b7d7844`
+-	Image ID: `sha256:90c5a8bff1a2497af963c2934755ac6254985c4d6753f94ba0361ce4c3f548fb`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 ENV container oci
-# Thu, 10 Dec 2026 05:54:16 GMT
-COPY dir:dc3fe4d7676ff4ed49f02b81ee826539e4d56e9e65f5cd990533271e6efe8e2a in /      
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
+COPY dir:57fc1d144984b8b54218bc8ba1b9669482a2a80ed89df3e0a983771dd11124e5 in /      
+# Thu, 17 Dec 2026 08:29:39 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 05:54:17 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /root/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T05:53:54Z" "org.opencontainers.image.revision"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "build-date"="2026-12-10T05:53:54Z" "architecture"="x86_64" "vcs-ref"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "vcs-type"="git" "release"="1796881798"org.opencontainers.image.created=2026-12-10T05:53:54Z,org.opencontainers.image.revision=d20a1f59b3590312861c55fb4a04c9a4c0e91d0d
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /usr/share/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /root/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+LABEL "org.opencontainers.image.created"="2026-12-17T08:28:39Z" "org.opencontainers.image.revision"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "build-date"="2026-12-17T08:28:39Z" "architecture"="x86_64" "vcs-ref"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "vcs-type"="git" "release"="1797496055"org.opencontainers.image.created=2026-12-17T08:28:39Z,org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524
+# Fri, 18 Dec 2026 21:26:37 GMT
 LABEL org.opencontainers.image.authors=info@percona.com
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 RUN set -ex;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4D1BB29D63D98E422B2113B19334A25F8507EFA5 99DB70FAE1D7CE227FB6488205B555B38483C65D 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1;     gpg --batch --export --armor 4D1BB29D63D98E422B2113B19334A25F8507EFA5 > ${GNUPGHOME}/PERCONA-PACKAGING-KEY;     gpg --batch --export --armor 99DB70FAE1D7CE227FB6488205B555B38483C65D > ${GNUPGHOME}/RPM-GPG-KEY-centosofficial;     gpg --batch --export --armor 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 > ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     rpmkeys --import ${GNUPGHOME}/PERCONA-PACKAGING-KEY ${GNUPGHOME}/RPM-GPG-KEY-centosofficial ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     curl -Lf -o /tmp/percona-release.rpm https://repo.percona.com/yum/percona-release-latest.noarch.rpm;     rpmkeys --checksig /tmp/percona-release.rpm;     microdnf install -y findutils;     rpm -i /tmp/percona-release.rpm;     rm -rf "$GNUPGHOME" /tmp/percona-release.rpm;     rpm --import /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY # buildkit
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV PSMDB_VERSION=8.0.34-15
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV OS_VER=el9
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV FULL_PERCONA_VERSION=8.0.34-15.el9
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV MONGO_TOOLS_VERSION=100.19.1-2
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV FULL_MONGO_TOOLS_VERSION=100.19.1-2.el9
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV MONGOSH_VERSION=2.13.0-1
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV FULL_MONGOSH_VERSION=2.13.0-1.el9
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV K8S_TOOLS_VERSION=0.5.0
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV PSMDB_REPO=release
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV GLIBC_TUNABLES=glibc.pthread.rseq=0
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV CALL_HOME_VERSION=0.1
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ARG PERCONA_TELEMETRY_DISABLE=1
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     percona-release enable psmdb-80 ${PSMDB_REPO};     microdnf -y update libgcrypt;     microdnf -y install         percona-server-mongodb-mongos-${FULL_PERCONA_VERSION}         percona-server-mongodb-tools-${FULL_MONGO_TOOLS_VERSION}         percona-mongodb-mongosh-${FULL_MONGOSH_VERSION}         numactl         numactl-libs         procps-ng         jq         tar         oniguruma         cyrus-sasl-gssapi         cyrus-sasl-plain         krb5-libs         policycoreutils;             curl -Lf -o /tmp/Percona-Server-MongoDB-server.rpm http://repo.percona.com/psmdb-80/yum/${PSMDB_REPO}/9/RPMS/x86_64/percona-server-mongodb-server-${FULL_PERCONA_VERSION}.x86_64.rpm;     rpmkeys --checksig /tmp/Percona-Server-MongoDB-server.rpm;     rpm -iv /tmp/Percona-Server-MongoDB-server.rpm --nodeps;     rm -rf /tmp/Percona-Server-MongoDB-server.rpm;     microdnf clean all;     rm -rf /var/cache/dnf /var/cache/yum /data/db && mkdir -p /data/db;     chown -R 1001:0 /data/db # buildkit
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN useradd -u 1001 -r -g 0 -m -s /sbin/nologin             -c "Default Application User" mongodb;     chmod g+rwx /var/log/mongo;     chown :0 /var/log/mongo # buildkit
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 COPY LICENSE /licenses/LICENSE.Dockerfile # buildkit
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN cp /usr/share/doc/percona-server-mongodb-server/LICENSE-Community.txt /licenses/LICENSE.Percona-Server-for-MongoDB # buildkit
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 ENV GOSU_VERSION=1.11
-# Fri, 11 Dec 2026 00:28:58 GMT
+# Fri, 18 Dec 2026 21:27:00 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -Lf -o /usr/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64;     curl -Lf -o /usr/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64.asc;         export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4;     gpg --batch --verify /usr/bin/gosu.asc /usr/bin/gosu;     rm -rf "$GNUPGHOME" /usr/bin/gosu.asc;         chmod +x /usr/bin/gosu;     curl -f -o /licenses/LICENSE.gosu https://raw.githubusercontent.com/tianon/gosu/${GOSU_VERSION}/LICENSE # buildkit
-# Fri, 11 Dec 2026 00:28:58 GMT
+# Fri, 18 Dec 2026 21:27:00 GMT
 VOLUME [/data/db]
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:00 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     curl -fSL https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js -o /js-yaml.js;     echo "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7  /js-yaml.js" | sha256sum -c - # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -fL "https://github.com/percona/telemetry-agent/archive/refs/tags/phase-$CALL_HOME_VERSION.tar.gz" -o "phase-$CALL_HOME_VERSION.tar.gz";     echo "$CALL_HOME_DOWNLOAD_SHA256 phase-$CALL_HOME_VERSION.tar.gz" | sha256sum --strict --check;     tar -xvf phase-$CALL_HOME_VERSION.tar.gz;     cp telemetry-agent-phase-$CALL_HOME_VERSION/call-home.sh .;    rm -rf telemetry-agent-phase-$CALL_HOME_VERSION phase-$CALL_HOME_VERSION.tar.gz;     chmod a+rx /call-home.sh;     mkdir -p /usr/local/percona;     chown 1001:1001 /usr/local/percona # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 ENV CALL_HOME_OPTIONAL_PARAMS= -s el9
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 COPY ps-entry-dockerhub.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 EXPOSE map[27017/tcp:{}]
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 USER 1001
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:5105ca326b6d956b4ccdac5338421e70461f540035f860036904d275bb5f3e40`  
-		Last Modified: Thu, 10 Dec 2026 06:29:40 GMT  
-		Size: 40.6 MB (40633430 bytes)  
+	-	`sha256:d3041c8c36b9ca88f7f3c057ccdea2c6344c88098556e25e902dc6474ed420fe`  
+		Last Modified: Thu, 17 Dec 2026 09:31:53 GMT  
+		Size: 40.6 MB (40629284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79b2a93aa4dd8205e7ee58d56dc2942b38f33f965124b7e8ddc8a7597a5343e6`  
-		Last Modified: Fri, 11 Dec 2026 00:29:30 GMT  
-		Size: 9.3 MB (9266047 bytes)  
+	-	`sha256:a57b7f9c104f813f9f824daad0b63dda7d1adeb23f93c3fe07da9ada029f9fad`  
+		Last Modified: Fri, 18 Dec 2026 21:27:31 GMT  
+		Size: 9.2 MB (9235458 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8859453b9c30bca5207547e0f7912ded11590a892799f43176101bb933f05058`  
-		Last Modified: Fri, 11 Dec 2026 00:29:35 GMT  
-		Size: 274.9 MB (274866017 bytes)  
+	-	`sha256:419ca033b2ed45b961c08c62fcc17513b1d2ab48adae80c363360dcf6a111e89`  
+		Last Modified: Fri, 18 Dec 2026 21:27:37 GMT  
+		Size: 274.9 MB (274880722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b023765c55f92ca3132d3cc9d62b757a0ca82921af8e2f258ed4bda3a5eb7bbc`  
-		Last Modified: Fri, 11 Dec 2026 00:29:29 GMT  
-		Size: 1.7 KB (1673 bytes)  
+	-	`sha256:96120ee9923844de4b97c9587d3b30d80b566ea7866b6549339a61d3f1118a51`  
+		Last Modified: Fri, 18 Dec 2026 21:27:31 GMT  
+		Size: 1.7 KB (1677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb0e229e10719ec3908e903ce26e5865f069f57b3abc3e77c6d59a6118c91940`  
-		Last Modified: Fri, 11 Dec 2026 00:29:29 GMT  
+	-	`sha256:14a5c58e34584ae2976e2f885cb4662c97d323749b12c1e46165fc25b040a099`  
+		Last Modified: Fri, 18 Dec 2026 21:27:31 GMT  
 		Size: 4.1 KB (4073 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4684468c34b5a80366c311172105b44c36b74553ec94965c172ac062c288005e`  
-		Last Modified: Fri, 11 Dec 2026 00:29:31 GMT  
+	-	`sha256:0ff19f399ae355754d03bde0ae8dd56d0f351b845effce276b3a505e04a4f41f`  
+		Last Modified: Fri, 18 Dec 2026 21:27:32 GMT  
 		Size: 10.6 KB (10577 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b07cb7f9ba18b3b8800605a76be2c5a6dd767afa68aa9986b4d83526b0445467`  
-		Last Modified: Fri, 11 Dec 2026 00:29:31 GMT  
-		Size: 914.5 KB (914516 bytes)  
+	-	`sha256:a55c4474eca6c1b6331f77c7fe6a29f2b061cab083512c1f945d9a24c4ff5aaa`  
+		Last Modified: Fri, 18 Dec 2026 21:27:32 GMT  
+		Size: 914.5 KB (914517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17c6fee416199a33d5b2121c322411f64a10bf35dd60c518772d062db61aae1f`  
-		Last Modified: Fri, 11 Dec 2026 00:29:31 GMT  
-		Size: 13.2 KB (13205 bytes)  
+	-	`sha256:ab5432bf99fc086c18bea945820d94c3bdff276e2ef23424414472d05ebd70c1`  
+		Last Modified: Fri, 18 Dec 2026 21:27:33 GMT  
+		Size: 13.2 KB (13202 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d9df86e6c7d7bae66407bce38f86034f7e8fdbc8bfc57d0ecc65e5b18440759`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 4.0 KB (3957 bytes)  
+	-	`sha256:bd7e82b0e883a6fb52a2cec47840016e1b70c0deaa52c995b4628baee4d008f3`  
+		Last Modified: Fri, 18 Dec 2026 21:27:33 GMT  
+		Size: 4.0 KB (3959 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:566486400059f2c1819f6f0e1038f264b81d1ceb1c3064edfab8bcead7912d59`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 5.0 KB (4966 bytes)  
+	-	`sha256:4937355116e45fd67e5472e1f99a87ca63c10bec28d77d6d6480d0614eb6770c`  
+		Last Modified: Fri, 18 Dec 2026 21:27:34 GMT  
+		Size: 5.0 KB (4965 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `percona:psmdb-8.0` - unknown; unknown
 
 ```console
-$ docker pull percona@sha256:eb19f0abcb8a95b0c06fd8a04e6010f2350eba493ddeb72a69c1ff53e9af54db
+$ docker pull percona@sha256:a165acf096c8851aa20513a03fed37c44d7fd0a4494199d809e9bb53b02b40af
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **33.9 KB (33869 bytes)**  
+-	Total Size: **33.9 KB (33868 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:66287dd905c9caaa12e0b9a3a7f80f29c59c56f1e99b586bcdee046abe4018da`
+-	Image ID: `sha256:400582ac0d716cbb70a9b2f0ab430f2c2a959ba44c044aaa212c73db2a217df9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ee9c6e85e6c615cf5836daea7dc8d281e4344a2ce08f97ba71ad58806c338407`  
-		Last Modified: Fri, 11 Dec 2026 00:29:29 GMT  
-		Size: 33.9 KB (33869 bytes)  
+	-	`sha256:68f5e00332d1364b3ebb54475b62c2670c9eb923ac00138556ae6ca641032294`  
+		Last Modified: Fri, 18 Dec 2026 21:27:31 GMT  
+		Size: 33.9 KB (33868 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `percona:psmdb-8.0.34`
 
 ```console
-$ docker pull percona@sha256:6e815e57803353d9182f11e47d5373c8c23c5925a5e8480b550673092cf30bea
+$ docker pull percona@sha256:1e91050ddd54c77dd17929f0473072fcef67da80a0ab22cdadc2be1d6ea60076
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3486,189 +3486,189 @@ $ docker pull percona@sha256:6e815e57803353d9182f11e47d5373c8c23c5925a5e8480b550
 ### `percona:psmdb-8.0.34` - linux; amd64
 
 ```console
-$ docker pull percona@sha256:bcea99147fe52ca5203e8949d56d8b4d0f80ca1a0eb12c7e179002673fa68891
+$ docker pull percona@sha256:452e1eb636ae2e128bc41d1c6aa64db187dedc50260471e89d6772e5b7a89cbd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **325.7 MB (325718461 bytes)**  
+-	Total Size: **325.7 MB (325698434 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:36c1f54029187ecc10c46f0caca40c6309415ed78927f56900275a497b7d7844`
+-	Image ID: `sha256:90c5a8bff1a2497af963c2934755ac6254985c4d6753f94ba0361ce4c3f548fb`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 ENV container oci
-# Thu, 10 Dec 2026 05:54:16 GMT
-COPY dir:dc3fe4d7676ff4ed49f02b81ee826539e4d56e9e65f5cd990533271e6efe8e2a in /      
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
+COPY dir:57fc1d144984b8b54218bc8ba1b9669482a2a80ed89df3e0a983771dd11124e5 in /      
+# Thu, 17 Dec 2026 08:29:39 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 05:54:17 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /root/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T05:53:54Z" "org.opencontainers.image.revision"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "build-date"="2026-12-10T05:53:54Z" "architecture"="x86_64" "vcs-ref"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "vcs-type"="git" "release"="1796881798"org.opencontainers.image.created=2026-12-10T05:53:54Z,org.opencontainers.image.revision=d20a1f59b3590312861c55fb4a04c9a4c0e91d0d
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /usr/share/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /root/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+LABEL "org.opencontainers.image.created"="2026-12-17T08:28:39Z" "org.opencontainers.image.revision"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "build-date"="2026-12-17T08:28:39Z" "architecture"="x86_64" "vcs-ref"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "vcs-type"="git" "release"="1797496055"org.opencontainers.image.created=2026-12-17T08:28:39Z,org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524
+# Fri, 18 Dec 2026 21:26:37 GMT
 LABEL org.opencontainers.image.authors=info@percona.com
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 RUN set -ex;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4D1BB29D63D98E422B2113B19334A25F8507EFA5 99DB70FAE1D7CE227FB6488205B555B38483C65D 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1;     gpg --batch --export --armor 4D1BB29D63D98E422B2113B19334A25F8507EFA5 > ${GNUPGHOME}/PERCONA-PACKAGING-KEY;     gpg --batch --export --armor 99DB70FAE1D7CE227FB6488205B555B38483C65D > ${GNUPGHOME}/RPM-GPG-KEY-centosofficial;     gpg --batch --export --armor 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 > ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     rpmkeys --import ${GNUPGHOME}/PERCONA-PACKAGING-KEY ${GNUPGHOME}/RPM-GPG-KEY-centosofficial ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     curl -Lf -o /tmp/percona-release.rpm https://repo.percona.com/yum/percona-release-latest.noarch.rpm;     rpmkeys --checksig /tmp/percona-release.rpm;     microdnf install -y findutils;     rpm -i /tmp/percona-release.rpm;     rm -rf "$GNUPGHOME" /tmp/percona-release.rpm;     rpm --import /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY # buildkit
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV PSMDB_VERSION=8.0.34-15
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV OS_VER=el9
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV FULL_PERCONA_VERSION=8.0.34-15.el9
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV MONGO_TOOLS_VERSION=100.19.1-2
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV FULL_MONGO_TOOLS_VERSION=100.19.1-2.el9
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV MONGOSH_VERSION=2.13.0-1
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV FULL_MONGOSH_VERSION=2.13.0-1.el9
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV K8S_TOOLS_VERSION=0.5.0
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV PSMDB_REPO=release
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV GLIBC_TUNABLES=glibc.pthread.rseq=0
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ENV CALL_HOME_VERSION=0.1
-# Fri, 11 Dec 2026 00:28:33 GMT
+# Fri, 18 Dec 2026 21:26:37 GMT
 ARG PERCONA_TELEMETRY_DISABLE=1
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     percona-release enable psmdb-80 ${PSMDB_REPO};     microdnf -y update libgcrypt;     microdnf -y install         percona-server-mongodb-mongos-${FULL_PERCONA_VERSION}         percona-server-mongodb-tools-${FULL_MONGO_TOOLS_VERSION}         percona-mongodb-mongosh-${FULL_MONGOSH_VERSION}         numactl         numactl-libs         procps-ng         jq         tar         oniguruma         cyrus-sasl-gssapi         cyrus-sasl-plain         krb5-libs         policycoreutils;             curl -Lf -o /tmp/Percona-Server-MongoDB-server.rpm http://repo.percona.com/psmdb-80/yum/${PSMDB_REPO}/9/RPMS/x86_64/percona-server-mongodb-server-${FULL_PERCONA_VERSION}.x86_64.rpm;     rpmkeys --checksig /tmp/Percona-Server-MongoDB-server.rpm;     rpm -iv /tmp/Percona-Server-MongoDB-server.rpm --nodeps;     rm -rf /tmp/Percona-Server-MongoDB-server.rpm;     microdnf clean all;     rm -rf /var/cache/dnf /var/cache/yum /data/db && mkdir -p /data/db;     chown -R 1001:0 /data/db # buildkit
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN useradd -u 1001 -r -g 0 -m -s /sbin/nologin             -c "Default Application User" mongodb;     chmod g+rwx /var/log/mongo;     chown :0 /var/log/mongo # buildkit
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 COPY LICENSE /licenses/LICENSE.Dockerfile # buildkit
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN cp /usr/share/doc/percona-server-mongodb-server/LICENSE-Community.txt /licenses/LICENSE.Percona-Server-for-MongoDB # buildkit
-# Fri, 11 Dec 2026 00:28:56 GMT
+# Fri, 18 Dec 2026 21:26:58 GMT
 ENV GOSU_VERSION=1.11
-# Fri, 11 Dec 2026 00:28:58 GMT
+# Fri, 18 Dec 2026 21:27:00 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -Lf -o /usr/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64;     curl -Lf -o /usr/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64.asc;         export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4;     gpg --batch --verify /usr/bin/gosu.asc /usr/bin/gosu;     rm -rf "$GNUPGHOME" /usr/bin/gosu.asc;         chmod +x /usr/bin/gosu;     curl -f -o /licenses/LICENSE.gosu https://raw.githubusercontent.com/tianon/gosu/${GOSU_VERSION}/LICENSE # buildkit
-# Fri, 11 Dec 2026 00:28:58 GMT
+# Fri, 18 Dec 2026 21:27:00 GMT
 VOLUME [/data/db]
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:00 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     curl -fSL https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js -o /js-yaml.js;     echo "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7  /js-yaml.js" | sha256sum -c - # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -fL "https://github.com/percona/telemetry-agent/archive/refs/tags/phase-$CALL_HOME_VERSION.tar.gz" -o "phase-$CALL_HOME_VERSION.tar.gz";     echo "$CALL_HOME_DOWNLOAD_SHA256 phase-$CALL_HOME_VERSION.tar.gz" | sha256sum --strict --check;     tar -xvf phase-$CALL_HOME_VERSION.tar.gz;     cp telemetry-agent-phase-$CALL_HOME_VERSION/call-home.sh .;    rm -rf telemetry-agent-phase-$CALL_HOME_VERSION phase-$CALL_HOME_VERSION.tar.gz;     chmod a+rx /call-home.sh;     mkdir -p /usr/local/percona;     chown 1001:1001 /usr/local/percona # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 ENV CALL_HOME_OPTIONAL_PARAMS= -s el9
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 COPY ps-entry-dockerhub.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 EXPOSE map[27017/tcp:{}]
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 USER 1001
-# Fri, 11 Dec 2026 00:28:59 GMT
+# Fri, 18 Dec 2026 21:27:01 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:5105ca326b6d956b4ccdac5338421e70461f540035f860036904d275bb5f3e40`  
-		Last Modified: Thu, 10 Dec 2026 06:29:40 GMT  
-		Size: 40.6 MB (40633430 bytes)  
+	-	`sha256:d3041c8c36b9ca88f7f3c057ccdea2c6344c88098556e25e902dc6474ed420fe`  
+		Last Modified: Thu, 17 Dec 2026 09:31:53 GMT  
+		Size: 40.6 MB (40629284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:79b2a93aa4dd8205e7ee58d56dc2942b38f33f965124b7e8ddc8a7597a5343e6`  
-		Last Modified: Fri, 11 Dec 2026 00:29:30 GMT  
-		Size: 9.3 MB (9266047 bytes)  
+	-	`sha256:a57b7f9c104f813f9f824daad0b63dda7d1adeb23f93c3fe07da9ada029f9fad`  
+		Last Modified: Fri, 18 Dec 2026 21:27:31 GMT  
+		Size: 9.2 MB (9235458 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8859453b9c30bca5207547e0f7912ded11590a892799f43176101bb933f05058`  
-		Last Modified: Fri, 11 Dec 2026 00:29:35 GMT  
-		Size: 274.9 MB (274866017 bytes)  
+	-	`sha256:419ca033b2ed45b961c08c62fcc17513b1d2ab48adae80c363360dcf6a111e89`  
+		Last Modified: Fri, 18 Dec 2026 21:27:37 GMT  
+		Size: 274.9 MB (274880722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b023765c55f92ca3132d3cc9d62b757a0ca82921af8e2f258ed4bda3a5eb7bbc`  
-		Last Modified: Fri, 11 Dec 2026 00:29:29 GMT  
-		Size: 1.7 KB (1673 bytes)  
+	-	`sha256:96120ee9923844de4b97c9587d3b30d80b566ea7866b6549339a61d3f1118a51`  
+		Last Modified: Fri, 18 Dec 2026 21:27:31 GMT  
+		Size: 1.7 KB (1677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb0e229e10719ec3908e903ce26e5865f069f57b3abc3e77c6d59a6118c91940`  
-		Last Modified: Fri, 11 Dec 2026 00:29:29 GMT  
+	-	`sha256:14a5c58e34584ae2976e2f885cb4662c97d323749b12c1e46165fc25b040a099`  
+		Last Modified: Fri, 18 Dec 2026 21:27:31 GMT  
 		Size: 4.1 KB (4073 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4684468c34b5a80366c311172105b44c36b74553ec94965c172ac062c288005e`  
-		Last Modified: Fri, 11 Dec 2026 00:29:31 GMT  
+	-	`sha256:0ff19f399ae355754d03bde0ae8dd56d0f351b845effce276b3a505e04a4f41f`  
+		Last Modified: Fri, 18 Dec 2026 21:27:32 GMT  
 		Size: 10.6 KB (10577 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b07cb7f9ba18b3b8800605a76be2c5a6dd767afa68aa9986b4d83526b0445467`  
-		Last Modified: Fri, 11 Dec 2026 00:29:31 GMT  
-		Size: 914.5 KB (914516 bytes)  
+	-	`sha256:a55c4474eca6c1b6331f77c7fe6a29f2b061cab083512c1f945d9a24c4ff5aaa`  
+		Last Modified: Fri, 18 Dec 2026 21:27:32 GMT  
+		Size: 914.5 KB (914517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17c6fee416199a33d5b2121c322411f64a10bf35dd60c518772d062db61aae1f`  
-		Last Modified: Fri, 11 Dec 2026 00:29:31 GMT  
-		Size: 13.2 KB (13205 bytes)  
+	-	`sha256:ab5432bf99fc086c18bea945820d94c3bdff276e2ef23424414472d05ebd70c1`  
+		Last Modified: Fri, 18 Dec 2026 21:27:33 GMT  
+		Size: 13.2 KB (13202 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d9df86e6c7d7bae66407bce38f86034f7e8fdbc8bfc57d0ecc65e5b18440759`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 4.0 KB (3957 bytes)  
+	-	`sha256:bd7e82b0e883a6fb52a2cec47840016e1b70c0deaa52c995b4628baee4d008f3`  
+		Last Modified: Fri, 18 Dec 2026 21:27:33 GMT  
+		Size: 4.0 KB (3959 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:566486400059f2c1819f6f0e1038f264b81d1ceb1c3064edfab8bcead7912d59`  
-		Last Modified: Fri, 11 Dec 2026 00:29:32 GMT  
-		Size: 5.0 KB (4966 bytes)  
+	-	`sha256:4937355116e45fd67e5472e1f99a87ca63c10bec28d77d6d6480d0614eb6770c`  
+		Last Modified: Fri, 18 Dec 2026 21:27:34 GMT  
+		Size: 5.0 KB (4965 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `percona:psmdb-8.0.34` - unknown; unknown
 
 ```console
-$ docker pull percona@sha256:eb19f0abcb8a95b0c06fd8a04e6010f2350eba493ddeb72a69c1ff53e9af54db
+$ docker pull percona@sha256:a165acf096c8851aa20513a03fed37c44d7fd0a4494199d809e9bb53b02b40af
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **33.9 KB (33869 bytes)**  
+-	Total Size: **33.9 KB (33868 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:66287dd905c9caaa12e0b9a3a7f80f29c59c56f1e99b586bcdee046abe4018da`
+-	Image ID: `sha256:400582ac0d716cbb70a9b2f0ab430f2c2a959ba44c044aaa212c73db2a217df9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ee9c6e85e6c615cf5836daea7dc8d281e4344a2ce08f97ba71ad58806c338407`  
-		Last Modified: Fri, 11 Dec 2026 00:29:29 GMT  
-		Size: 33.9 KB (33869 bytes)  
+	-	`sha256:68f5e00332d1364b3ebb54475b62c2670c9eb923ac00138556ae6ca641032294`  
+		Last Modified: Fri, 18 Dec 2026 21:27:31 GMT  
+		Size: 33.9 KB (33868 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `percona:psmdb-8.3`
 
 ```console
-$ docker pull percona@sha256:349b3534b01fd3cfa8ae0a43992605eaa4d035183738d50f1c1ccb1059bfe2ba
+$ docker pull percona@sha256:8ba730396c5c974c787ca41e6bdfca8219bae4cc090266ae8047e260eaa46220
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3679,189 +3679,189 @@ $ docker pull percona@sha256:349b3534b01fd3cfa8ae0a43992605eaa4d035183738d50f1c1
 ### `percona:psmdb-8.3` - linux; amd64
 
 ```console
-$ docker pull percona@sha256:aef1255f9b9e7849c84ad48b1f9b6c63d31f55d2d96ad8347afac60055623471
+$ docker pull percona@sha256:ebea88bfe6ec265c26c17f50b86b1b2351b96cf269dcdd620b8e27aa216d44d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.9 MB (393940663 bytes)**  
+-	Total Size: **393.9 MB (393920132 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ad9584ab1be92e1302195a9ad6a165a15d39c66c1ecc83d5f8268e7f7ba49d5`
+-	Image ID: `sha256:0866aff34ee3e726d62c469031d8004c894ca3268c898688f0339082c7281f78`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 ENV container oci
-# Thu, 10 Dec 2026 05:54:16 GMT
-COPY dir:dc3fe4d7676ff4ed49f02b81ee826539e4d56e9e65f5cd990533271e6efe8e2a in /      
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
+COPY dir:57fc1d144984b8b54218bc8ba1b9669482a2a80ed89df3e0a983771dd11124e5 in /      
+# Thu, 17 Dec 2026 08:29:39 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 05:54:17 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /root/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T05:53:54Z" "org.opencontainers.image.revision"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "build-date"="2026-12-10T05:53:54Z" "architecture"="x86_64" "vcs-ref"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "vcs-type"="git" "release"="1796881798"org.opencontainers.image.created=2026-12-10T05:53:54Z,org.opencontainers.image.revision=d20a1f59b3590312861c55fb4a04c9a4c0e91d0d
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /usr/share/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /root/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+LABEL "org.opencontainers.image.created"="2026-12-17T08:28:39Z" "org.opencontainers.image.revision"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "build-date"="2026-12-17T08:28:39Z" "architecture"="x86_64" "vcs-ref"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "vcs-type"="git" "release"="1797496055"org.opencontainers.image.created=2026-12-17T08:28:39Z,org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524
+# Fri, 18 Dec 2026 21:26:39 GMT
 LABEL org.opencontainers.image.authors=info@percona.com
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 RUN set -ex;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4D1BB29D63D98E422B2113B19334A25F8507EFA5 99DB70FAE1D7CE227FB6488205B555B38483C65D 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1;     gpg --batch --export --armor 4D1BB29D63D98E422B2113B19334A25F8507EFA5 > ${GNUPGHOME}/PERCONA-PACKAGING-KEY;     gpg --batch --export --armor 99DB70FAE1D7CE227FB6488205B555B38483C65D > ${GNUPGHOME}/RPM-GPG-KEY-centosofficial;     gpg --batch --export --armor 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 > ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     rpmkeys --import ${GNUPGHOME}/PERCONA-PACKAGING-KEY ${GNUPGHOME}/RPM-GPG-KEY-centosofficial ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     curl -Lf -o /tmp/percona-release.rpm https://repo.percona.com/yum/percona-release-latest.noarch.rpm;     rpmkeys --checksig /tmp/percona-release.rpm;     microdnf install -y findutils;     rpm -i /tmp/percona-release.rpm;     rm -rf "$GNUPGHOME" /tmp/percona-release.rpm;     rpm --import /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY # buildkit
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV PSMDB_VERSION=8.3.13-4
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV OS_VER=el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV FULL_PERCONA_VERSION=8.3.13-4.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV MONGO_TOOLS_VERSION=100.19.1-2
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV FULL_MONGO_TOOLS_VERSION=100.19.1-2.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV MONGOSH_VERSION=2.13.0-1
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV FULL_MONGOSH_VERSION=2.13.0-1.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV K8S_TOOLS_VERSION=0.5.0
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV PSMDB_REPO=release
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV GLIBC_TUNABLES=glibc.pthread.rseq=0
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV CALL_HOME_VERSION=0.1
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ARG PERCONA_TELEMETRY_DISABLE=1
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     percona-release enable psmdb-83 ${PSMDB_REPO};     microdnf -y update libgcrypt;     microdnf -y install         percona-server-mongodb-mongos-${FULL_PERCONA_VERSION}         percona-server-mongodb-tools-${FULL_MONGO_TOOLS_VERSION}         percona-mongodb-mongosh-${FULL_MONGOSH_VERSION}         numactl         numactl-libs         procps-ng         jq         tar         oniguruma         cyrus-sasl-gssapi         cyrus-sasl-plain         krb5-libs         policycoreutils;             curl -Lf -o /tmp/Percona-Server-MongoDB-server.rpm http://repo.percona.com/psmdb-83/yum/${PSMDB_REPO}/9/RPMS/x86_64/percona-server-mongodb-server-${FULL_PERCONA_VERSION}.x86_64.rpm;     rpmkeys --checksig /tmp/Percona-Server-MongoDB-server.rpm;     rpm -iv /tmp/Percona-Server-MongoDB-server.rpm --nodeps;     rm -rf /tmp/Percona-Server-MongoDB-server.rpm;     microdnf clean all;     rm -rf /var/cache/dnf /var/cache/yum /data/db && mkdir -p /data/db;     chown -R 1001:0 /data/db # buildkit
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN useradd -u 1001 -r -g 0 -m -s /sbin/nologin             -c "Default Application User" mongodb;     chmod g+rwx /var/log/mongo;     chown :0 /var/log/mongo # buildkit
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 COPY LICENSE /licenses/LICENSE.Dockerfile # buildkit
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN cp /usr/share/doc/percona-server-mongodb-server/LICENSE-Community.txt /licenses/LICENSE.Percona-Server-for-MongoDB # buildkit
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 ENV GOSU_VERSION=1.11
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -Lf -o /usr/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64;     curl -Lf -o /usr/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64.asc;         export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4;     gpg --batch --verify /usr/bin/gosu.asc /usr/bin/gosu;     rm -rf "$GNUPGHOME" /usr/bin/gosu.asc;         chmod +x /usr/bin/gosu;     curl -f -o /licenses/LICENSE.gosu https://raw.githubusercontent.com/tianon/gosu/${GOSU_VERSION}/LICENSE # buildkit
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 VOLUME [/data/db]
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     curl -fSL https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js -o /js-yaml.js;     echo "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7  /js-yaml.js" | sha256sum -c - # buildkit
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -fL "https://github.com/percona/telemetry-agent/archive/refs/tags/phase-$CALL_HOME_VERSION.tar.gz" -o "phase-$CALL_HOME_VERSION.tar.gz";     echo "$CALL_HOME_DOWNLOAD_SHA256 phase-$CALL_HOME_VERSION.tar.gz" | sha256sum --strict --check;     tar -xvf phase-$CALL_HOME_VERSION.tar.gz;     cp telemetry-agent-phase-$CALL_HOME_VERSION/call-home.sh .;    rm -rf telemetry-agent-phase-$CALL_HOME_VERSION phase-$CALL_HOME_VERSION.tar.gz;     chmod a+rx /call-home.sh;     mkdir -p /usr/local/percona;     chown 1001:1001 /usr/local/percona # buildkit
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 ENV CALL_HOME_OPTIONAL_PARAMS= -s el9
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 COPY ps-entry-dockerhub.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 EXPOSE map[27017/tcp:{}]
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 USER 1001
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:5105ca326b6d956b4ccdac5338421e70461f540035f860036904d275bb5f3e40`  
-		Last Modified: Thu, 10 Dec 2026 06:29:40 GMT  
-		Size: 40.6 MB (40633430 bytes)  
+	-	`sha256:d3041c8c36b9ca88f7f3c057ccdea2c6344c88098556e25e902dc6474ed420fe`  
+		Last Modified: Thu, 17 Dec 2026 09:31:53 GMT  
+		Size: 40.6 MB (40629284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8a623da3d4ee0ef85aeb43bfe4d0781666bf2d9ae0544f041773337acfa2786`  
-		Last Modified: Fri, 11 Dec 2026 00:29:41 GMT  
-		Size: 9.3 MB (9266049 bytes)  
+	-	`sha256:aa41053d9940090dd8c95e349ff0a417cb5a8bba57f0b7a92ca27f73b7678200`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 9.2 MB (9235449 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:47ca9c690b01cfde6396e0c91de5785c6a1716451c3d1d8065a56db822503618`  
-		Last Modified: Fri, 11 Dec 2026 00:29:47 GMT  
-		Size: 343.1 MB (343088221 bytes)  
+	-	`sha256:686f1bd2c343e199eeb5d3a829abff2d6033a4a806b56065f20b8ad841c23bec`  
+		Last Modified: Fri, 18 Dec 2026 21:27:51 GMT  
+		Size: 343.1 MB (343102437 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aac822519c8d6fce3e65bfbac3e9cd910553d063e4f2ac06af85bac637893ba8`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 1.7 KB (1675 bytes)  
+	-	`sha256:3e27198bda3e83169f57bb627601e9f4a42da9b4a68d9cbf03a1e1c1b3189027`  
+		Last Modified: Fri, 18 Dec 2026 21:27:44 GMT  
+		Size: 1.7 KB (1676 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd08070fcf8684a8a93109f00f775e25dea51f1d006a1ea3dece21a7ee8f5cb2`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 4.1 KB (4073 bytes)  
+	-	`sha256:fbbd662f52a34efb6af4112626c7c423b14a82a3c22f8c4be99b22fb85f6a956`  
+		Last Modified: Fri, 18 Dec 2026 21:27:44 GMT  
+		Size: 4.1 KB (4071 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8e31b2b0d1f60ff1cbf86d0a24757f50e6c1f80851c355313205313c987d65f`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 10.6 KB (10573 bytes)  
+	-	`sha256:9cf2a6504a7c358bf25de168c7b4bf1d20151ebfd0b945a50ad1058fa7e7e53b`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 10.6 KB (10577 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93bd12dab1fe425b23bb060bb765f9ba55b71a99ded19abee18748d8ca185d55`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 914.5 KB (914518 bytes)  
+	-	`sha256:ddf469212021c32372c063d7d8f0bafd93ff0849c5052715303b712b70a71a3a`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 914.5 KB (914516 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3314d85ee18ae056009a6e3a269c59ee218f0d04aa7beaedde48935e0cc8c7`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
+	-	`sha256:f223b9c2017f4801e931a555d9ac9419f0ccdc4a31fb478ed062e408990a7845`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
 		Size: 13.2 KB (13204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f7e4fc489904f3b6048c5804216d955b8403cafa5bae438cc511be026d98d80`  
-		Last Modified: Fri, 11 Dec 2026 00:29:43 GMT  
-		Size: 4.0 KB (3959 bytes)  
+	-	`sha256:a1024c64eb5c15a1d79e05dc7a2e292dd1dc4c9665c13f291ee353a7c41258fe`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
+		Size: 4.0 KB (3960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6eab3018fe6ea4d0cfe6055590c06192d22a7eadb36d0d471e79d13a0be1cbe0`  
-		Last Modified: Fri, 11 Dec 2026 00:29:43 GMT  
-		Size: 5.0 KB (4961 bytes)  
+	-	`sha256:0fc3e9200899c7dba90a1fae71aab074f87b921f949d2de67fc02a8deb1d937c`  
+		Last Modified: Fri, 18 Dec 2026 21:27:47 GMT  
+		Size: 5.0 KB (4958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `percona:psmdb-8.3` - unknown; unknown
 
 ```console
-$ docker pull percona@sha256:b666d538d5c5c132624bf9a2ca545e42f994557cde455bd1ff454971c74f4b96
+$ docker pull percona@sha256:2ca345dce70ce0736c9a109df76cc9b5100052a467b1c9d0e9ec1f859e01130b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **33.9 KB (33857 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0fa3298714e3e5893cf53d5b829ed886edf89a2b6d0991f804d1d7c7b1bb92c7`
+-	Image ID: `sha256:c58b6c83085169ea3a3c74719ffa1d639db92c445c71f578412e0de6e8e3f280`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:78d373fc21a4ec20927f364fc7455b1c113bef3a8c4092e3c354ce4d097f4e1b`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
+	-	`sha256:89bcb9c4fad3779b4cda83527503be98323a1edb78a59fdb5d3483ad3591a85e`  
+		Last Modified: Fri, 18 Dec 2026 21:27:44 GMT  
 		Size: 33.9 KB (33857 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `percona:psmdb-8.3.13`
 
 ```console
-$ docker pull percona@sha256:349b3534b01fd3cfa8ae0a43992605eaa4d035183738d50f1c1ccb1059bfe2ba
+$ docker pull percona@sha256:8ba730396c5c974c787ca41e6bdfca8219bae4cc090266ae8047e260eaa46220
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3872,181 +3872,181 @@ $ docker pull percona@sha256:349b3534b01fd3cfa8ae0a43992605eaa4d035183738d50f1c1
 ### `percona:psmdb-8.3.13` - linux; amd64
 
 ```console
-$ docker pull percona@sha256:aef1255f9b9e7849c84ad48b1f9b6c63d31f55d2d96ad8347afac60055623471
+$ docker pull percona@sha256:ebea88bfe6ec265c26c17f50b86b1b2351b96cf269dcdd620b8e27aa216d44d7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **393.9 MB (393940663 bytes)**  
+-	Total Size: **393.9 MB (393920132 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3ad9584ab1be92e1302195a9ad6a165a15d39c66c1ecc83d5f8268e7f7ba49d5`
+-	Image ID: `sha256:0866aff34ee3e726d62c469031d8004c894ca3268c898688f0339082c7281f78`
 -	Entrypoint: `["\/entrypoint.sh"]`
 -	Default Command: `["mongod"]`
 
 ```dockerfile
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL "io.buildah.stage.name"="1" "io.buildah.stage.base"="scratch"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL maintainer="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL vendor="Red Hat, Inc."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:37 GMT
 LABEL url="https://catalog.redhat.com/en/search?searchType=containers"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.component="ubi9-minimal-container"       name="ubi9/ubi-minimal"       version="9.9"       cpe="cpe:/a:redhat:enterprise_linux:9::appstream"       distribution-scope="public"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL com.redhat.license_terms="https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI"
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL summary="Provides the latest release of the minimal Red Hat Universal Base Image 9."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:15 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.description="The Universal Base Image Minimal is a stripped down image that uses microdnf as a package manager. This base image is freely redistributable, but Red Hat only supports Red Hat technologies through subscriptions for Red Hat products. This image is maintained by Red Hat and updated regularly."
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.k8s.display-name="Red Hat Universal Base Image 9 Minimal"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.expose-services=""
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 LABEL io.openshift.tags="minimal rhel9"
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:38 GMT
 ENV container oci
-# Thu, 10 Dec 2026 05:54:16 GMT
-COPY dir:dc3fe4d7676ff4ed49f02b81ee826539e4d56e9e65f5cd990533271e6efe8e2a in /      
-# Thu, 10 Dec 2026 05:54:16 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
+COPY dir:57fc1d144984b8b54218bc8ba1b9669482a2a80ed89df3e0a983771dd11124e5 in /      
+# Thu, 17 Dec 2026 08:29:39 GMT
 COPY file:1376702515d596f414e3aa494e0daa6d408a6d2475c4aeca96bf9392f5287f69 in /etc/yum.repos.d/.      
-# Thu, 10 Dec 2026 05:54:17 GMT
+# Thu, 17 Dec 2026 08:29:39 GMT
 CMD ["/bin/bash"]
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /usr/share/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-COPY dir:1fbe7a2c7d37f3d0c309193f0401d3ee6f6d6c060dd0809cac11677c3dda6baf in /root/buildinfo/      
-# Thu, 10 Dec 2026 05:54:17 GMT
-LABEL "org.opencontainers.image.created"="2026-12-10T05:53:54Z" "org.opencontainers.image.revision"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "build-date"="2026-12-10T05:53:54Z" "architecture"="x86_64" "vcs-ref"="d20a1f59b3590312861c55fb4a04c9a4c0e91d0d" "vcs-type"="git" "release"="1796881798"org.opencontainers.image.created=2026-12-10T05:53:54Z,org.opencontainers.image.revision=d20a1f59b3590312861c55fb4a04c9a4c0e91d0d
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /usr/share/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+COPY dir:3f305fdd4035f4064d031ea66c9e7d67b7a56da1d45cc4aaa395ab31f6f7abdd in /root/buildinfo/      
+# Thu, 17 Dec 2026 08:29:40 GMT
+LABEL "org.opencontainers.image.created"="2026-12-17T08:28:39Z" "org.opencontainers.image.revision"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "build-date"="2026-12-17T08:28:39Z" "architecture"="x86_64" "vcs-ref"="9e33f8325fe013d44b5eebee8c592a2d91eae524" "vcs-type"="git" "release"="1797496055"org.opencontainers.image.created=2026-12-17T08:28:39Z,org.opencontainers.image.revision=9e33f8325fe013d44b5eebee8c592a2d91eae524
+# Fri, 18 Dec 2026 21:26:39 GMT
 LABEL org.opencontainers.image.authors=info@percona.com
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 RUN set -ex;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4D1BB29D63D98E422B2113B19334A25F8507EFA5 99DB70FAE1D7CE227FB6488205B555B38483C65D 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1;     gpg --batch --export --armor 4D1BB29D63D98E422B2113B19334A25F8507EFA5 > ${GNUPGHOME}/PERCONA-PACKAGING-KEY;     gpg --batch --export --armor 99DB70FAE1D7CE227FB6488205B555B38483C65D > ${GNUPGHOME}/RPM-GPG-KEY-centosofficial;     gpg --batch --export --armor 94E279EB8D8F25B21810ADF121EA45AB2F86D6A1 > ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     rpmkeys --import ${GNUPGHOME}/PERCONA-PACKAGING-KEY ${GNUPGHOME}/RPM-GPG-KEY-centosofficial ${GNUPGHOME}/RPM-GPG-KEY-EPEL-9;     curl -Lf -o /tmp/percona-release.rpm https://repo.percona.com/yum/percona-release-latest.noarch.rpm;     rpmkeys --checksig /tmp/percona-release.rpm;     microdnf install -y findutils;     rpm -i /tmp/percona-release.rpm;     rm -rf "$GNUPGHOME" /tmp/percona-release.rpm;     rpm --import /etc/pki/rpm-gpg/PERCONA-PACKAGING-KEY # buildkit
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV PSMDB_VERSION=8.3.13-4
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV OS_VER=el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV FULL_PERCONA_VERSION=8.3.13-4.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV MONGO_TOOLS_VERSION=100.19.1-2
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV FULL_MONGO_TOOLS_VERSION=100.19.1-2.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV MONGOSH_VERSION=2.13.0-1
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV FULL_MONGOSH_VERSION=2.13.0-1.el9
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV K8S_TOOLS_VERSION=0.5.0
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV PSMDB_REPO=release
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV GLIBC_TUNABLES=glibc.pthread.rseq=0
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV CALL_HOME_DOWNLOAD_SHA256=5e84d2f1a5d57f44c46e6a1f16794d649d3de09fe8021f0294bc321c89e51068
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ENV CALL_HOME_VERSION=0.1
-# Fri, 11 Dec 2026 00:28:35 GMT
+# Fri, 18 Dec 2026 21:26:39 GMT
 ARG PERCONA_TELEMETRY_DISABLE=1
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     percona-release enable psmdb-83 ${PSMDB_REPO};     microdnf -y update libgcrypt;     microdnf -y install         percona-server-mongodb-mongos-${FULL_PERCONA_VERSION}         percona-server-mongodb-tools-${FULL_MONGO_TOOLS_VERSION}         percona-mongodb-mongosh-${FULL_MONGOSH_VERSION}         numactl         numactl-libs         procps-ng         jq         tar         oniguruma         cyrus-sasl-gssapi         cyrus-sasl-plain         krb5-libs         policycoreutils;             curl -Lf -o /tmp/Percona-Server-MongoDB-server.rpm http://repo.percona.com/psmdb-83/yum/${PSMDB_REPO}/9/RPMS/x86_64/percona-server-mongodb-server-${FULL_PERCONA_VERSION}.x86_64.rpm;     rpmkeys --checksig /tmp/Percona-Server-MongoDB-server.rpm;     rpm -iv /tmp/Percona-Server-MongoDB-server.rpm --nodeps;     rm -rf /tmp/Percona-Server-MongoDB-server.rpm;     microdnf clean all;     rm -rf /var/cache/dnf /var/cache/yum /data/db && mkdir -p /data/db;     chown -R 1001:0 /data/db # buildkit
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN useradd -u 1001 -r -g 0 -m -s /sbin/nologin             -c "Default Application User" mongodb;     chmod g+rwx /var/log/mongo;     chown :0 /var/log/mongo # buildkit
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 COPY LICENSE /licenses/LICENSE.Dockerfile # buildkit
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN cp /usr/share/doc/percona-server-mongodb-server/LICENSE-Community.txt /licenses/LICENSE.Percona-Server-for-MongoDB # buildkit
-# Fri, 11 Dec 2026 00:29:02 GMT
+# Fri, 18 Dec 2026 21:27:04 GMT
 ENV GOSU_VERSION=1.11
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -Lf -o /usr/bin/gosu https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64;     curl -Lf -o /usr/bin/gosu.asc https://github.com/tianon/gosu/releases/download/${GOSU_VERSION}/gosu-amd64.asc;         export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4;     gpg --batch --verify /usr/bin/gosu.asc /usr/bin/gosu;     rm -rf "$GNUPGHOME" /usr/bin/gosu.asc;         chmod +x /usr/bin/gosu;     curl -f -o /licenses/LICENSE.gosu https://raw.githubusercontent.com/tianon/gosu/${GOSU_VERSION}/LICENSE # buildkit
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 VOLUME [/data/db]
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -ex;     curl -fSL https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js -o /js-yaml.js;     echo "45dc3dd03dc07a06705a2c2989b8c7f709013f04bd5386e3279d4e447f07ebd7  /js-yaml.js" | sha256sum -c - # buildkit
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 # ARGS: PERCONA_TELEMETRY_DISABLE=1
 RUN set -eux;     curl -fL "https://github.com/percona/telemetry-agent/archive/refs/tags/phase-$CALL_HOME_VERSION.tar.gz" -o "phase-$CALL_HOME_VERSION.tar.gz";     echo "$CALL_HOME_DOWNLOAD_SHA256 phase-$CALL_HOME_VERSION.tar.gz" | sha256sum --strict --check;     tar -xvf phase-$CALL_HOME_VERSION.tar.gz;     cp telemetry-agent-phase-$CALL_HOME_VERSION/call-home.sh .;    rm -rf telemetry-agent-phase-$CALL_HOME_VERSION phase-$CALL_HOME_VERSION.tar.gz;     chmod a+rx /call-home.sh;     mkdir -p /usr/local/percona;     chown 1001:1001 /usr/local/percona # buildkit
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 ENV CALL_HOME_OPTIONAL_PARAMS= -s el9
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 COPY ps-entry-dockerhub.sh /entrypoint.sh # buildkit
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 ENTRYPOINT ["/entrypoint.sh"]
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 EXPOSE map[27017/tcp:{}]
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 USER 1001
-# Fri, 11 Dec 2026 00:29:04 GMT
+# Fri, 18 Dec 2026 21:27:06 GMT
 CMD ["mongod"]
 ```
 
 -	Layers:
-	-	`sha256:5105ca326b6d956b4ccdac5338421e70461f540035f860036904d275bb5f3e40`  
-		Last Modified: Thu, 10 Dec 2026 06:29:40 GMT  
-		Size: 40.6 MB (40633430 bytes)  
+	-	`sha256:d3041c8c36b9ca88f7f3c057ccdea2c6344c88098556e25e902dc6474ed420fe`  
+		Last Modified: Thu, 17 Dec 2026 09:31:53 GMT  
+		Size: 40.6 MB (40629284 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f8a623da3d4ee0ef85aeb43bfe4d0781666bf2d9ae0544f041773337acfa2786`  
-		Last Modified: Fri, 11 Dec 2026 00:29:41 GMT  
-		Size: 9.3 MB (9266049 bytes)  
+	-	`sha256:aa41053d9940090dd8c95e349ff0a417cb5a8bba57f0b7a92ca27f73b7678200`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 9.2 MB (9235449 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:47ca9c690b01cfde6396e0c91de5785c6a1716451c3d1d8065a56db822503618`  
-		Last Modified: Fri, 11 Dec 2026 00:29:47 GMT  
-		Size: 343.1 MB (343088221 bytes)  
+	-	`sha256:686f1bd2c343e199eeb5d3a829abff2d6033a4a806b56065f20b8ad841c23bec`  
+		Last Modified: Fri, 18 Dec 2026 21:27:51 GMT  
+		Size: 343.1 MB (343102437 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aac822519c8d6fce3e65bfbac3e9cd910553d063e4f2ac06af85bac637893ba8`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 1.7 KB (1675 bytes)  
+	-	`sha256:3e27198bda3e83169f57bb627601e9f4a42da9b4a68d9cbf03a1e1c1b3189027`  
+		Last Modified: Fri, 18 Dec 2026 21:27:44 GMT  
+		Size: 1.7 KB (1676 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bd08070fcf8684a8a93109f00f775e25dea51f1d006a1ea3dece21a7ee8f5cb2`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
-		Size: 4.1 KB (4073 bytes)  
+	-	`sha256:fbbd662f52a34efb6af4112626c7c423b14a82a3c22f8c4be99b22fb85f6a956`  
+		Last Modified: Fri, 18 Dec 2026 21:27:44 GMT  
+		Size: 4.1 KB (4071 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8e31b2b0d1f60ff1cbf86d0a24757f50e6c1f80851c355313205313c987d65f`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 10.6 KB (10573 bytes)  
+	-	`sha256:9cf2a6504a7c358bf25de168c7b4bf1d20151ebfd0b945a50ad1058fa7e7e53b`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 10.6 KB (10577 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:93bd12dab1fe425b23bb060bb765f9ba55b71a99ded19abee18748d8ca185d55`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
-		Size: 914.5 KB (914518 bytes)  
+	-	`sha256:ddf469212021c32372c063d7d8f0bafd93ff0849c5052715303b712b70a71a3a`  
+		Last Modified: Fri, 18 Dec 2026 21:27:45 GMT  
+		Size: 914.5 KB (914516 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3314d85ee18ae056009a6e3a269c59ee218f0d04aa7beaedde48935e0cc8c7`  
-		Last Modified: Fri, 11 Dec 2026 00:29:42 GMT  
+	-	`sha256:f223b9c2017f4801e931a555d9ac9419f0ccdc4a31fb478ed062e408990a7845`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
 		Size: 13.2 KB (13204 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f7e4fc489904f3b6048c5804216d955b8403cafa5bae438cc511be026d98d80`  
-		Last Modified: Fri, 11 Dec 2026 00:29:43 GMT  
-		Size: 4.0 KB (3959 bytes)  
+	-	`sha256:a1024c64eb5c15a1d79e05dc7a2e292dd1dc4c9665c13f291ee353a7c41258fe`  
+		Last Modified: Fri, 18 Dec 2026 21:27:46 GMT  
+		Size: 4.0 KB (3960 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6eab3018fe6ea4d0cfe6055590c06192d22a7eadb36d0d471e79d13a0be1cbe0`  
-		Last Modified: Fri, 11 Dec 2026 00:29:43 GMT  
-		Size: 5.0 KB (4961 bytes)  
+	-	`sha256:0fc3e9200899c7dba90a1fae71aab074f87b921f949d2de67fc02a8deb1d937c`  
+		Last Modified: Fri, 18 Dec 2026 21:27:47 GMT  
+		Size: 5.0 KB (4958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `percona:psmdb-8.3.13` - unknown; unknown
 
 ```console
-$ docker pull percona@sha256:b666d538d5c5c132624bf9a2ca545e42f994557cde455bd1ff454971c74f4b96
+$ docker pull percona@sha256:2ca345dce70ce0736c9a109df76cc9b5100052a467b1c9d0e9ec1f859e01130b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **33.9 KB (33857 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0fa3298714e3e5893cf53d5b829ed886edf89a2b6d0991f804d1d7c7b1bb92c7`
+-	Image ID: `sha256:c58b6c83085169ea3a3c74719ffa1d639db92c445c71f578412e0de6e8e3f280`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:78d373fc21a4ec20927f364fc7455b1c113bef3a8c4092e3c354ce4d097f4e1b`  
-		Last Modified: Fri, 11 Dec 2026 00:29:40 GMT  
+	-	`sha256:89bcb9c4fad3779b4cda83527503be98323a1edb78a59fdb5d3483ad3591a85e`  
+		Last Modified: Fri, 18 Dec 2026 21:27:44 GMT  
 		Size: 33.9 KB (33857 bytes)  
 		MIME: application/vnd.in-toto+json
