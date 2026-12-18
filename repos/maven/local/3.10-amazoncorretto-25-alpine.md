@@ -1,10 +1,10 @@
-# `maven:3.10.2-amazoncorretto-25-alpine`
+# `maven:3.10.3-amazoncorretto-25-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:a17d262a15a52e91106799c4f73663a2d47982f1535edcb22b7c208c2dd57d39`
-- Created: `2026-12-02T08:38:01.51766168Z`
-- Virtual Size: ~ 387.48 Mb  
+- Image ID: `sha256:14a99096c17b7cb02ff84285c6c8dbed7090182b47eb6398b85a110f089ac9d3`
+- Created: `2026-12-17T02:12:52.240975538Z`
+- Virtual Size: ~ 387.53 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/usr/local/bin/mvn-entrypoint.sh"]`

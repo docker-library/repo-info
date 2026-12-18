@@ -1,10 +1,10 @@
-# `maven:3.10.2-eclipse-temurin-8-alpine`
+# `maven:3.10.3-eclipse-temurin-8-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:2329f8877210689e8b974eab1b46190f58966bf1738d91dba2fc0e25863695be`
-- Created: `2026-12-02T08:36:17.097942823Z`
-- Virtual Size: ~ 218.78 Mb  
+- Image ID: `sha256:a34eb4abceb65c3fa9a09d0b7efc35464971dc7a9aa0a0769c7d53a4a0d660ff`
+- Created: `2026-12-17T02:09:58.015220763Z`
+- Virtual Size: ~ 218.83 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/usr/local/bin/mvn-entrypoint.sh"]`
