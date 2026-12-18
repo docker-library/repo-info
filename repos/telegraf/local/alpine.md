@@ -1,17 +1,17 @@
-# `telegraf:1.40-alpine`
+# `telegraf:1.41-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:b3d91f0915e75697cc4d972f947a7edae7c80bcd59b5c0b88983b4508ad671f1`
-- Created: `2026-11-26T01:17:59.829217701Z`
-- Virtual Size: ~ 354.38 Mb  
+- Image ID: `sha256:a08d9f78042834232ce2a417a61c71c88e79eeb6de2c1c7dbf80bb6a8889fad5`
+- Created: `2026-12-15T18:18:20.567236582Z`
+- Virtual Size: ~ 367.3 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/sbin/tini","--","/entrypoint.sh"]`
 - Command: `["telegraf"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `TELEGRAF_VERSION=1.40.4`
+  - `TELEGRAF_VERSION=1.41.0`
 
 ## `apk` (`.apk`-based packages)
 

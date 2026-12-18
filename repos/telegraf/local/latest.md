@@ -1,17 +1,17 @@
-# `telegraf:1.40`
+# `telegraf:1.41`
 
 ## Docker Metadata
 
-- Image ID: `sha256:ecda0cc97c8037ce19b7de226e9553494ec4ba628f7c6c9f96ac8b7a5155ea6e`
-- Created: `2026-11-26T01:17:22.167376342Z`
-- Virtual Size: ~ 562.51 Mb  
+- Image ID: `sha256:fe30cbc2a88ca31e4896e1bf10adc21a94df945831aa7a5f48b6907c8cb5c9ee`
+- Created: `2026-12-15T18:17:43.402976422Z`
+- Virtual Size: ~ 575.45 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/usr/bin/tini","--","/entrypoint.sh"]`
 - Command: `["telegraf"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `TELEGRAF_VERSION=1.40.4`
+  - `TELEGRAF_VERSION=1.41.0`
 
 ## `dpkg` (`.deb`-based packages)
 
@@ -2688,11 +2688,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/tcp-wrappers/7.6.q-32/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/tcp-wrappers/7.6.q-32/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `telegraf=1.40.4-1`
+### `dpkg` source package: `telegraf=1.41.0-1`
 
 Binary Packages:
 
-- `telegraf=1.40.4-1`
+- `telegraf=1.41.0-1`
 
 **WARNING:** unable to detect licenses! (package likely not compliant with DEP-5)  
 If source is available (seen below), check the contents of `debian/copyright` within it.
