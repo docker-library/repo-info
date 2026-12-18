@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:5dbdeb9b90b93e14026f8f05c292dd05618ba28b7cbac2cdf35a9bb060266ac6`
-- Created: `2026-12-01T22:10:47.171056107Z`
-- Virtual Size: ~ 718.87 Mb  
+- Image ID: `sha256:71ddc1caf70a560a196aca47f5a5ce6e062b12b1a8daf1caf27b7f4747f7c765`
+- Created: `2026-12-17T15:43:21.602393335Z`
+- Virtual Size: ~ 711.69 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/entrypoint.sh"]`
@@ -17,10 +17,10 @@
   - `PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_LDFLAGS=-Wl,-O1 -pie`
   - `GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC 49D9AF6BC72A80D6691719C8AA23F5BE9C7097D4 D95C03BC702BE9515344AE3374E44BC9067701A5`
-  - `PHP_VERSION=8.5.13`
-  - `PHP_URL=https://www.php.net/distributions/php-8.5.13.tar.xz`
-  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.5.13.tar.xz.asc`
-  - `PHP_SHA256=607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f`
+  - `PHP_VERSION=8.5.14`
+  - `PHP_URL=https://www.php.net/distributions/php-8.5.14.tar.xz`
+  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.5.14.tar.xz.asc`
+  - `PHP_SHA256=1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e`
   - `JOOMLA_INSTALLATION_DISABLE_LOCALHOST_CHECK=1`
   - `JOOMLA_VERSION=6.2.2`
   - `JOOMLA_SHA512=6067a45239ed5710e111f4f7955290e2ef89926a43dfebd84f6f24cfb07d0cc7087303f57d18162038c90e21e12eb5c27969741716e1db02c958dae041f2cf96`
@@ -324,16 +324,16 @@ MPL-2.0 AND MIT
 ### `apk` package: `cups-libs`
 
 ```console
-cups-libs-2.4.19-r1 description:
+cups-libs-2.4.21-r0 description:
 CUPS libraries
 
-cups-libs-2.4.19-r1 webpage:
+cups-libs-2.4.21-r0 webpage:
 https://github.com/OpenPrinting/cups/
 
-cups-libs-2.4.19-r1 installed size:
-563 KiB
+cups-libs-2.4.21-r0 installed size:
+567 KiB
 
-cups-libs-2.4.19-r1 license:
+cups-libs-2.4.21-r0 license:
 Apache-2.0
 
 ```
@@ -358,16 +358,16 @@ curl
 ### `apk` package: `dbus-libs`
 
 ```console
-dbus-libs-1.16.2-r2 description:
+dbus-libs-1.16.6-r0 description:
 D-BUS access libraries
 
-dbus-libs-1.16.2-r2 webpage:
+dbus-libs-1.16.6-r0 webpage:
 https://www.freedesktop.org/Software/dbus
 
-dbus-libs-1.16.2-r2 installed size:
+dbus-libs-1.16.6-r0 installed size:
 289 KiB
 
-dbus-libs-1.16.2-r2 license:
+dbus-libs-1.16.6-r0 license:
 AFL-2.1 OR GPL-2.0-or-later
 
 ```
@@ -681,16 +681,16 @@ ICU
 ### `apk` package: `imagemagick`
 
 ```console
-imagemagick-7.1.2.35-r0 description:
+imagemagick-7.1.2.38-r0 description:
 Collection of tools and libraries for many image formats
 
-imagemagick-7.1.2.35-r0 webpage:
+imagemagick-7.1.2.38-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-7.1.2.35-r0 installed size:
-3777 KiB
+imagemagick-7.1.2.38-r0 installed size:
+3762 KiB
 
-imagemagick-7.1.2.35-r0 license:
+imagemagick-7.1.2.38-r0 license:
 ImageMagick
 
 ```
@@ -698,16 +698,16 @@ ImageMagick
 ### `apk` package: `imagemagick-jp2`
 
 ```console
-imagemagick-jp2-7.1.2.35-r0 description:
+imagemagick-jp2-7.1.2.38-r0 description:
 Collection of tools and libraries for many image formats (JPEG2000 support modules)
 
-imagemagick-jp2-7.1.2.35-r0 webpage:
+imagemagick-jp2-7.1.2.38-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-jp2-7.1.2.35-r0 installed size:
+imagemagick-jp2-7.1.2.38-r0 installed size:
 26 KiB
 
-imagemagick-jp2-7.1.2.35-r0 license:
+imagemagick-jp2-7.1.2.38-r0 license:
 ImageMagick
 
 ```
@@ -715,16 +715,16 @@ ImageMagick
 ### `apk` package: `imagemagick-jpeg`
 
 ```console
-imagemagick-jpeg-7.1.2.35-r0 description:
+imagemagick-jpeg-7.1.2.38-r0 description:
 Collection of tools and libraries for many image formats (JPEG support modules)
 
-imagemagick-jpeg-7.1.2.35-r0 webpage:
+imagemagick-jpeg-7.1.2.38-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-jpeg-7.1.2.35-r0 installed size:
+imagemagick-jpeg-7.1.2.38-r0 installed size:
 62 KiB
 
-imagemagick-jpeg-7.1.2.35-r0 license:
+imagemagick-jpeg-7.1.2.38-r0 license:
 ImageMagick
 
 ```
@@ -732,16 +732,16 @@ ImageMagick
 ### `apk` package: `imagemagick-libs`
 
 ```console
-imagemagick-libs-7.1.2.35-r0 description:
+imagemagick-libs-7.1.2.38-r0 description:
 Collection of tools and libraries for many image formats (libraries)
 
-imagemagick-libs-7.1.2.35-r0 webpage:
+imagemagick-libs-7.1.2.38-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-libs-7.1.2.35-r0 installed size:
-4321 KiB
+imagemagick-libs-7.1.2.38-r0 installed size:
+4489 KiB
 
-imagemagick-libs-7.1.2.35-r0 license:
+imagemagick-libs-7.1.2.38-r0 license:
 ImageMagick
 
 ```
@@ -749,16 +749,16 @@ ImageMagick
 ### `apk` package: `imagemagick-pdf`
 
 ```console
-imagemagick-pdf-7.1.2.35-r0 description:
+imagemagick-pdf-7.1.2.38-r0 description:
 Collection of tools and libraries for many image formats (PDF support modules)
 
-imagemagick-pdf-7.1.2.35-r0 webpage:
+imagemagick-pdf-7.1.2.38-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-pdf-7.1.2.35-r0 installed size:
+imagemagick-pdf-7.1.2.38-r0 installed size:
 133 KiB
 
-imagemagick-pdf-7.1.2.35-r0 license:
+imagemagick-pdf-7.1.2.38-r0 license:
 ImageMagick
 
 ```
@@ -766,16 +766,16 @@ ImageMagick
 ### `apk` package: `imagemagick-tiff`
 
 ```console
-imagemagick-tiff-7.1.2.35-r0 description:
+imagemagick-tiff-7.1.2.38-r0 description:
 Collection of tools and libraries for many image formats (TIFF support modules)
 
-imagemagick-tiff-7.1.2.35-r0 webpage:
+imagemagick-tiff-7.1.2.38-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-tiff-7.1.2.35-r0 installed size:
+imagemagick-tiff-7.1.2.38-r0 installed size:
 119 KiB
 
-imagemagick-tiff-7.1.2.35-r0 license:
+imagemagick-tiff-7.1.2.38-r0 license:
 ImageMagick
 
 ```
@@ -783,16 +783,16 @@ ImageMagick
 ### `apk` package: `imagemagick-webp`
 
 ```console
-imagemagick-webp-7.1.2.35-r0 description:
+imagemagick-webp-7.1.2.38-r0 description:
 Collection of tools and libraries for many image formats (WebP support modules)
 
-imagemagick-webp-7.1.2.35-r0 webpage:
+imagemagick-webp-7.1.2.38-r0 webpage:
 https://imagemagick.org/
 
-imagemagick-webp-7.1.2.35-r0 installed size:
+imagemagick-webp-7.1.2.38-r0 installed size:
 30 KiB
 
-imagemagick-webp-7.1.2.35-r0 license:
+imagemagick-webp-7.1.2.38-r0 license:
 ImageMagick
 
 ```
@@ -1072,16 +1072,16 @@ MIT
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.8.2-r0 description:
+libffi-3.8.3-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.8.2-r0 webpage:
+libffi-3.8.3-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.8.2-r0 installed size:
+libffi-3.8.3-r0 installed size:
 42 KiB
 
-libffi-3.8.2-r0 license:
+libffi-3.8.3-r0 license:
 MIT
 
 ```
@@ -1701,16 +1701,16 @@ MIT
 ### `apk` package: `libxml2`
 
 ```console
-libxml2-2.13.9-r2 description:
+libxml2-2.13.9-r5 description:
 XML parsing library, version 2
 
-libxml2-2.13.9-r2 webpage:
+libxml2-2.13.9-r5 webpage:
 https://gitlab.gnome.org/GNOME/libxml2
 
-libxml2-2.13.9-r2 installed size:
-1046 KiB
+libxml2-2.13.9-r5 installed size:
+1050 KiB
 
-libxml2-2.13.9-r2 license:
+libxml2-2.13.9-r5 license:
 MIT
 
 ```
@@ -1973,16 +1973,16 @@ MIT
 ### `apk` package: `nodejs`
 
 ```console
-nodejs-24.22.3-r0 description:
+nodejs-24.24.0-r0 description:
 JavaScript runtime built on V8 engine - LTS version
 
-nodejs-24.22.3-r0 webpage:
+nodejs-24.24.0-r0 webpage:
 https://nodejs.org/
 
-nodejs-24.22.3-r0 installed size:
-49 MiB
+nodejs-24.24.0-r0 installed size:
+50 MiB
 
-nodejs-24.22.3-r0 license:
+nodejs-24.24.0-r0 license:
 MIT
 
 ```
@@ -2160,16 +2160,16 @@ MIT
 ### `apk` package: `pyc`
 
 ```console
-pyc-3.14.10-r2 description:
+pyc-3.14.11-r0 description:
 Meta package for pulling in all -pyc packages
 
-pyc-3.14.10-r2 webpage:
+pyc-3.14.11-r0 webpage:
 https://www.python.org/
 
-pyc-3.14.10-r2 installed size:
+pyc-3.14.11-r0 installed size:
 0 B
 
-pyc-3.14.10-r2 license:
+pyc-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2177,16 +2177,16 @@ PSF-2.0
 ### `apk` package: `python3`
 
 ```console
-python3-3.14.10-r2 description:
+python3-3.14.11-r0 description:
 High-level scripting language
 
-python3-3.14.10-r2 webpage:
+python3-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-3.14.10-r2 installed size:
+python3-3.14.11-r0 installed size:
 22 MiB
 
-python3-3.14.10-r2 license:
+python3-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2194,16 +2194,16 @@ PSF-2.0
 ### `apk` package: `python3-ndbm`
 
 ```console
-python3-ndbm-3.14.10-r3 description:
+python3-ndbm-3.14.11-r0 description:
 Python stdlib extension module _dbm (dbm.ndbm)
 
-python3-ndbm-3.14.10-r3 webpage:
+python3-ndbm-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-ndbm-3.14.10-r3 installed size:
+python3-ndbm-3.14.11-r0 installed size:
 18 KiB
 
-python3-ndbm-3.14.10-r3 license:
+python3-ndbm-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2211,16 +2211,16 @@ PSF-2.0
 ### `apk` package: `python3-pyc`
 
 ```console
-python3-pyc-3.14.10-r2 description:
+python3-pyc-3.14.11-r0 description:
 High-level scripting language (install .pyc cache files)
 
-python3-pyc-3.14.10-r2 webpage:
+python3-pyc-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-pyc-3.14.10-r2 installed size:
+python3-pyc-3.14.11-r0 installed size:
 0 B
 
-python3-pyc-3.14.10-r2 license:
+python3-pyc-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2228,16 +2228,16 @@ PSF-2.0
 ### `apk` package: `python3-pycache-pyc0`
 
 ```console
-python3-pycache-pyc0-3.14.10-r2 description:
+python3-pycache-pyc0-3.14.11-r0 description:
 High-level scripting language (.pyc pycache files)
 
-python3-pycache-pyc0-3.14.10-r2 webpage:
+python3-pycache-pyc0-3.14.11-r0 webpage:
 https://www.python.org/
 
-python3-pycache-pyc0-3.14.10-r2 installed size:
+python3-pycache-pyc0-3.14.11-r0 installed size:
 11 MiB
 
-python3-pycache-pyc0-3.14.10-r2 license:
+python3-pycache-pyc0-3.14.11-r0 license:
 PSF-2.0
 
 ```
@@ -2330,16 +2330,16 @@ Apache-2.0 OR MIT
 ### `apk` package: `sqlite-libs`
 
 ```console
-sqlite-libs-3.53.4-r0 description:
+sqlite-libs-3.54.1-r1 description:
 C library that implements an SQL database engine (libraries)
 
-sqlite-libs-3.53.4-r0 webpage:
+sqlite-libs-3.54.1-r1 webpage:
 https://www.sqlite.org/
 
-sqlite-libs-3.53.4-r0 installed size:
-1602 KiB
+sqlite-libs-3.54.1-r1 installed size:
+1625 KiB
 
-sqlite-libs-3.53.4-r0 license:
+sqlite-libs-3.54.1-r1 license:
 blessing
 
 ```
@@ -2415,16 +2415,16 @@ custom
 ### `apk` package: `xz`
 
 ```console
-xz-5.8.4-r0 description:
+xz-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files
 
-xz-5.8.4-r0 webpage:
+xz-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-5.8.4-r0 installed size:
+xz-5.8.5-r0 installed size:
 162 KiB
 
-xz-5.8.4-r0 license:
+xz-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
@@ -2432,16 +2432,16 @@ GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 ### `apk` package: `xz-libs`
 
 ```console
-xz-libs-5.8.4-r0 description:
+xz-libs-5.8.5-r0 description:
 Library and CLI tools for XZ and LZMA compressed files (libraries)
 
-xz-libs-5.8.4-r0 webpage:
+xz-libs-5.8.5-r0 webpage:
 https://tukaani.org/xz/
 
-xz-libs-5.8.4-r0 installed size:
-221 KiB
+xz-libs-5.8.5-r0 installed size:
+229 KiB
 
-xz-libs-5.8.4-r0 license:
+xz-libs-5.8.5-r0 license:
 GPL-2.0-or-later AND 0BSD AND Public-Domain AND LGPL-2.1-or-later
 
 ```
