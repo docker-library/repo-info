@@ -1,7 +1,7 @@
 ## `neo4j:2026-enterprise-trixie`
 
 ```console
-$ docker pull neo4j@sha256:80e6499b1c3e08d474717badb9049579905eca72cde7238415f4f9cd08ec842f
+$ docker pull neo4j@sha256:5ade966e7c0e9142002dbf78d5680813d116502d7d1b539f66c6d0ebfe2e69ed
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,62 +14,62 @@ $ docker pull neo4j@sha256:80e6499b1c3e08d474717badb9049579905eca72cde7238415f4f
 ### `neo4j:2026-enterprise-trixie` - linux; amd64
 
 ```console
-$ docker pull neo4j@sha256:faac3c2cc48752e0a3f49cfa955859fe3930c2fde9dd360b73964ba24a3573af
+$ docker pull neo4j@sha256:ff876dd7aa8ba03b39ff5317c7680f00064a501551224f66427c28a756656c66
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **584.7 MB (584741706 bytes)**  
+-	Total Size: **575.9 MB (575932803 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98f81a8904d3999b7e941d38e4d445c047f9165789196cc48058a5d50555027a`
+-	Image ID: `sha256:8acfb4dfdb0e59ea308a4f340f181e0b7d08ba9fcafa4e2f358dcc89ac01ff4c`
 -	Entrypoint: `["tini","-g","--","\/startup\/docker-entrypoint.sh"]`
 -	Default Command: `["neo4j"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Thu, 10 Dec 2026 19:13:10 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:42:16 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Thu, 10 Dec 2026 19:13:10 GMT
+# Sat, 19 Dec 2026 02:42:16 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Thu, 10 Dec 2026 19:13:10 GMT
+# Sat, 19 Dec 2026 02:42:16 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin NEO4J_SHA256=62dc802466f9d3696ef90eb6ae1dee93d174cb6168ea7542335a92c66f7dcde4 NEO4J_TARBALL=neo4j-enterprise-2026.11.0-unix.tar.gz NEO4J_EDITION=enterprise NEO4J_HOME=/var/lib/neo4j LANG=C.UTF-8
-# Thu, 10 Dec 2026 19:13:10 GMT
+# Sat, 19 Dec 2026 02:42:16 GMT
 ARG NEO4J_URI=https://dist.neo4j.org/neo4j-enterprise-2026.11.0-unix.tar.gz
-# Thu, 10 Dec 2026 19:13:10 GMT
+# Sat, 19 Dec 2026 02:42:16 GMT
 COPY ./local-package/* /startup/ # buildkit
-# Thu, 10 Dec 2026 19:13:41 GMT
+# Sat, 19 Dec 2026 02:42:41 GMT
 # ARGS: NEO4J_URI=https://dist.neo4j.org/neo4j-enterprise-2026.11.0-unix.tar.gz
 RUN apt-get update     && apt-get install --no-install-recommends -o Acquire::Retries=10 -y       curl ca-certificates gcc libc-dev git jq make procps tini wget     && groupadd --gid 7474 --system neo4j     && useradd --uid 7474 --system --no-create-home --home "${NEO4J_HOME}" --gid neo4j neo4j     && curl --fail --silent --show-error --location --remote-name ${NEO4J_URI}     && echo "${NEO4J_SHA256}  ${NEO4J_TARBALL}" | sha256sum -c --strict --quiet     && tar --extract --file ${NEO4J_TARBALL} --directory /var/lib     && mv /var/lib/neo4j-* "${NEO4J_HOME}"     && rm ${NEO4J_TARBALL}     && sed -i 's/Package Type:.*/Package Type: docker trixie/' $NEO4J_HOME/packaging_info     && mv /startup/neo4j-admin-report.sh "${NEO4J_HOME}"/bin/neo4j-admin-report     && mv "${NEO4J_HOME}"/data /data     && mv "${NEO4J_HOME}"/logs /logs     && chown -R neo4j:neo4j /data     && chmod -R 777 /data     && chown -R neo4j:neo4j /logs     && chmod -R 777 /logs     && chown -R neo4j:neo4j "${NEO4J_HOME}"     && chmod -R 777 "${NEO4J_HOME}"     && chmod -R 755 "${NEO4J_HOME}/bin"     && ln -s /data "${NEO4J_HOME}"/data     && ln -s /logs "${NEO4J_HOME}"/logs     && git clone https://github.com/ncopa/su-exec.git     && cd su-exec     && git checkout 4c3bb42b093f14da70d8ab924b487ccfbb1397af     && echo d6c40440609a23483f12eb6295b5191e94baf08298a856bab6e15b10c3b82891 su-exec.c | sha256sum -c     && echo 2a87af245eb125aca9305a0b1025525ac80825590800f047419dc57bba36b334 Makefile | sha256sum -c     && make     && mv /su-exec/su-exec /usr/bin/su-exec     && apt-get -y purge --auto-remove curl gcc git make libc-dev     && rm -rf /var/lib/apt/lists/* /su-exec # buildkit
-# Thu, 10 Dec 2026 19:13:41 GMT
+# Sat, 19 Dec 2026 02:42:41 GMT
 ENV PATH=/var/lib/neo4j/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Thu, 10 Dec 2026 19:13:41 GMT
+# Sat, 19 Dec 2026 02:42:42 GMT
 WORKDIR /var/lib/neo4j
-# Thu, 10 Dec 2026 19:13:41 GMT
+# Sat, 19 Dec 2026 02:42:42 GMT
 VOLUME [/data /logs]
-# Thu, 10 Dec 2026 19:13:41 GMT
+# Sat, 19 Dec 2026 02:42:42 GMT
 EXPOSE map[7473/tcp:{} 7474/tcp:{} 7687/tcp:{}]
-# Thu, 10 Dec 2026 19:13:41 GMT
+# Sat, 19 Dec 2026 02:42:42 GMT
 ENTRYPOINT ["tini" "-g" "--" "/startup/docker-entrypoint.sh"]
-# Thu, 10 Dec 2026 19:13:41 GMT
+# Sat, 19 Dec 2026 02:42:42 GMT
 CMD ["neo4j"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bc28834852bd77c675d61b8d407cfac7f6559c2396c77ee714fbe553a7adf774`  
-		Last Modified: Thu, 10 Dec 2026 19:14:12 GMT  
-		Size: 92.6 MB (92613936 bytes)  
+	-	`sha256:3b1f800cb9fcd45d64b1782a1d9c430bd0c3710d8658e522e70eeea0d26a4778`  
+		Last Modified: Sat, 19 Dec 2026 02:43:34 GMT  
+		Size: 92.6 MB (92613944 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2ffa9c133228bd360cdf4176f91e7624dcf9cf4216c8508baf8f0c421eee5436`  
-		Last Modified: Thu, 10 Dec 2026 19:14:09 GMT  
-		Size: 10.0 KB (10037 bytes)  
+	-	`sha256:232e85ef9051aa264e2a88b480015a28d073e3034117bd137ae439cc34856a69`  
+		Last Modified: Sat, 19 Dec 2026 02:43:30 GMT  
+		Size: 10.0 KB (10035 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dfecc9fcbd3641e221742ed8aca0eedb7810d6cc880c691058cbcbf06515b92e`  
-		Last Modified: Thu, 10 Dec 2026 19:14:20 GMT  
-		Size: 462.3 MB (462275519 bytes)  
+	-	`sha256:53979d7d71dc645eef4be7f971632d39608bb42b71e8e37296911e9aa0aec784`  
+		Last Modified: Sat, 19 Dec 2026 02:43:40 GMT  
+		Size: 453.4 MB (453378977 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -79,25 +79,25 @@ CMD ["neo4j"]
 ### `neo4j:2026-enterprise-trixie` - unknown; unknown
 
 ```console
-$ docker pull neo4j@sha256:200e57c6b3f91bda751919ddb696d29c894b6a8bb18373fc0255252e29e798f5
+$ docker pull neo4j@sha256:82385355c3b0af18b3deb9d37631102be7714a5c486e0f058e53f8b1aa1755b8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.7 MB (4748441 bytes)**  
+-	Total Size: **5.1 MB (5133912 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:704dc382c66e3b3291b19852c0379d27fb9bf88aa21ce26242379d64b743b388`
+-	Image ID: `sha256:790bd95016554a147ccf4e042bbd11f467f9bc282d6a4feb5ea800e9e84a361c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f9331e44ea90ad4bc444d0dd8f0fb4d9a0bbd3649fb3cb059e08dfe874488298`  
-		Last Modified: Thu, 10 Dec 2026 19:14:09 GMT  
-		Size: 4.7 MB (4728324 bytes)  
+	-	`sha256:35ae4e29d14ebdc43d786381608fda14f4bd0a3fd1d774577c7abc85d3c225a5`  
+		Last Modified: Sat, 19 Dec 2026 02:43:30 GMT  
+		Size: 5.1 MB (5113796 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2b27aa215139f72f1d4394f77dcdba4527bb53337493eae1c6050bbc65da7b75`  
-		Last Modified: Thu, 10 Dec 2026 19:14:08 GMT  
-		Size: 20.1 KB (20117 bytes)  
+	-	`sha256:538dbbac9b88e0245b536d39217b548578270bcc294120513d8aa2cbe2e30f64`  
+		Last Modified: Sat, 19 Dec 2026 02:43:30 GMT  
+		Size: 20.1 KB (20116 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `neo4j:2026-enterprise-trixie` - linux; arm64 variant v8
