@@ -222,9 +222,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris binutils=2.42-4ubuntu2.12
-'http://security.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.42.orig.tar.xz' binutils_2.42.orig.tar.xz 27567160 SHA512:155f3ba14cd220102f4f29a4f1e5cfee3c48aa03b74603460d05afb73c70d6657a9d87eee6eb88bf13203fe6f31177a5c9addc04384e956e7da8069c8ecd20a6
-'http://security.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.42-4ubuntu2.12.debian.tar.xz' binutils_2.42-4ubuntu2.12.debian.tar.xz 213580 SHA512:34cf17c2dbfe8a4a8600f0d68e67cdc7004636f55c947b5c9638f5891b7ead2ad038b966b16f14e1ed3d2f46a76a1e174d743b8feb01660ea1de9e0e01885f7c
-'http://security.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.42-4ubuntu2.12.dsc' binutils_2.42-4ubuntu2.12.dsc 10152 SHA512:0025c513a853a84c548c4375c5138d9a61f723bb9852e48fd29e760965020b08566359d955cd9fe795a2eb1b4f96c21b2810b9936a41bb9af9fdba72b683d02a
+'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.42.orig.tar.xz' binutils_2.42.orig.tar.xz 27567160 SHA512:155f3ba14cd220102f4f29a4f1e5cfee3c48aa03b74603460d05afb73c70d6657a9d87eee6eb88bf13203fe6f31177a5c9addc04384e956e7da8069c8ecd20a6
+'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.42-4ubuntu2.12.debian.tar.xz' binutils_2.42-4ubuntu2.12.debian.tar.xz 213580 SHA512:34cf17c2dbfe8a4a8600f0d68e67cdc7004636f55c947b5c9638f5891b7ead2ad038b966b16f14e1ed3d2f46a76a1e174d743b8feb01660ea1de9e0e01885f7c
+'http://archive.ubuntu.com/ubuntu/pool/main/b/binutils/binutils_2.42-4ubuntu2.12.dsc' binutils_2.42-4ubuntu2.12.dsc 10152 SHA512:0025c513a853a84c548c4375c5138d9a61f723bb9852e48fd29e760965020b08566359d955cd9fe795a2eb1b4f96c21b2810b9936a41bb9af9fdba72b683d02a
 ```
 
 ### `dpkg` source package: `brotli=1.1.0-2ubuntu0.1`
@@ -472,13 +472,9 @@ Licenses: (parsed from: `/usr/share/doc/dpkg/copyright`)
 - `GPL-2+`
 - `public-domain-s-s-d`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris dpkg=1.22.6ubuntu6.6
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.22.6ubuntu6.6.tar.xz' dpkg_1.22.6ubuntu6.6.tar.xz 5548716 SHA512:e934e50a46a65b015982ad69dc4eca8bd514fbbd48aeeb5a84a66ab93c1e64b6d4d9429d08c2d8097ba0a3e96e27c205ab2142bb6e33659c96e32bdee477b6c3
-'http://archive.ubuntu.com/ubuntu/pool/main/d/dpkg/dpkg_1.22.6ubuntu6.6.dsc' dpkg_1.22.6ubuntu6.6.dsc 3156 SHA512:99f857ee029f720f79414a3ae85d857d06f30f57ff6ce259710a33d1de2a02d9398e511af46b689d4b9819b4c3f76d877d50d8da961fb7b6b9ecae621d1c562c
-```
 
 ### `dpkg` source package: `e2fsprogs=1.47.0-2.4~exp1ubuntu4.1`
 
@@ -675,9 +671,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris gcc-14=14.2.0-4ubuntu2~24.04.2
-'http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0.orig.tar.gz' gcc-14_14.2.0.orig.tar.gz 97158172 SHA512:88621e344786a78d825110dbd46a9dc811ab0a3414bde97a700b0c90991020dc31dbba89cdbed24ef2875a63ae9c0adffdbc1064262e5270d80920c9964bfb21
-'http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0-4ubuntu2%7e24.04.2.debian.tar.xz' gcc-14_14.2.0-4ubuntu2~24.04.2.debian.tar.xz 1951192 SHA512:fab87738cfa5a4532b09006eb158d6826b0e56eecdac3b6095864801d51eeda465e85b82031f5848ac97ba9c01f48d012344768eb1eaa0d810ad940bcc4ffe95
-'http://security.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0-4ubuntu2%7e24.04.2.dsc' gcc-14_14.2.0-4ubuntu2~24.04.2.dsc 46925 SHA512:0a69d2c1ca5d3f50166fc84be404ca5011dadb56af117db401911853974579f5ffb11c10ecdb3812131ec2e1b00bf0ba36248994474aaa2ba3a907eae5123f62
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0.orig.tar.gz' gcc-14_14.2.0.orig.tar.gz 97158172 SHA512:88621e344786a78d825110dbd46a9dc811ab0a3414bde97a700b0c90991020dc31dbba89cdbed24ef2875a63ae9c0adffdbc1064262e5270d80920c9964bfb21
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0-4ubuntu2%7e24.04.2.debian.tar.xz' gcc-14_14.2.0-4ubuntu2~24.04.2.debian.tar.xz 1951192 SHA512:fab87738cfa5a4532b09006eb158d6826b0e56eecdac3b6095864801d51eeda465e85b82031f5848ac97ba9c01f48d012344768eb1eaa0d810ad940bcc4ffe95
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gcc-14/gcc-14_14.2.0-4ubuntu2%7e24.04.2.dsc' gcc-14_14.2.0-4ubuntu2~24.04.2.dsc 46925 SHA512:0a69d2c1ca5d3f50166fc84be404ca5011dadb56af117db401911853974579f5ffb11c10ecdb3812131ec2e1b00bf0ba36248994474aaa2ba3a907eae5123f62
 ```
 
 ### `dpkg` source package: `glibc=2.39-0ubuntu8.13`
@@ -1587,15 +1583,9 @@ Licenses: (parsed from: `/usr/share/doc/perl-base/copyright`)
 - `Unicode`
 - `ZLIB`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris perl=5.38.2-3.2ubuntu0.8
-'http://security.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2.orig-regen-configure.tar.xz' perl_5.38.2.orig-regen-configure.tar.xz 418808 SHA512:c4ea40ce9eda247c2ced678a75bdbd8bc292baee5ec3490cb00b1947277e1e0e9e5160d108676380efff13d4f1304f0c8d4eaa2c7e66e543ecd57e513075cb8c
-'http://security.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2.orig.tar.xz' perl_5.38.2.orig.tar.xz 13679524 SHA512:0ca51e447c7a18639627c281a1c7ae6662c773745ea3c86bede46336d5514ecc97ded2c61166e1ac15635581489dc596368907aa3a775b34db225b76d7402d10
-'http://security.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2-3.2ubuntu0.8.debian.tar.xz' perl_5.38.2-3.2ubuntu0.8.debian.tar.xz 188228 SHA512:cf90566e86a4abc33d2ff2d39d9ebfdbe1892ac7b211cd3a0d6fc3770681c8efbf4f0f332dd42521d18db137bac159e352e2925441a68284469a906b11f2af90
-'http://security.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2-3.2ubuntu0.8.dsc' perl_5.38.2-3.2ubuntu0.8.dsc 3065 SHA512:7bfc872727a9f9771f841782fb98d5c02b960f9bf26940ebbc4ba2dd3f43457cb9a10576b2de5e3c7a9126ac347cf30c397b4ef6eb65ee98d352de49b9e1fcb1
-```
 
 ### `dpkg` source package: `procps=2:4.0.4-4ubuntu3.3`
 
@@ -1687,14 +1677,9 @@ Licenses: (parsed from: `/usr/share/doc/login/copyright`, `/usr/share/doc/passwd
 - `GPL-2+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris shadow=1:4.13+dfsg1-4ubuntu3.2
-'http://archive.ubuntu.com/ubuntu/pool/main/s/shadow/shadow_4.13%2bdfsg1.orig.tar.xz' shadow_4.13+dfsg1.orig.tar.xz 1811752 SHA512:27106ca26d6e4c9e5833cf79811b10f656ade547bbc18b87faf79bbe0581a9e1467cbb6c354320e2d5233d17208d77742ebf197d32b6d2f08439e37e368ded1d
-'http://archive.ubuntu.com/ubuntu/pool/main/s/shadow/shadow_4.13%2bdfsg1-4ubuntu3.2.debian.tar.xz' shadow_4.13+dfsg1-4ubuntu3.2.debian.tar.xz 96392 SHA512:67cd7c7f869250d39ebb7af023ae4aca6eef88de143a85510135d547bb6988895ef02d9aff798888e5d507f415d7d17193c354b2437764b0c4bea18b1178531d
-'http://archive.ubuntu.com/ubuntu/pool/main/s/shadow/shadow_4.13%2bdfsg1-4ubuntu3.2.dsc' shadow_4.13+dfsg1-4ubuntu3.2.dsc 2400 SHA512:705091aa67f89349a8eb829d3abbac649a417080b7c2d9aa46d0a887dacee4a1cb52642c0bc4e7cdb4b277e5747ae516330174d959522bb5d33bc8c54449a190
-```
 
 ### `dpkg` source package: `systemd=255.4-1ubuntu8.19`
 
@@ -1770,9 +1755,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris tar=1.35+dfsg-3ubuntu0.5
-'http://security.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg.orig.tar.xz' tar_1.35+dfsg.orig.tar.xz 2111608 SHA512:3aea32b5c8de229131308420d8a7aa57f7fd1b376980456dd1aa66f97509572750c3833ab9cc2edc6fdea51f802033598c83a0d6e7f18680b1638996f0acaae7
-'http://security.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg-3ubuntu0.5.debian.tar.xz' tar_1.35+dfsg-3ubuntu0.5.debian.tar.xz 59664 SHA512:e58aedb8c3037eb1be1b09b29f8e7c5da18284f37ee8db6e9283f6bb96bc9b7e5da17b8a5a6c8005c4768e51a5663f54f6043bcf7e8dd6d64aa3c5c70747da2f
-'http://security.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg-3ubuntu0.5.dsc' tar_1.35+dfsg-3ubuntu0.5.dsc 2169 SHA512:1e7d3bb099256b33b13dd382b0c699410ccfdbefcc061eb7121e9226c2ea263bdd1a79e501f888e666df95a5713e92ced2720d4cbb85d711fc23a08e270c53f2
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg.orig.tar.xz' tar_1.35+dfsg.orig.tar.xz 2111608 SHA512:3aea32b5c8de229131308420d8a7aa57f7fd1b376980456dd1aa66f97509572750c3833ab9cc2edc6fdea51f802033598c83a0d6e7f18680b1638996f0acaae7
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg-3ubuntu0.5.debian.tar.xz' tar_1.35+dfsg-3ubuntu0.5.debian.tar.xz 59664 SHA512:e58aedb8c3037eb1be1b09b29f8e7c5da18284f37ee8db6e9283f6bb96bc9b7e5da17b8a5a6c8005c4768e51a5663f54f6043bcf7e8dd6d64aa3c5c70747da2f
+'http://archive.ubuntu.com/ubuntu/pool/main/t/tar/tar_1.35%2bdfsg-3ubuntu0.5.dsc' tar_1.35+dfsg-3ubuntu0.5.dsc 2169 SHA512:1e7d3bb099256b33b13dd382b0c699410ccfdbefcc061eb7121e9226c2ea263bdd1a79e501f888e666df95a5713e92ced2720d4cbb85d711fc23a08e270c53f2
 ```
 
 ### `dpkg` source package: `tzdata=2026f-0ubuntu0.24.04.1`
