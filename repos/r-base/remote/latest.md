@@ -1,7 +1,7 @@
 ## `r-base:latest`
 
 ```console
-$ docker pull r-base@sha256:e9dfd1e92f2c411dc387d1b4eb6503a2d77736361dcdae6eb0933c4c6d2c4fe2
+$ docker pull r-base@sha256:d2b856a7a3a5298f057d5c209498e8f8afbbf06264cf9c57d2ec80219a121e94
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -279,86 +279,86 @@ $ docker pull r-base@sha256:3206a014e916aa6db5092ab1d62eb7e31948f7b02a45589c817f
 ### `r-base:latest` - linux; s390x
 
 ```console
-$ docker pull r-base@sha256:ee34bd43c2260d2dc6f1870faae01a09d39f9745a1dff63aae7c5f812d3f956d
+$ docker pull r-base@sha256:4bddd8fbfcd4623673dd74ffce11313f4983fe31ab0d549144b3f8f53623aa06
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **351.3 MB (351310944 bytes)**  
+-	Total Size: **365.7 MB (365669114 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7091b6defdc2481ee33eb4ac7218f90fc983a8881a7e9609bde7b1ba19671094`
+-	Image ID: `sha256:a2f6d3ce0fb137184e87b51f5a991b1abd080e8bf904fcc41831f85769b637b7`
 -	Default Command: `["R"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 's390x' out/ 'testing' '@1795392000'
-# Tue, 24 Nov 2026 04:48:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 's390x' out/ 'testing' '@1797552000'
+# Sat, 19 Dec 2026 03:14:29 GMT
 LABEL org.opencontainers.image.licenses=GPL-2.0-or-later org.opencontainers.image.source=https://github.com/rocker-org/rocker org.opencontainers.image.vendor=Rocker Project org.opencontainers.image.authors=Dirk Eddelbuettel <edd@debian.org>
-# Tue, 24 Nov 2026 04:48:37 GMT
+# Sat, 19 Dec 2026 03:14:29 GMT
 RUN useradd -s /bin/bash -m docker 	&& usermod -a -G staff docker # buildkit
-# Tue, 24 Nov 2026 04:48:45 GMT
+# Sat, 19 Dec 2026 03:14:41 GMT
 RUN apt-get update 	&& apt-get install -y --no-install-recommends 		ed 		less 		locales 		vim-tiny 		wget 		ca-certificates 		fonts-texgyre 	&& rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:48:46 GMT
+# Sat, 19 Dec 2026 03:14:42 GMT
 RUN echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen 	&& locale-gen en_US.utf8 	&& /usr/sbin/update-locale LANG=en_US.UTF-8 # buildkit
-# Tue, 24 Nov 2026 04:48:46 GMT
+# Sat, 19 Dec 2026 03:14:42 GMT
 ENV LC_ALL=en_US.UTF-8
-# Tue, 24 Nov 2026 04:48:46 GMT
+# Sat, 19 Dec 2026 03:14:42 GMT
 ENV LANG=en_US.UTF-8
-# Tue, 24 Nov 2026 04:48:46 GMT
+# Sat, 19 Dec 2026 03:14:42 GMT
 RUN echo "Types: deb" > /etc/apt/sources.list.d/debian-unstable.sources 	&& echo "URIs: http://deb.debian.org/debian/" >> /etc/apt/sources.list.d/debian-unstable.sources 	&& echo "Suites: sid" >> /etc/apt/sources.list.d/debian-unstable.sources 	&& echo "Components: main" >> /etc/apt/sources.list.d/debian-unstable.sources 	&& echo "Signed-By: /usr/share/keyrings/debian-archive-keyring.gpg" >> /etc/apt/sources.list.d/debian-unstable.sources         && echo 'APT::Default-Release "testing";' > /etc/apt/apt.conf.d/default         && echo 'APT::Install-Recommends "false";' > /etc/apt/apt.conf.d/90local-no-recommends # buildkit
-# Tue, 24 Nov 2026 04:48:46 GMT
+# Sat, 19 Dec 2026 03:14:42 GMT
 ENV R_BASE_VERSION=4.6.2
-# Tue, 24 Nov 2026 04:49:35 GMT
+# Sat, 19 Dec 2026 03:16:01 GMT
 RUN apt-get update         && apt-get install -y -t unstable --no-install-recommends                 libopenblas0-pthread 		littler                 r-cran-docopt                 r-cran-littler 		r-base=${R_BASE_VERSION}-* 		r-base-dev=${R_BASE_VERSION}-*                 r-base-core=${R_BASE_VERSION}-* 		r-recommended=${R_BASE_VERSION}-* 	&& chown root:staff "/usr/local/lib/R/site-library" 	&& chmod g+ws "/usr/local/lib/R/site-library" 	&& ln -s /usr/lib/R/site-library/littler/examples/install.r /usr/local/bin/install.r 	&& ln -s /usr/lib/R/site-library/littler/examples/install2.r /usr/local/bin/install2.r 	&& ln -s /usr/lib/R/site-library/littler/examples/installBioc.r /usr/local/bin/installBioc.r 	&& ln -s /usr/lib/R/site-library/littler/examples/installDeps.r /usr/local/bin/installDeps.r 	&& ln -s /usr/lib/R/site-library/littler/examples/installGithub.r /usr/local/bin/installGithub.r 	&& ln -s /usr/lib/R/site-library/littler/examples/testInstalled.r /usr/local/bin/testInstalled.r 	&& rm -rf /tmp/downloaded_packages/ /tmp/*.rds 	&& rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:49:35 GMT
+# Sat, 19 Dec 2026 03:16:01 GMT
 CMD ["R"]
 ```
 
 -	Layers:
-	-	`sha256:bb3f8bf18583e80de62777884a823b287d9b32bc3ad3fe673ef8fe64a8d385d6`  
-		Last Modified: Tue, 24 Nov 2026 03:39:38 GMT  
-		Size: 49.9 MB (49863269 bytes)  
+	-	`sha256:747d5be95c340f8241b2c9adbe41abf54cf359c6bf644847527f7f33c80f5205`  
+		Last Modified: Sat, 19 Dec 2026 01:16:03 GMT  
+		Size: 50.1 MB (50094844 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e4f036cd9af7612fd4bb4697add524ae5dc67d61e8337d093d4df68df3119a2e`  
-		Last Modified: Tue, 24 Nov 2026 04:50:22 GMT  
-		Size: 3.3 KB (3307 bytes)  
+	-	`sha256:479656673f605b245b89f7a640d1c341df7eaebd9f797abaa100d74038a172ac`  
+		Last Modified: Sat, 19 Dec 2026 03:17:06 GMT  
+		Size: 3.3 KB (3315 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:450970480b93ccccfadf4ec187e359cb99404229076f4ec1c355b93ae8fd21e8`  
-		Last Modified: Tue, 24 Nov 2026 04:50:23 GMT  
-		Size: 27.2 MB (27163306 bytes)  
+	-	`sha256:3208e4eedd66f9c5e34ba7419eb50453e6cba156fcf6c248566610fb53121cc9`  
+		Last Modified: Sat, 19 Dec 2026 03:17:06 GMT  
+		Size: 27.2 MB (27210841 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:435f86df5429188e0ecd8feb5fee92bb02fa6a3bf1dcbe71498fa3464ce5ed65`  
-		Last Modified: Tue, 24 Nov 2026 04:50:22 GMT  
-		Size: 924.7 KB (924704 bytes)  
+	-	`sha256:c62a52d298724d5e744501817113a1a115f31ffac3ae15e89907b035e4831711`  
+		Last Modified: Sat, 19 Dec 2026 03:17:05 GMT  
+		Size: 924.7 KB (924713 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d05b3859c9d43943dfaa8e28827135620141f987d3b6aa9d6e59f5610a4e1ad`  
-		Last Modified: Tue, 24 Nov 2026 04:50:22 GMT  
-		Size: 419.0 B  
+	-	`sha256:7a002b32f86dfffa2b18e6ae7d3e4cd7b2fcb36ed59f13732927fa131b226815`  
+		Last Modified: Sat, 19 Dec 2026 03:17:06 GMT  
+		Size: 421.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc4f9eac0134651b661a7d3fd41c487b9c7512739182aa36545583d681037a6d`  
-		Last Modified: Tue, 24 Nov 2026 04:50:27 GMT  
-		Size: 273.4 MB (273355939 bytes)  
+	-	`sha256:98e539ef6192f693a35949a95363c333eedd7048646806a69f2d5e577256f15b`  
+		Last Modified: Sat, 19 Dec 2026 03:17:11 GMT  
+		Size: 287.4 MB (287434980 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `r-base:latest` - unknown; unknown
 
 ```console
-$ docker pull r-base@sha256:cb217baba7abcc170c0dc187cfb867e2bb74084f5058426c7967a5146fb47e4d
+$ docker pull r-base@sha256:fc1f89d5fe6a2830ce4bf38ba080d4e31f8c99ce630b7f8120e66a4bc2896690
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **12.9 MB (12911877 bytes)**  
+-	Total Size: **13.1 MB (13057299 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:72d21de7304c293365c20000a9432cb59042b6d56d77dd09071324a3aca3c866`
+-	Image ID: `sha256:1332cb34cb88a1e1ffa301a289ff2a84c83713fe7f9285f4001d4d20eee435b1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83f4465386337730e2fdbdd78e8c9d3ad719c0ad4235ab91e790a376c6da72c0`  
-		Last Modified: Tue, 24 Nov 2026 04:50:23 GMT  
-		Size: 12.9 MB (12892718 bytes)  
+	-	`sha256:68c436b9c5c9f07c9d6285409a9b623b83685efcff2b5702de4abd9fe4b7c586`  
+		Last Modified: Sat, 19 Dec 2026 03:17:06 GMT  
+		Size: 13.0 MB (13038139 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d858a05e31520f47d2cd4f8f73e88e836bcfe03280ed8b557bcd4a5be01251c9`  
-		Last Modified: Tue, 24 Nov 2026 04:50:22 GMT  
-		Size: 19.2 KB (19159 bytes)  
+	-	`sha256:c036190ac5c5478518fb15536310d36b350df14bfe572632a9cee7875c2bb978`  
+		Last Modified: Sat, 19 Dec 2026 03:17:05 GMT  
+		Size: 19.2 KB (19160 bytes)  
 		MIME: application/vnd.in-toto+json
