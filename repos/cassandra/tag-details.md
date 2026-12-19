@@ -28,7 +28,7 @@
 ## `cassandra:4`
 
 ```console
-$ docker pull cassandra@sha256:11c4fc6ca243c578a3e9eae457b1508a49d33a4a2ce803a4c6f656523d7f823a
+$ docker pull cassandra@sha256:14f47a2ca3accdf9732342c5da22b53ca083830fcb56b6f5a5ceaec49453b789
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -393,123 +393,123 @@ $ docker pull cassandra@sha256:999bfc02092a137d0f362b1741bdd6505b91bc97ababfb4a5
 ### `cassandra:4` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:226cb8d9aa33d43fceb337ac48f3f474b59a6befd4d7d0808fd8a671417e0e00
+$ docker pull cassandra@sha256:3b6e83d66c5ae193a617323bc4ddffb84a804369cf0ace3c4111afd5567a907d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **149.2 MB (149247753 bytes)**  
+-	Total Size: **149.2 MB (149241431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cff60510523ea853617798f02eb8e319f69a1095c4ce5c5a57c81508c4bf33e4`
+-	Image ID: `sha256:5c8a423e10cdeb0a2ef15c5830581b6a973f741df246d684cfb92d0860a663a1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.1.12
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=cea0acc8aa52b44798dc45ff5edc26f910f5e4025f40d5f4a3b6728ac8d2aaacf9da0aebeb997c0d0039e7034a9478b9af57e1546b45428d7a7638fc61e75dc8
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d838855665f49150096698778670e1c94d4d102d2086e5f2ea7bdce036e37a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 54.2 MB (54202502 bytes)  
+	-	`sha256:548447bd3da257da4b8bbe2cb1bb4af520808bf1d57368db0ee1cf11b98364da`  
+		Last Modified: Sat, 19 Dec 2026 09:55:04 GMT  
+		Size: 54.2 MB (54202318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbda75f4f4b1d77082c831cb4345db12066bac0004d03d50a723ecdf795b58c`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:13fd3e5681f2f3a8f8d40661d94dfad0ad74e49b36513fde7e14fc061b0cd04c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:cb458ea55495ce63c5327a91609713596912a36bc1c7377a44a7af898237f8b0
+$ docker pull cassandra@sha256:ee8862b0e29d1fcadd82eee82505cca669095b8e9ffa537ea44d698fbb46c91a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3321494 bytes)**  
+-	Total Size: **3.4 MB (3393331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb8dad467904ca1f15a15682c9fd612d6afef6355cd160ee11524cd17d6b08e3`
+-	Image ID: `sha256:e1c31d6b0e4617c1849004286c95225cbf3cb0b5e9003f5c2089021574231c5b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:449855edbd7c3021acba4fdf3b05ccd8ae917f1704ff7060f403c04411ce502e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
-		Size: 3.3 MB (3284941 bytes)  
+	-	`sha256:24d5d2c0e177ef46a2a1a5df4250af324d60e2b097865cb5883bfe36ee742711`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.4 MB (3356778 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b3ad03275f3eb1bba9f937daf1a12a86ea01dfd1afba237e5e1f7ad5460f534d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:97af6c8f3409ce360218299fc8687d4a24d7970993fb1751b5dada74582d3a34`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 36.6 KB (36553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4-bookworm`
 
 ```console
-$ docker pull cassandra@sha256:11c4fc6ca243c578a3e9eae457b1508a49d33a4a2ce803a4c6f656523d7f823a
+$ docker pull cassandra@sha256:14f47a2ca3accdf9732342c5da22b53ca083830fcb56b6f5a5ceaec49453b789
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -874,123 +874,123 @@ $ docker pull cassandra@sha256:999bfc02092a137d0f362b1741bdd6505b91bc97ababfb4a5
 ### `cassandra:4-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:226cb8d9aa33d43fceb337ac48f3f474b59a6befd4d7d0808fd8a671417e0e00
+$ docker pull cassandra@sha256:3b6e83d66c5ae193a617323bc4ddffb84a804369cf0ace3c4111afd5567a907d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **149.2 MB (149247753 bytes)**  
+-	Total Size: **149.2 MB (149241431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cff60510523ea853617798f02eb8e319f69a1095c4ce5c5a57c81508c4bf33e4`
+-	Image ID: `sha256:5c8a423e10cdeb0a2ef15c5830581b6a973f741df246d684cfb92d0860a663a1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.1.12
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=cea0acc8aa52b44798dc45ff5edc26f910f5e4025f40d5f4a3b6728ac8d2aaacf9da0aebeb997c0d0039e7034a9478b9af57e1546b45428d7a7638fc61e75dc8
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d838855665f49150096698778670e1c94d4d102d2086e5f2ea7bdce036e37a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 54.2 MB (54202502 bytes)  
+	-	`sha256:548447bd3da257da4b8bbe2cb1bb4af520808bf1d57368db0ee1cf11b98364da`  
+		Last Modified: Sat, 19 Dec 2026 09:55:04 GMT  
+		Size: 54.2 MB (54202318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbda75f4f4b1d77082c831cb4345db12066bac0004d03d50a723ecdf795b58c`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:13fd3e5681f2f3a8f8d40661d94dfad0ad74e49b36513fde7e14fc061b0cd04c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4-bookworm` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:cb458ea55495ce63c5327a91609713596912a36bc1c7377a44a7af898237f8b0
+$ docker pull cassandra@sha256:ee8862b0e29d1fcadd82eee82505cca669095b8e9ffa537ea44d698fbb46c91a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3321494 bytes)**  
+-	Total Size: **3.4 MB (3393331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb8dad467904ca1f15a15682c9fd612d6afef6355cd160ee11524cd17d6b08e3`
+-	Image ID: `sha256:e1c31d6b0e4617c1849004286c95225cbf3cb0b5e9003f5c2089021574231c5b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:449855edbd7c3021acba4fdf3b05ccd8ae917f1704ff7060f403c04411ce502e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
-		Size: 3.3 MB (3284941 bytes)  
+	-	`sha256:24d5d2c0e177ef46a2a1a5df4250af324d60e2b097865cb5883bfe36ee742711`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.4 MB (3356778 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b3ad03275f3eb1bba9f937daf1a12a86ea01dfd1afba237e5e1f7ad5460f534d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:97af6c8f3409ce360218299fc8687d4a24d7970993fb1751b5dada74582d3a34`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 36.6 KB (36553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4.0`
 
 ```console
-$ docker pull cassandra@sha256:7a2afd07bb5a1e0c2596029c018016c736aa9c03353c9aa71e1a8c14af44361d
+$ docker pull cassandra@sha256:a2452e08fb17c6b0ccbaaea5a4da4643ce509e5e65e74c1d762013d708321e05
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1355,123 +1355,123 @@ $ docker pull cassandra@sha256:8fa285e31d8d9a0e913c4a06f9bc533a1f73b581afa50eeb1
 ### `cassandra:4.0` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:fad72a8281f74d37100e95b36e74e55d373d97030b6ecd7543d491347fe85b01
+$ docker pull cassandra@sha256:9e4df117509904066727a35b2946acc6169fd166c8970e909bcf621653d0c7bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **147.1 MB (147127142 bytes)**  
+-	Total Size: **147.1 MB (147120951 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf382315add9e996e99da68aca52fce8959980a751db2d0eb979953863322c67`
+-	Image ID: `sha256:43ade5b700437c2226b241d26cd724e075f8bc84291897059145f05c9abf6413`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.0.21
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=4135fe4302fbd84a215b9d70daeca9c2fef1cfb5d5f6f198ecc57e258743c50a526cc6bc9e4a04e93239412483c1ba146e67e161d0037c40ed7740561b1551ef
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f95af3f047bc1d80455f67c4f049f43f96346441cc178dbc00f6383b7b2db7f`  
-		Last Modified: Wed, 02 Dec 2026 07:49:32 GMT  
-		Size: 52.1 MB (52081890 bytes)  
+	-	`sha256:3b743ac95d932d735cca39c9170efe900618d17562f7b6f5d4d064ae07772793`  
+		Last Modified: Sat, 19 Dec 2026 09:55:03 GMT  
+		Size: 52.1 MB (52081837 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac859f478fc01fa92fd0f0fd5000fdb5f32c824323a5032384b3fb29a6b35ae4`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
+	-	`sha256:aa0a09f6347283b3777001b9a531758c7cb4bdfa410836a2ae7d6977bbe3c71a`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4.0` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:edb3d1f9af26573ac78ba624ba492a405e18236a293d5b3e1074cf799d99cb32
+$ docker pull cassandra@sha256:ab84f13344d2736dfd141a7c669854571c6eafb31ae02611ce53d7ddf48df9cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3313797 bytes)**  
+-	Total Size: **3.4 MB (3380695 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d0230f92c019aa3dc63be931b7bb1223baa8b898bdede33243bd46b7d876a9e`
+-	Image ID: `sha256:6d7e025451557f1a41478bbea91d6f540e44ca3ecedc3cebec363b613d094369`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fdea29cbf1e14f4ac79b8601cb1de54471dead72612a5224cebf735e816a85b0`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
-		Size: 3.3 MB (3277862 bytes)  
+	-	`sha256:87682ffdbfd4ad9ad1a4f5c71762668a6eb74bba5e0a8734d465a24bae3cabb3`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.3 MB (3344760 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72f224fae3f138352cd5058af6ad8addcb0caac05b7222d306bb6afe8b64daf0`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
+	-	`sha256:24a860d3d05ac9283033dd6ae562f7e164d268d30ab3a93055e2fe3ab2b5852e`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 35.9 KB (35935 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4.0-bookworm`
 
 ```console
-$ docker pull cassandra@sha256:7a2afd07bb5a1e0c2596029c018016c736aa9c03353c9aa71e1a8c14af44361d
+$ docker pull cassandra@sha256:a2452e08fb17c6b0ccbaaea5a4da4643ce509e5e65e74c1d762013d708321e05
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1836,123 +1836,123 @@ $ docker pull cassandra@sha256:8fa285e31d8d9a0e913c4a06f9bc533a1f73b581afa50eeb1
 ### `cassandra:4.0-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:fad72a8281f74d37100e95b36e74e55d373d97030b6ecd7543d491347fe85b01
+$ docker pull cassandra@sha256:9e4df117509904066727a35b2946acc6169fd166c8970e909bcf621653d0c7bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **147.1 MB (147127142 bytes)**  
+-	Total Size: **147.1 MB (147120951 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf382315add9e996e99da68aca52fce8959980a751db2d0eb979953863322c67`
+-	Image ID: `sha256:43ade5b700437c2226b241d26cd724e075f8bc84291897059145f05c9abf6413`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.0.21
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=4135fe4302fbd84a215b9d70daeca9c2fef1cfb5d5f6f198ecc57e258743c50a526cc6bc9e4a04e93239412483c1ba146e67e161d0037c40ed7740561b1551ef
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f95af3f047bc1d80455f67c4f049f43f96346441cc178dbc00f6383b7b2db7f`  
-		Last Modified: Wed, 02 Dec 2026 07:49:32 GMT  
-		Size: 52.1 MB (52081890 bytes)  
+	-	`sha256:3b743ac95d932d735cca39c9170efe900618d17562f7b6f5d4d064ae07772793`  
+		Last Modified: Sat, 19 Dec 2026 09:55:03 GMT  
+		Size: 52.1 MB (52081837 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac859f478fc01fa92fd0f0fd5000fdb5f32c824323a5032384b3fb29a6b35ae4`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
+	-	`sha256:aa0a09f6347283b3777001b9a531758c7cb4bdfa410836a2ae7d6977bbe3c71a`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4.0-bookworm` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:edb3d1f9af26573ac78ba624ba492a405e18236a293d5b3e1074cf799d99cb32
+$ docker pull cassandra@sha256:ab84f13344d2736dfd141a7c669854571c6eafb31ae02611ce53d7ddf48df9cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3313797 bytes)**  
+-	Total Size: **3.4 MB (3380695 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d0230f92c019aa3dc63be931b7bb1223baa8b898bdede33243bd46b7d876a9e`
+-	Image ID: `sha256:6d7e025451557f1a41478bbea91d6f540e44ca3ecedc3cebec363b613d094369`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fdea29cbf1e14f4ac79b8601cb1de54471dead72612a5224cebf735e816a85b0`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
-		Size: 3.3 MB (3277862 bytes)  
+	-	`sha256:87682ffdbfd4ad9ad1a4f5c71762668a6eb74bba5e0a8734d465a24bae3cabb3`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.3 MB (3344760 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72f224fae3f138352cd5058af6ad8addcb0caac05b7222d306bb6afe8b64daf0`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
+	-	`sha256:24a860d3d05ac9283033dd6ae562f7e164d268d30ab3a93055e2fe3ab2b5852e`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 35.9 KB (35935 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4.0.21`
 
 ```console
-$ docker pull cassandra@sha256:7a2afd07bb5a1e0c2596029c018016c736aa9c03353c9aa71e1a8c14af44361d
+$ docker pull cassandra@sha256:a2452e08fb17c6b0ccbaaea5a4da4643ce509e5e65e74c1d762013d708321e05
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2317,123 +2317,123 @@ $ docker pull cassandra@sha256:8fa285e31d8d9a0e913c4a06f9bc533a1f73b581afa50eeb1
 ### `cassandra:4.0.21` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:fad72a8281f74d37100e95b36e74e55d373d97030b6ecd7543d491347fe85b01
+$ docker pull cassandra@sha256:9e4df117509904066727a35b2946acc6169fd166c8970e909bcf621653d0c7bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **147.1 MB (147127142 bytes)**  
+-	Total Size: **147.1 MB (147120951 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf382315add9e996e99da68aca52fce8959980a751db2d0eb979953863322c67`
+-	Image ID: `sha256:43ade5b700437c2226b241d26cd724e075f8bc84291897059145f05c9abf6413`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.0.21
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=4135fe4302fbd84a215b9d70daeca9c2fef1cfb5d5f6f198ecc57e258743c50a526cc6bc9e4a04e93239412483c1ba146e67e161d0037c40ed7740561b1551ef
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f95af3f047bc1d80455f67c4f049f43f96346441cc178dbc00f6383b7b2db7f`  
-		Last Modified: Wed, 02 Dec 2026 07:49:32 GMT  
-		Size: 52.1 MB (52081890 bytes)  
+	-	`sha256:3b743ac95d932d735cca39c9170efe900618d17562f7b6f5d4d064ae07772793`  
+		Last Modified: Sat, 19 Dec 2026 09:55:03 GMT  
+		Size: 52.1 MB (52081837 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac859f478fc01fa92fd0f0fd5000fdb5f32c824323a5032384b3fb29a6b35ae4`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
+	-	`sha256:aa0a09f6347283b3777001b9a531758c7cb4bdfa410836a2ae7d6977bbe3c71a`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4.0.21` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:edb3d1f9af26573ac78ba624ba492a405e18236a293d5b3e1074cf799d99cb32
+$ docker pull cassandra@sha256:ab84f13344d2736dfd141a7c669854571c6eafb31ae02611ce53d7ddf48df9cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3313797 bytes)**  
+-	Total Size: **3.4 MB (3380695 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d0230f92c019aa3dc63be931b7bb1223baa8b898bdede33243bd46b7d876a9e`
+-	Image ID: `sha256:6d7e025451557f1a41478bbea91d6f540e44ca3ecedc3cebec363b613d094369`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fdea29cbf1e14f4ac79b8601cb1de54471dead72612a5224cebf735e816a85b0`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
-		Size: 3.3 MB (3277862 bytes)  
+	-	`sha256:87682ffdbfd4ad9ad1a4f5c71762668a6eb74bba5e0a8734d465a24bae3cabb3`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.3 MB (3344760 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72f224fae3f138352cd5058af6ad8addcb0caac05b7222d306bb6afe8b64daf0`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
+	-	`sha256:24a860d3d05ac9283033dd6ae562f7e164d268d30ab3a93055e2fe3ab2b5852e`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 35.9 KB (35935 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4.0.21-bookworm`
 
 ```console
-$ docker pull cassandra@sha256:7a2afd07bb5a1e0c2596029c018016c736aa9c03353c9aa71e1a8c14af44361d
+$ docker pull cassandra@sha256:a2452e08fb17c6b0ccbaaea5a4da4643ce509e5e65e74c1d762013d708321e05
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2798,123 +2798,123 @@ $ docker pull cassandra@sha256:8fa285e31d8d9a0e913c4a06f9bc533a1f73b581afa50eeb1
 ### `cassandra:4.0.21-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:fad72a8281f74d37100e95b36e74e55d373d97030b6ecd7543d491347fe85b01
+$ docker pull cassandra@sha256:9e4df117509904066727a35b2946acc6169fd166c8970e909bcf621653d0c7bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **147.1 MB (147127142 bytes)**  
+-	Total Size: **147.1 MB (147120951 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bf382315add9e996e99da68aca52fce8959980a751db2d0eb979953863322c67`
+-	Image ID: `sha256:43ade5b700437c2226b241d26cd724e075f8bc84291897059145f05c9abf6413`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.0.21
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=4135fe4302fbd84a215b9d70daeca9c2fef1cfb5d5f6f198ecc57e258743c50a526cc6bc9e4a04e93239412483c1ba146e67e161d0037c40ed7740561b1551ef
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:49:08 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f95af3f047bc1d80455f67c4f049f43f96346441cc178dbc00f6383b7b2db7f`  
-		Last Modified: Wed, 02 Dec 2026 07:49:32 GMT  
-		Size: 52.1 MB (52081890 bytes)  
+	-	`sha256:3b743ac95d932d735cca39c9170efe900618d17562f7b6f5d4d064ae07772793`  
+		Last Modified: Sat, 19 Dec 2026 09:55:03 GMT  
+		Size: 52.1 MB (52081837 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac859f478fc01fa92fd0f0fd5000fdb5f32c824323a5032384b3fb29a6b35ae4`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
+	-	`sha256:aa0a09f6347283b3777001b9a531758c7cb4bdfa410836a2ae7d6977bbe3c71a`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4.0.21-bookworm` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:edb3d1f9af26573ac78ba624ba492a405e18236a293d5b3e1074cf799d99cb32
+$ docker pull cassandra@sha256:ab84f13344d2736dfd141a7c669854571c6eafb31ae02611ce53d7ddf48df9cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3313797 bytes)**  
+-	Total Size: **3.4 MB (3380695 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0d0230f92c019aa3dc63be931b7bb1223baa8b898bdede33243bd46b7d876a9e`
+-	Image ID: `sha256:6d7e025451557f1a41478bbea91d6f540e44ca3ecedc3cebec363b613d094369`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fdea29cbf1e14f4ac79b8601cb1de54471dead72612a5224cebf735e816a85b0`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
-		Size: 3.3 MB (3277862 bytes)  
+	-	`sha256:87682ffdbfd4ad9ad1a4f5c71762668a6eb74bba5e0a8734d465a24bae3cabb3`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.3 MB (3344760 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72f224fae3f138352cd5058af6ad8addcb0caac05b7222d306bb6afe8b64daf0`  
-		Last Modified: Wed, 02 Dec 2026 07:49:30 GMT  
+	-	`sha256:24a860d3d05ac9283033dd6ae562f7e164d268d30ab3a93055e2fe3ab2b5852e`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 35.9 KB (35935 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4.1`
 
 ```console
-$ docker pull cassandra@sha256:11c4fc6ca243c578a3e9eae457b1508a49d33a4a2ce803a4c6f656523d7f823a
+$ docker pull cassandra@sha256:14f47a2ca3accdf9732342c5da22b53ca083830fcb56b6f5a5ceaec49453b789
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3279,123 +3279,123 @@ $ docker pull cassandra@sha256:999bfc02092a137d0f362b1741bdd6505b91bc97ababfb4a5
 ### `cassandra:4.1` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:226cb8d9aa33d43fceb337ac48f3f474b59a6befd4d7d0808fd8a671417e0e00
+$ docker pull cassandra@sha256:3b6e83d66c5ae193a617323bc4ddffb84a804369cf0ace3c4111afd5567a907d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **149.2 MB (149247753 bytes)**  
+-	Total Size: **149.2 MB (149241431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cff60510523ea853617798f02eb8e319f69a1095c4ce5c5a57c81508c4bf33e4`
+-	Image ID: `sha256:5c8a423e10cdeb0a2ef15c5830581b6a973f741df246d684cfb92d0860a663a1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.1.12
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=cea0acc8aa52b44798dc45ff5edc26f910f5e4025f40d5f4a3b6728ac8d2aaacf9da0aebeb997c0d0039e7034a9478b9af57e1546b45428d7a7638fc61e75dc8
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d838855665f49150096698778670e1c94d4d102d2086e5f2ea7bdce036e37a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 54.2 MB (54202502 bytes)  
+	-	`sha256:548447bd3da257da4b8bbe2cb1bb4af520808bf1d57368db0ee1cf11b98364da`  
+		Last Modified: Sat, 19 Dec 2026 09:55:04 GMT  
+		Size: 54.2 MB (54202318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbda75f4f4b1d77082c831cb4345db12066bac0004d03d50a723ecdf795b58c`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:13fd3e5681f2f3a8f8d40661d94dfad0ad74e49b36513fde7e14fc061b0cd04c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4.1` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:cb458ea55495ce63c5327a91609713596912a36bc1c7377a44a7af898237f8b0
+$ docker pull cassandra@sha256:ee8862b0e29d1fcadd82eee82505cca669095b8e9ffa537ea44d698fbb46c91a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3321494 bytes)**  
+-	Total Size: **3.4 MB (3393331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb8dad467904ca1f15a15682c9fd612d6afef6355cd160ee11524cd17d6b08e3`
+-	Image ID: `sha256:e1c31d6b0e4617c1849004286c95225cbf3cb0b5e9003f5c2089021574231c5b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:449855edbd7c3021acba4fdf3b05ccd8ae917f1704ff7060f403c04411ce502e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
-		Size: 3.3 MB (3284941 bytes)  
+	-	`sha256:24d5d2c0e177ef46a2a1a5df4250af324d60e2b097865cb5883bfe36ee742711`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.4 MB (3356778 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b3ad03275f3eb1bba9f937daf1a12a86ea01dfd1afba237e5e1f7ad5460f534d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:97af6c8f3409ce360218299fc8687d4a24d7970993fb1751b5dada74582d3a34`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 36.6 KB (36553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4.1-bookworm`
 
 ```console
-$ docker pull cassandra@sha256:11c4fc6ca243c578a3e9eae457b1508a49d33a4a2ce803a4c6f656523d7f823a
+$ docker pull cassandra@sha256:14f47a2ca3accdf9732342c5da22b53ca083830fcb56b6f5a5ceaec49453b789
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3760,123 +3760,123 @@ $ docker pull cassandra@sha256:999bfc02092a137d0f362b1741bdd6505b91bc97ababfb4a5
 ### `cassandra:4.1-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:226cb8d9aa33d43fceb337ac48f3f474b59a6befd4d7d0808fd8a671417e0e00
+$ docker pull cassandra@sha256:3b6e83d66c5ae193a617323bc4ddffb84a804369cf0ace3c4111afd5567a907d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **149.2 MB (149247753 bytes)**  
+-	Total Size: **149.2 MB (149241431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cff60510523ea853617798f02eb8e319f69a1095c4ce5c5a57c81508c4bf33e4`
+-	Image ID: `sha256:5c8a423e10cdeb0a2ef15c5830581b6a973f741df246d684cfb92d0860a663a1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.1.12
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=cea0acc8aa52b44798dc45ff5edc26f910f5e4025f40d5f4a3b6728ac8d2aaacf9da0aebeb997c0d0039e7034a9478b9af57e1546b45428d7a7638fc61e75dc8
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d838855665f49150096698778670e1c94d4d102d2086e5f2ea7bdce036e37a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 54.2 MB (54202502 bytes)  
+	-	`sha256:548447bd3da257da4b8bbe2cb1bb4af520808bf1d57368db0ee1cf11b98364da`  
+		Last Modified: Sat, 19 Dec 2026 09:55:04 GMT  
+		Size: 54.2 MB (54202318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbda75f4f4b1d77082c831cb4345db12066bac0004d03d50a723ecdf795b58c`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:13fd3e5681f2f3a8f8d40661d94dfad0ad74e49b36513fde7e14fc061b0cd04c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4.1-bookworm` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:cb458ea55495ce63c5327a91609713596912a36bc1c7377a44a7af898237f8b0
+$ docker pull cassandra@sha256:ee8862b0e29d1fcadd82eee82505cca669095b8e9ffa537ea44d698fbb46c91a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3321494 bytes)**  
+-	Total Size: **3.4 MB (3393331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb8dad467904ca1f15a15682c9fd612d6afef6355cd160ee11524cd17d6b08e3`
+-	Image ID: `sha256:e1c31d6b0e4617c1849004286c95225cbf3cb0b5e9003f5c2089021574231c5b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:449855edbd7c3021acba4fdf3b05ccd8ae917f1704ff7060f403c04411ce502e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
-		Size: 3.3 MB (3284941 bytes)  
+	-	`sha256:24d5d2c0e177ef46a2a1a5df4250af324d60e2b097865cb5883bfe36ee742711`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.4 MB (3356778 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b3ad03275f3eb1bba9f937daf1a12a86ea01dfd1afba237e5e1f7ad5460f534d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:97af6c8f3409ce360218299fc8687d4a24d7970993fb1751b5dada74582d3a34`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 36.6 KB (36553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4.1.12`
 
 ```console
-$ docker pull cassandra@sha256:11c4fc6ca243c578a3e9eae457b1508a49d33a4a2ce803a4c6f656523d7f823a
+$ docker pull cassandra@sha256:14f47a2ca3accdf9732342c5da22b53ca083830fcb56b6f5a5ceaec49453b789
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4241,123 +4241,123 @@ $ docker pull cassandra@sha256:999bfc02092a137d0f362b1741bdd6505b91bc97ababfb4a5
 ### `cassandra:4.1.12` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:226cb8d9aa33d43fceb337ac48f3f474b59a6befd4d7d0808fd8a671417e0e00
+$ docker pull cassandra@sha256:3b6e83d66c5ae193a617323bc4ddffb84a804369cf0ace3c4111afd5567a907d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **149.2 MB (149247753 bytes)**  
+-	Total Size: **149.2 MB (149241431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cff60510523ea853617798f02eb8e319f69a1095c4ce5c5a57c81508c4bf33e4`
+-	Image ID: `sha256:5c8a423e10cdeb0a2ef15c5830581b6a973f741df246d684cfb92d0860a663a1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.1.12
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=cea0acc8aa52b44798dc45ff5edc26f910f5e4025f40d5f4a3b6728ac8d2aaacf9da0aebeb997c0d0039e7034a9478b9af57e1546b45428d7a7638fc61e75dc8
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d838855665f49150096698778670e1c94d4d102d2086e5f2ea7bdce036e37a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 54.2 MB (54202502 bytes)  
+	-	`sha256:548447bd3da257da4b8bbe2cb1bb4af520808bf1d57368db0ee1cf11b98364da`  
+		Last Modified: Sat, 19 Dec 2026 09:55:04 GMT  
+		Size: 54.2 MB (54202318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbda75f4f4b1d77082c831cb4345db12066bac0004d03d50a723ecdf795b58c`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:13fd3e5681f2f3a8f8d40661d94dfad0ad74e49b36513fde7e14fc061b0cd04c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4.1.12` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:cb458ea55495ce63c5327a91609713596912a36bc1c7377a44a7af898237f8b0
+$ docker pull cassandra@sha256:ee8862b0e29d1fcadd82eee82505cca669095b8e9ffa537ea44d698fbb46c91a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3321494 bytes)**  
+-	Total Size: **3.4 MB (3393331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb8dad467904ca1f15a15682c9fd612d6afef6355cd160ee11524cd17d6b08e3`
+-	Image ID: `sha256:e1c31d6b0e4617c1849004286c95225cbf3cb0b5e9003f5c2089021574231c5b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:449855edbd7c3021acba4fdf3b05ccd8ae917f1704ff7060f403c04411ce502e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
-		Size: 3.3 MB (3284941 bytes)  
+	-	`sha256:24d5d2c0e177ef46a2a1a5df4250af324d60e2b097865cb5883bfe36ee742711`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.4 MB (3356778 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b3ad03275f3eb1bba9f937daf1a12a86ea01dfd1afba237e5e1f7ad5460f534d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:97af6c8f3409ce360218299fc8687d4a24d7970993fb1751b5dada74582d3a34`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 36.6 KB (36553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:4.1.12-bookworm`
 
 ```console
-$ docker pull cassandra@sha256:11c4fc6ca243c578a3e9eae457b1508a49d33a4a2ce803a4c6f656523d7f823a
+$ docker pull cassandra@sha256:14f47a2ca3accdf9732342c5da22b53ca083830fcb56b6f5a5ceaec49453b789
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4722,123 +4722,123 @@ $ docker pull cassandra@sha256:999bfc02092a137d0f362b1741bdd6505b91bc97ababfb4a5
 ### `cassandra:4.1.12-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:226cb8d9aa33d43fceb337ac48f3f474b59a6befd4d7d0808fd8a671417e0e00
+$ docker pull cassandra@sha256:3b6e83d66c5ae193a617323bc4ddffb84a804369cf0ace3c4111afd5567a907d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **149.2 MB (149247753 bytes)**  
+-	Total Size: **149.2 MB (149241431 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cff60510523ea853617798f02eb8e319f69a1095c4ce5c5a57c81508c4bf33e4`
+-	Image ID: `sha256:5c8a423e10cdeb0a2ef15c5830581b6a973f741df246d684cfb92d0860a663a1`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Mon, 30 Nov 2026 20:36:23 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:52:47 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 20:36:49 GMT
+# Sat, 19 Dec 2026 09:53:02 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 20:37:18 GMT
+# Sat, 19 Dec 2026 09:53:19 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:47 GMT
+# Sat, 19 Dec 2026 09:53:20 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_VERSION=4.1.12
-# Wed, 02 Dec 2026 07:47:48 GMT
+# Sat, 19 Dec 2026 09:53:21 GMT
 ENV CASSANDRA_SHA512=cea0acc8aa52b44798dc45ff5edc26f910f5e4025f40d5f4a3b6728ac8d2aaacf9da0aebeb997c0d0039e7034a9478b9af57e1546b45428d7a7638fc61e75dc8
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:54 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:48:24 GMT
+# Sat, 19 Dec 2026 09:53:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d8dc5c06016ab9c766e261a911645563fb166ea55bf41ff03d79b0eab10a69c`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.1 KB (1107 bytes)  
+	-	`sha256:df3284d395b5bce52e024938b00abfc28c8175db933f5a9bf34a358a54bc552b`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 1.1 KB (1110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c94d6e9625beb7b35014c12782eece550da322951756baf653563a4db659c843`  
-		Last Modified: Mon, 30 Nov 2026 20:38:51 GMT  
-		Size: 19.3 MB (19338715 bytes)  
+	-	`sha256:7d193227e9b1be38c3b19629990b502cb425977e0e0136fbb78bdfc73e20643c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 19.3 MB (19338720 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:30431d462211aa2dbc0eb9b02b6a5b63e4488dde91b734352cae50ed82be956f`  
-		Last Modified: Mon, 30 Nov 2026 20:38:49 GMT  
-		Size: 1.2 MB (1226062 bytes)  
+	-	`sha256:503369fe917cf3cfa7a10a8c6d85e52bd4ea456e38dbc85e83d0afbf5955157f`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 1.2 MB (1225999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a6c61cf89838c251eb2675446d8c7ca150cd9be8959f7e0256fcbf66f6104183`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 42.4 MB (42384513 bytes)  
+	-	`sha256:86758ee7018565851427ccaf4b677b17bf4fc19d61c5366962b04acbfcb8d5b7`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
+		Size: 42.4 MB (42384549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c0562dea8d5357bc3dc76fae2b78714f8562375492e894b4d241c0ef22a5cfaa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:53 GMT  
-		Size: 129.0 B  
+	-	`sha256:ef87492c222c70c43ddadea2e66ce80177a33eca54c7a824b8c5ffd5295b61ab`  
+		Last Modified: Sat, 19 Dec 2026 09:55:01 GMT  
+		Size: 128.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:36d838855665f49150096698778670e1c94d4d102d2086e5f2ea7bdce036e37a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:56 GMT  
-		Size: 54.2 MB (54202502 bytes)  
+	-	`sha256:548447bd3da257da4b8bbe2cb1bb4af520808bf1d57368db0ee1cf11b98364da`  
+		Last Modified: Sat, 19 Dec 2026 09:55:04 GMT  
+		Size: 54.2 MB (54202318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9dbda75f4f4b1d77082c831cb4345db12066bac0004d03d50a723ecdf795b58c`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:13fd3e5681f2f3a8f8d40661d94dfad0ad74e49b36513fde7e14fc061b0cd04c`  
+		Last Modified: Sat, 19 Dec 2026 09:55:02 GMT  
 		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:4.1.12-bookworm` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:cb458ea55495ce63c5327a91609713596912a36bc1c7377a44a7af898237f8b0
+$ docker pull cassandra@sha256:ee8862b0e29d1fcadd82eee82505cca669095b8e9ffa537ea44d698fbb46c91a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.3 MB (3321494 bytes)**  
+-	Total Size: **3.4 MB (3393331 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb8dad467904ca1f15a15682c9fd612d6afef6355cd160ee11524cd17d6b08e3`
+-	Image ID: `sha256:e1c31d6b0e4617c1849004286c95225cbf3cb0b5e9003f5c2089021574231c5b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:449855edbd7c3021acba4fdf3b05ccd8ae917f1704ff7060f403c04411ce502e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
-		Size: 3.3 MB (3284941 bytes)  
+	-	`sha256:24d5d2c0e177ef46a2a1a5df4250af324d60e2b097865cb5883bfe36ee742711`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
+		Size: 3.4 MB (3356778 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b3ad03275f3eb1bba9f937daf1a12a86ea01dfd1afba237e5e1f7ad5460f534d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:54 GMT  
+	-	`sha256:97af6c8f3409ce360218299fc8687d4a24d7970993fb1751b5dada74582d3a34`  
+		Last Modified: Sat, 19 Dec 2026 09:55:00 GMT  
 		Size: 36.6 KB (36553 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `cassandra:5`
 
 ```console
-$ docker pull cassandra@sha256:f9eab0b0ae0b53ba578c1f651b0fce5d87d3fd9499de14dc5f3f67b83851c7ef
+$ docker pull cassandra@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5205,117 +5205,117 @@ $ docker pull cassandra@sha256:f43c18bf6544d08b5e048d0d5952492b8f7f7affc5e8d2fd7
 ### `cassandra:5` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:2ed9e325135bf42c1089e3dca95e7ea1f0bb36756a9dd03a9b1ba39015b14842
+$ docker pull cassandra@sha256:9972af82b763dc2a9b04252e089855d473a7f54e6d31d0782dcb14d3f4b12a58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.5 MB (172513045 bytes)**  
+-	Total Size: **172.6 MB (172610908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a8ee3c5f57a5787a393f0206fd6bcf15471ad8ba352ffaa0990df90cfa6de2c`
+-	Image ID: `sha256:594149810b584bd071b973bca52ab6e2c55053f8d59b27f84ea8f7af1d3f58aa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=5.0.9
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1a0c969f31e7bb5d3b41a4b04f61359ba2fd180e2ddfb5cddd3bd65a733896a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:23 GMT  
-		Size: 47.0 MB (46982316 bytes)  
+	-	`sha256:18e751ed9d7f10c29c7d70472ad439ebadc4188be16188ac7206c77b462dc167`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 47.0 MB (46982317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad56f161b5c6af9c504f8b54207609ed1df1bfc28cede2ab66913af41b16f7d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea1e374cde65640f220da3bbad2ed7c11a823182660d5a6649b7edb9f5a6658e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:24 GMT  
-		Size: 73.9 MB (73946823 bytes)  
+	-	`sha256:b4c5fb8c7655298cc8d44a1be18855345e4d409ab9b2caf2d7a4a86a8a2d1351`  
+		Last Modified: Sat, 19 Dec 2026 09:52:34 GMT  
+		Size: 74.0 MB (73950934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:666283bcdae42af3bc08681dc5ac38ea745e069b69e5f3ae7118f92524f714fa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 1.2 KB (1220 bytes)  
+	-	`sha256:9d58d3caf95d39785b7838ab2e6f6283a6d58b12d23e0a9b57a613f4d6dbc6ee`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:5` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:e8f0983bb0a2c48bc095ab7749f5fc1090d331e8c1907ddce0ea62bbcb0941a8
+$ docker pull cassandra@sha256:07162d6986670c72e84aa3cdd21f65d4e8ac2d7aa12452c4cc4c3b6a4451ec03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3015282 bytes)**  
+-	Total Size: **3.1 MB (3108018 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4f341ed89d8ed39777cfe778bb311f6121d1d05cc6142e0ab820053874edde2`
+-	Image ID: `sha256:e239fca96c47706323aeac2224552f7377971d02d56fcbd063c3f9db2899af9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a75910a216c55ef558ab6867b7463b9ff8e0fe2d054ff42242cf8744ec6bd548`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 3.0 MB (2978132 bytes)  
+	-	`sha256:6bbd4caea9184b666b4d57996d1dd14da3976c50b76a90a7659b5ac260c29910`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3070869 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b13c8153e67688248b14e4bca13de2e1c58e004a2ed64dd6667daf21b094b069`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 37.1 KB (37150 bytes)  
+	-	`sha256:c9b8c2cf606cf09a4443f9b4303af66d43f015262a7b637471377554cc00aadf`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 37.1 KB (37149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `cassandra:5` - linux; s390x
@@ -5437,7 +5437,7 @@ $ docker pull cassandra@sha256:70779c396d3dfecd69e2e9827de96dacfbe3f3b3d11bd29d0
 ## `cassandra:5-trixie`
 
 ```console
-$ docker pull cassandra@sha256:f9eab0b0ae0b53ba578c1f651b0fce5d87d3fd9499de14dc5f3f67b83851c7ef
+$ docker pull cassandra@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5804,117 +5804,117 @@ $ docker pull cassandra@sha256:f43c18bf6544d08b5e048d0d5952492b8f7f7affc5e8d2fd7
 ### `cassandra:5-trixie` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:2ed9e325135bf42c1089e3dca95e7ea1f0bb36756a9dd03a9b1ba39015b14842
+$ docker pull cassandra@sha256:9972af82b763dc2a9b04252e089855d473a7f54e6d31d0782dcb14d3f4b12a58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.5 MB (172513045 bytes)**  
+-	Total Size: **172.6 MB (172610908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a8ee3c5f57a5787a393f0206fd6bcf15471ad8ba352ffaa0990df90cfa6de2c`
+-	Image ID: `sha256:594149810b584bd071b973bca52ab6e2c55053f8d59b27f84ea8f7af1d3f58aa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=5.0.9
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1a0c969f31e7bb5d3b41a4b04f61359ba2fd180e2ddfb5cddd3bd65a733896a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:23 GMT  
-		Size: 47.0 MB (46982316 bytes)  
+	-	`sha256:18e751ed9d7f10c29c7d70472ad439ebadc4188be16188ac7206c77b462dc167`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 47.0 MB (46982317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad56f161b5c6af9c504f8b54207609ed1df1bfc28cede2ab66913af41b16f7d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea1e374cde65640f220da3bbad2ed7c11a823182660d5a6649b7edb9f5a6658e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:24 GMT  
-		Size: 73.9 MB (73946823 bytes)  
+	-	`sha256:b4c5fb8c7655298cc8d44a1be18855345e4d409ab9b2caf2d7a4a86a8a2d1351`  
+		Last Modified: Sat, 19 Dec 2026 09:52:34 GMT  
+		Size: 74.0 MB (73950934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:666283bcdae42af3bc08681dc5ac38ea745e069b69e5f3ae7118f92524f714fa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 1.2 KB (1220 bytes)  
+	-	`sha256:9d58d3caf95d39785b7838ab2e6f6283a6d58b12d23e0a9b57a613f4d6dbc6ee`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:5-trixie` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:e8f0983bb0a2c48bc095ab7749f5fc1090d331e8c1907ddce0ea62bbcb0941a8
+$ docker pull cassandra@sha256:07162d6986670c72e84aa3cdd21f65d4e8ac2d7aa12452c4cc4c3b6a4451ec03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3015282 bytes)**  
+-	Total Size: **3.1 MB (3108018 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4f341ed89d8ed39777cfe778bb311f6121d1d05cc6142e0ab820053874edde2`
+-	Image ID: `sha256:e239fca96c47706323aeac2224552f7377971d02d56fcbd063c3f9db2899af9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a75910a216c55ef558ab6867b7463b9ff8e0fe2d054ff42242cf8744ec6bd548`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 3.0 MB (2978132 bytes)  
+	-	`sha256:6bbd4caea9184b666b4d57996d1dd14da3976c50b76a90a7659b5ac260c29910`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3070869 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b13c8153e67688248b14e4bca13de2e1c58e004a2ed64dd6667daf21b094b069`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 37.1 KB (37150 bytes)  
+	-	`sha256:c9b8c2cf606cf09a4443f9b4303af66d43f015262a7b637471377554cc00aadf`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 37.1 KB (37149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `cassandra:5-trixie` - linux; s390x
@@ -6036,7 +6036,7 @@ $ docker pull cassandra@sha256:70779c396d3dfecd69e2e9827de96dacfbe3f3b3d11bd29d0
 ## `cassandra:5.0`
 
 ```console
-$ docker pull cassandra@sha256:f9eab0b0ae0b53ba578c1f651b0fce5d87d3fd9499de14dc5f3f67b83851c7ef
+$ docker pull cassandra@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6403,117 +6403,117 @@ $ docker pull cassandra@sha256:f43c18bf6544d08b5e048d0d5952492b8f7f7affc5e8d2fd7
 ### `cassandra:5.0` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:2ed9e325135bf42c1089e3dca95e7ea1f0bb36756a9dd03a9b1ba39015b14842
+$ docker pull cassandra@sha256:9972af82b763dc2a9b04252e089855d473a7f54e6d31d0782dcb14d3f4b12a58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.5 MB (172513045 bytes)**  
+-	Total Size: **172.6 MB (172610908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a8ee3c5f57a5787a393f0206fd6bcf15471ad8ba352ffaa0990df90cfa6de2c`
+-	Image ID: `sha256:594149810b584bd071b973bca52ab6e2c55053f8d59b27f84ea8f7af1d3f58aa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=5.0.9
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1a0c969f31e7bb5d3b41a4b04f61359ba2fd180e2ddfb5cddd3bd65a733896a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:23 GMT  
-		Size: 47.0 MB (46982316 bytes)  
+	-	`sha256:18e751ed9d7f10c29c7d70472ad439ebadc4188be16188ac7206c77b462dc167`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 47.0 MB (46982317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad56f161b5c6af9c504f8b54207609ed1df1bfc28cede2ab66913af41b16f7d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea1e374cde65640f220da3bbad2ed7c11a823182660d5a6649b7edb9f5a6658e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:24 GMT  
-		Size: 73.9 MB (73946823 bytes)  
+	-	`sha256:b4c5fb8c7655298cc8d44a1be18855345e4d409ab9b2caf2d7a4a86a8a2d1351`  
+		Last Modified: Sat, 19 Dec 2026 09:52:34 GMT  
+		Size: 74.0 MB (73950934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:666283bcdae42af3bc08681dc5ac38ea745e069b69e5f3ae7118f92524f714fa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 1.2 KB (1220 bytes)  
+	-	`sha256:9d58d3caf95d39785b7838ab2e6f6283a6d58b12d23e0a9b57a613f4d6dbc6ee`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:5.0` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:e8f0983bb0a2c48bc095ab7749f5fc1090d331e8c1907ddce0ea62bbcb0941a8
+$ docker pull cassandra@sha256:07162d6986670c72e84aa3cdd21f65d4e8ac2d7aa12452c4cc4c3b6a4451ec03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3015282 bytes)**  
+-	Total Size: **3.1 MB (3108018 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4f341ed89d8ed39777cfe778bb311f6121d1d05cc6142e0ab820053874edde2`
+-	Image ID: `sha256:e239fca96c47706323aeac2224552f7377971d02d56fcbd063c3f9db2899af9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a75910a216c55ef558ab6867b7463b9ff8e0fe2d054ff42242cf8744ec6bd548`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 3.0 MB (2978132 bytes)  
+	-	`sha256:6bbd4caea9184b666b4d57996d1dd14da3976c50b76a90a7659b5ac260c29910`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3070869 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b13c8153e67688248b14e4bca13de2e1c58e004a2ed64dd6667daf21b094b069`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 37.1 KB (37150 bytes)  
+	-	`sha256:c9b8c2cf606cf09a4443f9b4303af66d43f015262a7b637471377554cc00aadf`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 37.1 KB (37149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `cassandra:5.0` - linux; s390x
@@ -6635,7 +6635,7 @@ $ docker pull cassandra@sha256:70779c396d3dfecd69e2e9827de96dacfbe3f3b3d11bd29d0
 ## `cassandra:5.0-trixie`
 
 ```console
-$ docker pull cassandra@sha256:f9eab0b0ae0b53ba578c1f651b0fce5d87d3fd9499de14dc5f3f67b83851c7ef
+$ docker pull cassandra@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7002,117 +7002,117 @@ $ docker pull cassandra@sha256:f43c18bf6544d08b5e048d0d5952492b8f7f7affc5e8d2fd7
 ### `cassandra:5.0-trixie` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:2ed9e325135bf42c1089e3dca95e7ea1f0bb36756a9dd03a9b1ba39015b14842
+$ docker pull cassandra@sha256:9972af82b763dc2a9b04252e089855d473a7f54e6d31d0782dcb14d3f4b12a58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.5 MB (172513045 bytes)**  
+-	Total Size: **172.6 MB (172610908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a8ee3c5f57a5787a393f0206fd6bcf15471ad8ba352ffaa0990df90cfa6de2c`
+-	Image ID: `sha256:594149810b584bd071b973bca52ab6e2c55053f8d59b27f84ea8f7af1d3f58aa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=5.0.9
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1a0c969f31e7bb5d3b41a4b04f61359ba2fd180e2ddfb5cddd3bd65a733896a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:23 GMT  
-		Size: 47.0 MB (46982316 bytes)  
+	-	`sha256:18e751ed9d7f10c29c7d70472ad439ebadc4188be16188ac7206c77b462dc167`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 47.0 MB (46982317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad56f161b5c6af9c504f8b54207609ed1df1bfc28cede2ab66913af41b16f7d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea1e374cde65640f220da3bbad2ed7c11a823182660d5a6649b7edb9f5a6658e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:24 GMT  
-		Size: 73.9 MB (73946823 bytes)  
+	-	`sha256:b4c5fb8c7655298cc8d44a1be18855345e4d409ab9b2caf2d7a4a86a8a2d1351`  
+		Last Modified: Sat, 19 Dec 2026 09:52:34 GMT  
+		Size: 74.0 MB (73950934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:666283bcdae42af3bc08681dc5ac38ea745e069b69e5f3ae7118f92524f714fa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 1.2 KB (1220 bytes)  
+	-	`sha256:9d58d3caf95d39785b7838ab2e6f6283a6d58b12d23e0a9b57a613f4d6dbc6ee`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:5.0-trixie` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:e8f0983bb0a2c48bc095ab7749f5fc1090d331e8c1907ddce0ea62bbcb0941a8
+$ docker pull cassandra@sha256:07162d6986670c72e84aa3cdd21f65d4e8ac2d7aa12452c4cc4c3b6a4451ec03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3015282 bytes)**  
+-	Total Size: **3.1 MB (3108018 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4f341ed89d8ed39777cfe778bb311f6121d1d05cc6142e0ab820053874edde2`
+-	Image ID: `sha256:e239fca96c47706323aeac2224552f7377971d02d56fcbd063c3f9db2899af9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a75910a216c55ef558ab6867b7463b9ff8e0fe2d054ff42242cf8744ec6bd548`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 3.0 MB (2978132 bytes)  
+	-	`sha256:6bbd4caea9184b666b4d57996d1dd14da3976c50b76a90a7659b5ac260c29910`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3070869 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b13c8153e67688248b14e4bca13de2e1c58e004a2ed64dd6667daf21b094b069`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 37.1 KB (37150 bytes)  
+	-	`sha256:c9b8c2cf606cf09a4443f9b4303af66d43f015262a7b637471377554cc00aadf`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 37.1 KB (37149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `cassandra:5.0-trixie` - linux; s390x
@@ -7234,7 +7234,7 @@ $ docker pull cassandra@sha256:70779c396d3dfecd69e2e9827de96dacfbe3f3b3d11bd29d0
 ## `cassandra:5.0.9`
 
 ```console
-$ docker pull cassandra@sha256:f9eab0b0ae0b53ba578c1f651b0fce5d87d3fd9499de14dc5f3f67b83851c7ef
+$ docker pull cassandra@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7601,117 +7601,117 @@ $ docker pull cassandra@sha256:f43c18bf6544d08b5e048d0d5952492b8f7f7affc5e8d2fd7
 ### `cassandra:5.0.9` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:2ed9e325135bf42c1089e3dca95e7ea1f0bb36756a9dd03a9b1ba39015b14842
+$ docker pull cassandra@sha256:9972af82b763dc2a9b04252e089855d473a7f54e6d31d0782dcb14d3f4b12a58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.5 MB (172513045 bytes)**  
+-	Total Size: **172.6 MB (172610908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a8ee3c5f57a5787a393f0206fd6bcf15471ad8ba352ffaa0990df90cfa6de2c`
+-	Image ID: `sha256:594149810b584bd071b973bca52ab6e2c55053f8d59b27f84ea8f7af1d3f58aa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=5.0.9
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1a0c969f31e7bb5d3b41a4b04f61359ba2fd180e2ddfb5cddd3bd65a733896a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:23 GMT  
-		Size: 47.0 MB (46982316 bytes)  
+	-	`sha256:18e751ed9d7f10c29c7d70472ad439ebadc4188be16188ac7206c77b462dc167`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 47.0 MB (46982317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad56f161b5c6af9c504f8b54207609ed1df1bfc28cede2ab66913af41b16f7d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea1e374cde65640f220da3bbad2ed7c11a823182660d5a6649b7edb9f5a6658e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:24 GMT  
-		Size: 73.9 MB (73946823 bytes)  
+	-	`sha256:b4c5fb8c7655298cc8d44a1be18855345e4d409ab9b2caf2d7a4a86a8a2d1351`  
+		Last Modified: Sat, 19 Dec 2026 09:52:34 GMT  
+		Size: 74.0 MB (73950934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:666283bcdae42af3bc08681dc5ac38ea745e069b69e5f3ae7118f92524f714fa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 1.2 KB (1220 bytes)  
+	-	`sha256:9d58d3caf95d39785b7838ab2e6f6283a6d58b12d23e0a9b57a613f4d6dbc6ee`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:5.0.9` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:e8f0983bb0a2c48bc095ab7749f5fc1090d331e8c1907ddce0ea62bbcb0941a8
+$ docker pull cassandra@sha256:07162d6986670c72e84aa3cdd21f65d4e8ac2d7aa12452c4cc4c3b6a4451ec03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3015282 bytes)**  
+-	Total Size: **3.1 MB (3108018 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4f341ed89d8ed39777cfe778bb311f6121d1d05cc6142e0ab820053874edde2`
+-	Image ID: `sha256:e239fca96c47706323aeac2224552f7377971d02d56fcbd063c3f9db2899af9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a75910a216c55ef558ab6867b7463b9ff8e0fe2d054ff42242cf8744ec6bd548`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 3.0 MB (2978132 bytes)  
+	-	`sha256:6bbd4caea9184b666b4d57996d1dd14da3976c50b76a90a7659b5ac260c29910`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3070869 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b13c8153e67688248b14e4bca13de2e1c58e004a2ed64dd6667daf21b094b069`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 37.1 KB (37150 bytes)  
+	-	`sha256:c9b8c2cf606cf09a4443f9b4303af66d43f015262a7b637471377554cc00aadf`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 37.1 KB (37149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `cassandra:5.0.9` - linux; s390x
@@ -7833,7 +7833,7 @@ $ docker pull cassandra@sha256:70779c396d3dfecd69e2e9827de96dacfbe3f3b3d11bd29d0
 ## `cassandra:5.0.9-trixie`
 
 ```console
-$ docker pull cassandra@sha256:f9eab0b0ae0b53ba578c1f651b0fce5d87d3fd9499de14dc5f3f67b83851c7ef
+$ docker pull cassandra@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8200,117 +8200,117 @@ $ docker pull cassandra@sha256:f43c18bf6544d08b5e048d0d5952492b8f7f7affc5e8d2fd7
 ### `cassandra:5.0.9-trixie` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:2ed9e325135bf42c1089e3dca95e7ea1f0bb36756a9dd03a9b1ba39015b14842
+$ docker pull cassandra@sha256:9972af82b763dc2a9b04252e089855d473a7f54e6d31d0782dcb14d3f4b12a58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.5 MB (172513045 bytes)**  
+-	Total Size: **172.6 MB (172610908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a8ee3c5f57a5787a393f0206fd6bcf15471ad8ba352ffaa0990df90cfa6de2c`
+-	Image ID: `sha256:594149810b584bd071b973bca52ab6e2c55053f8d59b27f84ea8f7af1d3f58aa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=5.0.9
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1a0c969f31e7bb5d3b41a4b04f61359ba2fd180e2ddfb5cddd3bd65a733896a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:23 GMT  
-		Size: 47.0 MB (46982316 bytes)  
+	-	`sha256:18e751ed9d7f10c29c7d70472ad439ebadc4188be16188ac7206c77b462dc167`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 47.0 MB (46982317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad56f161b5c6af9c504f8b54207609ed1df1bfc28cede2ab66913af41b16f7d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea1e374cde65640f220da3bbad2ed7c11a823182660d5a6649b7edb9f5a6658e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:24 GMT  
-		Size: 73.9 MB (73946823 bytes)  
+	-	`sha256:b4c5fb8c7655298cc8d44a1be18855345e4d409ab9b2caf2d7a4a86a8a2d1351`  
+		Last Modified: Sat, 19 Dec 2026 09:52:34 GMT  
+		Size: 74.0 MB (73950934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:666283bcdae42af3bc08681dc5ac38ea745e069b69e5f3ae7118f92524f714fa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 1.2 KB (1220 bytes)  
+	-	`sha256:9d58d3caf95d39785b7838ab2e6f6283a6d58b12d23e0a9b57a613f4d6dbc6ee`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:5.0.9-trixie` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:e8f0983bb0a2c48bc095ab7749f5fc1090d331e8c1907ddce0ea62bbcb0941a8
+$ docker pull cassandra@sha256:07162d6986670c72e84aa3cdd21f65d4e8ac2d7aa12452c4cc4c3b6a4451ec03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3015282 bytes)**  
+-	Total Size: **3.1 MB (3108018 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4f341ed89d8ed39777cfe778bb311f6121d1d05cc6142e0ab820053874edde2`
+-	Image ID: `sha256:e239fca96c47706323aeac2224552f7377971d02d56fcbd063c3f9db2899af9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a75910a216c55ef558ab6867b7463b9ff8e0fe2d054ff42242cf8744ec6bd548`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 3.0 MB (2978132 bytes)  
+	-	`sha256:6bbd4caea9184b666b4d57996d1dd14da3976c50b76a90a7659b5ac260c29910`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3070869 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b13c8153e67688248b14e4bca13de2e1c58e004a2ed64dd6667daf21b094b069`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 37.1 KB (37150 bytes)  
+	-	`sha256:c9b8c2cf606cf09a4443f9b4303af66d43f015262a7b637471377554cc00aadf`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 37.1 KB (37149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `cassandra:5.0.9-trixie` - linux; s390x
@@ -8432,7 +8432,7 @@ $ docker pull cassandra@sha256:70779c396d3dfecd69e2e9827de96dacfbe3f3b3d11bd29d0
 ## `cassandra:6.0`
 
 ```console
-$ docker pull cassandra@sha256:5147df5506ccad58450c1aef85230a1b1498e129b9d1453cb77dbe0aebe536e3
+$ docker pull cassandra@sha256:ff2bf73c1ddcaff0fbf86b245284219ee9ba6d2a570dc84dbc394a36b0dcb1da
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8681,116 +8681,116 @@ $ docker pull cassandra@sha256:4986340cd4e4b5f4dd02bcf74400dd10ae0ab173e4ed07861
 ### `cassandra:6.0` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:7c1672f91fa67e80a1b55772a191bcd613aae601a8cffe9e4882023b38298694
+$ docker pull cassandra@sha256:10ea9270827a8d9b15aa48dcf41aad4e1db91fa32769fa5f61281f4e375bc2f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **178.7 MB (178655330 bytes)**  
+-	Total Size: **178.8 MB (178752030 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d79d5795eb411d789edab337235263a8e5efa35f101d5e019cf8dce4710d7649`
+-	Image ID: `sha256:7e346a6e7a30fe236c8c2d7277793f7bc37082acbeecec48bb165fd391c77450`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 30 Nov 2026 22:35:55 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Mon, 30 Nov 2026 22:35:55 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=6.0-alpha2
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=64577a7e48068f6602396370765898364712cf22c95632c11e216b729c3db3e1eefe5d74ba173dd18a995b9c3964af455c0ca8bdecd3975120f3521754985734
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:840a6b1294de2cdc53c79038e5d741f3a17bb3546c87128fbce82e7a3ae58d1c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:08 GMT  
-		Size: 52.7 MB (52730813 bytes)  
+	-	`sha256:dfc36901bbc8ce541d91522ef89dc24d76276e2ecac3644ace0df6208ef8a829`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 52.7 MB (52730807 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b29406f52192b5905f383fcdec7301cd7d946fca8d0fede948b883e035314670`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0535f5fe32be1113a977b4f749b34c0f24433c8b88b87a1b2ac33b759958e91`  
-		Last Modified: Mon, 30 Nov 2026 22:37:10 GMT  
-		Size: 74.3 MB (74340609 bytes)  
+	-	`sha256:0091ba33bcb951ea4d783585d7feadfe1d0ba0f3e576bb48353ca21b62a16b32`  
+		Last Modified: Sat, 19 Dec 2026 09:52:33 GMT  
+		Size: 74.3 MB (74343564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:47f67d337e644670d98c25e4da08a2f275a6e364910ee3d25b19d731a2fc592b`  
-		Last Modified: Mon, 30 Nov 2026 22:37:09 GMT  
-		Size: 1.2 KB (1222 bytes)  
+	-	`sha256:b0d26840323450ce70793b3abcd5ebf158f5b39bd8d1be674075a5b5026f30c0`  
+		Last Modified: Sat, 19 Dec 2026 09:52:33 GMT  
+		Size: 1.2 KB (1223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:6.0` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:90546e401e5675e23a527dda3493b5ee441a9d8bad9ccd3b5c62a5bff356e47f
+$ docker pull cassandra@sha256:33c6502dbf5cd17001962b78f3d88720fdd76214e1f249f265ca54ec92f869eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3023153 bytes)**  
+-	Total Size: **3.1 MB (3122246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b045faf1f8eda6a48cd103096d9db2cbffd6e02a364f5f14fe7c565b187fd3b4`
+-	Image ID: `sha256:6f3bfbacf29124a9d787ea9fe39f0b98b0d78229b5a2fccc12f5178bd641dc04`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a645211ee47fcddf0291d57f0283fed9f6946b812f24fc2d37061b88b64aabe4`  
-		Last Modified: Wed, 02 Dec 2026 07:47:32 GMT  
-		Size: 3.0 MB (2987208 bytes)  
+	-	`sha256:29d9b123492b74293b590139f3024eef22459b622c24046509f7092f37d389e4`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3086301 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:205a9df45e4b3ae1b49c4ae6dfce82f9e9aef5bce06ac42f32221a061b402229`  
-		Last Modified: Wed, 02 Dec 2026 07:47:32 GMT  
+	-	`sha256:76973e3f43f609b963b071412c4f7777862be6b528c88105792ed000e083e181`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8913,7 +8913,7 @@ $ docker pull cassandra@sha256:b1d3f8ddce4467dfe520fc92d587043599c10c3eca1a9161a
 ## `cassandra:6.0-alpha2`
 
 ```console
-$ docker pull cassandra@sha256:5147df5506ccad58450c1aef85230a1b1498e129b9d1453cb77dbe0aebe536e3
+$ docker pull cassandra@sha256:ff2bf73c1ddcaff0fbf86b245284219ee9ba6d2a570dc84dbc394a36b0dcb1da
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9162,116 +9162,116 @@ $ docker pull cassandra@sha256:4986340cd4e4b5f4dd02bcf74400dd10ae0ab173e4ed07861
 ### `cassandra:6.0-alpha2` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:7c1672f91fa67e80a1b55772a191bcd613aae601a8cffe9e4882023b38298694
+$ docker pull cassandra@sha256:10ea9270827a8d9b15aa48dcf41aad4e1db91fa32769fa5f61281f4e375bc2f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **178.7 MB (178655330 bytes)**  
+-	Total Size: **178.8 MB (178752030 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d79d5795eb411d789edab337235263a8e5efa35f101d5e019cf8dce4710d7649`
+-	Image ID: `sha256:7e346a6e7a30fe236c8c2d7277793f7bc37082acbeecec48bb165fd391c77450`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 30 Nov 2026 22:35:55 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Mon, 30 Nov 2026 22:35:55 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=6.0-alpha2
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=64577a7e48068f6602396370765898364712cf22c95632c11e216b729c3db3e1eefe5d74ba173dd18a995b9c3964af455c0ca8bdecd3975120f3521754985734
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:840a6b1294de2cdc53c79038e5d741f3a17bb3546c87128fbce82e7a3ae58d1c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:08 GMT  
-		Size: 52.7 MB (52730813 bytes)  
+	-	`sha256:dfc36901bbc8ce541d91522ef89dc24d76276e2ecac3644ace0df6208ef8a829`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 52.7 MB (52730807 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b29406f52192b5905f383fcdec7301cd7d946fca8d0fede948b883e035314670`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0535f5fe32be1113a977b4f749b34c0f24433c8b88b87a1b2ac33b759958e91`  
-		Last Modified: Mon, 30 Nov 2026 22:37:10 GMT  
-		Size: 74.3 MB (74340609 bytes)  
+	-	`sha256:0091ba33bcb951ea4d783585d7feadfe1d0ba0f3e576bb48353ca21b62a16b32`  
+		Last Modified: Sat, 19 Dec 2026 09:52:33 GMT  
+		Size: 74.3 MB (74343564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:47f67d337e644670d98c25e4da08a2f275a6e364910ee3d25b19d731a2fc592b`  
-		Last Modified: Mon, 30 Nov 2026 22:37:09 GMT  
-		Size: 1.2 KB (1222 bytes)  
+	-	`sha256:b0d26840323450ce70793b3abcd5ebf158f5b39bd8d1be674075a5b5026f30c0`  
+		Last Modified: Sat, 19 Dec 2026 09:52:33 GMT  
+		Size: 1.2 KB (1223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:6.0-alpha2` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:90546e401e5675e23a527dda3493b5ee441a9d8bad9ccd3b5c62a5bff356e47f
+$ docker pull cassandra@sha256:33c6502dbf5cd17001962b78f3d88720fdd76214e1f249f265ca54ec92f869eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3023153 bytes)**  
+-	Total Size: **3.1 MB (3122246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b045faf1f8eda6a48cd103096d9db2cbffd6e02a364f5f14fe7c565b187fd3b4`
+-	Image ID: `sha256:6f3bfbacf29124a9d787ea9fe39f0b98b0d78229b5a2fccc12f5178bd641dc04`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a645211ee47fcddf0291d57f0283fed9f6946b812f24fc2d37061b88b64aabe4`  
-		Last Modified: Wed, 02 Dec 2026 07:47:32 GMT  
-		Size: 3.0 MB (2987208 bytes)  
+	-	`sha256:29d9b123492b74293b590139f3024eef22459b622c24046509f7092f37d389e4`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3086301 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:205a9df45e4b3ae1b49c4ae6dfce82f9e9aef5bce06ac42f32221a061b402229`  
-		Last Modified: Wed, 02 Dec 2026 07:47:32 GMT  
+	-	`sha256:76973e3f43f609b963b071412c4f7777862be6b528c88105792ed000e083e181`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9394,7 +9394,7 @@ $ docker pull cassandra@sha256:b1d3f8ddce4467dfe520fc92d587043599c10c3eca1a9161a
 ## `cassandra:6.0-alpha2-trixie`
 
 ```console
-$ docker pull cassandra@sha256:5147df5506ccad58450c1aef85230a1b1498e129b9d1453cb77dbe0aebe536e3
+$ docker pull cassandra@sha256:ff2bf73c1ddcaff0fbf86b245284219ee9ba6d2a570dc84dbc394a36b0dcb1da
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9643,116 +9643,116 @@ $ docker pull cassandra@sha256:4986340cd4e4b5f4dd02bcf74400dd10ae0ab173e4ed07861
 ### `cassandra:6.0-alpha2-trixie` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:7c1672f91fa67e80a1b55772a191bcd613aae601a8cffe9e4882023b38298694
+$ docker pull cassandra@sha256:10ea9270827a8d9b15aa48dcf41aad4e1db91fa32769fa5f61281f4e375bc2f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **178.7 MB (178655330 bytes)**  
+-	Total Size: **178.8 MB (178752030 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d79d5795eb411d789edab337235263a8e5efa35f101d5e019cf8dce4710d7649`
+-	Image ID: `sha256:7e346a6e7a30fe236c8c2d7277793f7bc37082acbeecec48bb165fd391c77450`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 30 Nov 2026 22:35:55 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Mon, 30 Nov 2026 22:35:55 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=6.0-alpha2
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=64577a7e48068f6602396370765898364712cf22c95632c11e216b729c3db3e1eefe5d74ba173dd18a995b9c3964af455c0ca8bdecd3975120f3521754985734
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:840a6b1294de2cdc53c79038e5d741f3a17bb3546c87128fbce82e7a3ae58d1c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:08 GMT  
-		Size: 52.7 MB (52730813 bytes)  
+	-	`sha256:dfc36901bbc8ce541d91522ef89dc24d76276e2ecac3644ace0df6208ef8a829`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 52.7 MB (52730807 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b29406f52192b5905f383fcdec7301cd7d946fca8d0fede948b883e035314670`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0535f5fe32be1113a977b4f749b34c0f24433c8b88b87a1b2ac33b759958e91`  
-		Last Modified: Mon, 30 Nov 2026 22:37:10 GMT  
-		Size: 74.3 MB (74340609 bytes)  
+	-	`sha256:0091ba33bcb951ea4d783585d7feadfe1d0ba0f3e576bb48353ca21b62a16b32`  
+		Last Modified: Sat, 19 Dec 2026 09:52:33 GMT  
+		Size: 74.3 MB (74343564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:47f67d337e644670d98c25e4da08a2f275a6e364910ee3d25b19d731a2fc592b`  
-		Last Modified: Mon, 30 Nov 2026 22:37:09 GMT  
-		Size: 1.2 KB (1222 bytes)  
+	-	`sha256:b0d26840323450ce70793b3abcd5ebf158f5b39bd8d1be674075a5b5026f30c0`  
+		Last Modified: Sat, 19 Dec 2026 09:52:33 GMT  
+		Size: 1.2 KB (1223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:6.0-alpha2-trixie` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:90546e401e5675e23a527dda3493b5ee441a9d8bad9ccd3b5c62a5bff356e47f
+$ docker pull cassandra@sha256:33c6502dbf5cd17001962b78f3d88720fdd76214e1f249f265ca54ec92f869eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3023153 bytes)**  
+-	Total Size: **3.1 MB (3122246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b045faf1f8eda6a48cd103096d9db2cbffd6e02a364f5f14fe7c565b187fd3b4`
+-	Image ID: `sha256:6f3bfbacf29124a9d787ea9fe39f0b98b0d78229b5a2fccc12f5178bd641dc04`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a645211ee47fcddf0291d57f0283fed9f6946b812f24fc2d37061b88b64aabe4`  
-		Last Modified: Wed, 02 Dec 2026 07:47:32 GMT  
-		Size: 3.0 MB (2987208 bytes)  
+	-	`sha256:29d9b123492b74293b590139f3024eef22459b622c24046509f7092f37d389e4`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3086301 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:205a9df45e4b3ae1b49c4ae6dfce82f9e9aef5bce06ac42f32221a061b402229`  
-		Last Modified: Wed, 02 Dec 2026 07:47:32 GMT  
+	-	`sha256:76973e3f43f609b963b071412c4f7777862be6b528c88105792ed000e083e181`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9875,7 +9875,7 @@ $ docker pull cassandra@sha256:b1d3f8ddce4467dfe520fc92d587043599c10c3eca1a9161a
 ## `cassandra:6.0-trixie`
 
 ```console
-$ docker pull cassandra@sha256:5147df5506ccad58450c1aef85230a1b1498e129b9d1453cb77dbe0aebe536e3
+$ docker pull cassandra@sha256:ff2bf73c1ddcaff0fbf86b245284219ee9ba6d2a570dc84dbc394a36b0dcb1da
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10124,116 +10124,116 @@ $ docker pull cassandra@sha256:4986340cd4e4b5f4dd02bcf74400dd10ae0ab173e4ed07861
 ### `cassandra:6.0-trixie` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:7c1672f91fa67e80a1b55772a191bcd613aae601a8cffe9e4882023b38298694
+$ docker pull cassandra@sha256:10ea9270827a8d9b15aa48dcf41aad4e1db91fa32769fa5f61281f4e375bc2f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **178.7 MB (178655330 bytes)**  
+-	Total Size: **178.8 MB (178752030 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d79d5795eb411d789edab337235263a8e5efa35f101d5e019cf8dce4710d7649`
+-	Image ID: `sha256:7e346a6e7a30fe236c8c2d7277793f7bc37082acbeecec48bb165fd391c77450`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 30 Nov 2026 22:35:55 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Mon, 30 Nov 2026 22:35:55 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=6.0-alpha2
-# Mon, 30 Nov 2026 22:35:56 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=64577a7e48068f6602396370765898364712cf22c95632c11e216b729c3db3e1eefe5d74ba173dd18a995b9c3964af455c0ca8bdecd3975120f3521754985734
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Mon, 30 Nov 2026 22:36:34 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:840a6b1294de2cdc53c79038e5d741f3a17bb3546c87128fbce82e7a3ae58d1c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:08 GMT  
-		Size: 52.7 MB (52730813 bytes)  
+	-	`sha256:dfc36901bbc8ce541d91522ef89dc24d76276e2ecac3644ace0df6208ef8a829`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 52.7 MB (52730807 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b29406f52192b5905f383fcdec7301cd7d946fca8d0fede948b883e035314670`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0535f5fe32be1113a977b4f749b34c0f24433c8b88b87a1b2ac33b759958e91`  
-		Last Modified: Mon, 30 Nov 2026 22:37:10 GMT  
-		Size: 74.3 MB (74340609 bytes)  
+	-	`sha256:0091ba33bcb951ea4d783585d7feadfe1d0ba0f3e576bb48353ca21b62a16b32`  
+		Last Modified: Sat, 19 Dec 2026 09:52:33 GMT  
+		Size: 74.3 MB (74343564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:47f67d337e644670d98c25e4da08a2f275a6e364910ee3d25b19d731a2fc592b`  
-		Last Modified: Mon, 30 Nov 2026 22:37:09 GMT  
-		Size: 1.2 KB (1222 bytes)  
+	-	`sha256:b0d26840323450ce70793b3abcd5ebf158f5b39bd8d1be674075a5b5026f30c0`  
+		Last Modified: Sat, 19 Dec 2026 09:52:33 GMT  
+		Size: 1.2 KB (1223 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:6.0-trixie` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:90546e401e5675e23a527dda3493b5ee441a9d8bad9ccd3b5c62a5bff356e47f
+$ docker pull cassandra@sha256:33c6502dbf5cd17001962b78f3d88720fdd76214e1f249f265ca54ec92f869eb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3023153 bytes)**  
+-	Total Size: **3.1 MB (3122246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b045faf1f8eda6a48cd103096d9db2cbffd6e02a364f5f14fe7c565b187fd3b4`
+-	Image ID: `sha256:6f3bfbacf29124a9d787ea9fe39f0b98b0d78229b5a2fccc12f5178bd641dc04`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a645211ee47fcddf0291d57f0283fed9f6946b812f24fc2d37061b88b64aabe4`  
-		Last Modified: Wed, 02 Dec 2026 07:47:32 GMT  
-		Size: 3.0 MB (2987208 bytes)  
+	-	`sha256:29d9b123492b74293b590139f3024eef22459b622c24046509f7092f37d389e4`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3086301 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:205a9df45e4b3ae1b49c4ae6dfce82f9e9aef5bce06ac42f32221a061b402229`  
-		Last Modified: Wed, 02 Dec 2026 07:47:32 GMT  
+	-	`sha256:76973e3f43f609b963b071412c4f7777862be6b528c88105792ed000e083e181`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 35.9 KB (35945 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10356,7 +10356,7 @@ $ docker pull cassandra@sha256:b1d3f8ddce4467dfe520fc92d587043599c10c3eca1a9161a
 ## `cassandra:latest`
 
 ```console
-$ docker pull cassandra@sha256:f9eab0b0ae0b53ba578c1f651b0fce5d87d3fd9499de14dc5f3f67b83851c7ef
+$ docker pull cassandra@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10723,117 +10723,117 @@ $ docker pull cassandra@sha256:f43c18bf6544d08b5e048d0d5952492b8f7f7affc5e8d2fd7
 ### `cassandra:latest` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:2ed9e325135bf42c1089e3dca95e7ea1f0bb36756a9dd03a9b1ba39015b14842
+$ docker pull cassandra@sha256:9972af82b763dc2a9b04252e089855d473a7f54e6d31d0782dcb14d3f4b12a58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.5 MB (172513045 bytes)**  
+-	Total Size: **172.6 MB (172610908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a8ee3c5f57a5787a393f0206fd6bcf15471ad8ba352ffaa0990df90cfa6de2c`
+-	Image ID: `sha256:594149810b584bd071b973bca52ab6e2c55053f8d59b27f84ea8f7af1d3f58aa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=5.0.9
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1a0c969f31e7bb5d3b41a4b04f61359ba2fd180e2ddfb5cddd3bd65a733896a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:23 GMT  
-		Size: 47.0 MB (46982316 bytes)  
+	-	`sha256:18e751ed9d7f10c29c7d70472ad439ebadc4188be16188ac7206c77b462dc167`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 47.0 MB (46982317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad56f161b5c6af9c504f8b54207609ed1df1bfc28cede2ab66913af41b16f7d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea1e374cde65640f220da3bbad2ed7c11a823182660d5a6649b7edb9f5a6658e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:24 GMT  
-		Size: 73.9 MB (73946823 bytes)  
+	-	`sha256:b4c5fb8c7655298cc8d44a1be18855345e4d409ab9b2caf2d7a4a86a8a2d1351`  
+		Last Modified: Sat, 19 Dec 2026 09:52:34 GMT  
+		Size: 74.0 MB (73950934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:666283bcdae42af3bc08681dc5ac38ea745e069b69e5f3ae7118f92524f714fa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 1.2 KB (1220 bytes)  
+	-	`sha256:9d58d3caf95d39785b7838ab2e6f6283a6d58b12d23e0a9b57a613f4d6dbc6ee`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:latest` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:e8f0983bb0a2c48bc095ab7749f5fc1090d331e8c1907ddce0ea62bbcb0941a8
+$ docker pull cassandra@sha256:07162d6986670c72e84aa3cdd21f65d4e8ac2d7aa12452c4cc4c3b6a4451ec03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3015282 bytes)**  
+-	Total Size: **3.1 MB (3108018 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4f341ed89d8ed39777cfe778bb311f6121d1d05cc6142e0ab820053874edde2`
+-	Image ID: `sha256:e239fca96c47706323aeac2224552f7377971d02d56fcbd063c3f9db2899af9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a75910a216c55ef558ab6867b7463b9ff8e0fe2d054ff42242cf8744ec6bd548`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 3.0 MB (2978132 bytes)  
+	-	`sha256:6bbd4caea9184b666b4d57996d1dd14da3976c50b76a90a7659b5ac260c29910`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3070869 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b13c8153e67688248b14e4bca13de2e1c58e004a2ed64dd6667daf21b094b069`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 37.1 KB (37150 bytes)  
+	-	`sha256:c9b8c2cf606cf09a4443f9b4303af66d43f015262a7b637471377554cc00aadf`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 37.1 KB (37149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `cassandra:latest` - linux; s390x
@@ -10955,7 +10955,7 @@ $ docker pull cassandra@sha256:70779c396d3dfecd69e2e9827de96dacfbe3f3b3d11bd29d0
 ## `cassandra:trixie`
 
 ```console
-$ docker pull cassandra@sha256:f9eab0b0ae0b53ba578c1f651b0fce5d87d3fd9499de14dc5f3f67b83851c7ef
+$ docker pull cassandra@sha256:f65a731d1f9cb554205ef5af05ee62b7607076b4b63e4606f52319e84b53db6f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11322,117 +11322,117 @@ $ docker pull cassandra@sha256:f43c18bf6544d08b5e048d0d5952492b8f7f7affc5e8d2fd7
 ### `cassandra:trixie` - linux; ppc64le
 
 ```console
-$ docker pull cassandra@sha256:2ed9e325135bf42c1089e3dca95e7ea1f0bb36756a9dd03a9b1ba39015b14842
+$ docker pull cassandra@sha256:9972af82b763dc2a9b04252e089855d473a7f54e6d31d0782dcb14d3f4b12a58
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.5 MB (172513045 bytes)**  
+-	Total Size: **172.6 MB (172610908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0a8ee3c5f57a5787a393f0206fd6bcf15471ad8ba352ffaa0990df90cfa6de2c`
+-	Image ID: `sha256:594149810b584bd071b973bca52ab6e2c55053f8d59b27f84ea8f7af1d3f58aa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["cassandra","-f"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Mon, 30 Nov 2026 22:35:06 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:49:29 GMT
 RUN set -eux; 	groupadd -r cassandra --gid=999; 	useradd -r -g cassandra --uid=999 cassandra # buildkit
-# Mon, 30 Nov 2026 22:35:26 GMT
+# Sat, 19 Dec 2026 09:49:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libjemalloc2 		procps 		python3 		iproute2 		numactl 	; 	rm -rf /var/lib/apt/lists/*; 	libjemalloc="$(readlink -e /usr/lib/*/libjemalloc.so.2)"; 	ln -sT "$libjemalloc" /usr/local/lib/libjemalloc.so; 	ldconfig # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV GOSU_VERSION=1.19
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Mon, 30 Nov 2026 22:35:54 GMT
+# Sat, 19 Dec 2026 09:50:09 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Wed, 02 Dec 2026 07:47:11 GMT
+# Sat, 19 Dec 2026 09:50:11 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 RUN java --version # buildkit
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_HOME=/opt/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_CONF=/etc/cassandra
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV PATH=/opt/cassandra/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV GPG_KEYS=CEC86BB4A0BA9D0F90397CAEF8358FA2F2833C93 	C4965EE9E3015D192CCCF2B6F758CE318D77295D 	5AED1BF378E9A19DADE1BCB34BD736A82B5C1B00 	514A2AD631A57A16DD0047EC749D6EEC0353B12C 	A26E528B271F19B9E5D8E19EA278B781FE4B2BDA 	A4C465FEA0C552561A392A61E91335D77E3E87CB 	9E66CEC6106D578D0B1EB9BFF1000962B7F6840C 	C4009872C59B49561310D966D0062876AF30F054 	B7842CDAF36E6A3214FAE35D5E85B9AE0B84C041 	3E9C876907A560ACA00964F363E9BAD215BBF5F0 	F8B7FD00E05C932991A2CD6150EE103D162C5A55 	7464AAD9068241C50BA6A26232F35CB2F546D93E 	CEC5C50B9C629EF0F5AB2706650B72EB14CCD622
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_VERSION=5.0.9
-# Wed, 02 Dec 2026 07:47:12 GMT
+# Sat, 19 Dec 2026 09:50:12 GMT
 ENV CASSANDRA_SHA512=beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates gnupg wget; 	rm -rf /var/lib/apt/lists/*; 		ddist() { 		local f="$1"; shift; 		local distFile="$1"; shift; 		local success=; 		local distUrl=; 		for distUrl in 			https://dlcdn.apache.org/ 			https://archive.apache.org/dist/ 		; do 			if wget --progress=dot:giga -O "$f" "$distUrl$distFile" && [ -s "$f" ]; then 				success=1; 				break; 			fi; 		done; 		[ -n "$success" ]; 	}; 		ddist 'cassandra-bin.tgz' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz"; 	echo "$CASSANDRA_SHA512 *cassandra-bin.tgz" | sha512sum --check --strict -; 		ddist 'cassandra-bin.tgz.asc' "cassandra/$CASSANDRA_VERSION/apache-cassandra-$CASSANDRA_VERSION-bin.tar.gz.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify cassandra-bin.tgz.asc cassandra-bin.tgz; 	rm -rf "$GNUPGHOME"; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		mkdir -p "$CASSANDRA_HOME"; 	tar --extract --file cassandra-bin.tgz --directory "$CASSANDRA_HOME" --strip-components 1; 	rm cassandra-bin.tgz*; 		[ ! -e "$CASSANDRA_CONF" ]; 	mv "$CASSANDRA_HOME/conf" "$CASSANDRA_CONF"; 	ln -sT "$CASSANDRA_CONF" "$CASSANDRA_HOME/conf"; 		dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		ppc64el) 			grep -- '^-Xss256k$' "$CASSANDRA_CONF/jvm-server.options"; 			sed -ri 's/^-Xss256k$/-Xss512k/' "$CASSANDRA_CONF/jvm-server.options"; 			grep -- '^-Xss512k$' "$CASSANDRA_CONF/jvm-server.options"; 			;; 	esac; 		mkdir -p "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chown -R cassandra:cassandra "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod 1777 "$CASSANDRA_CONF" /var/lib/cassandra /var/log/cassandra; 	chmod -R a+rwX "$CASSANDRA_CONF"; 	ln -sT /var/lib/cassandra "$CASSANDRA_HOME/data"; 	ln -sT /var/log/cassandra "$CASSANDRA_HOME/logs"; 		cassandra -v # buildkit
-# Wed, 02 Dec 2026 07:47:54 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 VOLUME [/var/lib/cassandra]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 EXPOSE map[7000/tcp:{} 7001/tcp:{} 7199/tcp:{} 9042/tcp:{} 9160/tcp:{}]
-# Wed, 02 Dec 2026 07:47:55 GMT
+# Sat, 19 Dec 2026 09:50:55 GMT
 CMD ["cassandra" "-f"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f7862e8c9c825338c67557f438cb332aba8f910d6854833e2d9f2a44ba7a367`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
+	-	`sha256:5dc215154b52f95e8a5eb7986320d18095fa338d45b63dae2e92810a29b135c8`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
 		Size: 1.1 KB (1108 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:571b6795498bde00f48fea048ed3ea71d6dd54f633dc09c03d7ec287329e0041`  
-		Last Modified: Mon, 30 Nov 2026 22:37:07 GMT  
-		Size: 16.7 MB (16661660 bytes)  
+	-	`sha256:4bd770761fbd844bae4d12929f765f6c02548c0234a404604e783c19fc4de267`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 16.7 MB (16665846 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a411d8c19b9dfa5f42cec71209527787fb7d1b97f96d6daeb8dc482fe93f651c`  
-		Last Modified: Mon, 30 Nov 2026 22:37:06 GMT  
-		Size: 1.3 MB (1267153 bytes)  
+	-	`sha256:8b7d5b675ee9f4674b56216974046fa4d5f26cfb1bfda19481f1091ebf5e9e93`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 1.3 MB (1271016 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1a0c969f31e7bb5d3b41a4b04f61359ba2fd180e2ddfb5cddd3bd65a733896a`  
-		Last Modified: Wed, 02 Dec 2026 07:48:23 GMT  
-		Size: 47.0 MB (46982316 bytes)  
+	-	`sha256:18e751ed9d7f10c29c7d70472ad439ebadc4188be16188ac7206c77b462dc167`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 47.0 MB (46982317 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad56f161b5c6af9c504f8b54207609ed1df1bfc28cede2ab66913af41b16f7d`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 126.0 B  
+	-	`sha256:d7a24435a0c6c26ed6baf2de3f5740478742ffc4d5167e66e2742caaa85de59f`  
+		Last Modified: Sat, 19 Dec 2026 09:52:31 GMT  
+		Size: 127.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea1e374cde65640f220da3bbad2ed7c11a823182660d5a6649b7edb9f5a6658e`  
-		Last Modified: Wed, 02 Dec 2026 07:48:24 GMT  
-		Size: 73.9 MB (73946823 bytes)  
+	-	`sha256:b4c5fb8c7655298cc8d44a1be18855345e4d409ab9b2caf2d7a4a86a8a2d1351`  
+		Last Modified: Sat, 19 Dec 2026 09:52:34 GMT  
+		Size: 74.0 MB (73950934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:666283bcdae42af3bc08681dc5ac38ea745e069b69e5f3ae7118f92524f714fa`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 1.2 KB (1220 bytes)  
+	-	`sha256:9d58d3caf95d39785b7838ab2e6f6283a6d58b12d23e0a9b57a613f4d6dbc6ee`  
+		Last Modified: Sat, 19 Dec 2026 09:52:32 GMT  
+		Size: 1.2 KB (1221 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `cassandra:trixie` - unknown; unknown
 
 ```console
-$ docker pull cassandra@sha256:e8f0983bb0a2c48bc095ab7749f5fc1090d331e8c1907ddce0ea62bbcb0941a8
+$ docker pull cassandra@sha256:07162d6986670c72e84aa3cdd21f65d4e8ac2d7aa12452c4cc4c3b6a4451ec03
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.0 MB (3015282 bytes)**  
+-	Total Size: **3.1 MB (3108018 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4f341ed89d8ed39777cfe778bb311f6121d1d05cc6142e0ab820053874edde2`
+-	Image ID: `sha256:e239fca96c47706323aeac2224552f7377971d02d56fcbd063c3f9db2899af9f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a75910a216c55ef558ab6867b7463b9ff8e0fe2d054ff42242cf8744ec6bd548`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 3.0 MB (2978132 bytes)  
+	-	`sha256:6bbd4caea9184b666b4d57996d1dd14da3976c50b76a90a7659b5ac260c29910`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 3.1 MB (3070869 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b13c8153e67688248b14e4bca13de2e1c58e004a2ed64dd6667daf21b094b069`  
-		Last Modified: Wed, 02 Dec 2026 07:48:21 GMT  
-		Size: 37.1 KB (37150 bytes)  
+	-	`sha256:c9b8c2cf606cf09a4443f9b4303af66d43f015262a7b637471377554cc00aadf`  
+		Last Modified: Sat, 19 Dec 2026 09:52:30 GMT  
+		Size: 37.1 KB (37149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `cassandra:trixie` - linux; s390x
