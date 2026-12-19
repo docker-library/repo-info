@@ -10,7 +10,7 @@
 ## `swipl:11.0.2`
 
 ```console
-$ docker pull swipl@sha256:9d75ca7399e2b890184b3c731fc0e2bbb8cad4a54fa670de4c8e0b41a04198aa
+$ docker pull swipl@sha256:0aec77a2a25bf5da50d109fed92033fad0d7206299bb2fc15e5f9a6453aa257a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -90,65 +90,65 @@ $ docker pull swipl@sha256:19029f54b28a115b8d7bd42c3fef3344424ab8d6111ca69975ac9
 ### `swipl:11.0.2` - linux; arm variant v7
 
 ```console
-$ docker pull swipl@sha256:62d13ee5c3556ac5d85a67eead09e37c3d2cdf0f380374d8e36a7bd186c3ed00
+$ docker pull swipl@sha256:b5913573ef2f2350d8fd7fc7e1e536f914a8db9f4a7bf8f04582f0519bc5a113
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **100.1 MB (100131160 bytes)**  
+-	Total Size: **92.4 MB (92395841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27e56463f3bfbbd066ab2842d91e6288cb44cab8f58f90e04bc2f1ec69d9a47a`
+-	Image ID: `sha256:ced197335f1ee0179a1a22d1215028e1ac1148243e0e04456e74c5a785ae773b`
 -	Default Command: `["swipl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 21:07:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:18:58 GMT
 LABEL maintainer=Dave Curylo <dave@curylo.org>, Michael Hendricks <michael@ndrix.org>
-# Tue, 08 Dec 2026 21:07:18 GMT
+# Sat, 19 Dec 2026 03:18:58 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends     libtcmalloc-minimal4t64     libarchive13t64     libyaml-0-2     libgmp10     libutf8proc3     libossp-uuid16     libssl3t64     ca-certificates     libdb5.3t64     libpcre2-8-0     libgeos-c1t64     libspatialindex8     libspatialindex-c8     libodbc2     libodbccr2     odbc-postgresql     tdsodbc     libmariadbclient-dev-compat     libsqlite3-0     libserd-0-0     python3     libpython3.13     libraptor2-0 &&     dpkgArch="$(dpkg --print-architecture)" &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 21:07:18 GMT
+# Sat, 19 Dec 2026 03:18:58 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 21:10:04 GMT
+# Sat, 19 Dec 2026 03:21:56 GMT
 RUN set -eux;     SWIPL_VER=11.0.2;     SWIPL_CHECKSUM=3b5cb671c550fafedf6df32e5d93239084ca7d528e12b3fd9e1f6c1b23e25907;     BUILD_DEPS='make cmake ninja-build gcc g++ wget git pkg-config m4 libtool automake autoconf libutf8proc-dev libarchive-dev libgmp-dev libossp-uuid-dev libpcre2-dev libreadline-dev libedit-dev libssl-dev zlib1g-dev libdb-dev unixodbc-dev libsqlite3-dev libserd-dev libraptor2-dev libyaml-dev libgoogle-perftools-dev libpython3-dev';     dpkgArch="$(dpkg --print-architecture)";     apt-get update; apt-get install -y --no-install-recommends $BUILD_DEPS; rm -rf /var/lib/apt/lists/*;     mkdir /tmp/src;     cd /tmp/src;     wget -q https://www.swi-prolog.org/download/stable/src/swipl-$SWIPL_VER.tar.gz;     echo "$SWIPL_CHECKSUM  swipl-$SWIPL_VER.tar.gz" >> swipl-$SWIPL_VER.tar.gz-CHECKSUM;     sha256sum -c swipl-$SWIPL_VER.tar.gz-CHECKSUM;     tar -xzf swipl-$SWIPL_VER.tar.gz;     mkdir swipl-$SWIPL_VER/build;     cd swipl-$SWIPL_VER/build;     cmake -DCMAKE_BUILD_TYPE=PGO           -DSWIPL_PACKAGES_GUI=OFF 	  -DSWIPL_PACKAGES_JAVA=OFF 	  -DCMAKE_INSTALL_PREFIX=/usr 	  -G Ninja           ..;     ninja;     ninja install;     rm -rf /tmp/src;     mkdir -p /usr/share/swi-prolog/pack;     cd /usr/share/swi-prolog/pack;     echo ":- multifile prolog:build_environment/2." > env.pl;     echo "prolog:build_environment('PORTABLE', '1')." >> env.pl;     install_addin () {         git clone "$2" "$1";         git -C "$1" checkout -q "$3";         if [ "$1" = 'prosqlite' ]; then rm -rf "$1/lib"; fi;         swipl -g "pack_rebuild($1)" -t halt env.pl;         find "$1" -mindepth 1 -maxdepth 1 ! -name lib ! -name prolog ! -name pack.pl -exec rm -rf {} +;         find "$1" -name .git -exec rm -rf {} +;         find "$1" -name '*.so' -exec strip {} +;     };     dpkgArch="$(dpkg --print-architecture)";     install_addin prosqlite https://github.com/nicos-angelopoulos/prosqlite.git 831482c8f267e002147dc482c4e6509f9e27d97e;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin rocksdb https://github.com/JanWielemaker/rocksdb.git d1463581484ec794d92700f88cee431b257f33dc;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin hdt https://github.com/JanWielemaker/hdt.git ba23ea9aa4e22fcd1fc1ea3431950ef3e9375551;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin rserve_client https://github.com/JanWielemaker/rserve_client.git c6ef865f1cd9fe393213dd273fce13e96e4cb249;     apt-get purge -y --auto-remove $BUILD_DEPS # buildkit
-# Tue, 08 Dec 2026 21:10:04 GMT
+# Sat, 19 Dec 2026 03:21:56 GMT
 CMD ["swipl"]
 ```
 
 -	Layers:
-	-	`sha256:c720f3b38fb800619bf9fa0d867869c69ddd3a3f80e5316158c99a0cbe84f60f`  
-		Last Modified: Tue, 24 Nov 2026 03:40:47 GMT  
-		Size: 26.3 MB (26262460 bytes)  
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0018507dfe0703f5eeb076fca91d5cc2a17cf2bfc44d8b6afb89e041f4efa0ca`  
-		Last Modified: Tue, 08 Dec 2026 21:10:17 GMT  
-		Size: 54.5 MB (54534986 bytes)  
+	-	`sha256:7f19c57efa301fb5268aa50d5a5a966248123f9931760829837576400c1a8477`  
+		Last Modified: Sat, 19 Dec 2026 03:22:09 GMT  
+		Size: 47.0 MB (47007770 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:652103182488e7f92547015cb731e259a06859058e944c2d5288102ceea125b8`  
-		Last Modified: Tue, 08 Dec 2026 21:10:17 GMT  
-		Size: 19.3 MB (19333714 bytes)  
+	-	`sha256:f33c1d1c2693745bd0f42db606f0939e078315a013ffc08aaa914051e7d911e5`  
+		Last Modified: Sat, 19 Dec 2026 03:22:08 GMT  
+		Size: 19.0 MB (19039331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swipl:11.0.2` - unknown; unknown
 
 ```console
-$ docker pull swipl@sha256:db4f300c5cff7a4314108209c7ab8f8aeb9593429af2f071e8d79f32ba63425c
+$ docker pull swipl@sha256:e598e5520d7f06961107db5c6f6382ae159caf4efd2fc4c57977e9ab176ec418
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3053780 bytes)**  
+-	Total Size: **3.1 MB (3076185 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20cc4c701bfa66f2122134511eff2911261998e9c4a871d8f5ed8a8f3261e8b1`
+-	Image ID: `sha256:2f02fe38186e60d4e3ea10e919a01b580d50577686cf99d16e5b65e01401f4c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fbd7b3096af3452763572cee70c83065556ebb51ffada409be13349f141e0a92`  
-		Last Modified: Tue, 08 Dec 2026 21:10:16 GMT  
-		Size: 3.0 MB (3035571 bytes)  
+	-	`sha256:ba51ef2226fb2b1fc5173ed05f0737c954d3bafea19bc858d84a23104fe2187a`  
+		Last Modified: Sat, 19 Dec 2026 03:22:07 GMT  
+		Size: 3.1 MB (3057976 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6c33c51b53fbc0f3ff1b4a02951cd81a90bc42d268af7daa92b05f006d917873`  
-		Last Modified: Tue, 08 Dec 2026 21:10:16 GMT  
+	-	`sha256:8312c5562acb41cb659ddaa8de859f784909f29544d2eeea3d693332aed56234`  
+		Last Modified: Sat, 19 Dec 2026 03:22:07 GMT  
 		Size: 18.2 KB (18209 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -220,7 +220,7 @@ $ docker pull swipl@sha256:a20b221f5a302479e542a971952c4af0a62c5101770de5d06ec3e
 ## `swipl:11.1.2`
 
 ```console
-$ docker pull swipl@sha256:5e7aaffd3982dc5a041409de36d8601a5a3e130e7075ce7c2c38e43437993124
+$ docker pull swipl@sha256:ab8811ca691f769affadaa046d6fe256f9f77dc7823a9ae65999d899196e11ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -300,65 +300,65 @@ $ docker pull swipl@sha256:15321187f1598128ba8acfc75727fd815136248948937ffce760c
 ### `swipl:11.1.2` - linux; arm variant v7
 
 ```console
-$ docker pull swipl@sha256:f68d9edfdfc3f89699962b26b586f2c7ecbc026265f45e98f2193c42e2376cd5
+$ docker pull swipl@sha256:c4f6bc17883a34adeec72b27a61debe6fd969ff58953a11dbb6aaaa98ccb118e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **100.8 MB (100816695 bytes)**  
+-	Total Size: **93.1 MB (93076336 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:300bc156c13dae31dde5414db9bbf6b6843c0e319c9890514306649fd373c115`
+-	Image ID: `sha256:300ce08e62f09d51c45de65d7d30a7d59cbcd523c5baf3766dc1291444c5f791`
 -	Default Command: `["swipl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1795392000'
-# Thu, 17 Dec 2026 19:42:46 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:18:56 GMT
 LABEL maintainer=Dave Curylo <dave@curylo.org>, Michael Hendricks <michael@ndrix.org>
-# Thu, 17 Dec 2026 19:42:46 GMT
+# Sat, 19 Dec 2026 03:18:56 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends     libtcmalloc-minimal4t64     libarchive13t64     libyaml-0-2     libgmp10     libutf8proc3     libossp-uuid16     libssl3t64     ca-certificates     libdb5.3t64     libpcre2-8-0     libgeos-c1t64     libspatialindex8     libspatialindex-c8     libodbc2     libodbccr2     odbc-postgresql     tdsodbc     libmariadbclient-dev-compat     libsqlite3-0     libserd-0-0     python3     libpython3.13     libraptor2-0 &&     dpkgArch="$(dpkg --print-architecture)" &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 19:42:46 GMT
+# Sat, 19 Dec 2026 03:18:56 GMT
 ENV LANG=C.UTF-8
-# Thu, 17 Dec 2026 19:46:12 GMT
+# Sat, 19 Dec 2026 03:22:32 GMT
 RUN set -eux;     SWIPL_VER=11.1.2;     SWIPL_CHECKSUM=8c797f864d00234d02b52f988e2d025cf6cfae105bd123f22401d6d1af459ff1;     BUILD_DEPS='make cmake ninja-build gcc g++ wget git pkg-config m4 libtool automake autoconf libutf8proc-dev libarchive-dev libgmp-dev libossp-uuid-dev libpcre2-dev libreadline-dev libedit-dev libssl-dev zlib1g-dev libdb-dev unixodbc-dev libsqlite3-dev libserd-dev libraptor2-dev libyaml-dev libgoogle-perftools-dev libpython3-dev';     dpkgArch="$(dpkg --print-architecture)";     apt-get update; apt-get install -y --no-install-recommends $BUILD_DEPS; rm -rf /var/lib/apt/lists/*;     mkdir /tmp/src;     cd /tmp/src;     wget -q https://www.swi-prolog.org/download/devel/src/swipl-$SWIPL_VER.tar.gz;     echo "$SWIPL_CHECKSUM  swipl-$SWIPL_VER.tar.gz" >> swipl-$SWIPL_VER.tar.gz-CHECKSUM;     sha256sum -c swipl-$SWIPL_VER.tar.gz-CHECKSUM;     tar -xzf swipl-$SWIPL_VER.tar.gz;     mkdir swipl-$SWIPL_VER/build;     cd swipl-$SWIPL_VER/build;     cmake -DCMAKE_BUILD_TYPE=PGO           -DSWIPL_PACKAGES_GUI=OFF 	  -DSWIPL_PACKAGES_JAVA=OFF 	  -DCMAKE_INSTALL_PREFIX=/usr 	  -G Ninja           ..;     ninja;     ninja install;     rm -rf /tmp/src;     mkdir -p /usr/share/swi-prolog/pack;     cd /usr/share/swi-prolog/pack;     echo ":- multifile prolog:build_environment/2." > env.pl;     echo "prolog:build_environment('PORTABLE', '1')." >> env.pl;     install_addin () {         git clone "$2" "$1";         git -C "$1" checkout -q "$3";         if [ "$1" = 'prosqlite' ]; then rm -rf "$1/lib"; fi;         swipl -g "pack_rebuild($1)" -t halt env.pl;         find "$1" -mindepth 1 -maxdepth 1 ! -name lib ! -name prolog ! -name pack.pl -exec rm -rf {} +;         find "$1" -name .git -exec rm -rf {} +;         find "$1" -name '*.so' -exec strip {} +;     };     dpkgArch="$(dpkg --print-architecture)";     install_addin prosqlite https://github.com/nicos-angelopoulos/prosqlite.git 831482c8f267e002147dc482c4e6509f9e27d97e;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin rocksdb https://github.com/JanWielemaker/rocksdb.git d1463581484ec794d92700f88cee431b257f33dc;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin hdt https://github.com/JanWielemaker/hdt.git ba23ea9aa4e22fcd1fc1ea3431950ef3e9375551;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin rserve_client https://github.com/JanWielemaker/rserve_client.git c6ef865f1cd9fe393213dd273fce13e96e4cb249;     apt-get purge -y --auto-remove $BUILD_DEPS # buildkit
-# Thu, 17 Dec 2026 19:46:12 GMT
+# Sat, 19 Dec 2026 03:22:32 GMT
 CMD ["swipl"]
 ```
 
 -	Layers:
-	-	`sha256:c720f3b38fb800619bf9fa0d867869c69ddd3a3f80e5316158c99a0cbe84f60f`  
-		Last Modified: Tue, 24 Nov 2026 03:40:47 GMT  
-		Size: 26.3 MB (26262460 bytes)  
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad5dab9fa50297d774e87a854453211e12ad27bc3b3dfc52020eead9501690ee`  
-		Last Modified: Thu, 17 Dec 2026 19:46:25 GMT  
-		Size: 54.5 MB (54534872 bytes)  
+	-	`sha256:a718e746dc4f7c6b3a553731236b241d83483ac461c6d12f8aff82898bf17ab9`  
+		Last Modified: Sat, 19 Dec 2026 03:22:44 GMT  
+		Size: 47.0 MB (47007943 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff900ae0f2bbdd93060abb55113cd64aa9e9658f38ac76d2b9eb47b926014740`  
-		Last Modified: Thu, 17 Dec 2026 19:46:24 GMT  
-		Size: 20.0 MB (20019363 bytes)  
+	-	`sha256:6196a54aeadb43df7f2fb20edcc01ea5cb905b5425f8ff0ff403ebd9969ad038`  
+		Last Modified: Sat, 19 Dec 2026 03:22:43 GMT  
+		Size: 19.7 MB (19719653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swipl:11.1.2` - unknown; unknown
 
 ```console
-$ docker pull swipl@sha256:7567d7b3514884ff3086097a286b860e3dac545f7f83e7f3787a9142efc87a3a
+$ docker pull swipl@sha256:23eab7add6f596c6b3ba03969bff5a52966eb3c3491b859f821936c6e2578426
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3076108 bytes)**  
+-	Total Size: **3.1 MB (3076180 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70f0aa2d86f612c9845708473b7c7435a51f4772c920a49f13d75394bf6e457d`
+-	Image ID: `sha256:e4bf21ed0181d767ef0933008e17ad5277b5be6a2396ee5dc38a313daff1bf12`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b38d4ea5d06f26da70c65b631093ba24b0518eef3895e7d5216a276be20857c6`  
-		Last Modified: Thu, 17 Dec 2026 19:46:23 GMT  
-		Size: 3.1 MB (3057904 bytes)  
+	-	`sha256:ce4356b41e5abe8d63af83457e6470bd2f6e7a24b16767ac18934729a79ccb88`  
+		Last Modified: Sat, 19 Dec 2026 03:22:43 GMT  
+		Size: 3.1 MB (3057976 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2d86fbefb30c9cb20a6ccc9ad4d0bc8c30be00753e9684230e2de62aba9c55b`  
-		Last Modified: Thu, 17 Dec 2026 19:46:23 GMT  
+	-	`sha256:d62feba1f3054a091995eb584e0d2b0f04438a4be5fcc1e06efd6dd0b1fddd53`  
+		Last Modified: Sat, 19 Dec 2026 03:22:42 GMT  
 		Size: 18.2 KB (18204 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -430,7 +430,7 @@ $ docker pull swipl@sha256:ca4b8750ae3e8d46fc4fcfb86f0566ef16a4698005ceece8aa98e
 ## `swipl:latest`
 
 ```console
-$ docker pull swipl@sha256:5e7aaffd3982dc5a041409de36d8601a5a3e130e7075ce7c2c38e43437993124
+$ docker pull swipl@sha256:ab8811ca691f769affadaa046d6fe256f9f77dc7823a9ae65999d899196e11ae
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -510,65 +510,65 @@ $ docker pull swipl@sha256:15321187f1598128ba8acfc75727fd815136248948937ffce760c
 ### `swipl:latest` - linux; arm variant v7
 
 ```console
-$ docker pull swipl@sha256:f68d9edfdfc3f89699962b26b586f2c7ecbc026265f45e98f2193c42e2376cd5
+$ docker pull swipl@sha256:c4f6bc17883a34adeec72b27a61debe6fd969ff58953a11dbb6aaaa98ccb118e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **100.8 MB (100816695 bytes)**  
+-	Total Size: **93.1 MB (93076336 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:300bc156c13dae31dde5414db9bbf6b6843c0e319c9890514306649fd373c115`
+-	Image ID: `sha256:300ce08e62f09d51c45de65d7d30a7d59cbcd523c5baf3766dc1291444c5f791`
 -	Default Command: `["swipl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1795392000'
-# Thu, 17 Dec 2026 19:42:46 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:18:56 GMT
 LABEL maintainer=Dave Curylo <dave@curylo.org>, Michael Hendricks <michael@ndrix.org>
-# Thu, 17 Dec 2026 19:42:46 GMT
+# Sat, 19 Dec 2026 03:18:56 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends     libtcmalloc-minimal4t64     libarchive13t64     libyaml-0-2     libgmp10     libutf8proc3     libossp-uuid16     libssl3t64     ca-certificates     libdb5.3t64     libpcre2-8-0     libgeos-c1t64     libspatialindex8     libspatialindex-c8     libodbc2     libodbccr2     odbc-postgresql     tdsodbc     libmariadbclient-dev-compat     libsqlite3-0     libserd-0-0     python3     libpython3.13     libraptor2-0 &&     dpkgArch="$(dpkg --print-architecture)" &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 19:42:46 GMT
+# Sat, 19 Dec 2026 03:18:56 GMT
 ENV LANG=C.UTF-8
-# Thu, 17 Dec 2026 19:46:12 GMT
+# Sat, 19 Dec 2026 03:22:32 GMT
 RUN set -eux;     SWIPL_VER=11.1.2;     SWIPL_CHECKSUM=8c797f864d00234d02b52f988e2d025cf6cfae105bd123f22401d6d1af459ff1;     BUILD_DEPS='make cmake ninja-build gcc g++ wget git pkg-config m4 libtool automake autoconf libutf8proc-dev libarchive-dev libgmp-dev libossp-uuid-dev libpcre2-dev libreadline-dev libedit-dev libssl-dev zlib1g-dev libdb-dev unixodbc-dev libsqlite3-dev libserd-dev libraptor2-dev libyaml-dev libgoogle-perftools-dev libpython3-dev';     dpkgArch="$(dpkg --print-architecture)";     apt-get update; apt-get install -y --no-install-recommends $BUILD_DEPS; rm -rf /var/lib/apt/lists/*;     mkdir /tmp/src;     cd /tmp/src;     wget -q https://www.swi-prolog.org/download/devel/src/swipl-$SWIPL_VER.tar.gz;     echo "$SWIPL_CHECKSUM  swipl-$SWIPL_VER.tar.gz" >> swipl-$SWIPL_VER.tar.gz-CHECKSUM;     sha256sum -c swipl-$SWIPL_VER.tar.gz-CHECKSUM;     tar -xzf swipl-$SWIPL_VER.tar.gz;     mkdir swipl-$SWIPL_VER/build;     cd swipl-$SWIPL_VER/build;     cmake -DCMAKE_BUILD_TYPE=PGO           -DSWIPL_PACKAGES_GUI=OFF 	  -DSWIPL_PACKAGES_JAVA=OFF 	  -DCMAKE_INSTALL_PREFIX=/usr 	  -G Ninja           ..;     ninja;     ninja install;     rm -rf /tmp/src;     mkdir -p /usr/share/swi-prolog/pack;     cd /usr/share/swi-prolog/pack;     echo ":- multifile prolog:build_environment/2." > env.pl;     echo "prolog:build_environment('PORTABLE', '1')." >> env.pl;     install_addin () {         git clone "$2" "$1";         git -C "$1" checkout -q "$3";         if [ "$1" = 'prosqlite' ]; then rm -rf "$1/lib"; fi;         swipl -g "pack_rebuild($1)" -t halt env.pl;         find "$1" -mindepth 1 -maxdepth 1 ! -name lib ! -name prolog ! -name pack.pl -exec rm -rf {} +;         find "$1" -name .git -exec rm -rf {} +;         find "$1" -name '*.so' -exec strip {} +;     };     dpkgArch="$(dpkg --print-architecture)";     install_addin prosqlite https://github.com/nicos-angelopoulos/prosqlite.git 831482c8f267e002147dc482c4e6509f9e27d97e;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin rocksdb https://github.com/JanWielemaker/rocksdb.git d1463581484ec794d92700f88cee431b257f33dc;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin hdt https://github.com/JanWielemaker/hdt.git ba23ea9aa4e22fcd1fc1ea3431950ef3e9375551;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin rserve_client https://github.com/JanWielemaker/rserve_client.git c6ef865f1cd9fe393213dd273fce13e96e4cb249;     apt-get purge -y --auto-remove $BUILD_DEPS # buildkit
-# Thu, 17 Dec 2026 19:46:12 GMT
+# Sat, 19 Dec 2026 03:22:32 GMT
 CMD ["swipl"]
 ```
 
 -	Layers:
-	-	`sha256:c720f3b38fb800619bf9fa0d867869c69ddd3a3f80e5316158c99a0cbe84f60f`  
-		Last Modified: Tue, 24 Nov 2026 03:40:47 GMT  
-		Size: 26.3 MB (26262460 bytes)  
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad5dab9fa50297d774e87a854453211e12ad27bc3b3dfc52020eead9501690ee`  
-		Last Modified: Thu, 17 Dec 2026 19:46:25 GMT  
-		Size: 54.5 MB (54534872 bytes)  
+	-	`sha256:a718e746dc4f7c6b3a553731236b241d83483ac461c6d12f8aff82898bf17ab9`  
+		Last Modified: Sat, 19 Dec 2026 03:22:44 GMT  
+		Size: 47.0 MB (47007943 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff900ae0f2bbdd93060abb55113cd64aa9e9658f38ac76d2b9eb47b926014740`  
-		Last Modified: Thu, 17 Dec 2026 19:46:24 GMT  
-		Size: 20.0 MB (20019363 bytes)  
+	-	`sha256:6196a54aeadb43df7f2fb20edcc01ea5cb905b5425f8ff0ff403ebd9969ad038`  
+		Last Modified: Sat, 19 Dec 2026 03:22:43 GMT  
+		Size: 19.7 MB (19719653 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swipl:latest` - unknown; unknown
 
 ```console
-$ docker pull swipl@sha256:7567d7b3514884ff3086097a286b860e3dac545f7f83e7f3787a9142efc87a3a
+$ docker pull swipl@sha256:23eab7add6f596c6b3ba03969bff5a52966eb3c3491b859f821936c6e2578426
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3076108 bytes)**  
+-	Total Size: **3.1 MB (3076180 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70f0aa2d86f612c9845708473b7c7435a51f4772c920a49f13d75394bf6e457d`
+-	Image ID: `sha256:e4bf21ed0181d767ef0933008e17ad5277b5be6a2396ee5dc38a313daff1bf12`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b38d4ea5d06f26da70c65b631093ba24b0518eef3895e7d5216a276be20857c6`  
-		Last Modified: Thu, 17 Dec 2026 19:46:23 GMT  
-		Size: 3.1 MB (3057904 bytes)  
+	-	`sha256:ce4356b41e5abe8d63af83457e6470bd2f6e7a24b16767ac18934729a79ccb88`  
+		Last Modified: Sat, 19 Dec 2026 03:22:43 GMT  
+		Size: 3.1 MB (3057976 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2d86fbefb30c9cb20a6ccc9ad4d0bc8c30be00753e9684230e2de62aba9c55b`  
-		Last Modified: Thu, 17 Dec 2026 19:46:23 GMT  
+	-	`sha256:d62feba1f3054a091995eb584e0d2b0f04438a4be5fcc1e06efd6dd0b1fddd53`  
+		Last Modified: Sat, 19 Dec 2026 03:22:42 GMT  
 		Size: 18.2 KB (18204 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -640,7 +640,7 @@ $ docker pull swipl@sha256:ca4b8750ae3e8d46fc4fcfb86f0566ef16a4698005ceece8aa98e
 ## `swipl:stable`
 
 ```console
-$ docker pull swipl@sha256:9d75ca7399e2b890184b3c731fc0e2bbb8cad4a54fa670de4c8e0b41a04198aa
+$ docker pull swipl@sha256:0aec77a2a25bf5da50d109fed92033fad0d7206299bb2fc15e5f9a6453aa257a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -720,65 +720,65 @@ $ docker pull swipl@sha256:19029f54b28a115b8d7bd42c3fef3344424ab8d6111ca69975ac9
 ### `swipl:stable` - linux; arm variant v7
 
 ```console
-$ docker pull swipl@sha256:62d13ee5c3556ac5d85a67eead09e37c3d2cdf0f380374d8e36a7bd186c3ed00
+$ docker pull swipl@sha256:b5913573ef2f2350d8fd7fc7e1e536f914a8db9f4a7bf8f04582f0519bc5a113
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **100.1 MB (100131160 bytes)**  
+-	Total Size: **92.4 MB (92395841 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:27e56463f3bfbbd066ab2842d91e6288cb44cab8f58f90e04bc2f1ec69d9a47a`
+-	Image ID: `sha256:ced197335f1ee0179a1a22d1215028e1ac1148243e0e04456e74c5a785ae773b`
 -	Default Command: `["swipl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 21:07:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:18:58 GMT
 LABEL maintainer=Dave Curylo <dave@curylo.org>, Michael Hendricks <michael@ndrix.org>
-# Tue, 08 Dec 2026 21:07:18 GMT
+# Sat, 19 Dec 2026 03:18:58 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends     libtcmalloc-minimal4t64     libarchive13t64     libyaml-0-2     libgmp10     libutf8proc3     libossp-uuid16     libssl3t64     ca-certificates     libdb5.3t64     libpcre2-8-0     libgeos-c1t64     libspatialindex8     libspatialindex-c8     libodbc2     libodbccr2     odbc-postgresql     tdsodbc     libmariadbclient-dev-compat     libsqlite3-0     libserd-0-0     python3     libpython3.13     libraptor2-0 &&     dpkgArch="$(dpkg --print-architecture)" &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 21:07:18 GMT
+# Sat, 19 Dec 2026 03:18:58 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 21:10:04 GMT
+# Sat, 19 Dec 2026 03:21:56 GMT
 RUN set -eux;     SWIPL_VER=11.0.2;     SWIPL_CHECKSUM=3b5cb671c550fafedf6df32e5d93239084ca7d528e12b3fd9e1f6c1b23e25907;     BUILD_DEPS='make cmake ninja-build gcc g++ wget git pkg-config m4 libtool automake autoconf libutf8proc-dev libarchive-dev libgmp-dev libossp-uuid-dev libpcre2-dev libreadline-dev libedit-dev libssl-dev zlib1g-dev libdb-dev unixodbc-dev libsqlite3-dev libserd-dev libraptor2-dev libyaml-dev libgoogle-perftools-dev libpython3-dev';     dpkgArch="$(dpkg --print-architecture)";     apt-get update; apt-get install -y --no-install-recommends $BUILD_DEPS; rm -rf /var/lib/apt/lists/*;     mkdir /tmp/src;     cd /tmp/src;     wget -q https://www.swi-prolog.org/download/stable/src/swipl-$SWIPL_VER.tar.gz;     echo "$SWIPL_CHECKSUM  swipl-$SWIPL_VER.tar.gz" >> swipl-$SWIPL_VER.tar.gz-CHECKSUM;     sha256sum -c swipl-$SWIPL_VER.tar.gz-CHECKSUM;     tar -xzf swipl-$SWIPL_VER.tar.gz;     mkdir swipl-$SWIPL_VER/build;     cd swipl-$SWIPL_VER/build;     cmake -DCMAKE_BUILD_TYPE=PGO           -DSWIPL_PACKAGES_GUI=OFF 	  -DSWIPL_PACKAGES_JAVA=OFF 	  -DCMAKE_INSTALL_PREFIX=/usr 	  -G Ninja           ..;     ninja;     ninja install;     rm -rf /tmp/src;     mkdir -p /usr/share/swi-prolog/pack;     cd /usr/share/swi-prolog/pack;     echo ":- multifile prolog:build_environment/2." > env.pl;     echo "prolog:build_environment('PORTABLE', '1')." >> env.pl;     install_addin () {         git clone "$2" "$1";         git -C "$1" checkout -q "$3";         if [ "$1" = 'prosqlite' ]; then rm -rf "$1/lib"; fi;         swipl -g "pack_rebuild($1)" -t halt env.pl;         find "$1" -mindepth 1 -maxdepth 1 ! -name lib ! -name prolog ! -name pack.pl -exec rm -rf {} +;         find "$1" -name .git -exec rm -rf {} +;         find "$1" -name '*.so' -exec strip {} +;     };     dpkgArch="$(dpkg --print-architecture)";     install_addin prosqlite https://github.com/nicos-angelopoulos/prosqlite.git 831482c8f267e002147dc482c4e6509f9e27d97e;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin rocksdb https://github.com/JanWielemaker/rocksdb.git d1463581484ec794d92700f88cee431b257f33dc;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin hdt https://github.com/JanWielemaker/hdt.git ba23ea9aa4e22fcd1fc1ea3431950ef3e9375551;     [ "$dpkgArch" = 'armhf' ] || [ "$dpkgArch" = 'armel' ] || install_addin rserve_client https://github.com/JanWielemaker/rserve_client.git c6ef865f1cd9fe393213dd273fce13e96e4cb249;     apt-get purge -y --auto-remove $BUILD_DEPS # buildkit
-# Tue, 08 Dec 2026 21:10:04 GMT
+# Sat, 19 Dec 2026 03:21:56 GMT
 CMD ["swipl"]
 ```
 
 -	Layers:
-	-	`sha256:c720f3b38fb800619bf9fa0d867869c69ddd3a3f80e5316158c99a0cbe84f60f`  
-		Last Modified: Tue, 24 Nov 2026 03:40:47 GMT  
-		Size: 26.3 MB (26262460 bytes)  
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0018507dfe0703f5eeb076fca91d5cc2a17cf2bfc44d8b6afb89e041f4efa0ca`  
-		Last Modified: Tue, 08 Dec 2026 21:10:17 GMT  
-		Size: 54.5 MB (54534986 bytes)  
+	-	`sha256:7f19c57efa301fb5268aa50d5a5a966248123f9931760829837576400c1a8477`  
+		Last Modified: Sat, 19 Dec 2026 03:22:09 GMT  
+		Size: 47.0 MB (47007770 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:652103182488e7f92547015cb731e259a06859058e944c2d5288102ceea125b8`  
-		Last Modified: Tue, 08 Dec 2026 21:10:17 GMT  
-		Size: 19.3 MB (19333714 bytes)  
+	-	`sha256:f33c1d1c2693745bd0f42db606f0939e078315a013ffc08aaa914051e7d911e5`  
+		Last Modified: Sat, 19 Dec 2026 03:22:08 GMT  
+		Size: 19.0 MB (19039331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `swipl:stable` - unknown; unknown
 
 ```console
-$ docker pull swipl@sha256:db4f300c5cff7a4314108209c7ab8f8aeb9593429af2f071e8d79f32ba63425c
+$ docker pull swipl@sha256:e598e5520d7f06961107db5c6f6382ae159caf4efd2fc4c57977e9ab176ec418
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.1 MB (3053780 bytes)**  
+-	Total Size: **3.1 MB (3076185 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20cc4c701bfa66f2122134511eff2911261998e9c4a871d8f5ed8a8f3261e8b1`
+-	Image ID: `sha256:2f02fe38186e60d4e3ea10e919a01b580d50577686cf99d16e5b65e01401f4c2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fbd7b3096af3452763572cee70c83065556ebb51ffada409be13349f141e0a92`  
-		Last Modified: Tue, 08 Dec 2026 21:10:16 GMT  
-		Size: 3.0 MB (3035571 bytes)  
+	-	`sha256:ba51ef2226fb2b1fc5173ed05f0737c954d3bafea19bc858d84a23104fe2187a`  
+		Last Modified: Sat, 19 Dec 2026 03:22:07 GMT  
+		Size: 3.1 MB (3057976 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6c33c51b53fbc0f3ff1b4a02951cd81a90bc42d268af7daa92b05f006d917873`  
-		Last Modified: Tue, 08 Dec 2026 21:10:16 GMT  
+	-	`sha256:8312c5562acb41cb659ddaa8de859f784909f29544d2eeea3d693332aed56234`  
+		Last Modified: Sat, 19 Dec 2026 03:22:07 GMT  
 		Size: 18.2 KB (18209 bytes)  
 		MIME: application/vnd.in-toto+json
 
