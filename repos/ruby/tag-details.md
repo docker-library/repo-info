@@ -105,7 +105,7 @@
 ## `ruby:3`
 
 ```console
-$ docker pull ruby@sha256:1dd8d1199dc2da0f89744141c2e56b8eb231d6eb4bb63d9845468df46d059d7f
+$ docker pull ruby@sha256:a5f3e9d21619636c156ff807593d73c7d9ca52386f1624f5989bd3bb550144de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -229,99 +229,99 @@ $ docker pull ruby@sha256:371f5eecf0c99fff404ef005848e77583bf63f1336a0f8543b5b20
 ### `ruby:3` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:f7f0ed91e58a68c7e2dafce497dd5af26f7dd2062d721851aaad1977e4411b92
+$ docker pull ruby@sha256:281b3d76febc0a640b84d2aa0e9cf75379e4650ae6516dc85e2c6a652b797ab9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **387.3 MB (387343626 bytes)**  
+-	Total Size: **382.8 MB (382796693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1733d58c2edb96e67f510c1bfe3715aa2c0918b10e4ed65f7ec917016ec3e789`
+-	Image ID: `sha256:ba686acfcf97d9106b18d50cef156b73fc91a646293b46a08bf948111d9185a5`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:37:01 GMT
+# Sat, 19 Dec 2026 05:30:41 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_VERSION=3.4.13
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a28fd2dea06276b962a432aecd0428f87749a9042334e47f59212e8b59abcf26`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:afe5ab7035ab6f7f562850b62eaca3fcc5d86f27be0237455702d59043aefe7c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6770eadd8a3dfec839e5838bab8a1f04a4d187b2d63d33d9bb2b21f2a427a69`  
-		Last Modified: Fri, 04 Dec 2026 22:39:58 GMT  
-		Size: 38.1 MB (38122394 bytes)  
+	-	`sha256:456810e41b8c5952cfb7c3e814c84e7227f131a6c38956b0c68a5c8faf0e911d`  
+		Last Modified: Sat, 19 Dec 2026 05:33:39 GMT  
+		Size: 38.1 MB (38123430 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:92b573c12a4b731997b94ea2d5f0fd74c525ce37b968265577bd12d408a6dbaf`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
-		Size: 142.0 B  
+	-	`sha256:a02027d497363ccd2ddd7180a02b73ab6414d243640b1afb23cfa9968cdced03`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9840c8ddeaaf8dc4cc6a1b7fdc23cfe2f857b3a0986045dc7cf85242611317e6
+$ docker pull ruby@sha256:715077286e0c6cfe0e558786f6e4e14e2ab485cb4bfbc9c86516711ef3c57436
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17108412 bytes)**  
+-	Total Size: **17.4 MB (17393898 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14df05ef0b6fb945b33962cefc2a24474817f855c2cb4bd1de87f925629487e6`
+-	Image ID: `sha256:bc78048849dc2658ad49ef0c4a7cefeeef59022a284445a53bb3e1956876d9aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1ed2b9636b02176351d306e020d443e2ea86a7911dec1eff1acfdac071eee5db`  
-		Last Modified: Fri, 04 Dec 2026 22:39:57 GMT  
-		Size: 17.1 MB (17085264 bytes)  
+	-	`sha256:1e9222947a895abfecc446fad076329066da999cf35d5ffbb9506b5b5d5aa70c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
+		Size: 17.4 MB (17370750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bb5312d0f70b3f851af25f5138b55868a7fb37780c2c0e722fd61fb2143fd08a`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:ba155d2ff5b44aada8fe741ed2bb5dc9174132df76e13adbc88d096f15a91895`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
 		Size: 23.1 KB (23148 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3491,7 +3491,7 @@ $ docker pull ruby@sha256:681895123950e3d25446027ea55bca91197bc9e89f0183a416d9d4
 ## `ruby:3-slim`
 
 ```console
-$ docker pull ruby@sha256:c945d73818bd0251088d2b76fbc9bce3fcaec3fb8d712f3ba36fa84f51be644d
+$ docker pull ruby@sha256:b52345aadece7434239b7d331ac4e812e79ebbb1d27b9180b2c2685e880fdd8d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3603,87 +3603,87 @@ $ docker pull ruby@sha256:499705dc895bf3ba5e09c31b44c37017934b8d1fde08ed6ab4b9d9
 ### `ruby:3-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:1cf341377bff9aa916ca83d30ccddbd34458338a32b02203af0c10aa294ca41a
+$ docker pull ruby@sha256:a7af299e2d00bbecc082726de407de3399d9b90769fc9c82e23c3c559ee84c9b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **67.3 MB (67281789 bytes)**  
+-	Total Size: **67.3 MB (67329071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e0173f82b7fedbd9e45a562b47a070d6b35de8f03b4eb71b2ac691462c1055a`
+-	Image ID: `sha256:719a87ec38ee9185ca0f51160a8198a9edfeb60b96e18cf4a16046c2ba5cec60`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c8af4e43b950f9ad22beff2f560a8b07491264d2a269e9260a4b09f5410e5bf`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 1.3 MB (1261830 bytes)  
+	-	`sha256:7fd69832e917a4028c8b789bd4817fda7d1b9db958cea4f6816623908cb0964a`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 1.2 MB (1221416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e67b5ab82407b5b605111d9c49dbf397558968d2380639f7cff3c20fe3dae6f0`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 188.0 B  
+	-	`sha256:c0a1e3339b299ad58261797ee72fc4bfdc37475651a004edd60885a06fe28086`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9aab5801ee8380a3dd223cbee320a5e43248f1f78589f48095e2b15ea722edfa`  
-		Last Modified: Tue, 24 Nov 2026 05:02:35 GMT  
-		Size: 38.0 MB (38010844 bytes)  
+	-	`sha256:8154ed1c77fe8fc9a5ce52d7d533b0644cb7d0264fdafd52251969c8374ea3a1`  
+		Last Modified: Sat, 19 Dec 2026 03:04:15 GMT  
+		Size: 38.0 MB (38010928 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19763a9caedf18f2fc35e0db5ffbda9136b07c362dbd4d343eeeb8aba2fdd82f`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 142.0 B  
+	-	`sha256:720f5c116841dbedb35ed12b1c18f7dd478a16588538bd6dada504b607dfd722`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9eb95f81fbaf18d739aa134e2bc663d12f5b3324be432469d35f7c8956632727
+$ docker pull ruby@sha256:00b5727ad77e41ba52e855c7ee82cfc175a76ba882bf86f7f61bfbe09abf7ad6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2251609 bytes)**  
+-	Total Size: **2.3 MB (2265076 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:704f6a89540470ea8685cfb42c3becc3712cabdaa59a146a91ddded29243e031`
+-	Image ID: `sha256:7a5d42fac574f0ca231d574777d6aef90e9a14804d006af8a60c767a9f385737`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b9b20b313d8e593d626150dc5803bb1609a916e3ef6c55ebbb688592bfcc5e2`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 2.2 MB (2227161 bytes)  
+	-	`sha256:c803c2775a2bf6edd05e7b3956e49455f734986925fa797eafd508ef3ff86c9c`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 2.2 MB (2240628 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce122d466f1afac0d0a3c04050e489a1f2d5fbfd6b2f007e8460140477f55bd5`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
+	-	`sha256:b1a2d96506173989067da3c9778e0cae43d5a54173607687d8a7eb13f20a6e7f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
 		Size: 24.4 KB (24448 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3951,87 +3951,87 @@ $ docker pull ruby@sha256:d3445e17085c90b7836e19472867157095d58a2e82c534599afb56
 ### `ruby:3-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:968e557e1a7789300caeb9a4491def9f780b0ffe36d6686596d993b8e1aaab17
+$ docker pull ruby@sha256:563fe1e199046de47108b24ccd15ecb968c7a15d6f6593f9342099b5a2d72097
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74608227 bytes)**  
+-	Total Size: **74.7 MB (74654946 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8aad518d930d7588a872310e94bc903d5e29c5572e7f9569bfe72603ca9242c1`
+-	Image ID: `sha256:8fe654d11b0d32e5b96c20453f34944e43db6ebbd713a075f14a2fe2ad9ad292`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:744eda886b0b7be3214397c3c6c78452311d22aaa20f0169d2f3b17113c7df33`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 39.6 MB (39648390 bytes)  
+	-	`sha256:2d6d919e52dc46355fc8997539bf8220ecec84a7ce202ea28a78422427f32c0b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:32 GMT  
+		Size: 39.6 MB (39648193 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db9c3b9921f73a6e47e0f424117ed02f37094a0fd4e4845e0f3ac04af3371c43`  
-		Last Modified: Tue, 24 Nov 2026 12:01:23 GMT  
+	-	`sha256:2df9b58165515d9319a6953640f97d696da04b23cc0db36a2046bf3fd20d2c9e`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:ab538cbed46aeaaa74d01b97f8598a5ee6a526717b884af4841b3fb60dc5436c
+$ docker pull ruby@sha256:13f3808ffb8575c9b0ba4559762fb7704c4e818750bf8ce51dd2283110f0dfb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2252098 bytes)**  
+-	Total Size: **2.3 MB (2264270 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc856b7b40a454ec09a4ac43ebb70802ce45a57b05392ed04d25b00f223e4a88`
+-	Image ID: `sha256:ff8d5c9e8d7219183fb549ee7d6b3bed863cc0a544c6f48847a4bbafbb50659f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5167319b8a553e2adc7601dc4d1ceebfbcd3820fb33eb5d23df65c58a65b8e0b`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 2.2 MB (2227723 bytes)  
+	-	`sha256:640d120b4abd85075ebb3bdfb624d2b1d543f15bd8471b592035d39691e4f8b5`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
+		Size: 2.2 MB (2239895 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a29200213d4682022b33802151588db76555a20891926ed14b26ae2d998dfe`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
+	-	`sha256:1532a502d0f749bd73924140de8a1c76d6214ee6c39162621964e937c5c61a44`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 24.4 KB (24375 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4212,7 +4212,7 @@ $ docker pull ruby@sha256:df090fda0ad5a48e1194e9effd8521cfd3e5e0d120f4d3f6244c27
 ## `ruby:3-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:84aa63c61772b4824a8ad209b5b1c788c612f4dcceeace6ab7bab5e7a7354ed2
+$ docker pull ruby@sha256:1485de241ece6ca3bab3b2c89c5ada167037b49c2e0ffa69e444bd2edba9c97c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4579,94 +4579,94 @@ $ docker pull ruby@sha256:65a1982267ce85e83cd9dc5a723a495319287248aa958f6a2cd4b6
 ### `ruby:3-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:2ec7c393d6556a05a8be59864e70d25a1b818ce2ee8de66845d001be6345404e
+$ docker pull ruby@sha256:9ccf1baceda9243add13c4ba0309e7eb5cab5de794b6fdd21b14615251f94fa9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74625836 bytes)**  
+-	Total Size: **74.6 MB (74621036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:52727f3585dd15cc28813cd18c4cad8a6194ec6e49a32ff27344ee49cdb2817f`
+-	Image ID: `sha256:3af2e133ccbe0e5125c9f1ad83ce92dc03161c7aff0eb707c93efa38a914fd26`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:04 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:04 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f78f438a0feb795cfcf9cafeb23f64fa0b8b4f8241cbaddbcd37b983915fc089`  
-		Last Modified: Tue, 24 Nov 2026 12:06:44 GMT  
-		Size: 39.0 MB (38997231 bytes)  
+	-	`sha256:681a0d548886f89c2a603d49695a31278961130f850a6f7af7c3c3f47a7650c2`  
+		Last Modified: Sat, 19 Dec 2026 09:40:35 GMT  
+		Size: 39.0 MB (38998575 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40f00680609992de5216363141494a191169f44b90c55ba82c58b77229e17a27`  
-		Last Modified: Tue, 24 Nov 2026 12:06:42 GMT  
+	-	`sha256:3be1632f8e04c4c9e90aefed6c6ae881d740765f5fa2df08f363c20996f2807d`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
 		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:6018981ef3a7f10358ce3b74db0af4e2f1d784605308101eabf3885b98cb777e
+$ docker pull ruby@sha256:9ee4ac0bae42fe44ed277b13084794598ae506fcecc5615e1b1bd3df1a06fd83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2633277 bytes)**  
+-	Total Size: **2.6 MB (2643818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:18b98a68970c94ba5e7c5e60518b10f372360a9bad18a442e16a6088e203f972`
+-	Image ID: `sha256:9e785cbdf70b2b95b9ededc03fdc87389ad5481668541c2f8e18f7c312ee1f1f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b4384d7449cb2f47952861f308fc04b12ae610440fd543b87917a7056e193928`  
-		Last Modified: Tue, 24 Nov 2026 12:06:43 GMT  
-		Size: 2.6 MB (2609758 bytes)  
+	-	`sha256:d465cdf9e84e7b63b50653b3f40ac223f24ff8141167b719040b0803ec5246be`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
+		Size: 2.6 MB (2620298 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ddcf07c10c8940e475d9b6f3821ccaa640cf5cd6917e72fd49f34c5f0a6578b3`  
-		Last Modified: Tue, 24 Nov 2026 12:06:42 GMT  
-		Size: 23.5 KB (23519 bytes)  
+	-	`sha256:5585e46adf622b479a1c59cc7b0531787cd9ce6812e85eab6cda8a5e40d9615b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
+		Size: 23.5 KB (23520 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:3-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:c945d73818bd0251088d2b76fbc9bce3fcaec3fb8d712f3ba36fa84f51be644d
+$ docker pull ruby@sha256:b52345aadece7434239b7d331ac4e812e79ebbb1d27b9180b2c2685e880fdd8d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4778,87 +4778,87 @@ $ docker pull ruby@sha256:499705dc895bf3ba5e09c31b44c37017934b8d1fde08ed6ab4b9d9
 ### `ruby:3-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:1cf341377bff9aa916ca83d30ccddbd34458338a32b02203af0c10aa294ca41a
+$ docker pull ruby@sha256:a7af299e2d00bbecc082726de407de3399d9b90769fc9c82e23c3c559ee84c9b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **67.3 MB (67281789 bytes)**  
+-	Total Size: **67.3 MB (67329071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e0173f82b7fedbd9e45a562b47a070d6b35de8f03b4eb71b2ac691462c1055a`
+-	Image ID: `sha256:719a87ec38ee9185ca0f51160a8198a9edfeb60b96e18cf4a16046c2ba5cec60`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c8af4e43b950f9ad22beff2f560a8b07491264d2a269e9260a4b09f5410e5bf`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 1.3 MB (1261830 bytes)  
+	-	`sha256:7fd69832e917a4028c8b789bd4817fda7d1b9db958cea4f6816623908cb0964a`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 1.2 MB (1221416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e67b5ab82407b5b605111d9c49dbf397558968d2380639f7cff3c20fe3dae6f0`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 188.0 B  
+	-	`sha256:c0a1e3339b299ad58261797ee72fc4bfdc37475651a004edd60885a06fe28086`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9aab5801ee8380a3dd223cbee320a5e43248f1f78589f48095e2b15ea722edfa`  
-		Last Modified: Tue, 24 Nov 2026 05:02:35 GMT  
-		Size: 38.0 MB (38010844 bytes)  
+	-	`sha256:8154ed1c77fe8fc9a5ce52d7d533b0644cb7d0264fdafd52251969c8374ea3a1`  
+		Last Modified: Sat, 19 Dec 2026 03:04:15 GMT  
+		Size: 38.0 MB (38010928 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19763a9caedf18f2fc35e0db5ffbda9136b07c362dbd4d343eeeb8aba2fdd82f`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 142.0 B  
+	-	`sha256:720f5c116841dbedb35ed12b1c18f7dd478a16588538bd6dada504b607dfd722`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9eb95f81fbaf18d739aa134e2bc663d12f5b3324be432469d35f7c8956632727
+$ docker pull ruby@sha256:00b5727ad77e41ba52e855c7ee82cfc175a76ba882bf86f7f61bfbe09abf7ad6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2251609 bytes)**  
+-	Total Size: **2.3 MB (2265076 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:704f6a89540470ea8685cfb42c3becc3712cabdaa59a146a91ddded29243e031`
+-	Image ID: `sha256:7a5d42fac574f0ca231d574777d6aef90e9a14804d006af8a60c767a9f385737`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b9b20b313d8e593d626150dc5803bb1609a916e3ef6c55ebbb688592bfcc5e2`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 2.2 MB (2227161 bytes)  
+	-	`sha256:c803c2775a2bf6edd05e7b3956e49455f734986925fa797eafd508ef3ff86c9c`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 2.2 MB (2240628 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce122d466f1afac0d0a3c04050e489a1f2d5fbfd6b2f007e8460140477f55bd5`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
+	-	`sha256:b1a2d96506173989067da3c9778e0cae43d5a54173607687d8a7eb13f20a6e7f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
 		Size: 24.4 KB (24448 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5126,87 +5126,87 @@ $ docker pull ruby@sha256:d3445e17085c90b7836e19472867157095d58a2e82c534599afb56
 ### `ruby:3-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:968e557e1a7789300caeb9a4491def9f780b0ffe36d6686596d993b8e1aaab17
+$ docker pull ruby@sha256:563fe1e199046de47108b24ccd15ecb968c7a15d6f6593f9342099b5a2d72097
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74608227 bytes)**  
+-	Total Size: **74.7 MB (74654946 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8aad518d930d7588a872310e94bc903d5e29c5572e7f9569bfe72603ca9242c1`
+-	Image ID: `sha256:8fe654d11b0d32e5b96c20453f34944e43db6ebbd713a075f14a2fe2ad9ad292`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:744eda886b0b7be3214397c3c6c78452311d22aaa20f0169d2f3b17113c7df33`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 39.6 MB (39648390 bytes)  
+	-	`sha256:2d6d919e52dc46355fc8997539bf8220ecec84a7ce202ea28a78422427f32c0b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:32 GMT  
+		Size: 39.6 MB (39648193 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db9c3b9921f73a6e47e0f424117ed02f37094a0fd4e4845e0f3ac04af3371c43`  
-		Last Modified: Tue, 24 Nov 2026 12:01:23 GMT  
+	-	`sha256:2df9b58165515d9319a6953640f97d696da04b23cc0db36a2046bf3fd20d2c9e`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:ab538cbed46aeaaa74d01b97f8598a5ee6a526717b884af4841b3fb60dc5436c
+$ docker pull ruby@sha256:13f3808ffb8575c9b0ba4559762fb7704c4e818750bf8ce51dd2283110f0dfb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2252098 bytes)**  
+-	Total Size: **2.3 MB (2264270 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc856b7b40a454ec09a4ac43ebb70802ce45a57b05392ed04d25b00f223e4a88`
+-	Image ID: `sha256:ff8d5c9e8d7219183fb549ee7d6b3bed863cc0a544c6f48847a4bbafbb50659f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5167319b8a553e2adc7601dc4d1ceebfbcd3820fb33eb5d23df65c58a65b8e0b`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 2.2 MB (2227723 bytes)  
+	-	`sha256:640d120b4abd85075ebb3bdfb624d2b1d543f15bd8471b592035d39691e4f8b5`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
+		Size: 2.2 MB (2239895 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a29200213d4682022b33802151588db76555a20891926ed14b26ae2d998dfe`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
+	-	`sha256:1532a502d0f749bd73924140de8a1c76d6214ee6c39162621964e937c5c61a44`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 24.4 KB (24375 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5387,7 +5387,7 @@ $ docker pull ruby@sha256:df090fda0ad5a48e1194e9effd8521cfd3e5e0d120f4d3f6244c27
 ## `ruby:3-trixie`
 
 ```console
-$ docker pull ruby@sha256:1dd8d1199dc2da0f89744141c2e56b8eb231d6eb4bb63d9845468df46d059d7f
+$ docker pull ruby@sha256:a5f3e9d21619636c156ff807593d73c7d9ca52386f1624f5989bd3bb550144de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5511,99 +5511,99 @@ $ docker pull ruby@sha256:371f5eecf0c99fff404ef005848e77583bf63f1336a0f8543b5b20
 ### `ruby:3-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:f7f0ed91e58a68c7e2dafce497dd5af26f7dd2062d721851aaad1977e4411b92
+$ docker pull ruby@sha256:281b3d76febc0a640b84d2aa0e9cf75379e4650ae6516dc85e2c6a652b797ab9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **387.3 MB (387343626 bytes)**  
+-	Total Size: **382.8 MB (382796693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1733d58c2edb96e67f510c1bfe3715aa2c0918b10e4ed65f7ec917016ec3e789`
+-	Image ID: `sha256:ba686acfcf97d9106b18d50cef156b73fc91a646293b46a08bf948111d9185a5`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:37:01 GMT
+# Sat, 19 Dec 2026 05:30:41 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_VERSION=3.4.13
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a28fd2dea06276b962a432aecd0428f87749a9042334e47f59212e8b59abcf26`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:afe5ab7035ab6f7f562850b62eaca3fcc5d86f27be0237455702d59043aefe7c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6770eadd8a3dfec839e5838bab8a1f04a4d187b2d63d33d9bb2b21f2a427a69`  
-		Last Modified: Fri, 04 Dec 2026 22:39:58 GMT  
-		Size: 38.1 MB (38122394 bytes)  
+	-	`sha256:456810e41b8c5952cfb7c3e814c84e7227f131a6c38956b0c68a5c8faf0e911d`  
+		Last Modified: Sat, 19 Dec 2026 05:33:39 GMT  
+		Size: 38.1 MB (38123430 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:92b573c12a4b731997b94ea2d5f0fd74c525ce37b968265577bd12d408a6dbaf`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
-		Size: 142.0 B  
+	-	`sha256:a02027d497363ccd2ddd7180a02b73ab6414d243640b1afb23cfa9968cdced03`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9840c8ddeaaf8dc4cc6a1b7fdc23cfe2f857b3a0986045dc7cf85242611317e6
+$ docker pull ruby@sha256:715077286e0c6cfe0e558786f6e4e14e2ab485cb4bfbc9c86516711ef3c57436
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17108412 bytes)**  
+-	Total Size: **17.4 MB (17393898 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14df05ef0b6fb945b33962cefc2a24474817f855c2cb4bd1de87f925629487e6`
+-	Image ID: `sha256:bc78048849dc2658ad49ef0c4a7cefeeef59022a284445a53bb3e1956876d9aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1ed2b9636b02176351d306e020d443e2ea86a7911dec1eff1acfdac071eee5db`  
-		Last Modified: Fri, 04 Dec 2026 22:39:57 GMT  
-		Size: 17.1 MB (17085264 bytes)  
+	-	`sha256:1e9222947a895abfecc446fad076329066da999cf35d5ffbb9506b5b5d5aa70c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
+		Size: 17.4 MB (17370750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bb5312d0f70b3f851af25f5138b55868a7fb37780c2c0e722fd61fb2143fd08a`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:ba155d2ff5b44aada8fe741ed2bb5dc9174132df76e13adbc88d096f15a91895`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
 		Size: 23.1 KB (23148 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6204,7 +6204,7 @@ $ docker pull ruby@sha256:76b0d70f7d3edb9e14a477fb97ae55492d6c5d9db6b3de33669afb
 ## `ruby:3.3`
 
 ```console
-$ docker pull ruby@sha256:4bd4b21ac56b362c5b42d4ffc25a3ae7f4deda9369312024685a1fc2bff699b2
+$ docker pull ruby@sha256:b727010763b55192ed6fdd45116565c38307ba08b3ee35f48b1f4451494bcc86
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6328,100 +6328,100 @@ $ docker pull ruby@sha256:2cc69201b68a05ac0516978fa6b6bd1a992fdb4be3a7592c845d56
 ### `ruby:3.3` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:a4e5f7781ed50fba5fbab8d8777db356b5c53690463a2a506ffc2e5acf4c596f
+$ docker pull ruby@sha256:c57a71633f6e8f6322552fa179689f46faef6384f2ab66adc48dbfc0c7652e0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **384.3 MB (384252597 bytes)**  
+-	Total Size: **379.7 MB (379706409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d46c18c5167cf06c24d255f9068d94e2d0c387b4986910d084e1eaad60abdfe`
+-	Image ID: `sha256:ff865933335f1f604794f610924642c4e82374d7135174214d9557a352d5ea40`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:31:05 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_VERSION=3.3.14
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:e7c38ffbf9a831cdefae60fd16c499836b78ad60b4be463a4e3faf575d0542ee`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08ffebd6bcfb0014439a1af085b582d84dac7397924fdc490f9340f412de23f1`  
-		Last Modified: Fri, 04 Dec 2026 22:42:31 GMT  
-		Size: 35.0 MB (35031366 bytes)  
+	-	`sha256:35681e42b940057141b17d5ec8458341f24dec1637667bdb7d49634caded302f`  
+		Last Modified: Sat, 19 Dec 2026 05:33:45 GMT  
+		Size: 35.0 MB (35033147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bc57658d45d398feeb60e129e4dfa3a968ec946551b5d3010d9a44ada2b410d5`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 141.0 B  
+	-	`sha256:b933179bf3ae85ac3cc5653b4bf3edaf898032aa800e55ba76d8bb870e2f6afe`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:459b44cebff1a64d959a6089c5885d0486b466f2f6cda43c6297d15ad8ad8550
+$ docker pull ruby@sha256:c3cdce96635de2bb09b5a235e34bdd97d6f63d778612980965fe4e28f134cbb4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105954 bytes)**  
+-	Total Size: **17.4 MB (17391438 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f66b921436a74b4789415761c3858bec3e3bfde8dc01ec70999dae6290d018c9`
+-	Image ID: `sha256:e29fd00bae8f372d61b4ce6fec6e0a9a91659275941983ab98c575f058bade20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41c219b5d31f9eb4b21021dbad291a64a44a4816084b890d65264e2f394acfeb`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 17.1 MB (17083404 bytes)  
+	-	`sha256:1e62c2de6b02451c120d3fb4bb42ffe70f993670350874e961b05400a12c65bb`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 17.4 MB (17368889 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82c8113f8a440e039b588288f8c0275eeea17cfa788191cecb4ace361dbcf318`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 22.6 KB (22550 bytes)  
+	-	`sha256:1914ca0dbc8b52c235962ccb8400677049ad7245869dc5e2786e739089ef62f9`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 22.5 KB (22549 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:3.3` - linux; arm variant v7
@@ -9590,7 +9590,7 @@ $ docker pull ruby@sha256:6dae545a9de48fb82073c6fe271040dff326abe996110b05c40153
 ## `ruby:3.3-slim`
 
 ```console
-$ docker pull ruby@sha256:cf22c149211dd6d5a49c6be8e91a29b774701f8518285d61b749d6d2b194c017
+$ docker pull ruby@sha256:89e2d7168046c53f3bab819f80c5a5cfa6d93443f1b3fb0c745c39fe01ae7bdf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9702,87 +9702,87 @@ $ docker pull ruby@sha256:ee0d0c7a462e2963a90bbed6721d9cbdf5c2cd3cbe554a4a69e425
 ### `ruby:3.3-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:28c8c71fa5e56338667b8a3a0b3d18f4864013ac48efcfeaed396573af4d2e9d
+$ docker pull ruby@sha256:926312697817ff854797e7cc61732b7383a4e9c6d0ac7ab24c78dc66215952c5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.2 MB (64190758 bytes)**  
+-	Total Size: **64.2 MB (64237902 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9b3cf04bd86bb5853e09cf903bd8c65370e0d8e705c644f7b49bfff86137eac`
+-	Image ID: `sha256:207a5c51c6ecbda31beb6f416d08c6e2d64d0ae49a57c6cf5217b4248c5bf8c9`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:56:03 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:01:39 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:56:03 GMT
+# Sat, 19 Dec 2026 03:01:40 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dcfb5bcf9567412f8622d7b39f35eaf8954b886b45685b530ef73c8625af900`  
-		Last Modified: Tue, 24 Nov 2026 04:59:48 GMT  
-		Size: 1.3 MB (1261819 bytes)  
+	-	`sha256:ea1d97f04af736d304c1338cb05e1813a43ebe29644ecf2713efd97d490a5129`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 1.2 MB (1221414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f335488cddf77aca0bdf1a08679d3ee2a110b1fb56d20943cd1f89a79e4f5ba`  
-		Last Modified: Tue, 24 Nov 2026 04:59:48 GMT  
-		Size: 189.0 B  
+	-	`sha256:b2fbdbe8e27aab038b7584461956c91a6e97a46b886b64c2636f7db76cf2bf8f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:30 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76da24ba416fc0d197c8c517f35723984e8a56460720dd2f947b09273435a90e`  
-		Last Modified: Tue, 24 Nov 2026 05:02:44 GMT  
-		Size: 34.9 MB (34919823 bytes)  
+	-	`sha256:3921e4ee26b1e1eea1df69341961ea1c71b4dc5d6858c432eed34e709caa596b`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 34.9 MB (34919758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40d72a3d7bdd2d82a2ce79ee5374e4f5d6ae759e340859f9a5ba820fcd11fa95`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
-		Size: 142.0 B  
+	-	`sha256:9bc344026a689523f119d730851483f0703d863406c691207cb62a61dc3a760f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:951e8138fb04071d836163f2324121808722df069ae0f461d118c2cc6b6e5ddd
+$ docker pull ruby@sha256:fab47a573e3d584852d90a7da706faaa221341029d575d0a24030399d3a00418
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249111 bytes)**  
+-	Total Size: **2.3 MB (2262577 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:789faba413bac2b5e38ea74172d25dc5c264185c42cefc171e65829acbd5680f`
+-	Image ID: `sha256:e410f2aaa546dcca3a4e54b35854e8484c086212956d64a62e59f20fc490c626`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e81c9b1931df5587949813142ff13c252eb06c174a1763c75fc0c16e2b682db`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
-		Size: 2.2 MB (2225281 bytes)  
+	-	`sha256:1f4767add703373fff811bf026e0eb1ccecd47928b0d405929faa46444967a8e`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 2.2 MB (2238747 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e9d52923721dcc0de2389fe15065c0119828a92415e7dcd3f4da9d8c932eeb37`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
+	-	`sha256:6ab4f97436365457a43bb54cfaaaef0a72f5491bed4aa1d579666d71e8a9bf96`  
+		Last Modified: Sat, 19 Dec 2026 03:04:30 GMT  
 		Size: 23.8 KB (23830 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10050,87 +10050,87 @@ $ docker pull ruby@sha256:56fb9800771cb0ab16756637b60453170c0ce280ce4689a231e197
 ### `ruby:3.3-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:688f9db1bb51fbfc9149dd2021d21d0f8e920fb5d7668984cf1570c86b1e0b58
+$ docker pull ruby@sha256:5399b57a7ea428797eafd6cd38e5c616b0e1d394d06931eb3cd967e08c6275a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **71.4 MB (71368521 bytes)**  
+-	Total Size: **71.4 MB (71415254 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:320db4a20f1b375f9b684db5401a5dbc8734ddb195f1618b5d2ce57603113784`
+-	Image ID: `sha256:4d33d833677b6e0cbe086c7543afddc61f5590f9cdc0a945b2545bea0e41cb34`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:06:15 GMT
+# Sat, 19 Dec 2026 09:45:07 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:06:15 GMT
+# Sat, 19 Dec 2026 09:45:07 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b9f0d1c4494189900765d7562088ed6355a127baa29739120cefeb9ed80782a`  
-		Last Modified: Tue, 24 Nov 2026 12:06:38 GMT  
-		Size: 36.4 MB (36408684 bytes)  
+	-	`sha256:2ef0f035ef834e14d06ca37a9a2ebd1ecf7820d5f860ad96f3e89908b34e0f22`  
+		Last Modified: Sat, 19 Dec 2026 09:45:37 GMT  
+		Size: 36.4 MB (36408500 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf9bebe92a233a5f5e208720b4bd4a9bc908021a977be4acab1559ac1f895327`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
-		Size: 142.0 B  
+	-	`sha256:22d51a5af9d2397852f7e048e12bf5023e7496c723980d0fbc37c58c5c71c451`  
+		Last Modified: Sat, 19 Dec 2026 09:45:35 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:3790620370b20868b07b285cfc04f220a82ea343fddb53bd03b0c9d9b20a21cf
+$ docker pull ruby@sha256:bdd93f08877562dc278c61ff651a9cf2936cd0c0ce061ce2e66d77eb1a053199
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249608 bytes)**  
+-	Total Size: **2.3 MB (2261779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df645e4feb802d3f4f73159bffe2c35ae1f5c996a064fc4bd05acc20c638ac83`
+-	Image ID: `sha256:05fe6435e0a7a6b1df2b5a167df5f3c0675c7d2993f6b2e4edabb0fbda18aa36`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:795635fc93e1a8f1f92401d771f06ef3d0cfcdfd26da51a8da57645bd3d8b573`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
-		Size: 2.2 MB (2225847 bytes)  
+	-	`sha256:e4da1aac44acd3f122ab48280ff8bf4ea1ece3e84f5a6d42cb12212e873489d4`  
+		Last Modified: Sat, 19 Dec 2026 09:45:36 GMT  
+		Size: 2.2 MB (2238018 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2dd7aa0badc3b736c5552a2ae52c41bc76cd3ea417d66071561d0e82cb42f6f4`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
+	-	`sha256:ab2626413289b380186d3806657ba456a302e6ee4b8cd1f26e27667dd1da1fcf`  
+		Last Modified: Sat, 19 Dec 2026 09:45:35 GMT  
 		Size: 23.8 KB (23761 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10311,7 +10311,7 @@ $ docker pull ruby@sha256:0fb373e8d4f1519ed84be80c721693d83d74aff1c92f64f1ed31ef
 ## `ruby:3.3-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:1c9e9daef0768ccf99b39bac3582e33fbc1b3c73f25977300893f1e90d7310c2
+$ docker pull ruby@sha256:744c94e7385039298982293fbca6c837213440f3e9e684bd7449c37feafbfa82
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10678,94 +10678,94 @@ $ docker pull ruby@sha256:946a8f46bd4ad6ad48cbf860df75ec4381c1ffd12b986361684a8d
 ### `ruby:3.3-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:d7e3af06f166ce179a3957921bbe1fb2d9d3100190117607987147e5847107c5
+$ docker pull ruby@sha256:aca29b760a2e64b81def0d64ae9f1f7a76f1556e6d294f3d14aaa20a8f3210e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **71.5 MB (71476737 bytes)**  
+-	Total Size: **71.5 MB (71471591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4f3082b14965635cb3371bebeaaa5fcc3b4fc3022d47e57cf00211c0303c3a69`
+-	Image ID: `sha256:54c6a6b4f09ca842540638e262e727331b9d2d21f99ee7eafd6a9a1a1a0989c4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:11 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:11 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e11cfe95f246a8d1ee6a9cc81763e6ad9fc74d6ef201a6154d1e16cbb895983b`  
-		Last Modified: Tue, 24 Nov 2026 12:13:00 GMT  
-		Size: 35.8 MB (35848131 bytes)  
+	-	`sha256:e09dd14abc73d65a225fc39736f4f44800897688e66d61678c970a9f87a48c38`  
+		Last Modified: Sat, 19 Dec 2026 09:45:39 GMT  
+		Size: 35.8 MB (35849128 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da5a844efbbf7b7c6aa8f1d56366be8be6a0f689c00b5f942a49e8a3a25d93d6`  
-		Last Modified: Tue, 24 Nov 2026 12:12:59 GMT  
-		Size: 142.0 B  
+	-	`sha256:f7f8e436ee4fe3ef0c6b021b53355cf5298c761e838340010ef68b5817061902`  
+		Last Modified: Sat, 19 Dec 2026 09:45:38 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:140c6bcd1f3aa5046d0eb7bcba5806ac9f82a8735b79a10982ae2c4c0a90db25
+$ docker pull ruby@sha256:aabcc3a87c3c295f4c644be875795008bb099c013d633749b725226f21be3fb7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2631381 bytes)**  
+-	Total Size: **2.6 MB (2641920 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0e515e17513c627469ed59d0a9f667fc84bb3901e3a9ac0b12031d1c1c15b276`
+-	Image ID: `sha256:aa9851ee0c587ce3dafab3c51e132cf4dc44441c9d95edba4ce259ba1a2442cd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f2a9616371e86823187d0959822ac3b729d6c0b576b0ae3fde7e790ce35c771a`  
-		Last Modified: Tue, 24 Nov 2026 12:12:59 GMT  
-		Size: 2.6 MB (2608178 bytes)  
+	-	`sha256:4fd550d989f2fa343db62b11f5edd5d081577cd9b63734773e9691241bb41ba0`  
+		Last Modified: Sat, 19 Dec 2026 09:45:38 GMT  
+		Size: 2.6 MB (2618717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ac3f454b798dfa871c2dd01bd302d91ce8aeade02632c5b46e1cce334f672c29`  
-		Last Modified: Tue, 24 Nov 2026 12:12:59 GMT  
+	-	`sha256:c7812627b42c0b982e2e63ec837ae5d61d3e062e97a696d7d4178bd6e68877bd`  
+		Last Modified: Sat, 19 Dec 2026 09:45:38 GMT  
 		Size: 23.2 KB (23203 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:3.3-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:cf22c149211dd6d5a49c6be8e91a29b774701f8518285d61b749d6d2b194c017
+$ docker pull ruby@sha256:89e2d7168046c53f3bab819f80c5a5cfa6d93443f1b3fb0c745c39fe01ae7bdf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10877,87 +10877,87 @@ $ docker pull ruby@sha256:ee0d0c7a462e2963a90bbed6721d9cbdf5c2cd3cbe554a4a69e425
 ### `ruby:3.3-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:28c8c71fa5e56338667b8a3a0b3d18f4864013ac48efcfeaed396573af4d2e9d
+$ docker pull ruby@sha256:926312697817ff854797e7cc61732b7383a4e9c6d0ac7ab24c78dc66215952c5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.2 MB (64190758 bytes)**  
+-	Total Size: **64.2 MB (64237902 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9b3cf04bd86bb5853e09cf903bd8c65370e0d8e705c644f7b49bfff86137eac`
+-	Image ID: `sha256:207a5c51c6ecbda31beb6f416d08c6e2d64d0ae49a57c6cf5217b4248c5bf8c9`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:56:03 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:01:39 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:56:03 GMT
+# Sat, 19 Dec 2026 03:01:40 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dcfb5bcf9567412f8622d7b39f35eaf8954b886b45685b530ef73c8625af900`  
-		Last Modified: Tue, 24 Nov 2026 04:59:48 GMT  
-		Size: 1.3 MB (1261819 bytes)  
+	-	`sha256:ea1d97f04af736d304c1338cb05e1813a43ebe29644ecf2713efd97d490a5129`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 1.2 MB (1221414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f335488cddf77aca0bdf1a08679d3ee2a110b1fb56d20943cd1f89a79e4f5ba`  
-		Last Modified: Tue, 24 Nov 2026 04:59:48 GMT  
-		Size: 189.0 B  
+	-	`sha256:b2fbdbe8e27aab038b7584461956c91a6e97a46b886b64c2636f7db76cf2bf8f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:30 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76da24ba416fc0d197c8c517f35723984e8a56460720dd2f947b09273435a90e`  
-		Last Modified: Tue, 24 Nov 2026 05:02:44 GMT  
-		Size: 34.9 MB (34919823 bytes)  
+	-	`sha256:3921e4ee26b1e1eea1df69341961ea1c71b4dc5d6858c432eed34e709caa596b`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 34.9 MB (34919758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40d72a3d7bdd2d82a2ce79ee5374e4f5d6ae759e340859f9a5ba820fcd11fa95`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
-		Size: 142.0 B  
+	-	`sha256:9bc344026a689523f119d730851483f0703d863406c691207cb62a61dc3a760f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:951e8138fb04071d836163f2324121808722df069ae0f461d118c2cc6b6e5ddd
+$ docker pull ruby@sha256:fab47a573e3d584852d90a7da706faaa221341029d575d0a24030399d3a00418
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249111 bytes)**  
+-	Total Size: **2.3 MB (2262577 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:789faba413bac2b5e38ea74172d25dc5c264185c42cefc171e65829acbd5680f`
+-	Image ID: `sha256:e410f2aaa546dcca3a4e54b35854e8484c086212956d64a62e59f20fc490c626`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e81c9b1931df5587949813142ff13c252eb06c174a1763c75fc0c16e2b682db`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
-		Size: 2.2 MB (2225281 bytes)  
+	-	`sha256:1f4767add703373fff811bf026e0eb1ccecd47928b0d405929faa46444967a8e`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 2.2 MB (2238747 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e9d52923721dcc0de2389fe15065c0119828a92415e7dcd3f4da9d8c932eeb37`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
+	-	`sha256:6ab4f97436365457a43bb54cfaaaef0a72f5491bed4aa1d579666d71e8a9bf96`  
+		Last Modified: Sat, 19 Dec 2026 03:04:30 GMT  
 		Size: 23.8 KB (23830 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11225,87 +11225,87 @@ $ docker pull ruby@sha256:56fb9800771cb0ab16756637b60453170c0ce280ce4689a231e197
 ### `ruby:3.3-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:688f9db1bb51fbfc9149dd2021d21d0f8e920fb5d7668984cf1570c86b1e0b58
+$ docker pull ruby@sha256:5399b57a7ea428797eafd6cd38e5c616b0e1d394d06931eb3cd967e08c6275a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **71.4 MB (71368521 bytes)**  
+-	Total Size: **71.4 MB (71415254 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:320db4a20f1b375f9b684db5401a5dbc8734ddb195f1618b5d2ce57603113784`
+-	Image ID: `sha256:4d33d833677b6e0cbe086c7543afddc61f5590f9cdc0a945b2545bea0e41cb34`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:06:15 GMT
+# Sat, 19 Dec 2026 09:45:07 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:06:15 GMT
+# Sat, 19 Dec 2026 09:45:07 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b9f0d1c4494189900765d7562088ed6355a127baa29739120cefeb9ed80782a`  
-		Last Modified: Tue, 24 Nov 2026 12:06:38 GMT  
-		Size: 36.4 MB (36408684 bytes)  
+	-	`sha256:2ef0f035ef834e14d06ca37a9a2ebd1ecf7820d5f860ad96f3e89908b34e0f22`  
+		Last Modified: Sat, 19 Dec 2026 09:45:37 GMT  
+		Size: 36.4 MB (36408500 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf9bebe92a233a5f5e208720b4bd4a9bc908021a977be4acab1559ac1f895327`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
-		Size: 142.0 B  
+	-	`sha256:22d51a5af9d2397852f7e048e12bf5023e7496c723980d0fbc37c58c5c71c451`  
+		Last Modified: Sat, 19 Dec 2026 09:45:35 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:3790620370b20868b07b285cfc04f220a82ea343fddb53bd03b0c9d9b20a21cf
+$ docker pull ruby@sha256:bdd93f08877562dc278c61ff651a9cf2936cd0c0ce061ce2e66d77eb1a053199
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249608 bytes)**  
+-	Total Size: **2.3 MB (2261779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df645e4feb802d3f4f73159bffe2c35ae1f5c996a064fc4bd05acc20c638ac83`
+-	Image ID: `sha256:05fe6435e0a7a6b1df2b5a167df5f3c0675c7d2993f6b2e4edabb0fbda18aa36`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:795635fc93e1a8f1f92401d771f06ef3d0cfcdfd26da51a8da57645bd3d8b573`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
-		Size: 2.2 MB (2225847 bytes)  
+	-	`sha256:e4da1aac44acd3f122ab48280ff8bf4ea1ece3e84f5a6d42cb12212e873489d4`  
+		Last Modified: Sat, 19 Dec 2026 09:45:36 GMT  
+		Size: 2.2 MB (2238018 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2dd7aa0badc3b736c5552a2ae52c41bc76cd3ea417d66071561d0e82cb42f6f4`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
+	-	`sha256:ab2626413289b380186d3806657ba456a302e6ee4b8cd1f26e27667dd1da1fcf`  
+		Last Modified: Sat, 19 Dec 2026 09:45:35 GMT  
 		Size: 23.8 KB (23761 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -11486,7 +11486,7 @@ $ docker pull ruby@sha256:0fb373e8d4f1519ed84be80c721693d83d74aff1c92f64f1ed31ef
 ## `ruby:3.3-trixie`
 
 ```console
-$ docker pull ruby@sha256:4bd4b21ac56b362c5b42d4ffc25a3ae7f4deda9369312024685a1fc2bff699b2
+$ docker pull ruby@sha256:b727010763b55192ed6fdd45116565c38307ba08b3ee35f48b1f4451494bcc86
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11610,100 +11610,100 @@ $ docker pull ruby@sha256:2cc69201b68a05ac0516978fa6b6bd1a992fdb4be3a7592c845d56
 ### `ruby:3.3-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:a4e5f7781ed50fba5fbab8d8777db356b5c53690463a2a506ffc2e5acf4c596f
+$ docker pull ruby@sha256:c57a71633f6e8f6322552fa179689f46faef6384f2ab66adc48dbfc0c7652e0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **384.3 MB (384252597 bytes)**  
+-	Total Size: **379.7 MB (379706409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d46c18c5167cf06c24d255f9068d94e2d0c387b4986910d084e1eaad60abdfe`
+-	Image ID: `sha256:ff865933335f1f604794f610924642c4e82374d7135174214d9557a352d5ea40`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:31:05 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_VERSION=3.3.14
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:e7c38ffbf9a831cdefae60fd16c499836b78ad60b4be463a4e3faf575d0542ee`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08ffebd6bcfb0014439a1af085b582d84dac7397924fdc490f9340f412de23f1`  
-		Last Modified: Fri, 04 Dec 2026 22:42:31 GMT  
-		Size: 35.0 MB (35031366 bytes)  
+	-	`sha256:35681e42b940057141b17d5ec8458341f24dec1637667bdb7d49634caded302f`  
+		Last Modified: Sat, 19 Dec 2026 05:33:45 GMT  
+		Size: 35.0 MB (35033147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bc57658d45d398feeb60e129e4dfa3a968ec946551b5d3010d9a44ada2b410d5`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 141.0 B  
+	-	`sha256:b933179bf3ae85ac3cc5653b4bf3edaf898032aa800e55ba76d8bb870e2f6afe`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:459b44cebff1a64d959a6089c5885d0486b466f2f6cda43c6297d15ad8ad8550
+$ docker pull ruby@sha256:c3cdce96635de2bb09b5a235e34bdd97d6f63d778612980965fe4e28f134cbb4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105954 bytes)**  
+-	Total Size: **17.4 MB (17391438 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f66b921436a74b4789415761c3858bec3e3bfde8dc01ec70999dae6290d018c9`
+-	Image ID: `sha256:e29fd00bae8f372d61b4ce6fec6e0a9a91659275941983ab98c575f058bade20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41c219b5d31f9eb4b21021dbad291a64a44a4816084b890d65264e2f394acfeb`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 17.1 MB (17083404 bytes)  
+	-	`sha256:1e62c2de6b02451c120d3fb4bb42ffe70f993670350874e961b05400a12c65bb`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 17.4 MB (17368889 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82c8113f8a440e039b588288f8c0275eeea17cfa788191cecb4ace361dbcf318`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 22.6 KB (22550 bytes)  
+	-	`sha256:1914ca0dbc8b52c235962ccb8400677049ad7245869dc5e2786e739089ef62f9`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 22.5 KB (22549 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:3.3-trixie` - linux; arm variant v7
@@ -12303,7 +12303,7 @@ $ docker pull ruby@sha256:4ec2749f9a494fa07a0085339e48b4ac4c21c7ace65cad037c4365
 ## `ruby:3.3.14`
 
 ```console
-$ docker pull ruby@sha256:4bd4b21ac56b362c5b42d4ffc25a3ae7f4deda9369312024685a1fc2bff699b2
+$ docker pull ruby@sha256:b727010763b55192ed6fdd45116565c38307ba08b3ee35f48b1f4451494bcc86
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12427,100 +12427,100 @@ $ docker pull ruby@sha256:2cc69201b68a05ac0516978fa6b6bd1a992fdb4be3a7592c845d56
 ### `ruby:3.3.14` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:a4e5f7781ed50fba5fbab8d8777db356b5c53690463a2a506ffc2e5acf4c596f
+$ docker pull ruby@sha256:c57a71633f6e8f6322552fa179689f46faef6384f2ab66adc48dbfc0c7652e0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **384.3 MB (384252597 bytes)**  
+-	Total Size: **379.7 MB (379706409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d46c18c5167cf06c24d255f9068d94e2d0c387b4986910d084e1eaad60abdfe`
+-	Image ID: `sha256:ff865933335f1f604794f610924642c4e82374d7135174214d9557a352d5ea40`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:31:05 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_VERSION=3.3.14
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:e7c38ffbf9a831cdefae60fd16c499836b78ad60b4be463a4e3faf575d0542ee`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08ffebd6bcfb0014439a1af085b582d84dac7397924fdc490f9340f412de23f1`  
-		Last Modified: Fri, 04 Dec 2026 22:42:31 GMT  
-		Size: 35.0 MB (35031366 bytes)  
+	-	`sha256:35681e42b940057141b17d5ec8458341f24dec1637667bdb7d49634caded302f`  
+		Last Modified: Sat, 19 Dec 2026 05:33:45 GMT  
+		Size: 35.0 MB (35033147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bc57658d45d398feeb60e129e4dfa3a968ec946551b5d3010d9a44ada2b410d5`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 141.0 B  
+	-	`sha256:b933179bf3ae85ac3cc5653b4bf3edaf898032aa800e55ba76d8bb870e2f6afe`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3.14` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:459b44cebff1a64d959a6089c5885d0486b466f2f6cda43c6297d15ad8ad8550
+$ docker pull ruby@sha256:c3cdce96635de2bb09b5a235e34bdd97d6f63d778612980965fe4e28f134cbb4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105954 bytes)**  
+-	Total Size: **17.4 MB (17391438 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f66b921436a74b4789415761c3858bec3e3bfde8dc01ec70999dae6290d018c9`
+-	Image ID: `sha256:e29fd00bae8f372d61b4ce6fec6e0a9a91659275941983ab98c575f058bade20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41c219b5d31f9eb4b21021dbad291a64a44a4816084b890d65264e2f394acfeb`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 17.1 MB (17083404 bytes)  
+	-	`sha256:1e62c2de6b02451c120d3fb4bb42ffe70f993670350874e961b05400a12c65bb`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 17.4 MB (17368889 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82c8113f8a440e039b588288f8c0275eeea17cfa788191cecb4ace361dbcf318`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 22.6 KB (22550 bytes)  
+	-	`sha256:1914ca0dbc8b52c235962ccb8400677049ad7245869dc5e2786e739089ef62f9`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 22.5 KB (22549 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:3.3.14` - linux; arm variant v7
@@ -15689,7 +15689,7 @@ $ docker pull ruby@sha256:6dae545a9de48fb82073c6fe271040dff326abe996110b05c40153
 ## `ruby:3.3.14-slim`
 
 ```console
-$ docker pull ruby@sha256:cf22c149211dd6d5a49c6be8e91a29b774701f8518285d61b749d6d2b194c017
+$ docker pull ruby@sha256:89e2d7168046c53f3bab819f80c5a5cfa6d93443f1b3fb0c745c39fe01ae7bdf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15801,87 +15801,87 @@ $ docker pull ruby@sha256:ee0d0c7a462e2963a90bbed6721d9cbdf5c2cd3cbe554a4a69e425
 ### `ruby:3.3.14-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:28c8c71fa5e56338667b8a3a0b3d18f4864013ac48efcfeaed396573af4d2e9d
+$ docker pull ruby@sha256:926312697817ff854797e7cc61732b7383a4e9c6d0ac7ab24c78dc66215952c5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.2 MB (64190758 bytes)**  
+-	Total Size: **64.2 MB (64237902 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9b3cf04bd86bb5853e09cf903bd8c65370e0d8e705c644f7b49bfff86137eac`
+-	Image ID: `sha256:207a5c51c6ecbda31beb6f416d08c6e2d64d0ae49a57c6cf5217b4248c5bf8c9`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:56:03 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:01:39 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:56:03 GMT
+# Sat, 19 Dec 2026 03:01:40 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dcfb5bcf9567412f8622d7b39f35eaf8954b886b45685b530ef73c8625af900`  
-		Last Modified: Tue, 24 Nov 2026 04:59:48 GMT  
-		Size: 1.3 MB (1261819 bytes)  
+	-	`sha256:ea1d97f04af736d304c1338cb05e1813a43ebe29644ecf2713efd97d490a5129`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 1.2 MB (1221414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f335488cddf77aca0bdf1a08679d3ee2a110b1fb56d20943cd1f89a79e4f5ba`  
-		Last Modified: Tue, 24 Nov 2026 04:59:48 GMT  
-		Size: 189.0 B  
+	-	`sha256:b2fbdbe8e27aab038b7584461956c91a6e97a46b886b64c2636f7db76cf2bf8f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:30 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76da24ba416fc0d197c8c517f35723984e8a56460720dd2f947b09273435a90e`  
-		Last Modified: Tue, 24 Nov 2026 05:02:44 GMT  
-		Size: 34.9 MB (34919823 bytes)  
+	-	`sha256:3921e4ee26b1e1eea1df69341961ea1c71b4dc5d6858c432eed34e709caa596b`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 34.9 MB (34919758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40d72a3d7bdd2d82a2ce79ee5374e4f5d6ae759e340859f9a5ba820fcd11fa95`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
-		Size: 142.0 B  
+	-	`sha256:9bc344026a689523f119d730851483f0703d863406c691207cb62a61dc3a760f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3.14-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:951e8138fb04071d836163f2324121808722df069ae0f461d118c2cc6b6e5ddd
+$ docker pull ruby@sha256:fab47a573e3d584852d90a7da706faaa221341029d575d0a24030399d3a00418
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249111 bytes)**  
+-	Total Size: **2.3 MB (2262577 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:789faba413bac2b5e38ea74172d25dc5c264185c42cefc171e65829acbd5680f`
+-	Image ID: `sha256:e410f2aaa546dcca3a4e54b35854e8484c086212956d64a62e59f20fc490c626`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e81c9b1931df5587949813142ff13c252eb06c174a1763c75fc0c16e2b682db`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
-		Size: 2.2 MB (2225281 bytes)  
+	-	`sha256:1f4767add703373fff811bf026e0eb1ccecd47928b0d405929faa46444967a8e`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 2.2 MB (2238747 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e9d52923721dcc0de2389fe15065c0119828a92415e7dcd3f4da9d8c932eeb37`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
+	-	`sha256:6ab4f97436365457a43bb54cfaaaef0a72f5491bed4aa1d579666d71e8a9bf96`  
+		Last Modified: Sat, 19 Dec 2026 03:04:30 GMT  
 		Size: 23.8 KB (23830 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -16149,87 +16149,87 @@ $ docker pull ruby@sha256:56fb9800771cb0ab16756637b60453170c0ce280ce4689a231e197
 ### `ruby:3.3.14-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:688f9db1bb51fbfc9149dd2021d21d0f8e920fb5d7668984cf1570c86b1e0b58
+$ docker pull ruby@sha256:5399b57a7ea428797eafd6cd38e5c616b0e1d394d06931eb3cd967e08c6275a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **71.4 MB (71368521 bytes)**  
+-	Total Size: **71.4 MB (71415254 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:320db4a20f1b375f9b684db5401a5dbc8734ddb195f1618b5d2ce57603113784`
+-	Image ID: `sha256:4d33d833677b6e0cbe086c7543afddc61f5590f9cdc0a945b2545bea0e41cb34`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:06:15 GMT
+# Sat, 19 Dec 2026 09:45:07 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:06:15 GMT
+# Sat, 19 Dec 2026 09:45:07 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b9f0d1c4494189900765d7562088ed6355a127baa29739120cefeb9ed80782a`  
-		Last Modified: Tue, 24 Nov 2026 12:06:38 GMT  
-		Size: 36.4 MB (36408684 bytes)  
+	-	`sha256:2ef0f035ef834e14d06ca37a9a2ebd1ecf7820d5f860ad96f3e89908b34e0f22`  
+		Last Modified: Sat, 19 Dec 2026 09:45:37 GMT  
+		Size: 36.4 MB (36408500 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf9bebe92a233a5f5e208720b4bd4a9bc908021a977be4acab1559ac1f895327`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
-		Size: 142.0 B  
+	-	`sha256:22d51a5af9d2397852f7e048e12bf5023e7496c723980d0fbc37c58c5c71c451`  
+		Last Modified: Sat, 19 Dec 2026 09:45:35 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3.14-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:3790620370b20868b07b285cfc04f220a82ea343fddb53bd03b0c9d9b20a21cf
+$ docker pull ruby@sha256:bdd93f08877562dc278c61ff651a9cf2936cd0c0ce061ce2e66d77eb1a053199
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249608 bytes)**  
+-	Total Size: **2.3 MB (2261779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df645e4feb802d3f4f73159bffe2c35ae1f5c996a064fc4bd05acc20c638ac83`
+-	Image ID: `sha256:05fe6435e0a7a6b1df2b5a167df5f3c0675c7d2993f6b2e4edabb0fbda18aa36`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:795635fc93e1a8f1f92401d771f06ef3d0cfcdfd26da51a8da57645bd3d8b573`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
-		Size: 2.2 MB (2225847 bytes)  
+	-	`sha256:e4da1aac44acd3f122ab48280ff8bf4ea1ece3e84f5a6d42cb12212e873489d4`  
+		Last Modified: Sat, 19 Dec 2026 09:45:36 GMT  
+		Size: 2.2 MB (2238018 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2dd7aa0badc3b736c5552a2ae52c41bc76cd3ea417d66071561d0e82cb42f6f4`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
+	-	`sha256:ab2626413289b380186d3806657ba456a302e6ee4b8cd1f26e27667dd1da1fcf`  
+		Last Modified: Sat, 19 Dec 2026 09:45:35 GMT  
 		Size: 23.8 KB (23761 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -16410,7 +16410,7 @@ $ docker pull ruby@sha256:0fb373e8d4f1519ed84be80c721693d83d74aff1c92f64f1ed31ef
 ## `ruby:3.3.14-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:1c9e9daef0768ccf99b39bac3582e33fbc1b3c73f25977300893f1e90d7310c2
+$ docker pull ruby@sha256:744c94e7385039298982293fbca6c837213440f3e9e684bd7449c37feafbfa82
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16777,94 +16777,94 @@ $ docker pull ruby@sha256:946a8f46bd4ad6ad48cbf860df75ec4381c1ffd12b986361684a8d
 ### `ruby:3.3.14-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:d7e3af06f166ce179a3957921bbe1fb2d9d3100190117607987147e5847107c5
+$ docker pull ruby@sha256:aca29b760a2e64b81def0d64ae9f1f7a76f1556e6d294f3d14aaa20a8f3210e6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **71.5 MB (71476737 bytes)**  
+-	Total Size: **71.5 MB (71471591 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4f3082b14965635cb3371bebeaaa5fcc3b4fc3022d47e57cf00211c0303c3a69`
+-	Image ID: `sha256:54c6a6b4f09ca842540638e262e727331b9d2d21f99ee7eafd6a9a1a1a0989c4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:10 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:11 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:12:38 GMT
+# Sat, 19 Dec 2026 09:45:11 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e11cfe95f246a8d1ee6a9cc81763e6ad9fc74d6ef201a6154d1e16cbb895983b`  
-		Last Modified: Tue, 24 Nov 2026 12:13:00 GMT  
-		Size: 35.8 MB (35848131 bytes)  
+	-	`sha256:e09dd14abc73d65a225fc39736f4f44800897688e66d61678c970a9f87a48c38`  
+		Last Modified: Sat, 19 Dec 2026 09:45:39 GMT  
+		Size: 35.8 MB (35849128 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:da5a844efbbf7b7c6aa8f1d56366be8be6a0f689c00b5f942a49e8a3a25d93d6`  
-		Last Modified: Tue, 24 Nov 2026 12:12:59 GMT  
-		Size: 142.0 B  
+	-	`sha256:f7f8e436ee4fe3ef0c6b021b53355cf5298c761e838340010ef68b5817061902`  
+		Last Modified: Sat, 19 Dec 2026 09:45:38 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3.14-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:140c6bcd1f3aa5046d0eb7bcba5806ac9f82a8735b79a10982ae2c4c0a90db25
+$ docker pull ruby@sha256:aabcc3a87c3c295f4c644be875795008bb099c013d633749b725226f21be3fb7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2631381 bytes)**  
+-	Total Size: **2.6 MB (2641920 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0e515e17513c627469ed59d0a9f667fc84bb3901e3a9ac0b12031d1c1c15b276`
+-	Image ID: `sha256:aa9851ee0c587ce3dafab3c51e132cf4dc44441c9d95edba4ce259ba1a2442cd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f2a9616371e86823187d0959822ac3b729d6c0b576b0ae3fde7e790ce35c771a`  
-		Last Modified: Tue, 24 Nov 2026 12:12:59 GMT  
-		Size: 2.6 MB (2608178 bytes)  
+	-	`sha256:4fd550d989f2fa343db62b11f5edd5d081577cd9b63734773e9691241bb41ba0`  
+		Last Modified: Sat, 19 Dec 2026 09:45:38 GMT  
+		Size: 2.6 MB (2618717 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ac3f454b798dfa871c2dd01bd302d91ce8aeade02632c5b46e1cce334f672c29`  
-		Last Modified: Tue, 24 Nov 2026 12:12:59 GMT  
+	-	`sha256:c7812627b42c0b982e2e63ec837ae5d61d3e062e97a696d7d4178bd6e68877bd`  
+		Last Modified: Sat, 19 Dec 2026 09:45:38 GMT  
 		Size: 23.2 KB (23203 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:3.3.14-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:cf22c149211dd6d5a49c6be8e91a29b774701f8518285d61b749d6d2b194c017
+$ docker pull ruby@sha256:89e2d7168046c53f3bab819f80c5a5cfa6d93443f1b3fb0c745c39fe01ae7bdf
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16976,87 +16976,87 @@ $ docker pull ruby@sha256:ee0d0c7a462e2963a90bbed6721d9cbdf5c2cd3cbe554a4a69e425
 ### `ruby:3.3.14-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:28c8c71fa5e56338667b8a3a0b3d18f4864013ac48efcfeaed396573af4d2e9d
+$ docker pull ruby@sha256:926312697817ff854797e7cc61732b7383a4e9c6d0ac7ab24c78dc66215952c5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **64.2 MB (64190758 bytes)**  
+-	Total Size: **64.2 MB (64237902 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9b3cf04bd86bb5853e09cf903bd8c65370e0d8e705c644f7b49bfff86137eac`
+-	Image ID: `sha256:207a5c51c6ecbda31beb6f416d08c6e2d64d0ae49a57c6cf5217b4248c5bf8c9`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:56:03 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:01:39 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:56:03 GMT
+# Sat, 19 Dec 2026 03:01:40 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:35 GMT
+# Sat, 19 Dec 2026 03:04:18 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3dcfb5bcf9567412f8622d7b39f35eaf8954b886b45685b530ef73c8625af900`  
-		Last Modified: Tue, 24 Nov 2026 04:59:48 GMT  
-		Size: 1.3 MB (1261819 bytes)  
+	-	`sha256:ea1d97f04af736d304c1338cb05e1813a43ebe29644ecf2713efd97d490a5129`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 1.2 MB (1221414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f335488cddf77aca0bdf1a08679d3ee2a110b1fb56d20943cd1f89a79e4f5ba`  
-		Last Modified: Tue, 24 Nov 2026 04:59:48 GMT  
-		Size: 189.0 B  
+	-	`sha256:b2fbdbe8e27aab038b7584461956c91a6e97a46b886b64c2636f7db76cf2bf8f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:30 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76da24ba416fc0d197c8c517f35723984e8a56460720dd2f947b09273435a90e`  
-		Last Modified: Tue, 24 Nov 2026 05:02:44 GMT  
-		Size: 34.9 MB (34919823 bytes)  
+	-	`sha256:3921e4ee26b1e1eea1df69341961ea1c71b4dc5d6858c432eed34e709caa596b`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 34.9 MB (34919758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40d72a3d7bdd2d82a2ce79ee5374e4f5d6ae759e340859f9a5ba820fcd11fa95`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
-		Size: 142.0 B  
+	-	`sha256:9bc344026a689523f119d730851483f0703d863406c691207cb62a61dc3a760f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3.14-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:951e8138fb04071d836163f2324121808722df069ae0f461d118c2cc6b6e5ddd
+$ docker pull ruby@sha256:fab47a573e3d584852d90a7da706faaa221341029d575d0a24030399d3a00418
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249111 bytes)**  
+-	Total Size: **2.3 MB (2262577 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:789faba413bac2b5e38ea74172d25dc5c264185c42cefc171e65829acbd5680f`
+-	Image ID: `sha256:e410f2aaa546dcca3a4e54b35854e8484c086212956d64a62e59f20fc490c626`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e81c9b1931df5587949813142ff13c252eb06c174a1763c75fc0c16e2b682db`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
-		Size: 2.2 MB (2225281 bytes)  
+	-	`sha256:1f4767add703373fff811bf026e0eb1ccecd47928b0d405929faa46444967a8e`  
+		Last Modified: Sat, 19 Dec 2026 03:04:31 GMT  
+		Size: 2.2 MB (2238747 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e9d52923721dcc0de2389fe15065c0119828a92415e7dcd3f4da9d8c932eeb37`  
-		Last Modified: Tue, 24 Nov 2026 05:02:43 GMT  
+	-	`sha256:6ab4f97436365457a43bb54cfaaaef0a72f5491bed4aa1d579666d71e8a9bf96`  
+		Last Modified: Sat, 19 Dec 2026 03:04:30 GMT  
 		Size: 23.8 KB (23830 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -17324,87 +17324,87 @@ $ docker pull ruby@sha256:56fb9800771cb0ab16756637b60453170c0ce280ce4689a231e197
 ### `ruby:3.3.14-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:688f9db1bb51fbfc9149dd2021d21d0f8e920fb5d7668984cf1570c86b1e0b58
+$ docker pull ruby@sha256:5399b57a7ea428797eafd6cd38e5c616b0e1d394d06931eb3cd967e08c6275a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **71.4 MB (71368521 bytes)**  
+-	Total Size: **71.4 MB (71415254 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:320db4a20f1b375f9b684db5401a5dbc8734ddb195f1618b5d2ce57603113784`
+-	Image ID: `sha256:4d33d833677b6e0cbe086c7543afddc61f5590f9cdc0a945b2545bea0e41cb34`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_VERSION=3.3.14
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:14 GMT
+# Sat, 19 Dec 2026 09:45:05 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:06:15 GMT
+# Sat, 19 Dec 2026 09:45:07 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:06:15 GMT
+# Sat, 19 Dec 2026 09:45:07 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b9f0d1c4494189900765d7562088ed6355a127baa29739120cefeb9ed80782a`  
-		Last Modified: Tue, 24 Nov 2026 12:06:38 GMT  
-		Size: 36.4 MB (36408684 bytes)  
+	-	`sha256:2ef0f035ef834e14d06ca37a9a2ebd1ecf7820d5f860ad96f3e89908b34e0f22`  
+		Last Modified: Sat, 19 Dec 2026 09:45:37 GMT  
+		Size: 36.4 MB (36408500 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cf9bebe92a233a5f5e208720b4bd4a9bc908021a977be4acab1559ac1f895327`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
-		Size: 142.0 B  
+	-	`sha256:22d51a5af9d2397852f7e048e12bf5023e7496c723980d0fbc37c58c5c71c451`  
+		Last Modified: Sat, 19 Dec 2026 09:45:35 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3.14-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:3790620370b20868b07b285cfc04f220a82ea343fddb53bd03b0c9d9b20a21cf
+$ docker pull ruby@sha256:bdd93f08877562dc278c61ff651a9cf2936cd0c0ce061ce2e66d77eb1a053199
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249608 bytes)**  
+-	Total Size: **2.3 MB (2261779 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df645e4feb802d3f4f73159bffe2c35ae1f5c996a064fc4bd05acc20c638ac83`
+-	Image ID: `sha256:05fe6435e0a7a6b1df2b5a167df5f3c0675c7d2993f6b2e4edabb0fbda18aa36`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:795635fc93e1a8f1f92401d771f06ef3d0cfcdfd26da51a8da57645bd3d8b573`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
-		Size: 2.2 MB (2225847 bytes)  
+	-	`sha256:e4da1aac44acd3f122ab48280ff8bf4ea1ece3e84f5a6d42cb12212e873489d4`  
+		Last Modified: Sat, 19 Dec 2026 09:45:36 GMT  
+		Size: 2.2 MB (2238018 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2dd7aa0badc3b736c5552a2ae52c41bc76cd3ea417d66071561d0e82cb42f6f4`  
-		Last Modified: Tue, 24 Nov 2026 12:06:37 GMT  
+	-	`sha256:ab2626413289b380186d3806657ba456a302e6ee4b8cd1f26e27667dd1da1fcf`  
+		Last Modified: Sat, 19 Dec 2026 09:45:35 GMT  
 		Size: 23.8 KB (23761 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -17585,7 +17585,7 @@ $ docker pull ruby@sha256:0fb373e8d4f1519ed84be80c721693d83d74aff1c92f64f1ed31ef
 ## `ruby:3.3.14-trixie`
 
 ```console
-$ docker pull ruby@sha256:4bd4b21ac56b362c5b42d4ffc25a3ae7f4deda9369312024685a1fc2bff699b2
+$ docker pull ruby@sha256:b727010763b55192ed6fdd45116565c38307ba08b3ee35f48b1f4451494bcc86
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17709,100 +17709,100 @@ $ docker pull ruby@sha256:2cc69201b68a05ac0516978fa6b6bd1a992fdb4be3a7592c845d56
 ### `ruby:3.3.14-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:a4e5f7781ed50fba5fbab8d8777db356b5c53690463a2a506ffc2e5acf4c596f
+$ docker pull ruby@sha256:c57a71633f6e8f6322552fa179689f46faef6384f2ab66adc48dbfc0c7652e0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **384.3 MB (384252597 bytes)**  
+-	Total Size: **379.7 MB (379706409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8d46c18c5167cf06c24d255f9068d94e2d0c387b4986910d084e1eaad60abdfe`
+-	Image ID: `sha256:ff865933335f1f604794f610924642c4e82374d7135174214d9557a352d5ea40`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:31:05 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_VERSION=3.3.14
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.3/ruby-3.3.14.tar.xz
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV RUBY_DOWNLOAD_SHA256=e24ef6d97095a9c42bf8259a2de33a25aac8d92bb48fefdbdc81724b87784854
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:42:10 GMT
+# Sat, 19 Dec 2026 05:33:19 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:e7c38ffbf9a831cdefae60fd16c499836b78ad60b4be463a4e3faf575d0542ee`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:08ffebd6bcfb0014439a1af085b582d84dac7397924fdc490f9340f412de23f1`  
-		Last Modified: Fri, 04 Dec 2026 22:42:31 GMT  
-		Size: 35.0 MB (35031366 bytes)  
+	-	`sha256:35681e42b940057141b17d5ec8458341f24dec1637667bdb7d49634caded302f`  
+		Last Modified: Sat, 19 Dec 2026 05:33:45 GMT  
+		Size: 35.0 MB (35033147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bc57658d45d398feeb60e129e4dfa3a968ec946551b5d3010d9a44ada2b410d5`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 141.0 B  
+	-	`sha256:b933179bf3ae85ac3cc5653b4bf3edaf898032aa800e55ba76d8bb870e2f6afe`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.3.14-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:459b44cebff1a64d959a6089c5885d0486b466f2f6cda43c6297d15ad8ad8550
+$ docker pull ruby@sha256:c3cdce96635de2bb09b5a235e34bdd97d6f63d778612980965fe4e28f134cbb4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105954 bytes)**  
+-	Total Size: **17.4 MB (17391438 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f66b921436a74b4789415761c3858bec3e3bfde8dc01ec70999dae6290d018c9`
+-	Image ID: `sha256:e29fd00bae8f372d61b4ce6fec6e0a9a91659275941983ab98c575f058bade20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:41c219b5d31f9eb4b21021dbad291a64a44a4816084b890d65264e2f394acfeb`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 17.1 MB (17083404 bytes)  
+	-	`sha256:1e62c2de6b02451c120d3fb4bb42ffe70f993670350874e961b05400a12c65bb`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 17.4 MB (17368889 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82c8113f8a440e039b588288f8c0275eeea17cfa788191cecb4ace361dbcf318`  
-		Last Modified: Fri, 04 Dec 2026 22:42:30 GMT  
-		Size: 22.6 KB (22550 bytes)  
+	-	`sha256:1914ca0dbc8b52c235962ccb8400677049ad7245869dc5e2786e739089ef62f9`  
+		Last Modified: Sat, 19 Dec 2026 05:33:44 GMT  
+		Size: 22.5 KB (22549 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:3.3.14-trixie` - linux; arm variant v7
@@ -18402,7 +18402,7 @@ $ docker pull ruby@sha256:4ec2749f9a494fa07a0085339e48b4ac4c21c7ace65cad037c4365
 ## `ruby:3.4`
 
 ```console
-$ docker pull ruby@sha256:1dd8d1199dc2da0f89744141c2e56b8eb231d6eb4bb63d9845468df46d059d7f
+$ docker pull ruby@sha256:a5f3e9d21619636c156ff807593d73c7d9ca52386f1624f5989bd3bb550144de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18526,99 +18526,99 @@ $ docker pull ruby@sha256:371f5eecf0c99fff404ef005848e77583bf63f1336a0f8543b5b20
 ### `ruby:3.4` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:f7f0ed91e58a68c7e2dafce497dd5af26f7dd2062d721851aaad1977e4411b92
+$ docker pull ruby@sha256:281b3d76febc0a640b84d2aa0e9cf75379e4650ae6516dc85e2c6a652b797ab9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **387.3 MB (387343626 bytes)**  
+-	Total Size: **382.8 MB (382796693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1733d58c2edb96e67f510c1bfe3715aa2c0918b10e4ed65f7ec917016ec3e789`
+-	Image ID: `sha256:ba686acfcf97d9106b18d50cef156b73fc91a646293b46a08bf948111d9185a5`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:37:01 GMT
+# Sat, 19 Dec 2026 05:30:41 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_VERSION=3.4.13
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a28fd2dea06276b962a432aecd0428f87749a9042334e47f59212e8b59abcf26`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:afe5ab7035ab6f7f562850b62eaca3fcc5d86f27be0237455702d59043aefe7c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6770eadd8a3dfec839e5838bab8a1f04a4d187b2d63d33d9bb2b21f2a427a69`  
-		Last Modified: Fri, 04 Dec 2026 22:39:58 GMT  
-		Size: 38.1 MB (38122394 bytes)  
+	-	`sha256:456810e41b8c5952cfb7c3e814c84e7227f131a6c38956b0c68a5c8faf0e911d`  
+		Last Modified: Sat, 19 Dec 2026 05:33:39 GMT  
+		Size: 38.1 MB (38123430 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:92b573c12a4b731997b94ea2d5f0fd74c525ce37b968265577bd12d408a6dbaf`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
-		Size: 142.0 B  
+	-	`sha256:a02027d497363ccd2ddd7180a02b73ab6414d243640b1afb23cfa9968cdced03`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9840c8ddeaaf8dc4cc6a1b7fdc23cfe2f857b3a0986045dc7cf85242611317e6
+$ docker pull ruby@sha256:715077286e0c6cfe0e558786f6e4e14e2ab485cb4bfbc9c86516711ef3c57436
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17108412 bytes)**  
+-	Total Size: **17.4 MB (17393898 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14df05ef0b6fb945b33962cefc2a24474817f855c2cb4bd1de87f925629487e6`
+-	Image ID: `sha256:bc78048849dc2658ad49ef0c4a7cefeeef59022a284445a53bb3e1956876d9aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1ed2b9636b02176351d306e020d443e2ea86a7911dec1eff1acfdac071eee5db`  
-		Last Modified: Fri, 04 Dec 2026 22:39:57 GMT  
-		Size: 17.1 MB (17085264 bytes)  
+	-	`sha256:1e9222947a895abfecc446fad076329066da999cf35d5ffbb9506b5b5d5aa70c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
+		Size: 17.4 MB (17370750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bb5312d0f70b3f851af25f5138b55868a7fb37780c2c0e722fd61fb2143fd08a`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:ba155d2ff5b44aada8fe741ed2bb5dc9174132df76e13adbc88d096f15a91895`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
 		Size: 23.1 KB (23148 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -21788,7 +21788,7 @@ $ docker pull ruby@sha256:681895123950e3d25446027ea55bca91197bc9e89f0183a416d9d4
 ## `ruby:3.4-slim`
 
 ```console
-$ docker pull ruby@sha256:c945d73818bd0251088d2b76fbc9bce3fcaec3fb8d712f3ba36fa84f51be644d
+$ docker pull ruby@sha256:b52345aadece7434239b7d331ac4e812e79ebbb1d27b9180b2c2685e880fdd8d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21900,87 +21900,87 @@ $ docker pull ruby@sha256:499705dc895bf3ba5e09c31b44c37017934b8d1fde08ed6ab4b9d9
 ### `ruby:3.4-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:1cf341377bff9aa916ca83d30ccddbd34458338a32b02203af0c10aa294ca41a
+$ docker pull ruby@sha256:a7af299e2d00bbecc082726de407de3399d9b90769fc9c82e23c3c559ee84c9b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **67.3 MB (67281789 bytes)**  
+-	Total Size: **67.3 MB (67329071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e0173f82b7fedbd9e45a562b47a070d6b35de8f03b4eb71b2ac691462c1055a`
+-	Image ID: `sha256:719a87ec38ee9185ca0f51160a8198a9edfeb60b96e18cf4a16046c2ba5cec60`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c8af4e43b950f9ad22beff2f560a8b07491264d2a269e9260a4b09f5410e5bf`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 1.3 MB (1261830 bytes)  
+	-	`sha256:7fd69832e917a4028c8b789bd4817fda7d1b9db958cea4f6816623908cb0964a`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 1.2 MB (1221416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e67b5ab82407b5b605111d9c49dbf397558968d2380639f7cff3c20fe3dae6f0`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 188.0 B  
+	-	`sha256:c0a1e3339b299ad58261797ee72fc4bfdc37475651a004edd60885a06fe28086`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9aab5801ee8380a3dd223cbee320a5e43248f1f78589f48095e2b15ea722edfa`  
-		Last Modified: Tue, 24 Nov 2026 05:02:35 GMT  
-		Size: 38.0 MB (38010844 bytes)  
+	-	`sha256:8154ed1c77fe8fc9a5ce52d7d533b0644cb7d0264fdafd52251969c8374ea3a1`  
+		Last Modified: Sat, 19 Dec 2026 03:04:15 GMT  
+		Size: 38.0 MB (38010928 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19763a9caedf18f2fc35e0db5ffbda9136b07c362dbd4d343eeeb8aba2fdd82f`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 142.0 B  
+	-	`sha256:720f5c116841dbedb35ed12b1c18f7dd478a16588538bd6dada504b607dfd722`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9eb95f81fbaf18d739aa134e2bc663d12f5b3324be432469d35f7c8956632727
+$ docker pull ruby@sha256:00b5727ad77e41ba52e855c7ee82cfc175a76ba882bf86f7f61bfbe09abf7ad6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2251609 bytes)**  
+-	Total Size: **2.3 MB (2265076 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:704f6a89540470ea8685cfb42c3becc3712cabdaa59a146a91ddded29243e031`
+-	Image ID: `sha256:7a5d42fac574f0ca231d574777d6aef90e9a14804d006af8a60c767a9f385737`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b9b20b313d8e593d626150dc5803bb1609a916e3ef6c55ebbb688592bfcc5e2`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 2.2 MB (2227161 bytes)  
+	-	`sha256:c803c2775a2bf6edd05e7b3956e49455f734986925fa797eafd508ef3ff86c9c`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 2.2 MB (2240628 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce122d466f1afac0d0a3c04050e489a1f2d5fbfd6b2f007e8460140477f55bd5`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
+	-	`sha256:b1a2d96506173989067da3c9778e0cae43d5a54173607687d8a7eb13f20a6e7f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
 		Size: 24.4 KB (24448 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -22248,87 +22248,87 @@ $ docker pull ruby@sha256:d3445e17085c90b7836e19472867157095d58a2e82c534599afb56
 ### `ruby:3.4-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:968e557e1a7789300caeb9a4491def9f780b0ffe36d6686596d993b8e1aaab17
+$ docker pull ruby@sha256:563fe1e199046de47108b24ccd15ecb968c7a15d6f6593f9342099b5a2d72097
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74608227 bytes)**  
+-	Total Size: **74.7 MB (74654946 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8aad518d930d7588a872310e94bc903d5e29c5572e7f9569bfe72603ca9242c1`
+-	Image ID: `sha256:8fe654d11b0d32e5b96c20453f34944e43db6ebbd713a075f14a2fe2ad9ad292`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:744eda886b0b7be3214397c3c6c78452311d22aaa20f0169d2f3b17113c7df33`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 39.6 MB (39648390 bytes)  
+	-	`sha256:2d6d919e52dc46355fc8997539bf8220ecec84a7ce202ea28a78422427f32c0b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:32 GMT  
+		Size: 39.6 MB (39648193 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db9c3b9921f73a6e47e0f424117ed02f37094a0fd4e4845e0f3ac04af3371c43`  
-		Last Modified: Tue, 24 Nov 2026 12:01:23 GMT  
+	-	`sha256:2df9b58165515d9319a6953640f97d696da04b23cc0db36a2046bf3fd20d2c9e`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:ab538cbed46aeaaa74d01b97f8598a5ee6a526717b884af4841b3fb60dc5436c
+$ docker pull ruby@sha256:13f3808ffb8575c9b0ba4559762fb7704c4e818750bf8ce51dd2283110f0dfb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2252098 bytes)**  
+-	Total Size: **2.3 MB (2264270 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc856b7b40a454ec09a4ac43ebb70802ce45a57b05392ed04d25b00f223e4a88`
+-	Image ID: `sha256:ff8d5c9e8d7219183fb549ee7d6b3bed863cc0a544c6f48847a4bbafbb50659f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5167319b8a553e2adc7601dc4d1ceebfbcd3820fb33eb5d23df65c58a65b8e0b`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 2.2 MB (2227723 bytes)  
+	-	`sha256:640d120b4abd85075ebb3bdfb624d2b1d543f15bd8471b592035d39691e4f8b5`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
+		Size: 2.2 MB (2239895 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a29200213d4682022b33802151588db76555a20891926ed14b26ae2d998dfe`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
+	-	`sha256:1532a502d0f749bd73924140de8a1c76d6214ee6c39162621964e937c5c61a44`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 24.4 KB (24375 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -22509,7 +22509,7 @@ $ docker pull ruby@sha256:df090fda0ad5a48e1194e9effd8521cfd3e5e0d120f4d3f6244c27
 ## `ruby:3.4-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:84aa63c61772b4824a8ad209b5b1c788c612f4dcceeace6ab7bab5e7a7354ed2
+$ docker pull ruby@sha256:1485de241ece6ca3bab3b2c89c5ada167037b49c2e0ffa69e444bd2edba9c97c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22876,94 +22876,94 @@ $ docker pull ruby@sha256:65a1982267ce85e83cd9dc5a723a495319287248aa958f6a2cd4b6
 ### `ruby:3.4-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:2ec7c393d6556a05a8be59864e70d25a1b818ce2ee8de66845d001be6345404e
+$ docker pull ruby@sha256:9ccf1baceda9243add13c4ba0309e7eb5cab5de794b6fdd21b14615251f94fa9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74625836 bytes)**  
+-	Total Size: **74.6 MB (74621036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:52727f3585dd15cc28813cd18c4cad8a6194ec6e49a32ff27344ee49cdb2817f`
+-	Image ID: `sha256:3af2e133ccbe0e5125c9f1ad83ce92dc03161c7aff0eb707c93efa38a914fd26`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:04 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:04 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f78f438a0feb795cfcf9cafeb23f64fa0b8b4f8241cbaddbcd37b983915fc089`  
-		Last Modified: Tue, 24 Nov 2026 12:06:44 GMT  
-		Size: 39.0 MB (38997231 bytes)  
+	-	`sha256:681a0d548886f89c2a603d49695a31278961130f850a6f7af7c3c3f47a7650c2`  
+		Last Modified: Sat, 19 Dec 2026 09:40:35 GMT  
+		Size: 39.0 MB (38998575 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40f00680609992de5216363141494a191169f44b90c55ba82c58b77229e17a27`  
-		Last Modified: Tue, 24 Nov 2026 12:06:42 GMT  
+	-	`sha256:3be1632f8e04c4c9e90aefed6c6ae881d740765f5fa2df08f363c20996f2807d`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
 		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:6018981ef3a7f10358ce3b74db0af4e2f1d784605308101eabf3885b98cb777e
+$ docker pull ruby@sha256:9ee4ac0bae42fe44ed277b13084794598ae506fcecc5615e1b1bd3df1a06fd83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2633277 bytes)**  
+-	Total Size: **2.6 MB (2643818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:18b98a68970c94ba5e7c5e60518b10f372360a9bad18a442e16a6088e203f972`
+-	Image ID: `sha256:9e785cbdf70b2b95b9ededc03fdc87389ad5481668541c2f8e18f7c312ee1f1f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b4384d7449cb2f47952861f308fc04b12ae610440fd543b87917a7056e193928`  
-		Last Modified: Tue, 24 Nov 2026 12:06:43 GMT  
-		Size: 2.6 MB (2609758 bytes)  
+	-	`sha256:d465cdf9e84e7b63b50653b3f40ac223f24ff8141167b719040b0803ec5246be`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
+		Size: 2.6 MB (2620298 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ddcf07c10c8940e475d9b6f3821ccaa640cf5cd6917e72fd49f34c5f0a6578b3`  
-		Last Modified: Tue, 24 Nov 2026 12:06:42 GMT  
-		Size: 23.5 KB (23519 bytes)  
+	-	`sha256:5585e46adf622b479a1c59cc7b0531787cd9ce6812e85eab6cda8a5e40d9615b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
+		Size: 23.5 KB (23520 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:3.4-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:c945d73818bd0251088d2b76fbc9bce3fcaec3fb8d712f3ba36fa84f51be644d
+$ docker pull ruby@sha256:b52345aadece7434239b7d331ac4e812e79ebbb1d27b9180b2c2685e880fdd8d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23075,87 +23075,87 @@ $ docker pull ruby@sha256:499705dc895bf3ba5e09c31b44c37017934b8d1fde08ed6ab4b9d9
 ### `ruby:3.4-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:1cf341377bff9aa916ca83d30ccddbd34458338a32b02203af0c10aa294ca41a
+$ docker pull ruby@sha256:a7af299e2d00bbecc082726de407de3399d9b90769fc9c82e23c3c559ee84c9b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **67.3 MB (67281789 bytes)**  
+-	Total Size: **67.3 MB (67329071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e0173f82b7fedbd9e45a562b47a070d6b35de8f03b4eb71b2ac691462c1055a`
+-	Image ID: `sha256:719a87ec38ee9185ca0f51160a8198a9edfeb60b96e18cf4a16046c2ba5cec60`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c8af4e43b950f9ad22beff2f560a8b07491264d2a269e9260a4b09f5410e5bf`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 1.3 MB (1261830 bytes)  
+	-	`sha256:7fd69832e917a4028c8b789bd4817fda7d1b9db958cea4f6816623908cb0964a`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 1.2 MB (1221416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e67b5ab82407b5b605111d9c49dbf397558968d2380639f7cff3c20fe3dae6f0`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 188.0 B  
+	-	`sha256:c0a1e3339b299ad58261797ee72fc4bfdc37475651a004edd60885a06fe28086`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9aab5801ee8380a3dd223cbee320a5e43248f1f78589f48095e2b15ea722edfa`  
-		Last Modified: Tue, 24 Nov 2026 05:02:35 GMT  
-		Size: 38.0 MB (38010844 bytes)  
+	-	`sha256:8154ed1c77fe8fc9a5ce52d7d533b0644cb7d0264fdafd52251969c8374ea3a1`  
+		Last Modified: Sat, 19 Dec 2026 03:04:15 GMT  
+		Size: 38.0 MB (38010928 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19763a9caedf18f2fc35e0db5ffbda9136b07c362dbd4d343eeeb8aba2fdd82f`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 142.0 B  
+	-	`sha256:720f5c116841dbedb35ed12b1c18f7dd478a16588538bd6dada504b607dfd722`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9eb95f81fbaf18d739aa134e2bc663d12f5b3324be432469d35f7c8956632727
+$ docker pull ruby@sha256:00b5727ad77e41ba52e855c7ee82cfc175a76ba882bf86f7f61bfbe09abf7ad6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2251609 bytes)**  
+-	Total Size: **2.3 MB (2265076 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:704f6a89540470ea8685cfb42c3becc3712cabdaa59a146a91ddded29243e031`
+-	Image ID: `sha256:7a5d42fac574f0ca231d574777d6aef90e9a14804d006af8a60c767a9f385737`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b9b20b313d8e593d626150dc5803bb1609a916e3ef6c55ebbb688592bfcc5e2`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 2.2 MB (2227161 bytes)  
+	-	`sha256:c803c2775a2bf6edd05e7b3956e49455f734986925fa797eafd508ef3ff86c9c`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 2.2 MB (2240628 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce122d466f1afac0d0a3c04050e489a1f2d5fbfd6b2f007e8460140477f55bd5`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
+	-	`sha256:b1a2d96506173989067da3c9778e0cae43d5a54173607687d8a7eb13f20a6e7f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
 		Size: 24.4 KB (24448 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -23423,87 +23423,87 @@ $ docker pull ruby@sha256:d3445e17085c90b7836e19472867157095d58a2e82c534599afb56
 ### `ruby:3.4-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:968e557e1a7789300caeb9a4491def9f780b0ffe36d6686596d993b8e1aaab17
+$ docker pull ruby@sha256:563fe1e199046de47108b24ccd15ecb968c7a15d6f6593f9342099b5a2d72097
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74608227 bytes)**  
+-	Total Size: **74.7 MB (74654946 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8aad518d930d7588a872310e94bc903d5e29c5572e7f9569bfe72603ca9242c1`
+-	Image ID: `sha256:8fe654d11b0d32e5b96c20453f34944e43db6ebbd713a075f14a2fe2ad9ad292`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:744eda886b0b7be3214397c3c6c78452311d22aaa20f0169d2f3b17113c7df33`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 39.6 MB (39648390 bytes)  
+	-	`sha256:2d6d919e52dc46355fc8997539bf8220ecec84a7ce202ea28a78422427f32c0b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:32 GMT  
+		Size: 39.6 MB (39648193 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db9c3b9921f73a6e47e0f424117ed02f37094a0fd4e4845e0f3ac04af3371c43`  
-		Last Modified: Tue, 24 Nov 2026 12:01:23 GMT  
+	-	`sha256:2df9b58165515d9319a6953640f97d696da04b23cc0db36a2046bf3fd20d2c9e`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:ab538cbed46aeaaa74d01b97f8598a5ee6a526717b884af4841b3fb60dc5436c
+$ docker pull ruby@sha256:13f3808ffb8575c9b0ba4559762fb7704c4e818750bf8ce51dd2283110f0dfb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2252098 bytes)**  
+-	Total Size: **2.3 MB (2264270 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc856b7b40a454ec09a4ac43ebb70802ce45a57b05392ed04d25b00f223e4a88`
+-	Image ID: `sha256:ff8d5c9e8d7219183fb549ee7d6b3bed863cc0a544c6f48847a4bbafbb50659f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5167319b8a553e2adc7601dc4d1ceebfbcd3820fb33eb5d23df65c58a65b8e0b`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 2.2 MB (2227723 bytes)  
+	-	`sha256:640d120b4abd85075ebb3bdfb624d2b1d543f15bd8471b592035d39691e4f8b5`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
+		Size: 2.2 MB (2239895 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a29200213d4682022b33802151588db76555a20891926ed14b26ae2d998dfe`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
+	-	`sha256:1532a502d0f749bd73924140de8a1c76d6214ee6c39162621964e937c5c61a44`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 24.4 KB (24375 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -23684,7 +23684,7 @@ $ docker pull ruby@sha256:df090fda0ad5a48e1194e9effd8521cfd3e5e0d120f4d3f6244c27
 ## `ruby:3.4-trixie`
 
 ```console
-$ docker pull ruby@sha256:1dd8d1199dc2da0f89744141c2e56b8eb231d6eb4bb63d9845468df46d059d7f
+$ docker pull ruby@sha256:a5f3e9d21619636c156ff807593d73c7d9ca52386f1624f5989bd3bb550144de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23808,99 +23808,99 @@ $ docker pull ruby@sha256:371f5eecf0c99fff404ef005848e77583bf63f1336a0f8543b5b20
 ### `ruby:3.4-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:f7f0ed91e58a68c7e2dafce497dd5af26f7dd2062d721851aaad1977e4411b92
+$ docker pull ruby@sha256:281b3d76febc0a640b84d2aa0e9cf75379e4650ae6516dc85e2c6a652b797ab9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **387.3 MB (387343626 bytes)**  
+-	Total Size: **382.8 MB (382796693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1733d58c2edb96e67f510c1bfe3715aa2c0918b10e4ed65f7ec917016ec3e789`
+-	Image ID: `sha256:ba686acfcf97d9106b18d50cef156b73fc91a646293b46a08bf948111d9185a5`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:37:01 GMT
+# Sat, 19 Dec 2026 05:30:41 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_VERSION=3.4.13
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a28fd2dea06276b962a432aecd0428f87749a9042334e47f59212e8b59abcf26`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:afe5ab7035ab6f7f562850b62eaca3fcc5d86f27be0237455702d59043aefe7c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6770eadd8a3dfec839e5838bab8a1f04a4d187b2d63d33d9bb2b21f2a427a69`  
-		Last Modified: Fri, 04 Dec 2026 22:39:58 GMT  
-		Size: 38.1 MB (38122394 bytes)  
+	-	`sha256:456810e41b8c5952cfb7c3e814c84e7227f131a6c38956b0c68a5c8faf0e911d`  
+		Last Modified: Sat, 19 Dec 2026 05:33:39 GMT  
+		Size: 38.1 MB (38123430 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:92b573c12a4b731997b94ea2d5f0fd74c525ce37b968265577bd12d408a6dbaf`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
-		Size: 142.0 B  
+	-	`sha256:a02027d497363ccd2ddd7180a02b73ab6414d243640b1afb23cfa9968cdced03`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9840c8ddeaaf8dc4cc6a1b7fdc23cfe2f857b3a0986045dc7cf85242611317e6
+$ docker pull ruby@sha256:715077286e0c6cfe0e558786f6e4e14e2ab485cb4bfbc9c86516711ef3c57436
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17108412 bytes)**  
+-	Total Size: **17.4 MB (17393898 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14df05ef0b6fb945b33962cefc2a24474817f855c2cb4bd1de87f925629487e6`
+-	Image ID: `sha256:bc78048849dc2658ad49ef0c4a7cefeeef59022a284445a53bb3e1956876d9aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1ed2b9636b02176351d306e020d443e2ea86a7911dec1eff1acfdac071eee5db`  
-		Last Modified: Fri, 04 Dec 2026 22:39:57 GMT  
-		Size: 17.1 MB (17085264 bytes)  
+	-	`sha256:1e9222947a895abfecc446fad076329066da999cf35d5ffbb9506b5b5d5aa70c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
+		Size: 17.4 MB (17370750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bb5312d0f70b3f851af25f5138b55868a7fb37780c2c0e722fd61fb2143fd08a`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:ba155d2ff5b44aada8fe741ed2bb5dc9174132df76e13adbc88d096f15a91895`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
 		Size: 23.1 KB (23148 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -24501,7 +24501,7 @@ $ docker pull ruby@sha256:76b0d70f7d3edb9e14a477fb97ae55492d6c5d9db6b3de33669afb
 ## `ruby:3.4.13`
 
 ```console
-$ docker pull ruby@sha256:1dd8d1199dc2da0f89744141c2e56b8eb231d6eb4bb63d9845468df46d059d7f
+$ docker pull ruby@sha256:a5f3e9d21619636c156ff807593d73c7d9ca52386f1624f5989bd3bb550144de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24625,99 +24625,99 @@ $ docker pull ruby@sha256:371f5eecf0c99fff404ef005848e77583bf63f1336a0f8543b5b20
 ### `ruby:3.4.13` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:f7f0ed91e58a68c7e2dafce497dd5af26f7dd2062d721851aaad1977e4411b92
+$ docker pull ruby@sha256:281b3d76febc0a640b84d2aa0e9cf75379e4650ae6516dc85e2c6a652b797ab9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **387.3 MB (387343626 bytes)**  
+-	Total Size: **382.8 MB (382796693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1733d58c2edb96e67f510c1bfe3715aa2c0918b10e4ed65f7ec917016ec3e789`
+-	Image ID: `sha256:ba686acfcf97d9106b18d50cef156b73fc91a646293b46a08bf948111d9185a5`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:37:01 GMT
+# Sat, 19 Dec 2026 05:30:41 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_VERSION=3.4.13
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a28fd2dea06276b962a432aecd0428f87749a9042334e47f59212e8b59abcf26`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:afe5ab7035ab6f7f562850b62eaca3fcc5d86f27be0237455702d59043aefe7c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6770eadd8a3dfec839e5838bab8a1f04a4d187b2d63d33d9bb2b21f2a427a69`  
-		Last Modified: Fri, 04 Dec 2026 22:39:58 GMT  
-		Size: 38.1 MB (38122394 bytes)  
+	-	`sha256:456810e41b8c5952cfb7c3e814c84e7227f131a6c38956b0c68a5c8faf0e911d`  
+		Last Modified: Sat, 19 Dec 2026 05:33:39 GMT  
+		Size: 38.1 MB (38123430 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:92b573c12a4b731997b94ea2d5f0fd74c525ce37b968265577bd12d408a6dbaf`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
-		Size: 142.0 B  
+	-	`sha256:a02027d497363ccd2ddd7180a02b73ab6414d243640b1afb23cfa9968cdced03`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4.13` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9840c8ddeaaf8dc4cc6a1b7fdc23cfe2f857b3a0986045dc7cf85242611317e6
+$ docker pull ruby@sha256:715077286e0c6cfe0e558786f6e4e14e2ab485cb4bfbc9c86516711ef3c57436
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17108412 bytes)**  
+-	Total Size: **17.4 MB (17393898 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14df05ef0b6fb945b33962cefc2a24474817f855c2cb4bd1de87f925629487e6`
+-	Image ID: `sha256:bc78048849dc2658ad49ef0c4a7cefeeef59022a284445a53bb3e1956876d9aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1ed2b9636b02176351d306e020d443e2ea86a7911dec1eff1acfdac071eee5db`  
-		Last Modified: Fri, 04 Dec 2026 22:39:57 GMT  
-		Size: 17.1 MB (17085264 bytes)  
+	-	`sha256:1e9222947a895abfecc446fad076329066da999cf35d5ffbb9506b5b5d5aa70c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
+		Size: 17.4 MB (17370750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bb5312d0f70b3f851af25f5138b55868a7fb37780c2c0e722fd61fb2143fd08a`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:ba155d2ff5b44aada8fe741ed2bb5dc9174132df76e13adbc88d096f15a91895`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
 		Size: 23.1 KB (23148 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -27887,7 +27887,7 @@ $ docker pull ruby@sha256:681895123950e3d25446027ea55bca91197bc9e89f0183a416d9d4
 ## `ruby:3.4.13-slim`
 
 ```console
-$ docker pull ruby@sha256:c945d73818bd0251088d2b76fbc9bce3fcaec3fb8d712f3ba36fa84f51be644d
+$ docker pull ruby@sha256:b52345aadece7434239b7d331ac4e812e79ebbb1d27b9180b2c2685e880fdd8d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27999,87 +27999,87 @@ $ docker pull ruby@sha256:499705dc895bf3ba5e09c31b44c37017934b8d1fde08ed6ab4b9d9
 ### `ruby:3.4.13-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:1cf341377bff9aa916ca83d30ccddbd34458338a32b02203af0c10aa294ca41a
+$ docker pull ruby@sha256:a7af299e2d00bbecc082726de407de3399d9b90769fc9c82e23c3c559ee84c9b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **67.3 MB (67281789 bytes)**  
+-	Total Size: **67.3 MB (67329071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e0173f82b7fedbd9e45a562b47a070d6b35de8f03b4eb71b2ac691462c1055a`
+-	Image ID: `sha256:719a87ec38ee9185ca0f51160a8198a9edfeb60b96e18cf4a16046c2ba5cec60`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c8af4e43b950f9ad22beff2f560a8b07491264d2a269e9260a4b09f5410e5bf`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 1.3 MB (1261830 bytes)  
+	-	`sha256:7fd69832e917a4028c8b789bd4817fda7d1b9db958cea4f6816623908cb0964a`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 1.2 MB (1221416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e67b5ab82407b5b605111d9c49dbf397558968d2380639f7cff3c20fe3dae6f0`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 188.0 B  
+	-	`sha256:c0a1e3339b299ad58261797ee72fc4bfdc37475651a004edd60885a06fe28086`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9aab5801ee8380a3dd223cbee320a5e43248f1f78589f48095e2b15ea722edfa`  
-		Last Modified: Tue, 24 Nov 2026 05:02:35 GMT  
-		Size: 38.0 MB (38010844 bytes)  
+	-	`sha256:8154ed1c77fe8fc9a5ce52d7d533b0644cb7d0264fdafd52251969c8374ea3a1`  
+		Last Modified: Sat, 19 Dec 2026 03:04:15 GMT  
+		Size: 38.0 MB (38010928 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19763a9caedf18f2fc35e0db5ffbda9136b07c362dbd4d343eeeb8aba2fdd82f`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 142.0 B  
+	-	`sha256:720f5c116841dbedb35ed12b1c18f7dd478a16588538bd6dada504b607dfd722`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4.13-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9eb95f81fbaf18d739aa134e2bc663d12f5b3324be432469d35f7c8956632727
+$ docker pull ruby@sha256:00b5727ad77e41ba52e855c7ee82cfc175a76ba882bf86f7f61bfbe09abf7ad6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2251609 bytes)**  
+-	Total Size: **2.3 MB (2265076 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:704f6a89540470ea8685cfb42c3becc3712cabdaa59a146a91ddded29243e031`
+-	Image ID: `sha256:7a5d42fac574f0ca231d574777d6aef90e9a14804d006af8a60c767a9f385737`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b9b20b313d8e593d626150dc5803bb1609a916e3ef6c55ebbb688592bfcc5e2`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 2.2 MB (2227161 bytes)  
+	-	`sha256:c803c2775a2bf6edd05e7b3956e49455f734986925fa797eafd508ef3ff86c9c`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 2.2 MB (2240628 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce122d466f1afac0d0a3c04050e489a1f2d5fbfd6b2f007e8460140477f55bd5`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
+	-	`sha256:b1a2d96506173989067da3c9778e0cae43d5a54173607687d8a7eb13f20a6e7f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
 		Size: 24.4 KB (24448 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28347,87 +28347,87 @@ $ docker pull ruby@sha256:d3445e17085c90b7836e19472867157095d58a2e82c534599afb56
 ### `ruby:3.4.13-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:968e557e1a7789300caeb9a4491def9f780b0ffe36d6686596d993b8e1aaab17
+$ docker pull ruby@sha256:563fe1e199046de47108b24ccd15ecb968c7a15d6f6593f9342099b5a2d72097
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74608227 bytes)**  
+-	Total Size: **74.7 MB (74654946 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8aad518d930d7588a872310e94bc903d5e29c5572e7f9569bfe72603ca9242c1`
+-	Image ID: `sha256:8fe654d11b0d32e5b96c20453f34944e43db6ebbd713a075f14a2fe2ad9ad292`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:744eda886b0b7be3214397c3c6c78452311d22aaa20f0169d2f3b17113c7df33`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 39.6 MB (39648390 bytes)  
+	-	`sha256:2d6d919e52dc46355fc8997539bf8220ecec84a7ce202ea28a78422427f32c0b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:32 GMT  
+		Size: 39.6 MB (39648193 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db9c3b9921f73a6e47e0f424117ed02f37094a0fd4e4845e0f3ac04af3371c43`  
-		Last Modified: Tue, 24 Nov 2026 12:01:23 GMT  
+	-	`sha256:2df9b58165515d9319a6953640f97d696da04b23cc0db36a2046bf3fd20d2c9e`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4.13-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:ab538cbed46aeaaa74d01b97f8598a5ee6a526717b884af4841b3fb60dc5436c
+$ docker pull ruby@sha256:13f3808ffb8575c9b0ba4559762fb7704c4e818750bf8ce51dd2283110f0dfb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2252098 bytes)**  
+-	Total Size: **2.3 MB (2264270 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc856b7b40a454ec09a4ac43ebb70802ce45a57b05392ed04d25b00f223e4a88`
+-	Image ID: `sha256:ff8d5c9e8d7219183fb549ee7d6b3bed863cc0a544c6f48847a4bbafbb50659f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5167319b8a553e2adc7601dc4d1ceebfbcd3820fb33eb5d23df65c58a65b8e0b`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 2.2 MB (2227723 bytes)  
+	-	`sha256:640d120b4abd85075ebb3bdfb624d2b1d543f15bd8471b592035d39691e4f8b5`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
+		Size: 2.2 MB (2239895 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a29200213d4682022b33802151588db76555a20891926ed14b26ae2d998dfe`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
+	-	`sha256:1532a502d0f749bd73924140de8a1c76d6214ee6c39162621964e937c5c61a44`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 24.4 KB (24375 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28608,7 +28608,7 @@ $ docker pull ruby@sha256:df090fda0ad5a48e1194e9effd8521cfd3e5e0d120f4d3f6244c27
 ## `ruby:3.4.13-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:84aa63c61772b4824a8ad209b5b1c788c612f4dcceeace6ab7bab5e7a7354ed2
+$ docker pull ruby@sha256:1485de241ece6ca3bab3b2c89c5ada167037b49c2e0ffa69e444bd2edba9c97c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28975,94 +28975,94 @@ $ docker pull ruby@sha256:65a1982267ce85e83cd9dc5a723a495319287248aa958f6a2cd4b6
 ### `ruby:3.4.13-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:2ec7c393d6556a05a8be59864e70d25a1b818ce2ee8de66845d001be6345404e
+$ docker pull ruby@sha256:9ccf1baceda9243add13c4ba0309e7eb5cab5de794b6fdd21b14615251f94fa9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74625836 bytes)**  
+-	Total Size: **74.6 MB (74621036 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:52727f3585dd15cc28813cd18c4cad8a6194ec6e49a32ff27344ee49cdb2817f`
+-	Image ID: `sha256:3af2e133ccbe0e5125c9f1ad83ce92dc03161c7aff0eb707c93efa38a914fd26`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:04 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:06:24 GMT
+# Sat, 19 Dec 2026 09:40:04 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f78f438a0feb795cfcf9cafeb23f64fa0b8b4f8241cbaddbcd37b983915fc089`  
-		Last Modified: Tue, 24 Nov 2026 12:06:44 GMT  
-		Size: 39.0 MB (38997231 bytes)  
+	-	`sha256:681a0d548886f89c2a603d49695a31278961130f850a6f7af7c3c3f47a7650c2`  
+		Last Modified: Sat, 19 Dec 2026 09:40:35 GMT  
+		Size: 39.0 MB (38998575 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40f00680609992de5216363141494a191169f44b90c55ba82c58b77229e17a27`  
-		Last Modified: Tue, 24 Nov 2026 12:06:42 GMT  
+	-	`sha256:3be1632f8e04c4c9e90aefed6c6ae881d740765f5fa2df08f363c20996f2807d`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
 		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4.13-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:6018981ef3a7f10358ce3b74db0af4e2f1d784605308101eabf3885b98cb777e
+$ docker pull ruby@sha256:9ee4ac0bae42fe44ed277b13084794598ae506fcecc5615e1b1bd3df1a06fd83
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2633277 bytes)**  
+-	Total Size: **2.6 MB (2643818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:18b98a68970c94ba5e7c5e60518b10f372360a9bad18a442e16a6088e203f972`
+-	Image ID: `sha256:9e785cbdf70b2b95b9ededc03fdc87389ad5481668541c2f8e18f7c312ee1f1f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b4384d7449cb2f47952861f308fc04b12ae610440fd543b87917a7056e193928`  
-		Last Modified: Tue, 24 Nov 2026 12:06:43 GMT  
-		Size: 2.6 MB (2609758 bytes)  
+	-	`sha256:d465cdf9e84e7b63b50653b3f40ac223f24ff8141167b719040b0803ec5246be`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
+		Size: 2.6 MB (2620298 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ddcf07c10c8940e475d9b6f3821ccaa640cf5cd6917e72fd49f34c5f0a6578b3`  
-		Last Modified: Tue, 24 Nov 2026 12:06:42 GMT  
-		Size: 23.5 KB (23519 bytes)  
+	-	`sha256:5585e46adf622b479a1c59cc7b0531787cd9ce6812e85eab6cda8a5e40d9615b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:34 GMT  
+		Size: 23.5 KB (23520 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:3.4.13-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:c945d73818bd0251088d2b76fbc9bce3fcaec3fb8d712f3ba36fa84f51be644d
+$ docker pull ruby@sha256:b52345aadece7434239b7d331ac4e812e79ebbb1d27b9180b2c2685e880fdd8d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29174,87 +29174,87 @@ $ docker pull ruby@sha256:499705dc895bf3ba5e09c31b44c37017934b8d1fde08ed6ab4b9d9
 ### `ruby:3.4.13-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:1cf341377bff9aa916ca83d30ccddbd34458338a32b02203af0c10aa294ca41a
+$ docker pull ruby@sha256:a7af299e2d00bbecc082726de407de3399d9b90769fc9c82e23c3c559ee84c9b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **67.3 MB (67281789 bytes)**  
+-	Total Size: **67.3 MB (67329071 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9e0173f82b7fedbd9e45a562b47a070d6b35de8f03b4eb71b2ac691462c1055a`
+-	Image ID: `sha256:719a87ec38ee9185ca0f51160a8198a9edfeb60b96e18cf4a16046c2ba5cec60`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:59:20 GMT
+# Sat, 19 Dec 2026 03:00:48 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:02:25 GMT
+# Sat, 19 Dec 2026 03:03:59 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4c8af4e43b950f9ad22beff2f560a8b07491264d2a269e9260a4b09f5410e5bf`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 1.3 MB (1261830 bytes)  
+	-	`sha256:7fd69832e917a4028c8b789bd4817fda7d1b9db958cea4f6816623908cb0964a`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 1.2 MB (1221416 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e67b5ab82407b5b605111d9c49dbf397558968d2380639f7cff3c20fe3dae6f0`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 188.0 B  
+	-	`sha256:c0a1e3339b299ad58261797ee72fc4bfdc37475651a004edd60885a06fe28086`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9aab5801ee8380a3dd223cbee320a5e43248f1f78589f48095e2b15ea722edfa`  
-		Last Modified: Tue, 24 Nov 2026 05:02:35 GMT  
-		Size: 38.0 MB (38010844 bytes)  
+	-	`sha256:8154ed1c77fe8fc9a5ce52d7d533b0644cb7d0264fdafd52251969c8374ea3a1`  
+		Last Modified: Sat, 19 Dec 2026 03:04:15 GMT  
+		Size: 38.0 MB (38010928 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19763a9caedf18f2fc35e0db5ffbda9136b07c362dbd4d343eeeb8aba2fdd82f`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 142.0 B  
+	-	`sha256:720f5c116841dbedb35ed12b1c18f7dd478a16588538bd6dada504b607dfd722`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4.13-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9eb95f81fbaf18d739aa134e2bc663d12f5b3324be432469d35f7c8956632727
+$ docker pull ruby@sha256:00b5727ad77e41ba52e855c7ee82cfc175a76ba882bf86f7f61bfbe09abf7ad6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2251609 bytes)**  
+-	Total Size: **2.3 MB (2265076 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:704f6a89540470ea8685cfb42c3becc3712cabdaa59a146a91ddded29243e031`
+-	Image ID: `sha256:7a5d42fac574f0ca231d574777d6aef90e9a14804d006af8a60c767a9f385737`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7b9b20b313d8e593d626150dc5803bb1609a916e3ef6c55ebbb688592bfcc5e2`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
-		Size: 2.2 MB (2227161 bytes)  
+	-	`sha256:c803c2775a2bf6edd05e7b3956e49455f734986925fa797eafd508ef3ff86c9c`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
+		Size: 2.2 MB (2240628 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ce122d466f1afac0d0a3c04050e489a1f2d5fbfd6b2f007e8460140477f55bd5`  
-		Last Modified: Tue, 24 Nov 2026 05:02:34 GMT  
+	-	`sha256:b1a2d96506173989067da3c9778e0cae43d5a54173607687d8a7eb13f20a6e7f`  
+		Last Modified: Sat, 19 Dec 2026 03:04:14 GMT  
 		Size: 24.4 KB (24448 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -29522,87 +29522,87 @@ $ docker pull ruby@sha256:d3445e17085c90b7836e19472867157095d58a2e82c534599afb56
 ### `ruby:3.4.13-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:968e557e1a7789300caeb9a4491def9f780b0ffe36d6686596d993b8e1aaab17
+$ docker pull ruby@sha256:563fe1e199046de47108b24ccd15ecb968c7a15d6f6593f9342099b5a2d72097
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.6 MB (74608227 bytes)**  
+-	Total Size: **74.7 MB (74654946 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8aad518d930d7588a872310e94bc903d5e29c5572e7f9569bfe72603ca9242c1`
+-	Image ID: `sha256:8fe654d11b0d32e5b96c20453f34944e43db6ebbd713a075f14a2fe2ad9ad292`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:01:04 GMT
+# Sat, 19 Dec 2026 09:40:02 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:01:05 GMT
+# Sat, 19 Dec 2026 09:40:03 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:744eda886b0b7be3214397c3c6c78452311d22aaa20f0169d2f3b17113c7df33`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 39.6 MB (39648390 bytes)  
+	-	`sha256:2d6d919e52dc46355fc8997539bf8220ecec84a7ce202ea28a78422427f32c0b`  
+		Last Modified: Sat, 19 Dec 2026 09:40:32 GMT  
+		Size: 39.6 MB (39648193 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db9c3b9921f73a6e47e0f424117ed02f37094a0fd4e4845e0f3ac04af3371c43`  
-		Last Modified: Tue, 24 Nov 2026 12:01:23 GMT  
+	-	`sha256:2df9b58165515d9319a6953640f97d696da04b23cc0db36a2046bf3fd20d2c9e`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4.13-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:ab538cbed46aeaaa74d01b97f8598a5ee6a526717b884af4841b3fb60dc5436c
+$ docker pull ruby@sha256:13f3808ffb8575c9b0ba4559762fb7704c4e818750bf8ce51dd2283110f0dfb3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2252098 bytes)**  
+-	Total Size: **2.3 MB (2264270 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc856b7b40a454ec09a4ac43ebb70802ce45a57b05392ed04d25b00f223e4a88`
+-	Image ID: `sha256:ff8d5c9e8d7219183fb549ee7d6b3bed863cc0a544c6f48847a4bbafbb50659f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5167319b8a553e2adc7601dc4d1ceebfbcd3820fb33eb5d23df65c58a65b8e0b`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
-		Size: 2.2 MB (2227723 bytes)  
+	-	`sha256:640d120b4abd85075ebb3bdfb624d2b1d543f15bd8471b592035d39691e4f8b5`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
+		Size: 2.2 MB (2239895 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a29200213d4682022b33802151588db76555a20891926ed14b26ae2d998dfe`  
-		Last Modified: Tue, 24 Nov 2026 12:01:24 GMT  
+	-	`sha256:1532a502d0f749bd73924140de8a1c76d6214ee6c39162621964e937c5c61a44`  
+		Last Modified: Sat, 19 Dec 2026 09:40:31 GMT  
 		Size: 24.4 KB (24375 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -29783,7 +29783,7 @@ $ docker pull ruby@sha256:df090fda0ad5a48e1194e9effd8521cfd3e5e0d120f4d3f6244c27
 ## `ruby:3.4.13-trixie`
 
 ```console
-$ docker pull ruby@sha256:1dd8d1199dc2da0f89744141c2e56b8eb231d6eb4bb63d9845468df46d059d7f
+$ docker pull ruby@sha256:a5f3e9d21619636c156ff807593d73c7d9ca52386f1624f5989bd3bb550144de
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29907,99 +29907,99 @@ $ docker pull ruby@sha256:371f5eecf0c99fff404ef005848e77583bf63f1336a0f8543b5b20
 ### `ruby:3.4.13-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:f7f0ed91e58a68c7e2dafce497dd5af26f7dd2062d721851aaad1977e4411b92
+$ docker pull ruby@sha256:281b3d76febc0a640b84d2aa0e9cf75379e4650ae6516dc85e2c6a652b797ab9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **387.3 MB (387343626 bytes)**  
+-	Total Size: **382.8 MB (382796693 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1733d58c2edb96e67f510c1bfe3715aa2c0918b10e4ed65f7ec917016ec3e789`
+-	Image ID: `sha256:ba686acfcf97d9106b18d50cef156b73fc91a646293b46a08bf948111d9185a5`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:37:01 GMT
+# Sat, 19 Dec 2026 05:30:41 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_VERSION=3.4.13
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:36 GMT
+# Sat, 19 Dec 2026 05:33:12 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a28fd2dea06276b962a432aecd0428f87749a9042334e47f59212e8b59abcf26`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:afe5ab7035ab6f7f562850b62eaca3fcc5d86f27be0237455702d59043aefe7c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6770eadd8a3dfec839e5838bab8a1f04a4d187b2d63d33d9bb2b21f2a427a69`  
-		Last Modified: Fri, 04 Dec 2026 22:39:58 GMT  
-		Size: 38.1 MB (38122394 bytes)  
+	-	`sha256:456810e41b8c5952cfb7c3e814c84e7227f131a6c38956b0c68a5c8faf0e911d`  
+		Last Modified: Sat, 19 Dec 2026 05:33:39 GMT  
+		Size: 38.1 MB (38123430 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:92b573c12a4b731997b94ea2d5f0fd74c525ce37b968265577bd12d408a6dbaf`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
-		Size: 142.0 B  
+	-	`sha256:a02027d497363ccd2ddd7180a02b73ab6414d243640b1afb23cfa9968cdced03`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:3.4.13-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:9840c8ddeaaf8dc4cc6a1b7fdc23cfe2f857b3a0986045dc7cf85242611317e6
+$ docker pull ruby@sha256:715077286e0c6cfe0e558786f6e4e14e2ab485cb4bfbc9c86516711ef3c57436
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17108412 bytes)**  
+-	Total Size: **17.4 MB (17393898 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14df05ef0b6fb945b33962cefc2a24474817f855c2cb4bd1de87f925629487e6`
+-	Image ID: `sha256:bc78048849dc2658ad49ef0c4a7cefeeef59022a284445a53bb3e1956876d9aa`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1ed2b9636b02176351d306e020d443e2ea86a7911dec1eff1acfdac071eee5db`  
-		Last Modified: Fri, 04 Dec 2026 22:39:57 GMT  
-		Size: 17.1 MB (17085264 bytes)  
+	-	`sha256:1e9222947a895abfecc446fad076329066da999cf35d5ffbb9506b5b5d5aa70c`  
+		Last Modified: Sat, 19 Dec 2026 05:33:38 GMT  
+		Size: 17.4 MB (17370750 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bb5312d0f70b3f851af25f5138b55868a7fb37780c2c0e722fd61fb2143fd08a`  
-		Last Modified: Fri, 04 Dec 2026 22:39:56 GMT  
+	-	`sha256:ba155d2ff5b44aada8fe741ed2bb5dc9174132df76e13adbc88d096f15a91895`  
+		Last Modified: Sat, 19 Dec 2026 05:33:37 GMT  
 		Size: 23.1 KB (23148 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -30600,7 +30600,7 @@ $ docker pull ruby@sha256:76b0d70f7d3edb9e14a477fb97ae55492d6c5d9db6b3de33669afb
 ## `ruby:4`
 
 ```console
-$ docker pull ruby@sha256:a96bdb9eca6589a2b81b48f3ad7ae6524c78da7a65fd068449770bad6f304aef
+$ docker pull ruby@sha256:4256cd0605f3e7447598184c0b8a3e142ab1e40be8ea93baea61b1e694138055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30724,99 +30724,99 @@ $ docker pull ruby@sha256:1cd1c435ee88398d11308326413baaeca1e706139385d07ab3ae5a
 ### `ruby:4` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:7ac9252ec393ccce2a1b5716553883a57a2caaf30964409d2a19f62b3c707854
+$ docker pull ruby@sha256:29695d71a9e91784b3a637ce09b471ab527b98dd556fe7abba908a0dd1444574
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.1 MB (392108821 bytes)**  
+-	Total Size: **387.6 MB (387561709 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9967f22373f39f9e42b6dd617082b4c16ee3aa34b6bf4c4059ae8656b14ed7c6`
+-	Image ID: `sha256:cefa2ad8131298233c02e258f72f6c679ba0bb944bad53087d4800f5150263a4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:29:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_VERSION=4.0.10
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:510d4fa398b0baae59cbe4128c1d1f8cb1950baebb60747c79059a749e521fc5`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe43d9ba1d860050e7293d5accea019750c702fe77d60aee75a3baa9e076d77d`  
-		Last Modified: Fri, 04 Dec 2026 22:39:51 GMT  
-		Size: 42.9 MB (42887589 bytes)  
+	-	`sha256:eec143f11bbdfa7dac27926e8e7046e89cb55f7e413b3cf4646bd9c4da4a1f9a`  
+		Last Modified: Sat, 19 Dec 2026 05:33:00 GMT  
+		Size: 42.9 MB (42888446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244daedb4b32fdd5ba3f7b12e7737b67cbb779e3476228d1c28d0bca8b5498da`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
-		Size: 142.0 B  
+	-	`sha256:398a9d466eb3163fd09f90d08e3f9e17be25f13dfe8acee33a7ff15c8e5c2018`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:005cb216ecbadc0417bf60c77ce84cc9270f78cf3581726f9f4fc58e02dc3a80
+$ docker pull ruby@sha256:c13e24d4efb019517f4680db1fd709d7a60bbaa3486caabc26797b479e6ecc09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105744 bytes)**  
+-	Total Size: **17.4 MB (17391227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3567b302d391004b1b7cf7e5e45b439031a8d7d5189c27be41f891f8622c280`
+-	Image ID: `sha256:120a5ec7aca142fc398cc8c559e8f7b6dbe6f5af719d0017f685dcd723701947`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:352f13f80bb1ceccf144f0996393a11f5621f4137b805a9229237dc2577cd182`  
-		Last Modified: Fri, 04 Dec 2026 22:39:50 GMT  
-		Size: 17.1 MB (17081879 bytes)  
+	-	`sha256:fb2721833c5b45a7c5bf5987676b7e72803784440b95eb0154d42242799cb512`  
+		Last Modified: Sat, 19 Dec 2026 05:32:59 GMT  
+		Size: 17.4 MB (17367362 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53da031d9d5ed77aab15c2d556715d0bd49937844e799dfbac162f35aa00a965`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:536a414a50f74337ea39988266ab48ca42b4b45bd4add546150e40452fa71462`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 23.9 KB (23865 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -33986,7 +33986,7 @@ $ docker pull ruby@sha256:3e02067684b00abe5d94d43a9c58d7c1d65a19d8139036b2924902
 ## `ruby:4-slim`
 
 ```console
-$ docker pull ruby@sha256:3716e0bb1ca5aff605c7b018f0ecab7b7990fdce96d12f01fcd62968652692c3
+$ docker pull ruby@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -34098,88 +34098,88 @@ $ docker pull ruby@sha256:ae48b047fad957a413ad80f5d5bd31cb3ae8cd45a8bb192167be1f
 ### `ruby:4-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:c3ebec37bb3719078dcef60fcd84c9b1efd83fd353125463d7baf559afc13090
+$ docker pull ruby@sha256:1a08a86d90d65dc9aa66e931bb5e5af4bd0cd14f5563a9674a532886d2c3cc78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72055233 bytes)**  
+-	Total Size: **72.1 MB (72102756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e4673b7e1f458fc6f2f39a08cf1bbdc1af1934d90e233bd1236ebe7669de76c`
+-	Image ID: `sha256:0cbdf687190282edc81d91ad59e7673937bb10d96423770750ad775c280246f1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9970795a8cbddee9502a152fe92bce59d3ab85a564bab46c2a5d50ab004ea7`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 1.3 MB (1261832 bytes)  
+	-	`sha256:0e4898ac11542ffb7faf4f351f1fb01bb747994654c74b7adb8ccf8a3f9dac6b`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 1.2 MB (1221400 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfd8a524df4ef8c8078dc9154145b023a14ff333862369989bc116cfaa76a861`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
+	-	`sha256:969be97688f5df1d6dd5e090010097e74245fa2b68077fc5534e733b5e62d89f`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d2080848d1910313d20a4b923533933d4f32a3022a8976c1ee00b3e3c5744`  
-		Last Modified: Tue, 24 Nov 2026 05:00:32 GMT  
-		Size: 42.8 MB (42784285 bytes)  
+	-	`sha256:5767a8cd6044d910b6e62798dd48dc98714925f0e76adcbcf7ed28d66b3e02bb`  
+		Last Modified: Sat, 19 Dec 2026 03:01:45 GMT  
+		Size: 42.8 MB (42784627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ebeb45981547d3227cad7e3069347cd2704070e868c9af49c784bf118a0a16`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 142.0 B  
+	-	`sha256:ac0611cbb56daba81c596a683e5e0fd6642ee0757c01f1285835751319d58945`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:93115d452156dd9f438ac11433df64127b0ce0ea7fb6239c0d588ceabdda8099
+$ docker pull ruby@sha256:5a43623458276f3870171a06421e177420df319e9464849c44c347e090694f96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2248952 bytes)**  
+-	Total Size: **2.3 MB (2262417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c46ac1c9969020f42a6146d50751097d92657b1685f7fae5faa613ad3862fe`
+-	Image ID: `sha256:9de503300b49e7bb285e102b1078055e9d92a22ab3ad1eb3224622f736b93279`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26ce917c0715f960e337501a5acf75c183dd7a95c336ec89ec6265b28ebb084f`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 2.2 MB (2223782 bytes)  
+	-	`sha256:547d735ec0eb556b74dda51ee7afa2ff5373f5da7b8b827db3719e186d1e5fae`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 2.2 MB (2237246 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d188f1a86e606bdfd949a15143df2404a559deaff5adf948c8436ac478daaaf8`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 25.2 KB (25170 bytes)  
+	-	`sha256:554e80d1c2473690213a833c401cc08f2cd211a13dbfc7575967027bc154a4ad`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 25.2 KB (25171 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4-slim` - linux; arm variant v7
@@ -34446,87 +34446,87 @@ $ docker pull ruby@sha256:404cfacf0724ed73f0011f6a69d7f2d015abb31842ab0496a1c89d
 ### `ruby:4-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:9f810b463d643a555adb92e2beb745afcb737e0a517bba32622c19f9506bc817
+$ docker pull ruby@sha256:c1e9b3b417e300b1213286e909e729988f9caa0c94c1d7bdc2a64d1e96a39b1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79557964 bytes)**  
+-	Total Size: **79.6 MB (79605310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8010f552271fc0ddeb34d5171dfb813777d0f5fba562e0af0fe2d9af27bc7c96`
+-	Image ID: `sha256:fe1ddf4eb90a5018883c31bf6db2e2d85e25d0c3fae0bbed9bbdb64bbe52ad92`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef69b5e6baf632e388e54b1d58ecd9f4cee45f4fc340735101d5beeefe95a65`  
-		Last Modified: Tue, 24 Nov 2026 11:55:24 GMT  
-		Size: 44.6 MB (44598128 bytes)  
+	-	`sha256:189f3be0144ae78eec4ac7d73f430936cde82f681bbd647df6406d23226628a3`  
+		Last Modified: Sat, 19 Dec 2026 09:34:55 GMT  
+		Size: 44.6 MB (44598556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18a7d1c104835634d77367f931071c1d250ac8ed8a17a9efc6aa239d58f40620`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 141.0 B  
+	-	`sha256:f10a7f100307587da5eb5e2a5213c3e07ad1c3720c5769883e8b93c1478cb920`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:92f80af7f53d3929b4c7c2063095f62ab6d46372b5b3dfe106d48dae37c9ee5d
+$ docker pull ruby@sha256:f771db1a3e873e0f61360f71e4b99f9bb5a3c1c14e8dd7cb41fb8d6f7226d3b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249434 bytes)**  
+-	Total Size: **2.3 MB (2261603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f42d6e7676a71db8045973b73aa9146a23eb54e2f656efe19f728e338939a9ab`
+-	Image ID: `sha256:abf61a11a84dc81ae4b67c3ebcc657c3e77401a4180d9b3da196669739134c69`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:946399d77d1fd5543ff286d407311904284fe7f3facf6959c2674bbc720ac62c`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 2.2 MB (2224340 bytes)  
+	-	`sha256:9b62e0466bd1420a8cb123ea060d31a43de8be9ec1af02850fa01dc0f9905713`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 2.2 MB (2236509 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:30ff4e101dc0fa5178525bd6ad6b13061a3dfb2d45bd61193ce6e1751e31d0ec`  
-		Last Modified: Tue, 24 Nov 2026 11:55:22 GMT  
+	-	`sha256:6ac8383c35d14fae2e7dbdfb22134f47961cedd45e976f7e38066666b4ba5979`  
+		Last Modified: Sat, 19 Dec 2026 09:34:53 GMT  
 		Size: 25.1 KB (25094 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -34707,7 +34707,7 @@ $ docker pull ruby@sha256:dd3c89440ff913e09bcb064ae503b725c2705b23d8439d570d8d30
 ## `ruby:4-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:755f2cd406aa3e28989f4ad5b6c4e9a59bf953bc631f0a2e3858ae11a9c782cc
+$ docker pull ruby@sha256:dc55d62d20a2260a19b16a2a74d12ee2adff854401b132ed3e4d44b15f0d1662
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35074,94 +35074,94 @@ $ docker pull ruby@sha256:50f8e92f0647f96a0cbcb88fe7b022c721135bc8c915f95456f7b2
 ### `ruby:4-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:e86c8d47752e1d796cc0a641a86d281e33a2b8bfd108e4331ef195ce73cd882a
+$ docker pull ruby@sha256:3d47c317377e51e60fdc443ada7dbf03335f60ca2d7bbd77cee0a840db76373f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79633561 bytes)**  
+-	Total Size: **79.6 MB (79628296 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be2723295b11f73dd6126ac3b46aeb685bcdf9909030ec12974dc9ab4746614f`
+-	Image ID: `sha256:e02d01c628edf0c34d6ab406ff8b881facdc61bc8f42e785912095b16e87ca62`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:00:38 GMT
+# Sat, 19 Dec 2026 09:34:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:00:38 GMT
+# Sat, 19 Dec 2026 09:34:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a37431435a6c74e58202279dccfa312e7fb65a1ccf880e543da812a22d1101e2`  
-		Last Modified: Tue, 24 Nov 2026 12:01:01 GMT  
-		Size: 44.0 MB (44004955 bytes)  
+	-	`sha256:f6b686af3c8091d94d454d5e90cbc9f2d461742428a98dad9dfcba8fefbd9d08`  
+		Last Modified: Sat, 19 Dec 2026 09:34:58 GMT  
+		Size: 44.0 MB (44005833 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a8843f6083d04c1b1ddfceabae05a7a03c78bdfb26ef4b4cdf87e9de97a4507`  
-		Last Modified: Tue, 24 Nov 2026 12:00:58 GMT  
-		Size: 142.0 B  
+	-	`sha256:1d27c39f9e6466a877bc8e345a553169d45e8f62750b906dc797c0a8be032bc6`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:8c168a2e8dc47987048c4c398f42a9b7112a7a24f95bb7d9397346833b7016cc
+$ docker pull ruby@sha256:39c5ac40c8c8fe502e3a3dd30764411b9a61f85b52ffb2134c22556a36159592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2630035 bytes)**  
+-	Total Size: **2.6 MB (2640572 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fec8a5e81761ae0e4e0c4705eeae24a3bfa2903088907d0dad8acc8ff08ed0b`
+-	Image ID: `sha256:722b24f737515bd3bae6abeaf59e827123e8c4efccec9639c741f18931a6b6d4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:315df94c1fe504eb7f51676ab9f59aef801899002033288db6ff5a32fa0bfc15`  
-		Last Modified: Tue, 24 Nov 2026 12:01:01 GMT  
-		Size: 2.6 MB (2606083 bytes)  
+	-	`sha256:f0c04af126df6cd0270fd4be1ad35c28192a489b0b63da8e02ada92c7dff4bc6`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
+		Size: 2.6 MB (2616620 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6ff793f83df892c1f7102ab074bb8ff4093ec589f1bef7180a0b6e39dea8bbf2`  
-		Last Modified: Tue, 24 Nov 2026 12:00:59 GMT  
+	-	`sha256:d10fbc3aca5ae0c9f7972ce1c01652f3f6db5de5e45cf946315f18c1f9326cb9`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
 		Size: 24.0 KB (23952 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:4-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:3716e0bb1ca5aff605c7b018f0ecab7b7990fdce96d12f01fcd62968652692c3
+$ docker pull ruby@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35273,88 +35273,88 @@ $ docker pull ruby@sha256:ae48b047fad957a413ad80f5d5bd31cb3ae8cd45a8bb192167be1f
 ### `ruby:4-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:c3ebec37bb3719078dcef60fcd84c9b1efd83fd353125463d7baf559afc13090
+$ docker pull ruby@sha256:1a08a86d90d65dc9aa66e931bb5e5af4bd0cd14f5563a9674a532886d2c3cc78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72055233 bytes)**  
+-	Total Size: **72.1 MB (72102756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e4673b7e1f458fc6f2f39a08cf1bbdc1af1934d90e233bd1236ebe7669de76c`
+-	Image ID: `sha256:0cbdf687190282edc81d91ad59e7673937bb10d96423770750ad775c280246f1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9970795a8cbddee9502a152fe92bce59d3ab85a564bab46c2a5d50ab004ea7`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 1.3 MB (1261832 bytes)  
+	-	`sha256:0e4898ac11542ffb7faf4f351f1fb01bb747994654c74b7adb8ccf8a3f9dac6b`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 1.2 MB (1221400 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfd8a524df4ef8c8078dc9154145b023a14ff333862369989bc116cfaa76a861`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
+	-	`sha256:969be97688f5df1d6dd5e090010097e74245fa2b68077fc5534e733b5e62d89f`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d2080848d1910313d20a4b923533933d4f32a3022a8976c1ee00b3e3c5744`  
-		Last Modified: Tue, 24 Nov 2026 05:00:32 GMT  
-		Size: 42.8 MB (42784285 bytes)  
+	-	`sha256:5767a8cd6044d910b6e62798dd48dc98714925f0e76adcbcf7ed28d66b3e02bb`  
+		Last Modified: Sat, 19 Dec 2026 03:01:45 GMT  
+		Size: 42.8 MB (42784627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ebeb45981547d3227cad7e3069347cd2704070e868c9af49c784bf118a0a16`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 142.0 B  
+	-	`sha256:ac0611cbb56daba81c596a683e5e0fd6642ee0757c01f1285835751319d58945`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:93115d452156dd9f438ac11433df64127b0ce0ea7fb6239c0d588ceabdda8099
+$ docker pull ruby@sha256:5a43623458276f3870171a06421e177420df319e9464849c44c347e090694f96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2248952 bytes)**  
+-	Total Size: **2.3 MB (2262417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c46ac1c9969020f42a6146d50751097d92657b1685f7fae5faa613ad3862fe`
+-	Image ID: `sha256:9de503300b49e7bb285e102b1078055e9d92a22ab3ad1eb3224622f736b93279`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26ce917c0715f960e337501a5acf75c183dd7a95c336ec89ec6265b28ebb084f`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 2.2 MB (2223782 bytes)  
+	-	`sha256:547d735ec0eb556b74dda51ee7afa2ff5373f5da7b8b827db3719e186d1e5fae`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 2.2 MB (2237246 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d188f1a86e606bdfd949a15143df2404a559deaff5adf948c8436ac478daaaf8`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 25.2 KB (25170 bytes)  
+	-	`sha256:554e80d1c2473690213a833c401cc08f2cd211a13dbfc7575967027bc154a4ad`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 25.2 KB (25171 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4-slim-trixie` - linux; arm variant v7
@@ -35621,87 +35621,87 @@ $ docker pull ruby@sha256:404cfacf0724ed73f0011f6a69d7f2d015abb31842ab0496a1c89d
 ### `ruby:4-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:9f810b463d643a555adb92e2beb745afcb737e0a517bba32622c19f9506bc817
+$ docker pull ruby@sha256:c1e9b3b417e300b1213286e909e729988f9caa0c94c1d7bdc2a64d1e96a39b1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79557964 bytes)**  
+-	Total Size: **79.6 MB (79605310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8010f552271fc0ddeb34d5171dfb813777d0f5fba562e0af0fe2d9af27bc7c96`
+-	Image ID: `sha256:fe1ddf4eb90a5018883c31bf6db2e2d85e25d0c3fae0bbed9bbdb64bbe52ad92`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef69b5e6baf632e388e54b1d58ecd9f4cee45f4fc340735101d5beeefe95a65`  
-		Last Modified: Tue, 24 Nov 2026 11:55:24 GMT  
-		Size: 44.6 MB (44598128 bytes)  
+	-	`sha256:189f3be0144ae78eec4ac7d73f430936cde82f681bbd647df6406d23226628a3`  
+		Last Modified: Sat, 19 Dec 2026 09:34:55 GMT  
+		Size: 44.6 MB (44598556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18a7d1c104835634d77367f931071c1d250ac8ed8a17a9efc6aa239d58f40620`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 141.0 B  
+	-	`sha256:f10a7f100307587da5eb5e2a5213c3e07ad1c3720c5769883e8b93c1478cb920`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:92f80af7f53d3929b4c7c2063095f62ab6d46372b5b3dfe106d48dae37c9ee5d
+$ docker pull ruby@sha256:f771db1a3e873e0f61360f71e4b99f9bb5a3c1c14e8dd7cb41fb8d6f7226d3b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249434 bytes)**  
+-	Total Size: **2.3 MB (2261603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f42d6e7676a71db8045973b73aa9146a23eb54e2f656efe19f728e338939a9ab`
+-	Image ID: `sha256:abf61a11a84dc81ae4b67c3ebcc657c3e77401a4180d9b3da196669739134c69`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:946399d77d1fd5543ff286d407311904284fe7f3facf6959c2674bbc720ac62c`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 2.2 MB (2224340 bytes)  
+	-	`sha256:9b62e0466bd1420a8cb123ea060d31a43de8be9ec1af02850fa01dc0f9905713`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 2.2 MB (2236509 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:30ff4e101dc0fa5178525bd6ad6b13061a3dfb2d45bd61193ce6e1751e31d0ec`  
-		Last Modified: Tue, 24 Nov 2026 11:55:22 GMT  
+	-	`sha256:6ac8383c35d14fae2e7dbdfb22134f47961cedd45e976f7e38066666b4ba5979`  
+		Last Modified: Sat, 19 Dec 2026 09:34:53 GMT  
 		Size: 25.1 KB (25094 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -35882,7 +35882,7 @@ $ docker pull ruby@sha256:dd3c89440ff913e09bcb064ae503b725c2705b23d8439d570d8d30
 ## `ruby:4-trixie`
 
 ```console
-$ docker pull ruby@sha256:a96bdb9eca6589a2b81b48f3ad7ae6524c78da7a65fd068449770bad6f304aef
+$ docker pull ruby@sha256:4256cd0605f3e7447598184c0b8a3e142ab1e40be8ea93baea61b1e694138055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -36006,99 +36006,99 @@ $ docker pull ruby@sha256:1cd1c435ee88398d11308326413baaeca1e706139385d07ab3ae5a
 ### `ruby:4-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:7ac9252ec393ccce2a1b5716553883a57a2caaf30964409d2a19f62b3c707854
+$ docker pull ruby@sha256:29695d71a9e91784b3a637ce09b471ab527b98dd556fe7abba908a0dd1444574
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.1 MB (392108821 bytes)**  
+-	Total Size: **387.6 MB (387561709 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9967f22373f39f9e42b6dd617082b4c16ee3aa34b6bf4c4059ae8656b14ed7c6`
+-	Image ID: `sha256:cefa2ad8131298233c02e258f72f6c679ba0bb944bad53087d4800f5150263a4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:29:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_VERSION=4.0.10
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:510d4fa398b0baae59cbe4128c1d1f8cb1950baebb60747c79059a749e521fc5`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe43d9ba1d860050e7293d5accea019750c702fe77d60aee75a3baa9e076d77d`  
-		Last Modified: Fri, 04 Dec 2026 22:39:51 GMT  
-		Size: 42.9 MB (42887589 bytes)  
+	-	`sha256:eec143f11bbdfa7dac27926e8e7046e89cb55f7e413b3cf4646bd9c4da4a1f9a`  
+		Last Modified: Sat, 19 Dec 2026 05:33:00 GMT  
+		Size: 42.9 MB (42888446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244daedb4b32fdd5ba3f7b12e7737b67cbb779e3476228d1c28d0bca8b5498da`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
-		Size: 142.0 B  
+	-	`sha256:398a9d466eb3163fd09f90d08e3f9e17be25f13dfe8acee33a7ff15c8e5c2018`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:005cb216ecbadc0417bf60c77ce84cc9270f78cf3581726f9f4fc58e02dc3a80
+$ docker pull ruby@sha256:c13e24d4efb019517f4680db1fd709d7a60bbaa3486caabc26797b479e6ecc09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105744 bytes)**  
+-	Total Size: **17.4 MB (17391227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3567b302d391004b1b7cf7e5e45b439031a8d7d5189c27be41f891f8622c280`
+-	Image ID: `sha256:120a5ec7aca142fc398cc8c559e8f7b6dbe6f5af719d0017f685dcd723701947`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:352f13f80bb1ceccf144f0996393a11f5621f4137b805a9229237dc2577cd182`  
-		Last Modified: Fri, 04 Dec 2026 22:39:50 GMT  
-		Size: 17.1 MB (17081879 bytes)  
+	-	`sha256:fb2721833c5b45a7c5bf5987676b7e72803784440b95eb0154d42242799cb512`  
+		Last Modified: Sat, 19 Dec 2026 05:32:59 GMT  
+		Size: 17.4 MB (17367362 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53da031d9d5ed77aab15c2d556715d0bd49937844e799dfbac162f35aa00a965`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:536a414a50f74337ea39988266ab48ca42b4b45bd4add546150e40452fa71462`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 23.9 KB (23865 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -36699,7 +36699,7 @@ $ docker pull ruby@sha256:618a2c0f979c8fee310cc728af06dbbd78060806cfd38e23ddd5b1
 ## `ruby:4.0`
 
 ```console
-$ docker pull ruby@sha256:a96bdb9eca6589a2b81b48f3ad7ae6524c78da7a65fd068449770bad6f304aef
+$ docker pull ruby@sha256:4256cd0605f3e7447598184c0b8a3e142ab1e40be8ea93baea61b1e694138055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -36823,99 +36823,99 @@ $ docker pull ruby@sha256:1cd1c435ee88398d11308326413baaeca1e706139385d07ab3ae5a
 ### `ruby:4.0` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:7ac9252ec393ccce2a1b5716553883a57a2caaf30964409d2a19f62b3c707854
+$ docker pull ruby@sha256:29695d71a9e91784b3a637ce09b471ab527b98dd556fe7abba908a0dd1444574
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.1 MB (392108821 bytes)**  
+-	Total Size: **387.6 MB (387561709 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9967f22373f39f9e42b6dd617082b4c16ee3aa34b6bf4c4059ae8656b14ed7c6`
+-	Image ID: `sha256:cefa2ad8131298233c02e258f72f6c679ba0bb944bad53087d4800f5150263a4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:29:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_VERSION=4.0.10
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:510d4fa398b0baae59cbe4128c1d1f8cb1950baebb60747c79059a749e521fc5`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe43d9ba1d860050e7293d5accea019750c702fe77d60aee75a3baa9e076d77d`  
-		Last Modified: Fri, 04 Dec 2026 22:39:51 GMT  
-		Size: 42.9 MB (42887589 bytes)  
+	-	`sha256:eec143f11bbdfa7dac27926e8e7046e89cb55f7e413b3cf4646bd9c4da4a1f9a`  
+		Last Modified: Sat, 19 Dec 2026 05:33:00 GMT  
+		Size: 42.9 MB (42888446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244daedb4b32fdd5ba3f7b12e7737b67cbb779e3476228d1c28d0bca8b5498da`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
-		Size: 142.0 B  
+	-	`sha256:398a9d466eb3163fd09f90d08e3f9e17be25f13dfe8acee33a7ff15c8e5c2018`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:005cb216ecbadc0417bf60c77ce84cc9270f78cf3581726f9f4fc58e02dc3a80
+$ docker pull ruby@sha256:c13e24d4efb019517f4680db1fd709d7a60bbaa3486caabc26797b479e6ecc09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105744 bytes)**  
+-	Total Size: **17.4 MB (17391227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3567b302d391004b1b7cf7e5e45b439031a8d7d5189c27be41f891f8622c280`
+-	Image ID: `sha256:120a5ec7aca142fc398cc8c559e8f7b6dbe6f5af719d0017f685dcd723701947`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:352f13f80bb1ceccf144f0996393a11f5621f4137b805a9229237dc2577cd182`  
-		Last Modified: Fri, 04 Dec 2026 22:39:50 GMT  
-		Size: 17.1 MB (17081879 bytes)  
+	-	`sha256:fb2721833c5b45a7c5bf5987676b7e72803784440b95eb0154d42242799cb512`  
+		Last Modified: Sat, 19 Dec 2026 05:32:59 GMT  
+		Size: 17.4 MB (17367362 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53da031d9d5ed77aab15c2d556715d0bd49937844e799dfbac162f35aa00a965`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:536a414a50f74337ea39988266ab48ca42b4b45bd4add546150e40452fa71462`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 23.9 KB (23865 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -40085,7 +40085,7 @@ $ docker pull ruby@sha256:3e02067684b00abe5d94d43a9c58d7c1d65a19d8139036b2924902
 ## `ruby:4.0-slim`
 
 ```console
-$ docker pull ruby@sha256:3716e0bb1ca5aff605c7b018f0ecab7b7990fdce96d12f01fcd62968652692c3
+$ docker pull ruby@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -40197,88 +40197,88 @@ $ docker pull ruby@sha256:ae48b047fad957a413ad80f5d5bd31cb3ae8cd45a8bb192167be1f
 ### `ruby:4.0-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:c3ebec37bb3719078dcef60fcd84c9b1efd83fd353125463d7baf559afc13090
+$ docker pull ruby@sha256:1a08a86d90d65dc9aa66e931bb5e5af4bd0cd14f5563a9674a532886d2c3cc78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72055233 bytes)**  
+-	Total Size: **72.1 MB (72102756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e4673b7e1f458fc6f2f39a08cf1bbdc1af1934d90e233bd1236ebe7669de76c`
+-	Image ID: `sha256:0cbdf687190282edc81d91ad59e7673937bb10d96423770750ad775c280246f1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9970795a8cbddee9502a152fe92bce59d3ab85a564bab46c2a5d50ab004ea7`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 1.3 MB (1261832 bytes)  
+	-	`sha256:0e4898ac11542ffb7faf4f351f1fb01bb747994654c74b7adb8ccf8a3f9dac6b`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 1.2 MB (1221400 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfd8a524df4ef8c8078dc9154145b023a14ff333862369989bc116cfaa76a861`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
+	-	`sha256:969be97688f5df1d6dd5e090010097e74245fa2b68077fc5534e733b5e62d89f`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d2080848d1910313d20a4b923533933d4f32a3022a8976c1ee00b3e3c5744`  
-		Last Modified: Tue, 24 Nov 2026 05:00:32 GMT  
-		Size: 42.8 MB (42784285 bytes)  
+	-	`sha256:5767a8cd6044d910b6e62798dd48dc98714925f0e76adcbcf7ed28d66b3e02bb`  
+		Last Modified: Sat, 19 Dec 2026 03:01:45 GMT  
+		Size: 42.8 MB (42784627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ebeb45981547d3227cad7e3069347cd2704070e868c9af49c784bf118a0a16`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 142.0 B  
+	-	`sha256:ac0611cbb56daba81c596a683e5e0fd6642ee0757c01f1285835751319d58945`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:93115d452156dd9f438ac11433df64127b0ce0ea7fb6239c0d588ceabdda8099
+$ docker pull ruby@sha256:5a43623458276f3870171a06421e177420df319e9464849c44c347e090694f96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2248952 bytes)**  
+-	Total Size: **2.3 MB (2262417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c46ac1c9969020f42a6146d50751097d92657b1685f7fae5faa613ad3862fe`
+-	Image ID: `sha256:9de503300b49e7bb285e102b1078055e9d92a22ab3ad1eb3224622f736b93279`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26ce917c0715f960e337501a5acf75c183dd7a95c336ec89ec6265b28ebb084f`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 2.2 MB (2223782 bytes)  
+	-	`sha256:547d735ec0eb556b74dda51ee7afa2ff5373f5da7b8b827db3719e186d1e5fae`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 2.2 MB (2237246 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d188f1a86e606bdfd949a15143df2404a559deaff5adf948c8436ac478daaaf8`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 25.2 KB (25170 bytes)  
+	-	`sha256:554e80d1c2473690213a833c401cc08f2cd211a13dbfc7575967027bc154a4ad`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 25.2 KB (25171 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4.0-slim` - linux; arm variant v7
@@ -40545,87 +40545,87 @@ $ docker pull ruby@sha256:404cfacf0724ed73f0011f6a69d7f2d015abb31842ab0496a1c89d
 ### `ruby:4.0-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:9f810b463d643a555adb92e2beb745afcb737e0a517bba32622c19f9506bc817
+$ docker pull ruby@sha256:c1e9b3b417e300b1213286e909e729988f9caa0c94c1d7bdc2a64d1e96a39b1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79557964 bytes)**  
+-	Total Size: **79.6 MB (79605310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8010f552271fc0ddeb34d5171dfb813777d0f5fba562e0af0fe2d9af27bc7c96`
+-	Image ID: `sha256:fe1ddf4eb90a5018883c31bf6db2e2d85e25d0c3fae0bbed9bbdb64bbe52ad92`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef69b5e6baf632e388e54b1d58ecd9f4cee45f4fc340735101d5beeefe95a65`  
-		Last Modified: Tue, 24 Nov 2026 11:55:24 GMT  
-		Size: 44.6 MB (44598128 bytes)  
+	-	`sha256:189f3be0144ae78eec4ac7d73f430936cde82f681bbd647df6406d23226628a3`  
+		Last Modified: Sat, 19 Dec 2026 09:34:55 GMT  
+		Size: 44.6 MB (44598556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18a7d1c104835634d77367f931071c1d250ac8ed8a17a9efc6aa239d58f40620`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 141.0 B  
+	-	`sha256:f10a7f100307587da5eb5e2a5213c3e07ad1c3720c5769883e8b93c1478cb920`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:92f80af7f53d3929b4c7c2063095f62ab6d46372b5b3dfe106d48dae37c9ee5d
+$ docker pull ruby@sha256:f771db1a3e873e0f61360f71e4b99f9bb5a3c1c14e8dd7cb41fb8d6f7226d3b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249434 bytes)**  
+-	Total Size: **2.3 MB (2261603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f42d6e7676a71db8045973b73aa9146a23eb54e2f656efe19f728e338939a9ab`
+-	Image ID: `sha256:abf61a11a84dc81ae4b67c3ebcc657c3e77401a4180d9b3da196669739134c69`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:946399d77d1fd5543ff286d407311904284fe7f3facf6959c2674bbc720ac62c`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 2.2 MB (2224340 bytes)  
+	-	`sha256:9b62e0466bd1420a8cb123ea060d31a43de8be9ec1af02850fa01dc0f9905713`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 2.2 MB (2236509 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:30ff4e101dc0fa5178525bd6ad6b13061a3dfb2d45bd61193ce6e1751e31d0ec`  
-		Last Modified: Tue, 24 Nov 2026 11:55:22 GMT  
+	-	`sha256:6ac8383c35d14fae2e7dbdfb22134f47961cedd45e976f7e38066666b4ba5979`  
+		Last Modified: Sat, 19 Dec 2026 09:34:53 GMT  
 		Size: 25.1 KB (25094 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -40806,7 +40806,7 @@ $ docker pull ruby@sha256:dd3c89440ff913e09bcb064ae503b725c2705b23d8439d570d8d30
 ## `ruby:4.0-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:755f2cd406aa3e28989f4ad5b6c4e9a59bf953bc631f0a2e3858ae11a9c782cc
+$ docker pull ruby@sha256:dc55d62d20a2260a19b16a2a74d12ee2adff854401b132ed3e4d44b15f0d1662
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -41173,94 +41173,94 @@ $ docker pull ruby@sha256:50f8e92f0647f96a0cbcb88fe7b022c721135bc8c915f95456f7b2
 ### `ruby:4.0-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:e86c8d47752e1d796cc0a641a86d281e33a2b8bfd108e4331ef195ce73cd882a
+$ docker pull ruby@sha256:3d47c317377e51e60fdc443ada7dbf03335f60ca2d7bbd77cee0a840db76373f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79633561 bytes)**  
+-	Total Size: **79.6 MB (79628296 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be2723295b11f73dd6126ac3b46aeb685bcdf9909030ec12974dc9ab4746614f`
+-	Image ID: `sha256:e02d01c628edf0c34d6ab406ff8b881facdc61bc8f42e785912095b16e87ca62`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:00:38 GMT
+# Sat, 19 Dec 2026 09:34:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:00:38 GMT
+# Sat, 19 Dec 2026 09:34:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a37431435a6c74e58202279dccfa312e7fb65a1ccf880e543da812a22d1101e2`  
-		Last Modified: Tue, 24 Nov 2026 12:01:01 GMT  
-		Size: 44.0 MB (44004955 bytes)  
+	-	`sha256:f6b686af3c8091d94d454d5e90cbc9f2d461742428a98dad9dfcba8fefbd9d08`  
+		Last Modified: Sat, 19 Dec 2026 09:34:58 GMT  
+		Size: 44.0 MB (44005833 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a8843f6083d04c1b1ddfceabae05a7a03c78bdfb26ef4b4cdf87e9de97a4507`  
-		Last Modified: Tue, 24 Nov 2026 12:00:58 GMT  
-		Size: 142.0 B  
+	-	`sha256:1d27c39f9e6466a877bc8e345a553169d45e8f62750b906dc797c0a8be032bc6`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:8c168a2e8dc47987048c4c398f42a9b7112a7a24f95bb7d9397346833b7016cc
+$ docker pull ruby@sha256:39c5ac40c8c8fe502e3a3dd30764411b9a61f85b52ffb2134c22556a36159592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2630035 bytes)**  
+-	Total Size: **2.6 MB (2640572 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fec8a5e81761ae0e4e0c4705eeae24a3bfa2903088907d0dad8acc8ff08ed0b`
+-	Image ID: `sha256:722b24f737515bd3bae6abeaf59e827123e8c4efccec9639c741f18931a6b6d4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:315df94c1fe504eb7f51676ab9f59aef801899002033288db6ff5a32fa0bfc15`  
-		Last Modified: Tue, 24 Nov 2026 12:01:01 GMT  
-		Size: 2.6 MB (2606083 bytes)  
+	-	`sha256:f0c04af126df6cd0270fd4be1ad35c28192a489b0b63da8e02ada92c7dff4bc6`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
+		Size: 2.6 MB (2616620 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6ff793f83df892c1f7102ab074bb8ff4093ec589f1bef7180a0b6e39dea8bbf2`  
-		Last Modified: Tue, 24 Nov 2026 12:00:59 GMT  
+	-	`sha256:d10fbc3aca5ae0c9f7972ce1c01652f3f6db5de5e45cf946315f18c1f9326cb9`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
 		Size: 24.0 KB (23952 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:4.0-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:3716e0bb1ca5aff605c7b018f0ecab7b7990fdce96d12f01fcd62968652692c3
+$ docker pull ruby@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -41372,88 +41372,88 @@ $ docker pull ruby@sha256:ae48b047fad957a413ad80f5d5bd31cb3ae8cd45a8bb192167be1f
 ### `ruby:4.0-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:c3ebec37bb3719078dcef60fcd84c9b1efd83fd353125463d7baf559afc13090
+$ docker pull ruby@sha256:1a08a86d90d65dc9aa66e931bb5e5af4bd0cd14f5563a9674a532886d2c3cc78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72055233 bytes)**  
+-	Total Size: **72.1 MB (72102756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e4673b7e1f458fc6f2f39a08cf1bbdc1af1934d90e233bd1236ebe7669de76c`
+-	Image ID: `sha256:0cbdf687190282edc81d91ad59e7673937bb10d96423770750ad775c280246f1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9970795a8cbddee9502a152fe92bce59d3ab85a564bab46c2a5d50ab004ea7`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 1.3 MB (1261832 bytes)  
+	-	`sha256:0e4898ac11542ffb7faf4f351f1fb01bb747994654c74b7adb8ccf8a3f9dac6b`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 1.2 MB (1221400 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfd8a524df4ef8c8078dc9154145b023a14ff333862369989bc116cfaa76a861`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
+	-	`sha256:969be97688f5df1d6dd5e090010097e74245fa2b68077fc5534e733b5e62d89f`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d2080848d1910313d20a4b923533933d4f32a3022a8976c1ee00b3e3c5744`  
-		Last Modified: Tue, 24 Nov 2026 05:00:32 GMT  
-		Size: 42.8 MB (42784285 bytes)  
+	-	`sha256:5767a8cd6044d910b6e62798dd48dc98714925f0e76adcbcf7ed28d66b3e02bb`  
+		Last Modified: Sat, 19 Dec 2026 03:01:45 GMT  
+		Size: 42.8 MB (42784627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ebeb45981547d3227cad7e3069347cd2704070e868c9af49c784bf118a0a16`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 142.0 B  
+	-	`sha256:ac0611cbb56daba81c596a683e5e0fd6642ee0757c01f1285835751319d58945`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:93115d452156dd9f438ac11433df64127b0ce0ea7fb6239c0d588ceabdda8099
+$ docker pull ruby@sha256:5a43623458276f3870171a06421e177420df319e9464849c44c347e090694f96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2248952 bytes)**  
+-	Total Size: **2.3 MB (2262417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c46ac1c9969020f42a6146d50751097d92657b1685f7fae5faa613ad3862fe`
+-	Image ID: `sha256:9de503300b49e7bb285e102b1078055e9d92a22ab3ad1eb3224622f736b93279`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26ce917c0715f960e337501a5acf75c183dd7a95c336ec89ec6265b28ebb084f`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 2.2 MB (2223782 bytes)  
+	-	`sha256:547d735ec0eb556b74dda51ee7afa2ff5373f5da7b8b827db3719e186d1e5fae`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 2.2 MB (2237246 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d188f1a86e606bdfd949a15143df2404a559deaff5adf948c8436ac478daaaf8`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 25.2 KB (25170 bytes)  
+	-	`sha256:554e80d1c2473690213a833c401cc08f2cd211a13dbfc7575967027bc154a4ad`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 25.2 KB (25171 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4.0-slim-trixie` - linux; arm variant v7
@@ -41720,87 +41720,87 @@ $ docker pull ruby@sha256:404cfacf0724ed73f0011f6a69d7f2d015abb31842ab0496a1c89d
 ### `ruby:4.0-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:9f810b463d643a555adb92e2beb745afcb737e0a517bba32622c19f9506bc817
+$ docker pull ruby@sha256:c1e9b3b417e300b1213286e909e729988f9caa0c94c1d7bdc2a64d1e96a39b1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79557964 bytes)**  
+-	Total Size: **79.6 MB (79605310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8010f552271fc0ddeb34d5171dfb813777d0f5fba562e0af0fe2d9af27bc7c96`
+-	Image ID: `sha256:fe1ddf4eb90a5018883c31bf6db2e2d85e25d0c3fae0bbed9bbdb64bbe52ad92`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef69b5e6baf632e388e54b1d58ecd9f4cee45f4fc340735101d5beeefe95a65`  
-		Last Modified: Tue, 24 Nov 2026 11:55:24 GMT  
-		Size: 44.6 MB (44598128 bytes)  
+	-	`sha256:189f3be0144ae78eec4ac7d73f430936cde82f681bbd647df6406d23226628a3`  
+		Last Modified: Sat, 19 Dec 2026 09:34:55 GMT  
+		Size: 44.6 MB (44598556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18a7d1c104835634d77367f931071c1d250ac8ed8a17a9efc6aa239d58f40620`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 141.0 B  
+	-	`sha256:f10a7f100307587da5eb5e2a5213c3e07ad1c3720c5769883e8b93c1478cb920`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:92f80af7f53d3929b4c7c2063095f62ab6d46372b5b3dfe106d48dae37c9ee5d
+$ docker pull ruby@sha256:f771db1a3e873e0f61360f71e4b99f9bb5a3c1c14e8dd7cb41fb8d6f7226d3b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249434 bytes)**  
+-	Total Size: **2.3 MB (2261603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f42d6e7676a71db8045973b73aa9146a23eb54e2f656efe19f728e338939a9ab`
+-	Image ID: `sha256:abf61a11a84dc81ae4b67c3ebcc657c3e77401a4180d9b3da196669739134c69`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:946399d77d1fd5543ff286d407311904284fe7f3facf6959c2674bbc720ac62c`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 2.2 MB (2224340 bytes)  
+	-	`sha256:9b62e0466bd1420a8cb123ea060d31a43de8be9ec1af02850fa01dc0f9905713`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 2.2 MB (2236509 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:30ff4e101dc0fa5178525bd6ad6b13061a3dfb2d45bd61193ce6e1751e31d0ec`  
-		Last Modified: Tue, 24 Nov 2026 11:55:22 GMT  
+	-	`sha256:6ac8383c35d14fae2e7dbdfb22134f47961cedd45e976f7e38066666b4ba5979`  
+		Last Modified: Sat, 19 Dec 2026 09:34:53 GMT  
 		Size: 25.1 KB (25094 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -41981,7 +41981,7 @@ $ docker pull ruby@sha256:dd3c89440ff913e09bcb064ae503b725c2705b23d8439d570d8d30
 ## `ruby:4.0-trixie`
 
 ```console
-$ docker pull ruby@sha256:a96bdb9eca6589a2b81b48f3ad7ae6524c78da7a65fd068449770bad6f304aef
+$ docker pull ruby@sha256:4256cd0605f3e7447598184c0b8a3e142ab1e40be8ea93baea61b1e694138055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -42105,99 +42105,99 @@ $ docker pull ruby@sha256:1cd1c435ee88398d11308326413baaeca1e706139385d07ab3ae5a
 ### `ruby:4.0-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:7ac9252ec393ccce2a1b5716553883a57a2caaf30964409d2a19f62b3c707854
+$ docker pull ruby@sha256:29695d71a9e91784b3a637ce09b471ab527b98dd556fe7abba908a0dd1444574
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.1 MB (392108821 bytes)**  
+-	Total Size: **387.6 MB (387561709 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9967f22373f39f9e42b6dd617082b4c16ee3aa34b6bf4c4059ae8656b14ed7c6`
+-	Image ID: `sha256:cefa2ad8131298233c02e258f72f6c679ba0bb944bad53087d4800f5150263a4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:29:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_VERSION=4.0.10
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:510d4fa398b0baae59cbe4128c1d1f8cb1950baebb60747c79059a749e521fc5`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe43d9ba1d860050e7293d5accea019750c702fe77d60aee75a3baa9e076d77d`  
-		Last Modified: Fri, 04 Dec 2026 22:39:51 GMT  
-		Size: 42.9 MB (42887589 bytes)  
+	-	`sha256:eec143f11bbdfa7dac27926e8e7046e89cb55f7e413b3cf4646bd9c4da4a1f9a`  
+		Last Modified: Sat, 19 Dec 2026 05:33:00 GMT  
+		Size: 42.9 MB (42888446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244daedb4b32fdd5ba3f7b12e7737b67cbb779e3476228d1c28d0bca8b5498da`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
-		Size: 142.0 B  
+	-	`sha256:398a9d466eb3163fd09f90d08e3f9e17be25f13dfe8acee33a7ff15c8e5c2018`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:005cb216ecbadc0417bf60c77ce84cc9270f78cf3581726f9f4fc58e02dc3a80
+$ docker pull ruby@sha256:c13e24d4efb019517f4680db1fd709d7a60bbaa3486caabc26797b479e6ecc09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105744 bytes)**  
+-	Total Size: **17.4 MB (17391227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3567b302d391004b1b7cf7e5e45b439031a8d7d5189c27be41f891f8622c280`
+-	Image ID: `sha256:120a5ec7aca142fc398cc8c559e8f7b6dbe6f5af719d0017f685dcd723701947`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:352f13f80bb1ceccf144f0996393a11f5621f4137b805a9229237dc2577cd182`  
-		Last Modified: Fri, 04 Dec 2026 22:39:50 GMT  
-		Size: 17.1 MB (17081879 bytes)  
+	-	`sha256:fb2721833c5b45a7c5bf5987676b7e72803784440b95eb0154d42242799cb512`  
+		Last Modified: Sat, 19 Dec 2026 05:32:59 GMT  
+		Size: 17.4 MB (17367362 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53da031d9d5ed77aab15c2d556715d0bd49937844e799dfbac162f35aa00a965`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:536a414a50f74337ea39988266ab48ca42b4b45bd4add546150e40452fa71462`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 23.9 KB (23865 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -42798,7 +42798,7 @@ $ docker pull ruby@sha256:618a2c0f979c8fee310cc728af06dbbd78060806cfd38e23ddd5b1
 ## `ruby:4.0.10`
 
 ```console
-$ docker pull ruby@sha256:a96bdb9eca6589a2b81b48f3ad7ae6524c78da7a65fd068449770bad6f304aef
+$ docker pull ruby@sha256:4256cd0605f3e7447598184c0b8a3e142ab1e40be8ea93baea61b1e694138055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -42922,99 +42922,99 @@ $ docker pull ruby@sha256:1cd1c435ee88398d11308326413baaeca1e706139385d07ab3ae5a
 ### `ruby:4.0.10` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:7ac9252ec393ccce2a1b5716553883a57a2caaf30964409d2a19f62b3c707854
+$ docker pull ruby@sha256:29695d71a9e91784b3a637ce09b471ab527b98dd556fe7abba908a0dd1444574
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.1 MB (392108821 bytes)**  
+-	Total Size: **387.6 MB (387561709 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9967f22373f39f9e42b6dd617082b4c16ee3aa34b6bf4c4059ae8656b14ed7c6`
+-	Image ID: `sha256:cefa2ad8131298233c02e258f72f6c679ba0bb944bad53087d4800f5150263a4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:29:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_VERSION=4.0.10
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:510d4fa398b0baae59cbe4128c1d1f8cb1950baebb60747c79059a749e521fc5`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe43d9ba1d860050e7293d5accea019750c702fe77d60aee75a3baa9e076d77d`  
-		Last Modified: Fri, 04 Dec 2026 22:39:51 GMT  
-		Size: 42.9 MB (42887589 bytes)  
+	-	`sha256:eec143f11bbdfa7dac27926e8e7046e89cb55f7e413b3cf4646bd9c4da4a1f9a`  
+		Last Modified: Sat, 19 Dec 2026 05:33:00 GMT  
+		Size: 42.9 MB (42888446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244daedb4b32fdd5ba3f7b12e7737b67cbb779e3476228d1c28d0bca8b5498da`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
-		Size: 142.0 B  
+	-	`sha256:398a9d466eb3163fd09f90d08e3f9e17be25f13dfe8acee33a7ff15c8e5c2018`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0.10` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:005cb216ecbadc0417bf60c77ce84cc9270f78cf3581726f9f4fc58e02dc3a80
+$ docker pull ruby@sha256:c13e24d4efb019517f4680db1fd709d7a60bbaa3486caabc26797b479e6ecc09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105744 bytes)**  
+-	Total Size: **17.4 MB (17391227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3567b302d391004b1b7cf7e5e45b439031a8d7d5189c27be41f891f8622c280`
+-	Image ID: `sha256:120a5ec7aca142fc398cc8c559e8f7b6dbe6f5af719d0017f685dcd723701947`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:352f13f80bb1ceccf144f0996393a11f5621f4137b805a9229237dc2577cd182`  
-		Last Modified: Fri, 04 Dec 2026 22:39:50 GMT  
-		Size: 17.1 MB (17081879 bytes)  
+	-	`sha256:fb2721833c5b45a7c5bf5987676b7e72803784440b95eb0154d42242799cb512`  
+		Last Modified: Sat, 19 Dec 2026 05:32:59 GMT  
+		Size: 17.4 MB (17367362 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53da031d9d5ed77aab15c2d556715d0bd49937844e799dfbac162f35aa00a965`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:536a414a50f74337ea39988266ab48ca42b4b45bd4add546150e40452fa71462`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 23.9 KB (23865 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -46184,7 +46184,7 @@ $ docker pull ruby@sha256:3e02067684b00abe5d94d43a9c58d7c1d65a19d8139036b2924902
 ## `ruby:4.0.10-slim`
 
 ```console
-$ docker pull ruby@sha256:3716e0bb1ca5aff605c7b018f0ecab7b7990fdce96d12f01fcd62968652692c3
+$ docker pull ruby@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -46296,88 +46296,88 @@ $ docker pull ruby@sha256:ae48b047fad957a413ad80f5d5bd31cb3ae8cd45a8bb192167be1f
 ### `ruby:4.0.10-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:c3ebec37bb3719078dcef60fcd84c9b1efd83fd353125463d7baf559afc13090
+$ docker pull ruby@sha256:1a08a86d90d65dc9aa66e931bb5e5af4bd0cd14f5563a9674a532886d2c3cc78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72055233 bytes)**  
+-	Total Size: **72.1 MB (72102756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e4673b7e1f458fc6f2f39a08cf1bbdc1af1934d90e233bd1236ebe7669de76c`
+-	Image ID: `sha256:0cbdf687190282edc81d91ad59e7673937bb10d96423770750ad775c280246f1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9970795a8cbddee9502a152fe92bce59d3ab85a564bab46c2a5d50ab004ea7`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 1.3 MB (1261832 bytes)  
+	-	`sha256:0e4898ac11542ffb7faf4f351f1fb01bb747994654c74b7adb8ccf8a3f9dac6b`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 1.2 MB (1221400 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfd8a524df4ef8c8078dc9154145b023a14ff333862369989bc116cfaa76a861`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
+	-	`sha256:969be97688f5df1d6dd5e090010097e74245fa2b68077fc5534e733b5e62d89f`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d2080848d1910313d20a4b923533933d4f32a3022a8976c1ee00b3e3c5744`  
-		Last Modified: Tue, 24 Nov 2026 05:00:32 GMT  
-		Size: 42.8 MB (42784285 bytes)  
+	-	`sha256:5767a8cd6044d910b6e62798dd48dc98714925f0e76adcbcf7ed28d66b3e02bb`  
+		Last Modified: Sat, 19 Dec 2026 03:01:45 GMT  
+		Size: 42.8 MB (42784627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ebeb45981547d3227cad7e3069347cd2704070e868c9af49c784bf118a0a16`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 142.0 B  
+	-	`sha256:ac0611cbb56daba81c596a683e5e0fd6642ee0757c01f1285835751319d58945`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0.10-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:93115d452156dd9f438ac11433df64127b0ce0ea7fb6239c0d588ceabdda8099
+$ docker pull ruby@sha256:5a43623458276f3870171a06421e177420df319e9464849c44c347e090694f96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2248952 bytes)**  
+-	Total Size: **2.3 MB (2262417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c46ac1c9969020f42a6146d50751097d92657b1685f7fae5faa613ad3862fe`
+-	Image ID: `sha256:9de503300b49e7bb285e102b1078055e9d92a22ab3ad1eb3224622f736b93279`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26ce917c0715f960e337501a5acf75c183dd7a95c336ec89ec6265b28ebb084f`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 2.2 MB (2223782 bytes)  
+	-	`sha256:547d735ec0eb556b74dda51ee7afa2ff5373f5da7b8b827db3719e186d1e5fae`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 2.2 MB (2237246 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d188f1a86e606bdfd949a15143df2404a559deaff5adf948c8436ac478daaaf8`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 25.2 KB (25170 bytes)  
+	-	`sha256:554e80d1c2473690213a833c401cc08f2cd211a13dbfc7575967027bc154a4ad`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 25.2 KB (25171 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4.0.10-slim` - linux; arm variant v7
@@ -46644,87 +46644,87 @@ $ docker pull ruby@sha256:404cfacf0724ed73f0011f6a69d7f2d015abb31842ab0496a1c89d
 ### `ruby:4.0.10-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:9f810b463d643a555adb92e2beb745afcb737e0a517bba32622c19f9506bc817
+$ docker pull ruby@sha256:c1e9b3b417e300b1213286e909e729988f9caa0c94c1d7bdc2a64d1e96a39b1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79557964 bytes)**  
+-	Total Size: **79.6 MB (79605310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8010f552271fc0ddeb34d5171dfb813777d0f5fba562e0af0fe2d9af27bc7c96`
+-	Image ID: `sha256:fe1ddf4eb90a5018883c31bf6db2e2d85e25d0c3fae0bbed9bbdb64bbe52ad92`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef69b5e6baf632e388e54b1d58ecd9f4cee45f4fc340735101d5beeefe95a65`  
-		Last Modified: Tue, 24 Nov 2026 11:55:24 GMT  
-		Size: 44.6 MB (44598128 bytes)  
+	-	`sha256:189f3be0144ae78eec4ac7d73f430936cde82f681bbd647df6406d23226628a3`  
+		Last Modified: Sat, 19 Dec 2026 09:34:55 GMT  
+		Size: 44.6 MB (44598556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18a7d1c104835634d77367f931071c1d250ac8ed8a17a9efc6aa239d58f40620`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 141.0 B  
+	-	`sha256:f10a7f100307587da5eb5e2a5213c3e07ad1c3720c5769883e8b93c1478cb920`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0.10-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:92f80af7f53d3929b4c7c2063095f62ab6d46372b5b3dfe106d48dae37c9ee5d
+$ docker pull ruby@sha256:f771db1a3e873e0f61360f71e4b99f9bb5a3c1c14e8dd7cb41fb8d6f7226d3b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249434 bytes)**  
+-	Total Size: **2.3 MB (2261603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f42d6e7676a71db8045973b73aa9146a23eb54e2f656efe19f728e338939a9ab`
+-	Image ID: `sha256:abf61a11a84dc81ae4b67c3ebcc657c3e77401a4180d9b3da196669739134c69`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:946399d77d1fd5543ff286d407311904284fe7f3facf6959c2674bbc720ac62c`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 2.2 MB (2224340 bytes)  
+	-	`sha256:9b62e0466bd1420a8cb123ea060d31a43de8be9ec1af02850fa01dc0f9905713`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 2.2 MB (2236509 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:30ff4e101dc0fa5178525bd6ad6b13061a3dfb2d45bd61193ce6e1751e31d0ec`  
-		Last Modified: Tue, 24 Nov 2026 11:55:22 GMT  
+	-	`sha256:6ac8383c35d14fae2e7dbdfb22134f47961cedd45e976f7e38066666b4ba5979`  
+		Last Modified: Sat, 19 Dec 2026 09:34:53 GMT  
 		Size: 25.1 KB (25094 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -46905,7 +46905,7 @@ $ docker pull ruby@sha256:dd3c89440ff913e09bcb064ae503b725c2705b23d8439d570d8d30
 ## `ruby:4.0.10-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:755f2cd406aa3e28989f4ad5b6c4e9a59bf953bc631f0a2e3858ae11a9c782cc
+$ docker pull ruby@sha256:dc55d62d20a2260a19b16a2a74d12ee2adff854401b132ed3e4d44b15f0d1662
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -47272,94 +47272,94 @@ $ docker pull ruby@sha256:50f8e92f0647f96a0cbcb88fe7b022c721135bc8c915f95456f7b2
 ### `ruby:4.0.10-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:e86c8d47752e1d796cc0a641a86d281e33a2b8bfd108e4331ef195ce73cd882a
+$ docker pull ruby@sha256:3d47c317377e51e60fdc443ada7dbf03335f60ca2d7bbd77cee0a840db76373f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79633561 bytes)**  
+-	Total Size: **79.6 MB (79628296 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be2723295b11f73dd6126ac3b46aeb685bcdf9909030ec12974dc9ab4746614f`
+-	Image ID: `sha256:e02d01c628edf0c34d6ab406ff8b881facdc61bc8f42e785912095b16e87ca62`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:00:38 GMT
+# Sat, 19 Dec 2026 09:34:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:00:38 GMT
+# Sat, 19 Dec 2026 09:34:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a37431435a6c74e58202279dccfa312e7fb65a1ccf880e543da812a22d1101e2`  
-		Last Modified: Tue, 24 Nov 2026 12:01:01 GMT  
-		Size: 44.0 MB (44004955 bytes)  
+	-	`sha256:f6b686af3c8091d94d454d5e90cbc9f2d461742428a98dad9dfcba8fefbd9d08`  
+		Last Modified: Sat, 19 Dec 2026 09:34:58 GMT  
+		Size: 44.0 MB (44005833 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a8843f6083d04c1b1ddfceabae05a7a03c78bdfb26ef4b4cdf87e9de97a4507`  
-		Last Modified: Tue, 24 Nov 2026 12:00:58 GMT  
-		Size: 142.0 B  
+	-	`sha256:1d27c39f9e6466a877bc8e345a553169d45e8f62750b906dc797c0a8be032bc6`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0.10-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:8c168a2e8dc47987048c4c398f42a9b7112a7a24f95bb7d9397346833b7016cc
+$ docker pull ruby@sha256:39c5ac40c8c8fe502e3a3dd30764411b9a61f85b52ffb2134c22556a36159592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2630035 bytes)**  
+-	Total Size: **2.6 MB (2640572 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fec8a5e81761ae0e4e0c4705eeae24a3bfa2903088907d0dad8acc8ff08ed0b`
+-	Image ID: `sha256:722b24f737515bd3bae6abeaf59e827123e8c4efccec9639c741f18931a6b6d4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:315df94c1fe504eb7f51676ab9f59aef801899002033288db6ff5a32fa0bfc15`  
-		Last Modified: Tue, 24 Nov 2026 12:01:01 GMT  
-		Size: 2.6 MB (2606083 bytes)  
+	-	`sha256:f0c04af126df6cd0270fd4be1ad35c28192a489b0b63da8e02ada92c7dff4bc6`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
+		Size: 2.6 MB (2616620 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6ff793f83df892c1f7102ab074bb8ff4093ec589f1bef7180a0b6e39dea8bbf2`  
-		Last Modified: Tue, 24 Nov 2026 12:00:59 GMT  
+	-	`sha256:d10fbc3aca5ae0c9f7972ce1c01652f3f6db5de5e45cf946315f18c1f9326cb9`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
 		Size: 24.0 KB (23952 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:4.0.10-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:3716e0bb1ca5aff605c7b018f0ecab7b7990fdce96d12f01fcd62968652692c3
+$ docker pull ruby@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -47471,88 +47471,88 @@ $ docker pull ruby@sha256:ae48b047fad957a413ad80f5d5bd31cb3ae8cd45a8bb192167be1f
 ### `ruby:4.0.10-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:c3ebec37bb3719078dcef60fcd84c9b1efd83fd353125463d7baf559afc13090
+$ docker pull ruby@sha256:1a08a86d90d65dc9aa66e931bb5e5af4bd0cd14f5563a9674a532886d2c3cc78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72055233 bytes)**  
+-	Total Size: **72.1 MB (72102756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e4673b7e1f458fc6f2f39a08cf1bbdc1af1934d90e233bd1236ebe7669de76c`
+-	Image ID: `sha256:0cbdf687190282edc81d91ad59e7673937bb10d96423770750ad775c280246f1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9970795a8cbddee9502a152fe92bce59d3ab85a564bab46c2a5d50ab004ea7`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 1.3 MB (1261832 bytes)  
+	-	`sha256:0e4898ac11542ffb7faf4f351f1fb01bb747994654c74b7adb8ccf8a3f9dac6b`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 1.2 MB (1221400 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfd8a524df4ef8c8078dc9154145b023a14ff333862369989bc116cfaa76a861`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
+	-	`sha256:969be97688f5df1d6dd5e090010097e74245fa2b68077fc5534e733b5e62d89f`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d2080848d1910313d20a4b923533933d4f32a3022a8976c1ee00b3e3c5744`  
-		Last Modified: Tue, 24 Nov 2026 05:00:32 GMT  
-		Size: 42.8 MB (42784285 bytes)  
+	-	`sha256:5767a8cd6044d910b6e62798dd48dc98714925f0e76adcbcf7ed28d66b3e02bb`  
+		Last Modified: Sat, 19 Dec 2026 03:01:45 GMT  
+		Size: 42.8 MB (42784627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ebeb45981547d3227cad7e3069347cd2704070e868c9af49c784bf118a0a16`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 142.0 B  
+	-	`sha256:ac0611cbb56daba81c596a683e5e0fd6642ee0757c01f1285835751319d58945`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0.10-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:93115d452156dd9f438ac11433df64127b0ce0ea7fb6239c0d588ceabdda8099
+$ docker pull ruby@sha256:5a43623458276f3870171a06421e177420df319e9464849c44c347e090694f96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2248952 bytes)**  
+-	Total Size: **2.3 MB (2262417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c46ac1c9969020f42a6146d50751097d92657b1685f7fae5faa613ad3862fe`
+-	Image ID: `sha256:9de503300b49e7bb285e102b1078055e9d92a22ab3ad1eb3224622f736b93279`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26ce917c0715f960e337501a5acf75c183dd7a95c336ec89ec6265b28ebb084f`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 2.2 MB (2223782 bytes)  
+	-	`sha256:547d735ec0eb556b74dda51ee7afa2ff5373f5da7b8b827db3719e186d1e5fae`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 2.2 MB (2237246 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d188f1a86e606bdfd949a15143df2404a559deaff5adf948c8436ac478daaaf8`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 25.2 KB (25170 bytes)  
+	-	`sha256:554e80d1c2473690213a833c401cc08f2cd211a13dbfc7575967027bc154a4ad`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 25.2 KB (25171 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4.0.10-slim-trixie` - linux; arm variant v7
@@ -47819,87 +47819,87 @@ $ docker pull ruby@sha256:404cfacf0724ed73f0011f6a69d7f2d015abb31842ab0496a1c89d
 ### `ruby:4.0.10-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:9f810b463d643a555adb92e2beb745afcb737e0a517bba32622c19f9506bc817
+$ docker pull ruby@sha256:c1e9b3b417e300b1213286e909e729988f9caa0c94c1d7bdc2a64d1e96a39b1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79557964 bytes)**  
+-	Total Size: **79.6 MB (79605310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8010f552271fc0ddeb34d5171dfb813777d0f5fba562e0af0fe2d9af27bc7c96`
+-	Image ID: `sha256:fe1ddf4eb90a5018883c31bf6db2e2d85e25d0c3fae0bbed9bbdb64bbe52ad92`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef69b5e6baf632e388e54b1d58ecd9f4cee45f4fc340735101d5beeefe95a65`  
-		Last Modified: Tue, 24 Nov 2026 11:55:24 GMT  
-		Size: 44.6 MB (44598128 bytes)  
+	-	`sha256:189f3be0144ae78eec4ac7d73f430936cde82f681bbd647df6406d23226628a3`  
+		Last Modified: Sat, 19 Dec 2026 09:34:55 GMT  
+		Size: 44.6 MB (44598556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18a7d1c104835634d77367f931071c1d250ac8ed8a17a9efc6aa239d58f40620`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 141.0 B  
+	-	`sha256:f10a7f100307587da5eb5e2a5213c3e07ad1c3720c5769883e8b93c1478cb920`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0.10-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:92f80af7f53d3929b4c7c2063095f62ab6d46372b5b3dfe106d48dae37c9ee5d
+$ docker pull ruby@sha256:f771db1a3e873e0f61360f71e4b99f9bb5a3c1c14e8dd7cb41fb8d6f7226d3b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249434 bytes)**  
+-	Total Size: **2.3 MB (2261603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f42d6e7676a71db8045973b73aa9146a23eb54e2f656efe19f728e338939a9ab`
+-	Image ID: `sha256:abf61a11a84dc81ae4b67c3ebcc657c3e77401a4180d9b3da196669739134c69`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:946399d77d1fd5543ff286d407311904284fe7f3facf6959c2674bbc720ac62c`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 2.2 MB (2224340 bytes)  
+	-	`sha256:9b62e0466bd1420a8cb123ea060d31a43de8be9ec1af02850fa01dc0f9905713`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 2.2 MB (2236509 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:30ff4e101dc0fa5178525bd6ad6b13061a3dfb2d45bd61193ce6e1751e31d0ec`  
-		Last Modified: Tue, 24 Nov 2026 11:55:22 GMT  
+	-	`sha256:6ac8383c35d14fae2e7dbdfb22134f47961cedd45e976f7e38066666b4ba5979`  
+		Last Modified: Sat, 19 Dec 2026 09:34:53 GMT  
 		Size: 25.1 KB (25094 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -48080,7 +48080,7 @@ $ docker pull ruby@sha256:dd3c89440ff913e09bcb064ae503b725c2705b23d8439d570d8d30
 ## `ruby:4.0.10-trixie`
 
 ```console
-$ docker pull ruby@sha256:a96bdb9eca6589a2b81b48f3ad7ae6524c78da7a65fd068449770bad6f304aef
+$ docker pull ruby@sha256:4256cd0605f3e7447598184c0b8a3e142ab1e40be8ea93baea61b1e694138055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -48204,99 +48204,99 @@ $ docker pull ruby@sha256:1cd1c435ee88398d11308326413baaeca1e706139385d07ab3ae5a
 ### `ruby:4.0.10-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:7ac9252ec393ccce2a1b5716553883a57a2caaf30964409d2a19f62b3c707854
+$ docker pull ruby@sha256:29695d71a9e91784b3a637ce09b471ab527b98dd556fe7abba908a0dd1444574
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.1 MB (392108821 bytes)**  
+-	Total Size: **387.6 MB (387561709 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9967f22373f39f9e42b6dd617082b4c16ee3aa34b6bf4c4059ae8656b14ed7c6`
+-	Image ID: `sha256:cefa2ad8131298233c02e258f72f6c679ba0bb944bad53087d4800f5150263a4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:29:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_VERSION=4.0.10
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:510d4fa398b0baae59cbe4128c1d1f8cb1950baebb60747c79059a749e521fc5`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe43d9ba1d860050e7293d5accea019750c702fe77d60aee75a3baa9e076d77d`  
-		Last Modified: Fri, 04 Dec 2026 22:39:51 GMT  
-		Size: 42.9 MB (42887589 bytes)  
+	-	`sha256:eec143f11bbdfa7dac27926e8e7046e89cb55f7e413b3cf4646bd9c4da4a1f9a`  
+		Last Modified: Sat, 19 Dec 2026 05:33:00 GMT  
+		Size: 42.9 MB (42888446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244daedb4b32fdd5ba3f7b12e7737b67cbb779e3476228d1c28d0bca8b5498da`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
-		Size: 142.0 B  
+	-	`sha256:398a9d466eb3163fd09f90d08e3f9e17be25f13dfe8acee33a7ff15c8e5c2018`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.0.10-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:005cb216ecbadc0417bf60c77ce84cc9270f78cf3581726f9f4fc58e02dc3a80
+$ docker pull ruby@sha256:c13e24d4efb019517f4680db1fd709d7a60bbaa3486caabc26797b479e6ecc09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105744 bytes)**  
+-	Total Size: **17.4 MB (17391227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3567b302d391004b1b7cf7e5e45b439031a8d7d5189c27be41f891f8622c280`
+-	Image ID: `sha256:120a5ec7aca142fc398cc8c559e8f7b6dbe6f5af719d0017f685dcd723701947`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:352f13f80bb1ceccf144f0996393a11f5621f4137b805a9229237dc2577cd182`  
-		Last Modified: Fri, 04 Dec 2026 22:39:50 GMT  
-		Size: 17.1 MB (17081879 bytes)  
+	-	`sha256:fb2721833c5b45a7c5bf5987676b7e72803784440b95eb0154d42242799cb512`  
+		Last Modified: Sat, 19 Dec 2026 05:32:59 GMT  
+		Size: 17.4 MB (17367362 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53da031d9d5ed77aab15c2d556715d0bd49937844e799dfbac162f35aa00a965`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:536a414a50f74337ea39988266ab48ca42b4b45bd4add546150e40452fa71462`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 23.9 KB (23865 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -48897,7 +48897,7 @@ $ docker pull ruby@sha256:618a2c0f979c8fee310cc728af06dbbd78060806cfd38e23ddd5b1
 ## `ruby:4.1-rc`
 
 ```console
-$ docker pull ruby@sha256:025a1e537a78e253d1aac74000daafa0cbfd9747efa3a5b9a2bb91e2f8de83d2
+$ docker pull ruby@sha256:9954670083e587a0a92c8483dd8b366836c92ab82490edba57f7d019fc05785c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -49021,100 +49021,100 @@ $ docker pull ruby@sha256:9637ea91803ae1ac48cb01bb6097b836b4550376b61671555bf0aa
 ### `ruby:4.1-rc` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:3240cc9fdcba39560a6cf4bacccddf791a41db2e97f43e08395521358971779c
+$ docker pull ruby@sha256:c3297851e4a7dcf0acde84b0c8b35b0e5cfc02d23e48d761f8bf7df2043a1f44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **394.6 MB (394589110 bytes)**  
+-	Total Size: **390.0 MB (390026908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:90db1429a33639c98b017bf79b922ac4ab4bb63ff3758ecdcf67d7b76f5f4b1f`
+-	Image ID: `sha256:adfb95fbb117ae310ece27f9f26ded0cb6a02f7ab3a73ee81921e7c1b4092379`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 08 Dec 2026 22:01:06 GMT
+# Sat, 19 Dec 2026 05:28:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc20ff395a1bf0bfe01eaac59c2e74424474ed29150fac8f4b06c6d570a75ed7`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
+	-	`sha256:4b5ff3df33d0921d19d50e58123fbe53cb2e8506e948192267889b9631f0c017`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5a3c4664ee8ab5a724fac69e54b029251917c30afe7afeea82e306c0f2793b4`  
-		Last Modified: Tue, 08 Dec 2026 22:04:47 GMT  
-		Size: 45.4 MB (45367877 bytes)  
+	-	`sha256:d469bba96103781c491f78ad77e4b050b584c38ec38789ef07f315529cce7dd2`  
+		Last Modified: Sat, 19 Dec 2026 05:32:23 GMT  
+		Size: 45.4 MB (45353646 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0373da79ae20a632213648dd142d1ddd43e5563d50d1178fe5f3715ae5db470`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
-		Size: 143.0 B  
+	-	`sha256:1fd2b3c404da959e877e07fbeaddf6d343c1a4d46985af2fe50579104b33be19`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1-rc` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:c83b890ecb36c80a069c0190a893acef38d05db760f4e66c8bc931bf6f19b78a
+$ docker pull ruby@sha256:2b42b60c6b802bd413e92165f3f0fcc48cf1299946fc5bc0259ffeb5867bc07d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17101015 bytes)**  
+-	Total Size: **17.4 MB (17386527 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2dd435b6c981b0b4eacd5eb3256a11fc4c30ff57f60163309b9350b4e0c6043f`
+-	Image ID: `sha256:9b12c0ed8dc9c39d2640ed782476be383c2e3afeeb1e07d6472c3f787778337e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0f2717c9fb48bdd04fb1c5d2b4e7a14d19b68948bcc182c903d8b9fd8d3906db`  
-		Last Modified: Tue, 08 Dec 2026 22:04:47 GMT  
-		Size: 17.1 MB (17078238 bytes)  
+	-	`sha256:00216ef7bf3ed5991c3c3efbc772ee7c0d556f54769c5f192267cefe35b63200`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 17.4 MB (17363751 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2f8a3dd129fddc144e9fd98092ad1cb47c6a20ce5efa82eca3fea49f525a4a7e`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
-		Size: 22.8 KB (22777 bytes)  
+	-	`sha256:d10ab07b6e2fa16e1a4eb79e809214394b0bff8bc5eab507254154acbfb344e4`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 22.8 KB (22776 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4.1-rc` - linux; arm variant v7
@@ -52283,7 +52283,7 @@ $ docker pull ruby@sha256:b4e812695150fd32095eec92d8c65799fcbd7b5cbbe6043516e588
 ## `ruby:4.1-rc-slim`
 
 ```console
-$ docker pull ruby@sha256:6b7cdb50099eee0c3cdcfde84021ceb19cac7afebb66f97ab933e16949631da3
+$ docker pull ruby@sha256:0a5dbd5c886d7ed0bc09bfe55786928c4e4a927107539b1751a5d835bdcc23c7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -52395,87 +52395,87 @@ $ docker pull ruby@sha256:aa52c50e7a227701d900e99a557027227ff0d8504fb92a75b74ecd
 ### `ruby:4.1-rc-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:e9dcdd45151bf78d5ab273e895a732b759c339c44451fe02e7d0a53c7acb8008
+$ docker pull ruby@sha256:28d51059e4809fb5991fff561c8d99fbe5a9379aac5761472a4f535d99ae92d1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **83.0 MB (82996195 bytes)**  
+-	Total Size: **74.6 MB (74568988 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0abe86ce4a3a05492898613d2a8b371c46a0c07c5e79bd0a80e1ee032833985c`
+-	Image ID: `sha256:50a294943ca6b8580edb4d89923073d1a15b54e2f750b963cacddd1c522aa0d1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 22:04:35 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:57:33 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 08 Dec 2026 22:04:35 GMT
+# Sat, 19 Dec 2026 02:57:33 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:77f982a96e4883d386b4d5eea839bd23101d0d1551282e3e6d2d575f0dd81a3f`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
-		Size: 3.7 MB (3652590 bytes)  
+	-	`sha256:98668125b1e740b651db17b97ab0256c74a6505ff32769df5bc717d415688990`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
+		Size: 1.2 MB (1221414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:81f5ffcce8461738eef0e172fbafcc6c4cefa134bda9ca00c3b4c1c5cae02bba`  
-		Last Modified: Tue, 08 Dec 2026 22:08:26 GMT  
+	-	`sha256:d905cfa95a6a7784255de479bc0943507c58aee6b7f75f5b448f2f79018d14ff`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f62c9000fead9027086c511193a853ebf26a1aa59000ef54abdf51e3384d057`  
-		Last Modified: Tue, 08 Dec 2026 22:08:28 GMT  
-		Size: 51.3 MB (51334490 bytes)  
+	-	`sha256:1067b7e90d304aff38bd815ec8bf3ac9ccbb8d23341b5e31e56ad73f9059a5a9`  
+		Last Modified: Sat, 19 Dec 2026 03:01:42 GMT  
+		Size: 45.3 MB (45250847 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef61820eb7343070b9fa6af723328f283db60bc041de284a8b78b9e0019a84c5`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
+	-	`sha256:fdf6238157d417e8502ce49c2a2767cecae393e74be6aba41a4a693f160b4319`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1-rc-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:1e05173d30ed7a13ff2020ce52c85309e00bcd701a5c51d05cf0f897fb82baaa
+$ docker pull ruby@sha256:2e05d6b05c710ce7157da244bbe5a088d2936b55253dd47d8e0c83586902304a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2244178 bytes)**  
+-	Total Size: **2.3 MB (2257666 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c163348d7093a74980af2098aea0818e96342b53a0db76b2b90d76c930552fc9`
+-	Image ID: `sha256:2688e051932bc1234991f946a777422de30952d7d88fadb0735984340f88cf96`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81ae9a80f88dfa4365e6cdf511854d6442cb9f9d42ef0d454407fc4d6c520585`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
-		Size: 2.2 MB (2220121 bytes)  
+	-	`sha256:294ebc0db9bebe86f223d574cb0f3646f80c5ab07dcf081ee698464032421783`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
+		Size: 2.2 MB (2233609 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c24a1327e8e253b92febfc3063c69858cd55e9118ce83e1e6e69a22778e662ed`  
-		Last Modified: Tue, 08 Dec 2026 22:08:26 GMT  
+	-	`sha256:35bf918c3fc2176cee864dab949f2fe6bfd48a39ed5d98c5f42bb0e4e903d66e`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 24.1 KB (24057 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -52743,87 +52743,87 @@ $ docker pull ruby@sha256:428499db8f3b7b6c2dacf1a23720a6bb3cc09d5c658669638d80e2
 ### `ruby:4.1-rc-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:12257d1abd5c2c6bc5f541eeb138fc2d665cf1383377c226a09a433b685687f3
+$ docker pull ruby@sha256:56f80f2aa121a3db78ac51298da3dd1c234010cc9a0f53a91fb5bc9ef38d788a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **92.3 MB (92276132 bytes)**  
+-	Total Size: **82.0 MB (81977189 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b7c405859d85c583653997432287d13b29eb2aa204f34a178e3006255cd8344`
+-	Image ID: `sha256:45d9bbd0aebe9cf0fa2de428979315db0e579560967a9b8904f7f8fd1cce9a51`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 01:38:27 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Wed, 09 Dec 2026 01:38:28 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV LANG=C.UTF-8
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbf2c8db5f9e09c94e073710c2842eb65f2c66899b7ee4dd9e08e7108dd9949e`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 4.5 MB (4529206 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7b6f9f9e95ee7d2aadde8537033742cbcc2779bb0b44e66cc3962a0952a772`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 189.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbb23166d633681ba84f05499c09bc18dc847bdb763cc11283ddaa82d7bbafea`  
-		Last Modified: Wed, 09 Dec 2026 01:45:46 GMT  
-		Size: 54.1 MB (54093955 bytes)  
+	-	`sha256:4e1ddda648577bbdbd71f52ffeb34c6d618b1ba5f7897dcac977e7e4a8415b22`  
+		Last Modified: Sat, 19 Dec 2026 09:23:24 GMT  
+		Size: 47.0 MB (46970434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:917343c6114b68842facc9c9ce3e49c088b8661ca2bb97782c9a18a1158f3f06`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 143.0 B  
+	-	`sha256:cbda5fef17c72443001795e25cddf8cb354affa5b5aa4efd8ca9d69cc2a8b061`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1-rc-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:a3cfd7dabc1461cbd375e186b81fcbce376585998868acaf642685658d312d15
+$ docker pull ruby@sha256:f95fabb7c770fe8dd3d3a526d5c3138d55bf9aba7b434375b6cafe1bf29c2561
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2244675 bytes)**  
+-	Total Size: **2.3 MB (2256868 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e62b3c6a968726aa94af68aa7cf3498ea5dd84b6124defe9f6a91dca891663b1`
+-	Image ID: `sha256:9f7d9a75761390b0fbbb4422f9736ddfad47ec8532d060fe8f3656afb58d79c0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81e53d330c505228d1f6a3e46935c6b4a3b7a6d344e050e9614893ebd61cd5b3`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 2.2 MB (2220687 bytes)  
+	-	`sha256:278860903e2f14550aae795f153d6f0a95ba7120f151310054feec96ed761878`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 2.2 MB (2232880 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1fa2fc5e08c41070fd53ef61709e6c56e651fbbbf9c86bb65e0d06643073e6d2`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
+	-	`sha256:d64cca553a6d1abd6937a5a979131d1042245c12a3462edc684ad592008c7517`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
 		Size: 24.0 KB (23988 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -53004,7 +53004,7 @@ $ docker pull ruby@sha256:1d79559170789ba2b7a3ea3fb4fb8dd625cd8aa352f81840a6df0b
 ## `ruby:4.1-rc-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:c3c2c1bb2bf688841c5f6a2b970c01458878f19e10a0ad4d67df2db36c8da6a3
+$ docker pull ruby@sha256:9b2642b0038ccd408dbb29ff73179e9f729d390eb4e6d3df2886733abcb47910
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -53371,94 +53371,94 @@ $ docker pull ruby@sha256:0824420be67a6d0de161e8ae0fa819a4f8ce46faaba8a0eea45074
 ### `ruby:4.1-rc-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:c4bd6bda1d1ddbbbd7d5a33fb7a6b614b3265cafe8b3a54e2a5035acc2d7ab04
+$ docker pull ruby@sha256:c93e8c56e5846ffc41c334c36c376a23f230a2aff0a15ce66180163d19dfcb94
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **92.1 MB (92085732 bytes)**  
+-	Total Size: **81.8 MB (81778705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0c5f32ca38784b3f09640baf9e66adae3d6a867ecbc54bf8fdc1e19c1d74ce4`
+-	Image ID: `sha256:f61477c3070087a463395816e9580b8c3f0bc0073158b394a394390dff9ea1ab`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Wed, 09 Dec 2026 01:46:12 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 09 Dec 2026 01:46:12 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV LANG=C.UTF-8
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 09 Dec 2026 01:53:24 GMT
+# Sat, 19 Dec 2026 09:29:04 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Wed, 09 Dec 2026 01:53:24 GMT
+# Sat, 19 Dec 2026 09:29:04 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f800ba96cc9dd8a08e9de1b372b4ff22ec929b9cf293dc24330f20379a328ecb`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
-		Size: 3.5 MB (3534777 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39446387bbd458477bf6b5e0271e6e4e25f76b5f82a383bbc2c6c01d7d6f2a47`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
 		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b71ef6a18e3f90a47d4dc84b1a6be04b8833cf543aedf585e9335701b24043b`  
-		Last Modified: Wed, 09 Dec 2026 01:53:53 GMT  
-		Size: 56.5 MB (56457119 bytes)  
+	-	`sha256:a5e77382027f9b995ff67b130c8fec574be8c3b92b309ef5538c7f9df92a933c`  
+		Last Modified: Sat, 19 Dec 2026 09:29:37 GMT  
+		Size: 46.2 MB (46156242 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4931f6269dd849b6c1ab66c16592c1c5c9a0af3b2eaf7997ec09c85cb901366b`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
-		Size: 142.0 B  
+	-	`sha256:f5cbcd1dd9b0f1dd435e8416e63348f0d1b47c58d890c346cd0e6d3cc229d3e2`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1-rc-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:6496ce7b04ee1ff9c186480abcbc6b3ac47ed7e7591c69addf669e7756dddb37
+$ docker pull ruby@sha256:37fa910527da0d563751a74da31d076829be5827146c096878327a30a78980f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2626438 bytes)**  
+-	Total Size: **2.6 MB (2636969 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a2cb385018c4f8c29d1312da3f635b7dfeaaf30329ac0838c1a9e1bb891bf0a9`
+-	Image ID: `sha256:0b5a6cd6cb588d22e4691564c2138eea4d7ca9a55696087d201f527841f5d5f8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d78e31839b2f4acaaee897b754dc4f537bceaf220b927c0cc4a184b2df31ff9c`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
-		Size: 2.6 MB (2603026 bytes)  
+	-	`sha256:deac8f9211e58523f939ad5f336670f7700ddf4f429dc6d540a303b0dca76d7f`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 2.6 MB (2613557 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6b8380581a46563052c85fb85a4a48b2c060886ca702d19b7270f96837cd6098`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
+	-	`sha256:cffc5193d8355733dee7bf06158b01ae12a720598ad47bf0d60b9f10d57da3b0`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
 		Size: 23.4 KB (23412 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:4.1-rc-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:6b7cdb50099eee0c3cdcfde84021ceb19cac7afebb66f97ab933e16949631da3
+$ docker pull ruby@sha256:0a5dbd5c886d7ed0bc09bfe55786928c4e4a927107539b1751a5d835bdcc23c7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -53570,87 +53570,87 @@ $ docker pull ruby@sha256:aa52c50e7a227701d900e99a557027227ff0d8504fb92a75b74ecd
 ### `ruby:4.1-rc-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:e9dcdd45151bf78d5ab273e895a732b759c339c44451fe02e7d0a53c7acb8008
+$ docker pull ruby@sha256:28d51059e4809fb5991fff561c8d99fbe5a9379aac5761472a4f535d99ae92d1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **83.0 MB (82996195 bytes)**  
+-	Total Size: **74.6 MB (74568988 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0abe86ce4a3a05492898613d2a8b371c46a0c07c5e79bd0a80e1ee032833985c`
+-	Image ID: `sha256:50a294943ca6b8580edb4d89923073d1a15b54e2f750b963cacddd1c522aa0d1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 22:04:35 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:57:33 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 08 Dec 2026 22:04:35 GMT
+# Sat, 19 Dec 2026 02:57:33 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:77f982a96e4883d386b4d5eea839bd23101d0d1551282e3e6d2d575f0dd81a3f`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
-		Size: 3.7 MB (3652590 bytes)  
+	-	`sha256:98668125b1e740b651db17b97ab0256c74a6505ff32769df5bc717d415688990`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
+		Size: 1.2 MB (1221414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:81f5ffcce8461738eef0e172fbafcc6c4cefa134bda9ca00c3b4c1c5cae02bba`  
-		Last Modified: Tue, 08 Dec 2026 22:08:26 GMT  
+	-	`sha256:d905cfa95a6a7784255de479bc0943507c58aee6b7f75f5b448f2f79018d14ff`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f62c9000fead9027086c511193a853ebf26a1aa59000ef54abdf51e3384d057`  
-		Last Modified: Tue, 08 Dec 2026 22:08:28 GMT  
-		Size: 51.3 MB (51334490 bytes)  
+	-	`sha256:1067b7e90d304aff38bd815ec8bf3ac9ccbb8d23341b5e31e56ad73f9059a5a9`  
+		Last Modified: Sat, 19 Dec 2026 03:01:42 GMT  
+		Size: 45.3 MB (45250847 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef61820eb7343070b9fa6af723328f283db60bc041de284a8b78b9e0019a84c5`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
+	-	`sha256:fdf6238157d417e8502ce49c2a2767cecae393e74be6aba41a4a693f160b4319`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1-rc-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:1e05173d30ed7a13ff2020ce52c85309e00bcd701a5c51d05cf0f897fb82baaa
+$ docker pull ruby@sha256:2e05d6b05c710ce7157da244bbe5a088d2936b55253dd47d8e0c83586902304a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2244178 bytes)**  
+-	Total Size: **2.3 MB (2257666 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c163348d7093a74980af2098aea0818e96342b53a0db76b2b90d76c930552fc9`
+-	Image ID: `sha256:2688e051932bc1234991f946a777422de30952d7d88fadb0735984340f88cf96`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81ae9a80f88dfa4365e6cdf511854d6442cb9f9d42ef0d454407fc4d6c520585`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
-		Size: 2.2 MB (2220121 bytes)  
+	-	`sha256:294ebc0db9bebe86f223d574cb0f3646f80c5ab07dcf081ee698464032421783`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
+		Size: 2.2 MB (2233609 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c24a1327e8e253b92febfc3063c69858cd55e9118ce83e1e6e69a22778e662ed`  
-		Last Modified: Tue, 08 Dec 2026 22:08:26 GMT  
+	-	`sha256:35bf918c3fc2176cee864dab949f2fe6bfd48a39ed5d98c5f42bb0e4e903d66e`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 24.1 KB (24057 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -53918,87 +53918,87 @@ $ docker pull ruby@sha256:428499db8f3b7b6c2dacf1a23720a6bb3cc09d5c658669638d80e2
 ### `ruby:4.1-rc-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:12257d1abd5c2c6bc5f541eeb138fc2d665cf1383377c226a09a433b685687f3
+$ docker pull ruby@sha256:56f80f2aa121a3db78ac51298da3dd1c234010cc9a0f53a91fb5bc9ef38d788a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **92.3 MB (92276132 bytes)**  
+-	Total Size: **82.0 MB (81977189 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b7c405859d85c583653997432287d13b29eb2aa204f34a178e3006255cd8344`
+-	Image ID: `sha256:45d9bbd0aebe9cf0fa2de428979315db0e579560967a9b8904f7f8fd1cce9a51`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 01:38:27 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Wed, 09 Dec 2026 01:38:28 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV LANG=C.UTF-8
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbf2c8db5f9e09c94e073710c2842eb65f2c66899b7ee4dd9e08e7108dd9949e`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 4.5 MB (4529206 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7b6f9f9e95ee7d2aadde8537033742cbcc2779bb0b44e66cc3962a0952a772`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 189.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbb23166d633681ba84f05499c09bc18dc847bdb763cc11283ddaa82d7bbafea`  
-		Last Modified: Wed, 09 Dec 2026 01:45:46 GMT  
-		Size: 54.1 MB (54093955 bytes)  
+	-	`sha256:4e1ddda648577bbdbd71f52ffeb34c6d618b1ba5f7897dcac977e7e4a8415b22`  
+		Last Modified: Sat, 19 Dec 2026 09:23:24 GMT  
+		Size: 47.0 MB (46970434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:917343c6114b68842facc9c9ce3e49c088b8661ca2bb97782c9a18a1158f3f06`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 143.0 B  
+	-	`sha256:cbda5fef17c72443001795e25cddf8cb354affa5b5aa4efd8ca9d69cc2a8b061`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1-rc-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:a3cfd7dabc1461cbd375e186b81fcbce376585998868acaf642685658d312d15
+$ docker pull ruby@sha256:f95fabb7c770fe8dd3d3a526d5c3138d55bf9aba7b434375b6cafe1bf29c2561
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2244675 bytes)**  
+-	Total Size: **2.3 MB (2256868 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e62b3c6a968726aa94af68aa7cf3498ea5dd84b6124defe9f6a91dca891663b1`
+-	Image ID: `sha256:9f7d9a75761390b0fbbb4422f9736ddfad47ec8532d060fe8f3656afb58d79c0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81e53d330c505228d1f6a3e46935c6b4a3b7a6d344e050e9614893ebd61cd5b3`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 2.2 MB (2220687 bytes)  
+	-	`sha256:278860903e2f14550aae795f153d6f0a95ba7120f151310054feec96ed761878`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 2.2 MB (2232880 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1fa2fc5e08c41070fd53ef61709e6c56e651fbbbf9c86bb65e0d06643073e6d2`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
+	-	`sha256:d64cca553a6d1abd6937a5a979131d1042245c12a3462edc684ad592008c7517`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
 		Size: 24.0 KB (23988 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -54179,7 +54179,7 @@ $ docker pull ruby@sha256:1d79559170789ba2b7a3ea3fb4fb8dd625cd8aa352f81840a6df0b
 ## `ruby:4.1-rc-trixie`
 
 ```console
-$ docker pull ruby@sha256:025a1e537a78e253d1aac74000daafa0cbfd9747efa3a5b9a2bb91e2f8de83d2
+$ docker pull ruby@sha256:9954670083e587a0a92c8483dd8b366836c92ab82490edba57f7d019fc05785c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -54303,100 +54303,100 @@ $ docker pull ruby@sha256:9637ea91803ae1ac48cb01bb6097b836b4550376b61671555bf0aa
 ### `ruby:4.1-rc-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:3240cc9fdcba39560a6cf4bacccddf791a41db2e97f43e08395521358971779c
+$ docker pull ruby@sha256:c3297851e4a7dcf0acde84b0c8b35b0e5cfc02d23e48d761f8bf7df2043a1f44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **394.6 MB (394589110 bytes)**  
+-	Total Size: **390.0 MB (390026908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:90db1429a33639c98b017bf79b922ac4ab4bb63ff3758ecdcf67d7b76f5f4b1f`
+-	Image ID: `sha256:adfb95fbb117ae310ece27f9f26ded0cb6a02f7ab3a73ee81921e7c1b4092379`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 08 Dec 2026 22:01:06 GMT
+# Sat, 19 Dec 2026 05:28:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc20ff395a1bf0bfe01eaac59c2e74424474ed29150fac8f4b06c6d570a75ed7`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
+	-	`sha256:4b5ff3df33d0921d19d50e58123fbe53cb2e8506e948192267889b9631f0c017`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5a3c4664ee8ab5a724fac69e54b029251917c30afe7afeea82e306c0f2793b4`  
-		Last Modified: Tue, 08 Dec 2026 22:04:47 GMT  
-		Size: 45.4 MB (45367877 bytes)  
+	-	`sha256:d469bba96103781c491f78ad77e4b050b584c38ec38789ef07f315529cce7dd2`  
+		Last Modified: Sat, 19 Dec 2026 05:32:23 GMT  
+		Size: 45.4 MB (45353646 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0373da79ae20a632213648dd142d1ddd43e5563d50d1178fe5f3715ae5db470`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
-		Size: 143.0 B  
+	-	`sha256:1fd2b3c404da959e877e07fbeaddf6d343c1a4d46985af2fe50579104b33be19`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1-rc-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:c83b890ecb36c80a069c0190a893acef38d05db760f4e66c8bc931bf6f19b78a
+$ docker pull ruby@sha256:2b42b60c6b802bd413e92165f3f0fcc48cf1299946fc5bc0259ffeb5867bc07d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17101015 bytes)**  
+-	Total Size: **17.4 MB (17386527 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2dd435b6c981b0b4eacd5eb3256a11fc4c30ff57f60163309b9350b4e0c6043f`
+-	Image ID: `sha256:9b12c0ed8dc9c39d2640ed782476be383c2e3afeeb1e07d6472c3f787778337e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0f2717c9fb48bdd04fb1c5d2b4e7a14d19b68948bcc182c903d8b9fd8d3906db`  
-		Last Modified: Tue, 08 Dec 2026 22:04:47 GMT  
-		Size: 17.1 MB (17078238 bytes)  
+	-	`sha256:00216ef7bf3ed5991c3c3efbc772ee7c0d556f54769c5f192267cefe35b63200`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 17.4 MB (17363751 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2f8a3dd129fddc144e9fd98092ad1cb47c6a20ce5efa82eca3fea49f525a4a7e`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
-		Size: 22.8 KB (22777 bytes)  
+	-	`sha256:d10ab07b6e2fa16e1a4eb79e809214394b0bff8bc5eab507254154acbfb344e4`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 22.8 KB (22776 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4.1-rc-trixie` - linux; arm variant v7
@@ -54996,7 +54996,7 @@ $ docker pull ruby@sha256:43b121e7a8cfa2c0f139b2e6edcc418f7037b82380fdc46e45edbf
 ## `ruby:4.1.0-preview2`
 
 ```console
-$ docker pull ruby@sha256:025a1e537a78e253d1aac74000daafa0cbfd9747efa3a5b9a2bb91e2f8de83d2
+$ docker pull ruby@sha256:9954670083e587a0a92c8483dd8b366836c92ab82490edba57f7d019fc05785c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -55120,100 +55120,100 @@ $ docker pull ruby@sha256:9637ea91803ae1ac48cb01bb6097b836b4550376b61671555bf0aa
 ### `ruby:4.1.0-preview2` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:3240cc9fdcba39560a6cf4bacccddf791a41db2e97f43e08395521358971779c
+$ docker pull ruby@sha256:c3297851e4a7dcf0acde84b0c8b35b0e5cfc02d23e48d761f8bf7df2043a1f44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **394.6 MB (394589110 bytes)**  
+-	Total Size: **390.0 MB (390026908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:90db1429a33639c98b017bf79b922ac4ab4bb63ff3758ecdcf67d7b76f5f4b1f`
+-	Image ID: `sha256:adfb95fbb117ae310ece27f9f26ded0cb6a02f7ab3a73ee81921e7c1b4092379`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 08 Dec 2026 22:01:06 GMT
+# Sat, 19 Dec 2026 05:28:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc20ff395a1bf0bfe01eaac59c2e74424474ed29150fac8f4b06c6d570a75ed7`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
+	-	`sha256:4b5ff3df33d0921d19d50e58123fbe53cb2e8506e948192267889b9631f0c017`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5a3c4664ee8ab5a724fac69e54b029251917c30afe7afeea82e306c0f2793b4`  
-		Last Modified: Tue, 08 Dec 2026 22:04:47 GMT  
-		Size: 45.4 MB (45367877 bytes)  
+	-	`sha256:d469bba96103781c491f78ad77e4b050b584c38ec38789ef07f315529cce7dd2`  
+		Last Modified: Sat, 19 Dec 2026 05:32:23 GMT  
+		Size: 45.4 MB (45353646 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0373da79ae20a632213648dd142d1ddd43e5563d50d1178fe5f3715ae5db470`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
-		Size: 143.0 B  
+	-	`sha256:1fd2b3c404da959e877e07fbeaddf6d343c1a4d46985af2fe50579104b33be19`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1.0-preview2` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:c83b890ecb36c80a069c0190a893acef38d05db760f4e66c8bc931bf6f19b78a
+$ docker pull ruby@sha256:2b42b60c6b802bd413e92165f3f0fcc48cf1299946fc5bc0259ffeb5867bc07d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17101015 bytes)**  
+-	Total Size: **17.4 MB (17386527 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2dd435b6c981b0b4eacd5eb3256a11fc4c30ff57f60163309b9350b4e0c6043f`
+-	Image ID: `sha256:9b12c0ed8dc9c39d2640ed782476be383c2e3afeeb1e07d6472c3f787778337e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0f2717c9fb48bdd04fb1c5d2b4e7a14d19b68948bcc182c903d8b9fd8d3906db`  
-		Last Modified: Tue, 08 Dec 2026 22:04:47 GMT  
-		Size: 17.1 MB (17078238 bytes)  
+	-	`sha256:00216ef7bf3ed5991c3c3efbc772ee7c0d556f54769c5f192267cefe35b63200`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 17.4 MB (17363751 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2f8a3dd129fddc144e9fd98092ad1cb47c6a20ce5efa82eca3fea49f525a4a7e`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
-		Size: 22.8 KB (22777 bytes)  
+	-	`sha256:d10ab07b6e2fa16e1a4eb79e809214394b0bff8bc5eab507254154acbfb344e4`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 22.8 KB (22776 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4.1.0-preview2` - linux; arm variant v7
@@ -58382,7 +58382,7 @@ $ docker pull ruby@sha256:b4e812695150fd32095eec92d8c65799fcbd7b5cbbe6043516e588
 ## `ruby:4.1.0-preview2-slim`
 
 ```console
-$ docker pull ruby@sha256:6b7cdb50099eee0c3cdcfde84021ceb19cac7afebb66f97ab933e16949631da3
+$ docker pull ruby@sha256:0a5dbd5c886d7ed0bc09bfe55786928c4e4a927107539b1751a5d835bdcc23c7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -58494,87 +58494,87 @@ $ docker pull ruby@sha256:aa52c50e7a227701d900e99a557027227ff0d8504fb92a75b74ecd
 ### `ruby:4.1.0-preview2-slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:e9dcdd45151bf78d5ab273e895a732b759c339c44451fe02e7d0a53c7acb8008
+$ docker pull ruby@sha256:28d51059e4809fb5991fff561c8d99fbe5a9379aac5761472a4f535d99ae92d1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **83.0 MB (82996195 bytes)**  
+-	Total Size: **74.6 MB (74568988 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0abe86ce4a3a05492898613d2a8b371c46a0c07c5e79bd0a80e1ee032833985c`
+-	Image ID: `sha256:50a294943ca6b8580edb4d89923073d1a15b54e2f750b963cacddd1c522aa0d1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 22:04:35 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:57:33 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 08 Dec 2026 22:04:35 GMT
+# Sat, 19 Dec 2026 02:57:33 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:77f982a96e4883d386b4d5eea839bd23101d0d1551282e3e6d2d575f0dd81a3f`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
-		Size: 3.7 MB (3652590 bytes)  
+	-	`sha256:98668125b1e740b651db17b97ab0256c74a6505ff32769df5bc717d415688990`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
+		Size: 1.2 MB (1221414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:81f5ffcce8461738eef0e172fbafcc6c4cefa134bda9ca00c3b4c1c5cae02bba`  
-		Last Modified: Tue, 08 Dec 2026 22:08:26 GMT  
+	-	`sha256:d905cfa95a6a7784255de479bc0943507c58aee6b7f75f5b448f2f79018d14ff`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f62c9000fead9027086c511193a853ebf26a1aa59000ef54abdf51e3384d057`  
-		Last Modified: Tue, 08 Dec 2026 22:08:28 GMT  
-		Size: 51.3 MB (51334490 bytes)  
+	-	`sha256:1067b7e90d304aff38bd815ec8bf3ac9ccbb8d23341b5e31e56ad73f9059a5a9`  
+		Last Modified: Sat, 19 Dec 2026 03:01:42 GMT  
+		Size: 45.3 MB (45250847 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef61820eb7343070b9fa6af723328f283db60bc041de284a8b78b9e0019a84c5`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
+	-	`sha256:fdf6238157d417e8502ce49c2a2767cecae393e74be6aba41a4a693f160b4319`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1.0-preview2-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:1e05173d30ed7a13ff2020ce52c85309e00bcd701a5c51d05cf0f897fb82baaa
+$ docker pull ruby@sha256:2e05d6b05c710ce7157da244bbe5a088d2936b55253dd47d8e0c83586902304a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2244178 bytes)**  
+-	Total Size: **2.3 MB (2257666 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c163348d7093a74980af2098aea0818e96342b53a0db76b2b90d76c930552fc9`
+-	Image ID: `sha256:2688e051932bc1234991f946a777422de30952d7d88fadb0735984340f88cf96`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81ae9a80f88dfa4365e6cdf511854d6442cb9f9d42ef0d454407fc4d6c520585`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
-		Size: 2.2 MB (2220121 bytes)  
+	-	`sha256:294ebc0db9bebe86f223d574cb0f3646f80c5ab07dcf081ee698464032421783`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
+		Size: 2.2 MB (2233609 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c24a1327e8e253b92febfc3063c69858cd55e9118ce83e1e6e69a22778e662ed`  
-		Last Modified: Tue, 08 Dec 2026 22:08:26 GMT  
+	-	`sha256:35bf918c3fc2176cee864dab949f2fe6bfd48a39ed5d98c5f42bb0e4e903d66e`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 24.1 KB (24057 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -58842,87 +58842,87 @@ $ docker pull ruby@sha256:428499db8f3b7b6c2dacf1a23720a6bb3cc09d5c658669638d80e2
 ### `ruby:4.1.0-preview2-slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:12257d1abd5c2c6bc5f541eeb138fc2d665cf1383377c226a09a433b685687f3
+$ docker pull ruby@sha256:56f80f2aa121a3db78ac51298da3dd1c234010cc9a0f53a91fb5bc9ef38d788a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **92.3 MB (92276132 bytes)**  
+-	Total Size: **82.0 MB (81977189 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b7c405859d85c583653997432287d13b29eb2aa204f34a178e3006255cd8344`
+-	Image ID: `sha256:45d9bbd0aebe9cf0fa2de428979315db0e579560967a9b8904f7f8fd1cce9a51`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 01:38:27 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Wed, 09 Dec 2026 01:38:28 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV LANG=C.UTF-8
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbf2c8db5f9e09c94e073710c2842eb65f2c66899b7ee4dd9e08e7108dd9949e`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 4.5 MB (4529206 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7b6f9f9e95ee7d2aadde8537033742cbcc2779bb0b44e66cc3962a0952a772`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 189.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbb23166d633681ba84f05499c09bc18dc847bdb763cc11283ddaa82d7bbafea`  
-		Last Modified: Wed, 09 Dec 2026 01:45:46 GMT  
-		Size: 54.1 MB (54093955 bytes)  
+	-	`sha256:4e1ddda648577bbdbd71f52ffeb34c6d618b1ba5f7897dcac977e7e4a8415b22`  
+		Last Modified: Sat, 19 Dec 2026 09:23:24 GMT  
+		Size: 47.0 MB (46970434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:917343c6114b68842facc9c9ce3e49c088b8661ca2bb97782c9a18a1158f3f06`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 143.0 B  
+	-	`sha256:cbda5fef17c72443001795e25cddf8cb354affa5b5aa4efd8ca9d69cc2a8b061`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1.0-preview2-slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:a3cfd7dabc1461cbd375e186b81fcbce376585998868acaf642685658d312d15
+$ docker pull ruby@sha256:f95fabb7c770fe8dd3d3a526d5c3138d55bf9aba7b434375b6cafe1bf29c2561
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2244675 bytes)**  
+-	Total Size: **2.3 MB (2256868 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e62b3c6a968726aa94af68aa7cf3498ea5dd84b6124defe9f6a91dca891663b1`
+-	Image ID: `sha256:9f7d9a75761390b0fbbb4422f9736ddfad47ec8532d060fe8f3656afb58d79c0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81e53d330c505228d1f6a3e46935c6b4a3b7a6d344e050e9614893ebd61cd5b3`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 2.2 MB (2220687 bytes)  
+	-	`sha256:278860903e2f14550aae795f153d6f0a95ba7120f151310054feec96ed761878`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 2.2 MB (2232880 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1fa2fc5e08c41070fd53ef61709e6c56e651fbbbf9c86bb65e0d06643073e6d2`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
+	-	`sha256:d64cca553a6d1abd6937a5a979131d1042245c12a3462edc684ad592008c7517`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
 		Size: 24.0 KB (23988 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -59103,7 +59103,7 @@ $ docker pull ruby@sha256:1d79559170789ba2b7a3ea3fb4fb8dd625cd8aa352f81840a6df0b
 ## `ruby:4.1.0-preview2-slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:c3c2c1bb2bf688841c5f6a2b970c01458878f19e10a0ad4d67df2db36c8da6a3
+$ docker pull ruby@sha256:9b2642b0038ccd408dbb29ff73179e9f729d390eb4e6d3df2886733abcb47910
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -59470,94 +59470,94 @@ $ docker pull ruby@sha256:0824420be67a6d0de161e8ae0fa819a4f8ce46faaba8a0eea45074
 ### `ruby:4.1.0-preview2-slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:c4bd6bda1d1ddbbbd7d5a33fb7a6b614b3265cafe8b3a54e2a5035acc2d7ab04
+$ docker pull ruby@sha256:c93e8c56e5846ffc41c334c36c376a23f230a2aff0a15ce66180163d19dfcb94
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **92.1 MB (92085732 bytes)**  
+-	Total Size: **81.8 MB (81778705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0c5f32ca38784b3f09640baf9e66adae3d6a867ecbc54bf8fdc1e19c1d74ce4`
+-	Image ID: `sha256:f61477c3070087a463395816e9580b8c3f0bc0073158b394a394390dff9ea1ab`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Wed, 09 Dec 2026 01:46:12 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 09 Dec 2026 01:46:12 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV LANG=C.UTF-8
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Wed, 09 Dec 2026 01:53:23 GMT
+# Sat, 19 Dec 2026 09:29:03 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 09 Dec 2026 01:53:24 GMT
+# Sat, 19 Dec 2026 09:29:04 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Wed, 09 Dec 2026 01:53:24 GMT
+# Sat, 19 Dec 2026 09:29:04 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f800ba96cc9dd8a08e9de1b372b4ff22ec929b9cf293dc24330f20379a328ecb`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
-		Size: 3.5 MB (3534777 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:39446387bbd458477bf6b5e0271e6e4e25f76b5f82a383bbc2c6c01d7d6f2a47`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
 		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b71ef6a18e3f90a47d4dc84b1a6be04b8833cf543aedf585e9335701b24043b`  
-		Last Modified: Wed, 09 Dec 2026 01:53:53 GMT  
-		Size: 56.5 MB (56457119 bytes)  
+	-	`sha256:a5e77382027f9b995ff67b130c8fec574be8c3b92b309ef5538c7f9df92a933c`  
+		Last Modified: Sat, 19 Dec 2026 09:29:37 GMT  
+		Size: 46.2 MB (46156242 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4931f6269dd849b6c1ab66c16592c1c5c9a0af3b2eaf7997ec09c85cb901366b`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
-		Size: 142.0 B  
+	-	`sha256:f5cbcd1dd9b0f1dd435e8416e63348f0d1b47c58d890c346cd0e6d3cc229d3e2`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1.0-preview2-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:6496ce7b04ee1ff9c186480abcbc6b3ac47ed7e7591c69addf669e7756dddb37
+$ docker pull ruby@sha256:37fa910527da0d563751a74da31d076829be5827146c096878327a30a78980f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2626438 bytes)**  
+-	Total Size: **2.6 MB (2636969 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a2cb385018c4f8c29d1312da3f635b7dfeaaf30329ac0838c1a9e1bb891bf0a9`
+-	Image ID: `sha256:0b5a6cd6cb588d22e4691564c2138eea4d7ca9a55696087d201f527841f5d5f8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d78e31839b2f4acaaee897b754dc4f537bceaf220b927c0cc4a184b2df31ff9c`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
-		Size: 2.6 MB (2603026 bytes)  
+	-	`sha256:deac8f9211e58523f939ad5f336670f7700ddf4f429dc6d540a303b0dca76d7f`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 2.6 MB (2613557 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6b8380581a46563052c85fb85a4a48b2c060886ca702d19b7270f96837cd6098`  
-		Last Modified: Wed, 09 Dec 2026 01:53:51 GMT  
+	-	`sha256:cffc5193d8355733dee7bf06158b01ae12a720598ad47bf0d60b9f10d57da3b0`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
 		Size: 23.4 KB (23412 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:4.1.0-preview2-slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:6b7cdb50099eee0c3cdcfde84021ceb19cac7afebb66f97ab933e16949631da3
+$ docker pull ruby@sha256:0a5dbd5c886d7ed0bc09bfe55786928c4e4a927107539b1751a5d835bdcc23c7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -59669,87 +59669,87 @@ $ docker pull ruby@sha256:aa52c50e7a227701d900e99a557027227ff0d8504fb92a75b74ecd
 ### `ruby:4.1.0-preview2-slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:e9dcdd45151bf78d5ab273e895a732b759c339c44451fe02e7d0a53c7acb8008
+$ docker pull ruby@sha256:28d51059e4809fb5991fff561c8d99fbe5a9379aac5761472a4f535d99ae92d1
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **83.0 MB (82996195 bytes)**  
+-	Total Size: **74.6 MB (74568988 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0abe86ce4a3a05492898613d2a8b371c46a0c07c5e79bd0a80e1ee032833985c`
+-	Image ID: `sha256:50a294943ca6b8580edb4d89923073d1a15b54e2f750b963cacddd1c522aa0d1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 22:04:35 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:57:33 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 08 Dec 2026 22:04:35 GMT
+# Sat, 19 Dec 2026 02:57:33 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 08 Dec 2026 22:08:17 GMT
+# Sat, 19 Dec 2026 03:01:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:77f982a96e4883d386b4d5eea839bd23101d0d1551282e3e6d2d575f0dd81a3f`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
-		Size: 3.7 MB (3652590 bytes)  
+	-	`sha256:98668125b1e740b651db17b97ab0256c74a6505ff32769df5bc717d415688990`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
+		Size: 1.2 MB (1221414 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:81f5ffcce8461738eef0e172fbafcc6c4cefa134bda9ca00c3b4c1c5cae02bba`  
-		Last Modified: Tue, 08 Dec 2026 22:08:26 GMT  
+	-	`sha256:d905cfa95a6a7784255de479bc0943507c58aee6b7f75f5b448f2f79018d14ff`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f62c9000fead9027086c511193a853ebf26a1aa59000ef54abdf51e3384d057`  
-		Last Modified: Tue, 08 Dec 2026 22:08:28 GMT  
-		Size: 51.3 MB (51334490 bytes)  
+	-	`sha256:1067b7e90d304aff38bd815ec8bf3ac9ccbb8d23341b5e31e56ad73f9059a5a9`  
+		Last Modified: Sat, 19 Dec 2026 03:01:42 GMT  
+		Size: 45.3 MB (45250847 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef61820eb7343070b9fa6af723328f283db60bc041de284a8b78b9e0019a84c5`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
+	-	`sha256:fdf6238157d417e8502ce49c2a2767cecae393e74be6aba41a4a693f160b4319`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 141.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1.0-preview2-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:1e05173d30ed7a13ff2020ce52c85309e00bcd701a5c51d05cf0f897fb82baaa
+$ docker pull ruby@sha256:2e05d6b05c710ce7157da244bbe5a088d2936b55253dd47d8e0c83586902304a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2244178 bytes)**  
+-	Total Size: **2.3 MB (2257666 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c163348d7093a74980af2098aea0818e96342b53a0db76b2b90d76c930552fc9`
+-	Image ID: `sha256:2688e051932bc1234991f946a777422de30952d7d88fadb0735984340f88cf96`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81ae9a80f88dfa4365e6cdf511854d6442cb9f9d42ef0d454407fc4d6c520585`  
-		Last Modified: Tue, 08 Dec 2026 22:08:27 GMT  
-		Size: 2.2 MB (2220121 bytes)  
+	-	`sha256:294ebc0db9bebe86f223d574cb0f3646f80c5ab07dcf081ee698464032421783`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
+		Size: 2.2 MB (2233609 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c24a1327e8e253b92febfc3063c69858cd55e9118ce83e1e6e69a22778e662ed`  
-		Last Modified: Tue, 08 Dec 2026 22:08:26 GMT  
+	-	`sha256:35bf918c3fc2176cee864dab949f2fe6bfd48a39ed5d98c5f42bb0e4e903d66e`  
+		Last Modified: Sat, 19 Dec 2026 03:01:41 GMT  
 		Size: 24.1 KB (24057 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -60017,87 +60017,87 @@ $ docker pull ruby@sha256:428499db8f3b7b6c2dacf1a23720a6bb3cc09d5c658669638d80e2
 ### `ruby:4.1.0-preview2-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:12257d1abd5c2c6bc5f541eeb138fc2d665cf1383377c226a09a433b685687f3
+$ docker pull ruby@sha256:56f80f2aa121a3db78ac51298da3dd1c234010cc9a0f53a91fb5bc9ef38d788a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **92.3 MB (92276132 bytes)**  
+-	Total Size: **82.0 MB (81977189 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b7c405859d85c583653997432287d13b29eb2aa204f34a178e3006255cd8344`
+-	Image ID: `sha256:45d9bbd0aebe9cf0fa2de428979315db0e579560967a9b8904f7f8fd1cce9a51`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 01:38:27 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Wed, 09 Dec 2026 01:38:28 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV LANG=C.UTF-8
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Wed, 09 Dec 2026 01:45:21 GMT
+# Sat, 19 Dec 2026 09:22:50 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bbf2c8db5f9e09c94e073710c2842eb65f2c66899b7ee4dd9e08e7108dd9949e`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 4.5 MB (4529206 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7b6f9f9e95ee7d2aadde8537033742cbcc2779bb0b44e66cc3962a0952a772`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 189.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fbb23166d633681ba84f05499c09bc18dc847bdb763cc11283ddaa82d7bbafea`  
-		Last Modified: Wed, 09 Dec 2026 01:45:46 GMT  
-		Size: 54.1 MB (54093955 bytes)  
+	-	`sha256:4e1ddda648577bbdbd71f52ffeb34c6d618b1ba5f7897dcac977e7e4a8415b22`  
+		Last Modified: Sat, 19 Dec 2026 09:23:24 GMT  
+		Size: 47.0 MB (46970434 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:917343c6114b68842facc9c9ce3e49c088b8661ca2bb97782c9a18a1158f3f06`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 143.0 B  
+	-	`sha256:cbda5fef17c72443001795e25cddf8cb354affa5b5aa4efd8ca9d69cc2a8b061`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1.0-preview2-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:a3cfd7dabc1461cbd375e186b81fcbce376585998868acaf642685658d312d15
+$ docker pull ruby@sha256:f95fabb7c770fe8dd3d3a526d5c3138d55bf9aba7b434375b6cafe1bf29c2561
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2244675 bytes)**  
+-	Total Size: **2.3 MB (2256868 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e62b3c6a968726aa94af68aa7cf3498ea5dd84b6124defe9f6a91dca891663b1`
+-	Image ID: `sha256:9f7d9a75761390b0fbbb4422f9736ddfad47ec8532d060fe8f3656afb58d79c0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81e53d330c505228d1f6a3e46935c6b4a3b7a6d344e050e9614893ebd61cd5b3`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
-		Size: 2.2 MB (2220687 bytes)  
+	-	`sha256:278860903e2f14550aae795f153d6f0a95ba7120f151310054feec96ed761878`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 2.2 MB (2232880 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1fa2fc5e08c41070fd53ef61709e6c56e651fbbbf9c86bb65e0d06643073e6d2`  
-		Last Modified: Wed, 09 Dec 2026 01:45:44 GMT  
+	-	`sha256:d64cca553a6d1abd6937a5a979131d1042245c12a3462edc684ad592008c7517`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
 		Size: 24.0 KB (23988 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -60278,7 +60278,7 @@ $ docker pull ruby@sha256:1d79559170789ba2b7a3ea3fb4fb8dd625cd8aa352f81840a6df0b
 ## `ruby:4.1.0-preview2-trixie`
 
 ```console
-$ docker pull ruby@sha256:025a1e537a78e253d1aac74000daafa0cbfd9747efa3a5b9a2bb91e2f8de83d2
+$ docker pull ruby@sha256:9954670083e587a0a92c8483dd8b366836c92ab82490edba57f7d019fc05785c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -60402,100 +60402,100 @@ $ docker pull ruby@sha256:9637ea91803ae1ac48cb01bb6097b836b4550376b61671555bf0aa
 ### `ruby:4.1.0-preview2-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:3240cc9fdcba39560a6cf4bacccddf791a41db2e97f43e08395521358971779c
+$ docker pull ruby@sha256:c3297851e4a7dcf0acde84b0c8b35b0e5cfc02d23e48d761f8bf7df2043a1f44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **394.6 MB (394589110 bytes)**  
+-	Total Size: **390.0 MB (390026908 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:90db1429a33639c98b017bf79b922ac4ab4bb63ff3758ecdcf67d7b76f5f4b1f`
+-	Image ID: `sha256:adfb95fbb117ae310ece27f9f26ded0cb6a02f7ab3a73ee81921e7c1b4092379`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Tue, 08 Dec 2026 22:01:06 GMT
+# Sat, 19 Dec 2026 05:28:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_VERSION=4.1.0-preview2
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0-preview2.tar.xz
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV RUBY_DOWNLOAD_SHA256=bb628540825971ec4fa3773553e548e7ddf1280061bcd654fc556c6e73ee464a
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 08 Dec 2026 22:04:23 GMT
+# Sat, 19 Dec 2026 05:31:54 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc20ff395a1bf0bfe01eaac59c2e74424474ed29150fac8f4b06c6d570a75ed7`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
+	-	`sha256:4b5ff3df33d0921d19d50e58123fbe53cb2e8506e948192267889b9631f0c017`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5a3c4664ee8ab5a724fac69e54b029251917c30afe7afeea82e306c0f2793b4`  
-		Last Modified: Tue, 08 Dec 2026 22:04:47 GMT  
-		Size: 45.4 MB (45367877 bytes)  
+	-	`sha256:d469bba96103781c491f78ad77e4b050b584c38ec38789ef07f315529cce7dd2`  
+		Last Modified: Sat, 19 Dec 2026 05:32:23 GMT  
+		Size: 45.4 MB (45353646 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0373da79ae20a632213648dd142d1ddd43e5563d50d1178fe5f3715ae5db470`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
-		Size: 143.0 B  
+	-	`sha256:1fd2b3c404da959e877e07fbeaddf6d343c1a4d46985af2fe50579104b33be19`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 142.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:4.1.0-preview2-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:c83b890ecb36c80a069c0190a893acef38d05db760f4e66c8bc931bf6f19b78a
+$ docker pull ruby@sha256:2b42b60c6b802bd413e92165f3f0fcc48cf1299946fc5bc0259ffeb5867bc07d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17101015 bytes)**  
+-	Total Size: **17.4 MB (17386527 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2dd435b6c981b0b4eacd5eb3256a11fc4c30ff57f60163309b9350b4e0c6043f`
+-	Image ID: `sha256:9b12c0ed8dc9c39d2640ed782476be383c2e3afeeb1e07d6472c3f787778337e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0f2717c9fb48bdd04fb1c5d2b4e7a14d19b68948bcc182c903d8b9fd8d3906db`  
-		Last Modified: Tue, 08 Dec 2026 22:04:47 GMT  
-		Size: 17.1 MB (17078238 bytes)  
+	-	`sha256:00216ef7bf3ed5991c3c3efbc772ee7c0d556f54769c5f192267cefe35b63200`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 17.4 MB (17363751 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2f8a3dd129fddc144e9fd98092ad1cb47c6a20ce5efa82eca3fea49f525a4a7e`  
-		Last Modified: Tue, 08 Dec 2026 22:04:46 GMT  
-		Size: 22.8 KB (22777 bytes)  
+	-	`sha256:d10ab07b6e2fa16e1a4eb79e809214394b0bff8bc5eab507254154acbfb344e4`  
+		Last Modified: Sat, 19 Dec 2026 05:32:22 GMT  
+		Size: 22.8 KB (22776 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:4.1.0-preview2-trixie` - linux; arm variant v7
@@ -63664,7 +63664,7 @@ $ docker pull ruby@sha256:3e02067684b00abe5d94d43a9c58d7c1d65a19d8139036b2924902
 ## `ruby:latest`
 
 ```console
-$ docker pull ruby@sha256:a96bdb9eca6589a2b81b48f3ad7ae6524c78da7a65fd068449770bad6f304aef
+$ docker pull ruby@sha256:4256cd0605f3e7447598184c0b8a3e142ab1e40be8ea93baea61b1e694138055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -63788,99 +63788,99 @@ $ docker pull ruby@sha256:1cd1c435ee88398d11308326413baaeca1e706139385d07ab3ae5a
 ### `ruby:latest` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:7ac9252ec393ccce2a1b5716553883a57a2caaf30964409d2a19f62b3c707854
+$ docker pull ruby@sha256:29695d71a9e91784b3a637ce09b471ab527b98dd556fe7abba908a0dd1444574
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.1 MB (392108821 bytes)**  
+-	Total Size: **387.6 MB (387561709 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9967f22373f39f9e42b6dd617082b4c16ee3aa34b6bf4c4059ae8656b14ed7c6`
+-	Image ID: `sha256:cefa2ad8131298233c02e258f72f6c679ba0bb944bad53087d4800f5150263a4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:29:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_VERSION=4.0.10
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:510d4fa398b0baae59cbe4128c1d1f8cb1950baebb60747c79059a749e521fc5`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe43d9ba1d860050e7293d5accea019750c702fe77d60aee75a3baa9e076d77d`  
-		Last Modified: Fri, 04 Dec 2026 22:39:51 GMT  
-		Size: 42.9 MB (42887589 bytes)  
+	-	`sha256:eec143f11bbdfa7dac27926e8e7046e89cb55f7e413b3cf4646bd9c4da4a1f9a`  
+		Last Modified: Sat, 19 Dec 2026 05:33:00 GMT  
+		Size: 42.9 MB (42888446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244daedb4b32fdd5ba3f7b12e7737b67cbb779e3476228d1c28d0bca8b5498da`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
-		Size: 142.0 B  
+	-	`sha256:398a9d466eb3163fd09f90d08e3f9e17be25f13dfe8acee33a7ff15c8e5c2018`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:latest` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:005cb216ecbadc0417bf60c77ce84cc9270f78cf3581726f9f4fc58e02dc3a80
+$ docker pull ruby@sha256:c13e24d4efb019517f4680db1fd709d7a60bbaa3486caabc26797b479e6ecc09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105744 bytes)**  
+-	Total Size: **17.4 MB (17391227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3567b302d391004b1b7cf7e5e45b439031a8d7d5189c27be41f891f8622c280`
+-	Image ID: `sha256:120a5ec7aca142fc398cc8c559e8f7b6dbe6f5af719d0017f685dcd723701947`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:352f13f80bb1ceccf144f0996393a11f5621f4137b805a9229237dc2577cd182`  
-		Last Modified: Fri, 04 Dec 2026 22:39:50 GMT  
-		Size: 17.1 MB (17081879 bytes)  
+	-	`sha256:fb2721833c5b45a7c5bf5987676b7e72803784440b95eb0154d42242799cb512`  
+		Last Modified: Sat, 19 Dec 2026 05:32:59 GMT  
+		Size: 17.4 MB (17367362 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53da031d9d5ed77aab15c2d556715d0bd49937844e799dfbac162f35aa00a965`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:536a414a50f74337ea39988266ab48ca42b4b45bd4add546150e40452fa71462`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 23.9 KB (23865 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -64481,7 +64481,7 @@ $ docker pull ruby@sha256:618a2c0f979c8fee310cc728af06dbbd78060806cfd38e23ddd5b1
 ## `ruby:slim`
 
 ```console
-$ docker pull ruby@sha256:3716e0bb1ca5aff605c7b018f0ecab7b7990fdce96d12f01fcd62968652692c3
+$ docker pull ruby@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -64593,88 +64593,88 @@ $ docker pull ruby@sha256:ae48b047fad957a413ad80f5d5bd31cb3ae8cd45a8bb192167be1f
 ### `ruby:slim` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:c3ebec37bb3719078dcef60fcd84c9b1efd83fd353125463d7baf559afc13090
+$ docker pull ruby@sha256:1a08a86d90d65dc9aa66e931bb5e5af4bd0cd14f5563a9674a532886d2c3cc78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72055233 bytes)**  
+-	Total Size: **72.1 MB (72102756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e4673b7e1f458fc6f2f39a08cf1bbdc1af1934d90e233bd1236ebe7669de76c`
+-	Image ID: `sha256:0cbdf687190282edc81d91ad59e7673937bb10d96423770750ad775c280246f1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9970795a8cbddee9502a152fe92bce59d3ab85a564bab46c2a5d50ab004ea7`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 1.3 MB (1261832 bytes)  
+	-	`sha256:0e4898ac11542ffb7faf4f351f1fb01bb747994654c74b7adb8ccf8a3f9dac6b`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 1.2 MB (1221400 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfd8a524df4ef8c8078dc9154145b023a14ff333862369989bc116cfaa76a861`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
+	-	`sha256:969be97688f5df1d6dd5e090010097e74245fa2b68077fc5534e733b5e62d89f`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d2080848d1910313d20a4b923533933d4f32a3022a8976c1ee00b3e3c5744`  
-		Last Modified: Tue, 24 Nov 2026 05:00:32 GMT  
-		Size: 42.8 MB (42784285 bytes)  
+	-	`sha256:5767a8cd6044d910b6e62798dd48dc98714925f0e76adcbcf7ed28d66b3e02bb`  
+		Last Modified: Sat, 19 Dec 2026 03:01:45 GMT  
+		Size: 42.8 MB (42784627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ebeb45981547d3227cad7e3069347cd2704070e868c9af49c784bf118a0a16`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 142.0 B  
+	-	`sha256:ac0611cbb56daba81c596a683e5e0fd6642ee0757c01f1285835751319d58945`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:93115d452156dd9f438ac11433df64127b0ce0ea7fb6239c0d588ceabdda8099
+$ docker pull ruby@sha256:5a43623458276f3870171a06421e177420df319e9464849c44c347e090694f96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2248952 bytes)**  
+-	Total Size: **2.3 MB (2262417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c46ac1c9969020f42a6146d50751097d92657b1685f7fae5faa613ad3862fe`
+-	Image ID: `sha256:9de503300b49e7bb285e102b1078055e9d92a22ab3ad1eb3224622f736b93279`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26ce917c0715f960e337501a5acf75c183dd7a95c336ec89ec6265b28ebb084f`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 2.2 MB (2223782 bytes)  
+	-	`sha256:547d735ec0eb556b74dda51ee7afa2ff5373f5da7b8b827db3719e186d1e5fae`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 2.2 MB (2237246 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d188f1a86e606bdfd949a15143df2404a559deaff5adf948c8436ac478daaaf8`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 25.2 KB (25170 bytes)  
+	-	`sha256:554e80d1c2473690213a833c401cc08f2cd211a13dbfc7575967027bc154a4ad`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 25.2 KB (25171 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:slim` - linux; arm variant v7
@@ -64941,87 +64941,87 @@ $ docker pull ruby@sha256:404cfacf0724ed73f0011f6a69d7f2d015abb31842ab0496a1c89d
 ### `ruby:slim` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:9f810b463d643a555adb92e2beb745afcb737e0a517bba32622c19f9506bc817
+$ docker pull ruby@sha256:c1e9b3b417e300b1213286e909e729988f9caa0c94c1d7bdc2a64d1e96a39b1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79557964 bytes)**  
+-	Total Size: **79.6 MB (79605310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8010f552271fc0ddeb34d5171dfb813777d0f5fba562e0af0fe2d9af27bc7c96`
+-	Image ID: `sha256:fe1ddf4eb90a5018883c31bf6db2e2d85e25d0c3fae0bbed9bbdb64bbe52ad92`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef69b5e6baf632e388e54b1d58ecd9f4cee45f4fc340735101d5beeefe95a65`  
-		Last Modified: Tue, 24 Nov 2026 11:55:24 GMT  
-		Size: 44.6 MB (44598128 bytes)  
+	-	`sha256:189f3be0144ae78eec4ac7d73f430936cde82f681bbd647df6406d23226628a3`  
+		Last Modified: Sat, 19 Dec 2026 09:34:55 GMT  
+		Size: 44.6 MB (44598556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18a7d1c104835634d77367f931071c1d250ac8ed8a17a9efc6aa239d58f40620`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 141.0 B  
+	-	`sha256:f10a7f100307587da5eb5e2a5213c3e07ad1c3720c5769883e8b93c1478cb920`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:slim` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:92f80af7f53d3929b4c7c2063095f62ab6d46372b5b3dfe106d48dae37c9ee5d
+$ docker pull ruby@sha256:f771db1a3e873e0f61360f71e4b99f9bb5a3c1c14e8dd7cb41fb8d6f7226d3b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249434 bytes)**  
+-	Total Size: **2.3 MB (2261603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f42d6e7676a71db8045973b73aa9146a23eb54e2f656efe19f728e338939a9ab`
+-	Image ID: `sha256:abf61a11a84dc81ae4b67c3ebcc657c3e77401a4180d9b3da196669739134c69`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:946399d77d1fd5543ff286d407311904284fe7f3facf6959c2674bbc720ac62c`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 2.2 MB (2224340 bytes)  
+	-	`sha256:9b62e0466bd1420a8cb123ea060d31a43de8be9ec1af02850fa01dc0f9905713`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 2.2 MB (2236509 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:30ff4e101dc0fa5178525bd6ad6b13061a3dfb2d45bd61193ce6e1751e31d0ec`  
-		Last Modified: Tue, 24 Nov 2026 11:55:22 GMT  
+	-	`sha256:6ac8383c35d14fae2e7dbdfb22134f47961cedd45e976f7e38066666b4ba5979`  
+		Last Modified: Sat, 19 Dec 2026 09:34:53 GMT  
 		Size: 25.1 KB (25094 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -65202,7 +65202,7 @@ $ docker pull ruby@sha256:dd3c89440ff913e09bcb064ae503b725c2705b23d8439d570d8d30
 ## `ruby:slim-bookworm`
 
 ```console
-$ docker pull ruby@sha256:755f2cd406aa3e28989f4ad5b6c4e9a59bf953bc631f0a2e3858ae11a9c782cc
+$ docker pull ruby@sha256:dc55d62d20a2260a19b16a2a74d12ee2adff854401b132ed3e4d44b15f0d1662
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -65569,94 +65569,94 @@ $ docker pull ruby@sha256:50f8e92f0647f96a0cbcb88fe7b022c721135bc8c915f95456f7b2
 ### `ruby:slim-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:e86c8d47752e1d796cc0a641a86d281e33a2b8bfd108e4331ef195ce73cd882a
+$ docker pull ruby@sha256:3d47c317377e51e60fdc443ada7dbf03335f60ca2d7bbd77cee0a840db76373f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79633561 bytes)**  
+-	Total Size: **79.6 MB (79628296 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:be2723295b11f73dd6126ac3b46aeb685bcdf9909030ec12974dc9ab4746614f`
+-	Image ID: `sha256:e02d01c628edf0c34d6ab406ff8b881facdc61bc8f42e785912095b16e87ca62`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 09:23:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 11:44:07 GMT
+# Sat, 19 Dec 2026 09:23:43 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 12:00:37 GMT
+# Sat, 19 Dec 2026 09:34:27 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 12:00:38 GMT
+# Sat, 19 Dec 2026 09:34:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 12:00:38 GMT
+# Sat, 19 Dec 2026 09:34:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:a6a60ee161e1a240cbcc7442cf284ad6d493b1dd2b14668095ddc44fbce029cc`  
-		Last Modified: Tue, 24 Nov 2026 03:39:18 GMT  
-		Size: 32.1 MB (32093504 bytes)  
+	-	`sha256:fbd221c38139283867b43213e565333d03e80e13ea06e98d50f7efdac0381ae6`  
+		Last Modified: Sat, 19 Dec 2026 01:15:22 GMT  
+		Size: 32.1 MB (32087386 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ca69938efcb7bf522cbfcefcdc88ede1c092903cc68041e64036a9176dda636`  
-		Last Modified: Tue, 24 Nov 2026 11:50:15 GMT  
-		Size: 3.5 MB (3534771 bytes)  
+	-	`sha256:828dc81166b558d4ab033c9d72263cf54c1b40bf67404bdd4503631802a48c0a`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 3.5 MB (3534744 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c5f4fdcdecbe740437d62577b65ae3eab07e9cc397358063e364b234caf19ad2`  
-		Last Modified: Tue, 24 Nov 2026 11:50:14 GMT  
-		Size: 189.0 B  
+	-	`sha256:93cfd23aea29d3ae4f4cd30f4f824e661e32d25c6555f7948160b639c4a8a6ec`  
+		Last Modified: Sat, 19 Dec 2026 09:29:36 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a37431435a6c74e58202279dccfa312e7fb65a1ccf880e543da812a22d1101e2`  
-		Last Modified: Tue, 24 Nov 2026 12:01:01 GMT  
-		Size: 44.0 MB (44004955 bytes)  
+	-	`sha256:f6b686af3c8091d94d454d5e90cbc9f2d461742428a98dad9dfcba8fefbd9d08`  
+		Last Modified: Sat, 19 Dec 2026 09:34:58 GMT  
+		Size: 44.0 MB (44005833 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a8843f6083d04c1b1ddfceabae05a7a03c78bdfb26ef4b4cdf87e9de97a4507`  
-		Last Modified: Tue, 24 Nov 2026 12:00:58 GMT  
-		Size: 142.0 B  
+	-	`sha256:1d27c39f9e6466a877bc8e345a553169d45e8f62750b906dc797c0a8be032bc6`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:8c168a2e8dc47987048c4c398f42a9b7112a7a24f95bb7d9397346833b7016cc
+$ docker pull ruby@sha256:39c5ac40c8c8fe502e3a3dd30764411b9a61f85b52ffb2134c22556a36159592
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.6 MB (2630035 bytes)**  
+-	Total Size: **2.6 MB (2640572 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fec8a5e81761ae0e4e0c4705eeae24a3bfa2903088907d0dad8acc8ff08ed0b`
+-	Image ID: `sha256:722b24f737515bd3bae6abeaf59e827123e8c4efccec9639c741f18931a6b6d4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:315df94c1fe504eb7f51676ab9f59aef801899002033288db6ff5a32fa0bfc15`  
-		Last Modified: Tue, 24 Nov 2026 12:01:01 GMT  
-		Size: 2.6 MB (2606083 bytes)  
+	-	`sha256:f0c04af126df6cd0270fd4be1ad35c28192a489b0b63da8e02ada92c7dff4bc6`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
+		Size: 2.6 MB (2616620 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6ff793f83df892c1f7102ab074bb8ff4093ec589f1bef7180a0b6e39dea8bbf2`  
-		Last Modified: Tue, 24 Nov 2026 12:00:59 GMT  
+	-	`sha256:d10fbc3aca5ae0c9f7972ce1c01652f3f6db5de5e45cf946315f18c1f9326cb9`  
+		Last Modified: Sat, 19 Dec 2026 09:34:57 GMT  
 		Size: 24.0 KB (23952 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `ruby:slim-trixie`
 
 ```console
-$ docker pull ruby@sha256:3716e0bb1ca5aff605c7b018f0ecab7b7990fdce96d12f01fcd62968652692c3
+$ docker pull ruby@sha256:eaecebca63205af55a09292294e4d2421c20b07ae5ee7192ae6a9c3f7aff07f5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -65768,88 +65768,88 @@ $ docker pull ruby@sha256:ae48b047fad957a413ad80f5d5bd31cb3ae8cd45a8bb192167be1f
 ### `ruby:slim-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:c3ebec37bb3719078dcef60fcd84c9b1efd83fd353125463d7baf559afc13090
+$ docker pull ruby@sha256:1a08a86d90d65dc9aa66e931bb5e5af4bd0cd14f5563a9674a532886d2c3cc78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72055233 bytes)**  
+-	Total Size: **72.1 MB (72102756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1e4673b7e1f458fc6f2f39a08cf1bbdc1af1934d90e233bd1236ebe7669de76c`
+-	Image ID: `sha256:0cbdf687190282edc81d91ad59e7673937bb10d96423770750ad775c280246f1`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 04:57:18 GMT
+# Sat, 19 Dec 2026 02:58:23 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:00:21 GMT
+# Sat, 19 Dec 2026 03:01:28 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:df9970795a8cbddee9502a152fe92bce59d3ab85a564bab46c2a5d50ab004ea7`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 1.3 MB (1261832 bytes)  
+	-	`sha256:0e4898ac11542ffb7faf4f351f1fb01bb747994654c74b7adb8ccf8a3f9dac6b`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 1.2 MB (1221400 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bfd8a524df4ef8c8078dc9154145b023a14ff333862369989bc116cfaa76a861`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
+	-	`sha256:969be97688f5df1d6dd5e090010097e74245fa2b68077fc5534e733b5e62d89f`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:690d2080848d1910313d20a4b923533933d4f32a3022a8976c1ee00b3e3c5744`  
-		Last Modified: Tue, 24 Nov 2026 05:00:32 GMT  
-		Size: 42.8 MB (42784285 bytes)  
+	-	`sha256:5767a8cd6044d910b6e62798dd48dc98714925f0e76adcbcf7ed28d66b3e02bb`  
+		Last Modified: Sat, 19 Dec 2026 03:01:45 GMT  
+		Size: 42.8 MB (42784627 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05ebeb45981547d3227cad7e3069347cd2704070e868c9af49c784bf118a0a16`  
-		Last Modified: Tue, 24 Nov 2026 05:00:31 GMT  
-		Size: 142.0 B  
+	-	`sha256:ac0611cbb56daba81c596a683e5e0fd6642ee0757c01f1285835751319d58945`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:93115d452156dd9f438ac11433df64127b0ce0ea7fb6239c0d588ceabdda8099
+$ docker pull ruby@sha256:5a43623458276f3870171a06421e177420df319e9464849c44c347e090694f96
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2248952 bytes)**  
+-	Total Size: **2.3 MB (2262417 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4c46ac1c9969020f42a6146d50751097d92657b1685f7fae5faa613ad3862fe`
+-	Image ID: `sha256:9de503300b49e7bb285e102b1078055e9d92a22ab3ad1eb3224622f736b93279`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:26ce917c0715f960e337501a5acf75c183dd7a95c336ec89ec6265b28ebb084f`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 2.2 MB (2223782 bytes)  
+	-	`sha256:547d735ec0eb556b74dda51ee7afa2ff5373f5da7b8b827db3719e186d1e5fae`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 2.2 MB (2237246 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d188f1a86e606bdfd949a15143df2404a559deaff5adf948c8436ac478daaaf8`  
-		Last Modified: Tue, 24 Nov 2026 05:00:30 GMT  
-		Size: 25.2 KB (25170 bytes)  
+	-	`sha256:554e80d1c2473690213a833c401cc08f2cd211a13dbfc7575967027bc154a4ad`  
+		Last Modified: Sat, 19 Dec 2026 03:01:43 GMT  
+		Size: 25.2 KB (25171 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:slim-trixie` - linux; arm variant v7
@@ -66116,87 +66116,87 @@ $ docker pull ruby@sha256:404cfacf0724ed73f0011f6a69d7f2d015abb31842ab0496a1c89d
 ### `ruby:slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull ruby@sha256:9f810b463d643a555adb92e2beb745afcb737e0a517bba32622c19f9506bc817
+$ docker pull ruby@sha256:c1e9b3b417e300b1213286e909e729988f9caa0c94c1d7bdc2a64d1e96a39b1c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79557964 bytes)**  
+-	Total Size: **79.6 MB (79605310 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8010f552271fc0ddeb34d5171dfb813777d0f5fba562e0af0fe2d9af27bc7c96`
+-	Image ID: `sha256:fe1ddf4eb90a5018883c31bf6db2e2d85e25d0c3fae0bbed9bbdb64bbe52ad92`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 11:37:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 11:37:27 GMT
+# Sat, 19 Dec 2026 09:17:34 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_VERSION=4.0.10
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 11:55:03 GMT
+# Sat, 19 Dec 2026 09:34:24 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 11:55:04 GMT
+# Sat, 19 Dec 2026 09:34:25 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a89727c0728527402d62a3f493cc3b66e9f7b352d6798f72cd61500f417e7bd6`  
-		Last Modified: Tue, 24 Nov 2026 11:43:46 GMT  
-		Size: 1.3 MB (1306868 bytes)  
+	-	`sha256:c360fd6cb1ef1712abe90a360c12f932440bd289b36daca38ce3a0d09ba8a320`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 1.3 MB (1268082 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5be41b6dabb4af2e27fdf8a92b7f7fdcc3c1d6f75caf189db8df28b0584a35a4`  
-		Last Modified: Tue, 24 Nov 2026 11:43:45 GMT  
-		Size: 188.0 B  
+	-	`sha256:7a8cc93959937592eeb97c71daa648caced1a043307fe053dd818b06e7802f65`  
+		Last Modified: Sat, 19 Dec 2026 09:23:22 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fef69b5e6baf632e388e54b1d58ecd9f4cee45f4fc340735101d5beeefe95a65`  
-		Last Modified: Tue, 24 Nov 2026 11:55:24 GMT  
-		Size: 44.6 MB (44598128 bytes)  
+	-	`sha256:189f3be0144ae78eec4ac7d73f430936cde82f681bbd647df6406d23226628a3`  
+		Last Modified: Sat, 19 Dec 2026 09:34:55 GMT  
+		Size: 44.6 MB (44598556 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:18a7d1c104835634d77367f931071c1d250ac8ed8a17a9efc6aa239d58f40620`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 141.0 B  
+	-	`sha256:f10a7f100307587da5eb5e2a5213c3e07ad1c3720c5769883e8b93c1478cb920`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:92f80af7f53d3929b4c7c2063095f62ab6d46372b5b3dfe106d48dae37c9ee5d
+$ docker pull ruby@sha256:f771db1a3e873e0f61360f71e4b99f9bb5a3c1c14e8dd7cb41fb8d6f7226d3b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.2 MB (2249434 bytes)**  
+-	Total Size: **2.3 MB (2261603 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f42d6e7676a71db8045973b73aa9146a23eb54e2f656efe19f728e338939a9ab`
+-	Image ID: `sha256:abf61a11a84dc81ae4b67c3ebcc657c3e77401a4180d9b3da196669739134c69`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:946399d77d1fd5543ff286d407311904284fe7f3facf6959c2674bbc720ac62c`  
-		Last Modified: Tue, 24 Nov 2026 11:55:23 GMT  
-		Size: 2.2 MB (2224340 bytes)  
+	-	`sha256:9b62e0466bd1420a8cb123ea060d31a43de8be9ec1af02850fa01dc0f9905713`  
+		Last Modified: Sat, 19 Dec 2026 09:34:54 GMT  
+		Size: 2.2 MB (2236509 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:30ff4e101dc0fa5178525bd6ad6b13061a3dfb2d45bd61193ce6e1751e31d0ec`  
-		Last Modified: Tue, 24 Nov 2026 11:55:22 GMT  
+	-	`sha256:6ac8383c35d14fae2e7dbdfb22134f47961cedd45e976f7e38066666b4ba5979`  
+		Last Modified: Sat, 19 Dec 2026 09:34:53 GMT  
 		Size: 25.1 KB (25094 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -66377,7 +66377,7 @@ $ docker pull ruby@sha256:dd3c89440ff913e09bcb064ae503b725c2705b23d8439d570d8d30
 ## `ruby:trixie`
 
 ```console
-$ docker pull ruby@sha256:a96bdb9eca6589a2b81b48f3ad7ae6524c78da7a65fd068449770bad6f304aef
+$ docker pull ruby@sha256:4256cd0605f3e7447598184c0b8a3e142ab1e40be8ea93baea61b1e694138055
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -66501,99 +66501,99 @@ $ docker pull ruby@sha256:1cd1c435ee88398d11308326413baaeca1e706139385d07ab3ae5a
 ### `ruby:trixie` - linux; arm variant v5
 
 ```console
-$ docker pull ruby@sha256:7ac9252ec393ccce2a1b5716553883a57a2caaf30964409d2a19f62b3c707854
+$ docker pull ruby@sha256:29695d71a9e91784b3a637ce09b471ab527b98dd556fe7abba908a0dd1444574
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **392.1 MB (392108821 bytes)**  
+-	Total Size: **387.6 MB (387561709 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9967f22373f39f9e42b6dd617082b4c16ee3aa34b6bf4c4059ae8656b14ed7c6`
+-	Image ID: `sha256:cefa2ad8131298233c02e258f72f6c679ba0bb944bad53087d4800f5150263a4`
 -	Default Command: `["irb"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:36:54 GMT
+# Sat, 19 Dec 2026 05:29:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_VERSION=4.0.10
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 04 Dec 2026 22:39:26 GMT
+# Sat, 19 Dec 2026 05:32:32 GMT
 CMD ["irb"]
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:71d21582047da0e02809590e7b74b07af70a207250c19b950d20e4609ae4be07`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:510d4fa398b0baae59cbe4128c1d1f8cb1950baebb60747c79059a749e521fc5`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fe43d9ba1d860050e7293d5accea019750c702fe77d60aee75a3baa9e076d77d`  
-		Last Modified: Fri, 04 Dec 2026 22:39:51 GMT  
-		Size: 42.9 MB (42887589 bytes)  
+	-	`sha256:eec143f11bbdfa7dac27926e8e7046e89cb55f7e413b3cf4646bd9c4da4a1f9a`  
+		Last Modified: Sat, 19 Dec 2026 05:33:00 GMT  
+		Size: 42.9 MB (42888446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:244daedb4b32fdd5ba3f7b12e7737b67cbb779e3476228d1c28d0bca8b5498da`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
-		Size: 142.0 B  
+	-	`sha256:398a9d466eb3163fd09f90d08e3f9e17be25f13dfe8acee33a7ff15c8e5c2018`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:trixie` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:005cb216ecbadc0417bf60c77ce84cc9270f78cf3581726f9f4fc58e02dc3a80
+$ docker pull ruby@sha256:c13e24d4efb019517f4680db1fd709d7a60bbaa3486caabc26797b479e6ecc09
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.1 MB (17105744 bytes)**  
+-	Total Size: **17.4 MB (17391227 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c3567b302d391004b1b7cf7e5e45b439031a8d7d5189c27be41f891f8622c280`
+-	Image ID: `sha256:120a5ec7aca142fc398cc8c559e8f7b6dbe6f5af719d0017f685dcd723701947`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:352f13f80bb1ceccf144f0996393a11f5621f4137b805a9229237dc2577cd182`  
-		Last Modified: Fri, 04 Dec 2026 22:39:50 GMT  
-		Size: 17.1 MB (17081879 bytes)  
+	-	`sha256:fb2721833c5b45a7c5bf5987676b7e72803784440b95eb0154d42242799cb512`  
+		Last Modified: Sat, 19 Dec 2026 05:32:59 GMT  
+		Size: 17.4 MB (17367362 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:53da031d9d5ed77aab15c2d556715d0bd49937844e799dfbac162f35aa00a965`  
-		Last Modified: Fri, 04 Dec 2026 22:39:49 GMT  
+	-	`sha256:536a414a50f74337ea39988266ab48ca42b4b45bd4add546150e40452fa71462`  
+		Last Modified: Sat, 19 Dec 2026 05:32:58 GMT  
 		Size: 23.9 KB (23865 bytes)  
 		MIME: application/vnd.in-toto+json
 
