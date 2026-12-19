@@ -1,7 +1,7 @@
 ## `irssi:trixie`
 
 ```console
-$ docker pull irssi@sha256:5a488aeb41756d8702a3f7cdc4e25c606cab5b4b3df75ef9823c8810db50d995
+$ docker pull irssi@sha256:21a244647a5db01547d92386947c57a9c82b43c58c0fc53404551159d26fcd56
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -107,54 +107,54 @@ $ docker pull irssi@sha256:44f22c5919c7e57caf5451f559f4f09250ad370046ecfc95c07af
 ### `irssi:trixie` - linux; arm variant v5
 
 ```console
-$ docker pull irssi@sha256:bac386d5b5e4e669436d5c33dcf95130b43df169834db47a66b1771cb9cc04f6
+$ docker pull irssi@sha256:895bcf4dc8ee6e2fd9d9d327ca6fd119983fe47ba1c5ac422da90e2e3e7ea46d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **51.0 MB (51029203 bytes)**  
+-	Total Size: **51.1 MB (51121172 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e9106746480d13919181510e2fca0f98d0084f078cd4361b474aa3cc9086c1fa`
+-	Image ID: `sha256:744741a075ab12e3b6ed222922e8059a7da087ce66807d5faa79b712f3433815`
 -	Default Command: `["irssi"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:14:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:15:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		libdatetime-perl 		libwww-perl 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:41 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 ENV HOME=/home/user
-# Tue, 24 Nov 2026 04:14:41 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 RUN set -eux; 	useradd --create-home --home-dir "$HOME" user; 	mkdir "$HOME/.irssi"; 	chown -R user:user "$HOME" # buildkit
-# Tue, 24 Nov 2026 04:14:41 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:41 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 ENV IRSSI_VERSION=1.4.5
-# Tue, 24 Nov 2026 04:15:31 GMT
+# Sat, 19 Dec 2026 02:15:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		bzip2 		gnupg 		libglib2.0-dev 		libncurses-dev 		libperl-dev 		libssl-dev 		libtool 		lynx 		meson 		ninja-build 		pkg-config 		xz-utils 	; 	rm -rf /var/lib/apt/lists/*; 		wget "https://github.com/irssi/irssi/releases/download/${IRSSI_VERSION}/irssi-${IRSSI_VERSION}.tar.xz" -O /tmp/irssi.tar.xz; 	wget "https://github.com/irssi/irssi/releases/download/${IRSSI_VERSION}/irssi-${IRSSI_VERSION}.tar.xz.asc" -O /tmp/irssi.tar.xz.asc; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7EE65E3082A5FB06AC7C368D00CCB587DDBEF0E1; 	gpg --batch --verify /tmp/irssi.tar.xz.asc /tmp/irssi.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /tmp/irssi.tar.xz.asc; 		mkdir -p /usr/src/irssi; 	tar -xf /tmp/irssi.tar.xz -C /usr/src/irssi --strip-components 1; 	rm /tmp/irssi.tar.xz; 		cd /usr/src/irssi; 	meson 		-Denable-true-color=yes 		-Dwith-bot=yes 		-Dwith-perl=yes 		-Dwith-proxy=yes 		Build 	; 	ninja -C Build -j "$(nproc)"; 	ninja -C Build install; 		cd /; 	rm -rf /usr/src/irssi; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		irssi --version # buildkit
-# Tue, 24 Nov 2026 04:15:31 GMT
+# Sat, 19 Dec 2026 02:15:49 GMT
 WORKDIR /home/user
-# Tue, 24 Nov 2026 04:15:31 GMT
+# Sat, 19 Dec 2026 02:15:49 GMT
 USER user
-# Tue, 24 Nov 2026 04:15:31 GMT
+# Sat, 19 Dec 2026 02:15:49 GMT
 CMD ["irssi"]
 ```
 
 -	Layers:
-	-	`sha256:f6fba286691ca1912507e9abe69b4f333f067bb9769520ed16554fd664c33962`  
-		Last Modified: Tue, 24 Nov 2026 03:40:21 GMT  
-		Size: 28.0 MB (28008785 bytes)  
+	-	`sha256:3d0dabce55fb6fcd7ffd88ac78361d9c054eb1f9df99ca2b138f247463822874`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 28.1 MB (28096397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c73479138ac673708a5fec65e51ce0edde2d941b465ea7ad43e6db428d9b55d`  
-		Last Modified: Tue, 24 Nov 2026 04:15:42 GMT  
-		Size: 18.3 MB (18306037 bytes)  
+	-	`sha256:2b58dc9057130d08c9319615aef41befa7e89e9cccd33e552e834822485e1bb9`  
+		Last Modified: Sat, 19 Dec 2026 02:16:06 GMT  
+		Size: 18.3 MB (18310188 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:90f7ca091516e988534d0f09813426b1b54a14cf46314b14632b38837315fdfa`  
-		Last Modified: Tue, 24 Nov 2026 04:15:41 GMT  
-		Size: 3.3 KB (3327 bytes)  
+	-	`sha256:4e5a3434c397e2c91b3df1bb6f04d0ce686e6cdfb3336598f382147c43be4b15`  
+		Last Modified: Sat, 19 Dec 2026 02:16:05 GMT  
+		Size: 3.3 KB (3330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aeb4306cf8378bf006b1d0f65029843f1a6bd0064f458dc2733f84f692c60f1d`  
-		Last Modified: Tue, 24 Nov 2026 04:15:42 GMT  
-		Size: 4.7 MB (4711022 bytes)  
+	-	`sha256:d3912ca2491c0030b2bb6158416d111e3a48201e3ad9ce6616cf4a010462fa4e`  
+		Last Modified: Sat, 19 Dec 2026 02:16:06 GMT  
+		Size: 4.7 MB (4711225 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -164,78 +164,78 @@ CMD ["irssi"]
 ### `irssi:trixie` - unknown; unknown
 
 ```console
-$ docker pull irssi@sha256:b81f4386e87e0d409800b0386ff14a7b94aa99b4e85bee11e06f7567bef63038
+$ docker pull irssi@sha256:c380176653d5a9fa3fa9ac14b86c704ff2c2499ec2d87b9068114b4008e47899
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5612184 bytes)**  
+-	Total Size: **5.6 MB (5619881 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fd3dbf52af76931ebd2080819978f24ca9086289bd632ccb8410ad5fa7a0c355`
+-	Image ID: `sha256:0b2ebc505d17b88760277be0dd95ef56bad3885aa77e33800b13597125a870d4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:dd370119784ab96b4f2d03b5a9177d890f221874a1d3680164e97353bb5899c0`  
-		Last Modified: Tue, 24 Nov 2026 04:15:42 GMT  
-		Size: 5.6 MB (5593397 bytes)  
+	-	`sha256:cb16af4cc10f77e5daa0c392169874eefd5925fa366e272c13a93ac29692c27f`  
+		Last Modified: Sat, 19 Dec 2026 02:16:06 GMT  
+		Size: 5.6 MB (5601092 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e801bb190ce873079036566599443bb33523bff6156f1508ce4805cf93035245`  
-		Last Modified: Tue, 24 Nov 2026 04:15:41 GMT  
-		Size: 18.8 KB (18787 bytes)  
+	-	`sha256:3f9c2192f5a117261f9bbedd79e749644dc1226972c9672e517d8b026e92e260`  
+		Last Modified: Sat, 19 Dec 2026 02:16:05 GMT  
+		Size: 18.8 KB (18789 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `irssi:trixie` - linux; arm variant v7
 
 ```console
-$ docker pull irssi@sha256:e1bf1212a5e93e6c44ab07261066b0f4cd0b5c84f4f54e947aa6a34b5e4d1b85
+$ docker pull irssi@sha256:e5405fb504c12654d2020339d48b5ca121738536af93e242fc10af29c778f712
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.8 MB (48762576 bytes)**  
+-	Total Size: **48.9 MB (48853274 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a3862d1f27b2a927452327b4cea4a69965096b2c7840fece3aa05e254c2045f4`
+-	Image ID: `sha256:1d522bca0d7269bbcba20232c9cd4f731b05f1aa237fcb379eb53751d1542412`
 -	Default Command: `["irssi"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:20:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:12:46 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		libdatetime-perl 		libwww-perl 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:20:13 GMT
+# Sat, 19 Dec 2026 02:12:46 GMT
 ENV HOME=/home/user
-# Tue, 24 Nov 2026 04:20:13 GMT
+# Sat, 19 Dec 2026 02:12:46 GMT
 RUN set -eux; 	useradd --create-home --home-dir "$HOME" user; 	mkdir "$HOME/.irssi"; 	chown -R user:user "$HOME" # buildkit
-# Tue, 24 Nov 2026 04:20:13 GMT
+# Sat, 19 Dec 2026 02:12:46 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:20:13 GMT
+# Sat, 19 Dec 2026 02:12:46 GMT
 ENV IRSSI_VERSION=1.4.5
-# Tue, 24 Nov 2026 04:20:54 GMT
+# Sat, 19 Dec 2026 02:13:33 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		bzip2 		gnupg 		libglib2.0-dev 		libncurses-dev 		libperl-dev 		libssl-dev 		libtool 		lynx 		meson 		ninja-build 		pkg-config 		xz-utils 	; 	rm -rf /var/lib/apt/lists/*; 		wget "https://github.com/irssi/irssi/releases/download/${IRSSI_VERSION}/irssi-${IRSSI_VERSION}.tar.xz" -O /tmp/irssi.tar.xz; 	wget "https://github.com/irssi/irssi/releases/download/${IRSSI_VERSION}/irssi-${IRSSI_VERSION}.tar.xz.asc" -O /tmp/irssi.tar.xz.asc; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7EE65E3082A5FB06AC7C368D00CCB587DDBEF0E1; 	gpg --batch --verify /tmp/irssi.tar.xz.asc /tmp/irssi.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /tmp/irssi.tar.xz.asc; 		mkdir -p /usr/src/irssi; 	tar -xf /tmp/irssi.tar.xz -C /usr/src/irssi --strip-components 1; 	rm /tmp/irssi.tar.xz; 		cd /usr/src/irssi; 	meson 		-Denable-true-color=yes 		-Dwith-bot=yes 		-Dwith-perl=yes 		-Dwith-proxy=yes 		Build 	; 	ninja -C Build -j "$(nproc)"; 	ninja -C Build install; 		cd /; 	rm -rf /usr/src/irssi; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		irssi --version # buildkit
-# Tue, 24 Nov 2026 04:20:55 GMT
+# Sat, 19 Dec 2026 02:13:33 GMT
 WORKDIR /home/user
-# Tue, 24 Nov 2026 04:20:55 GMT
+# Sat, 19 Dec 2026 02:13:33 GMT
 USER user
-# Tue, 24 Nov 2026 04:20:55 GMT
+# Sat, 19 Dec 2026 02:13:33 GMT
 CMD ["irssi"]
 ```
 
 -	Layers:
-	-	`sha256:c720f3b38fb800619bf9fa0d867869c69ddd3a3f80e5316158c99a0cbe84f60f`  
-		Last Modified: Tue, 24 Nov 2026 03:40:47 GMT  
-		Size: 26.3 MB (26262460 bytes)  
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b68b6f18cfebee93ffa901a17bb41e5dafbdd2dd07727a8fb5f2a0fbb17e4bd3`  
-		Last Modified: Tue, 24 Nov 2026 04:21:05 GMT  
-		Size: 17.9 MB (17935385 bytes)  
+	-	`sha256:ff13e67a1742bafaddfb4cf8f4555ab052ebd08644f78f2919b2031124af3d4f`  
+		Last Modified: Sat, 19 Dec 2026 02:13:50 GMT  
+		Size: 17.9 MB (17939607 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7550455594fcfa52fe32a1cca8e6455a295e92b00081d1d47699392f840a75a`  
-		Last Modified: Tue, 24 Nov 2026 04:21:05 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:6ca0aad683c07bf9ca1e22725c37856fd33769557c94541ef85a9f9ec3d68a02`  
+		Last Modified: Sat, 19 Dec 2026 02:13:49 GMT  
+		Size: 3.3 KB (3333 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:816e64db09dacbca2882225fc541a2a06b0d1e526e519ca98c0c93492e4af5ac`  
-		Last Modified: Tue, 24 Nov 2026 04:21:05 GMT  
-		Size: 4.6 MB (4561371 bytes)  
+	-	`sha256:ab18730618438e753d41099d6f7afb618aec54a86c954500b9181ccb63e2975c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:50 GMT  
+		Size: 4.6 MB (4561562 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -245,24 +245,24 @@ CMD ["irssi"]
 ### `irssi:trixie` - unknown; unknown
 
 ```console
-$ docker pull irssi@sha256:65ef887f995bcca37fe42b7ba4bde3d35e7d4e3722ec673f5421112ecb6b8e05
+$ docker pull irssi@sha256:49a0d447f698c9afa72b08bba2ad655aa2fbb2279ccee43186f1160fde468280
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5615208 bytes)**  
+-	Total Size: **5.6 MB (5622903 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:abd82f57b918d4463cf4dbc531e4a828196bb9e2c025ee53d6f8767e23948208`
+-	Image ID: `sha256:8aa279b480934019c0df8f322712627849276a538b33471cb6c05faf15356d09`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cbff29ef1efa4ba10c1f237af9a401a850e1f5e924b257c75123687f216bf15c`  
-		Last Modified: Tue, 24 Nov 2026 04:21:05 GMT  
-		Size: 5.6 MB (5596419 bytes)  
+	-	`sha256:b85b9799bedd0e15ab4c36a2a94a9ca44be4d42baedee310fe8ba42d5a522523`  
+		Last Modified: Sat, 19 Dec 2026 02:13:50 GMT  
+		Size: 5.6 MB (5604114 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b4e69a6cd48bd4fc33136cee98bb9907eabe9ab8c43974506398e126a3210af`  
-		Last Modified: Tue, 24 Nov 2026 04:21:05 GMT  
+	-	`sha256:859d4522c535c911e886c80e8050c820f3f0e1765f8575c31c42577935b271a6`  
+		Last Modified: Sat, 19 Dec 2026 02:13:49 GMT  
 		Size: 18.8 KB (18789 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -431,54 +431,54 @@ $ docker pull irssi@sha256:6a129db30e6feb2215c621240c07dc1b7ae8de987cc928721e84e
 ### `irssi:trixie` - linux; ppc64le
 
 ```console
-$ docker pull irssi@sha256:aa124609203a3a98fa1ceae427debd64e11c46e6f2d7ff17e7a49253c6cb27b6
+$ docker pull irssi@sha256:884941b21814abe8fa6d6d482f6329656b6deb11a210c72d52e7878efef1c03b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **58.3 MB (58324628 bytes)**  
+-	Total Size: **58.4 MB (58412318 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:34dbdec57a8ee457db715bceb612aea0a3a79c6bd18190017018f5b8f8c98e18`
+-	Image ID: `sha256:98fa046afcd865bd2d3150bb73701c2c4a20b577a03550a322b1305b9cf1fd5d`
 -	Default Command: `["irssi"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:24:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:21:23 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		libdatetime-perl 		libwww-perl 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:24:15 GMT
+# Sat, 19 Dec 2026 02:21:24 GMT
 ENV HOME=/home/user
-# Tue, 24 Nov 2026 04:24:15 GMT
+# Sat, 19 Dec 2026 02:21:24 GMT
 RUN set -eux; 	useradd --create-home --home-dir "$HOME" user; 	mkdir "$HOME/.irssi"; 	chown -R user:user "$HOME" # buildkit
-# Tue, 24 Nov 2026 04:24:15 GMT
+# Sat, 19 Dec 2026 02:21:24 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:24:15 GMT
+# Sat, 19 Dec 2026 02:21:24 GMT
 ENV IRSSI_VERSION=1.4.5
-# Tue, 24 Nov 2026 04:25:43 GMT
+# Sat, 19 Dec 2026 02:22:47 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		bzip2 		gnupg 		libglib2.0-dev 		libncurses-dev 		libperl-dev 		libssl-dev 		libtool 		lynx 		meson 		ninja-build 		pkg-config 		xz-utils 	; 	rm -rf /var/lib/apt/lists/*; 		wget "https://github.com/irssi/irssi/releases/download/${IRSSI_VERSION}/irssi-${IRSSI_VERSION}.tar.xz" -O /tmp/irssi.tar.xz; 	wget "https://github.com/irssi/irssi/releases/download/${IRSSI_VERSION}/irssi-${IRSSI_VERSION}.tar.xz.asc" -O /tmp/irssi.tar.xz.asc; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7EE65E3082A5FB06AC7C368D00CCB587DDBEF0E1; 	gpg --batch --verify /tmp/irssi.tar.xz.asc /tmp/irssi.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /tmp/irssi.tar.xz.asc; 		mkdir -p /usr/src/irssi; 	tar -xf /tmp/irssi.tar.xz -C /usr/src/irssi --strip-components 1; 	rm /tmp/irssi.tar.xz; 		cd /usr/src/irssi; 	meson 		-Denable-true-color=yes 		-Dwith-bot=yes 		-Dwith-perl=yes 		-Dwith-proxy=yes 		Build 	; 	ninja -C Build -j "$(nproc)"; 	ninja -C Build install; 		cd /; 	rm -rf /usr/src/irssi; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		irssi --version # buildkit
-# Tue, 24 Nov 2026 04:25:43 GMT
+# Sat, 19 Dec 2026 02:22:47 GMT
 WORKDIR /home/user
-# Tue, 24 Nov 2026 04:25:43 GMT
+# Sat, 19 Dec 2026 02:22:47 GMT
 USER user
-# Tue, 24 Nov 2026 04:25:43 GMT
+# Sat, 19 Dec 2026 02:22:47 GMT
 CMD ["irssi"]
 ```
 
 -	Layers:
-	-	`sha256:6d599ee149161123db04af161af351247dbcd557ec08f78d82de0c89b6844f6c`  
-		Last Modified: Tue, 24 Nov 2026 03:42:42 GMT  
-		Size: 33.7 MB (33652639 bytes)  
+	-	`sha256:a00ffc9f1441bd3e97b65fb4fe3c14a6963af981adf5b5b920791a131eb2384a`  
+		Last Modified: Sat, 19 Dec 2026 01:18:24 GMT  
+		Size: 33.7 MB (33738339 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8d40040ff7c924fd070789a90df56f27eab4e574660c268dd423f48d3ceda7de`  
-		Last Modified: Tue, 24 Nov 2026 04:26:03 GMT  
-		Size: 19.6 MB (19568633 bytes)  
+	-	`sha256:155074b6b56e7fd1100e3847dc4af7f670d329ccd77b7e2792c8cd4640c651ff`  
+		Last Modified: Sat, 19 Dec 2026 02:23:19 GMT  
+		Size: 19.6 MB (19570728 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:af5b568fa79d5599705b5c17e19d295c5202197478716c9c8a14d9bba9735a46`  
-		Last Modified: Tue, 24 Nov 2026 04:26:03 GMT  
-		Size: 3.3 KB (3325 bytes)  
+	-	`sha256:de94afb10e0d2f1cdc548d7ff6e9d7d8c1549cb1b130232ceb018feb491e3678`  
+		Last Modified: Sat, 19 Dec 2026 02:23:19 GMT  
+		Size: 3.3 KB (3337 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675e1e37181eef3ad607cb7892abbb5c394a3a33236be06b98e6a488d3d376e6`  
-		Last Modified: Tue, 24 Nov 2026 04:26:03 GMT  
-		Size: 5.1 MB (5099999 bytes)  
+	-	`sha256:a0354bce7af84261b005f1c489b9cac0fcdcbe3d37c87e223d66912189affc1a`  
+		Last Modified: Sat, 19 Dec 2026 02:23:19 GMT  
+		Size: 5.1 MB (5099882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -488,24 +488,24 @@ CMD ["irssi"]
 ### `irssi:trixie` - unknown; unknown
 
 ```console
-$ docker pull irssi@sha256:0949eb88547835e917a0afa69c6898c92ebd0c63e31fcf8b663851ae15376f71
+$ docker pull irssi@sha256:0e8be9198e46d57d6c6cdb58854a7d59060997182337285ae8fd17a7d0d5915c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5621602 bytes)**  
+-	Total Size: **5.6 MB (5629519 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:467625068771cd8c74b3cf51595af73868383680f50dcc2da480ced2e660cba0`
+-	Image ID: `sha256:35271c225d9494d44444c749b03845877bb0828635041257cada1277e260c0a9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:92bb1fefc5b5546dc8580b76650ce375b8d68e957503d95472377c8ea2043ff3`  
-		Last Modified: Tue, 24 Nov 2026 04:26:03 GMT  
-		Size: 5.6 MB (5602879 bytes)  
+	-	`sha256:bdc7bd97f0f2be81d3f251728ab2c0514e6b85017b00da1e70cdd08ec18e6ef9`  
+		Last Modified: Sat, 19 Dec 2026 02:23:19 GMT  
+		Size: 5.6 MB (5610796 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:72c23bb743a8d46747a814e5975f9097a066f144d600fd6abbf099ee4e05b7d0`  
-		Last Modified: Tue, 24 Nov 2026 04:26:03 GMT  
+	-	`sha256:c57dda1c339cc82ff04ed895fc4bac32a03caf066a7427f3fec6f771beb82411`  
+		Last Modified: Sat, 19 Dec 2026 02:23:19 GMT  
 		Size: 18.7 KB (18723 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -593,54 +593,54 @@ $ docker pull irssi@sha256:d4afa2822ddd9b8e5b53b2e44752de9cf49106aed924625782dc1
 ### `irssi:trixie` - linux; s390x
 
 ```console
-$ docker pull irssi@sha256:23a01a27df630e833b1fa53b336fbb1c1df2cc446523cb9a1b4b227740f1d1f4
+$ docker pull irssi@sha256:cffb21f54a5c3f55bce2fba8a98651e3f6f5a55517621d4638f90d6cd3d790dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **54.6 MB (54608421 bytes)**  
+-	Total Size: **54.7 MB (54697983 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eb3d42d794a7011ac0b43564e683e87875950d138ef2afec2ec52f44e7bcac71`
+-	Image ID: `sha256:85509aeb4e89c881f4f8338f99a2a37876e374e38f1bbb045c5330857bd1eca1`
 -	Default Command: `["irssi"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 's390x' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:14:56 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 's390x' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:16:11 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		libdatetime-perl 		libwww-perl 		perl 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:57 GMT
+# Sat, 19 Dec 2026 02:16:12 GMT
 ENV HOME=/home/user
-# Tue, 24 Nov 2026 04:14:57 GMT
+# Sat, 19 Dec 2026 02:16:12 GMT
 RUN set -eux; 	useradd --create-home --home-dir "$HOME" user; 	mkdir "$HOME/.irssi"; 	chown -R user:user "$HOME" # buildkit
-# Tue, 24 Nov 2026 04:14:57 GMT
+# Sat, 19 Dec 2026 02:16:12 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:57 GMT
+# Sat, 19 Dec 2026 02:16:12 GMT
 ENV IRSSI_VERSION=1.4.5
-# Tue, 24 Nov 2026 04:15:32 GMT
+# Sat, 19 Dec 2026 02:16:49 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		bzip2 		gnupg 		libglib2.0-dev 		libncurses-dev 		libperl-dev 		libssl-dev 		libtool 		lynx 		meson 		ninja-build 		pkg-config 		xz-utils 	; 	rm -rf /var/lib/apt/lists/*; 		wget "https://github.com/irssi/irssi/releases/download/${IRSSI_VERSION}/irssi-${IRSSI_VERSION}.tar.xz" -O /tmp/irssi.tar.xz; 	wget "https://github.com/irssi/irssi/releases/download/${IRSSI_VERSION}/irssi-${IRSSI_VERSION}.tar.xz.asc" -O /tmp/irssi.tar.xz.asc; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 7EE65E3082A5FB06AC7C368D00CCB587DDBEF0E1; 	gpg --batch --verify /tmp/irssi.tar.xz.asc /tmp/irssi.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /tmp/irssi.tar.xz.asc; 		mkdir -p /usr/src/irssi; 	tar -xf /tmp/irssi.tar.xz -C /usr/src/irssi --strip-components 1; 	rm /tmp/irssi.tar.xz; 		cd /usr/src/irssi; 	meson 		-Denable-true-color=yes 		-Dwith-bot=yes 		-Dwith-perl=yes 		-Dwith-proxy=yes 		Build 	; 	ninja -C Build -j "$(nproc)"; 	ninja -C Build install; 		cd /; 	rm -rf /usr/src/irssi; 		apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark; 	find /usr/local -type f -executable -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| cut -d: -f1 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 		irssi --version # buildkit
-# Tue, 24 Nov 2026 04:15:32 GMT
+# Sat, 19 Dec 2026 02:16:49 GMT
 WORKDIR /home/user
-# Tue, 24 Nov 2026 04:15:32 GMT
+# Sat, 19 Dec 2026 02:16:49 GMT
 USER user
-# Tue, 24 Nov 2026 04:15:32 GMT
+# Sat, 19 Dec 2026 02:16:49 GMT
 CMD ["irssi"]
 ```
 
 -	Layers:
-	-	`sha256:91ebccdf019d96a72e787fff6138b9e04ff9a7ff70e743fc708f540300557922`  
-		Last Modified: Tue, 24 Nov 2026 03:40:01 GMT  
-		Size: 29.9 MB (29910026 bytes)  
+	-	`sha256:f125d8b13baf3a55a16153639c3289f9c3c054b56d62c9ffad887c39f55b6ce5`  
+		Last Modified: Sat, 19 Dec 2026 01:16:26 GMT  
+		Size: 30.0 MB (29994235 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e3b11e8110791136459f3e4f209c4c88484a8ef09106b3ddee8f58741e78258`  
-		Last Modified: Tue, 24 Nov 2026 04:15:46 GMT  
-		Size: 19.8 MB (19786637 bytes)  
+	-	`sha256:8875e9d80343e73cfb337b59e733fa0335490c60bacb9cfba57379099ab5801c`  
+		Last Modified: Sat, 19 Dec 2026 02:17:13 GMT  
+		Size: 19.8 MB (19791873 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a3d0160f4dacae8ad1c8e2ece22becd2a22a53ed9f4f70a9dc5353849932cd3`  
-		Last Modified: Tue, 24 Nov 2026 04:15:46 GMT  
-		Size: 3.3 KB (3326 bytes)  
+	-	`sha256:0eed4620a57a7d88e70f0f4412d620b0ea3fede4b0ab2bbb2e0037515c31bd49`  
+		Last Modified: Sat, 19 Dec 2026 02:17:13 GMT  
+		Size: 3.3 KB (3330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef177942cd00b14a48678a2bf2e76d4fb8835174dbb61e9967ab1a5d32600565`  
-		Last Modified: Tue, 24 Nov 2026 04:15:46 GMT  
-		Size: 4.9 MB (4908400 bytes)  
+	-	`sha256:d3ae53bdbb92ad364748b05896e9581e7685a0815e1d1825c8c7b9e3c794115f`  
+		Last Modified: Sat, 19 Dec 2026 02:17:13 GMT  
+		Size: 4.9 MB (4908513 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -650,23 +650,23 @@ CMD ["irssi"]
 ### `irssi:trixie` - unknown; unknown
 
 ```console
-$ docker pull irssi@sha256:d63988467f38e6a8b4b37d66e56e9782638d8ca9f3fb2ed48089b6fdfa7748b9
+$ docker pull irssi@sha256:acf59256c3f5e4782f0cee8f3dffbb37de9293ce8694d3004c3a7856ffaa5652
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5615403 bytes)**  
+-	Total Size: **5.6 MB (5623099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:97d5f9d66343af5972827d169d8cd809dde7209c905632ef054978a2ad3eb451`
+-	Image ID: `sha256:a62b184a1b74b7a2124471575ab8d8f3a7d933cf11eb60878fbc838c0a5dabee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:81dcfa5720947a2520da94d8bbb375346dc7d52dd6211693503c4a5f91083a04`  
-		Last Modified: Tue, 24 Nov 2026 04:15:46 GMT  
-		Size: 5.6 MB (5596753 bytes)  
+	-	`sha256:1031597ed11f28ce811bb32358771d5b1eb7b9eb1ce1b52e6fc7dba7f0dafa2d`  
+		Last Modified: Sat, 19 Dec 2026 02:17:13 GMT  
+		Size: 5.6 MB (5604448 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:9cbd62d5c6a484a15bfee26ff6bcc606f2ee42f8249117aeb90108a1e3685fd3`  
-		Last Modified: Tue, 24 Nov 2026 04:15:46 GMT  
-		Size: 18.6 KB (18650 bytes)  
+	-	`sha256:62e0c6859653d525ca3c8093867d03c54d8be0ea7494c00329887aa107828b74`  
+		Last Modified: Sat, 19 Dec 2026 02:17:13 GMT  
+		Size: 18.7 KB (18651 bytes)  
 		MIME: application/vnd.in-toto+json
