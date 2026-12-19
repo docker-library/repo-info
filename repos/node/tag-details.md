@@ -148,7 +148,7 @@
 ## `node:22`
 
 ```console
-$ docker pull node@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+$ docker pull node@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -459,98 +459,98 @@ $ docker pull node@sha256:9a51790dde5d88a7b0f3315e2832216e9ff0e9efa9f528dd370225
 ### `node:22` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:c76e5519e2968ae4b1f50d4730c6cb112d1411daf0b563c38a2c5b0438ca9bf9
+$ docker pull node@sha256:c97919ce38ac9972e66684f4afe7cd15bd54a82a384d4066d66488ef419a61f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **426.0 MB (426010002 bytes)**  
+-	Total Size: **425.8 MB (425841743 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b276e1561b63db2ee74779cde137932e182a26651f686a8c87fc904f449103a`
+-	Image ID: `sha256:af7b7db87e8dcd297fdb1888717c621f1d83cf2b1e6b9ec6edda69a206253f0e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:24 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91976a93a68e0cb0840902516957413ff5dd48fdc2810a684eeb0206c21d52`  
-		Last Modified: Wed, 09 Dec 2026 17:30:21 GMT  
-		Size: 61.5 MB (61510759 bytes)  
+	-	`sha256:690371234c535f097faf65e29bee6af3186aeb2b18f0ff27a07b2ee3e0db2b41`  
+		Last Modified: Sat, 19 Dec 2026 16:11:30 GMT  
+		Size: 61.5 MB (61510758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f3c630db92f6ced392cdbf665e51647d665b2d05bdbe8fb7e92e16419a45223`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 1.3 MB (1250672 bytes)  
+	-	`sha256:99f15201fab34876c46da4cce7fc3f1289c6e24c874876401d5692f94db60299`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 1.3 MB (1250671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0346c80209541073bf1a3d0f55a92fb520ced3f2065d5846e1eef6b16ba10e95`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 444.0 B  
+	-	`sha256:ccd8985eab18c62c0b43d396801eb7f580667ac1456cd5a7aa7c17f9f518848d`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:95351f4eb7096e9ed33140484e164a52b847439f78dbfdc1808a3141554b5ded
+$ docker pull node@sha256:2da28b4d9af17730a26fb6c938da977e617682d13abd6918cec212484cba0e37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16150839 bytes)**  
+-	Total Size: **16.4 MB (16382733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:097379273a02ca1a966a1535f218b29b13929ff02e354e3e80da1aed3c334762`
+-	Image ID: `sha256:0a5aaed05f42b677c372a883feacae831db565d93a9a97f60e82a3583d9f276a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fec9ef2ed5ac8160e78f856ec87c8ed0ad19812f946c8f4e9edf67bd497218ff`  
-		Last Modified: Wed, 09 Dec 2026 17:30:20 GMT  
-		Size: 16.1 MB (16127060 bytes)  
+	-	`sha256:abc8d2a289558613adde80b33bff29d4fe62e17a5c50993c720edd037924baf2`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 16.4 MB (16358954 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f81b6f369f7280906ca83a09d8983583e1a2dba881d8a31e19042edb2d06c3ce`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
+	-	`sha256:fdae8a5990d784bf3cda0670ab7bc9bec32381fdde914f36aee041ae39516398`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
 		Size: 23.8 KB (23779 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1742,7 +1742,7 @@ $ docker pull node@sha256:0ae43e1e8fc354714a30d0dc0cfc8313efa245a798bae88ce7f03e
 ## `node:22-bookworm`
 
 ```console
-$ docker pull node@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+$ docker pull node@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2053,98 +2053,98 @@ $ docker pull node@sha256:9a51790dde5d88a7b0f3315e2832216e9ff0e9efa9f528dd370225
 ### `node:22-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:c76e5519e2968ae4b1f50d4730c6cb112d1411daf0b563c38a2c5b0438ca9bf9
+$ docker pull node@sha256:c97919ce38ac9972e66684f4afe7cd15bd54a82a384d4066d66488ef419a61f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **426.0 MB (426010002 bytes)**  
+-	Total Size: **425.8 MB (425841743 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b276e1561b63db2ee74779cde137932e182a26651f686a8c87fc904f449103a`
+-	Image ID: `sha256:af7b7db87e8dcd297fdb1888717c621f1d83cf2b1e6b9ec6edda69a206253f0e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:24 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91976a93a68e0cb0840902516957413ff5dd48fdc2810a684eeb0206c21d52`  
-		Last Modified: Wed, 09 Dec 2026 17:30:21 GMT  
-		Size: 61.5 MB (61510759 bytes)  
+	-	`sha256:690371234c535f097faf65e29bee6af3186aeb2b18f0ff27a07b2ee3e0db2b41`  
+		Last Modified: Sat, 19 Dec 2026 16:11:30 GMT  
+		Size: 61.5 MB (61510758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f3c630db92f6ced392cdbf665e51647d665b2d05bdbe8fb7e92e16419a45223`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 1.3 MB (1250672 bytes)  
+	-	`sha256:99f15201fab34876c46da4cce7fc3f1289c6e24c874876401d5692f94db60299`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 1.3 MB (1250671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0346c80209541073bf1a3d0f55a92fb520ced3f2065d5846e1eef6b16ba10e95`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 444.0 B  
+	-	`sha256:ccd8985eab18c62c0b43d396801eb7f580667ac1456cd5a7aa7c17f9f518848d`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:95351f4eb7096e9ed33140484e164a52b847439f78dbfdc1808a3141554b5ded
+$ docker pull node@sha256:2da28b4d9af17730a26fb6c938da977e617682d13abd6918cec212484cba0e37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16150839 bytes)**  
+-	Total Size: **16.4 MB (16382733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:097379273a02ca1a966a1535f218b29b13929ff02e354e3e80da1aed3c334762`
+-	Image ID: `sha256:0a5aaed05f42b677c372a883feacae831db565d93a9a97f60e82a3583d9f276a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fec9ef2ed5ac8160e78f856ec87c8ed0ad19812f946c8f4e9edf67bd497218ff`  
-		Last Modified: Wed, 09 Dec 2026 17:30:20 GMT  
-		Size: 16.1 MB (16127060 bytes)  
+	-	`sha256:abc8d2a289558613adde80b33bff29d4fe62e17a5c50993c720edd037924baf2`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 16.4 MB (16358954 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f81b6f369f7280906ca83a09d8983583e1a2dba881d8a31e19042edb2d06c3ce`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
+	-	`sha256:fdae8a5990d784bf3cda0670ab7bc9bec32381fdde914f36aee041ae39516398`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
 		Size: 23.8 KB (23779 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2825,7 +2825,7 @@ $ docker pull node@sha256:e546a1ca9e0b7d7bc7664f4d6a22df9319e1a394bc06da287902fc
 ## `node:22-trixie`
 
 ```console
-$ docker pull node@sha256:8c4498b52295b9da90f3608e31335c4b1a352886594a3a7fd66d5119b35b7704
+$ docker pull node@sha256:797b650165d4bcb42a5b09cf1322cd75269a46d9aa4c7dcfae4442f30b0380ea
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3038,98 +3038,98 @@ $ docker pull node@sha256:34a50792d426b4cc1c07f53ba7b4ba3ee6e3a0ca1d13b4e6f60f13
 ### `node:22-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:1d6403381517912e5f3ff15dfa6b25e38bd8964d6e7cff605e712e553d95f021
+$ docker pull node@sha256:1c2883ea6bd901233e15b0560c2073382d52101be11b569f9d026f7ba7f79873
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **454.5 MB (454483268 bytes)**  
+-	Total Size: **449.0 MB (449012220 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:39a3d8da3857566f1d8a1aedabd4751addd4126c24c4f92b87bafadcdaad1051`
+-	Image ID: `sha256:20b36b2a78368b1f2ee8dfb53783905f0c04a044e518c8152621cfa00a6bf585`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:01 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5773f07acb509abbd31d4d03d796db09c40d09a6fc7202f517633f72b14d3c5`  
-		Last Modified: Fri, 04 Dec 2026 22:34:01 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6435c8da106c94876d4411f498a7e6b4dcac711c7f9d61858aebfea3c1d2f8f4`  
-		Last Modified: Wed, 09 Dec 2026 17:31:53 GMT  
-		Size: 61.5 MB (61510753 bytes)  
+	-	`sha256:c24f0d195bc24ea1331a462088108db723a6c5d43d007b0323445bca7130dc80`  
+		Last Modified: Sat, 19 Dec 2026 16:13:09 GMT  
+		Size: 61.5 MB (61510757 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:290af558c857d043670d6ded870240e1e0495599a16e90f34298b0dd83861a3a`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
-		Size: 1.3 MB (1250675 bytes)  
+	-	`sha256:35ab973a181774b0c72003979624db5d56309d97b2ab166c8a54bc46591687d9`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
+		Size: 1.3 MB (1250677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:35dacd1074f1da4c0266a495cfb75a0913deeb8fb58446a05d3ee2212ad74e1a`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
-		Size: 448.0 B  
+	-	`sha256:e6b3ea1783c3004c438f1bb76e3193b82e23e2ad5874279b56202cfccad374f0`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
+		Size: 449.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:69d62b4bae2a936cd06ce096a5c9381236cc05b35db1ac986056de6a2ddb1f2f
+$ docker pull node@sha256:c6792e4f4ac618d1e3b495c0485c6372c7d6fc20e367bba64aa1cc22b392f277
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.5 MB (17493008 bytes)**  
+-	Total Size: **17.8 MB (17799818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d70412dbbef8b805a9890993a2d32c71d0e8e150f1e64bd2a71a5b1b37c8a5bf`
+-	Image ID: `sha256:6d759ebdf520f9fb5113cf83090df933b19e1c757d954aa664929fdf35ee23d2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:411ad7c1402546bdafe719eab3ec47ba901f6fb88a2d3e10547393cb03a221ec`  
-		Last Modified: Wed, 09 Dec 2026 17:31:52 GMT  
-		Size: 17.5 MB (17470444 bytes)  
+	-	`sha256:9b920d3b61fb1e4edf28523cf391151153adc99372f391d208195154fbb42eee`  
+		Last Modified: Sat, 19 Dec 2026 16:13:08 GMT  
+		Size: 17.8 MB (17777254 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2d101831f8fb66ece732feda2d812c8063af5032b31a91344c3e42432e53e896`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
+	-	`sha256:e7234ff89015e42099eb265cfe783af2d29cf03196072affd8b2d72e3ff223d2`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
 		Size: 22.6 KB (22564 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3571,7 +3571,7 @@ $ docker pull node@sha256:f06939e116037b6e32b7f5db96d74414c430ae45c3f8152747a00e
 ## `node:22.24`
 
 ```console
-$ docker pull node@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+$ docker pull node@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3882,98 +3882,98 @@ $ docker pull node@sha256:9a51790dde5d88a7b0f3315e2832216e9ff0e9efa9f528dd370225
 ### `node:22.24` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:c76e5519e2968ae4b1f50d4730c6cb112d1411daf0b563c38a2c5b0438ca9bf9
+$ docker pull node@sha256:c97919ce38ac9972e66684f4afe7cd15bd54a82a384d4066d66488ef419a61f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **426.0 MB (426010002 bytes)**  
+-	Total Size: **425.8 MB (425841743 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b276e1561b63db2ee74779cde137932e182a26651f686a8c87fc904f449103a`
+-	Image ID: `sha256:af7b7db87e8dcd297fdb1888717c621f1d83cf2b1e6b9ec6edda69a206253f0e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:24 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91976a93a68e0cb0840902516957413ff5dd48fdc2810a684eeb0206c21d52`  
-		Last Modified: Wed, 09 Dec 2026 17:30:21 GMT  
-		Size: 61.5 MB (61510759 bytes)  
+	-	`sha256:690371234c535f097faf65e29bee6af3186aeb2b18f0ff27a07b2ee3e0db2b41`  
+		Last Modified: Sat, 19 Dec 2026 16:11:30 GMT  
+		Size: 61.5 MB (61510758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f3c630db92f6ced392cdbf665e51647d665b2d05bdbe8fb7e92e16419a45223`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 1.3 MB (1250672 bytes)  
+	-	`sha256:99f15201fab34876c46da4cce7fc3f1289c6e24c874876401d5692f94db60299`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 1.3 MB (1250671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0346c80209541073bf1a3d0f55a92fb520ced3f2065d5846e1eef6b16ba10e95`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 444.0 B  
+	-	`sha256:ccd8985eab18c62c0b43d396801eb7f580667ac1456cd5a7aa7c17f9f518848d`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.24` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:95351f4eb7096e9ed33140484e164a52b847439f78dbfdc1808a3141554b5ded
+$ docker pull node@sha256:2da28b4d9af17730a26fb6c938da977e617682d13abd6918cec212484cba0e37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16150839 bytes)**  
+-	Total Size: **16.4 MB (16382733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:097379273a02ca1a966a1535f218b29b13929ff02e354e3e80da1aed3c334762`
+-	Image ID: `sha256:0a5aaed05f42b677c372a883feacae831db565d93a9a97f60e82a3583d9f276a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fec9ef2ed5ac8160e78f856ec87c8ed0ad19812f946c8f4e9edf67bd497218ff`  
-		Last Modified: Wed, 09 Dec 2026 17:30:20 GMT  
-		Size: 16.1 MB (16127060 bytes)  
+	-	`sha256:abc8d2a289558613adde80b33bff29d4fe62e17a5c50993c720edd037924baf2`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 16.4 MB (16358954 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f81b6f369f7280906ca83a09d8983583e1a2dba881d8a31e19042edb2d06c3ce`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
+	-	`sha256:fdae8a5990d784bf3cda0670ab7bc9bec32381fdde914f36aee041ae39516398`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
 		Size: 23.8 KB (23779 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5165,7 +5165,7 @@ $ docker pull node@sha256:0ae43e1e8fc354714a30d0dc0cfc8313efa245a798bae88ce7f03e
 ## `node:22.24-bookworm`
 
 ```console
-$ docker pull node@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+$ docker pull node@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5476,98 +5476,98 @@ $ docker pull node@sha256:9a51790dde5d88a7b0f3315e2832216e9ff0e9efa9f528dd370225
 ### `node:22.24-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:c76e5519e2968ae4b1f50d4730c6cb112d1411daf0b563c38a2c5b0438ca9bf9
+$ docker pull node@sha256:c97919ce38ac9972e66684f4afe7cd15bd54a82a384d4066d66488ef419a61f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **426.0 MB (426010002 bytes)**  
+-	Total Size: **425.8 MB (425841743 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b276e1561b63db2ee74779cde137932e182a26651f686a8c87fc904f449103a`
+-	Image ID: `sha256:af7b7db87e8dcd297fdb1888717c621f1d83cf2b1e6b9ec6edda69a206253f0e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:24 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91976a93a68e0cb0840902516957413ff5dd48fdc2810a684eeb0206c21d52`  
-		Last Modified: Wed, 09 Dec 2026 17:30:21 GMT  
-		Size: 61.5 MB (61510759 bytes)  
+	-	`sha256:690371234c535f097faf65e29bee6af3186aeb2b18f0ff27a07b2ee3e0db2b41`  
+		Last Modified: Sat, 19 Dec 2026 16:11:30 GMT  
+		Size: 61.5 MB (61510758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f3c630db92f6ced392cdbf665e51647d665b2d05bdbe8fb7e92e16419a45223`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 1.3 MB (1250672 bytes)  
+	-	`sha256:99f15201fab34876c46da4cce7fc3f1289c6e24c874876401d5692f94db60299`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 1.3 MB (1250671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0346c80209541073bf1a3d0f55a92fb520ced3f2065d5846e1eef6b16ba10e95`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 444.0 B  
+	-	`sha256:ccd8985eab18c62c0b43d396801eb7f580667ac1456cd5a7aa7c17f9f518848d`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.24-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:95351f4eb7096e9ed33140484e164a52b847439f78dbfdc1808a3141554b5ded
+$ docker pull node@sha256:2da28b4d9af17730a26fb6c938da977e617682d13abd6918cec212484cba0e37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16150839 bytes)**  
+-	Total Size: **16.4 MB (16382733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:097379273a02ca1a966a1535f218b29b13929ff02e354e3e80da1aed3c334762`
+-	Image ID: `sha256:0a5aaed05f42b677c372a883feacae831db565d93a9a97f60e82a3583d9f276a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fec9ef2ed5ac8160e78f856ec87c8ed0ad19812f946c8f4e9edf67bd497218ff`  
-		Last Modified: Wed, 09 Dec 2026 17:30:20 GMT  
-		Size: 16.1 MB (16127060 bytes)  
+	-	`sha256:abc8d2a289558613adde80b33bff29d4fe62e17a5c50993c720edd037924baf2`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 16.4 MB (16358954 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f81b6f369f7280906ca83a09d8983583e1a2dba881d8a31e19042edb2d06c3ce`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
+	-	`sha256:fdae8a5990d784bf3cda0670ab7bc9bec32381fdde914f36aee041ae39516398`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
 		Size: 23.8 KB (23779 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6248,7 +6248,7 @@ $ docker pull node@sha256:e546a1ca9e0b7d7bc7664f4d6a22df9319e1a394bc06da287902fc
 ## `node:22.24-trixie`
 
 ```console
-$ docker pull node@sha256:8c4498b52295b9da90f3608e31335c4b1a352886594a3a7fd66d5119b35b7704
+$ docker pull node@sha256:797b650165d4bcb42a5b09cf1322cd75269a46d9aa4c7dcfae4442f30b0380ea
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6461,98 +6461,98 @@ $ docker pull node@sha256:34a50792d426b4cc1c07f53ba7b4ba3ee6e3a0ca1d13b4e6f60f13
 ### `node:22.24-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:1d6403381517912e5f3ff15dfa6b25e38bd8964d6e7cff605e712e553d95f021
+$ docker pull node@sha256:1c2883ea6bd901233e15b0560c2073382d52101be11b569f9d026f7ba7f79873
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **454.5 MB (454483268 bytes)**  
+-	Total Size: **449.0 MB (449012220 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:39a3d8da3857566f1d8a1aedabd4751addd4126c24c4f92b87bafadcdaad1051`
+-	Image ID: `sha256:20b36b2a78368b1f2ee8dfb53783905f0c04a044e518c8152621cfa00a6bf585`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:01 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5773f07acb509abbd31d4d03d796db09c40d09a6fc7202f517633f72b14d3c5`  
-		Last Modified: Fri, 04 Dec 2026 22:34:01 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6435c8da106c94876d4411f498a7e6b4dcac711c7f9d61858aebfea3c1d2f8f4`  
-		Last Modified: Wed, 09 Dec 2026 17:31:53 GMT  
-		Size: 61.5 MB (61510753 bytes)  
+	-	`sha256:c24f0d195bc24ea1331a462088108db723a6c5d43d007b0323445bca7130dc80`  
+		Last Modified: Sat, 19 Dec 2026 16:13:09 GMT  
+		Size: 61.5 MB (61510757 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:290af558c857d043670d6ded870240e1e0495599a16e90f34298b0dd83861a3a`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
-		Size: 1.3 MB (1250675 bytes)  
+	-	`sha256:35ab973a181774b0c72003979624db5d56309d97b2ab166c8a54bc46591687d9`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
+		Size: 1.3 MB (1250677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:35dacd1074f1da4c0266a495cfb75a0913deeb8fb58446a05d3ee2212ad74e1a`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
-		Size: 448.0 B  
+	-	`sha256:e6b3ea1783c3004c438f1bb76e3193b82e23e2ad5874279b56202cfccad374f0`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
+		Size: 449.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.24-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:69d62b4bae2a936cd06ce096a5c9381236cc05b35db1ac986056de6a2ddb1f2f
+$ docker pull node@sha256:c6792e4f4ac618d1e3b495c0485c6372c7d6fc20e367bba64aa1cc22b392f277
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.5 MB (17493008 bytes)**  
+-	Total Size: **17.8 MB (17799818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d70412dbbef8b805a9890993a2d32c71d0e8e150f1e64bd2a71a5b1b37c8a5bf`
+-	Image ID: `sha256:6d759ebdf520f9fb5113cf83090df933b19e1c757d954aa664929fdf35ee23d2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:411ad7c1402546bdafe719eab3ec47ba901f6fb88a2d3e10547393cb03a221ec`  
-		Last Modified: Wed, 09 Dec 2026 17:31:52 GMT  
-		Size: 17.5 MB (17470444 bytes)  
+	-	`sha256:9b920d3b61fb1e4edf28523cf391151153adc99372f391d208195154fbb42eee`  
+		Last Modified: Sat, 19 Dec 2026 16:13:08 GMT  
+		Size: 17.8 MB (17777254 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2d101831f8fb66ece732feda2d812c8063af5032b31a91344c3e42432e53e896`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
+	-	`sha256:e7234ff89015e42099eb265cfe783af2d29cf03196072affd8b2d72e3ff223d2`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
 		Size: 22.6 KB (22564 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6994,7 +6994,7 @@ $ docker pull node@sha256:f06939e116037b6e32b7f5db96d74414c430ae45c3f8152747a00e
 ## `node:22.24.0`
 
 ```console
-$ docker pull node@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+$ docker pull node@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7305,98 +7305,98 @@ $ docker pull node@sha256:9a51790dde5d88a7b0f3315e2832216e9ff0e9efa9f528dd370225
 ### `node:22.24.0` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:c76e5519e2968ae4b1f50d4730c6cb112d1411daf0b563c38a2c5b0438ca9bf9
+$ docker pull node@sha256:c97919ce38ac9972e66684f4afe7cd15bd54a82a384d4066d66488ef419a61f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **426.0 MB (426010002 bytes)**  
+-	Total Size: **425.8 MB (425841743 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b276e1561b63db2ee74779cde137932e182a26651f686a8c87fc904f449103a`
+-	Image ID: `sha256:af7b7db87e8dcd297fdb1888717c621f1d83cf2b1e6b9ec6edda69a206253f0e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:24 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91976a93a68e0cb0840902516957413ff5dd48fdc2810a684eeb0206c21d52`  
-		Last Modified: Wed, 09 Dec 2026 17:30:21 GMT  
-		Size: 61.5 MB (61510759 bytes)  
+	-	`sha256:690371234c535f097faf65e29bee6af3186aeb2b18f0ff27a07b2ee3e0db2b41`  
+		Last Modified: Sat, 19 Dec 2026 16:11:30 GMT  
+		Size: 61.5 MB (61510758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f3c630db92f6ced392cdbf665e51647d665b2d05bdbe8fb7e92e16419a45223`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 1.3 MB (1250672 bytes)  
+	-	`sha256:99f15201fab34876c46da4cce7fc3f1289c6e24c874876401d5692f94db60299`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 1.3 MB (1250671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0346c80209541073bf1a3d0f55a92fb520ced3f2065d5846e1eef6b16ba10e95`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 444.0 B  
+	-	`sha256:ccd8985eab18c62c0b43d396801eb7f580667ac1456cd5a7aa7c17f9f518848d`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.24.0` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:95351f4eb7096e9ed33140484e164a52b847439f78dbfdc1808a3141554b5ded
+$ docker pull node@sha256:2da28b4d9af17730a26fb6c938da977e617682d13abd6918cec212484cba0e37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16150839 bytes)**  
+-	Total Size: **16.4 MB (16382733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:097379273a02ca1a966a1535f218b29b13929ff02e354e3e80da1aed3c334762`
+-	Image ID: `sha256:0a5aaed05f42b677c372a883feacae831db565d93a9a97f60e82a3583d9f276a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fec9ef2ed5ac8160e78f856ec87c8ed0ad19812f946c8f4e9edf67bd497218ff`  
-		Last Modified: Wed, 09 Dec 2026 17:30:20 GMT  
-		Size: 16.1 MB (16127060 bytes)  
+	-	`sha256:abc8d2a289558613adde80b33bff29d4fe62e17a5c50993c720edd037924baf2`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 16.4 MB (16358954 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f81b6f369f7280906ca83a09d8983583e1a2dba881d8a31e19042edb2d06c3ce`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
+	-	`sha256:fdae8a5990d784bf3cda0670ab7bc9bec32381fdde914f36aee041ae39516398`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
 		Size: 23.8 KB (23779 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8588,7 +8588,7 @@ $ docker pull node@sha256:0ae43e1e8fc354714a30d0dc0cfc8313efa245a798bae88ce7f03e
 ## `node:22.24.0-bookworm`
 
 ```console
-$ docker pull node@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+$ docker pull node@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8899,98 +8899,98 @@ $ docker pull node@sha256:9a51790dde5d88a7b0f3315e2832216e9ff0e9efa9f528dd370225
 ### `node:22.24.0-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:c76e5519e2968ae4b1f50d4730c6cb112d1411daf0b563c38a2c5b0438ca9bf9
+$ docker pull node@sha256:c97919ce38ac9972e66684f4afe7cd15bd54a82a384d4066d66488ef419a61f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **426.0 MB (426010002 bytes)**  
+-	Total Size: **425.8 MB (425841743 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b276e1561b63db2ee74779cde137932e182a26651f686a8c87fc904f449103a`
+-	Image ID: `sha256:af7b7db87e8dcd297fdb1888717c621f1d83cf2b1e6b9ec6edda69a206253f0e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:24 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91976a93a68e0cb0840902516957413ff5dd48fdc2810a684eeb0206c21d52`  
-		Last Modified: Wed, 09 Dec 2026 17:30:21 GMT  
-		Size: 61.5 MB (61510759 bytes)  
+	-	`sha256:690371234c535f097faf65e29bee6af3186aeb2b18f0ff27a07b2ee3e0db2b41`  
+		Last Modified: Sat, 19 Dec 2026 16:11:30 GMT  
+		Size: 61.5 MB (61510758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f3c630db92f6ced392cdbf665e51647d665b2d05bdbe8fb7e92e16419a45223`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 1.3 MB (1250672 bytes)  
+	-	`sha256:99f15201fab34876c46da4cce7fc3f1289c6e24c874876401d5692f94db60299`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 1.3 MB (1250671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0346c80209541073bf1a3d0f55a92fb520ced3f2065d5846e1eef6b16ba10e95`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 444.0 B  
+	-	`sha256:ccd8985eab18c62c0b43d396801eb7f580667ac1456cd5a7aa7c17f9f518848d`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.24.0-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:95351f4eb7096e9ed33140484e164a52b847439f78dbfdc1808a3141554b5ded
+$ docker pull node@sha256:2da28b4d9af17730a26fb6c938da977e617682d13abd6918cec212484cba0e37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16150839 bytes)**  
+-	Total Size: **16.4 MB (16382733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:097379273a02ca1a966a1535f218b29b13929ff02e354e3e80da1aed3c334762`
+-	Image ID: `sha256:0a5aaed05f42b677c372a883feacae831db565d93a9a97f60e82a3583d9f276a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fec9ef2ed5ac8160e78f856ec87c8ed0ad19812f946c8f4e9edf67bd497218ff`  
-		Last Modified: Wed, 09 Dec 2026 17:30:20 GMT  
-		Size: 16.1 MB (16127060 bytes)  
+	-	`sha256:abc8d2a289558613adde80b33bff29d4fe62e17a5c50993c720edd037924baf2`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 16.4 MB (16358954 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f81b6f369f7280906ca83a09d8983583e1a2dba881d8a31e19042edb2d06c3ce`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
+	-	`sha256:fdae8a5990d784bf3cda0670ab7bc9bec32381fdde914f36aee041ae39516398`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
 		Size: 23.8 KB (23779 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9671,7 +9671,7 @@ $ docker pull node@sha256:e546a1ca9e0b7d7bc7664f4d6a22df9319e1a394bc06da287902fc
 ## `node:22.24.0-trixie`
 
 ```console
-$ docker pull node@sha256:8c4498b52295b9da90f3608e31335c4b1a352886594a3a7fd66d5119b35b7704
+$ docker pull node@sha256:797b650165d4bcb42a5b09cf1322cd75269a46d9aa4c7dcfae4442f30b0380ea
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9884,98 +9884,98 @@ $ docker pull node@sha256:34a50792d426b4cc1c07f53ba7b4ba3ee6e3a0ca1d13b4e6f60f13
 ### `node:22.24.0-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:1d6403381517912e5f3ff15dfa6b25e38bd8964d6e7cff605e712e553d95f021
+$ docker pull node@sha256:1c2883ea6bd901233e15b0560c2073382d52101be11b569f9d026f7ba7f79873
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **454.5 MB (454483268 bytes)**  
+-	Total Size: **449.0 MB (449012220 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:39a3d8da3857566f1d8a1aedabd4751addd4126c24c4f92b87bafadcdaad1051`
+-	Image ID: `sha256:20b36b2a78368b1f2ee8dfb53783905f0c04a044e518c8152621cfa00a6bf585`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:01 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5773f07acb509abbd31d4d03d796db09c40d09a6fc7202f517633f72b14d3c5`  
-		Last Modified: Fri, 04 Dec 2026 22:34:01 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6435c8da106c94876d4411f498a7e6b4dcac711c7f9d61858aebfea3c1d2f8f4`  
-		Last Modified: Wed, 09 Dec 2026 17:31:53 GMT  
-		Size: 61.5 MB (61510753 bytes)  
+	-	`sha256:c24f0d195bc24ea1331a462088108db723a6c5d43d007b0323445bca7130dc80`  
+		Last Modified: Sat, 19 Dec 2026 16:13:09 GMT  
+		Size: 61.5 MB (61510757 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:290af558c857d043670d6ded870240e1e0495599a16e90f34298b0dd83861a3a`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
-		Size: 1.3 MB (1250675 bytes)  
+	-	`sha256:35ab973a181774b0c72003979624db5d56309d97b2ab166c8a54bc46591687d9`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
+		Size: 1.3 MB (1250677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:35dacd1074f1da4c0266a495cfb75a0913deeb8fb58446a05d3ee2212ad74e1a`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
-		Size: 448.0 B  
+	-	`sha256:e6b3ea1783c3004c438f1bb76e3193b82e23e2ad5874279b56202cfccad374f0`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
+		Size: 449.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:22.24.0-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:69d62b4bae2a936cd06ce096a5c9381236cc05b35db1ac986056de6a2ddb1f2f
+$ docker pull node@sha256:c6792e4f4ac618d1e3b495c0485c6372c7d6fc20e367bba64aa1cc22b392f277
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.5 MB (17493008 bytes)**  
+-	Total Size: **17.8 MB (17799818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d70412dbbef8b805a9890993a2d32c71d0e8e150f1e64bd2a71a5b1b37c8a5bf`
+-	Image ID: `sha256:6d759ebdf520f9fb5113cf83090df933b19e1c757d954aa664929fdf35ee23d2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:411ad7c1402546bdafe719eab3ec47ba901f6fb88a2d3e10547393cb03a221ec`  
-		Last Modified: Wed, 09 Dec 2026 17:31:52 GMT  
-		Size: 17.5 MB (17470444 bytes)  
+	-	`sha256:9b920d3b61fb1e4edf28523cf391151153adc99372f391d208195154fbb42eee`  
+		Last Modified: Sat, 19 Dec 2026 16:13:08 GMT  
+		Size: 17.8 MB (17777254 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2d101831f8fb66ece732feda2d812c8063af5032b31a91344c3e42432e53e896`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
+	-	`sha256:e7234ff89015e42099eb265cfe783af2d29cf03196072affd8b2d72e3ff223d2`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
 		Size: 22.6 KB (22564 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10417,7 +10417,7 @@ $ docker pull node@sha256:f06939e116037b6e32b7f5db96d74414c430ae45c3f8152747a00e
 ## `node:24`
 
 ```console
-$ docker pull node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+$ docker pull node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10628,99 +10628,99 @@ $ docker pull node@sha256:f1bdfbd4454cc63bc46b878fd2218a1dd6eb90e5861694ffdcfe24
 ### `node:24` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:3a4ca477a63873a6b44d97b85a94b82e7e1bf95a90fcf26db8a1469032124170
+$ docker pull node@sha256:27b3b59202eedcfdd921f8d3055125ea4da016372c709d7c120080965d5c9889
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **427.5 MB (427513297 bytes)**  
+-	Total Size: **427.3 MB (427345078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ab58741ea8e03669cde7b160ef83e8bb7adb07792aa44b3f1a5c3380af0f61b7`
+-	Image ID: `sha256:cedc13457528d97ffba36163514fdd01adbc279ae97f7187467c48423d16e586`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e6b6e089c77153d94919a6e0a944827f34dad3fdcbc647241efed2a0eae916`  
-		Last Modified: Wed, 09 Dec 2026 17:27:09 GMT  
-		Size: 63.0 MB (63014050 bytes)  
+	-	`sha256:6da5cc3ba564f8fe6455dbac51ed7766af957f792cab6c2e858dcf3984385228`  
+		Last Modified: Sat, 19 Dec 2026 16:08:23 GMT  
+		Size: 63.0 MB (63014088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7933cfb1e1f1dc634057475edfdc4b486e95331dc2343719770c87da2a492318`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 1.3 MB (1250674 bytes)  
+	-	`sha256:3f2636efe37154563e27c89909bb2679d943764d61f004e0dbb4893141b70e85`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 1.3 MB (1250675 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a7fad2fdef8d2d815902beffb77811b9bd5add8a9ff6fbd7b951b29144bb46c`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
+	-	`sha256:f0dfea970b6265000a5a31d71df6bd749a7c15425a4311770f3c5fc30de81a8c`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:192e6811597054b4c7173dedd3d5acfda17b5b559aeb32db909c1fae6c9d2b26
+$ docker pull node@sha256:ba2f1cb839a362a7715efb7b6a2c6b69906d1e0f0f4ca3795f7106224140df57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.1 MB (16081673 bytes)**  
+-	Total Size: **16.3 MB (16305885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c444edfa8545e90d85aecdc1528c806af8403baa4c24e9fa12dd4f8fdea3d1d7`
+-	Image ID: `sha256:1f19d4c711eb11ad42ab9e7866aa623d4b09b72ffcacd169441ae4adee5cdab6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:388685919fa253bff119a61f3d4f63aab498dab5017a4b96177aa204d57ba8f2`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 16.1 MB (16057981 bytes)  
+	-	`sha256:0602cd461dcc46306ce98b20621aae0fd4323a328b94eec891d6659cbdad3e51`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 16.3 MB (16282194 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5c5d7f20f36a19b30a210e1cc5df4a20fa705035e73c960de665e6f3a7f4c442`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
-		Size: 23.7 KB (23692 bytes)  
+	-	`sha256:12c4578e3c1343f9f6565e612cfa30d9f370be8ab465f5ec891974cd48d88303`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
+		Size: 23.7 KB (23691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24-alpine`
@@ -11455,7 +11455,7 @@ $ docker pull node@sha256:78e58ce21c836ec6c5344cb0789888cbaef06c0f37a6270ac02a66
 ## `node:24-bookworm`
 
 ```console
-$ docker pull node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+$ docker pull node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11666,99 +11666,99 @@ $ docker pull node@sha256:f1bdfbd4454cc63bc46b878fd2218a1dd6eb90e5861694ffdcfe24
 ### `node:24-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:3a4ca477a63873a6b44d97b85a94b82e7e1bf95a90fcf26db8a1469032124170
+$ docker pull node@sha256:27b3b59202eedcfdd921f8d3055125ea4da016372c709d7c120080965d5c9889
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **427.5 MB (427513297 bytes)**  
+-	Total Size: **427.3 MB (427345078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ab58741ea8e03669cde7b160ef83e8bb7adb07792aa44b3f1a5c3380af0f61b7`
+-	Image ID: `sha256:cedc13457528d97ffba36163514fdd01adbc279ae97f7187467c48423d16e586`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e6b6e089c77153d94919a6e0a944827f34dad3fdcbc647241efed2a0eae916`  
-		Last Modified: Wed, 09 Dec 2026 17:27:09 GMT  
-		Size: 63.0 MB (63014050 bytes)  
+	-	`sha256:6da5cc3ba564f8fe6455dbac51ed7766af957f792cab6c2e858dcf3984385228`  
+		Last Modified: Sat, 19 Dec 2026 16:08:23 GMT  
+		Size: 63.0 MB (63014088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7933cfb1e1f1dc634057475edfdc4b486e95331dc2343719770c87da2a492318`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 1.3 MB (1250674 bytes)  
+	-	`sha256:3f2636efe37154563e27c89909bb2679d943764d61f004e0dbb4893141b70e85`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 1.3 MB (1250675 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a7fad2fdef8d2d815902beffb77811b9bd5add8a9ff6fbd7b951b29144bb46c`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
+	-	`sha256:f0dfea970b6265000a5a31d71df6bd749a7c15425a4311770f3c5fc30de81a8c`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:192e6811597054b4c7173dedd3d5acfda17b5b559aeb32db909c1fae6c9d2b26
+$ docker pull node@sha256:ba2f1cb839a362a7715efb7b6a2c6b69906d1e0f0f4ca3795f7106224140df57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.1 MB (16081673 bytes)**  
+-	Total Size: **16.3 MB (16305885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c444edfa8545e90d85aecdc1528c806af8403baa4c24e9fa12dd4f8fdea3d1d7`
+-	Image ID: `sha256:1f19d4c711eb11ad42ab9e7866aa623d4b09b72ffcacd169441ae4adee5cdab6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:388685919fa253bff119a61f3d4f63aab498dab5017a4b96177aa204d57ba8f2`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 16.1 MB (16057981 bytes)  
+	-	`sha256:0602cd461dcc46306ce98b20621aae0fd4323a328b94eec891d6659cbdad3e51`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 16.3 MB (16282194 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5c5d7f20f36a19b30a210e1cc5df4a20fa705035e73c960de665e6f3a7f4c442`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
-		Size: 23.7 KB (23692 bytes)  
+	-	`sha256:12c4578e3c1343f9f6565e612cfa30d9f370be8ab465f5ec891974cd48d88303`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
+		Size: 23.7 KB (23691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24-bookworm-slim`
@@ -12274,7 +12274,7 @@ $ docker pull node@sha256:ddf587246af90045391230e89f0f2a6ed723bd437766f36250e30b
 ## `node:24-trixie`
 
 ```console
-$ docker pull node@sha256:49393d610466875753327931c2ec7828aafb81a6c4b143b92a0c3cda929ea0be
+$ docker pull node@sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12487,99 +12487,99 @@ $ docker pull node@sha256:0afdb8b1b9976800524feef8b7fdd36b9de012409405a0f8c9ba65
 ### `node:24-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:5c05acc0d68d166ba15df79a4674fce2ad5bee09e0fb60c29f3912c9b77b4886
+$ docker pull node@sha256:1c9724fa73b63adf5f6916edd2c47988d9557d7bc9743da988f8763624781546
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **456.0 MB (455986530 bytes)**  
+-	Total Size: **450.5 MB (450515527 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4879b78af7d55f0a05028e75b4b2d3d839883038ad24a2ee41aef22eb75f452`
+-	Image ID: `sha256:d14677df7eb28d8c8b938edc2c96ef823d74f7800b5c7e2bae882af162ff66e4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5773f07acb509abbd31d4d03d796db09c40d09a6fc7202f517633f72b14d3c5`  
-		Last Modified: Fri, 04 Dec 2026 22:34:01 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c8f3b22d08bda710a1da1d729648f4fdb0bb6ff8be4c08de02809b6d5b2419f`  
-		Last Modified: Wed, 09 Dec 2026 17:28:46 GMT  
-		Size: 63.0 MB (63014014 bytes)  
+	-	`sha256:052dd616c3c3d6e835672d2d75e74388d128f22c55b5fce4350539c8cc38bc47`  
+		Last Modified: Sat, 19 Dec 2026 16:09:52 GMT  
+		Size: 63.0 MB (63014070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:799245739bcce0cc23234f04e8f5252816291429bbee52181369a9783e030afa`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
-		Size: 1.3 MB (1250678 bytes)  
+	-	`sha256:f1b9a92b1672e56a19d1873f0960db3e61105f872642ffda3e52677437a49ff4`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 1.3 MB (1250674 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32ca34544f79a2ef17675de6624a211e1e392b62cd4004ef43f39c23f7c96e64`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
+	-	`sha256:a5cc22b4f460c9494930a9095cabd69101ca5ec24dc97821bec6865b8ffe0837`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:542db2823343067831603cbb19d11868e8efb6d228111a3ea37982702a8bed43
+$ docker pull node@sha256:4eae28fb6a83677643d030074c958237b8fb7fba76deec9d3762c41df370d9e5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.4 MB (17423929 bytes)**  
+-	Total Size: **17.7 MB (17723057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:193e9f860d7def4e6721beb68f632e90179e22772e1a4a7320dfbab9648824c0`
+-	Image ID: `sha256:e7d4b1f0f6c1583449999d45c43da20555c1d6b6607044675c377253826ac52e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cc477a735956cba7e30913b5a2e5a586776b6bf8d505fb17898228e11d05324b`  
-		Last Modified: Wed, 09 Dec 2026 17:28:44 GMT  
-		Size: 17.4 MB (17401357 bytes)  
+	-	`sha256:1c2f0445681b0bb9551d680d59be9fc21d182450b9493ed0ad72b443590830cc`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 17.7 MB (17700486 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b374628f474c350be0fe454d500dcad401a66e51edf6f37ae4e0556b843af5df`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
-		Size: 22.6 KB (22572 bytes)  
+	-	`sha256:8a0df210754862de9236e79ed86f06a3cfaee44205ba89c1b7c61d3ffbf749d5`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 22.6 KB (22571 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24-trixie` - linux; s390x
@@ -13020,7 +13020,7 @@ $ docker pull node@sha256:11a59807ff9def17c7cdabfaeb8ee284119866cad64c2df72ec7f0
 ## `node:24.24`
 
 ```console
-$ docker pull node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+$ docker pull node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13231,99 +13231,99 @@ $ docker pull node@sha256:f1bdfbd4454cc63bc46b878fd2218a1dd6eb90e5861694ffdcfe24
 ### `node:24.24` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:3a4ca477a63873a6b44d97b85a94b82e7e1bf95a90fcf26db8a1469032124170
+$ docker pull node@sha256:27b3b59202eedcfdd921f8d3055125ea4da016372c709d7c120080965d5c9889
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **427.5 MB (427513297 bytes)**  
+-	Total Size: **427.3 MB (427345078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ab58741ea8e03669cde7b160ef83e8bb7adb07792aa44b3f1a5c3380af0f61b7`
+-	Image ID: `sha256:cedc13457528d97ffba36163514fdd01adbc279ae97f7187467c48423d16e586`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e6b6e089c77153d94919a6e0a944827f34dad3fdcbc647241efed2a0eae916`  
-		Last Modified: Wed, 09 Dec 2026 17:27:09 GMT  
-		Size: 63.0 MB (63014050 bytes)  
+	-	`sha256:6da5cc3ba564f8fe6455dbac51ed7766af957f792cab6c2e858dcf3984385228`  
+		Last Modified: Sat, 19 Dec 2026 16:08:23 GMT  
+		Size: 63.0 MB (63014088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7933cfb1e1f1dc634057475edfdc4b486e95331dc2343719770c87da2a492318`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 1.3 MB (1250674 bytes)  
+	-	`sha256:3f2636efe37154563e27c89909bb2679d943764d61f004e0dbb4893141b70e85`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 1.3 MB (1250675 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a7fad2fdef8d2d815902beffb77811b9bd5add8a9ff6fbd7b951b29144bb46c`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
+	-	`sha256:f0dfea970b6265000a5a31d71df6bd749a7c15425a4311770f3c5fc30de81a8c`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.24` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:192e6811597054b4c7173dedd3d5acfda17b5b559aeb32db909c1fae6c9d2b26
+$ docker pull node@sha256:ba2f1cb839a362a7715efb7b6a2c6b69906d1e0f0f4ca3795f7106224140df57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.1 MB (16081673 bytes)**  
+-	Total Size: **16.3 MB (16305885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c444edfa8545e90d85aecdc1528c806af8403baa4c24e9fa12dd4f8fdea3d1d7`
+-	Image ID: `sha256:1f19d4c711eb11ad42ab9e7866aa623d4b09b72ffcacd169441ae4adee5cdab6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:388685919fa253bff119a61f3d4f63aab498dab5017a4b96177aa204d57ba8f2`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 16.1 MB (16057981 bytes)  
+	-	`sha256:0602cd461dcc46306ce98b20621aae0fd4323a328b94eec891d6659cbdad3e51`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 16.3 MB (16282194 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5c5d7f20f36a19b30a210e1cc5df4a20fa705035e73c960de665e6f3a7f4c442`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
-		Size: 23.7 KB (23692 bytes)  
+	-	`sha256:12c4578e3c1343f9f6565e612cfa30d9f370be8ab465f5ec891974cd48d88303`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
+		Size: 23.7 KB (23691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24.24-alpine`
@@ -14058,7 +14058,7 @@ $ docker pull node@sha256:78e58ce21c836ec6c5344cb0789888cbaef06c0f37a6270ac02a66
 ## `node:24.24-bookworm`
 
 ```console
-$ docker pull node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+$ docker pull node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14269,99 +14269,99 @@ $ docker pull node@sha256:f1bdfbd4454cc63bc46b878fd2218a1dd6eb90e5861694ffdcfe24
 ### `node:24.24-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:3a4ca477a63873a6b44d97b85a94b82e7e1bf95a90fcf26db8a1469032124170
+$ docker pull node@sha256:27b3b59202eedcfdd921f8d3055125ea4da016372c709d7c120080965d5c9889
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **427.5 MB (427513297 bytes)**  
+-	Total Size: **427.3 MB (427345078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ab58741ea8e03669cde7b160ef83e8bb7adb07792aa44b3f1a5c3380af0f61b7`
+-	Image ID: `sha256:cedc13457528d97ffba36163514fdd01adbc279ae97f7187467c48423d16e586`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e6b6e089c77153d94919a6e0a944827f34dad3fdcbc647241efed2a0eae916`  
-		Last Modified: Wed, 09 Dec 2026 17:27:09 GMT  
-		Size: 63.0 MB (63014050 bytes)  
+	-	`sha256:6da5cc3ba564f8fe6455dbac51ed7766af957f792cab6c2e858dcf3984385228`  
+		Last Modified: Sat, 19 Dec 2026 16:08:23 GMT  
+		Size: 63.0 MB (63014088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7933cfb1e1f1dc634057475edfdc4b486e95331dc2343719770c87da2a492318`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 1.3 MB (1250674 bytes)  
+	-	`sha256:3f2636efe37154563e27c89909bb2679d943764d61f004e0dbb4893141b70e85`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 1.3 MB (1250675 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a7fad2fdef8d2d815902beffb77811b9bd5add8a9ff6fbd7b951b29144bb46c`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
+	-	`sha256:f0dfea970b6265000a5a31d71df6bd749a7c15425a4311770f3c5fc30de81a8c`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.24-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:192e6811597054b4c7173dedd3d5acfda17b5b559aeb32db909c1fae6c9d2b26
+$ docker pull node@sha256:ba2f1cb839a362a7715efb7b6a2c6b69906d1e0f0f4ca3795f7106224140df57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.1 MB (16081673 bytes)**  
+-	Total Size: **16.3 MB (16305885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c444edfa8545e90d85aecdc1528c806af8403baa4c24e9fa12dd4f8fdea3d1d7`
+-	Image ID: `sha256:1f19d4c711eb11ad42ab9e7866aa623d4b09b72ffcacd169441ae4adee5cdab6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:388685919fa253bff119a61f3d4f63aab498dab5017a4b96177aa204d57ba8f2`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 16.1 MB (16057981 bytes)  
+	-	`sha256:0602cd461dcc46306ce98b20621aae0fd4323a328b94eec891d6659cbdad3e51`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 16.3 MB (16282194 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5c5d7f20f36a19b30a210e1cc5df4a20fa705035e73c960de665e6f3a7f4c442`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
-		Size: 23.7 KB (23692 bytes)  
+	-	`sha256:12c4578e3c1343f9f6565e612cfa30d9f370be8ab465f5ec891974cd48d88303`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
+		Size: 23.7 KB (23691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24.24-bookworm-slim`
@@ -14877,7 +14877,7 @@ $ docker pull node@sha256:ddf587246af90045391230e89f0f2a6ed723bd437766f36250e30b
 ## `node:24.24-trixie`
 
 ```console
-$ docker pull node@sha256:49393d610466875753327931c2ec7828aafb81a6c4b143b92a0c3cda929ea0be
+$ docker pull node@sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15090,99 +15090,99 @@ $ docker pull node@sha256:0afdb8b1b9976800524feef8b7fdd36b9de012409405a0f8c9ba65
 ### `node:24.24-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:5c05acc0d68d166ba15df79a4674fce2ad5bee09e0fb60c29f3912c9b77b4886
+$ docker pull node@sha256:1c9724fa73b63adf5f6916edd2c47988d9557d7bc9743da988f8763624781546
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **456.0 MB (455986530 bytes)**  
+-	Total Size: **450.5 MB (450515527 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4879b78af7d55f0a05028e75b4b2d3d839883038ad24a2ee41aef22eb75f452`
+-	Image ID: `sha256:d14677df7eb28d8c8b938edc2c96ef823d74f7800b5c7e2bae882af162ff66e4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5773f07acb509abbd31d4d03d796db09c40d09a6fc7202f517633f72b14d3c5`  
-		Last Modified: Fri, 04 Dec 2026 22:34:01 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c8f3b22d08bda710a1da1d729648f4fdb0bb6ff8be4c08de02809b6d5b2419f`  
-		Last Modified: Wed, 09 Dec 2026 17:28:46 GMT  
-		Size: 63.0 MB (63014014 bytes)  
+	-	`sha256:052dd616c3c3d6e835672d2d75e74388d128f22c55b5fce4350539c8cc38bc47`  
+		Last Modified: Sat, 19 Dec 2026 16:09:52 GMT  
+		Size: 63.0 MB (63014070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:799245739bcce0cc23234f04e8f5252816291429bbee52181369a9783e030afa`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
-		Size: 1.3 MB (1250678 bytes)  
+	-	`sha256:f1b9a92b1672e56a19d1873f0960db3e61105f872642ffda3e52677437a49ff4`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 1.3 MB (1250674 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32ca34544f79a2ef17675de6624a211e1e392b62cd4004ef43f39c23f7c96e64`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
+	-	`sha256:a5cc22b4f460c9494930a9095cabd69101ca5ec24dc97821bec6865b8ffe0837`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.24-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:542db2823343067831603cbb19d11868e8efb6d228111a3ea37982702a8bed43
+$ docker pull node@sha256:4eae28fb6a83677643d030074c958237b8fb7fba76deec9d3762c41df370d9e5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.4 MB (17423929 bytes)**  
+-	Total Size: **17.7 MB (17723057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:193e9f860d7def4e6721beb68f632e90179e22772e1a4a7320dfbab9648824c0`
+-	Image ID: `sha256:e7d4b1f0f6c1583449999d45c43da20555c1d6b6607044675c377253826ac52e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cc477a735956cba7e30913b5a2e5a586776b6bf8d505fb17898228e11d05324b`  
-		Last Modified: Wed, 09 Dec 2026 17:28:44 GMT  
-		Size: 17.4 MB (17401357 bytes)  
+	-	`sha256:1c2f0445681b0bb9551d680d59be9fc21d182450b9493ed0ad72b443590830cc`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 17.7 MB (17700486 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b374628f474c350be0fe454d500dcad401a66e51edf6f37ae4e0556b843af5df`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
-		Size: 22.6 KB (22572 bytes)  
+	-	`sha256:8a0df210754862de9236e79ed86f06a3cfaee44205ba89c1b7c61d3ffbf749d5`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 22.6 KB (22571 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24.24-trixie` - linux; s390x
@@ -15623,7 +15623,7 @@ $ docker pull node@sha256:11a59807ff9def17c7cdabfaeb8ee284119866cad64c2df72ec7f0
 ## `node:24.24.0`
 
 ```console
-$ docker pull node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+$ docker pull node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -15834,99 +15834,99 @@ $ docker pull node@sha256:f1bdfbd4454cc63bc46b878fd2218a1dd6eb90e5861694ffdcfe24
 ### `node:24.24.0` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:3a4ca477a63873a6b44d97b85a94b82e7e1bf95a90fcf26db8a1469032124170
+$ docker pull node@sha256:27b3b59202eedcfdd921f8d3055125ea4da016372c709d7c120080965d5c9889
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **427.5 MB (427513297 bytes)**  
+-	Total Size: **427.3 MB (427345078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ab58741ea8e03669cde7b160ef83e8bb7adb07792aa44b3f1a5c3380af0f61b7`
+-	Image ID: `sha256:cedc13457528d97ffba36163514fdd01adbc279ae97f7187467c48423d16e586`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e6b6e089c77153d94919a6e0a944827f34dad3fdcbc647241efed2a0eae916`  
-		Last Modified: Wed, 09 Dec 2026 17:27:09 GMT  
-		Size: 63.0 MB (63014050 bytes)  
+	-	`sha256:6da5cc3ba564f8fe6455dbac51ed7766af957f792cab6c2e858dcf3984385228`  
+		Last Modified: Sat, 19 Dec 2026 16:08:23 GMT  
+		Size: 63.0 MB (63014088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7933cfb1e1f1dc634057475edfdc4b486e95331dc2343719770c87da2a492318`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 1.3 MB (1250674 bytes)  
+	-	`sha256:3f2636efe37154563e27c89909bb2679d943764d61f004e0dbb4893141b70e85`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 1.3 MB (1250675 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a7fad2fdef8d2d815902beffb77811b9bd5add8a9ff6fbd7b951b29144bb46c`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
+	-	`sha256:f0dfea970b6265000a5a31d71df6bd749a7c15425a4311770f3c5fc30de81a8c`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.24.0` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:192e6811597054b4c7173dedd3d5acfda17b5b559aeb32db909c1fae6c9d2b26
+$ docker pull node@sha256:ba2f1cb839a362a7715efb7b6a2c6b69906d1e0f0f4ca3795f7106224140df57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.1 MB (16081673 bytes)**  
+-	Total Size: **16.3 MB (16305885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c444edfa8545e90d85aecdc1528c806af8403baa4c24e9fa12dd4f8fdea3d1d7`
+-	Image ID: `sha256:1f19d4c711eb11ad42ab9e7866aa623d4b09b72ffcacd169441ae4adee5cdab6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:388685919fa253bff119a61f3d4f63aab498dab5017a4b96177aa204d57ba8f2`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 16.1 MB (16057981 bytes)  
+	-	`sha256:0602cd461dcc46306ce98b20621aae0fd4323a328b94eec891d6659cbdad3e51`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 16.3 MB (16282194 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5c5d7f20f36a19b30a210e1cc5df4a20fa705035e73c960de665e6f3a7f4c442`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
-		Size: 23.7 KB (23692 bytes)  
+	-	`sha256:12c4578e3c1343f9f6565e612cfa30d9f370be8ab465f5ec891974cd48d88303`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
+		Size: 23.7 KB (23691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24.24.0-alpine`
@@ -16661,7 +16661,7 @@ $ docker pull node@sha256:78e58ce21c836ec6c5344cb0789888cbaef06c0f37a6270ac02a66
 ## `node:24.24.0-bookworm`
 
 ```console
-$ docker pull node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+$ docker pull node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16872,99 +16872,99 @@ $ docker pull node@sha256:f1bdfbd4454cc63bc46b878fd2218a1dd6eb90e5861694ffdcfe24
 ### `node:24.24.0-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:3a4ca477a63873a6b44d97b85a94b82e7e1bf95a90fcf26db8a1469032124170
+$ docker pull node@sha256:27b3b59202eedcfdd921f8d3055125ea4da016372c709d7c120080965d5c9889
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **427.5 MB (427513297 bytes)**  
+-	Total Size: **427.3 MB (427345078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ab58741ea8e03669cde7b160ef83e8bb7adb07792aa44b3f1a5c3380af0f61b7`
+-	Image ID: `sha256:cedc13457528d97ffba36163514fdd01adbc279ae97f7187467c48423d16e586`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e6b6e089c77153d94919a6e0a944827f34dad3fdcbc647241efed2a0eae916`  
-		Last Modified: Wed, 09 Dec 2026 17:27:09 GMT  
-		Size: 63.0 MB (63014050 bytes)  
+	-	`sha256:6da5cc3ba564f8fe6455dbac51ed7766af957f792cab6c2e858dcf3984385228`  
+		Last Modified: Sat, 19 Dec 2026 16:08:23 GMT  
+		Size: 63.0 MB (63014088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7933cfb1e1f1dc634057475edfdc4b486e95331dc2343719770c87da2a492318`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 1.3 MB (1250674 bytes)  
+	-	`sha256:3f2636efe37154563e27c89909bb2679d943764d61f004e0dbb4893141b70e85`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 1.3 MB (1250675 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a7fad2fdef8d2d815902beffb77811b9bd5add8a9ff6fbd7b951b29144bb46c`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
+	-	`sha256:f0dfea970b6265000a5a31d71df6bd749a7c15425a4311770f3c5fc30de81a8c`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.24.0-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:192e6811597054b4c7173dedd3d5acfda17b5b559aeb32db909c1fae6c9d2b26
+$ docker pull node@sha256:ba2f1cb839a362a7715efb7b6a2c6b69906d1e0f0f4ca3795f7106224140df57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.1 MB (16081673 bytes)**  
+-	Total Size: **16.3 MB (16305885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c444edfa8545e90d85aecdc1528c806af8403baa4c24e9fa12dd4f8fdea3d1d7`
+-	Image ID: `sha256:1f19d4c711eb11ad42ab9e7866aa623d4b09b72ffcacd169441ae4adee5cdab6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:388685919fa253bff119a61f3d4f63aab498dab5017a4b96177aa204d57ba8f2`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 16.1 MB (16057981 bytes)  
+	-	`sha256:0602cd461dcc46306ce98b20621aae0fd4323a328b94eec891d6659cbdad3e51`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 16.3 MB (16282194 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5c5d7f20f36a19b30a210e1cc5df4a20fa705035e73c960de665e6f3a7f4c442`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
-		Size: 23.7 KB (23692 bytes)  
+	-	`sha256:12c4578e3c1343f9f6565e612cfa30d9f370be8ab465f5ec891974cd48d88303`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
+		Size: 23.7 KB (23691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:24.24.0-bookworm-slim`
@@ -17480,7 +17480,7 @@ $ docker pull node@sha256:ddf587246af90045391230e89f0f2a6ed723bd437766f36250e30b
 ## `node:24.24.0-trixie`
 
 ```console
-$ docker pull node@sha256:49393d610466875753327931c2ec7828aafb81a6c4b143b92a0c3cda929ea0be
+$ docker pull node@sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17693,99 +17693,99 @@ $ docker pull node@sha256:0afdb8b1b9976800524feef8b7fdd36b9de012409405a0f8c9ba65
 ### `node:24.24.0-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:5c05acc0d68d166ba15df79a4674fce2ad5bee09e0fb60c29f3912c9b77b4886
+$ docker pull node@sha256:1c9724fa73b63adf5f6916edd2c47988d9557d7bc9743da988f8763624781546
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **456.0 MB (455986530 bytes)**  
+-	Total Size: **450.5 MB (450515527 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4879b78af7d55f0a05028e75b4b2d3d839883038ad24a2ee41aef22eb75f452`
+-	Image ID: `sha256:d14677df7eb28d8c8b938edc2c96ef823d74f7800b5c7e2bae882af162ff66e4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5773f07acb509abbd31d4d03d796db09c40d09a6fc7202f517633f72b14d3c5`  
-		Last Modified: Fri, 04 Dec 2026 22:34:01 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c8f3b22d08bda710a1da1d729648f4fdb0bb6ff8be4c08de02809b6d5b2419f`  
-		Last Modified: Wed, 09 Dec 2026 17:28:46 GMT  
-		Size: 63.0 MB (63014014 bytes)  
+	-	`sha256:052dd616c3c3d6e835672d2d75e74388d128f22c55b5fce4350539c8cc38bc47`  
+		Last Modified: Sat, 19 Dec 2026 16:09:52 GMT  
+		Size: 63.0 MB (63014070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:799245739bcce0cc23234f04e8f5252816291429bbee52181369a9783e030afa`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
-		Size: 1.3 MB (1250678 bytes)  
+	-	`sha256:f1b9a92b1672e56a19d1873f0960db3e61105f872642ffda3e52677437a49ff4`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 1.3 MB (1250674 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32ca34544f79a2ef17675de6624a211e1e392b62cd4004ef43f39c23f7c96e64`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
+	-	`sha256:a5cc22b4f460c9494930a9095cabd69101ca5ec24dc97821bec6865b8ffe0837`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:24.24.0-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:542db2823343067831603cbb19d11868e8efb6d228111a3ea37982702a8bed43
+$ docker pull node@sha256:4eae28fb6a83677643d030074c958237b8fb7fba76deec9d3762c41df370d9e5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.4 MB (17423929 bytes)**  
+-	Total Size: **17.7 MB (17723057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:193e9f860d7def4e6721beb68f632e90179e22772e1a4a7320dfbab9648824c0`
+-	Image ID: `sha256:e7d4b1f0f6c1583449999d45c43da20555c1d6b6607044675c377253826ac52e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cc477a735956cba7e30913b5a2e5a586776b6bf8d505fb17898228e11d05324b`  
-		Last Modified: Wed, 09 Dec 2026 17:28:44 GMT  
-		Size: 17.4 MB (17401357 bytes)  
+	-	`sha256:1c2f0445681b0bb9551d680d59be9fc21d182450b9493ed0ad72b443590830cc`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 17.7 MB (17700486 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b374628f474c350be0fe454d500dcad401a66e51edf6f37ae4e0556b843af5df`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
-		Size: 22.6 KB (22572 bytes)  
+	-	`sha256:8a0df210754862de9236e79ed86f06a3cfaee44205ba89c1b7c61d3ffbf749d5`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 22.6 KB (22571 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:24.24.0-trixie` - linux; s390x
@@ -18226,7 +18226,7 @@ $ docker pull node@sha256:11a59807ff9def17c7cdabfaeb8ee284119866cad64c2df72ec7f0
 ## `node:26`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18423,91 +18423,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:26` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26` - linux; s390x
@@ -19050,7 +19050,7 @@ $ docker pull node@sha256:c10eaf61864ee869c3a7676408fee58e56e7e9cdcdd19c7e7f84e4
 ## `node:26-bookworm`
 
 ```console
-$ docker pull node@sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da
+$ docker pull node@sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -19245,90 +19245,90 @@ $ docker pull node@sha256:678c0e598e7bf2f6815d1a409009fb82a55abd08461b3e5f3a9f5b
 ### `node:26-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a810f4232c9fe715d1995ee6878b771773ac9f74c5c4658f4093b794fb726f0b
+$ docker pull node@sha256:62a79a2083cde72caf4c80fffc5810668611e3ef66c1b45c810290f85d748f67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **431.4 MB (431416796 bytes)**  
+-	Total Size: **431.2 MB (431248549 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc388bac5bd07e53c6c3637f3db4ef909bc9e7d2d108cc2272d54c6bad845278`
+-	Image ID: `sha256:3881b0e1090a45b8d889ad5fa0d68913f5c0b1d667362b655611a2f9582b6df7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 22:33:47 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d12e8c90cde098739742930da302301a455fd05575531c274d133a592700e84b`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 3.3 KB (3329 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:795d6e300f9642d1bda16a71d33d2455bc076b5826c6c1bfa8d684eb85ec68e1`  
-		Last Modified: Thu, 17 Dec 2026 22:40:03 GMT  
-		Size: 68.2 MB (68168220 bytes)  
+	-	`sha256:a54af5cc4d4bf349e7b79ada8c5c31ca648de60e539bc516a6fb6fe85bce36cf`  
+		Last Modified: Sat, 19 Dec 2026 16:05:19 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61b5997ba2818a3ee5c2194acde0000e3823ec0c5e7969387082a9d0c2fc5d30`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 448.0 B  
+	-	`sha256:9d740002b723f105ac3c95a517c6ee0d947f266a5012d160341e2061514b6010`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
+		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9335eb2429102da3e9b291ab56e67f63e73ae79b81ed54d365b11f842d8ca00c
+$ docker pull node@sha256:6575a91c3aa3667411475c20d38c1cff668c03d456879a7a8f62f048314de98f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16296388 bytes)**  
+-	Total Size: **16.3 MB (16297206 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3188abbb9bbf1700ffc99ca50ddbbbb5d8abf010ed4dbb466738e67d3cde2160`
+-	Image ID: `sha256:06938ae687592f3debdaabee167306446d1114531e494c99a045f5e5c6a05df1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:788afe6f0ab5df9d31d6593267308e1f9d85577365a14a82cb649ae1971fba73`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 16.3 MB (16278522 bytes)  
+	-	`sha256:64d6d2bf9bf065d3091c76fc9b49a719723d5ac886aa39859073dda49cab4b62`  
+		Last Modified: Sat, 19 Dec 2026 16:05:18 GMT  
+		Size: 16.3 MB (16279340 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cea06c6f1b1f430651433694c0cf43a532cd8cacf7c07eed95d1b847705290fe`  
-		Last Modified: Thu, 17 Dec 2026 22:40:00 GMT  
+	-	`sha256:f47e6f7ac5c7bbeac3540c554ae897f4418b1c610c38b5c95a339e6daa004a2f`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
 		Size: 17.9 KB (17866 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -19871,7 +19871,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:26-trixie`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20068,91 +20068,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:26-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26-trixie` - linux; s390x
@@ -20553,7 +20553,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:26.15`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20750,91 +20750,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:26.15` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.15` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26.15` - linux; s390x
@@ -21377,7 +21377,7 @@ $ docker pull node@sha256:c10eaf61864ee869c3a7676408fee58e56e7e9cdcdd19c7e7f84e4
 ## `node:26.15-bookworm`
 
 ```console
-$ docker pull node@sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da
+$ docker pull node@sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21572,90 +21572,90 @@ $ docker pull node@sha256:678c0e598e7bf2f6815d1a409009fb82a55abd08461b3e5f3a9f5b
 ### `node:26.15-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a810f4232c9fe715d1995ee6878b771773ac9f74c5c4658f4093b794fb726f0b
+$ docker pull node@sha256:62a79a2083cde72caf4c80fffc5810668611e3ef66c1b45c810290f85d748f67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **431.4 MB (431416796 bytes)**  
+-	Total Size: **431.2 MB (431248549 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc388bac5bd07e53c6c3637f3db4ef909bc9e7d2d108cc2272d54c6bad845278`
+-	Image ID: `sha256:3881b0e1090a45b8d889ad5fa0d68913f5c0b1d667362b655611a2f9582b6df7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 22:33:47 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d12e8c90cde098739742930da302301a455fd05575531c274d133a592700e84b`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 3.3 KB (3329 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:795d6e300f9642d1bda16a71d33d2455bc076b5826c6c1bfa8d684eb85ec68e1`  
-		Last Modified: Thu, 17 Dec 2026 22:40:03 GMT  
-		Size: 68.2 MB (68168220 bytes)  
+	-	`sha256:a54af5cc4d4bf349e7b79ada8c5c31ca648de60e539bc516a6fb6fe85bce36cf`  
+		Last Modified: Sat, 19 Dec 2026 16:05:19 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61b5997ba2818a3ee5c2194acde0000e3823ec0c5e7969387082a9d0c2fc5d30`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 448.0 B  
+	-	`sha256:9d740002b723f105ac3c95a517c6ee0d947f266a5012d160341e2061514b6010`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
+		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.15-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9335eb2429102da3e9b291ab56e67f63e73ae79b81ed54d365b11f842d8ca00c
+$ docker pull node@sha256:6575a91c3aa3667411475c20d38c1cff668c03d456879a7a8f62f048314de98f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16296388 bytes)**  
+-	Total Size: **16.3 MB (16297206 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3188abbb9bbf1700ffc99ca50ddbbbb5d8abf010ed4dbb466738e67d3cde2160`
+-	Image ID: `sha256:06938ae687592f3debdaabee167306446d1114531e494c99a045f5e5c6a05df1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:788afe6f0ab5df9d31d6593267308e1f9d85577365a14a82cb649ae1971fba73`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 16.3 MB (16278522 bytes)  
+	-	`sha256:64d6d2bf9bf065d3091c76fc9b49a719723d5ac886aa39859073dda49cab4b62`  
+		Last Modified: Sat, 19 Dec 2026 16:05:18 GMT  
+		Size: 16.3 MB (16279340 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cea06c6f1b1f430651433694c0cf43a532cd8cacf7c07eed95d1b847705290fe`  
-		Last Modified: Thu, 17 Dec 2026 22:40:00 GMT  
+	-	`sha256:f47e6f7ac5c7bbeac3540c554ae897f4418b1c610c38b5c95a339e6daa004a2f`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
 		Size: 17.9 KB (17866 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -22198,7 +22198,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:26.15-trixie`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22395,91 +22395,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:26.15-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.15-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26.15-trixie` - linux; s390x
@@ -22880,7 +22880,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:26.15.1`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23077,91 +23077,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:26.15.1` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.15.1` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26.15.1` - linux; s390x
@@ -23704,7 +23704,7 @@ $ docker pull node@sha256:c10eaf61864ee869c3a7676408fee58e56e7e9cdcdd19c7e7f84e4
 ## `node:26.15.1-bookworm`
 
 ```console
-$ docker pull node@sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da
+$ docker pull node@sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23899,90 +23899,90 @@ $ docker pull node@sha256:678c0e598e7bf2f6815d1a409009fb82a55abd08461b3e5f3a9f5b
 ### `node:26.15.1-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a810f4232c9fe715d1995ee6878b771773ac9f74c5c4658f4093b794fb726f0b
+$ docker pull node@sha256:62a79a2083cde72caf4c80fffc5810668611e3ef66c1b45c810290f85d748f67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **431.4 MB (431416796 bytes)**  
+-	Total Size: **431.2 MB (431248549 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc388bac5bd07e53c6c3637f3db4ef909bc9e7d2d108cc2272d54c6bad845278`
+-	Image ID: `sha256:3881b0e1090a45b8d889ad5fa0d68913f5c0b1d667362b655611a2f9582b6df7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 22:33:47 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d12e8c90cde098739742930da302301a455fd05575531c274d133a592700e84b`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 3.3 KB (3329 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:795d6e300f9642d1bda16a71d33d2455bc076b5826c6c1bfa8d684eb85ec68e1`  
-		Last Modified: Thu, 17 Dec 2026 22:40:03 GMT  
-		Size: 68.2 MB (68168220 bytes)  
+	-	`sha256:a54af5cc4d4bf349e7b79ada8c5c31ca648de60e539bc516a6fb6fe85bce36cf`  
+		Last Modified: Sat, 19 Dec 2026 16:05:19 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61b5997ba2818a3ee5c2194acde0000e3823ec0c5e7969387082a9d0c2fc5d30`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 448.0 B  
+	-	`sha256:9d740002b723f105ac3c95a517c6ee0d947f266a5012d160341e2061514b6010`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
+		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.15.1-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9335eb2429102da3e9b291ab56e67f63e73ae79b81ed54d365b11f842d8ca00c
+$ docker pull node@sha256:6575a91c3aa3667411475c20d38c1cff668c03d456879a7a8f62f048314de98f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16296388 bytes)**  
+-	Total Size: **16.3 MB (16297206 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3188abbb9bbf1700ffc99ca50ddbbbb5d8abf010ed4dbb466738e67d3cde2160`
+-	Image ID: `sha256:06938ae687592f3debdaabee167306446d1114531e494c99a045f5e5c6a05df1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:788afe6f0ab5df9d31d6593267308e1f9d85577365a14a82cb649ae1971fba73`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 16.3 MB (16278522 bytes)  
+	-	`sha256:64d6d2bf9bf065d3091c76fc9b49a719723d5ac886aa39859073dda49cab4b62`  
+		Last Modified: Sat, 19 Dec 2026 16:05:18 GMT  
+		Size: 16.3 MB (16279340 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cea06c6f1b1f430651433694c0cf43a532cd8cacf7c07eed95d1b847705290fe`  
-		Last Modified: Thu, 17 Dec 2026 22:40:00 GMT  
+	-	`sha256:f47e6f7ac5c7bbeac3540c554ae897f4418b1c610c38b5c95a339e6daa004a2f`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
 		Size: 17.9 KB (17866 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -24525,7 +24525,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:26.15.1-trixie`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24722,91 +24722,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:26.15.1-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:26.15.1-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:26.15.1-trixie` - linux; s390x
@@ -25505,7 +25505,7 @@ $ docker pull node@sha256:4f12b4bad99cb8aac16e287a83a888205c8ad3ba8d524bbe4b87d9
 ## `node:27.0.0-alpha.0.4.0-bookworm`
 
 ```console
-$ docker pull node@sha256:bb5e6cd4cc84dc121b01923bf82acc2fee6173f0bf47b7bbac7a06134dd45f2a
+$ docker pull node@sha256:b0cf6795e0e5bf58d8a20f81ea615423bd1a3dbce36ac5581effab4db7ce2a6a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25700,90 +25700,90 @@ $ docker pull node@sha256:dc6d0d8cee5f31fd4a30d8dd91e2bef9572becbe74d8104dfb2de9
 ### `node:27.0.0-alpha.0.4.0-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a905d6c6a80496c98c5413799b15c59ca6d3fb848d5e0092c58bbe1220996af2
+$ docker pull node@sha256:10a8b5d147e5ecba12f266dd77a65d6ac2ff3cb4cd0c4a2f2c6aada2759f5ff2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **433.2 MB (433194143 bytes)**  
+-	Total Size: **433.0 MB (433025859 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:319e56ad08df87332380edf5d69c7b4459f005222530c96abe9ca2b4207696d0`
+-	Image ID: `sha256:aa73fac1b2843523288764c7870e926706cc095a7e196c69e1219e9815f11c16`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 22:33:47 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:34:02 GMT
+# Sat, 19 Dec 2026 16:01:11 GMT
 ENV NODE_VERSION=27.0.0-alpha.0.4.0
-# Thu, 17 Dec 2026 22:34:02 GMT
+# Sat, 19 Dec 2026 16:01:11 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:34:02 GMT
+# Sat, 19 Dec 2026 16:01:12 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:34:02 GMT
+# Sat, 19 Dec 2026 16:01:12 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:34:02 GMT
+# Sat, 19 Dec 2026 16:01:12 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d12e8c90cde098739742930da302301a455fd05575531c274d133a592700e84b`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 3.3 KB (3329 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9c79a1e5de1b3196a0c857519b0809c8297f04f0d678772500a31ab4086dd25`  
-		Last Modified: Thu, 17 Dec 2026 22:35:39 GMT  
-		Size: 69.9 MB (69945568 bytes)  
+	-	`sha256:d8faa3415892d9b3de02f7298dfb16c4c18b4fde3da52d5904b5722332343da2`  
+		Last Modified: Sat, 19 Dec 2026 16:02:26 GMT  
+		Size: 69.9 MB (69945544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dd8272edbb89aeab2bb0dec2c15f0fab2f570df85a7de1158d5bd72375823825`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 447.0 B  
+	-	`sha256:ab17d60749d00dbe8754ee5eec1805a647814dd2c40576ea27fd1a487adc4423`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:27.0.0-alpha.0.4.0-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:4cb1a639d11e68bfda316af464ee696f16ce16e5b582fc44cc613055de28fb2a
+$ docker pull node@sha256:9e3d5206a68cb1a311ec4b6f9552726dc275a9bdb508905992c5781b04ff2285
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16299009 bytes)**  
+-	Total Size: **16.3 MB (16299827 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e57c3cfa5e8d14268418eef583b94f1176a026c3a46da22ef04e4ad5c71c765e`
+-	Image ID: `sha256:15087c5af5bdaf41a3b7003e423ddb41a162ed54c2a94c55ccebc6529db5efb4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aa7b536a46ba8670f823e1713fe4e9b3472f7d410897a050bcf0298ea51ad27c`  
-		Last Modified: Thu, 17 Dec 2026 22:35:37 GMT  
-		Size: 16.3 MB (16282976 bytes)  
+	-	`sha256:138500138e77b80e783e172e842a0936a1958d75843a6de242bac0f92a0ab3f3`  
+		Last Modified: Sat, 19 Dec 2026 16:02:25 GMT  
+		Size: 16.3 MB (16283794 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:d492335d65c699462227a2c3f9e04ed0902775929245f3db2f8d20f58f7b77c1`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
+	-	`sha256:170c4e1a0bdd7bd74707b3d37ff1a14097c62f04a260f32dc80e33ea2ff16594`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
 		Size: 16.0 KB (16033 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -26021,7 +26021,7 @@ $ docker pull node@sha256:55f97ef339c265a0372bd4ab3ddb8102a9e965755d9ae0d4a0747b
 ## `node:27.0.0-alpha.0.4.0-trixie`
 
 ```console
-$ docker pull node@sha256:dcaf29c35b0d8c4c4cc684c9e9ef56daeaea88a9946f9ffb6469494efc1a284b
+$ docker pull node@sha256:0b559c2825aed9550ce2048d8bc1e6e2fa0a297244e267ec4dbac69c3e4c97a8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26218,91 +26218,91 @@ $ docker pull node@sha256:3a7d9fca567fa3201c7ce1cbce9867ec62f24d6a1ada58d1b1f9f5
 ### `node:27.0.0-alpha.0.4.0-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:4ede7e7a60d5f48db8001d807cf28c9e2b284ba1f64f04d873ae61791325de46
+$ docker pull node@sha256:2c8640b5482c51743309e1006f3fee2db14f114879b060c677957e61f5146d2a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **461.7 MB (461667380 bytes)**  
+-	Total Size: **456.2 MB (456196353 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:35a52847cf6ceba1560545c11aeac48dbe7ceceff8c2eb37724a2093974305ed`
+-	Image ID: `sha256:3e4cab01d5406555357b49eccb185a6a7f7de232b9afd653e150bd00827f48ed`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:36:38 GMT
+# Sat, 19 Dec 2026 16:02:51 GMT
 ENV NODE_VERSION=27.0.0-alpha.0.4.0
-# Thu, 17 Dec 2026 22:36:38 GMT
+# Sat, 19 Dec 2026 16:02:51 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:36:39 GMT
+# Sat, 19 Dec 2026 16:02:52 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:36:39 GMT
+# Sat, 19 Dec 2026 16:02:52 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:36:39 GMT
+# Sat, 19 Dec 2026 16:02:52 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6128c62ef88325ced3103297b34b43208c6da0322f564be53777ac45d0a962f2`  
-		Last Modified: Thu, 17 Dec 2026 22:38:22 GMT  
-		Size: 69.9 MB (69945542 bytes)  
+	-	`sha256:d085e9f056874a887916591b82c9e7abec1966f96353631558a16f8f212de2b2`  
+		Last Modified: Sat, 19 Dec 2026 16:03:58 GMT  
+		Size: 69.9 MB (69945571 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:92e134f32b2fae8e3d1fb550bc066dce746307e4606fa27bbcfa0b2f7c36edb1`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 446.0 B  
+	-	`sha256:9ef7b243fc8bf6a7a03ae4977bcb75c54ffca8b1ac405ee52a88d1b241902017`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:27.0.0-alpha.0.4.0-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:3157043ea86a4a20bab643164392998fe8545fcd0605484d7bb2b090f19055bb
+$ docker pull node@sha256:d6279eeda3d1c87258b3422bf445053c187fea13cb003ce919175ecba4b71640
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17692457 bytes)**  
+-	Total Size: **17.7 MB (17719409 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8fe94e383397d20277346849d78fde09fc2069b27fb788fdcbbff1115da3ba2a`
+-	Image ID: `sha256:0bacae9f5099d496968fe53ab441d3ccc808f85e214501d16b59be24ac51406a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c00bad08eff3c37092e9e3bbecfed664a48d0aeebb3f2c80a2fd722d12dbd6fd`  
-		Last Modified: Thu, 17 Dec 2026 22:38:21 GMT  
-		Size: 17.7 MB (17676338 bytes)  
+	-	`sha256:dc605edde4cc77f02c5c60fdb59193847f6c4439127e5fbb2e12498b9351f453`  
+		Last Modified: Sat, 19 Dec 2026 16:03:56 GMT  
+		Size: 17.7 MB (17703292 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:91e69d9eb256d47b950e58c5e2475c8c6305d4529d3decabd266bc2c86aed34f`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 16.1 KB (16119 bytes)  
+	-	`sha256:dd44979b1366710603f27cd9140ac24efe27d7e5083b94cc898d8f8af7256a1b`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 16.1 KB (16117 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:27.0.0-alpha.0.4.0-trixie` - linux; s390x
@@ -27150,7 +27150,7 @@ $ docker pull node@sha256:c10eaf61864ee869c3a7676408fee58e56e7e9cdcdd19c7e7f84e4
 ## `node:bookworm`
 
 ```console
-$ docker pull node@sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da
+$ docker pull node@sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27345,90 +27345,90 @@ $ docker pull node@sha256:678c0e598e7bf2f6815d1a409009fb82a55abd08461b3e5f3a9f5b
 ### `node:bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a810f4232c9fe715d1995ee6878b771773ac9f74c5c4658f4093b794fb726f0b
+$ docker pull node@sha256:62a79a2083cde72caf4c80fffc5810668611e3ef66c1b45c810290f85d748f67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **431.4 MB (431416796 bytes)**  
+-	Total Size: **431.2 MB (431248549 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc388bac5bd07e53c6c3637f3db4ef909bc9e7d2d108cc2272d54c6bad845278`
+-	Image ID: `sha256:3881b0e1090a45b8d889ad5fa0d68913f5c0b1d667362b655611a2f9582b6df7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 22:33:47 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d12e8c90cde098739742930da302301a455fd05575531c274d133a592700e84b`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 3.3 KB (3329 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:795d6e300f9642d1bda16a71d33d2455bc076b5826c6c1bfa8d684eb85ec68e1`  
-		Last Modified: Thu, 17 Dec 2026 22:40:03 GMT  
-		Size: 68.2 MB (68168220 bytes)  
+	-	`sha256:a54af5cc4d4bf349e7b79ada8c5c31ca648de60e539bc516a6fb6fe85bce36cf`  
+		Last Modified: Sat, 19 Dec 2026 16:05:19 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61b5997ba2818a3ee5c2194acde0000e3823ec0c5e7969387082a9d0c2fc5d30`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 448.0 B  
+	-	`sha256:9d740002b723f105ac3c95a517c6ee0d947f266a5012d160341e2061514b6010`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
+		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9335eb2429102da3e9b291ab56e67f63e73ae79b81ed54d365b11f842d8ca00c
+$ docker pull node@sha256:6575a91c3aa3667411475c20d38c1cff668c03d456879a7a8f62f048314de98f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16296388 bytes)**  
+-	Total Size: **16.3 MB (16297206 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3188abbb9bbf1700ffc99ca50ddbbbb5d8abf010ed4dbb466738e67d3cde2160`
+-	Image ID: `sha256:06938ae687592f3debdaabee167306446d1114531e494c99a045f5e5c6a05df1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:788afe6f0ab5df9d31d6593267308e1f9d85577365a14a82cb649ae1971fba73`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 16.3 MB (16278522 bytes)  
+	-	`sha256:64d6d2bf9bf065d3091c76fc9b49a719723d5ac886aa39859073dda49cab4b62`  
+		Last Modified: Sat, 19 Dec 2026 16:05:18 GMT  
+		Size: 16.3 MB (16279340 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cea06c6f1b1f430651433694c0cf43a532cd8cacf7c07eed95d1b847705290fe`  
-		Last Modified: Thu, 17 Dec 2026 22:40:00 GMT  
+	-	`sha256:f47e6f7ac5c7bbeac3540c554ae897f4418b1c610c38b5c95a339e6daa004a2f`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
 		Size: 17.9 KB (17866 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -27666,7 +27666,7 @@ $ docker pull node@sha256:5fe538a050244c1d7357054fc09990ac95ea157164549a462d4373
 ## `node:current`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27863,91 +27863,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:current` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:current` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:current` - linux; s390x
@@ -28490,7 +28490,7 @@ $ docker pull node@sha256:c10eaf61864ee869c3a7676408fee58e56e7e9cdcdd19c7e7f84e4
 ## `node:current-bookworm`
 
 ```console
-$ docker pull node@sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da
+$ docker pull node@sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28685,90 +28685,90 @@ $ docker pull node@sha256:678c0e598e7bf2f6815d1a409009fb82a55abd08461b3e5f3a9f5b
 ### `node:current-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a810f4232c9fe715d1995ee6878b771773ac9f74c5c4658f4093b794fb726f0b
+$ docker pull node@sha256:62a79a2083cde72caf4c80fffc5810668611e3ef66c1b45c810290f85d748f67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **431.4 MB (431416796 bytes)**  
+-	Total Size: **431.2 MB (431248549 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc388bac5bd07e53c6c3637f3db4ef909bc9e7d2d108cc2272d54c6bad845278`
+-	Image ID: `sha256:3881b0e1090a45b8d889ad5fa0d68913f5c0b1d667362b655611a2f9582b6df7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 22:33:47 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d12e8c90cde098739742930da302301a455fd05575531c274d133a592700e84b`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 3.3 KB (3329 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:795d6e300f9642d1bda16a71d33d2455bc076b5826c6c1bfa8d684eb85ec68e1`  
-		Last Modified: Thu, 17 Dec 2026 22:40:03 GMT  
-		Size: 68.2 MB (68168220 bytes)  
+	-	`sha256:a54af5cc4d4bf349e7b79ada8c5c31ca648de60e539bc516a6fb6fe85bce36cf`  
+		Last Modified: Sat, 19 Dec 2026 16:05:19 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61b5997ba2818a3ee5c2194acde0000e3823ec0c5e7969387082a9d0c2fc5d30`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 448.0 B  
+	-	`sha256:9d740002b723f105ac3c95a517c6ee0d947f266a5012d160341e2061514b6010`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
+		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:current-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9335eb2429102da3e9b291ab56e67f63e73ae79b81ed54d365b11f842d8ca00c
+$ docker pull node@sha256:6575a91c3aa3667411475c20d38c1cff668c03d456879a7a8f62f048314de98f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16296388 bytes)**  
+-	Total Size: **16.3 MB (16297206 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3188abbb9bbf1700ffc99ca50ddbbbb5d8abf010ed4dbb466738e67d3cde2160`
+-	Image ID: `sha256:06938ae687592f3debdaabee167306446d1114531e494c99a045f5e5c6a05df1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:788afe6f0ab5df9d31d6593267308e1f9d85577365a14a82cb649ae1971fba73`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 16.3 MB (16278522 bytes)  
+	-	`sha256:64d6d2bf9bf065d3091c76fc9b49a719723d5ac886aa39859073dda49cab4b62`  
+		Last Modified: Sat, 19 Dec 2026 16:05:18 GMT  
+		Size: 16.3 MB (16279340 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cea06c6f1b1f430651433694c0cf43a532cd8cacf7c07eed95d1b847705290fe`  
-		Last Modified: Thu, 17 Dec 2026 22:40:00 GMT  
+	-	`sha256:f47e6f7ac5c7bbeac3540c554ae897f4418b1c610c38b5c95a339e6daa004a2f`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
 		Size: 17.9 KB (17866 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -29311,7 +29311,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:current-trixie`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29508,91 +29508,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:current-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:current-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:current-trixie` - linux; s390x
@@ -29993,7 +29993,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:jod`
 
 ```console
-$ docker pull node@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+$ docker pull node@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30304,98 +30304,98 @@ $ docker pull node@sha256:9a51790dde5d88a7b0f3315e2832216e9ff0e9efa9f528dd370225
 ### `node:jod` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:c76e5519e2968ae4b1f50d4730c6cb112d1411daf0b563c38a2c5b0438ca9bf9
+$ docker pull node@sha256:c97919ce38ac9972e66684f4afe7cd15bd54a82a384d4066d66488ef419a61f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **426.0 MB (426010002 bytes)**  
+-	Total Size: **425.8 MB (425841743 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b276e1561b63db2ee74779cde137932e182a26651f686a8c87fc904f449103a`
+-	Image ID: `sha256:af7b7db87e8dcd297fdb1888717c621f1d83cf2b1e6b9ec6edda69a206253f0e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:24 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91976a93a68e0cb0840902516957413ff5dd48fdc2810a684eeb0206c21d52`  
-		Last Modified: Wed, 09 Dec 2026 17:30:21 GMT  
-		Size: 61.5 MB (61510759 bytes)  
+	-	`sha256:690371234c535f097faf65e29bee6af3186aeb2b18f0ff27a07b2ee3e0db2b41`  
+		Last Modified: Sat, 19 Dec 2026 16:11:30 GMT  
+		Size: 61.5 MB (61510758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f3c630db92f6ced392cdbf665e51647d665b2d05bdbe8fb7e92e16419a45223`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 1.3 MB (1250672 bytes)  
+	-	`sha256:99f15201fab34876c46da4cce7fc3f1289c6e24c874876401d5692f94db60299`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 1.3 MB (1250671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0346c80209541073bf1a3d0f55a92fb520ced3f2065d5846e1eef6b16ba10e95`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 444.0 B  
+	-	`sha256:ccd8985eab18c62c0b43d396801eb7f580667ac1456cd5a7aa7c17f9f518848d`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:jod` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:95351f4eb7096e9ed33140484e164a52b847439f78dbfdc1808a3141554b5ded
+$ docker pull node@sha256:2da28b4d9af17730a26fb6c938da977e617682d13abd6918cec212484cba0e37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16150839 bytes)**  
+-	Total Size: **16.4 MB (16382733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:097379273a02ca1a966a1535f218b29b13929ff02e354e3e80da1aed3c334762`
+-	Image ID: `sha256:0a5aaed05f42b677c372a883feacae831db565d93a9a97f60e82a3583d9f276a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fec9ef2ed5ac8160e78f856ec87c8ed0ad19812f946c8f4e9edf67bd497218ff`  
-		Last Modified: Wed, 09 Dec 2026 17:30:20 GMT  
-		Size: 16.1 MB (16127060 bytes)  
+	-	`sha256:abc8d2a289558613adde80b33bff29d4fe62e17a5c50993c720edd037924baf2`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 16.4 MB (16358954 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f81b6f369f7280906ca83a09d8983583e1a2dba881d8a31e19042edb2d06c3ce`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
+	-	`sha256:fdae8a5990d784bf3cda0670ab7bc9bec32381fdde914f36aee041ae39516398`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
 		Size: 23.8 KB (23779 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -31587,7 +31587,7 @@ $ docker pull node@sha256:0ae43e1e8fc354714a30d0dc0cfc8313efa245a798bae88ce7f03e
 ## `node:jod-bookworm`
 
 ```console
-$ docker pull node@sha256:78986d44d38eda7b1824a770632130453fdaab178657be1f7e61b6de5d70f8ad
+$ docker pull node@sha256:9e8b1147e80ab337b0f2f41bfac690fea276ca07260da6131096cee403152d63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -31898,98 +31898,98 @@ $ docker pull node@sha256:9a51790dde5d88a7b0f3315e2832216e9ff0e9efa9f528dd370225
 ### `node:jod-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:c76e5519e2968ae4b1f50d4730c6cb112d1411daf0b563c38a2c5b0438ca9bf9
+$ docker pull node@sha256:c97919ce38ac9972e66684f4afe7cd15bd54a82a384d4066d66488ef419a61f9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **426.0 MB (426010002 bytes)**  
+-	Total Size: **425.8 MB (425841743 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b276e1561b63db2ee74779cde137932e182a26651f686a8c87fc904f449103a`
+-	Image ID: `sha256:af7b7db87e8dcd297fdb1888717c621f1d83cf2b1e6b9ec6edda69a206253f0e`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     armhf) ARCH='armv7l';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:14 GMT
+# Sat, 19 Dec 2026 16:10:19 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:24 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:29:19 GMT
+# Sat, 19 Dec 2026 16:10:25 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6b91976a93a68e0cb0840902516957413ff5dd48fdc2810a684eeb0206c21d52`  
-		Last Modified: Wed, 09 Dec 2026 17:30:21 GMT  
-		Size: 61.5 MB (61510759 bytes)  
+	-	`sha256:690371234c535f097faf65e29bee6af3186aeb2b18f0ff27a07b2ee3e0db2b41`  
+		Last Modified: Sat, 19 Dec 2026 16:11:30 GMT  
+		Size: 61.5 MB (61510758 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f3c630db92f6ced392cdbf665e51647d665b2d05bdbe8fb7e92e16419a45223`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 1.3 MB (1250672 bytes)  
+	-	`sha256:99f15201fab34876c46da4cce7fc3f1289c6e24c874876401d5692f94db60299`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 1.3 MB (1250671 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0346c80209541073bf1a3d0f55a92fb520ced3f2065d5846e1eef6b16ba10e95`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
-		Size: 444.0 B  
+	-	`sha256:ccd8985eab18c62c0b43d396801eb7f580667ac1456cd5a7aa7c17f9f518848d`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:jod-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:95351f4eb7096e9ed33140484e164a52b847439f78dbfdc1808a3141554b5ded
+$ docker pull node@sha256:2da28b4d9af17730a26fb6c938da977e617682d13abd6918cec212484cba0e37
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.2 MB (16150839 bytes)**  
+-	Total Size: **16.4 MB (16382733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:097379273a02ca1a966a1535f218b29b13929ff02e354e3e80da1aed3c334762`
+-	Image ID: `sha256:0a5aaed05f42b677c372a883feacae831db565d93a9a97f60e82a3583d9f276a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:fec9ef2ed5ac8160e78f856ec87c8ed0ad19812f946c8f4e9edf67bd497218ff`  
-		Last Modified: Wed, 09 Dec 2026 17:30:20 GMT  
-		Size: 16.1 MB (16127060 bytes)  
+	-	`sha256:abc8d2a289558613adde80b33bff29d4fe62e17a5c50993c720edd037924baf2`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
+		Size: 16.4 MB (16358954 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f81b6f369f7280906ca83a09d8983583e1a2dba881d8a31e19042edb2d06c3ce`  
-		Last Modified: Wed, 09 Dec 2026 17:30:19 GMT  
+	-	`sha256:fdae8a5990d784bf3cda0670ab7bc9bec32381fdde914f36aee041ae39516398`  
+		Last Modified: Sat, 19 Dec 2026 16:11:28 GMT  
 		Size: 23.8 KB (23779 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -32670,7 +32670,7 @@ $ docker pull node@sha256:e546a1ca9e0b7d7bc7664f4d6a22df9319e1a394bc06da287902fc
 ## `node:jod-trixie`
 
 ```console
-$ docker pull node@sha256:8c4498b52295b9da90f3608e31335c4b1a352886594a3a7fd66d5119b35b7704
+$ docker pull node@sha256:797b650165d4bcb42a5b09cf1322cd75269a46d9aa4c7dcfae4442f30b0380ea
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -32883,98 +32883,98 @@ $ docker pull node@sha256:34a50792d426b4cc1c07f53ba7b4ba3ee6e3a0ca1d13b4e6f60f13
 ### `node:jod-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:1d6403381517912e5f3ff15dfa6b25e38bd8964d6e7cff605e712e553d95f021
+$ docker pull node@sha256:1c2883ea6bd901233e15b0560c2073382d52101be11b569f9d026f7ba7f79873
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **454.5 MB (454483268 bytes)**  
+-	Total Size: **449.0 MB (449012220 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:39a3d8da3857566f1d8a1aedabd4751addd4126c24c4f92b87bafadcdaad1051`
+-	Image ID: `sha256:20b36b2a78368b1f2ee8dfb53783905f0c04a044e518c8152621cfa00a6bf585`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 ENV NODE_VERSION=22.24.0
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:30:47 GMT
+# Sat, 19 Dec 2026 16:11:58 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:01 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:30:52 GMT
+# Sat, 19 Dec 2026 16:12:02 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5773f07acb509abbd31d4d03d796db09c40d09a6fc7202f517633f72b14d3c5`  
-		Last Modified: Fri, 04 Dec 2026 22:34:01 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6435c8da106c94876d4411f498a7e6b4dcac711c7f9d61858aebfea3c1d2f8f4`  
-		Last Modified: Wed, 09 Dec 2026 17:31:53 GMT  
-		Size: 61.5 MB (61510753 bytes)  
+	-	`sha256:c24f0d195bc24ea1331a462088108db723a6c5d43d007b0323445bca7130dc80`  
+		Last Modified: Sat, 19 Dec 2026 16:13:09 GMT  
+		Size: 61.5 MB (61510757 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:290af558c857d043670d6ded870240e1e0495599a16e90f34298b0dd83861a3a`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
-		Size: 1.3 MB (1250675 bytes)  
+	-	`sha256:35ab973a181774b0c72003979624db5d56309d97b2ab166c8a54bc46591687d9`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
+		Size: 1.3 MB (1250677 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:35dacd1074f1da4c0266a495cfb75a0913deeb8fb58446a05d3ee2212ad74e1a`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
-		Size: 448.0 B  
+	-	`sha256:e6b3ea1783c3004c438f1bb76e3193b82e23e2ad5874279b56202cfccad374f0`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
+		Size: 449.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:jod-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:69d62b4bae2a936cd06ce096a5c9381236cc05b35db1ac986056de6a2ddb1f2f
+$ docker pull node@sha256:c6792e4f4ac618d1e3b495c0485c6372c7d6fc20e367bba64aa1cc22b392f277
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.5 MB (17493008 bytes)**  
+-	Total Size: **17.8 MB (17799818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d70412dbbef8b805a9890993a2d32c71d0e8e150f1e64bd2a71a5b1b37c8a5bf`
+-	Image ID: `sha256:6d759ebdf520f9fb5113cf83090df933b19e1c757d954aa664929fdf35ee23d2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:411ad7c1402546bdafe719eab3ec47ba901f6fb88a2d3e10547393cb03a221ec`  
-		Last Modified: Wed, 09 Dec 2026 17:31:52 GMT  
-		Size: 17.5 MB (17470444 bytes)  
+	-	`sha256:9b920d3b61fb1e4edf28523cf391151153adc99372f391d208195154fbb42eee`  
+		Last Modified: Sat, 19 Dec 2026 16:13:08 GMT  
+		Size: 17.8 MB (17777254 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2d101831f8fb66ece732feda2d812c8063af5032b31a91344c3e42432e53e896`  
-		Last Modified: Wed, 09 Dec 2026 17:31:51 GMT  
+	-	`sha256:e7234ff89015e42099eb265cfe783af2d29cf03196072affd8b2d72e3ff223d2`  
+		Last Modified: Sat, 19 Dec 2026 16:13:07 GMT  
 		Size: 22.6 KB (22564 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -33416,7 +33416,7 @@ $ docker pull node@sha256:f06939e116037b6e32b7f5db96d74414c430ae45c3f8152747a00e
 ## `node:krypton`
 
 ```console
-$ docker pull node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+$ docker pull node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -33627,99 +33627,99 @@ $ docker pull node@sha256:f1bdfbd4454cc63bc46b878fd2218a1dd6eb90e5861694ffdcfe24
 ### `node:krypton` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:3a4ca477a63873a6b44d97b85a94b82e7e1bf95a90fcf26db8a1469032124170
+$ docker pull node@sha256:27b3b59202eedcfdd921f8d3055125ea4da016372c709d7c120080965d5c9889
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **427.5 MB (427513297 bytes)**  
+-	Total Size: **427.3 MB (427345078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ab58741ea8e03669cde7b160ef83e8bb7adb07792aa44b3f1a5c3380af0f61b7`
+-	Image ID: `sha256:cedc13457528d97ffba36163514fdd01adbc279ae97f7187467c48423d16e586`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e6b6e089c77153d94919a6e0a944827f34dad3fdcbc647241efed2a0eae916`  
-		Last Modified: Wed, 09 Dec 2026 17:27:09 GMT  
-		Size: 63.0 MB (63014050 bytes)  
+	-	`sha256:6da5cc3ba564f8fe6455dbac51ed7766af957f792cab6c2e858dcf3984385228`  
+		Last Modified: Sat, 19 Dec 2026 16:08:23 GMT  
+		Size: 63.0 MB (63014088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7933cfb1e1f1dc634057475edfdc4b486e95331dc2343719770c87da2a492318`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 1.3 MB (1250674 bytes)  
+	-	`sha256:3f2636efe37154563e27c89909bb2679d943764d61f004e0dbb4893141b70e85`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 1.3 MB (1250675 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a7fad2fdef8d2d815902beffb77811b9bd5add8a9ff6fbd7b951b29144bb46c`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
+	-	`sha256:f0dfea970b6265000a5a31d71df6bd749a7c15425a4311770f3c5fc30de81a8c`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:krypton` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:192e6811597054b4c7173dedd3d5acfda17b5b559aeb32db909c1fae6c9d2b26
+$ docker pull node@sha256:ba2f1cb839a362a7715efb7b6a2c6b69906d1e0f0f4ca3795f7106224140df57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.1 MB (16081673 bytes)**  
+-	Total Size: **16.3 MB (16305885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c444edfa8545e90d85aecdc1528c806af8403baa4c24e9fa12dd4f8fdea3d1d7`
+-	Image ID: `sha256:1f19d4c711eb11ad42ab9e7866aa623d4b09b72ffcacd169441ae4adee5cdab6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:388685919fa253bff119a61f3d4f63aab498dab5017a4b96177aa204d57ba8f2`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 16.1 MB (16057981 bytes)  
+	-	`sha256:0602cd461dcc46306ce98b20621aae0fd4323a328b94eec891d6659cbdad3e51`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 16.3 MB (16282194 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5c5d7f20f36a19b30a210e1cc5df4a20fa705035e73c960de665e6f3a7f4c442`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
-		Size: 23.7 KB (23692 bytes)  
+	-	`sha256:12c4578e3c1343f9f6565e612cfa30d9f370be8ab465f5ec891974cd48d88303`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
+		Size: 23.7 KB (23691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:krypton-alpine`
@@ -34454,7 +34454,7 @@ $ docker pull node@sha256:78e58ce21c836ec6c5344cb0789888cbaef06c0f37a6270ac02a66
 ## `node:krypton-bookworm`
 
 ```console
-$ docker pull node@sha256:4263982f73a031278ff65ad6b3ddcc9d1c636d841d09cc827b291030995dec3b
+$ docker pull node@sha256:94e2ee3f505eff24c7ce2b866a6df9285f9652c42c9beefd1070ec3effc13e1f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -34665,99 +34665,99 @@ $ docker pull node@sha256:f1bdfbd4454cc63bc46b878fd2218a1dd6eb90e5861694ffdcfe24
 ### `node:krypton-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:3a4ca477a63873a6b44d97b85a94b82e7e1bf95a90fcf26db8a1469032124170
+$ docker pull node@sha256:27b3b59202eedcfdd921f8d3055125ea4da016372c709d7c120080965d5c9889
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **427.5 MB (427513297 bytes)**  
+-	Total Size: **427.3 MB (427345078 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ab58741ea8e03669cde7b160ef83e8bb7adb07792aa44b3f1a5c3380af0f61b7`
+-	Image ID: `sha256:cedc13457528d97ffba36163514fdd01adbc279ae97f7187467c48423d16e586`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:25:59 GMT
+# Sat, 19 Dec 2026 16:07:17 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:26:04 GMT
+# Sat, 19 Dec 2026 16:07:23 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0df2f7a27e11c7beac7431e1478cceecdf5fac745853415981e84b6a1d354905`  
-		Last Modified: Fri, 04 Dec 2026 22:34:10 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b6e6b6e089c77153d94919a6e0a944827f34dad3fdcbc647241efed2a0eae916`  
-		Last Modified: Wed, 09 Dec 2026 17:27:09 GMT  
-		Size: 63.0 MB (63014050 bytes)  
+	-	`sha256:6da5cc3ba564f8fe6455dbac51ed7766af957f792cab6c2e858dcf3984385228`  
+		Last Modified: Sat, 19 Dec 2026 16:08:23 GMT  
+		Size: 63.0 MB (63014088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7933cfb1e1f1dc634057475edfdc4b486e95331dc2343719770c87da2a492318`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 1.3 MB (1250674 bytes)  
+	-	`sha256:3f2636efe37154563e27c89909bb2679d943764d61f004e0dbb4893141b70e85`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 1.3 MB (1250675 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8a7fad2fdef8d2d815902beffb77811b9bd5add8a9ff6fbd7b951b29144bb46c`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
+	-	`sha256:f0dfea970b6265000a5a31d71df6bd749a7c15425a4311770f3c5fc30de81a8c`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:krypton-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:192e6811597054b4c7173dedd3d5acfda17b5b559aeb32db909c1fae6c9d2b26
+$ docker pull node@sha256:ba2f1cb839a362a7715efb7b6a2c6b69906d1e0f0f4ca3795f7106224140df57
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.1 MB (16081673 bytes)**  
+-	Total Size: **16.3 MB (16305885 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c444edfa8545e90d85aecdc1528c806af8403baa4c24e9fa12dd4f8fdea3d1d7`
+-	Image ID: `sha256:1f19d4c711eb11ad42ab9e7866aa623d4b09b72ffcacd169441ae4adee5cdab6`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:388685919fa253bff119a61f3d4f63aab498dab5017a4b96177aa204d57ba8f2`  
-		Last Modified: Wed, 09 Dec 2026 17:27:07 GMT  
-		Size: 16.1 MB (16057981 bytes)  
+	-	`sha256:0602cd461dcc46306ce98b20621aae0fd4323a328b94eec891d6659cbdad3e51`  
+		Last Modified: Sat, 19 Dec 2026 16:08:21 GMT  
+		Size: 16.3 MB (16282194 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5c5d7f20f36a19b30a210e1cc5df4a20fa705035e73c960de665e6f3a7f4c442`  
-		Last Modified: Wed, 09 Dec 2026 17:27:06 GMT  
-		Size: 23.7 KB (23692 bytes)  
+	-	`sha256:12c4578e3c1343f9f6565e612cfa30d9f370be8ab465f5ec891974cd48d88303`  
+		Last Modified: Sat, 19 Dec 2026 16:08:20 GMT  
+		Size: 23.7 KB (23691 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `node:krypton-bookworm-slim`
@@ -35273,7 +35273,7 @@ $ docker pull node@sha256:ddf587246af90045391230e89f0f2a6ed723bd437766f36250e30b
 ## `node:krypton-trixie`
 
 ```console
-$ docker pull node@sha256:49393d610466875753327931c2ec7828aafb81a6c4b143b92a0c3cda929ea0be
+$ docker pull node@sha256:d1ad65ef0c4244223de9fb5fb5752cf756231585484fd1de67e1d66e156ca4c5
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35486,99 +35486,99 @@ $ docker pull node@sha256:0afdb8b1b9976800524feef8b7fdd36b9de012409405a0f8c9ba65
 ### `node:krypton-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:5c05acc0d68d166ba15df79a4674fce2ad5bee09e0fb60c29f3912c9b77b4886
+$ docker pull node@sha256:1c9724fa73b63adf5f6916edd2c47988d9557d7bc9743da988f8763624781546
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **456.0 MB (455986530 bytes)**  
+-	Total Size: **450.5 MB (450515527 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e4879b78af7d55f0a05028e75b4b2d3d839883038ad24a2ee41aef22eb75f452`
+-	Image ID: `sha256:d14677df7eb28d8c8b938edc2c96ef823d74f7800b5c7e2bae882af162ff66e4`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:32:38 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 ENV NODE_VERSION=24.24.0
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     CC68F5A3106FF448322E48ED27F5E38D5B0A215F     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:27:36 GMT
+# Sat, 19 Dec 2026 16:08:47 GMT
 ENV YARN_VERSION=1.22.22
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 RUN set -ex   && export GNUPGHOME="$(mktemp -d)"   && for key in     6A010C5166006599AA17F08146C2130DFD2497F5   ; do     { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||     { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz"   && curl -fsSLO --compressed "https://yarnpkg.com/downloads/$YARN_VERSION/yarn-v$YARN_VERSION.tar.gz.asc"   && gpg --batch --verify yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && mkdir -p /opt   && tar -xzf yarn-v$YARN_VERSION.tar.gz -C /opt/   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarn /usr/local/bin/yarn   && ln -s /opt/yarn-v$YARN_VERSION/bin/yarnpkg /usr/local/bin/yarnpkg   && rm yarn-v$YARN_VERSION.tar.gz.asc yarn-v$YARN_VERSION.tar.gz   && yarn --version   && rm -rf /tmp/* # buildkit
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 17:27:41 GMT
+# Sat, 19 Dec 2026 16:08:51 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a5773f07acb509abbd31d4d03d796db09c40d09a6fc7202f517633f72b14d3c5`  
-		Last Modified: Fri, 04 Dec 2026 22:34:01 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c8f3b22d08bda710a1da1d729648f4fdb0bb6ff8be4c08de02809b6d5b2419f`  
-		Last Modified: Wed, 09 Dec 2026 17:28:46 GMT  
-		Size: 63.0 MB (63014014 bytes)  
+	-	`sha256:052dd616c3c3d6e835672d2d75e74388d128f22c55b5fce4350539c8cc38bc47`  
+		Last Modified: Sat, 19 Dec 2026 16:09:52 GMT  
+		Size: 63.0 MB (63014070 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:799245739bcce0cc23234f04e8f5252816291429bbee52181369a9783e030afa`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
-		Size: 1.3 MB (1250678 bytes)  
+	-	`sha256:f1b9a92b1672e56a19d1873f0960db3e61105f872642ffda3e52677437a49ff4`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 1.3 MB (1250674 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:32ca34544f79a2ef17675de6624a211e1e392b62cd4004ef43f39c23f7c96e64`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
+	-	`sha256:a5cc22b4f460c9494930a9095cabd69101ca5ec24dc97821bec6865b8ffe0837`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
 		Size: 446.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:krypton-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:542db2823343067831603cbb19d11868e8efb6d228111a3ea37982702a8bed43
+$ docker pull node@sha256:4eae28fb6a83677643d030074c958237b8fb7fba76deec9d3762c41df370d9e5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.4 MB (17423929 bytes)**  
+-	Total Size: **17.7 MB (17723057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:193e9f860d7def4e6721beb68f632e90179e22772e1a4a7320dfbab9648824c0`
+-	Image ID: `sha256:e7d4b1f0f6c1583449999d45c43da20555c1d6b6607044675c377253826ac52e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cc477a735956cba7e30913b5a2e5a586776b6bf8d505fb17898228e11d05324b`  
-		Last Modified: Wed, 09 Dec 2026 17:28:44 GMT  
-		Size: 17.4 MB (17401357 bytes)  
+	-	`sha256:1c2f0445681b0bb9551d680d59be9fc21d182450b9493ed0ad72b443590830cc`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 17.7 MB (17700486 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b374628f474c350be0fe454d500dcad401a66e51edf6f37ae4e0556b843af5df`  
-		Last Modified: Wed, 09 Dec 2026 17:28:43 GMT  
-		Size: 22.6 KB (22572 bytes)  
+	-	`sha256:8a0df210754862de9236e79ed86f06a3cfaee44205ba89c1b7c61d3ffbf749d5`  
+		Last Modified: Sat, 19 Dec 2026 16:09:50 GMT  
+		Size: 22.6 KB (22571 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:krypton-trixie` - linux; s390x
@@ -36019,7 +36019,7 @@ $ docker pull node@sha256:11a59807ff9def17c7cdabfaeb8ee284119866cad64c2df72ec7f0
 ## `node:latest`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -36216,91 +36216,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:latest` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:latest` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:latest` - linux; s390x
@@ -36396,7 +36396,7 @@ $ docker pull node@sha256:13c56828313a469ba8c69637f0f71c268f3cee195a69f10118278f
 ## `node:lithium`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -36593,91 +36593,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:lithium` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lithium` - linux; s390x
@@ -37220,7 +37220,7 @@ $ docker pull node@sha256:c10eaf61864ee869c3a7676408fee58e56e7e9cdcdd19c7e7f84e4
 ## `node:lithium-bookworm`
 
 ```console
-$ docker pull node@sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da
+$ docker pull node@sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -37415,90 +37415,90 @@ $ docker pull node@sha256:678c0e598e7bf2f6815d1a409009fb82a55abd08461b3e5f3a9f5b
 ### `node:lithium-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a810f4232c9fe715d1995ee6878b771773ac9f74c5c4658f4093b794fb726f0b
+$ docker pull node@sha256:62a79a2083cde72caf4c80fffc5810668611e3ef66c1b45c810290f85d748f67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **431.4 MB (431416796 bytes)**  
+-	Total Size: **431.2 MB (431248549 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc388bac5bd07e53c6c3637f3db4ef909bc9e7d2d108cc2272d54c6bad845278`
+-	Image ID: `sha256:3881b0e1090a45b8d889ad5fa0d68913f5c0b1d667362b655611a2f9582b6df7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 22:33:47 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d12e8c90cde098739742930da302301a455fd05575531c274d133a592700e84b`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 3.3 KB (3329 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:795d6e300f9642d1bda16a71d33d2455bc076b5826c6c1bfa8d684eb85ec68e1`  
-		Last Modified: Thu, 17 Dec 2026 22:40:03 GMT  
-		Size: 68.2 MB (68168220 bytes)  
+	-	`sha256:a54af5cc4d4bf349e7b79ada8c5c31ca648de60e539bc516a6fb6fe85bce36cf`  
+		Last Modified: Sat, 19 Dec 2026 16:05:19 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61b5997ba2818a3ee5c2194acde0000e3823ec0c5e7969387082a9d0c2fc5d30`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 448.0 B  
+	-	`sha256:9d740002b723f105ac3c95a517c6ee0d947f266a5012d160341e2061514b6010`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
+		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9335eb2429102da3e9b291ab56e67f63e73ae79b81ed54d365b11f842d8ca00c
+$ docker pull node@sha256:6575a91c3aa3667411475c20d38c1cff668c03d456879a7a8f62f048314de98f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16296388 bytes)**  
+-	Total Size: **16.3 MB (16297206 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3188abbb9bbf1700ffc99ca50ddbbbb5d8abf010ed4dbb466738e67d3cde2160`
+-	Image ID: `sha256:06938ae687592f3debdaabee167306446d1114531e494c99a045f5e5c6a05df1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:788afe6f0ab5df9d31d6593267308e1f9d85577365a14a82cb649ae1971fba73`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 16.3 MB (16278522 bytes)  
+	-	`sha256:64d6d2bf9bf065d3091c76fc9b49a719723d5ac886aa39859073dda49cab4b62`  
+		Last Modified: Sat, 19 Dec 2026 16:05:18 GMT  
+		Size: 16.3 MB (16279340 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cea06c6f1b1f430651433694c0cf43a532cd8cacf7c07eed95d1b847705290fe`  
-		Last Modified: Thu, 17 Dec 2026 22:40:00 GMT  
+	-	`sha256:f47e6f7ac5c7bbeac3540c554ae897f4418b1c610c38b5c95a339e6daa004a2f`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
 		Size: 17.9 KB (17866 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -38041,7 +38041,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:lithium-trixie`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -38238,91 +38238,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:lithium-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lithium-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lithium-trixie` - linux; s390x
@@ -38723,7 +38723,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:lts`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -38920,91 +38920,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:lts` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lts` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lts` - linux; s390x
@@ -39547,7 +39547,7 @@ $ docker pull node@sha256:c10eaf61864ee869c3a7676408fee58e56e7e9cdcdd19c7e7f84e4
 ## `node:lts-bookworm`
 
 ```console
-$ docker pull node@sha256:7c3962174e5880a36b74e44dccae51732f84818f4223577994084ffbcb2dc9da
+$ docker pull node@sha256:46b1474ea201f33d5e7e48161021d9951de265d886ec0e638ebfb430ac3e84be
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -39742,90 +39742,90 @@ $ docker pull node@sha256:678c0e598e7bf2f6815d1a409009fb82a55abd08461b3e5f3a9f5b
 ### `node:lts-bookworm` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:a810f4232c9fe715d1995ee6878b771773ac9f74c5c4658f4093b794fb726f0b
+$ docker pull node@sha256:62a79a2083cde72caf4c80fffc5810668611e3ef66c1b45c810290f85d748f67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **431.4 MB (431416796 bytes)**  
+-	Total Size: **431.2 MB (431248549 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fc388bac5bd07e53c6c3637f3db4ef909bc9e7d2d108cc2272d54c6bad845278`
+-	Image ID: `sha256:3881b0e1090a45b8d889ad5fa0d68913f5c0b1d667362b655611a2f9582b6df7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 06:50:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 04:46:57 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 14:03:00 GMT
+# Sat, 19 Dec 2026 11:48:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 21:33:28 GMT
+# Sat, 19 Dec 2026 14:49:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 17 Dec 2026 22:33:47 GMT
+# Sat, 19 Dec 2026 16:00:58 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:38:48 GMT
+# Sat, 19 Dec 2026 16:04:21 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:936a6a1e0c40eccb1f23047919ed843c0c969e4e372431764e94fd25b358e9c4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:19 GMT  
-		Size: 52.4 MB (52368504 bytes)  
+	-	`sha256:3ca6c6372adfd8daad98d5b6cc189a99f9807303b30f3e05015b6e191c16b9ad`  
+		Last Modified: Sat, 19 Dec 2026 01:15:23 GMT  
+		Size: 52.4 MB (52366796 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b7ed8c49f58d7cef751e5a8d933be1e5cbede20189d3feec192fcca8c63783a`  
-		Last Modified: Tue, 24 Nov 2026 06:51:01 GMT  
-		Size: 25.5 MB (25515180 bytes)  
+	-	`sha256:2810d6e59720e7322a93fdc426ed7c88aeb531c55caa57fbd5b42cc982872246`  
+		Last Modified: Sat, 19 Dec 2026 04:47:17 GMT  
+		Size: 25.5 MB (25515085 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f8a075a611c950b5418ef5c183f5c32939050bc2f1b43d9f568986900fa9b4b`  
-		Last Modified: Tue, 24 Nov 2026 14:03:43 GMT  
-		Size: 69.9 MB (69899368 bytes)  
+	-	`sha256:be248a8c16616a725bd3acf7c722e13f9a426c08d6de018ff91820b5ee2bbde9`  
+		Last Modified: Sat, 19 Dec 2026 11:48:58 GMT  
+		Size: 69.9 MB (69899420 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a72ed1c90b748fe562c81b744dcb687f4ca0bc664ab93cea517bc833e600d2a`  
-		Last Modified: Fri, 04 Dec 2026 21:34:57 GMT  
-		Size: 215.5 MB (215461747 bytes)  
+	-	`sha256:421b1c20a3cec17f3b884038892c48fa6cf37dc63f5ba792749a1524c65522fe`  
+		Last Modified: Sat, 19 Dec 2026 14:50:27 GMT  
+		Size: 215.3 MB (215295248 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d12e8c90cde098739742930da302301a455fd05575531c274d133a592700e84b`  
-		Last Modified: Thu, 17 Dec 2026 22:35:36 GMT  
-		Size: 3.3 KB (3329 bytes)  
+	-	`sha256:c5725b5ad659edec7c32a341d64e74dee1880e4b38f640ff1cb3e8b2c33aa368`  
+		Last Modified: Sat, 19 Dec 2026 16:02:24 GMT  
+		Size: 3.3 KB (3320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:795d6e300f9642d1bda16a71d33d2455bc076b5826c6c1bfa8d684eb85ec68e1`  
-		Last Modified: Thu, 17 Dec 2026 22:40:03 GMT  
-		Size: 68.2 MB (68168220 bytes)  
+	-	`sha256:a54af5cc4d4bf349e7b79ada8c5c31ca648de60e539bc516a6fb6fe85bce36cf`  
+		Last Modified: Sat, 19 Dec 2026 16:05:19 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:61b5997ba2818a3ee5c2194acde0000e3823ec0c5e7969387082a9d0c2fc5d30`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 448.0 B  
+	-	`sha256:9d740002b723f105ac3c95a517c6ee0d947f266a5012d160341e2061514b6010`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
+		Size: 447.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lts-bookworm` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:9335eb2429102da3e9b291ab56e67f63e73ae79b81ed54d365b11f842d8ca00c
+$ docker pull node@sha256:6575a91c3aa3667411475c20d38c1cff668c03d456879a7a8f62f048314de98f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **16.3 MB (16296388 bytes)**  
+-	Total Size: **16.3 MB (16297206 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3188abbb9bbf1700ffc99ca50ddbbbb5d8abf010ed4dbb466738e67d3cde2160`
+-	Image ID: `sha256:06938ae687592f3debdaabee167306446d1114531e494c99a045f5e5c6a05df1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:788afe6f0ab5df9d31d6593267308e1f9d85577365a14a82cb649ae1971fba73`  
-		Last Modified: Thu, 17 Dec 2026 22:40:01 GMT  
-		Size: 16.3 MB (16278522 bytes)  
+	-	`sha256:64d6d2bf9bf065d3091c76fc9b49a719723d5ac886aa39859073dda49cab4b62`  
+		Last Modified: Sat, 19 Dec 2026 16:05:18 GMT  
+		Size: 16.3 MB (16279340 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:cea06c6f1b1f430651433694c0cf43a532cd8cacf7c07eed95d1b847705290fe`  
-		Last Modified: Thu, 17 Dec 2026 22:40:00 GMT  
+	-	`sha256:f47e6f7ac5c7bbeac3540c554ae897f4418b1c610c38b5c95a339e6daa004a2f`  
+		Last Modified: Sat, 19 Dec 2026 16:05:17 GMT  
 		Size: 17.9 KB (17866 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -40063,7 +40063,7 @@ $ docker pull node@sha256:5fe538a050244c1d7357054fc09990ac95ea157164549a462d4373
 ## `node:lts-lithium`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -40260,91 +40260,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:lts-lithium` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lts-lithium` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lts-lithium` - linux; s390x
@@ -40745,7 +40745,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:lts-trixie`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -40942,91 +40942,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:lts-trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:lts-trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:lts-trixie` - linux; s390x
@@ -41732,7 +41732,7 @@ $ docker pull node@sha256:08af923aee3ed40c85065e04ca3ab2fcd53dc950cd3a4f83252f4b
 ## `node:trixie`
 
 ```console
-$ docker pull node@sha256:649bf8f021a612ea9e7f65ca019962367d0da8a51eda87f42ea53ccd2f280a5f
+$ docker pull node@sha256:92161bd46fb90ae229ff170d73c37f231bb152f52d2264b72b8ac5d00c760f21
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -41929,91 +41929,91 @@ $ docker pull node@sha256:879236f9aa7bb604ce3fb71c9a2a8c7010e6b20db09adab30bd452
 ### `node:trixie` - linux; ppc64le
 
 ```console
-$ docker pull node@sha256:ba2e6b2d199ee36cb9bd9fdac2d3b759373dbd3d3e7c5f374d6954f823ce2abc
+$ docker pull node@sha256:71eebb32000b3f771978617ec0db4eee55b23aebf77c44ad594158830790636f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **459.9 MB (459890046 bytes)**  
+-	Total Size: **454.4 MB (454419015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:16b18a0eee1d94922172711bf45619e01addf61a95e15dac17395697befccf98`
+-	Image ID: `sha256:d8f055910a0fc6e6fe361232c8347ac807b1d254a225defabf3e8a6272345392`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["node"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Thu, 17 Dec 2026 22:36:24 GMT
+# Sat, 19 Dec 2026 16:02:39 GMT
 RUN groupadd --gid 1000 node   && useradd --uid 1000 --gid node --shell /bin/bash --create-home node # buildkit
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENV NODE_VERSION=26.15.1
-# Thu, 17 Dec 2026 22:40:29 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 RUN ARCH= && dpkgArch="$(dpkg --print-architecture)"   && case "${dpkgArch##*-}" in     amd64) ARCH='x64';;     ppc64el) ARCH='ppc64le';;     s390x) ARCH='s390x';;     arm64) ARCH='arm64';;     *) echo "unsupported architecture"; exit 1 ;;   esac   && export GNUPGHOME="$(mktemp -d)"   && set -ex   && for key in     5BE8A3F6C8A5C01D106C0AD820B1A390B168D356     DD792F5973C6DE52C432CBDAC77ABFA00DDBF2B7     890C08DB8579162FEE0DF9DB8BEAB4DFCF555EF4     C82FA3AE1CBEDC6BE46B9360C43CEC45C17AB93C     108F52B48DB57BB0CC439B2997B01419BD92F80A     655F3B5C1FB3FA8D1A0CA6BDE4A7D232B936D2FD     A363A499291CBBC940DD62E41F10027AF002F8B0   ; do       { gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ||       { gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key" && gpg --batch --fingerprint "$key"; } ;   done   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/node-v$NODE_VERSION-linux-$ARCH.tar.xz"   && curl -fsSLO --compressed "https://nodejs.org/dist/v$NODE_VERSION/SHASUMS256.txt.asc"   && gpg --batch --decrypt --output SHASUMS256.txt SHASUMS256.txt.asc   && gpgconf --kill all   && rm -rf "$GNUPGHOME"   && grep " node-v$NODE_VERSION-linux-$ARCH.tar.xz\$" SHASUMS256.txt | sha256sum -c -   && tar -xJf "node-v$NODE_VERSION-linux-$ARCH.tar.xz" -C /usr/local --strip-components=1 --no-same-owner   && rm "node-v$NODE_VERSION-linux-$ARCH.tar.xz" SHASUMS256.txt.asc SHASUMS256.txt   && ln -s /usr/local/bin/node /usr/local/bin/nodejs   && node --version   && npm --version   && rm -rf /tmp/* # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 COPY docker-entrypoint.sh /usr/local/bin/ # buildkit
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 17 Dec 2026 22:40:30 GMT
+# Sat, 19 Dec 2026 16:05:43 GMT
 CMD ["node"]
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ffd87aa4ecb864abdb87cc4ce9a0a956453228bf66c0b8d44886d17347c078cb`  
-		Last Modified: Thu, 17 Dec 2026 22:38:20 GMT  
-		Size: 3.3 KB (3328 bytes)  
+	-	`sha256:4ece3066a436ab6d0317da4aa47d94cd575d25f988ba1abe07580d332cf41612`  
+		Last Modified: Sat, 19 Dec 2026 16:03:55 GMT  
+		Size: 3.3 KB (3321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3cadbec7080c410ca9428d1a09132109e53b61030ab67a7bdad7f1a7a326f9d`  
-		Last Modified: Thu, 17 Dec 2026 22:41:55 GMT  
-		Size: 68.2 MB (68168208 bytes)  
+	-	`sha256:45d667a608133dc73c186f3bf14870f7d52f2125144ac5f225a36c4684dbcce3`  
+		Last Modified: Sat, 19 Dec 2026 16:06:48 GMT  
+		Size: 68.2 MB (68168233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b3569f83cbc5a9aff48bbda1c13dd768ede4f6c8cc339328f874a1484cde775c`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 446.0 B  
+	-	`sha256:e7c52b581e8a844bd8fd5ebc23690e40e1b9ccc8b5ba17713a08c76fc73fde16`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 445.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `node:trixie` - unknown; unknown
 
 ```console
-$ docker pull node@sha256:5bba93dcc71cdb1d05e7cc1dac77a228fbabc3f41d885514a0551ee4ee494f11
+$ docker pull node@sha256:d6fcdb22f103343065ae4c63c6c2a498f74517a0516445908cce426f0ec84063
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.7 MB (17694592 bytes)**  
+-	Total Size: **17.7 MB (17721545 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8ba2671c70adf3c64de969df34d43878ed3a305dc4e3d3f9732cc981cc9eaa6a`
+-	Image ID: `sha256:69ce5155974f45b6a214303d81bf8d98d42625b4ee2afadcddf879919f7ccdec`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:357fbe2c017ea65b7085078c5e16a502350627df4ab6d2205607e1ad6f8bd7b3`  
-		Last Modified: Thu, 17 Dec 2026 22:41:53 GMT  
-		Size: 17.7 MB (17674260 bytes)  
+	-	`sha256:f2d8d8fd7f3cad3b27f366da9f4b19d2869bc579c92cd7ae49a3b381dd91ceef`  
+		Last Modified: Sat, 19 Dec 2026 16:06:47 GMT  
+		Size: 17.7 MB (17701214 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b17e8aed6329fb7fe9399a1f61a5a9acff85cdcc94ac3da6b42c2e7da58e5d2f`  
-		Last Modified: Thu, 17 Dec 2026 22:41:52 GMT  
-		Size: 20.3 KB (20332 bytes)  
+	-	`sha256:4ef4aeafa7f610bb06bb5733ab50ae18443c951ac34dfc926fb7dc1641f3aa5a`  
+		Last Modified: Sat, 19 Dec 2026 16:06:46 GMT  
+		Size: 20.3 KB (20331 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `node:trixie` - linux; s390x
