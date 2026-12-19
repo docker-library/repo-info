@@ -1,23 +1,23 @@
-# `ghost:6.84.1-next-alpine3.24`
+# `ghost:6.85.0-next-alpine3.24`
 
 ## Docker Metadata
 
-- Image ID: `sha256:3ec139794e03adda02d11fe5248ffbe6e392c04b7a92237b65f90fd573abdaa3`
-- Created: `2026-12-16T18:57:40.384645959Z`
-- Virtual Size: ~ 384.67 Mb  
+- Image ID: `sha256:201ec1acc625991a36e9ba77bbf916205150f581b50411446bc749e8f07436d0`
+- Created: `2026-12-18T23:28:02.859753889Z`
+- Virtual Size: ~ 385.37 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["node","index.js"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `NODE_VERSION=26.15.0`
+  - `NODE_VERSION=26.15.1`
   - `GOSU_VERSION=1.19`
   - `GHOST_INSTALL=/home/ghost`
   - `GHOST_CONTENT=/home/ghost/content`
-  - `GHOST_VERSION=6.84.1`
-  - `GHOST_SOURCE=https://github.com/TryGhost/Ghost/archive/refs/tags/v6.84.1.tar.gz`
-  - `GHOST_SOURCE_SHA256=56307bb43ac21d81d3b3a028e7840950bc370fe1a80318af25d5b1bb3f4bd196`
+  - `GHOST_VERSION=6.85.0`
+  - `GHOST_SOURCE=https://github.com/TryGhost/Ghost/archive/refs/tags/v6.85.0.tar.gz`
+  - `GHOST_SOURCE_SHA256=766e28ffc061c713c84601bc2d476760c1f8e278967c7fdd74d1397b1d0a50b8`
   - `GHOST_THEME_SOURCE_VERSION=1.7.7`
   - `GHOST_THEME_SOURCE=https://github.com/TryGhost/Source/archive/refs/tags/v1.7.7.tar.gz`
   - `GHOST_THEME_SOURCE_SHA256=cac7a6b0406a73bf62333d53a4955eed88f7ec9713abffd62a974435bd815056`
