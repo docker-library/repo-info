@@ -56,7 +56,7 @@
 ## `haskell:9`
 
 ```console
-$ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40f216bc2cf5eca
+$ docker pull haskell@sha256:05069d994a5fcaff20070c0fac919fafa9be9a85b0128f68845c7401346c14f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -69,92 +69,92 @@ $ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40
 ### `haskell:9` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:2924592e0372d605e902cdde3e981ef08affab8debb692687e6e21fbcd619d2d
+$ docker pull haskell@sha256:0312b556f97291b9d9f8bd3250112c317b6cc3c4e47570c32ba0c0cd3fd370cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **825.6 MB (825575275 bytes)**  
+-	Total Size: **825.7 MB (825683199 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716f3956f5947c80348d8c330b495c83282d724b1fa5d307317ba8e62577659d`
+-	Image ID: `sha256:f51262f0c165d91708ec2881e699111b7c1e30277c8c938907ef561459fe3de3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:14 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aba796b355b4ff59d91abbc6be011a6b587287ccf9df739a0208d00d5f226ed`  
-		Last Modified: Tue, 24 Nov 2026 04:17:57 GMT  
-		Size: 152.5 MB (152477077 bytes)  
+	-	`sha256:df97f75b7f817b8c868fd763ec5878c4a2921755cba802ff44dd35f5d824a6a9`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 152.6 MB (152578515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62592c9ab61f9471dbc36f67158d3fa2e98703a089eff7ae16dd2fa3a1522d45`  
-		Last Modified: Tue, 24 Nov 2026 04:17:52 GMT  
-		Size: 22.5 MB (22497117 bytes)  
+	-	`sha256:2162ed479e707e3c68a2311dc45e62279d1f781c9f700fab220ff119cef5c597`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 22.5 MB (22497133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:6bbffaef5e5fe380facddbc1eb7e68f9c980a5929fcae3d8aced1c0e6f692162`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 8.4 MB (8403505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45d01dc001df9c60ff1dabb4850a4f015037247fa7d388f00dae5302f1814ae`  
-		Last Modified: Tue, 24 Nov 2026 04:18:06 GMT  
-		Size: 593.7 MB (593671184 bytes)  
+	-	`sha256:4ddb4e5b42edee557750928ab6e4e32ded133bdb6016300b61721a4d222c1d78`  
+		Last Modified: Sat, 19 Dec 2026 02:19:21 GMT  
+		Size: 593.7 MB (593670270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:3af2e9e72952455d0c55a683748ca777bf05ad087f1013a3cf54199c61a1e176
+$ docker pull haskell@sha256:57de782957a7843e27adc156307f4c7e4f5927f00606fd1e78d0307fd454d41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9508791 bytes)**  
+-	Total Size: **9.6 MB (9591513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8980b127956e7290d521c1c0b5e719ce9d3c5364dd7d680a9a43ff9f29ac18e2`
+-	Image ID: `sha256:e3e252c05fc0faa938b6450aa34b4d764d007a4e094f95209e79b8c99a38eae5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e2d9597cee3e94af6b091d8b400c04dc7bf430f5c1068e50d05420a56593a89d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 9.5 MB (9481921 bytes)  
+	-	`sha256:033da411c33bc48fc50cdefe56ed0358a8e5257435359806cff0104cd8d52f88`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 9.6 MB (9564643 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d2dd10338cfaf9efae590143b29da9ffcfb98c8da9e6627e7300c85be59290f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:50 GMT  
+	-	`sha256:71b4ebfa200d484d3c398954d511ba8543eb142e47b7a57d5fcef083de08587b`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
 		Size: 26.9 KB (26870 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -253,7 +253,7 @@ $ docker pull haskell@sha256:6bc3d3b1356231b9794935c2b26bc4c333ec7db2fe8fa9b3f4d
 ## `haskell:9-bookworm`
 
 ```console
-$ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40f216bc2cf5eca
+$ docker pull haskell@sha256:05069d994a5fcaff20070c0fac919fafa9be9a85b0128f68845c7401346c14f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -266,92 +266,92 @@ $ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40
 ### `haskell:9-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:2924592e0372d605e902cdde3e981ef08affab8debb692687e6e21fbcd619d2d
+$ docker pull haskell@sha256:0312b556f97291b9d9f8bd3250112c317b6cc3c4e47570c32ba0c0cd3fd370cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **825.6 MB (825575275 bytes)**  
+-	Total Size: **825.7 MB (825683199 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716f3956f5947c80348d8c330b495c83282d724b1fa5d307317ba8e62577659d`
+-	Image ID: `sha256:f51262f0c165d91708ec2881e699111b7c1e30277c8c938907ef561459fe3de3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:14 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aba796b355b4ff59d91abbc6be011a6b587287ccf9df739a0208d00d5f226ed`  
-		Last Modified: Tue, 24 Nov 2026 04:17:57 GMT  
-		Size: 152.5 MB (152477077 bytes)  
+	-	`sha256:df97f75b7f817b8c868fd763ec5878c4a2921755cba802ff44dd35f5d824a6a9`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 152.6 MB (152578515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62592c9ab61f9471dbc36f67158d3fa2e98703a089eff7ae16dd2fa3a1522d45`  
-		Last Modified: Tue, 24 Nov 2026 04:17:52 GMT  
-		Size: 22.5 MB (22497117 bytes)  
+	-	`sha256:2162ed479e707e3c68a2311dc45e62279d1f781c9f700fab220ff119cef5c597`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 22.5 MB (22497133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:6bbffaef5e5fe380facddbc1eb7e68f9c980a5929fcae3d8aced1c0e6f692162`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 8.4 MB (8403505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45d01dc001df9c60ff1dabb4850a4f015037247fa7d388f00dae5302f1814ae`  
-		Last Modified: Tue, 24 Nov 2026 04:18:06 GMT  
-		Size: 593.7 MB (593671184 bytes)  
+	-	`sha256:4ddb4e5b42edee557750928ab6e4e32ded133bdb6016300b61721a4d222c1d78`  
+		Last Modified: Sat, 19 Dec 2026 02:19:21 GMT  
+		Size: 593.7 MB (593670270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:3af2e9e72952455d0c55a683748ca777bf05ad087f1013a3cf54199c61a1e176
+$ docker pull haskell@sha256:57de782957a7843e27adc156307f4c7e4f5927f00606fd1e78d0307fd454d41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9508791 bytes)**  
+-	Total Size: **9.6 MB (9591513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8980b127956e7290d521c1c0b5e719ce9d3c5364dd7d680a9a43ff9f29ac18e2`
+-	Image ID: `sha256:e3e252c05fc0faa938b6450aa34b4d764d007a4e094f95209e79b8c99a38eae5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e2d9597cee3e94af6b091d8b400c04dc7bf430f5c1068e50d05420a56593a89d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 9.5 MB (9481921 bytes)  
+	-	`sha256:033da411c33bc48fc50cdefe56ed0358a8e5257435359806cff0104cd8d52f88`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 9.6 MB (9564643 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d2dd10338cfaf9efae590143b29da9ffcfb98c8da9e6627e7300c85be59290f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:50 GMT  
+	-	`sha256:71b4ebfa200d484d3c398954d511ba8543eb142e47b7a57d5fcef083de08587b`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
 		Size: 26.9 KB (26870 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -647,7 +647,7 @@ $ docker pull haskell@sha256:722337ee62f2c24e17a182c38dfa2159b5bdceb167c8303ccef
 ## `haskell:9-slim`
 
 ```console
-$ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662fa54f7134e822
+$ docker pull haskell@sha256:99c85073a3e984fa78b11b186c343548ae3abb1d0bf443284f8155d794885058
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -660,92 +660,92 @@ $ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662
 ### `haskell:9-slim` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:55f25a14f2f39df4eef86b2001f8b262ae618824fdfdabb474f8bb3ce17ead57
+$ docker pull haskell@sha256:9f72a138a0e7c228e214036e4ae2fd5e637cd819d178e2699f92e2010d35850e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **777.1 MB (777066858 bytes)**  
+-	Total Size: **777.1 MB (777070029 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:553bbfd53f44e5f10df63af2e080b83744bdea63585c6cb0f76272a2e34586c9`
+-	Image ID: `sha256:aa05f071342fa60458bc65008f278ee433819e1c4c88fb229847f82b2fbbbe66`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:37 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f1cbb82712b8214592e58e87405be19638dd6723fb793aa27b508b390cf71f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:04 GMT  
-		Size: 124.2 MB (124246990 bytes)  
+	-	`sha256:574bc2274f040316fc313f7519c6d0c3d9fc231412e5165837c48338fd328ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:19:32 GMT  
+		Size: 124.2 MB (124248415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e558dafbc5de18de25e56e91c58b07c6691b7046a01aacce2624567bae7c4bd9`  
-		Last Modified: Tue, 24 Nov 2026 04:18:00 GMT  
-		Size: 22.5 MB (22497118 bytes)  
+	-	`sha256:a764f4d74d6d3796d89bbc8b59241dd8302a0e450b1d8eb0c604ab60ae2b5cef`  
+		Last Modified: Sat, 19 Dec 2026 02:19:29 GMT  
+		Size: 22.5 MB (22497124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:cecad31507711f0a6d0b2d32efc70cb28f10b775ed1035e23c1da664a689ef61`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 8.4 MB (8403504 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19a11acb1d81d293ef72a0a951cda4efcec2fc227881de88a87f96c635cfb66f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:15 GMT  
-		Size: 593.7 MB (593671272 bytes)  
+	-	`sha256:417eb0350f4c697832a0117d7e021691a03c4b6d5f9dbc26a6090674f162d59f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:39 GMT  
+		Size: 593.7 MB (593667203 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9-slim` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:7caac7751f0e777aebe676c514a86ca7cda03cce729df01bfa3bb5352e9b4d47
+$ docker pull haskell@sha256:8639b52568980f2caba81f004aaff3c23e1eb793d01bfef91733fbe941a8cc31
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636229 bytes)**  
+-	Total Size: **6.7 MB (6718749 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c243f989799f637d2a6ab61509466316b588a360668bdf8bf1f323613d6b9b69`
+-	Image ID: `sha256:93b1bca2e591ed2ce67539bc45ce1e2f01342d6de978ca406609b78a70bbb270`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:85b261412b9165567105e94045defdeb9986f7d9e77b26823783bd94170199dd`  
-		Last Modified: Tue, 24 Nov 2026 04:17:59 GMT  
-		Size: 6.6 MB (6609886 bytes)  
+	-	`sha256:a25f4c157cf43aa4fa76edc3c447fa4131e1bf31ec738ecfa5755297216e6ca2`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 6.7 MB (6692406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ba06c975f5c14d2442befabb405ac28157b36a602cdd6a734cc4b3fc20027758`  
-		Last Modified: Tue, 24 Nov 2026 04:17:58 GMT  
+	-	`sha256:eaafd06e09c013394be01c9227ae4229439ba04ef90bb61f506fa638455008cf`  
+		Last Modified: Sat, 19 Dec 2026 02:19:27 GMT  
 		Size: 26.3 KB (26343 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -844,7 +844,7 @@ $ docker pull haskell@sha256:94dfde403e556f85679e3d1c2f8c79d59ac14982edd4d4fe70e
 ## `haskell:9-slim-bookworm`
 
 ```console
-$ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662fa54f7134e822
+$ docker pull haskell@sha256:99c85073a3e984fa78b11b186c343548ae3abb1d0bf443284f8155d794885058
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -857,92 +857,92 @@ $ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662
 ### `haskell:9-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:55f25a14f2f39df4eef86b2001f8b262ae618824fdfdabb474f8bb3ce17ead57
+$ docker pull haskell@sha256:9f72a138a0e7c228e214036e4ae2fd5e637cd819d178e2699f92e2010d35850e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **777.1 MB (777066858 bytes)**  
+-	Total Size: **777.1 MB (777070029 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:553bbfd53f44e5f10df63af2e080b83744bdea63585c6cb0f76272a2e34586c9`
+-	Image ID: `sha256:aa05f071342fa60458bc65008f278ee433819e1c4c88fb229847f82b2fbbbe66`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:37 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f1cbb82712b8214592e58e87405be19638dd6723fb793aa27b508b390cf71f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:04 GMT  
-		Size: 124.2 MB (124246990 bytes)  
+	-	`sha256:574bc2274f040316fc313f7519c6d0c3d9fc231412e5165837c48338fd328ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:19:32 GMT  
+		Size: 124.2 MB (124248415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e558dafbc5de18de25e56e91c58b07c6691b7046a01aacce2624567bae7c4bd9`  
-		Last Modified: Tue, 24 Nov 2026 04:18:00 GMT  
-		Size: 22.5 MB (22497118 bytes)  
+	-	`sha256:a764f4d74d6d3796d89bbc8b59241dd8302a0e450b1d8eb0c604ab60ae2b5cef`  
+		Last Modified: Sat, 19 Dec 2026 02:19:29 GMT  
+		Size: 22.5 MB (22497124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:cecad31507711f0a6d0b2d32efc70cb28f10b775ed1035e23c1da664a689ef61`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 8.4 MB (8403504 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19a11acb1d81d293ef72a0a951cda4efcec2fc227881de88a87f96c635cfb66f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:15 GMT  
-		Size: 593.7 MB (593671272 bytes)  
+	-	`sha256:417eb0350f4c697832a0117d7e021691a03c4b6d5f9dbc26a6090674f162d59f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:39 GMT  
+		Size: 593.7 MB (593667203 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:7caac7751f0e777aebe676c514a86ca7cda03cce729df01bfa3bb5352e9b4d47
+$ docker pull haskell@sha256:8639b52568980f2caba81f004aaff3c23e1eb793d01bfef91733fbe941a8cc31
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636229 bytes)**  
+-	Total Size: **6.7 MB (6718749 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c243f989799f637d2a6ab61509466316b588a360668bdf8bf1f323613d6b9b69`
+-	Image ID: `sha256:93b1bca2e591ed2ce67539bc45ce1e2f01342d6de978ca406609b78a70bbb270`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:85b261412b9165567105e94045defdeb9986f7d9e77b26823783bd94170199dd`  
-		Last Modified: Tue, 24 Nov 2026 04:17:59 GMT  
-		Size: 6.6 MB (6609886 bytes)  
+	-	`sha256:a25f4c157cf43aa4fa76edc3c447fa4131e1bf31ec738ecfa5755297216e6ca2`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 6.7 MB (6692406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ba06c975f5c14d2442befabb405ac28157b36a602cdd6a734cc4b3fc20027758`  
-		Last Modified: Tue, 24 Nov 2026 04:17:58 GMT  
+	-	`sha256:eaafd06e09c013394be01c9227ae4229439ba04ef90bb61f506fa638455008cf`  
+		Last Modified: Sat, 19 Dec 2026 02:19:27 GMT  
 		Size: 26.3 KB (26343 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1435,7 +1435,7 @@ $ docker pull haskell@sha256:722337ee62f2c24e17a182c38dfa2159b5bdceb167c8303ccef
 ## `haskell:9.10-bookworm`
 
 ```console
-$ docker pull haskell@sha256:386b2bd7e6be2cbfab526b5ef44e657f0a1a12aa31ca01eacde115e1c8123d78
+$ docker pull haskell@sha256:ba33987112f342b5b93accf962ab60a6733ac1bcc82c3236f0c3955315fd39dd
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1448,92 +1448,92 @@ $ docker pull haskell@sha256:386b2bd7e6be2cbfab526b5ef44e657f0a1a12aa31ca01eacde
 ### `haskell:9.10-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:14d4d0cfe66e098d1c840ede9bf05dcf4f5dc0e96ef437e1a5630889f19728a9
+$ docker pull haskell@sha256:78804e458df348765bf75c8da4633a7740c3cb05b87a44cd485ea061b52e87f0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **672.9 MB (672946185 bytes)**  
+-	Total Size: **673.1 MB (673055875 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:83829f08eb57db77192806c3913abc5bf0086f78612216f0bebdab61d6b707c6`
+-	Image ID: `sha256:2d3ce37c45f07f179ce47dbcfbdeddda8b55f50d28a6b54d17c11478143cbf94`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:45 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:52 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:45 GMT
+# Sat, 19 Dec 2026 02:14:52 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:45 GMT
+# Sat, 19 Dec 2026 02:14:52 GMT
 ARG STACK=3.3.1
-# Tue, 24 Nov 2026 04:14:45 GMT
+# Sat, 19 Dec 2026 02:14:52 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:47 GMT
+# Sat, 19 Dec 2026 02:14:55 GMT
 # ARGS: STACK=3.3.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='bdd618ea5a9c921417727011f2ecd78987dffa5cee5e741108baf65a9b5b58ab';             ;;         'x86_64')             STACK_SHA256='88d7e517342c125b0a098d9d578fe53e590618ae4b2427283a27408a1ebd06d8';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:47 GMT
+# Sat, 19 Dec 2026 02:14:55 GMT
 ARG CABAL_INSTALL=3.14.1.1
-# Tue, 24 Nov 2026 04:14:47 GMT
+# Sat, 19 Dec 2026 02:14:55 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
-# Tue, 24 Nov 2026 04:14:49 GMT
+# Sat, 19 Dec 2026 02:14:56 GMT
 # ARGS: STACK=3.3.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='f763fb2af2bc1ff174b7361a7d51109a585954f87a0e14f86d144f3bce28f7a9';             ;;         'x86_64')             CABAL_INSTALL_SHA256='73a463306c771e18ca22c0a9469176ffab0138ec5925adb5364ef47174e1adc5';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:49 GMT
+# Sat, 19 Dec 2026 02:14:56 GMT
 ARG GHC=9.10.3
-# Tue, 24 Nov 2026 04:14:49 GMT
+# Sat, 19 Dec 2026 02:14:56 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:16 GMT
+# Sat, 19 Dec 2026 02:16:36 GMT
 # ARGS: STACK=3.3.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF GHC=9.10.3 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='052789dfe7f6fba6dc3822de0da272e8a5bd358c37adae17d8e82cff39bc1008';             GHC_URL='https://downloads.haskell.org/~ghc/9.10.3/ghc-9.10.3-aarch64-deb11-linux.tar.xz';             ;;         'x86_64')             GHC_SHA256='1ac63f04eac0ad551d45cbde38f27e0e3f43ceefd98833fae1fa3f2dbd042367';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:16 GMT
+# Sat, 19 Dec 2026 02:16:36 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.10.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:16 GMT
+# Sat, 19 Dec 2026 02:16:36 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4bb5817c639ed400928e6d62ba1b174d9840fc4c5eda526f96ca78f14dfd7831`  
-		Last Modified: Tue, 24 Nov 2026 04:17:27 GMT  
-		Size: 152.5 MB (152477057 bytes)  
+	-	`sha256:3d0d858978fe2a0a80d3f347abfa09438259f3970a4bb86ae900a92d2920831e`  
+		Last Modified: Sat, 19 Dec 2026 02:19:08 GMT  
+		Size: 152.6 MB (152579136 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0f769388ceb63fe28dc8dbcf6f524fe1da500201d51028dd802a0e8a39e5116`  
-		Last Modified: Tue, 24 Nov 2026 04:17:22 GMT  
-		Size: 22.2 MB (22220774 bytes)  
+	-	`sha256:1d69cdf063f33f615f18248a98e48c9b3dab99810eddaaf4e094a637f417ddf1`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
+		Size: 22.2 MB (22220775 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f703db657fc83647b39c973166f14428becbf1a6108c2c69ba5a88c1fa562405`  
-		Last Modified: Tue, 24 Nov 2026 04:17:22 GMT  
-		Size: 7.6 MB (7607065 bytes)  
+	-	`sha256:3339b5581ee509ac8451e127a6a6ade9d7d5e5b6e29d909cdce458f70100ed21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:51 GMT  
+		Size: 7.6 MB (7607056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:06a8e2591118d124755a5cbc2abeea29db248883f10521b6c0dd0e9989e66e07`  
-		Last Modified: Tue, 24 Nov 2026 04:17:31 GMT  
-		Size: 442.1 MB (442114910 bytes)  
+	-	`sha256:833bc520b686488534c9d227fff84f9211a0ce81dc8c779cef759faffd82a505`  
+		Last Modified: Sat, 19 Dec 2026 02:19:13 GMT  
+		Size: 442.1 MB (442115132 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.10-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:aefe2a8ac89334a7a9222ac46b433164e2f5e5fb126d367ff6c982430e6d5079
+$ docker pull haskell@sha256:bfc0ceaf2ce8ad4dee703196d9f4055f7af9b41e1677beb275de704fba28bdf3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9506978 bytes)**  
+-	Total Size: **9.6 MB (9590015 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:553519fc3c8ae66a83bf1c535de97632e9238f7c3f1f1d34a085c97092999316`
+-	Image ID: `sha256:736b29a76337a1d5d7a538bc0fe496516d93e8f5963cf4da53b671f8fe1ba82e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7a5e4fac72a1c1b096c017d670ab8b274630c942e08331917ec37b7c7892817e`  
-		Last Modified: Tue, 24 Nov 2026 04:17:21 GMT  
-		Size: 9.5 MB (9481624 bytes)  
+	-	`sha256:912d8b2c3868788c3a97e18cdedf023efa40361397250f5a3ef45ee91b6d67a0`  
+		Last Modified: Sat, 19 Dec 2026 02:19:02 GMT  
+		Size: 9.6 MB (9564661 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4550beb215e72796d1ca77ac4f27ab42322ef982ab70cedc53c163874b9ec79c`  
-		Last Modified: Tue, 24 Nov 2026 04:17:21 GMT  
+	-	`sha256:b730a07c124a54eff0cd2e66e887452ea5f62e57c835ab9b955354f0c4a3c46f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:01 GMT  
 		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1829,7 +1829,7 @@ $ docker pull haskell@sha256:722337ee62f2c24e17a182c38dfa2159b5bdceb167c8303ccef
 ## `haskell:9.10-slim-bookworm`
 
 ```console
-$ docker pull haskell@sha256:32ea59ad62e3789325389dc65fa5cfdf203e1fd453af28caee0419774315f406
+$ docker pull haskell@sha256:61f92129747dfe41ce9d701e7b1ed04cdd82248466abc8757067fe5fab748633
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1842,92 +1842,92 @@ $ docker pull haskell@sha256:32ea59ad62e3789325389dc65fa5cfdf203e1fd453af28caee0
 ### `haskell:9.10-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:9e58e85759574c042d9b7d4b2b688c00a75a07216bc959f699546c3299dffd37
+$ docker pull haskell@sha256:8718e29d9434f7f2cd6929a1af8d8604efee64bebfa6c62f24515713d3db96f2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **624.4 MB (624440475 bytes)**  
+-	Total Size: **624.4 MB (624447575 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8c833b420e10b5d7eaca483e88350c31091fdaf89b136317a896c67a200795df`
+-	Image ID: `sha256:3f285b9b579bb91d6a38d1b24cca605d1f81a5d066765347d40632e50b1268d3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:46 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:52 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:46 GMT
+# Sat, 19 Dec 2026 02:14:52 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:46 GMT
+# Sat, 19 Dec 2026 02:14:52 GMT
 ARG STACK=3.3.1
-# Tue, 24 Nov 2026 04:14:46 GMT
+# Sat, 19 Dec 2026 02:14:52 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:48 GMT
+# Sat, 19 Dec 2026 02:14:55 GMT
 # ARGS: STACK=3.3.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='bdd618ea5a9c921417727011f2ecd78987dffa5cee5e741108baf65a9b5b58ab';             ;;         'x86_64')             STACK_SHA256='88d7e517342c125b0a098d9d578fe53e590618ae4b2427283a27408a1ebd06d8';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:48 GMT
+# Sat, 19 Dec 2026 02:14:55 GMT
 ARG CABAL_INSTALL=3.14.1.1
-# Tue, 24 Nov 2026 04:14:48 GMT
+# Sat, 19 Dec 2026 02:14:55 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
-# Tue, 24 Nov 2026 04:14:50 GMT
+# Sat, 19 Dec 2026 02:14:56 GMT
 # ARGS: STACK=3.3.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='f763fb2af2bc1ff174b7361a7d51109a585954f87a0e14f86d144f3bce28f7a9';             ;;         'x86_64')             CABAL_INSTALL_SHA256='73a463306c771e18ca22c0a9469176ffab0138ec5925adb5364ef47174e1adc5';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:50 GMT
+# Sat, 19 Dec 2026 02:14:56 GMT
 ARG GHC=9.10.3
-# Tue, 24 Nov 2026 04:14:50 GMT
+# Sat, 19 Dec 2026 02:14:56 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:18 GMT
+# Sat, 19 Dec 2026 02:16:31 GMT
 # ARGS: STACK=3.3.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF GHC=9.10.3 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='052789dfe7f6fba6dc3822de0da272e8a5bd358c37adae17d8e82cff39bc1008';             GHC_URL='https://downloads.haskell.org/~ghc/9.10.3/ghc-9.10.3-aarch64-deb11-linux.tar.xz';             ;;         'x86_64')             GHC_SHA256='1ac63f04eac0ad551d45cbde38f27e0e3f43ceefd98833fae1fa3f2dbd042367';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:18 GMT
+# Sat, 19 Dec 2026 02:16:31 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.10.3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:18 GMT
+# Sat, 19 Dec 2026 02:16:31 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:104e42a45a2b29a5936bb60afa5ed2daa29c347376c4be31bc714f262c2bcf92`  
-		Last Modified: Tue, 24 Nov 2026 04:17:28 GMT  
-		Size: 124.2 MB (124246930 bytes)  
+	-	`sha256:dc16bc7be3bbe7d35e4fbadcb5cec79039b8a181dbce0fc9634dddcdc419fad3`  
+		Last Modified: Sat, 19 Dec 2026 02:18:56 GMT  
+		Size: 124.2 MB (124248629 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40e96b5d0da8ea5a095da6c363457ab8ea0d21f19aa021c16bf8c315cee5c74a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:24 GMT  
-		Size: 22.2 MB (22220773 bytes)  
+	-	`sha256:5a638ebee5847ad633cdde350dae818ba859c5296dd7beea93e007bf1cfe8bb2`  
+		Last Modified: Sat, 19 Dec 2026 02:18:52 GMT  
+		Size: 22.2 MB (22220776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f703db657fc83647b39c973166f14428becbf1a6108c2c69ba5a88c1fa562405`  
-		Last Modified: Tue, 24 Nov 2026 04:17:22 GMT  
-		Size: 7.6 MB (7607065 bytes)  
+	-	`sha256:3339b5581ee509ac8451e127a6a6ade9d7d5e5b6e29d909cdce458f70100ed21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:51 GMT  
+		Size: 7.6 MB (7607056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2392a1b2405a1aa8345d55f8fb88848c5bd94015d5ba113d8c36ee1eca931077`  
-		Last Modified: Tue, 24 Nov 2026 04:17:33 GMT  
-		Size: 442.1 MB (442117747 bytes)  
+	-	`sha256:cc687da7bf24675f4538cd2b9e75a48612e4602b52b4ddc4e9563809dfd492e8`  
+		Last Modified: Sat, 19 Dec 2026 02:19:02 GMT  
+		Size: 442.1 MB (442117331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.10-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:90f4efe2161e872899446a22c1e2023b33890689a7e57d4dbddd59fad3f071d2
+$ docker pull haskell@sha256:8d2f5736afb3db66059ab55648e76e9a4cb2f6ab0911d4a0f7b6fb087a6c4a9f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6635555 bytes)**  
+-	Total Size: **6.7 MB (6718390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c9aa50466f7aa2f9b0c372b1a67fe8116998a5d196150b2ede014a069f1b55e4`
+-	Image ID: `sha256:b680eceae09f05d0d98d68fa16dcd8d607584660a349ef84b5ec99f2025bf4fe`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:78f6648be2e511ebc2972a64c0104c4ab0942ef1f43dac00e0eab725950208dc`  
-		Last Modified: Tue, 24 Nov 2026 04:17:23 GMT  
-		Size: 6.6 MB (6610159 bytes)  
+	-	`sha256:f66443afb6de5aa2c9888ce03ceda90b2e99740aff4ec09756fad557f2fa1200`  
+		Last Modified: Sat, 19 Dec 2026 02:18:51 GMT  
+		Size: 6.7 MB (6692994 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2828a64b6a902b98edfea176188a4ecf21ca306564215528cfe16a339cec822f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:23 GMT  
+	-	`sha256:3c5edcaba183d245bde5225f39b8d16922356b76e032b1614ca7f12f2666051c`  
+		Last Modified: Sat, 19 Dec 2026 02:18:50 GMT  
 		Size: 25.4 KB (25396 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3208,7 +3208,7 @@ $ docker pull haskell@sha256:e9d158f91ebc3b41e1199a1991bc3b062b99974d5d149a9a266
 ## `haskell:9.12`
 
 ```console
-$ docker pull haskell@sha256:b7f36afc059d0122bc4ceda5bfd98c729905b42964359e7090ebd176a736dae6
+$ docker pull haskell@sha256:163f0f5d06a062fcaa73ead99181d76405c6a8a0de93e3c8a3057621c7f4bc5c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3221,93 +3221,93 @@ $ docker pull haskell@sha256:b7f36afc059d0122bc4ceda5bfd98c729905b42964359e7090e
 ### `haskell:9.12` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:4b6dbe1c84ff5c4a9d512b0dac95204e85d0e8952de8882741ce35192d77a673
+$ docker pull haskell@sha256:9c58a9fe00a0dd7fa4ee73cf63d544aa4e28c18a89d4cfe55d6550b08d7e1f3c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **829.9 MB (829936343 bytes)**  
+-	Total Size: **830.0 MB (830048597 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6702728513411583054db843b83881aa2014870228eb6b03645f227967e639ad`
+-	Image ID: `sha256:d5e35742a1a799fc8562ab6c4b4ac71a2ec8a0ec969b1a0de00437b13307b579`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:13:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 ARG CABAL_INSTALL=3.14.1.1
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='f763fb2af2bc1ff174b7361a7d51109a585954f87a0e14f86d144f3bce28f7a9';             ;;         'x86_64')             CABAL_INSTALL_SHA256='73a463306c771e18ca22c0a9469176ffab0138ec5925adb5364ef47174e1adc5';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 ARG GHC=9.12.4
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF GHC=9.12.4 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='8d093562f4d54b69fc57f94c021138d8595554407bc2828962cf6bdd394a6c97';             ;;         'x86_64')             GHC_SHA256='cdc60a66f1c89604975c896b3c7577b079b602d8fb093af0f4b2b0912fa47bd1';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d70cd8d5a8cd85ec7d9cb0078c23fad69397c856822a8cf6cdb99f3e0d695239`  
-		Last Modified: Tue, 24 Nov 2026 04:17:54 GMT  
-		Size: 152.5 MB (152476968 bytes)  
+	-	`sha256:b7e89effcdd658a4d1df3dcb7983a5ca7c6ab2076c0577b4326e3dd5b737a840`  
+		Last Modified: Sat, 19 Dec 2026 02:17:46 GMT  
+		Size: 152.6 MB (152579053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f7604fd86acadeabb1aa7b0dd1d7b825ed531de2c0ca2cf5054594ab79f7f439`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
+	-	`sha256:5cbc391198ccb895d97f79d2b10cbfbe2a4dd0a0de116f58fab5b462db62af72`  
+		Last Modified: Sat, 19 Dec 2026 02:17:41 GMT  
 		Size: 22.5 MB (22497126 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1da63b7edf8a435a7f2f73513f6e39af87b3945b859e437aa9171284082dd62`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
-		Size: 7.6 MB (7607066 bytes)  
+	-	`sha256:5187e6147d5d6fdb27168134dbd1f4d51b2e913aaa077b6f4db3d404e5f154b5`  
+		Last Modified: Sat, 19 Dec 2026 02:17:40 GMT  
+		Size: 7.6 MB (7607054 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de15f84e9687392ebed008458558e1b1814e05b194f2870cace29a79f0c32fac`  
-		Last Modified: Tue, 24 Nov 2026 04:18:02 GMT  
-		Size: 598.8 MB (598828804 bytes)  
+	-	`sha256:9158216a0b69fe8acfe40c69f97a4e0f6b2b157c15d6ec17aba89bdd1cbcfd11`  
+		Last Modified: Sat, 19 Dec 2026 02:17:57 GMT  
+		Size: 598.8 MB (598831588 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.12` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:523b24cb0aae45060a23c7953002c886ef54de52f9aa3e417779c0b04196e407
+$ docker pull haskell@sha256:e37945e3485280151cd7474ad839381b7ce8208b3e4d586674d1c4b7f85ceb85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9506387 bytes)**  
+-	Total Size: **9.6 MB (9589108 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b4939103aefe8ad682bbbcf0ca46cc9fba3516571ec8ddcb2469a7fdaea32cce`
+-	Image ID: `sha256:50638098c506498a12db58ea6e445313107164fe94f2b856b80038db15fa316c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b516d3f0ae1bc76569a25c21b8a1dcb5208e2dc577218a71bdb95ff5afe9a632`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
-		Size: 9.5 MB (9480719 bytes)  
+	-	`sha256:06cefd852d8eeaab3d0bbb2fc95ced9bc9725afbef8d8875d71c67b8b1ab86e9`  
+		Last Modified: Sat, 19 Dec 2026 02:17:40 GMT  
+		Size: 9.6 MB (9563441 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e64d72da6f5a3b8799d044090631252dca0643429d32cc6f7c5d75f088d5cdeb`  
-		Last Modified: Tue, 24 Nov 2026 04:17:48 GMT  
-		Size: 25.7 KB (25668 bytes)  
+	-	`sha256:2ce31da2a273cb2562f4c3c8a1e78f9767ac92b7cf5c7000e6f5c5af1c664e3c`  
+		Last Modified: Sat, 19 Dec 2026 02:17:39 GMT  
+		Size: 25.7 KB (25667 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haskell:9.12` - linux; arm64 variant v8
@@ -3405,7 +3405,7 @@ $ docker pull haskell@sha256:e4650f2de59ce63767799e2e2dc2e10d12706cdf5179fee8de4
 ## `haskell:9.12-bookworm`
 
 ```console
-$ docker pull haskell@sha256:b7f36afc059d0122bc4ceda5bfd98c729905b42964359e7090ebd176a736dae6
+$ docker pull haskell@sha256:163f0f5d06a062fcaa73ead99181d76405c6a8a0de93e3c8a3057621c7f4bc5c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3418,93 +3418,93 @@ $ docker pull haskell@sha256:b7f36afc059d0122bc4ceda5bfd98c729905b42964359e7090e
 ### `haskell:9.12-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:4b6dbe1c84ff5c4a9d512b0dac95204e85d0e8952de8882741ce35192d77a673
+$ docker pull haskell@sha256:9c58a9fe00a0dd7fa4ee73cf63d544aa4e28c18a89d4cfe55d6550b08d7e1f3c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **829.9 MB (829936343 bytes)**  
+-	Total Size: **830.0 MB (830048597 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6702728513411583054db843b83881aa2014870228eb6b03645f227967e639ad`
+-	Image ID: `sha256:d5e35742a1a799fc8562ab6c4b4ac71a2ec8a0ec969b1a0de00437b13307b579`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:13:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 ARG CABAL_INSTALL=3.14.1.1
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='f763fb2af2bc1ff174b7361a7d51109a585954f87a0e14f86d144f3bce28f7a9';             ;;         'x86_64')             CABAL_INSTALL_SHA256='73a463306c771e18ca22c0a9469176ffab0138ec5925adb5364ef47174e1adc5';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 ARG GHC=9.12.4
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF GHC=9.12.4 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='8d093562f4d54b69fc57f94c021138d8595554407bc2828962cf6bdd394a6c97';             ;;         'x86_64')             GHC_SHA256='cdc60a66f1c89604975c896b3c7577b079b602d8fb093af0f4b2b0912fa47bd1';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d70cd8d5a8cd85ec7d9cb0078c23fad69397c856822a8cf6cdb99f3e0d695239`  
-		Last Modified: Tue, 24 Nov 2026 04:17:54 GMT  
-		Size: 152.5 MB (152476968 bytes)  
+	-	`sha256:b7e89effcdd658a4d1df3dcb7983a5ca7c6ab2076c0577b4326e3dd5b737a840`  
+		Last Modified: Sat, 19 Dec 2026 02:17:46 GMT  
+		Size: 152.6 MB (152579053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f7604fd86acadeabb1aa7b0dd1d7b825ed531de2c0ca2cf5054594ab79f7f439`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
+	-	`sha256:5cbc391198ccb895d97f79d2b10cbfbe2a4dd0a0de116f58fab5b462db62af72`  
+		Last Modified: Sat, 19 Dec 2026 02:17:41 GMT  
 		Size: 22.5 MB (22497126 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1da63b7edf8a435a7f2f73513f6e39af87b3945b859e437aa9171284082dd62`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
-		Size: 7.6 MB (7607066 bytes)  
+	-	`sha256:5187e6147d5d6fdb27168134dbd1f4d51b2e913aaa077b6f4db3d404e5f154b5`  
+		Last Modified: Sat, 19 Dec 2026 02:17:40 GMT  
+		Size: 7.6 MB (7607054 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de15f84e9687392ebed008458558e1b1814e05b194f2870cace29a79f0c32fac`  
-		Last Modified: Tue, 24 Nov 2026 04:18:02 GMT  
-		Size: 598.8 MB (598828804 bytes)  
+	-	`sha256:9158216a0b69fe8acfe40c69f97a4e0f6b2b157c15d6ec17aba89bdd1cbcfd11`  
+		Last Modified: Sat, 19 Dec 2026 02:17:57 GMT  
+		Size: 598.8 MB (598831588 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.12-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:523b24cb0aae45060a23c7953002c886ef54de52f9aa3e417779c0b04196e407
+$ docker pull haskell@sha256:e37945e3485280151cd7474ad839381b7ce8208b3e4d586674d1c4b7f85ceb85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9506387 bytes)**  
+-	Total Size: **9.6 MB (9589108 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b4939103aefe8ad682bbbcf0ca46cc9fba3516571ec8ddcb2469a7fdaea32cce`
+-	Image ID: `sha256:50638098c506498a12db58ea6e445313107164fe94f2b856b80038db15fa316c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b516d3f0ae1bc76569a25c21b8a1dcb5208e2dc577218a71bdb95ff5afe9a632`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
-		Size: 9.5 MB (9480719 bytes)  
+	-	`sha256:06cefd852d8eeaab3d0bbb2fc95ced9bc9725afbef8d8875d71c67b8b1ab86e9`  
+		Last Modified: Sat, 19 Dec 2026 02:17:40 GMT  
+		Size: 9.6 MB (9563441 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e64d72da6f5a3b8799d044090631252dca0643429d32cc6f7c5d75f088d5cdeb`  
-		Last Modified: Tue, 24 Nov 2026 04:17:48 GMT  
-		Size: 25.7 KB (25668 bytes)  
+	-	`sha256:2ce31da2a273cb2562f4c3c8a1e78f9767ac92b7cf5c7000e6f5c5af1c664e3c`  
+		Last Modified: Sat, 19 Dec 2026 02:17:39 GMT  
+		Size: 25.7 KB (25667 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haskell:9.12-bookworm` - linux; arm64 variant v8
@@ -3602,7 +3602,7 @@ $ docker pull haskell@sha256:e4650f2de59ce63767799e2e2dc2e10d12706cdf5179fee8de4
 ## `haskell:9.12-slim-bookworm`
 
 ```console
-$ docker pull haskell@sha256:5383742147e5ae45869bf621b99f19ca7b436b8161d9ec54dc7c798209147120
+$ docker pull haskell@sha256:32c5b8534a8d647dfc1c77c2642ca76fe602acfb499da1f57ed894d1bb705b94
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3615,93 +3615,93 @@ $ docker pull haskell@sha256:5383742147e5ae45869bf621b99f19ca7b436b8161d9ec54dc7
 ### `haskell:9.12-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:0c9e52f9266eb0e849b520a1616704ff0d7d6f4e51d66bb06392f9f8dadb61f7
+$ docker pull haskell@sha256:fa0c636030976e2310bb4fbf8b72139f7c09c7406270cd2ef72ce131b9202f93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **781.4 MB (781428810 bytes)**  
+-	Total Size: **781.4 MB (781434402 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a70fd08f07079e5c73b7e0a13035379075f2623a8115664371d6a39fec1c819c`
+-	Image ID: `sha256:f9405a1a92ddf467598a8197a49abeb384d66b82f90f224f4946258b2fa0f1ff`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:13:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:41 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:13:11 GMT
+# Sat, 19 Dec 2026 02:14:41 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:13:11 GMT
+# Sat, 19 Dec 2026 02:14:41 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:13:11 GMT
+# Sat, 19 Dec 2026 02:14:41 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:13:14 GMT
+# Sat, 19 Dec 2026 02:14:44 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:13:14 GMT
+# Sat, 19 Dec 2026 02:14:44 GMT
 ARG CABAL_INSTALL=3.14.1.1
-# Tue, 24 Nov 2026 04:13:14 GMT
+# Sat, 19 Dec 2026 02:14:44 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
-# Tue, 24 Nov 2026 04:13:15 GMT
+# Sat, 19 Dec 2026 02:14:45 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='f763fb2af2bc1ff174b7361a7d51109a585954f87a0e14f86d144f3bce28f7a9';             ;;         'x86_64')             CABAL_INSTALL_SHA256='73a463306c771e18ca22c0a9469176ffab0138ec5925adb5364ef47174e1adc5';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:13:15 GMT
+# Sat, 19 Dec 2026 02:14:45 GMT
 ARG GHC=9.12.4
-# Tue, 24 Nov 2026 04:13:15 GMT
+# Sat, 19 Dec 2026 02:14:45 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:15:07 GMT
+# Sat, 19 Dec 2026 02:16:35 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF GHC=9.12.4 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='8d093562f4d54b69fc57f94c021138d8595554407bc2828962cf6bdd394a6c97';             ;;         'x86_64')             GHC_SHA256='cdc60a66f1c89604975c896b3c7577b079b602d8fb093af0f4b2b0912fa47bd1';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:15:07 GMT
+# Sat, 19 Dec 2026 02:16:35 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:15:07 GMT
+# Sat, 19 Dec 2026 02:16:35 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51a3a945ed45bb0385f016a60109560092401f9451586a17b35647ba5eee60d5`  
-		Last Modified: Tue, 24 Nov 2026 04:16:38 GMT  
-		Size: 124.2 MB (124247005 bytes)  
+	-	`sha256:eff94ff5c4debd6f30880f1a324864f011fe1c036cf10d75586764511d7efb0f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:17 GMT  
+		Size: 124.2 MB (124248410 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca0110b791b2597b83c1999adca5582f7790608726f01913f6865cff726abbdd`  
-		Last Modified: Tue, 24 Nov 2026 04:16:34 GMT  
-		Size: 22.5 MB (22497092 bytes)  
+	-	`sha256:38d8327afcea684dbee530787e97e1de5b457af3e720af003cddd8c075087bb5`  
+		Last Modified: Sat, 19 Dec 2026 02:19:14 GMT  
+		Size: 22.5 MB (22497128 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc7d1fa857091fed783d23ac301b78ddf8ad68c861c1a9800b1ce5360706ed73`  
-		Last Modified: Tue, 24 Nov 2026 04:16:33 GMT  
-		Size: 7.6 MB (7607054 bytes)  
+	-	`sha256:046a8d8ded123fb70769d0685d413079490af5c5528f331fd3d1de9f5ebe62e5`  
+		Last Modified: Sat, 19 Dec 2026 02:19:10 GMT  
+		Size: 7.6 MB (7607056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f263bff814ba18bfa785fadb942125aac576156f8ca06f528a441dec35d8203`  
-		Last Modified: Tue, 24 Nov 2026 04:16:47 GMT  
-		Size: 598.8 MB (598829699 bytes)  
+	-	`sha256:b956d661b6cff1528d3a1d89fd38967b4fe512f34f46762af56855804d8e4566`  
+		Last Modified: Sat, 19 Dec 2026 02:19:29 GMT  
+		Size: 598.8 MB (598828025 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.12-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:61239f86d3defffee9df3a31da1559396cd32cf09caae40e3d81771009de271f
+$ docker pull haskell@sha256:3aaec847ab3ea1a49c33d0c3148823058a5e289e2b2ad8ae305bbb6d88e62ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6633772 bytes)**  
+-	Total Size: **6.7 MB (6716293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fad51dce72a401e95a3b1a46521033f74a34ad757149443ab3e1ba4389eee9da`
+-	Image ID: `sha256:3f140e8fabda1fac8af3ac7fd7cc34fa486d0ec55b4c698e0b8f465379aec519`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7de0bf429d13fda9c62a859d9e2cede704587b0b87c1416a0e35f51d384b87e9`  
-		Last Modified: Tue, 24 Nov 2026 04:16:33 GMT  
-		Size: 6.6 MB (6608658 bytes)  
+	-	`sha256:b252ace0eba0a9e35d79b234e03de7bb320ba1f34bd47a7a05ab119dbcd2777f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:10 GMT  
+		Size: 6.7 MB (6691178 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:44858c4cb396503e6f5b646228ee6b6ea0bc60d6aa3991c22cedb299e5f92b7c`  
-		Last Modified: Tue, 24 Nov 2026 04:16:32 GMT  
-		Size: 25.1 KB (25114 bytes)  
+	-	`sha256:7073e61af732e0b5ee899c177f6dfbfd88df692ba49eceabc9431e6f77fad6cf`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 25.1 KB (25115 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haskell:9.12-slim-bookworm` - linux; arm64 variant v8
@@ -3799,7 +3799,7 @@ $ docker pull haskell@sha256:e27eb6ff6baea50942980cb23b6e5ff1fc999a171f2e1f7d4e5
 ## `haskell:9.12.4`
 
 ```console
-$ docker pull haskell@sha256:b7f36afc059d0122bc4ceda5bfd98c729905b42964359e7090ebd176a736dae6
+$ docker pull haskell@sha256:163f0f5d06a062fcaa73ead99181d76405c6a8a0de93e3c8a3057621c7f4bc5c
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3812,93 +3812,93 @@ $ docker pull haskell@sha256:b7f36afc059d0122bc4ceda5bfd98c729905b42964359e7090e
 ### `haskell:9.12.4` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:4b6dbe1c84ff5c4a9d512b0dac95204e85d0e8952de8882741ce35192d77a673
+$ docker pull haskell@sha256:9c58a9fe00a0dd7fa4ee73cf63d544aa4e28c18a89d4cfe55d6550b08d7e1f3c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **829.9 MB (829936343 bytes)**  
+-	Total Size: **830.0 MB (830048597 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6702728513411583054db843b83881aa2014870228eb6b03645f227967e639ad`
+-	Image ID: `sha256:d5e35742a1a799fc8562ab6c4b4ac71a2ec8a0ec969b1a0de00437b13307b579`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:13:02 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:29 GMT
+# Sat, 19 Dec 2026 02:13:02 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 ARG CABAL_INSTALL=3.14.1.1
-# Tue, 24 Nov 2026 04:14:32 GMT
+# Sat, 19 Dec 2026 02:13:05 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='f763fb2af2bc1ff174b7361a7d51109a585954f87a0e14f86d144f3bce28f7a9';             ;;         'x86_64')             CABAL_INSTALL_SHA256='73a463306c771e18ca22c0a9469176ffab0138ec5925adb5364ef47174e1adc5';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 ARG GHC=9.12.4
-# Tue, 24 Nov 2026 04:14:33 GMT
+# Sat, 19 Dec 2026 02:13:06 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF GHC=9.12.4 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='8d093562f4d54b69fc57f94c021138d8595554407bc2828962cf6bdd394a6c97';             ;;         'x86_64')             GHC_SHA256='cdc60a66f1c89604975c896b3c7577b079b602d8fb093af0f4b2b0912fa47bd1';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:23 GMT
+# Sat, 19 Dec 2026 02:15:00 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d70cd8d5a8cd85ec7d9cb0078c23fad69397c856822a8cf6cdb99f3e0d695239`  
-		Last Modified: Tue, 24 Nov 2026 04:17:54 GMT  
-		Size: 152.5 MB (152476968 bytes)  
+	-	`sha256:b7e89effcdd658a4d1df3dcb7983a5ca7c6ab2076c0577b4326e3dd5b737a840`  
+		Last Modified: Sat, 19 Dec 2026 02:17:46 GMT  
+		Size: 152.6 MB (152579053 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f7604fd86acadeabb1aa7b0dd1d7b825ed531de2c0ca2cf5054594ab79f7f439`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
+	-	`sha256:5cbc391198ccb895d97f79d2b10cbfbe2a4dd0a0de116f58fab5b462db62af72`  
+		Last Modified: Sat, 19 Dec 2026 02:17:41 GMT  
 		Size: 22.5 MB (22497126 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1da63b7edf8a435a7f2f73513f6e39af87b3945b859e437aa9171284082dd62`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
-		Size: 7.6 MB (7607066 bytes)  
+	-	`sha256:5187e6147d5d6fdb27168134dbd1f4d51b2e913aaa077b6f4db3d404e5f154b5`  
+		Last Modified: Sat, 19 Dec 2026 02:17:40 GMT  
+		Size: 7.6 MB (7607054 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de15f84e9687392ebed008458558e1b1814e05b194f2870cace29a79f0c32fac`  
-		Last Modified: Tue, 24 Nov 2026 04:18:02 GMT  
-		Size: 598.8 MB (598828804 bytes)  
+	-	`sha256:9158216a0b69fe8acfe40c69f97a4e0f6b2b157c15d6ec17aba89bdd1cbcfd11`  
+		Last Modified: Sat, 19 Dec 2026 02:17:57 GMT  
+		Size: 598.8 MB (598831588 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.12.4` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:523b24cb0aae45060a23c7953002c886ef54de52f9aa3e417779c0b04196e407
+$ docker pull haskell@sha256:e37945e3485280151cd7474ad839381b7ce8208b3e4d586674d1c4b7f85ceb85
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9506387 bytes)**  
+-	Total Size: **9.6 MB (9589108 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b4939103aefe8ad682bbbcf0ca46cc9fba3516571ec8ddcb2469a7fdaea32cce`
+-	Image ID: `sha256:50638098c506498a12db58ea6e445313107164fe94f2b856b80038db15fa316c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b516d3f0ae1bc76569a25c21b8a1dcb5208e2dc577218a71bdb95ff5afe9a632`  
-		Last Modified: Tue, 24 Nov 2026 04:17:49 GMT  
-		Size: 9.5 MB (9480719 bytes)  
+	-	`sha256:06cefd852d8eeaab3d0bbb2fc95ced9bc9725afbef8d8875d71c67b8b1ab86e9`  
+		Last Modified: Sat, 19 Dec 2026 02:17:40 GMT  
+		Size: 9.6 MB (9563441 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e64d72da6f5a3b8799d044090631252dca0643429d32cc6f7c5d75f088d5cdeb`  
-		Last Modified: Tue, 24 Nov 2026 04:17:48 GMT  
-		Size: 25.7 KB (25668 bytes)  
+	-	`sha256:2ce31da2a273cb2562f4c3c8a1e78f9767ac92b7cf5c7000e6f5c5af1c664e3c`  
+		Last Modified: Sat, 19 Dec 2026 02:17:39 GMT  
+		Size: 25.7 KB (25667 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haskell:9.12.4` - linux; arm64 variant v8
@@ -4193,7 +4193,7 @@ $ docker pull haskell@sha256:e4650f2de59ce63767799e2e2dc2e10d12706cdf5179fee8de4
 ## `haskell:9.12.4-slim-bookworm`
 
 ```console
-$ docker pull haskell@sha256:5383742147e5ae45869bf621b99f19ca7b436b8161d9ec54dc7c798209147120
+$ docker pull haskell@sha256:32c5b8534a8d647dfc1c77c2642ca76fe602acfb499da1f57ed894d1bb705b94
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4206,93 +4206,93 @@ $ docker pull haskell@sha256:5383742147e5ae45869bf621b99f19ca7b436b8161d9ec54dc7
 ### `haskell:9.12.4-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:0c9e52f9266eb0e849b520a1616704ff0d7d6f4e51d66bb06392f9f8dadb61f7
+$ docker pull haskell@sha256:fa0c636030976e2310bb4fbf8b72139f7c09c7406270cd2ef72ce131b9202f93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **781.4 MB (781428810 bytes)**  
+-	Total Size: **781.4 MB (781434402 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a70fd08f07079e5c73b7e0a13035379075f2623a8115664371d6a39fec1c819c`
+-	Image ID: `sha256:f9405a1a92ddf467598a8197a49abeb384d66b82f90f224f4946258b2fa0f1ff`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:13:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:41 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:13:11 GMT
+# Sat, 19 Dec 2026 02:14:41 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:13:11 GMT
+# Sat, 19 Dec 2026 02:14:41 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:13:11 GMT
+# Sat, 19 Dec 2026 02:14:41 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:13:14 GMT
+# Sat, 19 Dec 2026 02:14:44 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:13:14 GMT
+# Sat, 19 Dec 2026 02:14:44 GMT
 ARG CABAL_INSTALL=3.14.1.1
-# Tue, 24 Nov 2026 04:13:14 GMT
+# Sat, 19 Dec 2026 02:14:44 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
-# Tue, 24 Nov 2026 04:13:15 GMT
+# Sat, 19 Dec 2026 02:14:45 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='f763fb2af2bc1ff174b7361a7d51109a585954f87a0e14f86d144f3bce28f7a9';             ;;         'x86_64')             CABAL_INSTALL_SHA256='73a463306c771e18ca22c0a9469176ffab0138ec5925adb5364ef47174e1adc5';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:13:15 GMT
+# Sat, 19 Dec 2026 02:14:45 GMT
 ARG GHC=9.12.4
-# Tue, 24 Nov 2026 04:13:15 GMT
+# Sat, 19 Dec 2026 02:14:45 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:15:07 GMT
+# Sat, 19 Dec 2026 02:16:35 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.14.1.1 CABAL_INSTALL_RELEASE_KEY=EAF2A9A722C0C96F2B431CA511AAD8CEDEE0CAEF GHC=9.12.4 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='8d093562f4d54b69fc57f94c021138d8595554407bc2828962cf6bdd394a6c97';             ;;         'x86_64')             GHC_SHA256='cdc60a66f1c89604975c896b3c7577b079b602d8fb093af0f4b2b0912fa47bd1';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:15:07 GMT
+# Sat, 19 Dec 2026 02:16:35 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.12.4/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:15:07 GMT
+# Sat, 19 Dec 2026 02:16:35 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:51a3a945ed45bb0385f016a60109560092401f9451586a17b35647ba5eee60d5`  
-		Last Modified: Tue, 24 Nov 2026 04:16:38 GMT  
-		Size: 124.2 MB (124247005 bytes)  
+	-	`sha256:eff94ff5c4debd6f30880f1a324864f011fe1c036cf10d75586764511d7efb0f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:17 GMT  
+		Size: 124.2 MB (124248410 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca0110b791b2597b83c1999adca5582f7790608726f01913f6865cff726abbdd`  
-		Last Modified: Tue, 24 Nov 2026 04:16:34 GMT  
-		Size: 22.5 MB (22497092 bytes)  
+	-	`sha256:38d8327afcea684dbee530787e97e1de5b457af3e720af003cddd8c075087bb5`  
+		Last Modified: Sat, 19 Dec 2026 02:19:14 GMT  
+		Size: 22.5 MB (22497128 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc7d1fa857091fed783d23ac301b78ddf8ad68c861c1a9800b1ce5360706ed73`  
-		Last Modified: Tue, 24 Nov 2026 04:16:33 GMT  
-		Size: 7.6 MB (7607054 bytes)  
+	-	`sha256:046a8d8ded123fb70769d0685d413079490af5c5528f331fd3d1de9f5ebe62e5`  
+		Last Modified: Sat, 19 Dec 2026 02:19:10 GMT  
+		Size: 7.6 MB (7607056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f263bff814ba18bfa785fadb942125aac576156f8ca06f528a441dec35d8203`  
-		Last Modified: Tue, 24 Nov 2026 04:16:47 GMT  
-		Size: 598.8 MB (598829699 bytes)  
+	-	`sha256:b956d661b6cff1528d3a1d89fd38967b4fe512f34f46762af56855804d8e4566`  
+		Last Modified: Sat, 19 Dec 2026 02:19:29 GMT  
+		Size: 598.8 MB (598828025 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.12.4-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:61239f86d3defffee9df3a31da1559396cd32cf09caae40e3d81771009de271f
+$ docker pull haskell@sha256:3aaec847ab3ea1a49c33d0c3148823058a5e289e2b2ad8ae305bbb6d88e62ecd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6633772 bytes)**  
+-	Total Size: **6.7 MB (6716293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fad51dce72a401e95a3b1a46521033f74a34ad757149443ab3e1ba4389eee9da`
+-	Image ID: `sha256:3f140e8fabda1fac8af3ac7fd7cc34fa486d0ec55b4c698e0b8f465379aec519`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7de0bf429d13fda9c62a859d9e2cede704587b0b87c1416a0e35f51d384b87e9`  
-		Last Modified: Tue, 24 Nov 2026 04:16:33 GMT  
-		Size: 6.6 MB (6608658 bytes)  
+	-	`sha256:b252ace0eba0a9e35d79b234e03de7bb320ba1f34bd47a7a05ab119dbcd2777f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:10 GMT  
+		Size: 6.7 MB (6691178 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:44858c4cb396503e6f5b646228ee6b6ea0bc60d6aa3991c22cedb299e5f92b7c`  
-		Last Modified: Tue, 24 Nov 2026 04:16:32 GMT  
-		Size: 25.1 KB (25114 bytes)  
+	-	`sha256:7073e61af732e0b5ee899c177f6dfbfd88df692ba49eceabc9431e6f77fad6cf`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 25.1 KB (25115 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `haskell:9.12.4-slim-bookworm` - linux; arm64 variant v8
@@ -4390,7 +4390,7 @@ $ docker pull haskell@sha256:e27eb6ff6baea50942980cb23b6e5ff1fc999a171f2e1f7d4e5
 ## `haskell:9.14`
 
 ```console
-$ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40f216bc2cf5eca
+$ docker pull haskell@sha256:05069d994a5fcaff20070c0fac919fafa9be9a85b0128f68845c7401346c14f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4403,92 +4403,92 @@ $ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40
 ### `haskell:9.14` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:2924592e0372d605e902cdde3e981ef08affab8debb692687e6e21fbcd619d2d
+$ docker pull haskell@sha256:0312b556f97291b9d9f8bd3250112c317b6cc3c4e47570c32ba0c0cd3fd370cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **825.6 MB (825575275 bytes)**  
+-	Total Size: **825.7 MB (825683199 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716f3956f5947c80348d8c330b495c83282d724b1fa5d307317ba8e62577659d`
+-	Image ID: `sha256:f51262f0c165d91708ec2881e699111b7c1e30277c8c938907ef561459fe3de3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:14 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aba796b355b4ff59d91abbc6be011a6b587287ccf9df739a0208d00d5f226ed`  
-		Last Modified: Tue, 24 Nov 2026 04:17:57 GMT  
-		Size: 152.5 MB (152477077 bytes)  
+	-	`sha256:df97f75b7f817b8c868fd763ec5878c4a2921755cba802ff44dd35f5d824a6a9`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 152.6 MB (152578515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62592c9ab61f9471dbc36f67158d3fa2e98703a089eff7ae16dd2fa3a1522d45`  
-		Last Modified: Tue, 24 Nov 2026 04:17:52 GMT  
-		Size: 22.5 MB (22497117 bytes)  
+	-	`sha256:2162ed479e707e3c68a2311dc45e62279d1f781c9f700fab220ff119cef5c597`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 22.5 MB (22497133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:6bbffaef5e5fe380facddbc1eb7e68f9c980a5929fcae3d8aced1c0e6f692162`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 8.4 MB (8403505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45d01dc001df9c60ff1dabb4850a4f015037247fa7d388f00dae5302f1814ae`  
-		Last Modified: Tue, 24 Nov 2026 04:18:06 GMT  
-		Size: 593.7 MB (593671184 bytes)  
+	-	`sha256:4ddb4e5b42edee557750928ab6e4e32ded133bdb6016300b61721a4d222c1d78`  
+		Last Modified: Sat, 19 Dec 2026 02:19:21 GMT  
+		Size: 593.7 MB (593670270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.14` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:3af2e9e72952455d0c55a683748ca777bf05ad087f1013a3cf54199c61a1e176
+$ docker pull haskell@sha256:57de782957a7843e27adc156307f4c7e4f5927f00606fd1e78d0307fd454d41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9508791 bytes)**  
+-	Total Size: **9.6 MB (9591513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8980b127956e7290d521c1c0b5e719ce9d3c5364dd7d680a9a43ff9f29ac18e2`
+-	Image ID: `sha256:e3e252c05fc0faa938b6450aa34b4d764d007a4e094f95209e79b8c99a38eae5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e2d9597cee3e94af6b091d8b400c04dc7bf430f5c1068e50d05420a56593a89d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 9.5 MB (9481921 bytes)  
+	-	`sha256:033da411c33bc48fc50cdefe56ed0358a8e5257435359806cff0104cd8d52f88`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 9.6 MB (9564643 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d2dd10338cfaf9efae590143b29da9ffcfb98c8da9e6627e7300c85be59290f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:50 GMT  
+	-	`sha256:71b4ebfa200d484d3c398954d511ba8543eb142e47b7a57d5fcef083de08587b`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
 		Size: 26.9 KB (26870 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4587,7 +4587,7 @@ $ docker pull haskell@sha256:6bc3d3b1356231b9794935c2b26bc4c333ec7db2fe8fa9b3f4d
 ## `haskell:9.14-bookworm`
 
 ```console
-$ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40f216bc2cf5eca
+$ docker pull haskell@sha256:05069d994a5fcaff20070c0fac919fafa9be9a85b0128f68845c7401346c14f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4600,92 +4600,92 @@ $ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40
 ### `haskell:9.14-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:2924592e0372d605e902cdde3e981ef08affab8debb692687e6e21fbcd619d2d
+$ docker pull haskell@sha256:0312b556f97291b9d9f8bd3250112c317b6cc3c4e47570c32ba0c0cd3fd370cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **825.6 MB (825575275 bytes)**  
+-	Total Size: **825.7 MB (825683199 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716f3956f5947c80348d8c330b495c83282d724b1fa5d307317ba8e62577659d`
+-	Image ID: `sha256:f51262f0c165d91708ec2881e699111b7c1e30277c8c938907ef561459fe3de3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:14 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aba796b355b4ff59d91abbc6be011a6b587287ccf9df739a0208d00d5f226ed`  
-		Last Modified: Tue, 24 Nov 2026 04:17:57 GMT  
-		Size: 152.5 MB (152477077 bytes)  
+	-	`sha256:df97f75b7f817b8c868fd763ec5878c4a2921755cba802ff44dd35f5d824a6a9`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 152.6 MB (152578515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62592c9ab61f9471dbc36f67158d3fa2e98703a089eff7ae16dd2fa3a1522d45`  
-		Last Modified: Tue, 24 Nov 2026 04:17:52 GMT  
-		Size: 22.5 MB (22497117 bytes)  
+	-	`sha256:2162ed479e707e3c68a2311dc45e62279d1f781c9f700fab220ff119cef5c597`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 22.5 MB (22497133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:6bbffaef5e5fe380facddbc1eb7e68f9c980a5929fcae3d8aced1c0e6f692162`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 8.4 MB (8403505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45d01dc001df9c60ff1dabb4850a4f015037247fa7d388f00dae5302f1814ae`  
-		Last Modified: Tue, 24 Nov 2026 04:18:06 GMT  
-		Size: 593.7 MB (593671184 bytes)  
+	-	`sha256:4ddb4e5b42edee557750928ab6e4e32ded133bdb6016300b61721a4d222c1d78`  
+		Last Modified: Sat, 19 Dec 2026 02:19:21 GMT  
+		Size: 593.7 MB (593670270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.14-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:3af2e9e72952455d0c55a683748ca777bf05ad087f1013a3cf54199c61a1e176
+$ docker pull haskell@sha256:57de782957a7843e27adc156307f4c7e4f5927f00606fd1e78d0307fd454d41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9508791 bytes)**  
+-	Total Size: **9.6 MB (9591513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8980b127956e7290d521c1c0b5e719ce9d3c5364dd7d680a9a43ff9f29ac18e2`
+-	Image ID: `sha256:e3e252c05fc0faa938b6450aa34b4d764d007a4e094f95209e79b8c99a38eae5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e2d9597cee3e94af6b091d8b400c04dc7bf430f5c1068e50d05420a56593a89d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 9.5 MB (9481921 bytes)  
+	-	`sha256:033da411c33bc48fc50cdefe56ed0358a8e5257435359806cff0104cd8d52f88`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 9.6 MB (9564643 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d2dd10338cfaf9efae590143b29da9ffcfb98c8da9e6627e7300c85be59290f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:50 GMT  
+	-	`sha256:71b4ebfa200d484d3c398954d511ba8543eb142e47b7a57d5fcef083de08587b`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
 		Size: 26.9 KB (26870 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4784,7 +4784,7 @@ $ docker pull haskell@sha256:6bc3d3b1356231b9794935c2b26bc4c333ec7db2fe8fa9b3f4d
 ## `haskell:9.14-slim-bookworm`
 
 ```console
-$ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662fa54f7134e822
+$ docker pull haskell@sha256:99c85073a3e984fa78b11b186c343548ae3abb1d0bf443284f8155d794885058
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4797,92 +4797,92 @@ $ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662
 ### `haskell:9.14-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:55f25a14f2f39df4eef86b2001f8b262ae618824fdfdabb474f8bb3ce17ead57
+$ docker pull haskell@sha256:9f72a138a0e7c228e214036e4ae2fd5e637cd819d178e2699f92e2010d35850e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **777.1 MB (777066858 bytes)**  
+-	Total Size: **777.1 MB (777070029 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:553bbfd53f44e5f10df63af2e080b83744bdea63585c6cb0f76272a2e34586c9`
+-	Image ID: `sha256:aa05f071342fa60458bc65008f278ee433819e1c4c88fb229847f82b2fbbbe66`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:37 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f1cbb82712b8214592e58e87405be19638dd6723fb793aa27b508b390cf71f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:04 GMT  
-		Size: 124.2 MB (124246990 bytes)  
+	-	`sha256:574bc2274f040316fc313f7519c6d0c3d9fc231412e5165837c48338fd328ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:19:32 GMT  
+		Size: 124.2 MB (124248415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e558dafbc5de18de25e56e91c58b07c6691b7046a01aacce2624567bae7c4bd9`  
-		Last Modified: Tue, 24 Nov 2026 04:18:00 GMT  
-		Size: 22.5 MB (22497118 bytes)  
+	-	`sha256:a764f4d74d6d3796d89bbc8b59241dd8302a0e450b1d8eb0c604ab60ae2b5cef`  
+		Last Modified: Sat, 19 Dec 2026 02:19:29 GMT  
+		Size: 22.5 MB (22497124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:cecad31507711f0a6d0b2d32efc70cb28f10b775ed1035e23c1da664a689ef61`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 8.4 MB (8403504 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19a11acb1d81d293ef72a0a951cda4efcec2fc227881de88a87f96c635cfb66f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:15 GMT  
-		Size: 593.7 MB (593671272 bytes)  
+	-	`sha256:417eb0350f4c697832a0117d7e021691a03c4b6d5f9dbc26a6090674f162d59f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:39 GMT  
+		Size: 593.7 MB (593667203 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.14-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:7caac7751f0e777aebe676c514a86ca7cda03cce729df01bfa3bb5352e9b4d47
+$ docker pull haskell@sha256:8639b52568980f2caba81f004aaff3c23e1eb793d01bfef91733fbe941a8cc31
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636229 bytes)**  
+-	Total Size: **6.7 MB (6718749 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c243f989799f637d2a6ab61509466316b588a360668bdf8bf1f323613d6b9b69`
+-	Image ID: `sha256:93b1bca2e591ed2ce67539bc45ce1e2f01342d6de978ca406609b78a70bbb270`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:85b261412b9165567105e94045defdeb9986f7d9e77b26823783bd94170199dd`  
-		Last Modified: Tue, 24 Nov 2026 04:17:59 GMT  
-		Size: 6.6 MB (6609886 bytes)  
+	-	`sha256:a25f4c157cf43aa4fa76edc3c447fa4131e1bf31ec738ecfa5755297216e6ca2`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 6.7 MB (6692406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ba06c975f5c14d2442befabb405ac28157b36a602cdd6a734cc4b3fc20027758`  
-		Last Modified: Tue, 24 Nov 2026 04:17:58 GMT  
+	-	`sha256:eaafd06e09c013394be01c9227ae4229439ba04ef90bb61f506fa638455008cf`  
+		Last Modified: Sat, 19 Dec 2026 02:19:27 GMT  
 		Size: 26.3 KB (26343 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4981,7 +4981,7 @@ $ docker pull haskell@sha256:94dfde403e556f85679e3d1c2f8c79d59ac14982edd4d4fe70e
 ## `haskell:9.14.1`
 
 ```console
-$ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40f216bc2cf5eca
+$ docker pull haskell@sha256:05069d994a5fcaff20070c0fac919fafa9be9a85b0128f68845c7401346c14f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4994,92 +4994,92 @@ $ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40
 ### `haskell:9.14.1` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:2924592e0372d605e902cdde3e981ef08affab8debb692687e6e21fbcd619d2d
+$ docker pull haskell@sha256:0312b556f97291b9d9f8bd3250112c317b6cc3c4e47570c32ba0c0cd3fd370cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **825.6 MB (825575275 bytes)**  
+-	Total Size: **825.7 MB (825683199 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716f3956f5947c80348d8c330b495c83282d724b1fa5d307317ba8e62577659d`
+-	Image ID: `sha256:f51262f0c165d91708ec2881e699111b7c1e30277c8c938907ef561459fe3de3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:14 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aba796b355b4ff59d91abbc6be011a6b587287ccf9df739a0208d00d5f226ed`  
-		Last Modified: Tue, 24 Nov 2026 04:17:57 GMT  
-		Size: 152.5 MB (152477077 bytes)  
+	-	`sha256:df97f75b7f817b8c868fd763ec5878c4a2921755cba802ff44dd35f5d824a6a9`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 152.6 MB (152578515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62592c9ab61f9471dbc36f67158d3fa2e98703a089eff7ae16dd2fa3a1522d45`  
-		Last Modified: Tue, 24 Nov 2026 04:17:52 GMT  
-		Size: 22.5 MB (22497117 bytes)  
+	-	`sha256:2162ed479e707e3c68a2311dc45e62279d1f781c9f700fab220ff119cef5c597`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 22.5 MB (22497133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:6bbffaef5e5fe380facddbc1eb7e68f9c980a5929fcae3d8aced1c0e6f692162`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 8.4 MB (8403505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45d01dc001df9c60ff1dabb4850a4f015037247fa7d388f00dae5302f1814ae`  
-		Last Modified: Tue, 24 Nov 2026 04:18:06 GMT  
-		Size: 593.7 MB (593671184 bytes)  
+	-	`sha256:4ddb4e5b42edee557750928ab6e4e32ded133bdb6016300b61721a4d222c1d78`  
+		Last Modified: Sat, 19 Dec 2026 02:19:21 GMT  
+		Size: 593.7 MB (593670270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.14.1` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:3af2e9e72952455d0c55a683748ca777bf05ad087f1013a3cf54199c61a1e176
+$ docker pull haskell@sha256:57de782957a7843e27adc156307f4c7e4f5927f00606fd1e78d0307fd454d41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9508791 bytes)**  
+-	Total Size: **9.6 MB (9591513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8980b127956e7290d521c1c0b5e719ce9d3c5364dd7d680a9a43ff9f29ac18e2`
+-	Image ID: `sha256:e3e252c05fc0faa938b6450aa34b4d764d007a4e094f95209e79b8c99a38eae5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e2d9597cee3e94af6b091d8b400c04dc7bf430f5c1068e50d05420a56593a89d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 9.5 MB (9481921 bytes)  
+	-	`sha256:033da411c33bc48fc50cdefe56ed0358a8e5257435359806cff0104cd8d52f88`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 9.6 MB (9564643 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d2dd10338cfaf9efae590143b29da9ffcfb98c8da9e6627e7300c85be59290f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:50 GMT  
+	-	`sha256:71b4ebfa200d484d3c398954d511ba8543eb142e47b7a57d5fcef083de08587b`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
 		Size: 26.9 KB (26870 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5178,7 +5178,7 @@ $ docker pull haskell@sha256:6bc3d3b1356231b9794935c2b26bc4c333ec7db2fe8fa9b3f4d
 ## `haskell:9.14.1-bookworm`
 
 ```console
-$ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40f216bc2cf5eca
+$ docker pull haskell@sha256:05069d994a5fcaff20070c0fac919fafa9be9a85b0128f68845c7401346c14f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5191,92 +5191,92 @@ $ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40
 ### `haskell:9.14.1-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:2924592e0372d605e902cdde3e981ef08affab8debb692687e6e21fbcd619d2d
+$ docker pull haskell@sha256:0312b556f97291b9d9f8bd3250112c317b6cc3c4e47570c32ba0c0cd3fd370cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **825.6 MB (825575275 bytes)**  
+-	Total Size: **825.7 MB (825683199 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716f3956f5947c80348d8c330b495c83282d724b1fa5d307317ba8e62577659d`
+-	Image ID: `sha256:f51262f0c165d91708ec2881e699111b7c1e30277c8c938907ef561459fe3de3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:14 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aba796b355b4ff59d91abbc6be011a6b587287ccf9df739a0208d00d5f226ed`  
-		Last Modified: Tue, 24 Nov 2026 04:17:57 GMT  
-		Size: 152.5 MB (152477077 bytes)  
+	-	`sha256:df97f75b7f817b8c868fd763ec5878c4a2921755cba802ff44dd35f5d824a6a9`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 152.6 MB (152578515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62592c9ab61f9471dbc36f67158d3fa2e98703a089eff7ae16dd2fa3a1522d45`  
-		Last Modified: Tue, 24 Nov 2026 04:17:52 GMT  
-		Size: 22.5 MB (22497117 bytes)  
+	-	`sha256:2162ed479e707e3c68a2311dc45e62279d1f781c9f700fab220ff119cef5c597`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 22.5 MB (22497133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:6bbffaef5e5fe380facddbc1eb7e68f9c980a5929fcae3d8aced1c0e6f692162`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 8.4 MB (8403505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45d01dc001df9c60ff1dabb4850a4f015037247fa7d388f00dae5302f1814ae`  
-		Last Modified: Tue, 24 Nov 2026 04:18:06 GMT  
-		Size: 593.7 MB (593671184 bytes)  
+	-	`sha256:4ddb4e5b42edee557750928ab6e4e32ded133bdb6016300b61721a4d222c1d78`  
+		Last Modified: Sat, 19 Dec 2026 02:19:21 GMT  
+		Size: 593.7 MB (593670270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:9.14.1-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:3af2e9e72952455d0c55a683748ca777bf05ad087f1013a3cf54199c61a1e176
+$ docker pull haskell@sha256:57de782957a7843e27adc156307f4c7e4f5927f00606fd1e78d0307fd454d41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9508791 bytes)**  
+-	Total Size: **9.6 MB (9591513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8980b127956e7290d521c1c0b5e719ce9d3c5364dd7d680a9a43ff9f29ac18e2`
+-	Image ID: `sha256:e3e252c05fc0faa938b6450aa34b4d764d007a4e094f95209e79b8c99a38eae5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e2d9597cee3e94af6b091d8b400c04dc7bf430f5c1068e50d05420a56593a89d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 9.5 MB (9481921 bytes)  
+	-	`sha256:033da411c33bc48fc50cdefe56ed0358a8e5257435359806cff0104cd8d52f88`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 9.6 MB (9564643 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d2dd10338cfaf9efae590143b29da9ffcfb98c8da9e6627e7300c85be59290f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:50 GMT  
+	-	`sha256:71b4ebfa200d484d3c398954d511ba8543eb142e47b7a57d5fcef083de08587b`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
 		Size: 26.9 KB (26870 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8724,7 +8724,7 @@ $ docker pull haskell@sha256:8b1cf626519299c5a6f934d060f216ca9fe1d41ec0cd8121f13
 ## `haskell:bookworm`
 
 ```console
-$ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40f216bc2cf5eca
+$ docker pull haskell@sha256:05069d994a5fcaff20070c0fac919fafa9be9a85b0128f68845c7401346c14f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8737,92 +8737,92 @@ $ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40
 ### `haskell:bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:2924592e0372d605e902cdde3e981ef08affab8debb692687e6e21fbcd619d2d
+$ docker pull haskell@sha256:0312b556f97291b9d9f8bd3250112c317b6cc3c4e47570c32ba0c0cd3fd370cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **825.6 MB (825575275 bytes)**  
+-	Total Size: **825.7 MB (825683199 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716f3956f5947c80348d8c330b495c83282d724b1fa5d307317ba8e62577659d`
+-	Image ID: `sha256:f51262f0c165d91708ec2881e699111b7c1e30277c8c938907ef561459fe3de3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:14 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aba796b355b4ff59d91abbc6be011a6b587287ccf9df739a0208d00d5f226ed`  
-		Last Modified: Tue, 24 Nov 2026 04:17:57 GMT  
-		Size: 152.5 MB (152477077 bytes)  
+	-	`sha256:df97f75b7f817b8c868fd763ec5878c4a2921755cba802ff44dd35f5d824a6a9`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 152.6 MB (152578515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62592c9ab61f9471dbc36f67158d3fa2e98703a089eff7ae16dd2fa3a1522d45`  
-		Last Modified: Tue, 24 Nov 2026 04:17:52 GMT  
-		Size: 22.5 MB (22497117 bytes)  
+	-	`sha256:2162ed479e707e3c68a2311dc45e62279d1f781c9f700fab220ff119cef5c597`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 22.5 MB (22497133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:6bbffaef5e5fe380facddbc1eb7e68f9c980a5929fcae3d8aced1c0e6f692162`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 8.4 MB (8403505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45d01dc001df9c60ff1dabb4850a4f015037247fa7d388f00dae5302f1814ae`  
-		Last Modified: Tue, 24 Nov 2026 04:18:06 GMT  
-		Size: 593.7 MB (593671184 bytes)  
+	-	`sha256:4ddb4e5b42edee557750928ab6e4e32ded133bdb6016300b61721a4d222c1d78`  
+		Last Modified: Sat, 19 Dec 2026 02:19:21 GMT  
+		Size: 593.7 MB (593670270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:3af2e9e72952455d0c55a683748ca777bf05ad087f1013a3cf54199c61a1e176
+$ docker pull haskell@sha256:57de782957a7843e27adc156307f4c7e4f5927f00606fd1e78d0307fd454d41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9508791 bytes)**  
+-	Total Size: **9.6 MB (9591513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8980b127956e7290d521c1c0b5e719ce9d3c5364dd7d680a9a43ff9f29ac18e2`
+-	Image ID: `sha256:e3e252c05fc0faa938b6450aa34b4d764d007a4e094f95209e79b8c99a38eae5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e2d9597cee3e94af6b091d8b400c04dc7bf430f5c1068e50d05420a56593a89d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 9.5 MB (9481921 bytes)  
+	-	`sha256:033da411c33bc48fc50cdefe56ed0358a8e5257435359806cff0104cd8d52f88`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 9.6 MB (9564643 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d2dd10338cfaf9efae590143b29da9ffcfb98c8da9e6627e7300c85be59290f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:50 GMT  
+	-	`sha256:71b4ebfa200d484d3c398954d511ba8543eb142e47b7a57d5fcef083de08587b`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
 		Size: 26.9 KB (26870 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9118,7 +9118,7 @@ $ docker pull haskell@sha256:722337ee62f2c24e17a182c38dfa2159b5bdceb167c8303ccef
 ## `haskell:latest`
 
 ```console
-$ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40f216bc2cf5eca
+$ docker pull haskell@sha256:05069d994a5fcaff20070c0fac919fafa9be9a85b0128f68845c7401346c14f3
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9131,92 +9131,92 @@ $ docker pull haskell@sha256:8470d7916d850bb09a33aedffd99b2988f6b4d0a85731c91f40
 ### `haskell:latest` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:2924592e0372d605e902cdde3e981ef08affab8debb692687e6e21fbcd619d2d
+$ docker pull haskell@sha256:0312b556f97291b9d9f8bd3250112c317b6cc3c4e47570c32ba0c0cd3fd370cc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **825.6 MB (825575275 bytes)**  
+-	Total Size: **825.7 MB (825683199 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:716f3956f5947c80348d8c330b495c83282d724b1fa5d307317ba8e62577659d`
+-	Image ID: `sha256:f51262f0c165d91708ec2881e699111b7c1e30277c8c938907ef561459fe3de3`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:14 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:17 GMT
+# Sat, 19 Dec 2026 02:14:14 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:19 GMT
+# Sat, 19 Dec 2026 02:14:17 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:18 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:21 GMT
+# Sat, 19 Dec 2026 02:16:19 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8aba796b355b4ff59d91abbc6be011a6b587287ccf9df739a0208d00d5f226ed`  
-		Last Modified: Tue, 24 Nov 2026 04:17:57 GMT  
-		Size: 152.5 MB (152477077 bytes)  
+	-	`sha256:df97f75b7f817b8c868fd763ec5878c4a2921755cba802ff44dd35f5d824a6a9`  
+		Last Modified: Sat, 19 Dec 2026 02:19:09 GMT  
+		Size: 152.6 MB (152578515 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62592c9ab61f9471dbc36f67158d3fa2e98703a089eff7ae16dd2fa3a1522d45`  
-		Last Modified: Tue, 24 Nov 2026 04:17:52 GMT  
-		Size: 22.5 MB (22497117 bytes)  
+	-	`sha256:2162ed479e707e3c68a2311dc45e62279d1f781c9f700fab220ff119cef5c597`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 22.5 MB (22497133 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:6bbffaef5e5fe380facddbc1eb7e68f9c980a5929fcae3d8aced1c0e6f692162`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 8.4 MB (8403505 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b45d01dc001df9c60ff1dabb4850a4f015037247fa7d388f00dae5302f1814ae`  
-		Last Modified: Tue, 24 Nov 2026 04:18:06 GMT  
-		Size: 593.7 MB (593671184 bytes)  
+	-	`sha256:4ddb4e5b42edee557750928ab6e4e32ded133bdb6016300b61721a4d222c1d78`  
+		Last Modified: Sat, 19 Dec 2026 02:19:21 GMT  
+		Size: 593.7 MB (593670270 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:latest` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:3af2e9e72952455d0c55a683748ca777bf05ad087f1013a3cf54199c61a1e176
+$ docker pull haskell@sha256:57de782957a7843e27adc156307f4c7e4f5927f00606fd1e78d0307fd454d41e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.5 MB (9508791 bytes)**  
+-	Total Size: **9.6 MB (9591513 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8980b127956e7290d521c1c0b5e719ce9d3c5364dd7d680a9a43ff9f29ac18e2`
+-	Image ID: `sha256:e3e252c05fc0faa938b6450aa34b4d764d007a4e094f95209e79b8c99a38eae5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e2d9597cee3e94af6b091d8b400c04dc7bf430f5c1068e50d05420a56593a89d`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 9.5 MB (9481921 bytes)  
+	-	`sha256:033da411c33bc48fc50cdefe56ed0358a8e5257435359806cff0104cd8d52f88`  
+		Last Modified: Sat, 19 Dec 2026 02:19:04 GMT  
+		Size: 9.6 MB (9564643 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4d2dd10338cfaf9efae590143b29da9ffcfb98c8da9e6627e7300c85be59290f`  
-		Last Modified: Tue, 24 Nov 2026 04:17:50 GMT  
+	-	`sha256:71b4ebfa200d484d3c398954d511ba8543eb142e47b7a57d5fcef083de08587b`  
+		Last Modified: Sat, 19 Dec 2026 02:19:03 GMT  
 		Size: 26.9 KB (26870 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9315,7 +9315,7 @@ $ docker pull haskell@sha256:6bc3d3b1356231b9794935c2b26bc4c333ec7db2fe8fa9b3f4d
 ## `haskell:slim`
 
 ```console
-$ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662fa54f7134e822
+$ docker pull haskell@sha256:99c85073a3e984fa78b11b186c343548ae3abb1d0bf443284f8155d794885058
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9328,92 +9328,92 @@ $ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662
 ### `haskell:slim` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:55f25a14f2f39df4eef86b2001f8b262ae618824fdfdabb474f8bb3ce17ead57
+$ docker pull haskell@sha256:9f72a138a0e7c228e214036e4ae2fd5e637cd819d178e2699f92e2010d35850e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **777.1 MB (777066858 bytes)**  
+-	Total Size: **777.1 MB (777070029 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:553bbfd53f44e5f10df63af2e080b83744bdea63585c6cb0f76272a2e34586c9`
+-	Image ID: `sha256:aa05f071342fa60458bc65008f278ee433819e1c4c88fb229847f82b2fbbbe66`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:37 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f1cbb82712b8214592e58e87405be19638dd6723fb793aa27b508b390cf71f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:04 GMT  
-		Size: 124.2 MB (124246990 bytes)  
+	-	`sha256:574bc2274f040316fc313f7519c6d0c3d9fc231412e5165837c48338fd328ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:19:32 GMT  
+		Size: 124.2 MB (124248415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e558dafbc5de18de25e56e91c58b07c6691b7046a01aacce2624567bae7c4bd9`  
-		Last Modified: Tue, 24 Nov 2026 04:18:00 GMT  
-		Size: 22.5 MB (22497118 bytes)  
+	-	`sha256:a764f4d74d6d3796d89bbc8b59241dd8302a0e450b1d8eb0c604ab60ae2b5cef`  
+		Last Modified: Sat, 19 Dec 2026 02:19:29 GMT  
+		Size: 22.5 MB (22497124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:cecad31507711f0a6d0b2d32efc70cb28f10b775ed1035e23c1da664a689ef61`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 8.4 MB (8403504 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19a11acb1d81d293ef72a0a951cda4efcec2fc227881de88a87f96c635cfb66f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:15 GMT  
-		Size: 593.7 MB (593671272 bytes)  
+	-	`sha256:417eb0350f4c697832a0117d7e021691a03c4b6d5f9dbc26a6090674f162d59f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:39 GMT  
+		Size: 593.7 MB (593667203 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:slim` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:7caac7751f0e777aebe676c514a86ca7cda03cce729df01bfa3bb5352e9b4d47
+$ docker pull haskell@sha256:8639b52568980f2caba81f004aaff3c23e1eb793d01bfef91733fbe941a8cc31
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636229 bytes)**  
+-	Total Size: **6.7 MB (6718749 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c243f989799f637d2a6ab61509466316b588a360668bdf8bf1f323613d6b9b69`
+-	Image ID: `sha256:93b1bca2e591ed2ce67539bc45ce1e2f01342d6de978ca406609b78a70bbb270`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:85b261412b9165567105e94045defdeb9986f7d9e77b26823783bd94170199dd`  
-		Last Modified: Tue, 24 Nov 2026 04:17:59 GMT  
-		Size: 6.6 MB (6609886 bytes)  
+	-	`sha256:a25f4c157cf43aa4fa76edc3c447fa4131e1bf31ec738ecfa5755297216e6ca2`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 6.7 MB (6692406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ba06c975f5c14d2442befabb405ac28157b36a602cdd6a734cc4b3fc20027758`  
-		Last Modified: Tue, 24 Nov 2026 04:17:58 GMT  
+	-	`sha256:eaafd06e09c013394be01c9227ae4229439ba04ef90bb61f506fa638455008cf`  
+		Last Modified: Sat, 19 Dec 2026 02:19:27 GMT  
 		Size: 26.3 KB (26343 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9512,7 +9512,7 @@ $ docker pull haskell@sha256:94dfde403e556f85679e3d1c2f8c79d59ac14982edd4d4fe70e
 ## `haskell:slim-bookworm`
 
 ```console
-$ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662fa54f7134e822
+$ docker pull haskell@sha256:99c85073a3e984fa78b11b186c343548ae3abb1d0bf443284f8155d794885058
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9525,92 +9525,92 @@ $ docker pull haskell@sha256:dec3180adf96caac5fe6d9a115ff400d159548899f8b3675662
 ### `haskell:slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull haskell@sha256:55f25a14f2f39df4eef86b2001f8b262ae618824fdfdabb474f8bb3ce17ead57
+$ docker pull haskell@sha256:9f72a138a0e7c228e214036e4ae2fd5e637cd819d178e2699f92e2010d35850e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **777.1 MB (777066858 bytes)**  
+-	Total Size: **777.1 MB (777070029 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:553bbfd53f44e5f10df63af2e080b83744bdea63585c6cb0f76272a2e34586c9`
+-	Image ID: `sha256:aa05f071342fa60458bc65008f278ee433819e1c4c88fb229847f82b2fbbbe66`
 -	Default Command: `["ghci"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:14:37 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 RUN apt-get update &&     apt-get install -y --no-install-recommends         ca-certificates         curl         dpkg-dev         git         gcc         gnupg         g++         libc6-dev         libffi-dev         libgmp-dev         libnuma-dev         libtinfo-dev         make         netbase         xz-utils         zlib1g-dev &&     rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK=3.11.1
-# Tue, 24 Nov 2026 04:14:18 GMT
+# Sat, 19 Dec 2026 02:14:37 GMT
 ARG STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     STACK_URL="https://github.com/commercialhaskell/stack/releases/download/v${STACK}/stack-${STACK}-linux-$ARCH.tar.gz";     case "$ARCH" in         'aarch64')             STACK_SHA256='1617ae9976a5cd38ad4daec583b026b589eb45d5482afb045cd4ca8c8d0de6d0';             ;;         'x86_64')             STACK_SHA256='1fda71e657cd8d355625cc66b61b352699279dfee2664c014a392163bd19a952';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -sSL "$STACK_URL" -o stack.tar.gz;     echo "$STACK_SHA256 stack.tar.gz" | sha256sum --strict --check;         curl -sSL "$STACK_URL.asc" -o stack.tar.gz.asc;     GNUPGHOME="$(mktemp -d)";     export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$STACK_RELEASE_KEY";     gpg --batch --verify stack.tar.gz.asc stack.tar.gz;     gpgconf --kill all;         tar -xf stack.tar.gz -C /usr/local/bin --strip-components=1 "stack-$STACK-linux-$ARCH/stack";     stack config set system-ghc --global true;     stack config set install-ghc --global false;         rm -rf /tmp/*;         stack --version; # buildkit
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL=3.16.1.0
-# Tue, 24 Nov 2026 04:14:20 GMT
+# Sat, 19 Dec 2026 02:14:39 GMT
 ARG CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     CABAL_INSTALL_TAR="cabal-install-$CABAL_INSTALL-$ARCH-linux-deb12.tar.xz";     CABAL_INSTALL_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/$CABAL_INSTALL_TAR";     CABAL_INSTALL_SHA256SUMS_URL="https://downloads.haskell.org/~cabal/cabal-install-$CABAL_INSTALL/SHA256SUMS";     case "$ARCH" in         'aarch64')             CABAL_INSTALL_SHA256='41d8fc43de1c652c00d85799d0273f8b6600bc71603126bc651ca4e3917a1b84';             ;;         'x86_64')             CABAL_INSTALL_SHA256='209987f6abdd1119f6b2674a0d1012857a783464774708cb4f3fd9e156ea7bea';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'"; exit 1 ;;     esac;     curl -fSL "$CABAL_INSTALL_URL" -o cabal-install.tar.gz;     echo "$CABAL_INSTALL_SHA256 cabal-install.tar.gz" | sha256sum --strict --check;         curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL";     curl -sSLO "$CABAL_INSTALL_SHA256SUMS_URL.sig";     GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$CABAL_INSTALL_RELEASE_KEY";     gpg --batch --verify SHA256SUMS.sig SHA256SUMS;     grep "$CABAL_INSTALL_SHA256  $CABAL_INSTALL_TAR" SHA256SUMS;     gpgconf --kill all;         tar -xf cabal-install.tar.gz -C /usr/local/bin;         rm -rf /tmp/*;         cabal --version # buildkit
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC=9.14.1
-# Tue, 24 Nov 2026 04:14:21 GMT
+# Sat, 19 Dec 2026 02:14:40 GMT
 ARG GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 # ARGS: STACK=3.11.1 STACK_RELEASE_KEY=C5705533DA4F78D8664B5DC0575159689BEFB442 CABAL_INSTALL=3.16.1.0 CABAL_INSTALL_RELEASE_KEY=1E07C9A1A3088BAD47F74A3E227EE1942B0BDB95 GHC=9.14.1 GHC_RELEASE_KEY=88B57FCF7DB53B4DB3BFA4B1588764FBE22D19C4
 RUN set -eux;     cd /tmp;     ARCH="$(dpkg-architecture --query DEB_BUILD_GNU_CPU)";     GHC_URL="https://downloads.haskell.org/~ghc/$GHC/ghc-$GHC-$ARCH-deb12-linux.tar.xz";     case "$ARCH" in         'aarch64')             GHC_SHA256='6aa27a377451851c851eefdd869e8f5a9217b02ce66c6ca9b418b72efee28427';             ;;         'x86_64')             GHC_SHA256='60f7ab75f28df892729fbaff3a54f58ee3ad7e731929f1b2f3eb0208f73de841';             ;;         *) echo >&2 "error: unsupported architecture '$ARCH'" ; exit 1 ;;     esac;     curl -sSL "$GHC_URL" -o ghc.tar.xz;     echo "$GHC_SHA256 ghc.tar.xz" | sha256sum --strict --check;         GNUPGHOME="$(mktemp -d)"; export GNUPGHOME;     curl -sSL "$GHC_URL.sig" -o ghc.tar.xz.sig;     gpg --batch --keyserver keyserver.ubuntu.com --receive-keys "$GHC_RELEASE_KEY";     gpg --batch --verify ghc.tar.xz.sig ghc.tar.xz;     gpgconf --kill all;         tar xf ghc.tar.xz;     cd "ghc-$GHC-$ARCH-unknown-linux";     ./configure --prefix "/opt/ghc/$GHC";     make install;         rm -rf /tmp/*;         "/opt/ghc/$GHC/bin/ghc" --version # buildkit
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 ENV PATH=/root/.cabal/bin:/root/.local/bin:/opt/ghc/9.14.1/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:16:27 GMT
+# Sat, 19 Dec 2026 02:16:42 GMT
 CMD ["ghci"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f1cbb82712b8214592e58e87405be19638dd6723fb793aa27b508b390cf71f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:04 GMT  
-		Size: 124.2 MB (124246990 bytes)  
+	-	`sha256:574bc2274f040316fc313f7519c6d0c3d9fc231412e5165837c48338fd328ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:19:32 GMT  
+		Size: 124.2 MB (124248415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e558dafbc5de18de25e56e91c58b07c6691b7046a01aacce2624567bae7c4bd9`  
-		Last Modified: Tue, 24 Nov 2026 04:18:00 GMT  
-		Size: 22.5 MB (22497118 bytes)  
+	-	`sha256:a764f4d74d6d3796d89bbc8b59241dd8302a0e450b1d8eb0c604ab60ae2b5cef`  
+		Last Modified: Sat, 19 Dec 2026 02:19:29 GMT  
+		Size: 22.5 MB (22497124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3caa9af55935540f07879dcc783515e957d4b1758b87c8c6c8f9c06e84d6f50a`  
-		Last Modified: Tue, 24 Nov 2026 04:17:51 GMT  
-		Size: 8.4 MB (8403518 bytes)  
+	-	`sha256:cecad31507711f0a6d0b2d32efc70cb28f10b775ed1035e23c1da664a689ef61`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 8.4 MB (8403504 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19a11acb1d81d293ef72a0a951cda4efcec2fc227881de88a87f96c635cfb66f`  
-		Last Modified: Tue, 24 Nov 2026 04:18:15 GMT  
-		Size: 593.7 MB (593671272 bytes)  
+	-	`sha256:417eb0350f4c697832a0117d7e021691a03c4b6d5f9dbc26a6090674f162d59f`  
+		Last Modified: Sat, 19 Dec 2026 02:19:39 GMT  
+		Size: 593.7 MB (593667203 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `haskell:slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull haskell@sha256:7caac7751f0e777aebe676c514a86ca7cda03cce729df01bfa3bb5352e9b4d47
+$ docker pull haskell@sha256:8639b52568980f2caba81f004aaff3c23e1eb793d01bfef91733fbe941a8cc31
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6636229 bytes)**  
+-	Total Size: **6.7 MB (6718749 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c243f989799f637d2a6ab61509466316b588a360668bdf8bf1f323613d6b9b69`
+-	Image ID: `sha256:93b1bca2e591ed2ce67539bc45ce1e2f01342d6de978ca406609b78a70bbb270`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:85b261412b9165567105e94045defdeb9986f7d9e77b26823783bd94170199dd`  
-		Last Modified: Tue, 24 Nov 2026 04:17:59 GMT  
-		Size: 6.6 MB (6609886 bytes)  
+	-	`sha256:a25f4c157cf43aa4fa76edc3c447fa4131e1bf31ec738ecfa5755297216e6ca2`  
+		Last Modified: Sat, 19 Dec 2026 02:19:28 GMT  
+		Size: 6.7 MB (6692406 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ba06c975f5c14d2442befabb405ac28157b36a602cdd6a734cc4b3fc20027758`  
-		Last Modified: Tue, 24 Nov 2026 04:17:58 GMT  
+	-	`sha256:eaafd06e09c013394be01c9227ae4229439ba04ef90bb61f506fa638455008cf`  
+		Last Modified: Sat, 19 Dec 2026 02:19:27 GMT  
 		Size: 26.3 KB (26343 bytes)  
 		MIME: application/vnd.in-toto+json
 
