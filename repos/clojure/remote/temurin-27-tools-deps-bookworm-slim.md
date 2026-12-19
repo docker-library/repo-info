@@ -1,7 +1,7 @@
 ## `clojure:temurin-27-tools-deps-bookworm-slim`
 
 ```console
-$ docker pull clojure@sha256:c71eafdeb41dc9950633383356198e7f41bccee5dd7817db4cecf208570209c6
+$ docker pull clojure@sha256:2078992c5f8b5180f259c9a63efa6b92cee7a930b132bfce788839da2be807d9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16,176 +16,176 @@ $ docker pull clojure@sha256:c71eafdeb41dc9950633383356198e7f41bccee5dd7817db4ce
 ### `clojure:temurin-27-tools-deps-bookworm-slim` - linux; amd64
 
 ```console
-$ docker pull clojure@sha256:93447d343f490c347d72977ba2d2b6d4e125c382cd22071485910f08802d8087
+$ docker pull clojure@sha256:c9aaff06eaf8acf2e04bceb5f8515211946dd8e694011622fdf55101cbebf03a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **188.4 MB (188409553 bytes)**  
+-	Total Size: **188.4 MB (188415520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1422470ad631a2916da1900cec2c870e1aebb19e29148a644dbfef2516598187`
+-	Image ID: `sha256:72fda340576a8b1a75de54ee879b52f0d1ad2755a8d184652006dc42d17f3bd6`
 -	Entrypoint: `["entrypoint"]`
 -	Default Command: `["-M","--repl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Mon, 07 Dec 2026 21:31:02 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 03:19:18 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 07 Dec 2026 21:31:02 GMT
+# Sat, 19 Dec 2026 03:19:18 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Mon, 07 Dec 2026 21:31:02 GMT
+# Sat, 19 Dec 2026 03:19:18 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 07 Dec 2026 21:31:02 GMT
+# Sat, 19 Dec 2026 03:19:18 GMT
 ENV CLOJURE_VERSION=1.12.8.1686
-# Mon, 07 Dec 2026 21:31:02 GMT
+# Sat, 19 Dec 2026 03:19:18 GMT
 WORKDIR /tmp
-# Mon, 07 Dec 2026 21:31:16 GMT
+# Sat, 19 Dec 2026 03:19:33 GMT
 RUN apt-get update && apt-get install -y curl make git rlwrap && rm -rf /var/lib/apt/lists/* && curl -fsSLO https://download.clojure.org/install/linux-install-$CLOJURE_VERSION.sh && sha256sum linux-install-$CLOJURE_VERSION.sh && echo "c688df4b6a1308e9361d04592ccca57b4c206c1bf9cb77e65fc814954ecdf86e *linux-install-$CLOJURE_VERSION.sh" | sha256sum -c - && chmod +x linux-install-$CLOJURE_VERSION.sh && ./linux-install-$CLOJURE_VERSION.sh && rm linux-install-$CLOJURE_VERSION.sh && clojure -e "(clojure-version)" && apt-get purge -y --auto-remove curl # buildkit
-# Mon, 07 Dec 2026 21:31:16 GMT
+# Sat, 19 Dec 2026 03:19:33 GMT
 COPY rlwrap.retry /usr/local/bin/rlwrap # buildkit
-# Mon, 07 Dec 2026 21:31:16 GMT
+# Sat, 19 Dec 2026 03:19:33 GMT
 COPY entrypoint /usr/local/bin/entrypoint # buildkit
-# Mon, 07 Dec 2026 21:31:16 GMT
+# Sat, 19 Dec 2026 03:19:33 GMT
 ENTRYPOINT ["entrypoint"]
-# Mon, 07 Dec 2026 21:31:16 GMT
+# Sat, 19 Dec 2026 03:19:33 GMT
 CMD ["-M" "--repl"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:780af7de996258a75ee47eebc77c323cf8c44b9e5006f52c3a51df4ae2baebcd`  
-		Last Modified: Mon, 07 Dec 2026 21:31:36 GMT  
-		Size: 93.6 MB (93649636 bytes)  
+	-	`sha256:e876f66a2b63fbef8a33bc066419463742af29ffe18e9728668a77dea225ba3d`  
+		Last Modified: Sat, 19 Dec 2026 03:20:24 GMT  
+		Size: 93.6 MB (93649635 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:44a9a2689ddb0dfd8b7e70d49d55ce850dd41c90fee33e2e88e7f63ec71449f1`  
-		Last Modified: Mon, 07 Dec 2026 21:31:36 GMT  
-		Size: 66.5 MB (66510418 bytes)  
+	-	`sha256:89417cd20b10abf695e46fde4f1c7e7807098b05240ac59c674930c1c4551252`  
+		Last Modified: Sat, 19 Dec 2026 03:20:23 GMT  
+		Size: 66.5 MB (66510559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8c502d4c8daa905f116db25f1954c3a820d29847f082ebf6553ad20b4740028a`  
-		Last Modified: Mon, 07 Dec 2026 21:31:33 GMT  
-		Size: 611.0 B  
+	-	`sha256:4fb0632d0559968f3007cb32481be2d0f151a8fbd0d3cc05000f66df36ef060b`  
+		Last Modified: Sat, 19 Dec 2026 03:20:20 GMT  
+		Size: 614.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ea0c0090d07a6e75b575cd2a31545f5e0c196d4cf4ced0aa28d6e1b42d9261bc`  
-		Last Modified: Mon, 07 Dec 2026 21:31:33 GMT  
-		Size: 896.0 B  
+	-	`sha256:d218cc32d3722e805a530b25aae5b2927da60484617aed35cd585efc13f1ff6b`  
+		Last Modified: Sat, 19 Dec 2026 03:20:20 GMT  
+		Size: 897.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `clojure:temurin-27-tools-deps-bookworm-slim` - unknown; unknown
 
 ```console
-$ docker pull clojure@sha256:5daed567fd049051e2cd1824bd248aab07baaa944b2399f3b565ed6d5bf02cae
+$ docker pull clojure@sha256:22ab886a17df5e9dafb57509207342cb6ba801f97e0e7de2eb3d263c6daa207b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5097761 bytes)**  
+-	Total Size: **5.1 MB (5140723 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fccd5632bec11f3b156aead7267079284f00633bc7b2113a52347b95eebe2641`
+-	Image ID: `sha256:110687064daec8b189d8925f4218e6787ae2016bba5409a485024309efd4c46a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5bd466672848c30d169d27d74134ae5c207d4f7085cb61a326452b3806091d91`  
-		Last Modified: Mon, 07 Dec 2026 21:31:33 GMT  
-		Size: 5.1 MB (5081779 bytes)  
+	-	`sha256:5d7a3cc615583cdd2474087cc72920192c7f5ce5658604281a32d82312e8808d`  
+		Last Modified: Sat, 19 Dec 2026 03:20:20 GMT  
+		Size: 5.1 MB (5124740 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1cf8b2c4cfc1643f947d39e320519263e83c0e48ab138401edbff1e9475e4941`  
-		Last Modified: Mon, 07 Dec 2026 21:31:33 GMT  
-		Size: 16.0 KB (15982 bytes)  
+	-	`sha256:25c73abd64ed1547e1545b92f5d82f77d640aed3b5975a583d266aedd6a584c8`  
+		Last Modified: Sat, 19 Dec 2026 03:20:20 GMT  
+		Size: 16.0 KB (15983 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `clojure:temurin-27-tools-deps-bookworm-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull clojure@sha256:233f5ee4c5705cbf40012c21bc2e4ec7d6aed2c5f9d81e7ea89090fcfd2610aa
+$ docker pull clojure@sha256:7f0643182b3aac032bdd72587ddb39fcff0e1c2ae9bbf4658afbdef918a5f951
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **187.3 MB (187304754 bytes)**  
+-	Total Size: **187.3 MB (187314656 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d4913a855c010bd9834af120234da65a1726af9622a7caab5ddfba27115f8631`
+-	Image ID: `sha256:21d994a9c0f400995ceb16fc9ba8cbef71c25958080bb0660d3b7251c2817771`
 -	Entrypoint: `["entrypoint"]`
 -	Default Command: `["-M","--repl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Mon, 07 Dec 2026 21:31:00 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 03:28:32 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Mon, 07 Dec 2026 21:31:00 GMT
+# Sat, 19 Dec 2026 03:28:32 GMT
 COPY /opt/java/openjdk /opt/java/openjdk # buildkit
-# Mon, 07 Dec 2026 21:31:00 GMT
+# Sat, 19 Dec 2026 03:28:32 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 07 Dec 2026 21:31:00 GMT
+# Sat, 19 Dec 2026 03:28:32 GMT
 ENV CLOJURE_VERSION=1.12.8.1686
-# Mon, 07 Dec 2026 21:31:00 GMT
+# Sat, 19 Dec 2026 03:28:32 GMT
 WORKDIR /tmp
-# Mon, 07 Dec 2026 21:31:14 GMT
+# Sat, 19 Dec 2026 03:28:46 GMT
 RUN apt-get update && apt-get install -y curl make git rlwrap && rm -rf /var/lib/apt/lists/* && curl -fsSLO https://download.clojure.org/install/linux-install-$CLOJURE_VERSION.sh && sha256sum linux-install-$CLOJURE_VERSION.sh && echo "c688df4b6a1308e9361d04592ccca57b4c206c1bf9cb77e65fc814954ecdf86e *linux-install-$CLOJURE_VERSION.sh" | sha256sum -c - && chmod +x linux-install-$CLOJURE_VERSION.sh && ./linux-install-$CLOJURE_VERSION.sh && rm linux-install-$CLOJURE_VERSION.sh && clojure -e "(clojure-version)" && apt-get purge -y --auto-remove curl # buildkit
-# Mon, 07 Dec 2026 21:31:14 GMT
+# Sat, 19 Dec 2026 03:28:46 GMT
 COPY rlwrap.retry /usr/local/bin/rlwrap # buildkit
-# Mon, 07 Dec 2026 21:31:14 GMT
+# Sat, 19 Dec 2026 03:28:46 GMT
 COPY entrypoint /usr/local/bin/entrypoint # buildkit
-# Mon, 07 Dec 2026 21:31:14 GMT
+# Sat, 19 Dec 2026 03:28:46 GMT
 ENTRYPOINT ["entrypoint"]
-# Mon, 07 Dec 2026 21:31:14 GMT
+# Sat, 19 Dec 2026 03:28:46 GMT
 CMD ["-M" "--repl"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:239a464ce2d7cf63831270652a93135ca6d4b22b68227c48a5eb212602143acb`  
-		Last Modified: Mon, 07 Dec 2026 21:31:34 GMT  
+	-	`sha256:52050df59bf4465b4ed4ccf418ba036e30a437a698e06a4748c5881b2cc8cae0`  
+		Last Modified: Sat, 19 Dec 2026 03:29:39 GMT  
 		Size: 92.7 MB (92662950 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a3a917f5a86fbb4b2cf4f12526b5e2d3ddeaa59a0643114e4480285e55bfaf8`  
-		Last Modified: Mon, 07 Dec 2026 21:31:34 GMT  
-		Size: 66.5 MB (66495960 bytes)  
+	-	`sha256:ad6a08300c8e3f22f578783ef9b63962610f6d4c5fd2ef1f4c354bbaeb537b66`  
+		Last Modified: Sat, 19 Dec 2026 03:29:40 GMT  
+		Size: 66.5 MB (66496050 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b723f23bed4383851faad63e792f455d34ebcc366158a1f158324e6c9577598`  
-		Last Modified: Mon, 07 Dec 2026 21:31:31 GMT  
-		Size: 611.0 B  
+	-	`sha256:530b25ae19bb28001265ca7574e843d261b51c9ad8c009edb9fe22a27c59627e`  
+		Last Modified: Sat, 19 Dec 2026 03:29:36 GMT  
+		Size: 612.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:eb7a1e2eb70a343c9c8042e0083a469fd5a4485b435328c8e521471c62ef6774`  
-		Last Modified: Mon, 07 Dec 2026 21:31:31 GMT  
-		Size: 896.0 B  
+	-	`sha256:62884767023d5da3ad6ba888fbd3105f41a19e3100aea4dc58ebedb698f3ad1b`  
+		Last Modified: Sat, 19 Dec 2026 03:29:37 GMT  
+		Size: 897.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `clojure:temurin-27-tools-deps-bookworm-slim` - unknown; unknown
 
 ```console
-$ docker pull clojure@sha256:80f3998281893a08ad2a48dbb933321d8336db6386de0b44233413eb1ad46c0a
+$ docker pull clojure@sha256:4eef04582f757b9457dd42fc18ffd23bfbd94c0c3bb4321b3fb028ac48a143ee
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.1 MB (5103638 bytes)**  
+-	Total Size: **5.1 MB (5146599 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d9a29fe226be1ffc6c06a9fa8a9facdd2e837b5d745e69a2128bc54adc9eee72`
+-	Image ID: `sha256:7e31d76022c46f4fca7bbe7beb2f081e401cabae516338e98f595278308c9a2e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4ccd77938a739a1f154c1cc706f60790478e1cac8f869890ab08c79d0d109e3b`  
-		Last Modified: Mon, 07 Dec 2026 21:31:31 GMT  
-		Size: 5.1 MB (5087537 bytes)  
+	-	`sha256:8754800622905f13f7300ef4466b11e50e8e37649b1489a72c9063cf638a559b`  
+		Last Modified: Sat, 19 Dec 2026 03:29:37 GMT  
+		Size: 5.1 MB (5130498 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1cbb5d6997e834fb4dbaca72959ac254609eb0c9a3bc90087e4e544152efbb80`  
-		Last Modified: Mon, 07 Dec 2026 21:31:31 GMT  
+	-	`sha256:8b0da920b34caad2a67c5ffc8cb3ba03617677eadc8fe2c39edcf774ef2f36e9`  
+		Last Modified: Sat, 19 Dec 2026 03:29:36 GMT  
 		Size: 16.1 KB (16101 bytes)  
 		MIME: application/vnd.in-toto+json
 
