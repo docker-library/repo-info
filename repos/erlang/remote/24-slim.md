@@ -1,7 +1,7 @@
 ## `erlang:24-slim`
 
 ```console
-$ docker pull erlang@sha256:6a36ca75f65214eb9235956ee42a565f4a5303459a53514b7b2c8e704d3d6fe2
+$ docker pull erlang@sha256:0a9005f351115fa93276ebbfa179a4be55e99b287bf61bed7e09446937a72c4a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18,59 +18,59 @@ $ docker pull erlang@sha256:6a36ca75f65214eb9235956ee42a565f4a5303459a53514b7b2c
 ### `erlang:24-slim` - linux; amd64
 
 ```console
-$ docker pull erlang@sha256:1d94541b76e3b147377853824dc30f589524b0a0292492a816ca1170cc4c87ed
+$ docker pull erlang@sha256:005e24f0308d1a057f0cac10463ce886bc4f581ed64cb7de273d6bc5958e1f99
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **116.2 MB (116226160 bytes)**  
+-	Total Size: **116.2 MB (116238818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:97a13ffcc7d3060a8ce0482aa570fb2d76ad4438be5563988a75d338a94f2376`
+-	Image ID: `sha256:70d4a02186f13c15f200b1183e7f23aceabfa4c55116527afa5679c4f01d74d6`
 -	Default Command: `["erl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:42:42 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:44:59 GMT
 ENV OTP_VERSION=24.3.4.17 REBAR3_VERSION=3.23.0
-# Tue, 24 Nov 2026 04:42:42 GMT
+# Sat, 19 Dec 2026 02:44:59 GMT
 LABEL org.opencontainers.image.version=24.3.4.17
-# Tue, 24 Nov 2026 04:42:42 GMT
+# Sat, 19 Dec 2026 02:44:59 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="35f88a3af4d4885c5c17bcb8611da2d19f0626faa277392cd39c445254c015a2" 	&& fetchDeps=' 		curl 		ca-certificates' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $fetchDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& runtimeDeps=' 		libodbc1 		libssl3 		libsctp1 	' 	&& buildDeps=' 		autoconf 		dpkg-dev 		gcc 		g++ 		make 		libncurses-dev 		unixodbc-dev 		libssl-dev 		libsctp-dev 	' 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make install ) 	&& find /usr/local -name examples | xargs rm -rf 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="00646b692762ffd340560e8f16486dbda840e1546749ee5a7f58feeb77e7b516" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src 	&& apt-get purge -y --auto-remove $buildDeps $fetchDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:42:42 GMT
+# Sat, 19 Dec 2026 02:44:59 GMT
 CMD ["erl"]
 ```
 
 -	Layers:
-	-	`sha256:1e6e7ca511b93bafc42241ad75a24d3a61d0ff7191dfcd2337b8c61b142d978b`  
-		Last Modified: Tue, 24 Nov 2026 03:39:45 GMT  
-		Size: 48.5 MB (48526379 bytes)  
+	-	`sha256:7a0f09ed50fc45b7720dfd8e71b473402e44de0efabdc9f035e153a488a19033`  
+		Last Modified: Sat, 19 Dec 2026 01:15:57 GMT  
+		Size: 48.5 MB (48533776 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65294bd0218455b5e93822fae78592dfabbb8b1518daeee44c13aa7a9085653f`  
-		Last Modified: Tue, 24 Nov 2026 04:42:56 GMT  
-		Size: 67.7 MB (67699781 bytes)  
+	-	`sha256:6d3f9f35af5286c3cce333d13d6270e1ec8e6511714b95fc0e91a9fe6a2dd5ba`  
+		Last Modified: Sat, 19 Dec 2026 02:45:12 GMT  
+		Size: 67.7 MB (67705042 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `erlang:24-slim` - unknown; unknown
 
 ```console
-$ docker pull erlang@sha256:92a7ae4a06d0264cf20a86ec8de256c21acd5e2ab9cefd709aa55ac4d1321f19
+$ docker pull erlang@sha256:4f96131f6158e9f9b9afa4485d82600f5af850590fe997c4e598b20f6eb66cbf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3839679 bytes)**  
+-	Total Size: **3.9 MB (3851541 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ca6a2b62c4b13abd110947ae1ccdc6d3760327136f248c9562d834d0cb28e4ca`
+-	Image ID: `sha256:7b0348f641edc522c17fb49b9e658f243b425614e9e722c1f8c3ea19b29dd458`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e0934acf048e4e13e63d6a65316cad38f93a34c44c5d574fefcf951c56709f89`  
-		Last Modified: Tue, 24 Nov 2026 04:42:54 GMT  
-		Size: 3.8 MB (3826117 bytes)  
+	-	`sha256:94eb326829e13cbca06938008808875c01f3eee4f80cec83d55c2bc77e428b03`  
+		Last Modified: Sat, 19 Dec 2026 02:45:11 GMT  
+		Size: 3.8 MB (3837979 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a102434d2714d6b7f70e6ce53d05c2271aa0d8924262b9c6c36d03efb9986530`  
-		Last Modified: Tue, 24 Nov 2026 04:42:54 GMT  
+	-	`sha256:13ec09e60a785f56603eb7a7d30ecbed69b183527f154d869a6175f7080179d7`  
+		Last Modified: Sat, 19 Dec 2026 02:45:10 GMT  
 		Size: 13.6 KB (13562 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -195,58 +195,58 @@ $ docker pull erlang@sha256:0e8c12fff6f50f8a419ebbdb6ce2ee2d5a3a813e6731dd4837cc
 ### `erlang:24-slim` - linux; 386
 
 ```console
-$ docker pull erlang@sha256:ed8fdddd99ada5d4197e43d8494cc31aee6b94b0e45e32f89c28a05ade4175b7
+$ docker pull erlang@sha256:0a30e55165d7143c3f79922ed955ce5b4d2e664dc7dfaf1d6a073f290bf36846
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.9 MB (109896097 bytes)**  
+-	Total Size: **109.9 MB (109899681 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:260a1074e185f8084df1a7f0a7ecce1963885300286e942bafea999dadd413c7`
+-	Image ID: `sha256:b7ed3ad5097748fa7521b33c033fa732eb0281a6460b249d84b0f95afdae02ed`
 -	Default Command: `["erl"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:45:16 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:47:17 GMT
 ENV OTP_VERSION=24.3.4.17 REBAR3_VERSION=3.23.0
-# Tue, 24 Nov 2026 04:45:16 GMT
+# Sat, 19 Dec 2026 02:47:17 GMT
 LABEL org.opencontainers.image.version=24.3.4.17
-# Tue, 24 Nov 2026 04:45:16 GMT
+# Sat, 19 Dec 2026 02:47:17 GMT
 RUN set -xe 	&& OTP_DOWNLOAD_URL="https://github.com/erlang/otp/archive/OTP-${OTP_VERSION}.tar.gz" 	&& OTP_DOWNLOAD_SHA256="35f88a3af4d4885c5c17bcb8611da2d19f0626faa277392cd39c445254c015a2" 	&& fetchDeps=' 		curl 		ca-certificates' 	&& apt-get update 	&& apt-get install -y --no-install-recommends $fetchDeps 	&& curl -fSL -o otp-src.tar.gz "$OTP_DOWNLOAD_URL" 	&& echo "$OTP_DOWNLOAD_SHA256  otp-src.tar.gz" | sha256sum -c - 	&& runtimeDeps=' 		libodbc1 		libssl3 		libsctp1 	' 	&& buildDeps=' 		autoconf 		dpkg-dev 		gcc 		g++ 		make 		libncurses-dev 		unixodbc-dev 		libssl-dev 		libsctp-dev 	' 	&& apt-get install -y --no-install-recommends $runtimeDeps 	&& apt-get install -y --no-install-recommends $buildDeps 	&& export ERL_TOP="/usr/src/otp_src_${OTP_VERSION%%@*}" 	&& mkdir -vp $ERL_TOP 	&& tar -xzf otp-src.tar.gz -C $ERL_TOP --strip-components=1 	&& rm otp-src.tar.gz 	&& ( cd $ERL_TOP 	  && ./otp_build autoconf 	  && gnuArch="$(dpkg-architecture --query DEB_HOST_GNU_TYPE)" 	  && ./configure --build="$gnuArch" 	  && make -j$(nproc) 	  && make install ) 	&& find /usr/local -name examples | xargs rm -rf 	&& REBAR3_DOWNLOAD_URL="https://github.com/erlang/rebar3/archive/${REBAR3_VERSION}.tar.gz" 	&& REBAR3_DOWNLOAD_SHA256="00646b692762ffd340560e8f16486dbda840e1546749ee5a7f58feeb77e7b516" 	&& mkdir -p /usr/src/rebar3-src 	&& curl -fSL -o rebar3-src.tar.gz "$REBAR3_DOWNLOAD_URL" 	&& echo "$REBAR3_DOWNLOAD_SHA256 rebar3-src.tar.gz" | sha256sum -c - 	&& tar -xzf rebar3-src.tar.gz -C /usr/src/rebar3-src --strip-components=1 	&& rm rebar3-src.tar.gz 	&& cd /usr/src/rebar3-src 	&& HOME=$PWD ./bootstrap 	&& install -v ./rebar3 /usr/local/bin/ 	&& rm -rf /usr/src/rebar3-src 	&& apt-get purge -y --auto-remove $buildDeps $fetchDeps 	&& rm -rf $ERL_TOP /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:45:16 GMT
+# Sat, 19 Dec 2026 02:47:17 GMT
 CMD ["erl"]
 ```
 
 -	Layers:
-	-	`sha256:09060430fb43c1c139cc1889a4b8e7bb0d465c2c692e898e363029cce671f6ce`  
-		Last Modified: Tue, 24 Nov 2026 03:39:50 GMT  
-		Size: 49.5 MB (49515532 bytes)  
+	-	`sha256:7c43c7c39ec52ac0a1c2030ba9fad46d160831a4a01f51cad33512e855da174e`  
+		Last Modified: Sat, 19 Dec 2026 01:16:07 GMT  
+		Size: 49.5 MB (49515737 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ad7fae4958e9d1b7680da0f9c27ef0c8023e16add2eda4187486ab95dd17fb18`  
-		Last Modified: Tue, 24 Nov 2026 04:45:28 GMT  
-		Size: 60.4 MB (60380565 bytes)  
+	-	`sha256:f3b1254339002f2ce2f261f628cf14ea1218827460b72294aabc2ef97696225c`  
+		Last Modified: Sat, 19 Dec 2026 02:47:30 GMT  
+		Size: 60.4 MB (60383944 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `erlang:24-slim` - unknown; unknown
 
 ```console
-$ docker pull erlang@sha256:e7ad9cd409a513009c3c4e9faba926e520b5dc4dd313183a0db6cfd01e7f6cb7
+$ docker pull erlang@sha256:54ba1478f08b5f2afa49e84c2c3302d9b2cc803d8c006d141138a7ac3468c4ca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.8 MB (3836808 bytes)**  
+-	Total Size: **3.8 MB (3848578 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a4f7bcfbc8d881f0f7e545907c94cbea5c4d1d101646a697813a742a64f2aceb`
+-	Image ID: `sha256:92236bcccd36eda27dcf6ab4a754d504633954e9b5e571b9a472d15c91e806b4`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a7f370c85e236181c1ab764df7dc2f234bcef5c6e64d56989b764d5236dbe12e`  
-		Last Modified: Tue, 24 Nov 2026 04:45:26 GMT  
-		Size: 3.8 MB (3823278 bytes)  
+	-	`sha256:a93b5609f73ef758dfafa02bcfcdbafc1a140814986b67653c464ebd321f55ab`  
+		Last Modified: Sat, 19 Dec 2026 02:47:28 GMT  
+		Size: 3.8 MB (3835048 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b4c89d0675ea0541dbcbd19177b5d401b7799f2492bd935a35c07bb80425c514`  
-		Last Modified: Tue, 24 Nov 2026 04:45:26 GMT  
+	-	`sha256:6d2461c626771048770a92908e0e1bd7e88f38733d169858c1b766e4220d2ef1`  
+		Last Modified: Sat, 19 Dec 2026 02:47:28 GMT  
 		Size: 13.5 KB (13530 bytes)  
 		MIME: application/vnd.in-toto+json
