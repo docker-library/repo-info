@@ -1,7 +1,7 @@
 ## `golang:tip-20261212-bookworm`
 
 ```console
-$ docker pull golang@sha256:5db4ee3bf326665c41ad88761e5de7d2269e7c9854a13459674a2cb8c89dc344
+$ docker pull golang@sha256:c5b43ee251eb38e2753a7a3f045466b452c27d755980cf720bf9299c28516384
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -109,62 +109,62 @@ $ docker pull golang@sha256:0d4f41271b2ad2ed76c3266e84ab3c42da1919330c45ed6fa673
 ### `golang:tip-20261212-bookworm` - linux; arm variant v7
 
 ```console
-$ docker pull golang@sha256:f0bdbafc58b1fb114f2f071fc5c7708f364ced8eb507927347e2bcabc3e1a7de
+$ docker pull golang@sha256:7c945f90af3dfcc915a97bdc84b01a9820332cc9ee69d237a71408524a06aa42
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **303.7 MB (303728108 bytes)**  
+-	Total Size: **298.8 MB (298777853 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b011be2c11ffe6250225bba946b26ababcc9ad1722e29a7817e086bdfc53e3d8`
+-	Image ID: `sha256:4c27d82dc7053a3c5f60565ce1d8e074453e90f432702edfffe97eeb34a33f47`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 05:15:57 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 03:18:52 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 06:41:58 GMT
+# Sat, 19 Dec 2026 04:46:18 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 14 Dec 2026 21:40:25 GMT
+# Sat, 19 Dec 2026 06:14:51 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		g++ 		gcc 		libc6-dev 		make 		pkgconf 	; 	dpkgArch="$(dpkg --print-architecture)"; 	if [ "$dpkgArch" = 'arm64' ]; then 		apt-get install -y --no-install-recommends binutils-gold; 	fi; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Mon, 14 Dec 2026 21:41:57 GMT
+# Sat, 19 Dec 2026 06:16:29 GMT
 ENV GOTOOLCHAIN=local
-# Mon, 14 Dec 2026 21:41:57 GMT
+# Sat, 19 Dec 2026 06:16:29 GMT
 ENV GOPATH=/go
-# Mon, 14 Dec 2026 21:41:57 GMT
+# Sat, 19 Dec 2026 06:16:29 GMT
 ENV PATH=/go/bin:/usr/local/go/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Mon, 14 Dec 2026 21:41:57 GMT
+# Sat, 19 Dec 2026 06:16:29 GMT
 COPY /target/ / # buildkit
-# Mon, 14 Dec 2026 21:42:01 GMT
+# Sat, 19 Dec 2026 06:16:33 GMT
 RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 1777 "$GOPATH" # buildkit
-# Mon, 14 Dec 2026 21:42:01 GMT
+# Sat, 19 Dec 2026 06:16:33 GMT
 WORKDIR /go
 ```
 
 -	Layers:
-	-	`sha256:bf46e8a44ab51f3c808ab48aaf11399ad2da7d0966cd41620337234ab118fa7f`  
-		Last Modified: Tue, 24 Nov 2026 03:39:44 GMT  
-		Size: 44.2 MB (44223203 bytes)  
+	-	`sha256:766fc48bba9e646f0893b8fb21c8c4ca716cc5619338ad7c38029678c716ec16`  
+		Last Modified: Sat, 19 Dec 2026 01:15:02 GMT  
+		Size: 44.2 MB (44241637 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dfd6ac0d814892f590af7533060e7d411f4b069b41846d6b77643c1ec671212d`  
-		Last Modified: Tue, 24 Nov 2026 05:16:06 GMT  
-		Size: 21.8 MB (21769445 bytes)  
+	-	`sha256:48861370a35c70ab0c13ad494c9cb012361f8f4666472169fcb043e6e50e8706`  
+		Last Modified: Sat, 19 Dec 2026 03:19:01 GMT  
+		Size: 21.8 MB (21769665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:22aecb817db0f9e40c6e19edcff5610744501481756bfd0fbc3b3cfe54d407ef`  
-		Last Modified: Tue, 24 Nov 2026 06:42:14 GMT  
-		Size: 59.7 MB (59697363 bytes)  
+	-	`sha256:4469759ae5a335c426bad8001b34907385a99d6ebb8d12fabd4118eff77fcaad`  
+		Last Modified: Sat, 19 Dec 2026 04:46:41 GMT  
+		Size: 59.7 MB (59697216 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d2c36cb62bba3f368d3166dea353e7ab3979074680165ad10ebfb0b928ec1dd3`  
-		Last Modified: Mon, 14 Dec 2026 21:42:27 GMT  
-		Size: 71.6 MB (71608377 bytes)  
+	-	`sha256:db9c2ba6272d3a5b911e20466bcd3fef71c45146c271e874f15aa554b21c45d0`  
+		Last Modified: Sat, 19 Dec 2026 06:16:59 GMT  
+		Size: 66.6 MB (66639617 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:20cbf3ae4de849389f650b7bee100389529ca543bce788608b500a5588a0b334`  
 		Last Modified: Mon, 14 Dec 2026 21:41:46 GMT  
 		Size: 106.4 MB (106429562 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:db9a300786510557f6cf12adc8b426712b2caaff5b7594906157b2e01a2e80d1`  
-		Last Modified: Mon, 14 Dec 2026 21:42:25 GMT  
-		Size: 126.0 B  
+	-	`sha256:9a099cfa6f243f335baf51e973307543ab9b20891aa23692c55e0a4491ac5db1`  
+		Last Modified: Sat, 19 Dec 2026 06:16:57 GMT  
+		Size: 124.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -174,25 +174,25 @@ WORKDIR /go
 ### `golang:tip-20261212-bookworm` - unknown; unknown
 
 ```console
-$ docker pull golang@sha256:70ee56f30da464e81d2ce473948586c66180960099d0e93b3ce482c1c6cf2e79
+$ docker pull golang@sha256:5b13c054c57a12d304171793b131342442c07a6f1efd965c88bc9aea92f03105
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **10.3 MB (10329300 bytes)**  
+-	Total Size: **10.4 MB (10423752 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6b1bc80b24b20b329a5043959724f978a2c621b2591423884233a38e48fc3a0a`
+-	Image ID: `sha256:d90e143a1dc750b7353adf1bdd7c4dc4390cd016c8d6238b2a4bdcab1221f1b0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9e416d8a72d3ff5798d40ecb043c26013ee1f15aad111860b48c38b4ac47787b`  
-		Last Modified: Mon, 14 Dec 2026 21:42:25 GMT  
-		Size: 10.3 MB (10301093 bytes)  
+	-	`sha256:593b52446fb5855e273fd3f8f651d0b87038241bc4db9b34fee79592fec1687c`  
+		Last Modified: Sat, 19 Dec 2026 06:16:58 GMT  
+		Size: 10.4 MB (10395546 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fa0a250a1ad4993004a9e346c0d404bee79c919627c0158e2f44287d1acb2c3c`  
-		Last Modified: Mon, 14 Dec 2026 21:42:25 GMT  
-		Size: 28.2 KB (28207 bytes)  
+	-	`sha256:380b3eb713d2db2d51c647cd76a326509943054e277025961c27b111b635a914`  
+		Last Modified: Sat, 19 Dec 2026 06:16:57 GMT  
+		Size: 28.2 KB (28206 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `golang:tip-20261212-bookworm` - linux; arm64 variant v8
