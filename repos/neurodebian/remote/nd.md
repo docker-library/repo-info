@@ -1,7 +1,7 @@
 ## `neurodebian:nd`
 
 ```console
-$ docker pull neurodebian@sha256:04302737b595fe56e2b4e30b1b89afd1f048a558adb8388814487f260b79c16d
+$ docker pull neurodebian@sha256:486c30df8f1f8e6a5c2081d76bcc83b94000ddf77da7e185d099fb7c6855dc89
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16,143 +16,143 @@ $ docker pull neurodebian@sha256:04302737b595fe56e2b4e30b1b89afd1f048a558adb8388
 ### `neurodebian:nd` - linux; amd64
 
 ```console
-$ docker pull neurodebian@sha256:6a9a5eefaa9bc13005d08825e6cc44b4cfb0a7f1ce577910db0a4951fdcfbf72
+$ docker pull neurodebian@sha256:ee03b62b57f105af52397073aae1406e7bcf325b2628458a9de8d57944c36999
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **62.9 MB (62882627 bytes)**  
+-	Total Size: **65.0 MB (64970705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:307b5447db74abea504c4131542d6c85d4c5524c129ab28fd924133794402e5a`
+-	Image ID: `sha256:8e16c2af80de76bb10af7324d25b64317feaf54a97dcf70bf10564fc5764f22d`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'sid' '@1795392000'
-# Tue, 24 Nov 2026 04:42:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'sid' '@1797552000'
+# Sat, 19 Dec 2026 02:44:26 GMT
 RUN set -x 	&& apt-get update 	&& { 		which gpg 		|| apt-get install -y --no-install-recommends gnupg 	; } 	&& { 		gpg --version | grep -q '^gpg (GnuPG) 1\.' 		|| apt-get install -y --no-install-recommends dirmngr 	; } 	&& rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:42:12 GMT
+# Sat, 19 Dec 2026 02:44:27 GMT
 RUN set -x 	&& export GNUPGHOME="$(mktemp -d)" 	&& gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4E9A2E702A23C7C882574536439754ED1F42AA2C 	&& mkdir -p /etc/apt/keyrings 	&& gpg --batch --export --armor 4E9A2E702A23C7C882574536439754ED1F42AA2C > /etc/apt/keyrings/neurodebian.asc 	&& rm -rf "$GNUPGHOME" # buildkit
-# Tue, 24 Nov 2026 04:42:12 GMT
+# Sat, 19 Dec 2026 02:44:27 GMT
 RUN { 	echo 'deb [signed-by=/etc/apt/keyrings/neurodebian.asc] http://neuro.debian.net/debian sid main'; 	echo 'deb [signed-by=/etc/apt/keyrings/neurodebian.asc] http://neuro.debian.net/debian data main'; 	echo '#deb-src [signed-by=/etc/apt/keyrings/neurodebian.asc] http://neuro.debian.net/debian-devel sid main'; } > /etc/apt/sources.list.d/neurodebian.sources.list # buildkit
-# Tue, 24 Nov 2026 04:42:14 GMT
+# Sat, 19 Dec 2026 02:44:29 GMT
 RUN set -x 	&& apt-get update 	&& apt-get install -y --no-install-recommends neurodebian-freeze eatmydata 	&& ln -s /usr/bin/eatmydata /usr/local/bin/apt-get 	&& rm -rf /var/lib/apt/lists/* # buildkit
 ```
 
 -	Layers:
-	-	`sha256:b4bf59dc11d7745e5ddcfcb9b9a074170e9b2ccc7ede1d4670741b1fa0d98245`  
-		Last Modified: Tue, 24 Nov 2026 03:40:37 GMT  
-		Size: 50.9 MB (50936743 bytes)  
+	-	`sha256:f92402774096c516e6291befa71cb5744b7e17fa197a6d4b38553ed2cef8a8ce`  
+		Last Modified: Sat, 19 Dec 2026 01:16:47 GMT  
+		Size: 53.0 MB (53040212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b94e1d849a8a9bda44820f989dbc0876c9a27cd0643425c81c1d5a9adf2542ee`  
-		Last Modified: Tue, 24 Nov 2026 04:42:22 GMT  
-		Size: 11.9 MB (11852538 bytes)  
+	-	`sha256:346457a389ddd5860faa783e2571b12785e74f731fa8f3cf8e78452080dd7052`  
+		Last Modified: Sat, 19 Dec 2026 02:44:37 GMT  
+		Size: 11.8 MB (11835347 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec21bca0f928c56c9883ee2032800d94f9eb7d31b98fba782be42ca085cdb1a9`  
-		Last Modified: Tue, 24 Nov 2026 04:42:21 GMT  
-		Size: 2.6 KB (2637 bytes)  
+	-	`sha256:4a7391a9b8a7809fdedee929fef3d423e4352511a9136e8ac5aab02f0d78cccf`  
+		Last Modified: Sat, 19 Dec 2026 02:44:37 GMT  
+		Size: 2.6 KB (2636 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a767a68654adf6dd0aca25aa8718907c795da56f9cfab74c51718408a43ecb3c`  
-		Last Modified: Tue, 24 Nov 2026 04:42:22 GMT  
-		Size: 268.0 B  
+	-	`sha256:aab3d249d24650b374e5bcd9ffc259585579deca9d54a38b28320c3c89a5a92b`  
+		Last Modified: Sat, 19 Dec 2026 02:44:37 GMT  
+		Size: 269.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e3e1ca4ba93336c8a12697b2fef74f8bfa0d3b898af1b746fc2e4a7658931ed`  
-		Last Modified: Tue, 24 Nov 2026 04:42:22 GMT  
-		Size: 90.4 KB (90441 bytes)  
+	-	`sha256:bebc0f9a6faa0a025573af0b0d104bb33d445e659c11fe3c52c5cad510737622`  
+		Last Modified: Sat, 19 Dec 2026 02:44:37 GMT  
+		Size: 92.2 KB (92241 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `neurodebian:nd` - unknown; unknown
 
 ```console
-$ docker pull neurodebian@sha256:e7bb41a1f6f2f600bff3f8c679a0f74bc4244f3d978a83ed1351e080167e4f6a
+$ docker pull neurodebian@sha256:950cb0bc28abd60d92dbfb93482ea37c77ef788a94ebc4a105117eceb61997d3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3618839 bytes)**  
+-	Total Size: **3.8 MB (3772611 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a29c6727367dde1ea11a0f9cbf33aa802f34e9205ba5d4c424f6a48b0e7bd289`
+-	Image ID: `sha256:dd929296980145ffc8c754de26b91c370d9f3111e5ff269a1328276cd55a5bf3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:23f1e6aba4954dd88eba9569494b0521bb424756858ef6f21dce667ec061ed14`  
-		Last Modified: Tue, 24 Nov 2026 04:42:22 GMT  
-		Size: 3.6 MB (3604935 bytes)  
+	-	`sha256:99b81f78dba7342134bc58f94fcd7dca705985fb45587b973a02043a7090fc80`  
+		Last Modified: Sat, 19 Dec 2026 02:44:37 GMT  
+		Size: 3.8 MB (3758707 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:01af5a50d3978b963e902929504c33c590c6b96a7fc69e67027aa9c042084e35`  
-		Last Modified: Tue, 24 Nov 2026 04:42:22 GMT  
+	-	`sha256:f1ecc53a0345dc5db51405d6820b20d7e5008dd2064ec4b5e29fc7a49b38a5ea`  
+		Last Modified: Sat, 19 Dec 2026 02:44:37 GMT  
 		Size: 13.9 KB (13904 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `neurodebian:nd` - linux; arm64 variant v8
 
 ```console
-$ docker pull neurodebian@sha256:26cdb8b7ea0b9f02aca2da0e1acd19d08bd1eaff32f5c6f4393246cd22d82d37
+$ docker pull neurodebian@sha256:aa4482f8c6f2da3183a7b6d91deabf1b8dced9248179c870c1abcad4b8c4636c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61401720 bytes)**  
+-	Total Size: **63.4 MB (63427721 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:78afe327abda91009f1609df4a86ea3c69ee8bf3c556ef545d1f8aac0d793381`
+-	Image ID: `sha256:bea45304259c56b6bfbd54687ff93067c7cf6c8b87e468ba8b1a68feaffd5c20`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'sid' '@1795392000'
-# Tue, 24 Nov 2026 04:46:34 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'sid' '@1797552000'
+# Sat, 19 Dec 2026 02:48:41 GMT
 RUN set -x 	&& apt-get update 	&& { 		which gpg 		|| apt-get install -y --no-install-recommends gnupg 	; } 	&& { 		gpg --version | grep -q '^gpg (GnuPG) 1\.' 		|| apt-get install -y --no-install-recommends dirmngr 	; } 	&& rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:46:34 GMT
+# Sat, 19 Dec 2026 02:48:42 GMT
 RUN set -x 	&& export GNUPGHOME="$(mktemp -d)" 	&& gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 4E9A2E702A23C7C882574536439754ED1F42AA2C 	&& mkdir -p /etc/apt/keyrings 	&& gpg --batch --export --armor 4E9A2E702A23C7C882574536439754ED1F42AA2C > /etc/apt/keyrings/neurodebian.asc 	&& rm -rf "$GNUPGHOME" # buildkit
-# Tue, 24 Nov 2026 04:46:34 GMT
+# Sat, 19 Dec 2026 02:48:42 GMT
 RUN { 	echo 'deb [signed-by=/etc/apt/keyrings/neurodebian.asc] http://neuro.debian.net/debian sid main'; 	echo 'deb [signed-by=/etc/apt/keyrings/neurodebian.asc] http://neuro.debian.net/debian data main'; 	echo '#deb-src [signed-by=/etc/apt/keyrings/neurodebian.asc] http://neuro.debian.net/debian-devel sid main'; } > /etc/apt/sources.list.d/neurodebian.sources.list # buildkit
-# Tue, 24 Nov 2026 04:46:38 GMT
+# Sat, 19 Dec 2026 02:48:46 GMT
 RUN set -x 	&& apt-get update 	&& apt-get install -y --no-install-recommends neurodebian-freeze eatmydata 	&& ln -s /usr/bin/eatmydata /usr/local/bin/apt-get 	&& rm -rf /var/lib/apt/lists/* # buildkit
 ```
 
 -	Layers:
-	-	`sha256:e0251d745f256ccdf7e2644516fa7dcb9490b66fb6c78c0179db84762ba3a203`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 50.1 MB (50059613 bytes)  
+	-	`sha256:a3f14cae041a5431fdab9920ac629f4e934b4af858599ca82666321fad7a8366`  
+		Last Modified: Sat, 19 Dec 2026 01:16:28 GMT  
+		Size: 52.1 MB (52108295 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:69c9a6575d0c4b55ed87541629ee109730259a9f2926119add3c09fd4f512f3e`  
-		Last Modified: Tue, 24 Nov 2026 04:46:47 GMT  
-		Size: 11.2 MB (11248243 bytes)  
+	-	`sha256:eccee3823b9a62dc328a7c3a589831727e2dc9fc6276c0f854457d338dbcbfa4`  
+		Last Modified: Sat, 19 Dec 2026 02:48:53 GMT  
+		Size: 11.2 MB (11223870 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aabbc1954d66d07b215ad7181082648f6297fb2e9ea8783c737bb227d058398b`  
-		Last Modified: Tue, 24 Nov 2026 04:46:46 GMT  
-		Size: 2.6 KB (2633 bytes)  
+	-	`sha256:6b28d8a32ac97838025aa43ae2fdad4b72c2fdf8fda99b74eb6c45e9f4122d9c`  
+		Last Modified: Sat, 19 Dec 2026 02:48:53 GMT  
+		Size: 2.6 KB (2636 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56c7e2dd001011015acdd22ca2a6d4e3818098410ecf5064b67c4a52053f6f12`  
-		Last Modified: Tue, 24 Nov 2026 04:46:46 GMT  
-		Size: 268.0 B  
+	-	`sha256:83f4939c80634d1e8cff538921d2f9afef8d15120c6299348711d982b5fe6425`  
+		Last Modified: Sat, 19 Dec 2026 02:48:53 GMT  
+		Size: 269.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d5036f4a7040e8f700b38f44f2b6a1d6cd246e366a68068b8eab5f4a5e95059`  
-		Last Modified: Tue, 24 Nov 2026 04:46:46 GMT  
-		Size: 91.0 KB (90963 bytes)  
+	-	`sha256:942e25a526230c61e39ab4c3126c1ede35356c5ca58b69553f58e21c27030e88`  
+		Last Modified: Sat, 19 Dec 2026 02:48:53 GMT  
+		Size: 92.7 KB (92651 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `neurodebian:nd` - unknown; unknown
 
 ```console
-$ docker pull neurodebian@sha256:1e454e035d17d64f412683dcb41a7b1c79db5fe5ca759113bff60b45b7cddd01
+$ docker pull neurodebian@sha256:69a450321270f68a8641b4861fffa234fe9587836a73960997a44203252f04a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3621825 bytes)**  
+-	Total Size: **3.8 MB (3775728 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0fcc4b063ac264339f940d723705b34956acbcb90a15556e213da8afdf2fc628`
+-	Image ID: `sha256:d062acb4ea6971d16080070a2893b6b8983318636c9e253078dc11dcd7f06dc1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:521f92eda87f621be3dd9324b71852f1e1c6e0dde8d5abb7b487fdb12efe5e67`  
-		Last Modified: Tue, 24 Nov 2026 04:46:46 GMT  
-		Size: 3.6 MB (3607796 bytes)  
+	-	`sha256:f08bd1b0568b9b67f4693a628fd8a6bfd2420d1d2b18524d25e1ff9201ebab8a`  
+		Last Modified: Sat, 19 Dec 2026 02:48:53 GMT  
+		Size: 3.8 MB (3761700 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6ef8f9cb3a87654edc234f4dc0eb70138aa8b282af0ee585a81ea5d4543c0998`  
-		Last Modified: Tue, 24 Nov 2026 04:46:46 GMT  
-		Size: 14.0 KB (14029 bytes)  
+	-	`sha256:01a1321fbedad860892e7e4abc54845ade225bdf59dd2f195f4b8e7354f03617`  
+		Last Modified: Sat, 19 Dec 2026 02:48:53 GMT  
+		Size: 14.0 KB (14028 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `neurodebian:nd` - linux; 386
