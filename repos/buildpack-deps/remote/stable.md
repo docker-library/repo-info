@@ -1,7 +1,7 @@
 ## `buildpack-deps:stable`
 
 ```console
-$ docker pull buildpack-deps@sha256:e0c1694a697add33bf73e660f78e49eaa04d1c19fba2dff3f8258a6e744a359b
+$ docker pull buildpack-deps@sha256:40b03e77035a8b62870f02b375059fa0bedd10058b9154639d7358019a4d6eee
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -91,130 +91,130 @@ $ docker pull buildpack-deps@sha256:6df32230b0500b113f3e24cbe9adc0780440aa2423e3
 ### `buildpack-deps:stable` - linux; arm variant v5
 
 ```console
-$ docker pull buildpack-deps@sha256:0213bacb950cc9dd80807817d00cfc12b59272204a4b57835eda888b9a60a517
+$ docker pull buildpack-deps@sha256:9688737f26c1ef2333c912f169981029c69d8773e985f4610a8ec6cff51202c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **349.2 MB (349220901 bytes)**  
+-	Total Size: **344.7 MB (344672931 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:014d3c4b8290e748717d6b1a9172cdf7aa2ab38cf668ef61e4dbe0bcc730eb36`
+-	Image ID: `sha256:480300068adc9ba0f0d4fa392127b763777b97b2771bba8a241d08ee100ba5ec`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:stable` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:36bd89adcf09918186af4fd73f929de8ea11b299d883cc2205f4bd5304734eed
+$ docker pull buildpack-deps@sha256:c308245a185144059575838990ee5b8195658a30c88d9219b316c9b15f79f2b7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.0 MB (16977923 bytes)**  
+-	Total Size: **17.3 MB (17263289 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54f47dd4aa8f62429d1db2fd5ac1331f5c3e7464e3760bbc2aeb8d7096b614a6`
+-	Image ID: `sha256:b893c17d2a315ff8a057ba3e6b1f55474f285a2775a641b49df1da803b146188`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3f217dc05683c49b48186969b094492e6e375d370c84a25213497ff6cb4a0187`  
-		Last Modified: Fri, 04 Dec 2026 21:34:09 GMT  
-		Size: 17.0 MB (16967308 bytes)  
+	-	`sha256:d3aa4efafb42e862b02c970193e88303e764534e7c4f43884bcaf27bddfe5228`  
+		Last Modified: Sat, 19 Dec 2026 04:45:10 GMT  
+		Size: 17.3 MB (17252674 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467bb988e5b931e9f078e782070e2813f0a17cf6b19477a9ff06f89deba0a5c2`  
-		Last Modified: Fri, 04 Dec 2026 21:34:08 GMT  
+	-	`sha256:9b4c9cf16a498d5dcc75205029b68e0eebc64546dea35b12fa2a28c9225e7ed8`  
+		Last Modified: Sat, 19 Dec 2026 04:45:10 GMT  
 		Size: 10.6 KB (10615 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `buildpack-deps:stable` - linux; arm variant v7
 
 ```console
-$ docker pull buildpack-deps@sha256:2d48473f4fcecc224fadef0cea6e46ae52d8d16c21a53eae7e18f35b5863a8ef
+$ docker pull buildpack-deps@sha256:57483efa0c4cd20ba44d7dee2e846a994d8fe88ea3d17247b197663ab1621772
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **331.4 MB (331422183 bytes)**  
+-	Total Size: **327.1 MB (327111521 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f06c339170418a78a051b4b8e3231e703f80f70a61eaebd2637bff4836be9f3`
+-	Image ID: `sha256:6db7656be2a02f3bc9f77da1052e68ef8e63fdbd888d55058c4ce6f4ad172b55`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 05:16:12 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:19:19 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:42:10 GMT
+# Sat, 19 Dec 2026 04:46:28 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:35:04 GMT
+# Sat, 19 Dec 2026 05:15:15 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:dfa0232b027632cfcd6c75af294b9fb093493d5e9bedb208e40bbda0d946291d`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 45.8 MB (45838797 bytes)  
+	-	`sha256:bfb052dbbc087b43ce2db26f6b755534d2cb4d8e4f22fb868a0089e835c44bdc`  
+		Last Modified: Sat, 19 Dec 2026 01:15:38 GMT  
+		Size: 45.9 MB (45939620 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a206e093b7d6b9756ce6436106bd63bfb623d6bd0cde12e4a8b4c232298b048d`  
-		Last Modified: Tue, 24 Nov 2026 05:16:21 GMT  
-		Size: 23.7 MB (23657477 bytes)  
+	-	`sha256:1bad013d7a23ad217b11862c624ecd47480758b2eb200a2af68dc78247309143`  
+		Last Modified: Sat, 19 Dec 2026 03:19:28 GMT  
+		Size: 23.6 MB (23617596 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8301dea1564c32e919589729d3a99d246c0e513c2f4ce53d05c49a87fcba793e`  
-		Last Modified: Tue, 24 Nov 2026 06:42:28 GMT  
-		Size: 62.8 MB (62752711 bytes)  
+	-	`sha256:22a07981bf765391e8ecd2d541158d255d506803a9bc057f1d0e268b1cce50b9`  
+		Last Modified: Sat, 19 Dec 2026 04:46:47 GMT  
+		Size: 62.9 MB (62948932 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1d70ab81dabcf81a88d767336284b5a146a2253b1eb35f5caaa87cf05e668a3f`  
-		Last Modified: Fri, 04 Dec 2026 21:35:44 GMT  
-		Size: 199.2 MB (199173198 bytes)  
+	-	`sha256:40cb3cf28408eeb4ace9ce1a990be3dec17765298517633f683335a371550f8a`  
+		Last Modified: Sat, 19 Dec 2026 05:15:52 GMT  
+		Size: 194.6 MB (194605373 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:stable` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:6524ecd15cd9b8f4f846a2c7dce72829018e92384f9fcf2427012586f84773e3
+$ docker pull buildpack-deps@sha256:74f6c12e85d491e52f26ca9c4c1d6eb42d9d5f522ed8b6e5ee0813a7896fdc67
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.0 MB (16983715 bytes)**  
+-	Total Size: **17.3 MB (17269085 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:62b5331fb503765e745f494946d76a9fefa2a2099b3d72dd7700c7401e789d05`
+-	Image ID: `sha256:d05cf3fc2aa44c579f8bade1a91dd66c66085af81843de1202f3003152730cac`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4b20bba41723dbaa1654753ab0f457990ba7c0463727db72a8e55c152864fad6`  
-		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
-		Size: 17.0 MB (16973100 bytes)  
+	-	`sha256:f560db8c1f34f1dc44c95d4a088d5edef43d2a4715bd5d3660c0d4faf9e179a6`  
+		Last Modified: Sat, 19 Dec 2026 05:15:48 GMT  
+		Size: 17.3 MB (17258470 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:38cbdedd23d441a53019cc53178a46bd24a646a161abfcb253b4d30fe27afdeb`  
-		Last Modified: Fri, 04 Dec 2026 21:35:37 GMT  
+	-	`sha256:d67b6f7505fd173b6d38ca7e26fc7082b412abe587e9c466a92cabc73c7b55d7`  
+		Last Modified: Sat, 19 Dec 2026 05:15:48 GMT  
 		Size: 10.6 KB (10615 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -286,65 +286,65 @@ $ docker pull buildpack-deps@sha256:d7effaf40ba5ae1659e15224ff5537042bada5d5af66
 ### `buildpack-deps:stable` - linux; 386
 
 ```console
-$ docker pull buildpack-deps@sha256:a2e4d3cdc1041dc41ee8f2d5b7178536b41afdcd3bbb86288551db3a260ff929
+$ docker pull buildpack-deps@sha256:62cd589b09389a7a1893b7feaec3fd24318e82137a51e5401d06473c7116c4b9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **394.6 MB (394609675 bytes)**  
+-	Total Size: **389.6 MB (389566470 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6cb2dfa52d22d3a78f41db6639defa9730a94689893762e9ed7bea8a1cfd1854`
+-	Image ID: `sha256:e01cb24dc3d6f8aa13f9385490b66915def945e8090613fd821c9edf9b330a70`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:41:30 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:43:21 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:25:00 GMT
+# Sat, 19 Dec 2026 03:22:45 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:34:53 GMT
+# Sat, 19 Dec 2026 04:15:47 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:9af4383b67e6d57ef0b9b950c7fd66e6f3be9666b3ba1dfd64327e86ab4a7c8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 50.9 MB (50925445 bytes)  
+	-	`sha256:b5d6bc4dd9660d84d41aa36abe69b542ce5a395d0186425129a5b428b0c744f1`  
+		Last Modified: Sat, 19 Dec 2026 01:16:38 GMT  
+		Size: 51.0 MB (51021430 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ad941d6d2e360c11be5bab67f076a725561b77784d7d2677f094938e20cc0c5`  
-		Last Modified: Tue, 24 Nov 2026 04:41:39 GMT  
-		Size: 26.8 MB (26810342 bytes)  
+	-	`sha256:a743b25af33496813a552dc2c34c837d4c92aded9dcc24a18385679b81e44e64`  
+		Last Modified: Sat, 19 Dec 2026 02:43:30 GMT  
+		Size: 26.8 MB (26780356 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e57f569e4512c64e1bfa4a948ff7d606bc67eb9529e900abeea67665fe98f04b`  
-		Last Modified: Tue, 24 Nov 2026 05:25:20 GMT  
-		Size: 69.9 MB (69857338 bytes)  
+	-	`sha256:e6c0c7051ca28364f96e3f7ed12bb5bf6f42ff985fecfc07d8c082d304c3b2e1`  
+		Last Modified: Sat, 19 Dec 2026 03:23:06 GMT  
+		Size: 70.1 MB (70100534 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:68b763f52cbaf34215e14cb1b7905c62c083ecc5067039cbb74c2167bf956ffd`  
-		Last Modified: Fri, 04 Dec 2026 21:35:38 GMT  
-		Size: 247.0 MB (247016550 bytes)  
+	-	`sha256:8b49c8ccf41f8da5c1bf709aa30f7ee2d34adf3d27aa27a9612a30abf9f993b4`  
+		Last Modified: Sat, 19 Dec 2026 04:16:34 GMT  
+		Size: 241.7 MB (241664150 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:stable` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:228875169d38188f1ec0e8778709241462fa9d0334a882c152dce034ba96acd3
+$ docker pull buildpack-deps@sha256:c4bd20ea8ecae0a9c218a48095dfb961e0b8ab576a68f521c74c174697f3c9c2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.2 MB (17185237 bytes)**  
+-	Total Size: **17.5 MB (17476705 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bde03405b5d6ff084261c22d009e61d3c9b35121eea987ca4013ca475e31aa14`
+-	Image ID: `sha256:ffb8d10ef3cd3dbfbb8751be8591720caeeab97affd1441a3175ac278289549f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:58d9220b657a14c0bda4f08444bd262ab3090880b4acd1f531daaaf4746ae340`  
-		Last Modified: Fri, 04 Dec 2026 21:35:32 GMT  
-		Size: 17.2 MB (17174721 bytes)  
+	-	`sha256:a819031eb0248bf021864f10758e25cc61cfe39d996b19ca63256ae6aebadc9a`  
+		Last Modified: Sat, 19 Dec 2026 04:16:30 GMT  
+		Size: 17.5 MB (17466189 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:5e00f6dfcd5d077763f9d70b9741975d4ab0f65b138c2e4691f9d1bd19e99590`  
-		Last Modified: Fri, 04 Dec 2026 21:35:31 GMT  
+	-	`sha256:b774a187dd45f9894b25c74a43ac9cbcc3d5bcfcc030470796d1a2d1e99fcd9d`  
+		Last Modified: Sat, 19 Dec 2026 04:16:29 GMT  
 		Size: 10.5 KB (10516 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -481,64 +481,64 @@ $ docker pull buildpack-deps@sha256:a42fc7b12b025e0f77a01e2e70979bb6e02928059142
 ### `buildpack-deps:stable` - linux; s390x
 
 ```console
-$ docker pull buildpack-deps@sha256:700bb520ccb28daa5bdddc070a6f81dba474ba7e567f96946cf4f37c8528b132
+$ docker pull buildpack-deps@sha256:9cd6ca6afeb743a3ec5a9273b66e510ec647df415f2c91271a3ee01fdd7f1a69
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **358.0 MB (358046305 bytes)**  
+-	Total Size: **353.2 MB (353173461 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e6c6ea2febadfcad181229a681ec00bf803f3c50f6bf19210761e0dbc3f4ad25`
+-	Image ID: `sha256:feb6b24fb519243350e3c707991e08b56c0b46401fe4a91c9cc5ee8fe16482fb`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 's390x' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:53:24 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 's390x' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:21:58 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:41:58 GMT
+# Sat, 19 Dec 2026 04:24:07 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:58 GMT
+# Sat, 19 Dec 2026 05:11:41 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
 ```
 
 -	Layers:
-	-	`sha256:e99295c5b1d848573a03490220a471f79f26f0d941445a1a1aafd0b9580e414f`  
-		Last Modified: Tue, 24 Nov 2026 03:39:40 GMT  
-		Size: 49.5 MB (49482692 bytes)  
+	-	`sha256:3d0a3b938dbde42d53c7398f89cef5fd98fb2322448babf9dd2500842137b4b4`  
+		Last Modified: Sat, 19 Dec 2026 01:22:08 GMT  
+		Size: 49.6 MB (49571706 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff3f4ce2bcba42a9f49e1dce7fbd9adaa01993b467a604f99739eb8a2c8ef380`  
-		Last Modified: Tue, 24 Nov 2026 04:53:37 GMT  
-		Size: 26.8 MB (26829608 bytes)  
+	-	`sha256:7d3c226d70393b27f6645bcd4415cb8fb0112c6bf87e83f479d5366bf866df94`  
+		Last Modified: Sat, 19 Dec 2026 03:22:15 GMT  
+		Size: 26.8 MB (26789314 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b882c152e55bcff64f0d4b9871cc103b5a85e1de8b9ff0bc0015cf9263213ba7`  
-		Last Modified: Tue, 24 Nov 2026 05:42:22 GMT  
-		Size: 68.7 MB (68663169 bytes)  
+	-	`sha256:afa7adef7061ab378d244e9882b0333faebc203ef41594bf8a008770c37d7fa0`  
+		Last Modified: Sat, 19 Dec 2026 04:24:38 GMT  
+		Size: 68.9 MB (68864385 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:35e2864722e809a131032edb3ffa4ec67a7721e93c5e2460c89a5ce9f33676c8`  
-		Last Modified: Fri, 04 Dec 2026 21:39:47 GMT  
-		Size: 213.1 MB (213070836 bytes)  
+	-	`sha256:ec48c6f751f7c563e2004e6ff4b3b8fcf79fe43cb3bc7b2bc8c3dfdccea4f5a9`  
+		Last Modified: Sat, 19 Dec 2026 05:12:32 GMT  
+		Size: 207.9 MB (207948056 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:stable` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:c7403d1e65202a2d202b5c74b28451d126cfc85a5d242ed28c1cff53d48a6f04
+$ docker pull buildpack-deps@sha256:f6940685e872791b5a4f0d4b7772eebe8097e278e544df5adcb4c5de6dab8054
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.0 MB (16992884 bytes)**  
+-	Total Size: **17.3 MB (17280141 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da8805931c395e5d687af064eacac0d5b7410d01cb1de27f5b96559909c28285`
+-	Image ID: `sha256:1cdb05bf69ef238a00c7f957ddfa3045f040f3ca77c00ccdbd23c64ced8a2832`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b4ffbb006d3174c5e216027e0f1d4e330be79beb86090b804b9a5a7ba8947fbe`  
-		Last Modified: Fri, 04 Dec 2026 21:39:43 GMT  
-		Size: 17.0 MB (16982341 bytes)  
+	-	`sha256:3442d9d104c979bd6baa4ccd528f46060dffc4c68de2975ef5645441631e67c0`  
+		Last Modified: Sat, 19 Dec 2026 05:12:29 GMT  
+		Size: 17.3 MB (17269598 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:66aa3053e4cc48a9732c5e64bbd6bb4ecaf3ae2e8a8c018718c4e87e21e5ba48`  
-		Last Modified: Fri, 04 Dec 2026 21:39:42 GMT  
+	-	`sha256:6ea62a440a26ab0136a546738488f938c7f4ed4336ee7e678358338bcbcaf713`  
+		Last Modified: Sat, 19 Dec 2026 05:12:28 GMT  
 		Size: 10.5 KB (10543 bytes)  
 		MIME: application/vnd.in-toto+json
