@@ -1,7 +1,7 @@
 ## `gcc:15-trixie`
 
 ```console
-$ docker pull gcc@sha256:89b33957ed472c98b3eda3d29d5bd20f020a031d299bb0bed4689f32dafa83db
+$ docker pull gcc@sha256:d0b6469d0664a70547758c5fa458ec679830915cefc3bc5ccd05deaa18b13d03
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -117,96 +117,96 @@ $ docker pull gcc@sha256:29655234ea7ffb514b38fe0cf4076753f2783b5f813bf3a2fa161d3
 ### `gcc:15-trixie` - linux; arm variant v5
 
 ```console
-$ docker pull gcc@sha256:affeab73b7498367acfc7ad69aa07340e780fb2e72157effdaaba499d3fb3618
+$ docker pull gcc@sha256:3e508b170de64b8576df22d87c2706b124e5f0a0487e1e229eba593ce16a5377
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **487.7 MB (487704513 bytes)**  
+-	Total Size: **483.2 MB (483155865 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:51ef51fcfeb1ef60eaf28c4ac3e436d80c432aee85c269835540922d9983cbe4`
+-	Image ID: `sha256:d24f976c225579e40cb39662056a32a9669ff13dcd1ff11fe8e722905927912c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armel' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:39:38 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armel' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:48 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 06:00:49 GMT
+# Sat, 19 Dec 2026 04:03:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:33:31 GMT
+# Sat, 19 Dec 2026 04:44:34 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 22:11:26 GMT
+# Sat, 19 Dec 2026 09:38:38 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		abigail-tools 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 05 Dec 2026 00:20:25 GMT
+# Sat, 19 Dec 2026 10:41:10 GMT
 ENV GPG_KEYS=B215C1633BCA0477615F1B35A5B3A004745C015A 	B3C42148A44E6983B3E4CC0793FA9B1AB75C61B8 	90AA470469D3965A87A5DCB494D03953902C9419 	80F98B2E0DAB6C8281BDF541A7C8C3B2F71EDF1C 	7F74F97C103468EE5D750B583AB00996FC26A641 	33C235A34C46AA3FFB293709A328C3A2C3C45C06 	D3A93CAD751C2AF4F8C7AD516C35B99309B5FA62
-# Sat, 05 Dec 2026 00:20:25 GMT
+# Sat, 19 Dec 2026 10:41:10 GMT
 ENV GCC_MIRRORS=https://ftpmirror.gnu.org/gcc 		https://mirrors.kernel.org/gnu/gcc 		https://bigsearcher.com/mirrors/gcc/releases 		http://www.netgull.com/gcc/releases 		https://ftpmirror.gnu.org/gcc 		https://sourceware.org/pub/gcc/releases 		ftp://ftp.gnu.org/gnu/gcc
-# Sat, 05 Dec 2026 00:20:25 GMT
+# Sat, 19 Dec 2026 10:41:10 GMT
 ENV GCC_VERSION=15.3.0
-# Sat, 05 Dec 2026 00:20:25 GMT
+# Sat, 19 Dec 2026 10:41:10 GMT
 RUN set -ex; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		flex 		gnupg 	; 	rm -r /var/lib/apt/lists/*; 		_fetch() { 		local fetch="$1"; shift; 		local file="$1"; shift; 		for mirror in $GCC_MIRRORS; do 			if curl -fL "$mirror/$fetch" --connect-timeout 30 -o "$file"; then 				return 0; 			fi; 		done; 		echo >&2 "error: failed to download '$fetch' from several mirrors"; 		return 1; 	}; 		_fetch "gcc-$GCC_VERSION/gcc-$GCC_VERSION.tar.xz.sig" 'gcc.tar.xz.sig'; 	_fetch "gcc-$GCC_VERSION/gcc-$GCC_VERSION.tar.xz" 'gcc.tar.xz'; 	export GNUPGHOME="$(mktemp -d)"; 	for key in $GPG_KEYS; do 		gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	done; 	gpg --batch --verify gcc.tar.xz.sig gcc.tar.xz; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME"; 	mkdir -p /usr/src/gcc; 	tar -xf gcc.tar.xz -C /usr/src/gcc --strip-components=1; 	rm gcc.tar.xz*; 		cd /usr/src/gcc; 		./contrib/download_prerequisites; 	{ rm *.tar.* || true; }; 		for f in config.guess config.sub; do 		wget --timeout 30 -O "$f" "https://git.savannah.gnu.org/cgit/config.git/plain/$f?id=7d3d27baf8107b630586c962c057e22149653deb"; 		find -mindepth 2 -name "$f" -exec cp -v "$f" '{}' ';'; 	done; 		dir="$(mktemp -d)"; 	cd "$dir"; 		extraConfigureArgs=''; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		armel) 			extraConfigureArgs="$extraConfigureArgs --with-arch=armv5te --with-float=soft" 			;; 		armhf) 			extraConfigureArgs="$extraConfigureArgs --with-arch=armv7-a+fp --with-float=hard --with-mode=thumb" 			;; 				i386) 			extraConfigureArgs="$extraConfigureArgs --with-arch-32=i686"; 			;; 	esac; 		gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	/usr/src/gcc/configure 		--build="$gnuArch" 		--disable-multilib 		--enable-languages=c,c++,fortran,go 		$extraConfigureArgs 	; 	make -j "$(nproc)"; 	make install-strip; 		cd ..; 		rm -rf "$dir" /usr/src/gcc; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false # buildkit
-# Sat, 05 Dec 2026 00:20:26 GMT
+# Sat, 19 Dec 2026 10:41:10 GMT
 RUN set -ex; 	{ echo '/usr/local/lib64'; echo '/usr/local/lib'; } > /etc/ld.so.conf.d/000-local-lib.conf; 	ldconfig -v; 	deb="$(readlink -ve /usr/lib/*/libstdc++.so* | head -1)"; 	gcc="$(readlink -ve /usr/local/lib*/libstdc++.so | head -1)"; 	LD_PRELOAD="$deb" abidiff --no-added-syms "$deb" "$gcc" # buildkit
-# Sat, 05 Dec 2026 00:20:26 GMT
+# Sat, 19 Dec 2026 10:41:11 GMT
 RUN set -ex; 	dpkg-divert --divert /usr/bin/gcc.orig --rename /usr/bin/gcc; 	dpkg-divert --divert /usr/bin/g++.orig --rename /usr/bin/g++; 	dpkg-divert --divert /usr/bin/gfortran.orig --rename /usr/bin/gfortran; 	update-alternatives --install /usr/bin/cc cc /usr/local/bin/gcc 999 # buildkit
 ```
 
 -	Layers:
-	-	`sha256:81e30cd4e7ae71efcf81deb98233bbae603f424a67d390095c38d0b8b2e37386`  
-		Last Modified: Tue, 24 Nov 2026 03:40:19 GMT  
-		Size: 47.6 MB (47570818 bytes)  
+	-	`sha256:9ea4fc3bbcab2f7f4d3555a195179149f8622ac1fda2b398de6f5ad9e1205747`  
+		Last Modified: Sat, 19 Dec 2026 01:14:59 GMT  
+		Size: 47.7 MB (47672406 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d29a87ca490077f54b80c22054cab3bf32cf8e3c1fe5cce03a29c695ed2cd8a0`  
-		Last Modified: Tue, 24 Nov 2026 04:39:48 GMT  
-		Size: 24.4 MB (24384767 bytes)  
+	-	`sha256:f41fabf3aecec3351cee762229e08cda931cb238c8e0b34f256c173a18ecab30`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 24.3 MB (24345012 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:630eff185c5ed60bf7d671d520e5010b1dd0f6386af977440cfdbddbc7aef680`  
-		Last Modified: Tue, 24 Nov 2026 06:01:09 GMT  
-		Size: 65.4 MB (65351288 bytes)  
+	-	`sha256:00f82efeb3ef96ecf07445a117e14c6b330edbb00caa70435ae42748b796477d`  
+		Last Modified: Sat, 19 Dec 2026 04:03:49 GMT  
+		Size: 65.6 MB (65553417 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d180b9829af12ca53be1c06ab783f5113b52e58490bafa1ff8d3adae9b893861`  
-		Last Modified: Fri, 04 Dec 2026 21:34:12 GMT  
-		Size: 211.9 MB (211914028 bytes)  
+	-	`sha256:35a46e6b811b2a9c33d93eb41ef37205e93fce584d2efd35e3076c111204c177`  
+		Last Modified: Sat, 19 Dec 2026 04:45:14 GMT  
+		Size: 207.1 MB (207102096 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1777fd45dc725bb1be1a0bb19c20e584a027f823a072d56797beb3822cb7d0a2`  
-		Last Modified: Sat, 05 Dec 2026 00:21:00 GMT  
-		Size: 4.5 MB (4472005 bytes)  
+	-	`sha256:c45c2b5c81642450297d174e4a1ddb1230caf5ca36df3557f98c7d4278874b65`  
+		Last Modified: Sat, 19 Dec 2026 10:41:48 GMT  
+		Size: 4.5 MB (4473389 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2351914ea0fe58987f084efa32886e0fa636c3ef964b9b7eeeffbcbc3a672e35`  
-		Last Modified: Sat, 05 Dec 2026 00:21:02 GMT  
-		Size: 134.0 MB (133999624 bytes)  
+	-	`sha256:d8162782f4384397d9c1853b231c51a6487ffc9a86ecd3b6203a0f9515dcda26`  
+		Last Modified: Sat, 19 Dec 2026 10:41:51 GMT  
+		Size: 134.0 MB (133997549 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c6f6601a7b25854952bd37dbb7b331e3175efd00a8a7423ada76067fd2550dd`  
-		Last Modified: Sat, 05 Dec 2026 00:20:59 GMT  
-		Size: 10.0 KB (9983 bytes)  
+	-	`sha256:ebca636157a4951266f09f83252a6865d2fc705dab0146f6c794bfc4ef82322c`  
+		Last Modified: Sat, 19 Dec 2026 10:41:48 GMT  
+		Size: 10.0 KB (10005 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b2491aa503f6e28345776dc0af9597499e897c6f14277150bd908452acf5da8`  
-		Last Modified: Sat, 05 Dec 2026 00:20:59 GMT  
-		Size: 2.0 KB (2000 bytes)  
+	-	`sha256:ee275114819d3cdbbbab82605648e181c7a7c085d91b06a3c71adefd18680c0a`  
+		Last Modified: Sat, 19 Dec 2026 10:41:48 GMT  
+		Size: 2.0 KB (1991 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `gcc:15-trixie` - unknown; unknown
 
 ```console
-$ docker pull gcc@sha256:41d9837458b55b9543c90cfaac02069bcbce570a9140a02b592a6f546f30aa14
+$ docker pull gcc@sha256:e42b906f519a06275ce9137751d65d6042fab2598c36644458dfbfad9e3877c8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.2 MB (17170818 bytes)**  
+-	Total Size: **17.5 MB (17457888 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1d51ea59b58c47a939762034818951c389387f462b505d785250274fd143ed36`
+-	Image ID: `sha256:3c17a765b56ab78c43e21e3253d7e4e794ff3a16f7ca9ca2645925c81f7efddd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:73bae32757d24d019fb78616424797a9827bdb1a27f7016372d0346dd9ae081e`  
-		Last Modified: Sat, 05 Dec 2026 00:21:00 GMT  
-		Size: 17.1 MB (17140556 bytes)  
+	-	`sha256:ca789cc1b2f4922ad81754dded4fbf043c93872e2e76ffce38708d96d16f5053`  
+		Last Modified: Sat, 19 Dec 2026 10:41:49 GMT  
+		Size: 17.4 MB (17427624 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:467e1fb7d5f13505649a072db6fa7dcd537f026dcc5089bc6dc8c12c196f8bcf`  
-		Last Modified: Sat, 05 Dec 2026 00:20:59 GMT  
-		Size: 30.3 KB (30262 bytes)  
+	-	`sha256:00c75ef6ac49fffe2deeecdd225f63086ef13e44e360caa43d5a5e92490056c4`  
+		Last Modified: Sat, 19 Dec 2026 10:41:48 GMT  
+		Size: 30.3 KB (30264 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `gcc:15-trixie` - linux; arm variant v7
