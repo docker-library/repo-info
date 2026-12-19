@@ -1,7 +1,7 @@
 ## `fluentd:latest`
 
 ```console
-$ docker pull fluentd@sha256:fb4e1deac4edad76800a2106a83dedbb36b4b5595062675b8e7076f21ccc26e6
+$ docker pull fluentd@sha256:208ea792030eef70c8a3535a3640a1abf82b888253ca10a0b340f99bac3a4e29
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24,128 +24,128 @@ $ docker pull fluentd@sha256:fb4e1deac4edad76800a2106a83dedbb36b4b5595062675b8e7
 ### `fluentd:latest` - linux; amd64
 
 ```console
-$ docker pull fluentd@sha256:2e3494d3cccefb4a76fa3bc362e9e6332161c3cee84e43075da8735c62244033
+$ docker pull fluentd@sha256:eb6716a85934f76abb6f16fccc5b30d3fdc1676a480b4c6c2dcad99aba7bfd16
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.6 MB (79562428 bytes)**  
+-	Total Size: **79.6 MB (79607972 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bc7b6f3e5041a02f62bf4f94e026cb266890185d1ee115a3a4e6fa5cb4c4593`
+-	Image ID: `sha256:d9964677414225bd6cf8dcbe113318e67ace4dc892952840025a87fe7ab24993`
 -	Entrypoint: `["tini","--","\/bin\/entrypoint.sh"]`
 -	Default Command: `["fluentd"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 05:02:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:01:45 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:02:58 GMT
+# Sat, 19 Dec 2026 03:01:45 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:05:29 GMT
+# Sat, 19 Dec 2026 03:07:45 GMT
 CMD ["irb"]
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:33 GMT
 LABEL maintainer=Fluentd developers <fluentd@googlegroups.com>
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:33 GMT
 LABEL Description=Fluentd docker image Vendor=Fluent Organization Version=1.19.4
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:33 GMT
 RUN apt-get update  && apt-get install -y --no-install-recommends             ca-certificates tini  && buildDeps="       make gcc g++ libc-dev       wget bzip2 gnupg dirmngr     "  && apt-get install -y --no-install-recommends $buildDeps  && echo 'gem: --no-document' >> /etc/gemrc  && export MAKEFLAGS=-j$(nproc)  && gem install oj -v 3.17.3  && gem install json -v 2.19.9  && gem install rexml -v 3.4.4  && gem install async -v 2.24.0  && gem install async-http -v 0.89.0  && gem install fluentd -v 1.19.4  && unset MAKEFLAGS  && export GEM_DIR=$(ruby -e 'puts Gem.dir')  && echo GEM_DIR=$GEM_DIR  && rm -rf $GEM_DIR/cache/*.gem  && find $GEM_DIR -maxdepth 3 -type d -name test -or -name ext -or -name spec -or -name benchmark | xargs -r rm -rfv  && find $GEM_DIR -name "*.so" | xargs -r strip  && dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"  && wget -O /tmp/jemalloc-5.3.0.tar.bz2 https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2  && cd /tmp && tar -xjf jemalloc-5.3.0.tar.bz2 --no-same-owner && cd jemalloc-5.3.0/  && (echo "je_cv_madv_free=no" > config.cache) && ./configure -C && make  && mv lib/libjemalloc.so.2 /usr/lib  && apt-get purge -y --auto-remove                   -o APT::AutoRemove::RecommendsImportant=false                   $buildDeps                   '*-dev'  && rm -rf /var/lib/apt/lists/*  && rm -rf /tmp/* /var/tmp/* # buildkit
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 RUN groupadd -r fluent && useradd -r -g fluent fluent     && mkdir -p /fluentd/log     && mkdir -p /fluentd/etc /fluentd/plugins     && chown -R fluent /fluentd && chgrp -R fluent /fluentd # buildkit
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 COPY fluent.conf /fluentd/etc/ # buildkit
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 COPY entrypoint.sh /bin/ # buildkit
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 ENV FLUENTD_CONF=fluent.conf
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 EXPOSE map[24224/tcp:{} 5140/tcp:{}]
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 USER fluent
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 ENTRYPOINT ["tini" "--" "/bin/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:39:53 GMT
+# Sat, 19 Dec 2026 03:48:34 GMT
 CMD ["fluentd"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f8382dd80dfaea90cbc3ee9d19c23769ee5099a9a7de21f4cd81ff04d561268`  
-		Last Modified: Tue, 24 Nov 2026 05:05:37 GMT  
-		Size: 1.3 MB (1277565 bytes)  
+	-	`sha256:5d1736fe17724b96bbffad4e2b42a74437218dd829dd59f39e8249311e0b754c`  
+		Last Modified: Sat, 19 Dec 2026 03:05:13 GMT  
+		Size: 1.2 MB (1237122 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9fd5a300b99b9b59ebe48235730c79fd50905993ab93babfc5a1d5ae77758760`  
-		Last Modified: Tue, 24 Nov 2026 05:05:37 GMT  
-		Size: 187.0 B  
+	-	`sha256:fbd736b03abc21ee3974a3794264e91a6cfd56b19f9912d185704cdaaf58c496`  
+		Last Modified: Sat, 19 Dec 2026 03:05:13 GMT  
+		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:629d30999033d40480c1bd661022ccdd92645b92ef8ff4689819d07b975f27d7`  
-		Last Modified: Tue, 24 Nov 2026 05:05:38 GMT  
-		Size: 42.2 MB (42233583 bytes)  
+	-	`sha256:2b4b99416c2d0f93523a92b4cabd63c01a1ba8a6c73568d3aa2caaf747cde677`  
+		Last Modified: Sat, 19 Dec 2026 03:08:00 GMT  
+		Size: 42.2 MB (42233650 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e7c370bf2900705162b0913a18e809f4245f1edd31043a49d2148514a535c884`  
-		Last Modified: Tue, 24 Nov 2026 05:05:37 GMT  
-		Size: 142.0 B  
+	-	`sha256:5e72793ab26bb2a9df9c0020c26cf4417840c69736180daf81d00710490c0d5c`  
+		Last Modified: Sat, 19 Dec 2026 03:07:58 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dbcbd795a32005bbb1c560ae0c69b43dc4a82c66bb433303d7f6ff9a5fb9cd70`  
-		Last Modified: Tue, 24 Nov 2026 05:40:02 GMT  
-		Size: 6.2 MB (6206714 bytes)  
+	-	`sha256:1ab9c3ad09bc3cac8c1f57d5e3a735cfdc84f92e10e2d07f981c1d525d59efb5`  
+		Last Modified: Sat, 19 Dec 2026 03:49:22 GMT  
+		Size: 6.2 MB (6204996 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0637fc8574247d10d0722c5a3f7f882a6ff81b4dca53dfa2d3b49bacded7148`  
-		Last Modified: Tue, 24 Nov 2026 05:40:01 GMT  
-		Size: 1.2 KB (1176 bytes)  
+	-	`sha256:9e4d21c1d78d370550029d2bfefb81aa95e6b09c283ca1a27b0fcf72a14a65d0`  
+		Last Modified: Sat, 19 Dec 2026 03:49:22 GMT  
+		Size: 1.2 KB (1179 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e4027f14150566b7f3c788b1590c19d1eb8c00f52d53abde27eaf482c7727fe7`  
-		Last Modified: Tue, 24 Nov 2026 05:40:01 GMT  
-		Size: 403.0 B  
+	-	`sha256:21d906e30905133b67a6c85345396b13d661aa325ecca9222605d432790d65fc`  
+		Last Modified: Sat, 19 Dec 2026 03:49:22 GMT  
+		Size: 401.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:731d3ec72cc0405d64912f163f1155b71d28e5d8cb3ee43288962941822bc8cb`  
-		Last Modified: Tue, 24 Nov 2026 05:40:01 GMT  
-		Size: 476.0 B  
+	-	`sha256:0d82e2b0d126c3a5a140671694dbc80193909e5b91ce40db888c025bd818af15`  
+		Last Modified: Sat, 19 Dec 2026 03:49:22 GMT  
+		Size: 477.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `fluentd:latest` - unknown; unknown
 
 ```console
-$ docker pull fluentd@sha256:11e4e35908833c955677098445d14ac8a58546124a3dedac2f439e387e5f72c4
+$ docker pull fluentd@sha256:2e59e9d216a40422c9d45aaafdd53ba5f7d0dc0f6ba4ea0a1563ac149bb67729
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2309303 bytes)**  
+-	Total Size: **2.3 MB (2321753 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c21f90c173e9ec54ee375b6f63b53119b44a3c3f6c0c3e6d8f996a84b151c50f`
+-	Image ID: `sha256:aa6e1bd346d92544aee404473541c684b7fd80e51a3e60e752685b5535a04e51`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:569a2516371ab527a15a892526fab247755638e4227ddcd28976adca8808f6fc`  
-		Last Modified: Tue, 24 Nov 2026 05:40:01 GMT  
-		Size: 2.3 MB (2287974 bytes)  
+	-	`sha256:25353baccecdfee314e5e2296edd3e74eaaec92b10b68492899d23b8302c2622`  
+		Last Modified: Sat, 19 Dec 2026 03:49:22 GMT  
+		Size: 2.3 MB (2300424 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8f4bc3ad3956445598e15151223d32857db8035d78cef98c3e114b6f60a2e5a4`  
-		Last Modified: Tue, 24 Nov 2026 05:40:01 GMT  
+	-	`sha256:aeb26c41a05fc2a4d4b5dd85a7b0d566ce1525a215bad7d012b1ab0c51efe3d5`  
+		Last Modified: Sat, 19 Dec 2026 03:49:22 GMT  
 		Size: 21.3 KB (21329 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -408,257 +408,257 @@ $ docker pull fluentd@sha256:6289d4bb6c8e38f8d44bebbf12cc8ce72031bbdc654feadc028
 ### `fluentd:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull fluentd@sha256:ba270f956e92a653ac334d2d2e97e2e2a4fe2ac1caeb72037be116ddfce0b8c0
+$ docker pull fluentd@sha256:aa0a60e65f7c6ca3c3218805daa0bf77b2fbacf79bb398f1d16460260dee5403
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **79.8 MB (79834160 bytes)**  
+-	Total Size: **79.9 MB (79879594 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:505103e6d366fa0f6da57a781a38ed5f6261436b7a54a2d4bd20bd1df878c917`
+-	Image ID: `sha256:ca5f85efe8f9e8833849a814a82af53e120ecc22117d65ae5641130d2e6eaa12`
 -	Entrypoint: `["tini","--","\/bin\/entrypoint.sh"]`
 -	Default Command: `["fluentd"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 05:03:48 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:13:56 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:03:48 GMT
+# Sat, 19 Dec 2026 03:13:57 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:12:57 GMT
+# Sat, 19 Dec 2026 03:16:32 GMT
 CMD ["irb"]
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 LABEL maintainer=Fluentd developers <fluentd@googlegroups.com>
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 LABEL Description=Fluentd docker image Vendor=Fluent Organization Version=1.19.4
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 RUN apt-get update  && apt-get install -y --no-install-recommends             ca-certificates tini  && buildDeps="       make gcc g++ libc-dev       wget bzip2 gnupg dirmngr     "  && apt-get install -y --no-install-recommends $buildDeps  && echo 'gem: --no-document' >> /etc/gemrc  && export MAKEFLAGS=-j$(nproc)  && gem install oj -v 3.17.3  && gem install json -v 2.19.9  && gem install rexml -v 3.4.4  && gem install async -v 2.24.0  && gem install async-http -v 0.89.0  && gem install fluentd -v 1.19.4  && unset MAKEFLAGS  && export GEM_DIR=$(ruby -e 'puts Gem.dir')  && echo GEM_DIR=$GEM_DIR  && rm -rf $GEM_DIR/cache/*.gem  && find $GEM_DIR -maxdepth 3 -type d -name test -or -name ext -or -name spec -or -name benchmark | xargs -r rm -rfv  && find $GEM_DIR -name "*.so" | xargs -r strip  && dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"  && wget -O /tmp/jemalloc-5.3.0.tar.bz2 https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2  && cd /tmp && tar -xjf jemalloc-5.3.0.tar.bz2 --no-same-owner && cd jemalloc-5.3.0/  && (echo "je_cv_madv_free=no" > config.cache) && ./configure -C && make  && mv lib/libjemalloc.so.2 /usr/lib  && apt-get purge -y --auto-remove                   -o APT::AutoRemove::RecommendsImportant=false                   $buildDeps                   '*-dev'  && rm -rf /var/lib/apt/lists/*  && rm -rf /tmp/* /var/tmp/* # buildkit
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 RUN groupadd -r fluent && useradd -r -g fluent fluent     && mkdir -p /fluentd/log     && mkdir -p /fluentd/etc /fluentd/plugins     && chown -R fluent /fluentd && chgrp -R fluent /fluentd # buildkit
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 COPY fluent.conf /fluentd/etc/ # buildkit
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 COPY entrypoint.sh /bin/ # buildkit
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 ENV FLUENTD_CONF=fluent.conf
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 EXPOSE map[24224/tcp:{} 5140/tcp:{}]
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 USER fluent
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 ENTRYPOINT ["tini" "--" "/bin/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:53:30 GMT
+# Sat, 19 Dec 2026 04:24:40 GMT
 CMD ["fluentd"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2db79e5fc6b62ee349373e117703c59aeaca4cbab608d24100b9f893cb6288fa`  
-		Last Modified: Tue, 24 Nov 2026 05:07:11 GMT  
-		Size: 1.3 MB (1259878 bytes)  
+	-	`sha256:dd6161d2d42b1ef503bc15bec6106b635da3a51fcc6025f7f40ef700f1440172`  
+		Last Modified: Sat, 19 Dec 2026 03:16:47 GMT  
+		Size: 1.2 MB (1219365 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6952968c8233ab4b7d99f9347f22c23d9dbba5e825c342bdf4a4256ac42c41a5`  
-		Last Modified: Tue, 24 Nov 2026 05:07:11 GMT  
-		Size: 188.0 B  
+	-	`sha256:495ed3a43a57fe685c05956daec4cca578b88b2ef3178317d7af83b19e0be0bb`  
+		Last Modified: Sat, 19 Dec 2026 03:16:47 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:171a2dc81c494ca339a115d7ffa5a92f9e7ca93e54ec5fa4899c6a8d90c9b8ad`  
-		Last Modified: Tue, 24 Nov 2026 05:13:07 GMT  
-		Size: 42.2 MB (42191392 bytes)  
+	-	`sha256:6cfdf7b922c7b4987d2f3287d0e7d3bb6576200fa958a3953729b0381894ad6c`  
+		Last Modified: Sat, 19 Dec 2026 03:16:48 GMT  
+		Size: 42.2 MB (42191427 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6c40c3c1df310881eb527bad34aa1e98d1a104ec2f2781459367f2b7cf529b90`  
-		Last Modified: Tue, 24 Nov 2026 05:13:06 GMT  
-		Size: 143.0 B  
+	-	`sha256:a07c9e73b92e0b4bc57b19e1d269d909dc67119596009e9b6f11f09fa19735fd`  
+		Last Modified: Sat, 19 Dec 2026 03:16:47 GMT  
+		Size: 144.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:09d959d163517e0f854cf61d5bc49ea628f46989b362a07aa2b7cdbeba0905b1`  
-		Last Modified: Tue, 24 Nov 2026 05:53:39 GMT  
-		Size: 6.2 MB (6182467 bytes)  
+	-	`sha256:6fbc23fc68c60989b66cde0b483529342dbd59e0bf65df0eeb1dbd82d27a9bcc`  
+		Last Modified: Sat, 19 Dec 2026 04:25:28 GMT  
+		Size: 6.2 MB (6182121 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a87d5d1a2b837a45cb264ebb76fd8be784402e010d8b99e960f4b56c6995c04e`  
-		Last Modified: Tue, 24 Nov 2026 05:53:39 GMT  
-		Size: 1.2 KB (1177 bytes)  
+	-	`sha256:4f40d00539d4bd35f3ebb30d5bf4061b8996cdebb4834c4426265465ff25123a`  
+		Last Modified: Sat, 19 Dec 2026 04:25:28 GMT  
+		Size: 1.2 KB (1180 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cb77d7294143a492de8e2ed86e5107141ff00052cc482f1048e131786489a2a2`  
-		Last Modified: Tue, 24 Nov 2026 05:53:38 GMT  
-		Size: 403.0 B  
+	-	`sha256:5e349d5320173e8eae31cb3ca1cbb681cbe10faa2e10eeb513da939a9c60561f`  
+		Last Modified: Sat, 19 Dec 2026 04:25:28 GMT  
+		Size: 402.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:62d8367163c81424635406ca03edd3f0ee6d443d8161d96a4cb2e7c49566bf77`  
-		Last Modified: Tue, 24 Nov 2026 05:53:39 GMT  
-		Size: 478.0 B  
+	-	`sha256:f4bac2fb1a0d169692143cc51a94eedb5822463e8083f0bc31a1f9bebf831d5a`  
+		Last Modified: Sat, 19 Dec 2026 04:25:28 GMT  
+		Size: 474.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `fluentd:latest` - unknown; unknown
 
 ```console
-$ docker pull fluentd@sha256:6653b43b2ab8829b5d09c57187af3218a3c04ae256c42589a00701e69d60e255
+$ docker pull fluentd@sha256:d2e92309bb5d7dfc9a5f6b61928372d785b7716f73a416db963528cfbe2b35b4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2309698 bytes)**  
+-	Total Size: **2.3 MB (2322176 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:cbfd01e2653d1f1bb4805ad38a22da78c6c0b120ad2c3cba0eb94cc9bb3a8a4c`
+-	Image ID: `sha256:3845d7591bc4f3decee6c49894c6035cf25fcc15c6e7b9cce80cef00f1f1da99`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:4200e6cac0b627594edc21bf47ef4e70122281a78bc91475a28b07819561d5da`  
-		Last Modified: Tue, 24 Nov 2026 05:53:38 GMT  
-		Size: 2.3 MB (2288238 bytes)  
+	-	`sha256:2e35eb1f539d895c5e2eac42948c0e2270dbe5e4404ee96da794bfc47843cbfd`  
+		Last Modified: Sat, 19 Dec 2026 04:25:28 GMT  
+		Size: 2.3 MB (2300716 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f2a2a2bafd4a5234bf0f1c749a4e60c58847827033e0235e3772b72b697cf954`  
-		Last Modified: Tue, 24 Nov 2026 05:53:38 GMT  
+	-	`sha256:64d41ff09ba821fdbcb8b506814817fd4178fe3d20856b6f899a0f076823fb16`  
+		Last Modified: Sat, 19 Dec 2026 04:25:28 GMT  
 		Size: 21.5 KB (21460 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `fluentd:latest` - linux; 386
 
 ```console
-$ docker pull fluentd@sha256:572b575f595faeede02b7e8acb5c7daf57718589b808b3fee29e3cf089625a9c
+$ docker pull fluentd@sha256:2fe8e8cd64ff80aeee322bf1d670394c205ca0da3ffee84845c9e8569793e1b8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **76.6 MB (76591999 bytes)**  
+-	Total Size: **76.6 MB (76636663 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9a16339dedb6d0a1c072ce2456244fccfbfe5749c2e49dcf19192868c1459d5e`
+-	Image ID: `sha256:34f85e950a0a112a5706c340656cd06ba57765c1e12b0cd9c7baa48f79d8df1d`
 -	Entrypoint: `["tini","--","\/bin\/entrypoint.sh"]`
 -	Default Command: `["fluentd"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 05:02:31 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 03:03:22 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 05:02:31 GMT
+# Sat, 19 Dec 2026 03:03:22 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 ENV RUBY_VERSION=3.4.13
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 RUN set -eux; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		dpkg-dev 		libgdbm-dev 		ruby 		autoconf 		bzip2 		g++ 		gcc 		libbz2-dev 		libffi-dev 		libgdbm-compat-dev 		libglib2.0-dev 		libgmp-dev 		libncurses-dev 		libssl-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		wget 		xz-utils 		zlib1g-dev 	; 		rustArch=; 	dpkgArch="$(dpkg --print-architecture)"; 	case "$dpkgArch" in 		'amd64') rustArch='x86_64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-gnu/rustup-init'; rustupSha256='20a06e644b0d9bd2fbdbfd52d42540bdde820ea7df86e92e533c073da0cdd43c' ;; 		'arm64') rustArch='aarch64-unknown-linux-gnu'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-gnu/rustup-init'; rustupSha256='e3853c5a252fca15252d07cb23a1bdd9377a8c6f3efa01531109281ae47f841c' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	apt-mark auto '.*' > /dev/null; 	apt-mark manual $savedAptMark > /dev/null; 	find /usr/local -type f -executable -not \( -name '*tkinter*' \) -exec ldd '{}' ';' 		| awk '/=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -r dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	apt-get dist-clean; 		cd /; 	rm -r /usr/src/ruby; 	if dpkg -l | grep -i ruby; then exit 1; fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Tue, 24 Nov 2026 05:07:43 GMT
+# Sat, 19 Dec 2026 03:08:47 GMT
 CMD ["irb"]
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 LABEL maintainer=Fluentd developers <fluentd@googlegroups.com>
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 LABEL Description=Fluentd docker image Vendor=Fluent Organization Version=1.19.4
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 RUN apt-get update  && apt-get install -y --no-install-recommends             ca-certificates tini  && buildDeps="       make gcc g++ libc-dev       wget bzip2 gnupg dirmngr     "  && apt-get install -y --no-install-recommends $buildDeps  && echo 'gem: --no-document' >> /etc/gemrc  && export MAKEFLAGS=-j$(nproc)  && gem install oj -v 3.17.3  && gem install json -v 2.19.9  && gem install rexml -v 3.4.4  && gem install async -v 2.24.0  && gem install async-http -v 0.89.0  && gem install fluentd -v 1.19.4  && unset MAKEFLAGS  && export GEM_DIR=$(ruby -e 'puts Gem.dir')  && echo GEM_DIR=$GEM_DIR  && rm -rf $GEM_DIR/cache/*.gem  && find $GEM_DIR -maxdepth 3 -type d -name test -or -name ext -or -name spec -or -name benchmark | xargs -r rm -rfv  && find $GEM_DIR -name "*.so" | xargs -r strip  && dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"  && wget -O /tmp/jemalloc-5.3.0.tar.bz2 https://github.com/jemalloc/jemalloc/releases/download/5.3.0/jemalloc-5.3.0.tar.bz2  && cd /tmp && tar -xjf jemalloc-5.3.0.tar.bz2 --no-same-owner && cd jemalloc-5.3.0/  && (echo "je_cv_madv_free=no" > config.cache) && ./configure -C && make  && mv lib/libjemalloc.so.2 /usr/lib  && apt-get purge -y --auto-remove                   -o APT::AutoRemove::RecommendsImportant=false                   $buildDeps                   '*-dev'  && rm -rf /var/lib/apt/lists/*  && rm -rf /tmp/* /var/tmp/* # buildkit
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 RUN groupadd -r fluent && useradd -r -g fluent fluent     && mkdir -p /fluentd/log     && mkdir -p /fluentd/etc /fluentd/plugins     && chown -R fluent /fluentd && chgrp -R fluent /fluentd # buildkit
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 COPY fluent.conf /fluentd/etc/ # buildkit
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 COPY entrypoint.sh /bin/ # buildkit
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 ENV FLUENTD_CONF=fluent.conf
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 ENV LD_PRELOAD=/usr/lib/libjemalloc.so.2
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 EXPOSE map[24224/tcp:{} 5140/tcp:{}]
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 USER fluent
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 ENTRYPOINT ["tini" "--" "/bin/entrypoint.sh"]
-# Tue, 24 Nov 2026 05:42:44 GMT
+# Sat, 19 Dec 2026 03:44:48 GMT
 CMD ["fluentd"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7ddcd46573827b61367608cfe8bfe964e97697c47fc1cdc7df5a546c9879ab25`  
-		Last Modified: Tue, 24 Nov 2026 05:05:04 GMT  
-		Size: 1.3 MB (1286012 bytes)  
+	-	`sha256:a6fdf82d6fecbfab8b9ff1a6dcca38d267ef39b011be00dadedd86e5b244a7f3`  
+		Last Modified: Sat, 19 Dec 2026 03:06:09 GMT  
+		Size: 1.2 MB (1245332 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:316ba3f3bca0d14cbb3939ff8d4cb4e5ced60d3cae6f89ffde527eecec735c78`  
-		Last Modified: Tue, 24 Nov 2026 05:05:04 GMT  
-		Size: 187.0 B  
+	-	`sha256:542f1fcb787824c0eb1fcca3579f80e5bcc4f81aac9f1660fd7c6c0dd3826740`  
+		Last Modified: Sat, 19 Dec 2026 03:06:09 GMT  
+		Size: 190.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:05e5cd2b38306edf8125f710d37bf6354cda0587e680fa8d4c25fc592a376834`  
-		Last Modified: Tue, 24 Nov 2026 05:07:52 GMT  
-		Size: 37.8 MB (37766614 bytes)  
+	-	`sha256:5a968658bfd5e76fd8df337ebf9ee41b0e2eb6cbee348dd1eb94c84015252845`  
+		Last Modified: Sat, 19 Dec 2026 03:09:01 GMT  
+		Size: 37.8 MB (37766809 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:465582615b14179041193f62be84c4720e3b7fdd23a4c22cc8c6e16ddf289f9c`  
-		Last Modified: Tue, 24 Nov 2026 05:07:51 GMT  
-		Size: 142.0 B  
+	-	`sha256:ebb888bb68b12c12720346532068ec1d4cad90979fb199d3b343cabbc0633006`  
+		Last Modified: Sat, 19 Dec 2026 03:09:00 GMT  
+		Size: 143.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8fecf7532a49018d205c93c0d85b2f9a0dde14360ec3d19cd63e63813845d4ad`  
-		Last Modified: Tue, 24 Nov 2026 05:42:53 GMT  
-		Size: 6.2 MB (6179067 bytes)  
+	-	`sha256:4f40ed24c1b34d72cb1e60fafc922b6dc9106f4130acbd862fffa56c9a09a596`  
+		Last Modified: Sat, 19 Dec 2026 03:45:53 GMT  
+		Size: 6.2 MB (6177066 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d0588b25070783f7bf643ec15ab0f747cb2adcb9c9e678260e418e37a4124e4`  
-		Last Modified: Tue, 24 Nov 2026 05:42:52 GMT  
-		Size: 1.2 KB (1180 bytes)  
+	-	`sha256:f83a1951e29703c2f1165dd859e3981c1e8b3c72511de76d1fc4bc0409050c83`  
+		Last Modified: Sat, 19 Dec 2026 03:45:52 GMT  
+		Size: 1.2 KB (1179 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:525749d02c1a66bb158813f33b141d08250f507266ae7e1d90fc202f267cd89c`  
-		Last Modified: Tue, 24 Nov 2026 05:42:52 GMT  
-		Size: 402.0 B  
+	-	`sha256:1f3e65b27305b907ce82aee15eae836af18fcc1d022da4a2066fe583d009d1fb`  
+		Last Modified: Sat, 19 Dec 2026 03:45:52 GMT  
+		Size: 403.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c91f1a809c0441274571ff55ebd9df930088a2091304a03eb2aef50d8fc99789`  
-		Last Modified: Tue, 24 Nov 2026 05:42:52 GMT  
+	-	`sha256:ec0e62a7cb7879068dc312b3d079a58d3a7b7c456aedbe2f389dce37b848bfda`  
+		Last Modified: Sat, 19 Dec 2026 03:45:52 GMT  
 		Size: 476.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `fluentd:latest` - unknown; unknown
 
 ```console
-$ docker pull fluentd@sha256:e953f0b3c789e9dfe07fafc28c8596c80cb44e2fb85c6ec96bc806706fa46778
+$ docker pull fluentd@sha256:303783cc15eab9caabb8b05cee7dbdddf8b786f7710b3a648365f1334b9272e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2306451 bytes)**  
+-	Total Size: **2.3 MB (2318818 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:81663f1b1a0141368dd25a5d5995e29512edf99f3a304a999f355e30ab340a89`
+-	Image ID: `sha256:4f3c8d40980b11ce8482156263b6a733d93d3210eaa2f6183dd7094f11d95f2e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7d503dfe68f485ec36bd3eea46c712677a1b910e3eaa48a1debfb46106a8aff3`  
-		Last Modified: Tue, 24 Nov 2026 05:42:52 GMT  
-		Size: 2.3 MB (2285162 bytes)  
+	-	`sha256:cde534796d480aebb8ec22e84bb38b1fc59e9b0af543d78715782d4d478b3517`  
+		Last Modified: Sat, 19 Dec 2026 03:45:52 GMT  
+		Size: 2.3 MB (2297528 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:c9ae94293bee1e34e4640b97df68e0c347cdf38c24d20858dd8d403817ead801`  
-		Last Modified: Tue, 24 Nov 2026 05:42:52 GMT  
-		Size: 21.3 KB (21289 bytes)  
+	-	`sha256:f4925ee06d1586bebb24790f2ddc8a1bf61951568c2d8ebf5def83620a7ca475`  
+		Last Modified: Sat, 19 Dec 2026 03:45:52 GMT  
+		Size: 21.3 KB (21290 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `fluentd:latest` - linux; ppc64le
