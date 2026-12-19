@@ -118,7 +118,7 @@
 ## `nginx:1`
 
 ```console
-$ docker pull nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+$ docker pull nginx@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -461,106 +461,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:1` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -7007,7 +7007,7 @@ $ docker pull nginx@sha256:eeab477ff9eee83d6195f3a0dce0a765ef5aca94ae43057c66a71
 ## `nginx:1-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7134,121 +7134,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:1-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1-perl`
 
 ```console
-$ docker pull nginx@sha256:2c42dd2543a5644c0364674f79ec22541938129c79d6216173b27563f59387d5
+$ docker pull nginx@sha256:cf19d701cfc380551f1762cf4f9d582cd81e55a17c92eb9bd2027ebdef05782d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -7609,112 +7609,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:1-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8169,7 +8169,7 @@ $ docker pull nginx@sha256:1ae1594abbe495ce05d3b81f3bad8f1a494a97fd04418a04e4267
 ## `nginx:1-trixie`
 
 ```console
-$ docker pull nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+$ docker pull nginx@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8512,106 +8512,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:1-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1-trixie` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -9042,7 +9042,7 @@ $ docker pull nginx@sha256:3e0a81fe4de8b115b1e897a430b46b6b0daac514d062642df5739
 ## `nginx:1-trixie-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9169,121 +9169,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:1-trixie-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1-trixie-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1-trixie-perl`
 
 ```console
-$ docker pull nginx@sha256:2c42dd2543a5644c0364674f79ec22541938129c79d6216173b27563f59387d5
+$ docker pull nginx@sha256:cf19d701cfc380551f1762cf4f9d582cd81e55a17c92eb9bd2027ebdef05782d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9644,112 +9644,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:1-trixie-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1-trixie-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10204,7 +10204,7 @@ $ docker pull nginx@sha256:1ae1594abbe495ce05d3b81f3bad8f1a494a97fd04418a04e4267
 ## `nginx:1.30`
 
 ```console
-$ docker pull nginx@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442
+$ docker pull nginx@sha256:c499daa883f92e2f886d62c5b77b4ed276616f4daa180ad7e186105ebf3dd033
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10547,107 +10547,107 @@ $ docker pull nginx@sha256:849078c19cd960c097c8debb63dfe654b3eba2101917232df9f7c
 ### `nginx:1.30` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa
+$ docker pull nginx@sha256:61141230219b39ef567c349069cc06a6b0a0a4e6da8c09daf3cd69ebc24e77dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.2 MB (65221864 bytes)**  
+-	Total Size: **62.0 MB (61994037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8`
+-	Image ID: `sha256:35eb155548afde901d2f53a53b0f95da6faf78581b3aa6dc41c98709476c0317`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:7bfb80dc1bfd07a61e086681c697eab41a8ecc9523f8719b9a72f288796e4d7b
+$ docker pull nginx@sha256:3625f426dc4153e17db1aacf2d726a94855ed00ac78f04df7fb292498ed1a1d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2855793 bytes)**  
+-	Total Size: **2.9 MB (2869704 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aea7bd1ed84955840bfce605943e9fedf9788b042ef9f40c7f06c12ef23f4ac6`
+-	Image ID: `sha256:891618ae310a360bef7b44b7e0e7b030abdd5bed951ef12d3c78ff269bb94342`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aaf2309713aa3df023e263df5992a8fbfbeb7cfa010fd569c78c3d9540167d7f`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 2.8 MB (2821724 bytes)  
+	-	`sha256:ad25ab2771cf470d469b5bece98fb09884ce40dae997435f52e633a9d600523f`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 2.8 MB (2835633 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0864c8c54ec936419ea75fe4becc12f93365286b88af8ad1999f33ab516b9a51`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 34.1 KB (34069 bytes)  
+	-	`sha256:5c734344efa17bf23cad6764e5b5cd821f3280d11488297147193b5385c5cf69`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 34.1 KB (34071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nginx:1.30` - linux; 386
@@ -17093,7 +17093,7 @@ $ docker pull nginx@sha256:fb3c27f7480ad4f9ed613d89f2b1922368acc9263c197a2f446bc
 ## `nginx:1.30-otel`
 
 ```console
-$ docker pull nginx@sha256:2982c09e26c3fbb60f6f9c62858efca6da4c20e040370d05b20855d278bc862d
+$ docker pull nginx@sha256:f060d34d9bddefeb709d3a351821483295bf487d041db28dcf44b74c96963382
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17220,121 +17220,121 @@ $ docker pull nginx@sha256:3ed43390f866ada9e52c6814e47e3981c80bd9959987702a6b17b
 ### `nginx:1.30-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:130ab28fde6a6464310fbbd650fde81ba75afe6632f285a9638c2dfd749136e8
+$ docker pull nginx@sha256:3d094049e754620fd0822134910267a1c560f9262cff3c0687260a40e62bde78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.7 MB (68695979 bytes)**  
+-	Total Size: **65.5 MB (65467879 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e97f3cba91dda4d677dda5721b8b0031b473745c49ed85efc4426d1a20832ae0`
+-	Image ID: `sha256:a4fbfa35574d0eaa591959b9dc8ccc6ccdce292aaddc4efb70c797262a4f9be4`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b16377788c8d75936a1900d8a11be417cc8563be962c2df397f595f2672a81ce`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 3.5 MB (3474115 bytes)  
+	-	`sha256:f66df715ad7510ff3cd421f07fc1a50dc32c9464cc79475e5b8e2938cff5f185`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 3.5 MB (3473842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e7fdb66b5fcb731dded6c84ad7b6458c7805e59955f784c57c4985b3fa64a8c5
+$ docker pull nginx@sha256:71e510871868f8217cce83f0ce556f742983bdb2d540497b37bf9bbe7a735740
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2856828 bytes)**  
+-	Total Size: **2.9 MB (2870339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0aa84a2415608d13890fdeccfd60650ac36ad8b859564e96b9441fd9c396ddf7`
+-	Image ID: `sha256:26e0bbc355cb682d1969f14b67462206c146e3e37a7f469846928356b3a5ea03`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b9a37cff0cc58c966b249deb31a523c0462d8490d7eea707c9aa61317b228ff`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 2.8 MB (2833382 bytes)  
+	-	`sha256:138bb7eccef90c03c439e0ae660b382751416464f9f8cae2a2db72bb3c850fa8`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 2.8 MB (2846894 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a82bb4eb038d24f4ad5ec5fd79b095799da820c89b0f3cc67ae3f12e23e0f36`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 23.4 KB (23446 bytes)  
+	-	`sha256:da6566cf5dc8ac556c2d804e6294bfbf81717e8fa6c0b74332d73b381b4c3fec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 23.4 KB (23445 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1.30-perl`
 
 ```console
-$ docker pull nginx@sha256:5c24807b2cef7773adafbb5e153ff487aff81457d1151d8e92c60111ec049cdc
+$ docker pull nginx@sha256:79fd4d10ad8e6ee19201bb22d6ff7be739c026ff0dafeabb1151463aed8f3910
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17695,112 +17695,112 @@ $ docker pull nginx@sha256:05b1f1e9628e8e7cfc4469e9c02f3a9e8d3843357f79fe326ef95
 ### `nginx:1.30-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:7ed0711fc850c54e6f297baafa47d4b12dea934f913de4fd8c03c1ffe14fab13
+$ docker pull nginx@sha256:970d91cffc743b3577721d97e7e7363ac382886d1f8db180d58acc5151220672
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.3 MB (77335996 bytes)**  
+-	Total Size: **74.1 MB (74108573 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d8ceca9aedd82e6d1ab70fd22d49fd1684893acd4a4aac132174ad299cfad80`
+-	Image ID: `sha256:ce1f7d1ed8132e0919586c22691baffca6ac1ec0bbd791f2af1ff04deb3ba637`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:24 GMT
+# Sat, 19 Dec 2026 03:32:42 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba240d9b6e7a0afd2ac5a1a3786f772cece5750b4175e39f28816ace9494acb5`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 12.1 MB (12114132 bytes)  
+	-	`sha256:fb07ebe197d04c3862c68e22b42ccebbd41ebfdc79a20af53e0dc007a3682408`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 12.1 MB (12114536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:3bb3bfa480cb795806fc919ea9ee42c295bdf1ff95d70008b2818e6013b22773
+$ docker pull nginx@sha256:1ce8587c42d212e14f331f7207fc3044d470b767a9ba5c76c8e9c8f414e6f00b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4274545 bytes)**  
+-	Total Size: **4.3 MB (4292095 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2c149d1c3cbefd6aae8191bcafcb4cbee7265d64c5077a867af3676efffb809b`
+-	Image ID: `sha256:d7eee8a79065d2cca0eefedc15e15e9b0caae62394d0ad7fe589774bad505d9d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:51da0d403cd393cdfb39babd7c019fa9aa8b373a4c6dcfccb85e25b90053c335`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 4.3 MB (4251196 bytes)  
+	-	`sha256:b8f2485b823a90c5296c9f415e3927da7f495203b869042c959e06cd5b071b58`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 4.3 MB (4268746 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8570bb42342367a69ee4e26bd89a3fe6f8bb63827863d6111538fabd293b6aa9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:32 GMT  
+	-	`sha256:0694d08d894038450d052440f1de958a65c03e14ebf65d037e21864ac9b9b640`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
 		Size: 23.3 KB (23349 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -18255,7 +18255,7 @@ $ docker pull nginx@sha256:db2468c1cbb5e6d443a1b80488a9362ce6a47a95bbff7929797a1
 ## `nginx:1.30-trixie`
 
 ```console
-$ docker pull nginx@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442
+$ docker pull nginx@sha256:c499daa883f92e2f886d62c5b77b4ed276616f4daa180ad7e186105ebf3dd033
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18598,107 +18598,107 @@ $ docker pull nginx@sha256:849078c19cd960c097c8debb63dfe654b3eba2101917232df9f7c
 ### `nginx:1.30-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa
+$ docker pull nginx@sha256:61141230219b39ef567c349069cc06a6b0a0a4e6da8c09daf3cd69ebc24e77dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.2 MB (65221864 bytes)**  
+-	Total Size: **62.0 MB (61994037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8`
+-	Image ID: `sha256:35eb155548afde901d2f53a53b0f95da6faf78581b3aa6dc41c98709476c0317`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30-trixie` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:7bfb80dc1bfd07a61e086681c697eab41a8ecc9523f8719b9a72f288796e4d7b
+$ docker pull nginx@sha256:3625f426dc4153e17db1aacf2d726a94855ed00ac78f04df7fb292498ed1a1d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2855793 bytes)**  
+-	Total Size: **2.9 MB (2869704 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aea7bd1ed84955840bfce605943e9fedf9788b042ef9f40c7f06c12ef23f4ac6`
+-	Image ID: `sha256:891618ae310a360bef7b44b7e0e7b030abdd5bed951ef12d3c78ff269bb94342`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aaf2309713aa3df023e263df5992a8fbfbeb7cfa010fd569c78c3d9540167d7f`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 2.8 MB (2821724 bytes)  
+	-	`sha256:ad25ab2771cf470d469b5bece98fb09884ce40dae997435f52e633a9d600523f`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 2.8 MB (2835633 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0864c8c54ec936419ea75fe4becc12f93365286b88af8ad1999f33ab516b9a51`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 34.1 KB (34069 bytes)  
+	-	`sha256:5c734344efa17bf23cad6764e5b5cd821f3280d11488297147193b5385c5cf69`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 34.1 KB (34071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nginx:1.30-trixie` - linux; 386
@@ -19128,7 +19128,7 @@ $ docker pull nginx@sha256:97f36d933416990a866df6f19ad21f138f5257e5ef4bd0a2041f6
 ## `nginx:1.30-trixie-otel`
 
 ```console
-$ docker pull nginx@sha256:2982c09e26c3fbb60f6f9c62858efca6da4c20e040370d05b20855d278bc862d
+$ docker pull nginx@sha256:f060d34d9bddefeb709d3a351821483295bf487d041db28dcf44b74c96963382
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -19255,121 +19255,121 @@ $ docker pull nginx@sha256:3ed43390f866ada9e52c6814e47e3981c80bd9959987702a6b17b
 ### `nginx:1.30-trixie-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:130ab28fde6a6464310fbbd650fde81ba75afe6632f285a9638c2dfd749136e8
+$ docker pull nginx@sha256:3d094049e754620fd0822134910267a1c560f9262cff3c0687260a40e62bde78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.7 MB (68695979 bytes)**  
+-	Total Size: **65.5 MB (65467879 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e97f3cba91dda4d677dda5721b8b0031b473745c49ed85efc4426d1a20832ae0`
+-	Image ID: `sha256:a4fbfa35574d0eaa591959b9dc8ccc6ccdce292aaddc4efb70c797262a4f9be4`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b16377788c8d75936a1900d8a11be417cc8563be962c2df397f595f2672a81ce`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 3.5 MB (3474115 bytes)  
+	-	`sha256:f66df715ad7510ff3cd421f07fc1a50dc32c9464cc79475e5b8e2938cff5f185`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 3.5 MB (3473842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30-trixie-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e7fdb66b5fcb731dded6c84ad7b6458c7805e59955f784c57c4985b3fa64a8c5
+$ docker pull nginx@sha256:71e510871868f8217cce83f0ce556f742983bdb2d540497b37bf9bbe7a735740
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2856828 bytes)**  
+-	Total Size: **2.9 MB (2870339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0aa84a2415608d13890fdeccfd60650ac36ad8b859564e96b9441fd9c396ddf7`
+-	Image ID: `sha256:26e0bbc355cb682d1969f14b67462206c146e3e37a7f469846928356b3a5ea03`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b9a37cff0cc58c966b249deb31a523c0462d8490d7eea707c9aa61317b228ff`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 2.8 MB (2833382 bytes)  
+	-	`sha256:138bb7eccef90c03c439e0ae660b382751416464f9f8cae2a2db72bb3c850fa8`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 2.8 MB (2846894 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a82bb4eb038d24f4ad5ec5fd79b095799da820c89b0f3cc67ae3f12e23e0f36`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 23.4 KB (23446 bytes)  
+	-	`sha256:da6566cf5dc8ac556c2d804e6294bfbf81717e8fa6c0b74332d73b381b4c3fec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 23.4 KB (23445 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1.30-trixie-perl`
 
 ```console
-$ docker pull nginx@sha256:5c24807b2cef7773adafbb5e153ff487aff81457d1151d8e92c60111ec049cdc
+$ docker pull nginx@sha256:79fd4d10ad8e6ee19201bb22d6ff7be739c026ff0dafeabb1151463aed8f3910
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -19730,112 +19730,112 @@ $ docker pull nginx@sha256:05b1f1e9628e8e7cfc4469e9c02f3a9e8d3843357f79fe326ef95
 ### `nginx:1.30-trixie-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:7ed0711fc850c54e6f297baafa47d4b12dea934f913de4fd8c03c1ffe14fab13
+$ docker pull nginx@sha256:970d91cffc743b3577721d97e7e7363ac382886d1f8db180d58acc5151220672
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.3 MB (77335996 bytes)**  
+-	Total Size: **74.1 MB (74108573 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d8ceca9aedd82e6d1ab70fd22d49fd1684893acd4a4aac132174ad299cfad80`
+-	Image ID: `sha256:ce1f7d1ed8132e0919586c22691baffca6ac1ec0bbd791f2af1ff04deb3ba637`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:24 GMT
+# Sat, 19 Dec 2026 03:32:42 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba240d9b6e7a0afd2ac5a1a3786f772cece5750b4175e39f28816ace9494acb5`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 12.1 MB (12114132 bytes)  
+	-	`sha256:fb07ebe197d04c3862c68e22b42ccebbd41ebfdc79a20af53e0dc007a3682408`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 12.1 MB (12114536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30-trixie-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:3bb3bfa480cb795806fc919ea9ee42c295bdf1ff95d70008b2818e6013b22773
+$ docker pull nginx@sha256:1ce8587c42d212e14f331f7207fc3044d470b767a9ba5c76c8e9c8f414e6f00b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4274545 bytes)**  
+-	Total Size: **4.3 MB (4292095 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2c149d1c3cbefd6aae8191bcafcb4cbee7265d64c5077a867af3676efffb809b`
+-	Image ID: `sha256:d7eee8a79065d2cca0eefedc15e15e9b0caae62394d0ad7fe589774bad505d9d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:51da0d403cd393cdfb39babd7c019fa9aa8b373a4c6dcfccb85e25b90053c335`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 4.3 MB (4251196 bytes)  
+	-	`sha256:b8f2485b823a90c5296c9f415e3927da7f495203b869042c959e06cd5b071b58`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 4.3 MB (4268746 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8570bb42342367a69ee4e26bd89a3fe6f8bb63827863d6111538fabd293b6aa9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:32 GMT  
+	-	`sha256:0694d08d894038450d052440f1de958a65c03e14ebf65d037e21864ac9b9b640`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
 		Size: 23.3 KB (23349 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -20290,7 +20290,7 @@ $ docker pull nginx@sha256:db2468c1cbb5e6d443a1b80488a9362ce6a47a95bbff7929797a1
 ## `nginx:1.30.9`
 
 ```console
-$ docker pull nginx@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442
+$ docker pull nginx@sha256:c499daa883f92e2f886d62c5b77b4ed276616f4daa180ad7e186105ebf3dd033
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20633,107 +20633,107 @@ $ docker pull nginx@sha256:849078c19cd960c097c8debb63dfe654b3eba2101917232df9f7c
 ### `nginx:1.30.9` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa
+$ docker pull nginx@sha256:61141230219b39ef567c349069cc06a6b0a0a4e6da8c09daf3cd69ebc24e77dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.2 MB (65221864 bytes)**  
+-	Total Size: **62.0 MB (61994037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8`
+-	Image ID: `sha256:35eb155548afde901d2f53a53b0f95da6faf78581b3aa6dc41c98709476c0317`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30.9` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:7bfb80dc1bfd07a61e086681c697eab41a8ecc9523f8719b9a72f288796e4d7b
+$ docker pull nginx@sha256:3625f426dc4153e17db1aacf2d726a94855ed00ac78f04df7fb292498ed1a1d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2855793 bytes)**  
+-	Total Size: **2.9 MB (2869704 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aea7bd1ed84955840bfce605943e9fedf9788b042ef9f40c7f06c12ef23f4ac6`
+-	Image ID: `sha256:891618ae310a360bef7b44b7e0e7b030abdd5bed951ef12d3c78ff269bb94342`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aaf2309713aa3df023e263df5992a8fbfbeb7cfa010fd569c78c3d9540167d7f`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 2.8 MB (2821724 bytes)  
+	-	`sha256:ad25ab2771cf470d469b5bece98fb09884ce40dae997435f52e633a9d600523f`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 2.8 MB (2835633 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0864c8c54ec936419ea75fe4becc12f93365286b88af8ad1999f33ab516b9a51`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 34.1 KB (34069 bytes)  
+	-	`sha256:5c734344efa17bf23cad6764e5b5cd821f3280d11488297147193b5385c5cf69`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 34.1 KB (34071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nginx:1.30.9` - linux; 386
@@ -27179,7 +27179,7 @@ $ docker pull nginx@sha256:fb3c27f7480ad4f9ed613d89f2b1922368acc9263c197a2f446bc
 ## `nginx:1.30.9-otel`
 
 ```console
-$ docker pull nginx@sha256:2982c09e26c3fbb60f6f9c62858efca6da4c20e040370d05b20855d278bc862d
+$ docker pull nginx@sha256:f060d34d9bddefeb709d3a351821483295bf487d041db28dcf44b74c96963382
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27306,121 +27306,121 @@ $ docker pull nginx@sha256:3ed43390f866ada9e52c6814e47e3981c80bd9959987702a6b17b
 ### `nginx:1.30.9-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:130ab28fde6a6464310fbbd650fde81ba75afe6632f285a9638c2dfd749136e8
+$ docker pull nginx@sha256:3d094049e754620fd0822134910267a1c560f9262cff3c0687260a40e62bde78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.7 MB (68695979 bytes)**  
+-	Total Size: **65.5 MB (65467879 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e97f3cba91dda4d677dda5721b8b0031b473745c49ed85efc4426d1a20832ae0`
+-	Image ID: `sha256:a4fbfa35574d0eaa591959b9dc8ccc6ccdce292aaddc4efb70c797262a4f9be4`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b16377788c8d75936a1900d8a11be417cc8563be962c2df397f595f2672a81ce`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 3.5 MB (3474115 bytes)  
+	-	`sha256:f66df715ad7510ff3cd421f07fc1a50dc32c9464cc79475e5b8e2938cff5f185`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 3.5 MB (3473842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30.9-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e7fdb66b5fcb731dded6c84ad7b6458c7805e59955f784c57c4985b3fa64a8c5
+$ docker pull nginx@sha256:71e510871868f8217cce83f0ce556f742983bdb2d540497b37bf9bbe7a735740
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2856828 bytes)**  
+-	Total Size: **2.9 MB (2870339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0aa84a2415608d13890fdeccfd60650ac36ad8b859564e96b9441fd9c396ddf7`
+-	Image ID: `sha256:26e0bbc355cb682d1969f14b67462206c146e3e37a7f469846928356b3a5ea03`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b9a37cff0cc58c966b249deb31a523c0462d8490d7eea707c9aa61317b228ff`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 2.8 MB (2833382 bytes)  
+	-	`sha256:138bb7eccef90c03c439e0ae660b382751416464f9f8cae2a2db72bb3c850fa8`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 2.8 MB (2846894 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a82bb4eb038d24f4ad5ec5fd79b095799da820c89b0f3cc67ae3f12e23e0f36`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 23.4 KB (23446 bytes)  
+	-	`sha256:da6566cf5dc8ac556c2d804e6294bfbf81717e8fa6c0b74332d73b381b4c3fec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 23.4 KB (23445 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1.30.9-perl`
 
 ```console
-$ docker pull nginx@sha256:5c24807b2cef7773adafbb5e153ff487aff81457d1151d8e92c60111ec049cdc
+$ docker pull nginx@sha256:79fd4d10ad8e6ee19201bb22d6ff7be739c026ff0dafeabb1151463aed8f3910
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27781,112 +27781,112 @@ $ docker pull nginx@sha256:05b1f1e9628e8e7cfc4469e9c02f3a9e8d3843357f79fe326ef95
 ### `nginx:1.30.9-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:7ed0711fc850c54e6f297baafa47d4b12dea934f913de4fd8c03c1ffe14fab13
+$ docker pull nginx@sha256:970d91cffc743b3577721d97e7e7363ac382886d1f8db180d58acc5151220672
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.3 MB (77335996 bytes)**  
+-	Total Size: **74.1 MB (74108573 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d8ceca9aedd82e6d1ab70fd22d49fd1684893acd4a4aac132174ad299cfad80`
+-	Image ID: `sha256:ce1f7d1ed8132e0919586c22691baffca6ac1ec0bbd791f2af1ff04deb3ba637`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:24 GMT
+# Sat, 19 Dec 2026 03:32:42 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba240d9b6e7a0afd2ac5a1a3786f772cece5750b4175e39f28816ace9494acb5`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 12.1 MB (12114132 bytes)  
+	-	`sha256:fb07ebe197d04c3862c68e22b42ccebbd41ebfdc79a20af53e0dc007a3682408`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 12.1 MB (12114536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30.9-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:3bb3bfa480cb795806fc919ea9ee42c295bdf1ff95d70008b2818e6013b22773
+$ docker pull nginx@sha256:1ce8587c42d212e14f331f7207fc3044d470b767a9ba5c76c8e9c8f414e6f00b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4274545 bytes)**  
+-	Total Size: **4.3 MB (4292095 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2c149d1c3cbefd6aae8191bcafcb4cbee7265d64c5077a867af3676efffb809b`
+-	Image ID: `sha256:d7eee8a79065d2cca0eefedc15e15e9b0caae62394d0ad7fe589774bad505d9d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:51da0d403cd393cdfb39babd7c019fa9aa8b373a4c6dcfccb85e25b90053c335`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 4.3 MB (4251196 bytes)  
+	-	`sha256:b8f2485b823a90c5296c9f415e3927da7f495203b869042c959e06cd5b071b58`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 4.3 MB (4268746 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8570bb42342367a69ee4e26bd89a3fe6f8bb63827863d6111538fabd293b6aa9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:32 GMT  
+	-	`sha256:0694d08d894038450d052440f1de958a65c03e14ebf65d037e21864ac9b9b640`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
 		Size: 23.3 KB (23349 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28341,7 +28341,7 @@ $ docker pull nginx@sha256:db2468c1cbb5e6d443a1b80488a9362ce6a47a95bbff7929797a1
 ## `nginx:1.30.9-trixie`
 
 ```console
-$ docker pull nginx@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442
+$ docker pull nginx@sha256:c499daa883f92e2f886d62c5b77b4ed276616f4daa180ad7e186105ebf3dd033
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28684,107 +28684,107 @@ $ docker pull nginx@sha256:849078c19cd960c097c8debb63dfe654b3eba2101917232df9f7c
 ### `nginx:1.30.9-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa
+$ docker pull nginx@sha256:61141230219b39ef567c349069cc06a6b0a0a4e6da8c09daf3cd69ebc24e77dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.2 MB (65221864 bytes)**  
+-	Total Size: **62.0 MB (61994037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8`
+-	Image ID: `sha256:35eb155548afde901d2f53a53b0f95da6faf78581b3aa6dc41c98709476c0317`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30.9-trixie` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:7bfb80dc1bfd07a61e086681c697eab41a8ecc9523f8719b9a72f288796e4d7b
+$ docker pull nginx@sha256:3625f426dc4153e17db1aacf2d726a94855ed00ac78f04df7fb292498ed1a1d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2855793 bytes)**  
+-	Total Size: **2.9 MB (2869704 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aea7bd1ed84955840bfce605943e9fedf9788b042ef9f40c7f06c12ef23f4ac6`
+-	Image ID: `sha256:891618ae310a360bef7b44b7e0e7b030abdd5bed951ef12d3c78ff269bb94342`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aaf2309713aa3df023e263df5992a8fbfbeb7cfa010fd569c78c3d9540167d7f`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 2.8 MB (2821724 bytes)  
+	-	`sha256:ad25ab2771cf470d469b5bece98fb09884ce40dae997435f52e633a9d600523f`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 2.8 MB (2835633 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0864c8c54ec936419ea75fe4becc12f93365286b88af8ad1999f33ab516b9a51`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 34.1 KB (34069 bytes)  
+	-	`sha256:5c734344efa17bf23cad6764e5b5cd821f3280d11488297147193b5385c5cf69`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 34.1 KB (34071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nginx:1.30.9-trixie` - linux; 386
@@ -29214,7 +29214,7 @@ $ docker pull nginx@sha256:97f36d933416990a866df6f19ad21f138f5257e5ef4bd0a2041f6
 ## `nginx:1.30.9-trixie-otel`
 
 ```console
-$ docker pull nginx@sha256:2982c09e26c3fbb60f6f9c62858efca6da4c20e040370d05b20855d278bc862d
+$ docker pull nginx@sha256:f060d34d9bddefeb709d3a351821483295bf487d041db28dcf44b74c96963382
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29341,121 +29341,121 @@ $ docker pull nginx@sha256:3ed43390f866ada9e52c6814e47e3981c80bd9959987702a6b17b
 ### `nginx:1.30.9-trixie-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:130ab28fde6a6464310fbbd650fde81ba75afe6632f285a9638c2dfd749136e8
+$ docker pull nginx@sha256:3d094049e754620fd0822134910267a1c560f9262cff3c0687260a40e62bde78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.7 MB (68695979 bytes)**  
+-	Total Size: **65.5 MB (65467879 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e97f3cba91dda4d677dda5721b8b0031b473745c49ed85efc4426d1a20832ae0`
+-	Image ID: `sha256:a4fbfa35574d0eaa591959b9dc8ccc6ccdce292aaddc4efb70c797262a4f9be4`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b16377788c8d75936a1900d8a11be417cc8563be962c2df397f595f2672a81ce`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 3.5 MB (3474115 bytes)  
+	-	`sha256:f66df715ad7510ff3cd421f07fc1a50dc32c9464cc79475e5b8e2938cff5f185`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 3.5 MB (3473842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30.9-trixie-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e7fdb66b5fcb731dded6c84ad7b6458c7805e59955f784c57c4985b3fa64a8c5
+$ docker pull nginx@sha256:71e510871868f8217cce83f0ce556f742983bdb2d540497b37bf9bbe7a735740
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2856828 bytes)**  
+-	Total Size: **2.9 MB (2870339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0aa84a2415608d13890fdeccfd60650ac36ad8b859564e96b9441fd9c396ddf7`
+-	Image ID: `sha256:26e0bbc355cb682d1969f14b67462206c146e3e37a7f469846928356b3a5ea03`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b9a37cff0cc58c966b249deb31a523c0462d8490d7eea707c9aa61317b228ff`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 2.8 MB (2833382 bytes)  
+	-	`sha256:138bb7eccef90c03c439e0ae660b382751416464f9f8cae2a2db72bb3c850fa8`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 2.8 MB (2846894 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a82bb4eb038d24f4ad5ec5fd79b095799da820c89b0f3cc67ae3f12e23e0f36`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 23.4 KB (23446 bytes)  
+	-	`sha256:da6566cf5dc8ac556c2d804e6294bfbf81717e8fa6c0b74332d73b381b4c3fec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 23.4 KB (23445 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1.30.9-trixie-perl`
 
 ```console
-$ docker pull nginx@sha256:5c24807b2cef7773adafbb5e153ff487aff81457d1151d8e92c60111ec049cdc
+$ docker pull nginx@sha256:79fd4d10ad8e6ee19201bb22d6ff7be739c026ff0dafeabb1151463aed8f3910
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29816,112 +29816,112 @@ $ docker pull nginx@sha256:05b1f1e9628e8e7cfc4469e9c02f3a9e8d3843357f79fe326ef95
 ### `nginx:1.30.9-trixie-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:7ed0711fc850c54e6f297baafa47d4b12dea934f913de4fd8c03c1ffe14fab13
+$ docker pull nginx@sha256:970d91cffc743b3577721d97e7e7363ac382886d1f8db180d58acc5151220672
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.3 MB (77335996 bytes)**  
+-	Total Size: **74.1 MB (74108573 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d8ceca9aedd82e6d1ab70fd22d49fd1684893acd4a4aac132174ad299cfad80`
+-	Image ID: `sha256:ce1f7d1ed8132e0919586c22691baffca6ac1ec0bbd791f2af1ff04deb3ba637`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:24 GMT
+# Sat, 19 Dec 2026 03:32:42 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba240d9b6e7a0afd2ac5a1a3786f772cece5750b4175e39f28816ace9494acb5`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 12.1 MB (12114132 bytes)  
+	-	`sha256:fb07ebe197d04c3862c68e22b42ccebbd41ebfdc79a20af53e0dc007a3682408`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 12.1 MB (12114536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.30.9-trixie-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:3bb3bfa480cb795806fc919ea9ee42c295bdf1ff95d70008b2818e6013b22773
+$ docker pull nginx@sha256:1ce8587c42d212e14f331f7207fc3044d470b767a9ba5c76c8e9c8f414e6f00b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4274545 bytes)**  
+-	Total Size: **4.3 MB (4292095 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2c149d1c3cbefd6aae8191bcafcb4cbee7265d64c5077a867af3676efffb809b`
+-	Image ID: `sha256:d7eee8a79065d2cca0eefedc15e15e9b0caae62394d0ad7fe589774bad505d9d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:51da0d403cd393cdfb39babd7c019fa9aa8b373a4c6dcfccb85e25b90053c335`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 4.3 MB (4251196 bytes)  
+	-	`sha256:b8f2485b823a90c5296c9f415e3927da7f495203b869042c959e06cd5b071b58`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 4.3 MB (4268746 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8570bb42342367a69ee4e26bd89a3fe6f8bb63827863d6111538fabd293b6aa9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:32 GMT  
+	-	`sha256:0694d08d894038450d052440f1de958a65c03e14ebf65d037e21864ac9b9b640`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
 		Size: 23.3 KB (23349 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -30376,7 +30376,7 @@ $ docker pull nginx@sha256:db2468c1cbb5e6d443a1b80488a9362ce6a47a95bbff7929797a1
 ## `nginx:1.31`
 
 ```console
-$ docker pull nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+$ docker pull nginx@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30719,106 +30719,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:1.31` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -37265,7 +37265,7 @@ $ docker pull nginx@sha256:eeab477ff9eee83d6195f3a0dce0a765ef5aca94ae43057c66a71
 ## `nginx:1.31-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -37392,121 +37392,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:1.31-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1.31-perl`
 
 ```console
-$ docker pull nginx@sha256:2c42dd2543a5644c0364674f79ec22541938129c79d6216173b27563f59387d5
+$ docker pull nginx@sha256:cf19d701cfc380551f1762cf4f9d582cd81e55a17c92eb9bd2027ebdef05782d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -37867,112 +37867,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:1.31-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -38427,7 +38427,7 @@ $ docker pull nginx@sha256:1ae1594abbe495ce05d3b81f3bad8f1a494a97fd04418a04e4267
 ## `nginx:1.31-trixie`
 
 ```console
-$ docker pull nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+$ docker pull nginx@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -38770,106 +38770,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:1.31-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31-trixie` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -39300,7 +39300,7 @@ $ docker pull nginx@sha256:3e0a81fe4de8b115b1e897a430b46b6b0daac514d062642df5739
 ## `nginx:1.31-trixie-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -39427,121 +39427,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:1.31-trixie-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31-trixie-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1.31-trixie-perl`
 
 ```console
-$ docker pull nginx@sha256:2c42dd2543a5644c0364674f79ec22541938129c79d6216173b27563f59387d5
+$ docker pull nginx@sha256:cf19d701cfc380551f1762cf4f9d582cd81e55a17c92eb9bd2027ebdef05782d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -39902,112 +39902,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:1.31-trixie-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31-trixie-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -40462,7 +40462,7 @@ $ docker pull nginx@sha256:1ae1594abbe495ce05d3b81f3bad8f1a494a97fd04418a04e4267
 ## `nginx:1.31.11`
 
 ```console
-$ docker pull nginx@sha256:cacb487b866d9ff19a3c0080eff3cd5279eb9fdf7cb87a8d7b2a48670c558d05
+$ docker pull nginx@sha256:2170d9f5a3a9cf922bf9cf02f3fb5581343b331448594dbc305e0fa73dc10458
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -40803,106 +40803,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:1.31.11` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31.11` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -47243,7 +47243,7 @@ $ docker pull nginx@sha256:eeab477ff9eee83d6195f3a0dce0a765ef5aca94ae43057c66a71
 ## `nginx:1.31.11-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -47370,121 +47370,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:1.31.11-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31.11-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1.31.11-perl`
 
 ```console
-$ docker pull nginx@sha256:6afd2abd05c58f82845161d2a84ef83bd4db0bdc0fc8e2feb483552079861605
+$ docker pull nginx@sha256:b381b5c0c4d918cc418711c73a2f5df4c3a1c00f1116ea6c4e428bc526244e19
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -47843,112 +47843,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:1.31.11-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31.11-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -48291,7 +48291,7 @@ $ docker pull nginx@sha256:1ae1594abbe495ce05d3b81f3bad8f1a494a97fd04418a04e4267
 ## `nginx:1.31.11-trixie`
 
 ```console
-$ docker pull nginx@sha256:cacb487b866d9ff19a3c0080eff3cd5279eb9fdf7cb87a8d7b2a48670c558d05
+$ docker pull nginx@sha256:2170d9f5a3a9cf922bf9cf02f3fb5581343b331448594dbc305e0fa73dc10458
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -48632,106 +48632,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:1.31.11-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31.11-trixie` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -49056,7 +49056,7 @@ $ docker pull nginx@sha256:3e0a81fe4de8b115b1e897a430b46b6b0daac514d062642df5739
 ## `nginx:1.31.11-trixie-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -49183,121 +49183,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:1.31.11-trixie-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31.11-trixie-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:1.31.11-trixie-perl`
 
 ```console
-$ docker pull nginx@sha256:6afd2abd05c58f82845161d2a84ef83bd4db0bdc0fc8e2feb483552079861605
+$ docker pull nginx@sha256:b381b5c0c4d918cc418711c73a2f5df4c3a1c00f1116ea6c4e428bc526244e19
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -49656,112 +49656,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:1.31.11-trixie-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:1.31.11-trixie-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -56120,7 +56120,7 @@ $ docker pull nginx@sha256:eeab477ff9eee83d6195f3a0dce0a765ef5aca94ae43057c66a71
 ## `nginx:latest`
 
 ```console
-$ docker pull nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+$ docker pull nginx@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -56463,106 +56463,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:latest` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -56993,7 +56993,7 @@ $ docker pull nginx@sha256:3e0a81fe4de8b115b1e897a430b46b6b0daac514d062642df5739
 ## `nginx:mainline`
 
 ```console
-$ docker pull nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+$ docker pull nginx@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -57336,106 +57336,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:mainline` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:mainline` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -63882,7 +63882,7 @@ $ docker pull nginx@sha256:eeab477ff9eee83d6195f3a0dce0a765ef5aca94ae43057c66a71
 ## `nginx:mainline-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -64009,121 +64009,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:mainline-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:mainline-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:mainline-perl`
 
 ```console
-$ docker pull nginx@sha256:2c42dd2543a5644c0364674f79ec22541938129c79d6216173b27563f59387d5
+$ docker pull nginx@sha256:cf19d701cfc380551f1762cf4f9d582cd81e55a17c92eb9bd2027ebdef05782d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -64484,112 +64484,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:mainline-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:mainline-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -65044,7 +65044,7 @@ $ docker pull nginx@sha256:1ae1594abbe495ce05d3b81f3bad8f1a494a97fd04418a04e4267
 ## `nginx:mainline-trixie`
 
 ```console
-$ docker pull nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+$ docker pull nginx@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -65387,106 +65387,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:mainline-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:mainline-trixie` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -65917,7 +65917,7 @@ $ docker pull nginx@sha256:3e0a81fe4de8b115b1e897a430b46b6b0daac514d062642df5739
 ## `nginx:mainline-trixie-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -66044,121 +66044,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:mainline-trixie-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:mainline-trixie-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:mainline-trixie-perl`
 
 ```console
-$ docker pull nginx@sha256:2c42dd2543a5644c0364674f79ec22541938129c79d6216173b27563f59387d5
+$ docker pull nginx@sha256:cf19d701cfc380551f1762cf4f9d582cd81e55a17c92eb9bd2027ebdef05782d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -66519,112 +66519,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:mainline-trixie-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:mainline-trixie-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -67079,7 +67079,7 @@ $ docker pull nginx@sha256:1ae1594abbe495ce05d3b81f3bad8f1a494a97fd04418a04e4267
 ## `nginx:otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -67206,121 +67206,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:perl`
 
 ```console
-$ docker pull nginx@sha256:2c42dd2543a5644c0364674f79ec22541938129c79d6216173b27563f59387d5
+$ docker pull nginx@sha256:cf19d701cfc380551f1762cf4f9d582cd81e55a17c92eb9bd2027ebdef05782d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -67681,112 +67681,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -68241,7 +68241,7 @@ $ docker pull nginx@sha256:1ae1594abbe495ce05d3b81f3bad8f1a494a97fd04418a04e4267
 ## `nginx:stable`
 
 ```console
-$ docker pull nginx@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442
+$ docker pull nginx@sha256:c499daa883f92e2f886d62c5b77b4ed276616f4daa180ad7e186105ebf3dd033
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -68584,107 +68584,107 @@ $ docker pull nginx@sha256:849078c19cd960c097c8debb63dfe654b3eba2101917232df9f7c
 ### `nginx:stable` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa
+$ docker pull nginx@sha256:61141230219b39ef567c349069cc06a6b0a0a4e6da8c09daf3cd69ebc24e77dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.2 MB (65221864 bytes)**  
+-	Total Size: **62.0 MB (61994037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8`
+-	Image ID: `sha256:35eb155548afde901d2f53a53b0f95da6faf78581b3aa6dc41c98709476c0317`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:stable` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:7bfb80dc1bfd07a61e086681c697eab41a8ecc9523f8719b9a72f288796e4d7b
+$ docker pull nginx@sha256:3625f426dc4153e17db1aacf2d726a94855ed00ac78f04df7fb292498ed1a1d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2855793 bytes)**  
+-	Total Size: **2.9 MB (2869704 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aea7bd1ed84955840bfce605943e9fedf9788b042ef9f40c7f06c12ef23f4ac6`
+-	Image ID: `sha256:891618ae310a360bef7b44b7e0e7b030abdd5bed951ef12d3c78ff269bb94342`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aaf2309713aa3df023e263df5992a8fbfbeb7cfa010fd569c78c3d9540167d7f`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 2.8 MB (2821724 bytes)  
+	-	`sha256:ad25ab2771cf470d469b5bece98fb09884ce40dae997435f52e633a9d600523f`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 2.8 MB (2835633 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0864c8c54ec936419ea75fe4becc12f93365286b88af8ad1999f33ab516b9a51`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 34.1 KB (34069 bytes)  
+	-	`sha256:5c734344efa17bf23cad6764e5b5cd821f3280d11488297147193b5385c5cf69`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 34.1 KB (34071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nginx:stable` - linux; 386
@@ -75130,7 +75130,7 @@ $ docker pull nginx@sha256:fb3c27f7480ad4f9ed613d89f2b1922368acc9263c197a2f446bc
 ## `nginx:stable-otel`
 
 ```console
-$ docker pull nginx@sha256:2982c09e26c3fbb60f6f9c62858efca6da4c20e040370d05b20855d278bc862d
+$ docker pull nginx@sha256:f060d34d9bddefeb709d3a351821483295bf487d041db28dcf44b74c96963382
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -75257,121 +75257,121 @@ $ docker pull nginx@sha256:3ed43390f866ada9e52c6814e47e3981c80bd9959987702a6b17b
 ### `nginx:stable-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:130ab28fde6a6464310fbbd650fde81ba75afe6632f285a9638c2dfd749136e8
+$ docker pull nginx@sha256:3d094049e754620fd0822134910267a1c560f9262cff3c0687260a40e62bde78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.7 MB (68695979 bytes)**  
+-	Total Size: **65.5 MB (65467879 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e97f3cba91dda4d677dda5721b8b0031b473745c49ed85efc4426d1a20832ae0`
+-	Image ID: `sha256:a4fbfa35574d0eaa591959b9dc8ccc6ccdce292aaddc4efb70c797262a4f9be4`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b16377788c8d75936a1900d8a11be417cc8563be962c2df397f595f2672a81ce`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 3.5 MB (3474115 bytes)  
+	-	`sha256:f66df715ad7510ff3cd421f07fc1a50dc32c9464cc79475e5b8e2938cff5f185`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 3.5 MB (3473842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:stable-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e7fdb66b5fcb731dded6c84ad7b6458c7805e59955f784c57c4985b3fa64a8c5
+$ docker pull nginx@sha256:71e510871868f8217cce83f0ce556f742983bdb2d540497b37bf9bbe7a735740
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2856828 bytes)**  
+-	Total Size: **2.9 MB (2870339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0aa84a2415608d13890fdeccfd60650ac36ad8b859564e96b9441fd9c396ddf7`
+-	Image ID: `sha256:26e0bbc355cb682d1969f14b67462206c146e3e37a7f469846928356b3a5ea03`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b9a37cff0cc58c966b249deb31a523c0462d8490d7eea707c9aa61317b228ff`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 2.8 MB (2833382 bytes)  
+	-	`sha256:138bb7eccef90c03c439e0ae660b382751416464f9f8cae2a2db72bb3c850fa8`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 2.8 MB (2846894 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a82bb4eb038d24f4ad5ec5fd79b095799da820c89b0f3cc67ae3f12e23e0f36`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 23.4 KB (23446 bytes)  
+	-	`sha256:da6566cf5dc8ac556c2d804e6294bfbf81717e8fa6c0b74332d73b381b4c3fec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 23.4 KB (23445 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:stable-perl`
 
 ```console
-$ docker pull nginx@sha256:5c24807b2cef7773adafbb5e153ff487aff81457d1151d8e92c60111ec049cdc
+$ docker pull nginx@sha256:79fd4d10ad8e6ee19201bb22d6ff7be739c026ff0dafeabb1151463aed8f3910
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -75732,112 +75732,112 @@ $ docker pull nginx@sha256:05b1f1e9628e8e7cfc4469e9c02f3a9e8d3843357f79fe326ef95
 ### `nginx:stable-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:7ed0711fc850c54e6f297baafa47d4b12dea934f913de4fd8c03c1ffe14fab13
+$ docker pull nginx@sha256:970d91cffc743b3577721d97e7e7363ac382886d1f8db180d58acc5151220672
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.3 MB (77335996 bytes)**  
+-	Total Size: **74.1 MB (74108573 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d8ceca9aedd82e6d1ab70fd22d49fd1684893acd4a4aac132174ad299cfad80`
+-	Image ID: `sha256:ce1f7d1ed8132e0919586c22691baffca6ac1ec0bbd791f2af1ff04deb3ba637`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:24 GMT
+# Sat, 19 Dec 2026 03:32:42 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba240d9b6e7a0afd2ac5a1a3786f772cece5750b4175e39f28816ace9494acb5`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 12.1 MB (12114132 bytes)  
+	-	`sha256:fb07ebe197d04c3862c68e22b42ccebbd41ebfdc79a20af53e0dc007a3682408`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 12.1 MB (12114536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:stable-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:3bb3bfa480cb795806fc919ea9ee42c295bdf1ff95d70008b2818e6013b22773
+$ docker pull nginx@sha256:1ce8587c42d212e14f331f7207fc3044d470b767a9ba5c76c8e9c8f414e6f00b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4274545 bytes)**  
+-	Total Size: **4.3 MB (4292095 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2c149d1c3cbefd6aae8191bcafcb4cbee7265d64c5077a867af3676efffb809b`
+-	Image ID: `sha256:d7eee8a79065d2cca0eefedc15e15e9b0caae62394d0ad7fe589774bad505d9d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:51da0d403cd393cdfb39babd7c019fa9aa8b373a4c6dcfccb85e25b90053c335`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 4.3 MB (4251196 bytes)  
+	-	`sha256:b8f2485b823a90c5296c9f415e3927da7f495203b869042c959e06cd5b071b58`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 4.3 MB (4268746 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8570bb42342367a69ee4e26bd89a3fe6f8bb63827863d6111538fabd293b6aa9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:32 GMT  
+	-	`sha256:0694d08d894038450d052440f1de958a65c03e14ebf65d037e21864ac9b9b640`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
 		Size: 23.3 KB (23349 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -76292,7 +76292,7 @@ $ docker pull nginx@sha256:db2468c1cbb5e6d443a1b80488a9362ce6a47a95bbff7929797a1
 ## `nginx:stable-trixie`
 
 ```console
-$ docker pull nginx@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442
+$ docker pull nginx@sha256:c499daa883f92e2f886d62c5b77b4ed276616f4daa180ad7e186105ebf3dd033
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -76635,107 +76635,107 @@ $ docker pull nginx@sha256:849078c19cd960c097c8debb63dfe654b3eba2101917232df9f7c
 ### `nginx:stable-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa
+$ docker pull nginx@sha256:61141230219b39ef567c349069cc06a6b0a0a4e6da8c09daf3cd69ebc24e77dc
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.2 MB (65221864 bytes)**  
+-	Total Size: **62.0 MB (61994037 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6dfe00e016876adf9ce0e1c01ebfd9cec05bdfc3401fd84b70947c7882bc49b8`
+-	Image ID: `sha256:35eb155548afde901d2f53a53b0f95da6faf78581b3aa6dc41c98709476c0317`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:stable-trixie` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:7bfb80dc1bfd07a61e086681c697eab41a8ecc9523f8719b9a72f288796e4d7b
+$ docker pull nginx@sha256:3625f426dc4153e17db1aacf2d726a94855ed00ac78f04df7fb292498ed1a1d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2855793 bytes)**  
+-	Total Size: **2.9 MB (2869704 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aea7bd1ed84955840bfce605943e9fedf9788b042ef9f40c7f06c12ef23f4ac6`
+-	Image ID: `sha256:891618ae310a360bef7b44b7e0e7b030abdd5bed951ef12d3c78ff269bb94342`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aaf2309713aa3df023e263df5992a8fbfbeb7cfa010fd569c78c3d9540167d7f`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 2.8 MB (2821724 bytes)  
+	-	`sha256:ad25ab2771cf470d469b5bece98fb09884ce40dae997435f52e633a9d600523f`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 2.8 MB (2835633 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0864c8c54ec936419ea75fe4becc12f93365286b88af8ad1999f33ab516b9a51`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 34.1 KB (34069 bytes)  
+	-	`sha256:5c734344efa17bf23cad6764e5b5cd821f3280d11488297147193b5385c5cf69`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 34.1 KB (34071 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nginx:stable-trixie` - linux; 386
@@ -77165,7 +77165,7 @@ $ docker pull nginx@sha256:97f36d933416990a866df6f19ad21f138f5257e5ef4bd0a2041f6
 ## `nginx:stable-trixie-otel`
 
 ```console
-$ docker pull nginx@sha256:2982c09e26c3fbb60f6f9c62858efca6da4c20e040370d05b20855d278bc862d
+$ docker pull nginx@sha256:f060d34d9bddefeb709d3a351821483295bf487d041db28dcf44b74c96963382
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -77292,121 +77292,121 @@ $ docker pull nginx@sha256:3ed43390f866ada9e52c6814e47e3981c80bd9959987702a6b17b
 ### `nginx:stable-trixie-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:130ab28fde6a6464310fbbd650fde81ba75afe6632f285a9638c2dfd749136e8
+$ docker pull nginx@sha256:3d094049e754620fd0822134910267a1c560f9262cff3c0687260a40e62bde78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **68.7 MB (68695979 bytes)**  
+-	Total Size: **65.5 MB (65467879 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e97f3cba91dda4d677dda5721b8b0031b473745c49ed85efc4426d1a20832ae0`
+-	Image ID: `sha256:a4fbfa35574d0eaa591959b9dc8ccc6ccdce292aaddc4efb70c797262a4f9be4`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:30 GMT
+# Sat, 19 Dec 2026 03:32:38 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b16377788c8d75936a1900d8a11be417cc8563be962c2df397f595f2672a81ce`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 3.5 MB (3474115 bytes)  
+	-	`sha256:f66df715ad7510ff3cd421f07fc1a50dc32c9464cc79475e5b8e2938cff5f185`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 3.5 MB (3473842 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:stable-trixie-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e7fdb66b5fcb731dded6c84ad7b6458c7805e59955f784c57c4985b3fa64a8c5
+$ docker pull nginx@sha256:71e510871868f8217cce83f0ce556f742983bdb2d540497b37bf9bbe7a735740
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2856828 bytes)**  
+-	Total Size: **2.9 MB (2870339 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0aa84a2415608d13890fdeccfd60650ac36ad8b859564e96b9441fd9c396ddf7`
+-	Image ID: `sha256:26e0bbc355cb682d1969f14b67462206c146e3e37a7f469846928356b3a5ea03`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b9a37cff0cc58c966b249deb31a523c0462d8490d7eea707c9aa61317b228ff`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 2.8 MB (2833382 bytes)  
+	-	`sha256:138bb7eccef90c03c439e0ae660b382751416464f9f8cae2a2db72bb3c850fa8`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 2.8 MB (2846894 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3a82bb4eb038d24f4ad5ec5fd79b095799da820c89b0f3cc67ae3f12e23e0f36`  
-		Last Modified: Wed, 09 Dec 2026 21:29:38 GMT  
-		Size: 23.4 KB (23446 bytes)  
+	-	`sha256:da6566cf5dc8ac556c2d804e6294bfbf81717e8fa6c0b74332d73b381b4c3fec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:11 GMT  
+		Size: 23.4 KB (23445 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:stable-trixie-perl`
 
 ```console
-$ docker pull nginx@sha256:5c24807b2cef7773adafbb5e153ff487aff81457d1151d8e92c60111ec049cdc
+$ docker pull nginx@sha256:79fd4d10ad8e6ee19201bb22d6ff7be739c026ff0dafeabb1151463aed8f3910
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -77767,112 +77767,112 @@ $ docker pull nginx@sha256:05b1f1e9628e8e7cfc4469e9c02f3a9e8d3843357f79fe326ef95
 ### `nginx:stable-trixie-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:7ed0711fc850c54e6f297baafa47d4b12dea934f913de4fd8c03c1ffe14fab13
+$ docker pull nginx@sha256:970d91cffc743b3577721d97e7e7363ac382886d1f8db180d58acc5151220672
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.3 MB (77335996 bytes)**  
+-	Total Size: **74.1 MB (74108573 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4d8ceca9aedd82e6d1ab70fd22d49fd1684893acd4a4aac132174ad299cfad80`
+-	Image ID: `sha256:ce1f7d1ed8132e0919586c22691baffca6ac1ec0bbd791f2af1ff04deb3ba637`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:17:38 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NGINX_VERSION=1.30.9
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:24:13 GMT
+# Sat, 19 Dec 2026 02:17:38 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:24 GMT
+# Sat, 19 Dec 2026 03:32:42 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="6f7cdf1c4f29b7a13fd3c0a75d74bd65431fb594256a21a04044145cd18e52d08d1a244fd8b3d7120b38c7a82145847ed9a0f9355af71962fe7f1d88a6658646 *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b3e876d20210cb61b06bf4ae57feca505dee314007dda4334f68ddbd6a86576`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 35.0 MB (35019221 bytes)  
+	-	`sha256:aa099f0ac723d3666088f3a428d80a9f4e79e1dfdfe4c965cb7c0bddc0dcd4d6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 31.7 MB (31705139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5322e00088fb84075655545d87c16486d7df094e616f05d7a7c93e06d58f4208`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 628.0 B  
+	-	`sha256:8d940014bb488f47558ee3beb21d7da4cac136b7a60492ffa6710cca56280e21`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 627.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b52f5c4eb9728dc5375fa5b5fe50d79731c822455038feb9e89f02b874ea67f9`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
-		Size: 965.0 B  
+	-	`sha256:84daf214f5709e3e28880ebc66142a0f26fe9281043118a0ad77bac40c5213d9`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cadf90a819722443d1d52cabf8187926b097359c2c0c2f3e61223762eb76bf56`  
-		Last Modified: Wed, 09 Dec 2026 21:24:23 GMT  
+	-	`sha256:f9c46445aa7863d6cf90d099b1451380ae46da147d0f8f79d003f301c26f6bc6`  
+		Last Modified: Sat, 19 Dec 2026 02:18:19 GMT  
 		Size: 405.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49d5ae24e6675357e5a941c919b1370b628e6daa626b458e874e9183e7769bb2`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.2 KB (1211 bytes)  
+	-	`sha256:54232bb58bd66661e9b683f6671012dca2ad2e3fd46d661575885c1b0ed658aa`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.2 KB (1212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:593cedb3ee143697ebd6351b3556e328b7d2aa6ade30457951bdbaa53d62b8a8`  
-		Last Modified: Wed, 09 Dec 2026 21:24:24 GMT  
-		Size: 1.4 KB (1400 bytes)  
+	-	`sha256:fa975ac5b116f13204095f47fe081c82f185c54b73a00592f206f466ef3c35ce`  
+		Last Modified: Sat, 19 Dec 2026 02:18:20 GMT  
+		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ba240d9b6e7a0afd2ac5a1a3786f772cece5750b4175e39f28816ace9494acb5`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 12.1 MB (12114132 bytes)  
+	-	`sha256:fb07ebe197d04c3862c68e22b42ccebbd41ebfdc79a20af53e0dc007a3682408`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 12.1 MB (12114536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:stable-trixie-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:3bb3bfa480cb795806fc919ea9ee42c295bdf1ff95d70008b2818e6013b22773
+$ docker pull nginx@sha256:1ce8587c42d212e14f331f7207fc3044d470b767a9ba5c76c8e9c8f414e6f00b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4274545 bytes)**  
+-	Total Size: **4.3 MB (4292095 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2c149d1c3cbefd6aae8191bcafcb4cbee7265d64c5077a867af3676efffb809b`
+-	Image ID: `sha256:d7eee8a79065d2cca0eefedc15e15e9b0caae62394d0ad7fe589774bad505d9d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:51da0d403cd393cdfb39babd7c019fa9aa8b373a4c6dcfccb85e25b90053c335`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 4.3 MB (4251196 bytes)  
+	-	`sha256:b8f2485b823a90c5296c9f415e3927da7f495203b869042c959e06cd5b071b58`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
+		Size: 4.3 MB (4268746 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8570bb42342367a69ee4e26bd89a3fe6f8bb63827863d6111538fabd293b6aa9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:32 GMT  
+	-	`sha256:0694d08d894038450d052440f1de958a65c03e14ebf65d037e21864ac9b9b640`  
+		Last Modified: Sat, 19 Dec 2026 03:33:23 GMT  
 		Size: 23.3 KB (23349 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -78327,7 +78327,7 @@ $ docker pull nginx@sha256:db2468c1cbb5e6d443a1b80488a9362ce6a47a95bbff7929797a1
 ## `nginx:trixie`
 
 ```console
-$ docker pull nginx@sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d
+$ docker pull nginx@sha256:068d19198541200c33403d5be08fd270ddc10aad60f0eaa8770fc05bb7a74814
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -78670,106 +78670,106 @@ $ docker pull nginx@sha256:a83e31551df5c4e2e69cbb6c2f26864dd5738b6fa834c640094ac
 ### `nginx:trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:e940aa389c7158302b6f523603e7b274bcf0e426eb4d62797fc7fea1ae54e83f
+$ docker pull nginx@sha256:daaea3103dcf90b0f91a58440e5afe1c49c35b6e02447f77116176fd6fbfeb5e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **65.6 MB (65554703 bytes)**  
+-	Total Size: **62.3 MB (62331700 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2bd2f120cd5afe23671cdd5d1fcd89a8335687d8fafae512c01c579d812f70e1`
+-	Image ID: `sha256:1884b57f82e94777f00fc05782758f4858b0675fa6c6d39946866911df1e8444`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:trixie` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:e15938393c591472cbe00e821279981af61a8cad8f5390fbde3dce2478837410
+$ docker pull nginx@sha256:15dd98797b5a17dacd939a4c2959d4e59dfb3d2f17447b43eb08a38910d97a44
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2864806 bytes)**  
+-	Total Size: **2.9 MB (2878458 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6587b100de472516779e6bdf0b39d3b498db3c76635b623c4be44de624529312`
+-	Image ID: `sha256:1173e35803250a4112ef6e2f74703a8b3ac8438db86eeb45df306f22cce85060`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5a9e653ca9067704a03ecba6e0df93e9d3317c9ba1e4d14ea41a1898db527d1b`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 2.8 MB (2829469 bytes)  
+	-	`sha256:ad6967369390a007d01b90d9ab0b9df2ce17468c4be08c028e763355bf5324fa`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 2.8 MB (2843121 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0b7c2f4203b2e01b934acfd7668f80d02d0b9fdc5520a946a43977b2a648083e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
+	-	`sha256:68f5e75f454bcb8aad8be403c5ce3fce7386131c321981b497eb542255d7782d`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
 		Size: 35.3 KB (35337 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -79200,7 +79200,7 @@ $ docker pull nginx@sha256:3e0a81fe4de8b115b1e897a430b46b6b0daac514d062642df5739
 ## `nginx:trixie-otel`
 
 ```console
-$ docker pull nginx@sha256:4579ae6a8c2dc4ea43a5a808972f0da0e55db0e15028a92335640179e1d260a3
+$ docker pull nginx@sha256:eb7d63c16a55e615b836519e1f3cad9aca658d61136872dcb7b5a294fa9af745
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -79327,121 +79327,121 @@ $ docker pull nginx@sha256:a5b5a09660d1fc4523fc0689d5c25e388f0a0216b77931f5433a1
 ### `nginx:trixie-otel` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:2922fbc140104409f31b455a5ae1b74673e0b5e26305ad320bfe0491d176e1b7
+$ docker pull nginx@sha256:ad3c4b6563c180191ce89c0437a585f54258aa0aec230457872a3e020d43d42d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **69.2 MB (69170364 bytes)**  
+-	Total Size: **65.9 MB (65947163 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c217aeb1abaacdb10572f748f810eabb2f4c61516479595cfdcd00fd6249f260`
+-	Image ID: `sha256:6b317697e99597c8ab3bb741d00f069f201487fc468dc12693f9eb8138d89ef1`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 ENV OTEL_VERSION=0.1.2
-# Wed, 09 Dec 2026 21:29:25 GMT
+# Sat, 19 Dec 2026 03:32:35 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}         nginx-module-otel=${NGINX_VERSION}+${OTEL_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-otel; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-otel             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56d4e434d9c1b9d2a22ddbd978f17a81a54b63a55c06d9ad853425286d3c46e3`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 3.6 MB (3615661 bytes)  
+	-	`sha256:ce83b4c839b9266db15b2494eb98d2eef7d41fca3e478ce41c84de0a029cb1ec`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 3.6 MB (3615463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:trixie-otel` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:0bcd052bcce70f9e13ee5d2ce15c7d0d015bf41cc0d3d319e55d75bb4a939d35
+$ docker pull nginx@sha256:7698295ffff1c6710685b8437381f41ce936eb1eead0506dce8d0b83ef568aae
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.9 MB (2865892 bytes)**  
+-	Total Size: **2.9 MB (2879147 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59af4bdeb8344841310dbc136fc7dfb0de50e90769be1716e2bf1000a2b8e532`
+-	Image ID: `sha256:d2d784a8d72fa140efc8faf4f6ac05c902e4a8aa2f5795fa5f76abe2eb06cffd`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cb336b69736c25e2602ccb2583bc17ad4fefa4b0b7fc639c5ef3bfbe3bfaf79c`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
-		Size: 2.8 MB (2841155 bytes)  
+	-	`sha256:4bb39130d37229dce418583660fb76427c10152ea2941fc972f943d7176b32f2`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
+		Size: 2.9 MB (2854410 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1d54f66c5edbf18552be4c3547c917bd544133d504d1ec447a8a9d590d0104c9`  
-		Last Modified: Wed, 09 Dec 2026 21:29:33 GMT  
+	-	`sha256:dfa4d73a9ab88a96f9f7906162895755efbd1c229eb0d44d4af2fce2c1ba313c`  
+		Last Modified: Sat, 19 Dec 2026 03:33:15 GMT  
 		Size: 24.7 KB (24737 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `nginx:trixie-perl`
 
 ```console
-$ docker pull nginx@sha256:2c42dd2543a5644c0364674f79ec22541938129c79d6216173b27563f59387d5
+$ docker pull nginx@sha256:cf19d701cfc380551f1762cf4f9d582cd81e55a17c92eb9bd2027ebdef05782d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -79802,112 +79802,112 @@ $ docker pull nginx@sha256:5861113663420a1e23d4bb8954c7a94538b9054a210b3504680ba
 ### `nginx:trixie-perl` - linux; arm64 variant v8
 
 ```console
-$ docker pull nginx@sha256:a42868548714e8c741461e943bacc6b3bfa99a954eaeebc3846107e6cd40099f
+$ docker pull nginx@sha256:45d3f0042ffe6e73cf184e0234ecca21f0c7df902e58fda6b80baf982f7ad34a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.7 MB (77670420 bytes)**  
+-	Total Size: **74.4 MB (74447099 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c0897c4c0a6544a4034b7b51f44509777eee775f9d4f8a8e188b56d9baf8494d`
+-	Image ID: `sha256:aec7de13cc5396bd70f16deebaadf61474d074396a032895862e2d9a56e540a5`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["nginx","-g","daemon off;"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:13:17 GMT
 LABEL maintainer=NGINX Docker Maintainers <docker-maint@nginx.com>
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NGINX_VERSION=1.31.11
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_VERSION=1.0.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV NJS_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV ACME_VERSION=0.4.2
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV PKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENV DYNPKG_RELEASE=1~trixie
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 RUN set -x     && groupadd --system --gid 101 nginx     && useradd --system --gid nginx --no-create-home --home /nonexistent --comment "nginx user" --shell /bin/false --uid 101 nginx     && apt-get update     && apt-get install --no-install-recommends --no-install-suggests -y gnupg1 ca-certificates     &&     NGINX_GPGKEYS="573BFD6B3D8FBC641079A6ABABF5BD827BD9BF62 8540A6F18833A80E9C1653A42FD21310B49F6B46 9E9BE90EACBCDE69FE9B204CBCDCD8A38D88A2B3";     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     export GNUPGHOME="$(mktemp -d)";     found='';     for NGINX_GPGKEY in $NGINX_GPGKEYS; do     for server in         hkp://keyserver.ubuntu.com:80         pgp.mit.edu     ; do         echo "Fetching GPG key $NGINX_GPGKEY from $server";         gpg1 --batch --keyserver "$server" --keyserver-options timeout=10 --recv-keys "$NGINX_GPGKEY" && found=yes && break;     done;     test -z "$found" && echo >&2 "error: failed to fetch GPG key $NGINX_GPGKEY" && exit 1;     done;     gpg1 --batch --export $NGINX_GPGKEYS > "$NGINX_GPGKEY_PATH" ;     rm -rf "$GNUPGHOME";     apt-get remove --purge --auto-remove -y gnupg1 && rm -rf /var/lib/apt/lists/*     && dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 cargo                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && export CARGO_HOME="$tempDir/.cargo"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in base module-geoip module-image-filter module-njs module-xslt module-acme; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make base module-geoip module-image-filter module-njs module-xslt module-acme             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi     && ln -sf /dev/stdout /var/log/nginx/access.log     && ln -sf /dev/stderr /var/log/nginx/error.log     && mkdir /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 10-listen-on-ipv6-by-default.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 15-local-resolvers.envsh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 20-envsubst-on-templates.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 COPY 30-tune-worker-processes.sh /docker-entrypoint.d # buildkit
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 EXPOSE map[80/tcp:{}]
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 STOPSIGNAL SIGQUIT
-# Wed, 09 Dec 2026 21:23:15 GMT
+# Sat, 19 Dec 2026 02:13:17 GMT
 CMD ["nginx" "-g" "daemon off;"]
-# Wed, 09 Dec 2026 21:29:21 GMT
+# Sat, 19 Dec 2026 03:32:40 GMT
 RUN set -x;     NGINX_GPGKEY_PATH=/etc/apt/keyrings/nginx-archive-keyring.gpg;     dpkgArch="$(dpkg --print-architecture)"     && nginxPackages="         nginx=${NGINX_VERSION}-${PKG_RELEASE}         nginx-module-xslt=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-geoip=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-image-filter=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-perl=${NGINX_VERSION}-${DYNPKG_RELEASE}         nginx-module-njs=${NGINX_VERSION}+${NJS_VERSION}-${NJS_RELEASE}         nginx-module-acme=${NGINX_VERSION}+${ACME_VERSION}-${PKG_RELEASE}     "     && case "$dpkgArch" in         amd64|arm64)             echo "deb [signed-by=$NGINX_GPGKEY_PATH] https://nginx.org/packages/mainline/debian/ trixie nginx" >> /etc/apt/sources.list.d/nginx.list             && apt-get update             ;;         *)             tempDir="$(mktemp -d)"             && chmod 777 "$tempDir"                         && savedAptMark="$(apt-mark showmanual)"                         && apt-get update             && apt-get install --no-install-recommends --no-install-suggests -y                 curl                 devscripts                 equivs                 git                 libxml2-utils                 lsb-release                 xsltproc             && (                 cd "$tempDir"                 && REVISION="${NGINX_VERSION}-${PKG_RELEASE}"                 && REVISION=${REVISION%~*}                 && curl -f -L -O https://github.com/nginx/pkg-oss/archive/${REVISION}.tar.gz                 && PKGOSSCHECKSUM="f7147a0886d037c75b36f0637a973beb07bf93ff34dea2c6d817f0272ae0d1814b5fa25aa8cc46dc7c57f91d5a7804f58dc1eac5813701ecd78654a88bcc563c *${REVISION}.tar.gz"                 && if [ "$(openssl sha512 -r ${REVISION}.tar.gz)" = "$PKGOSSCHECKSUM" ]; then                     echo "pkg-oss tarball checksum verification succeeded!";                 else                     echo "pkg-oss tarball checksum verification failed!";                     exit 1;                 fi                 && tar xzvf ${REVISION}.tar.gz                 && cd pkg-oss-${REVISION}                 && cd debian                 && for target in module-perl; do                     make rules-$target;                     mk-build-deps --install --tool="apt-get -o Debug::pkgProblemResolver=yes --no-install-recommends --yes"                         debuild-$target/nginx-$NGINX_VERSION/debian/control;                 done                 && make module-perl             )                         && apt-mark showmanual | xargs apt-mark auto > /dev/null             && { [ -z "$savedAptMark" ] || apt-mark manual $savedAptMark; }                         && ls -lAFh "$tempDir"             && ( cd "$tempDir" && dpkg-scanpackages . > Packages )             && grep '^Package: ' "$tempDir/Packages"             && echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list             && apt-get -o Acquire::GzipIndexes=false update             ;;     esac         && apt-get install --no-install-recommends --no-install-suggests -y                         $nginxPackages                         gettext-base                         curl     && apt-get remove --purge --auto-remove -y && rm -rf /var/lib/apt/lists/* /etc/apt/sources.list.d/nginx.list         && if [ -n "$tempDir" ]; then         apt-get purge -y --auto-remove         && rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list;     fi # buildkit
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a399d90a2e0a8606eebd4bb81b7c64f409010d5ca1b5cb53d675e666b6db94e`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 35.4 MB (35352059 bytes)  
+	-	`sha256:7a09c33d224190fa849f7920d9899521455123cb951682f5400a34ef8e4c4a5c`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 32.0 MB (32042804 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:696f6437562b75f321ba8c1ea2e7e3f9b34e6d146789f45553b708b338ea1088`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 629.0 B  
+	-	`sha256:ec9e70dea35324eaa9bc094fecde729e7b98c3b02fda3348cca7f8e158159bb0`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 628.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b951627cd89747aa71a8fbc14d11ceac4ad47986b2be7b15e530ab8ec32f942`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 965.0 B  
+	-	`sha256:121faf100a81348abf3942b24f2dabc5954a8a053ebbd89ac1a28fe4c0356e4a`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 964.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:118187a78cd252c84e1ad80dc15f8aca2d8d0aff8b5ec2911e8f1df48e41bc16`  
-		Last Modified: Wed, 09 Dec 2026 21:23:27 GMT  
-		Size: 405.0 B  
+	-	`sha256:a051e6fccb6906c4c040abbf2d73ec259a17f19ddcf0dc7065ac061100bb8537`  
+		Last Modified: Sat, 19 Dec 2026 02:13:54 GMT  
+		Size: 404.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cae7190b99c98e71f0f6ce00a2fa4b5d678787debc021ac828478605cfb3042`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
-		Size: 1.2 KB (1212 bytes)  
+	-	`sha256:b766d2bdb7de53db4d2815e4f0d843335c22e5a0d33d9d229d1a831cda4b9115`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
+		Size: 1.2 KB (1210 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aebbca1ec12c27789a0a5342f5d24c72d2851b8092e3aa85a85487db0f823a0`  
-		Last Modified: Wed, 09 Dec 2026 21:23:28 GMT  
+	-	`sha256:cf7337683f4d7487c1d8990f9a2d45ee7bf8903157af93361203c03edb497bda`  
+		Last Modified: Sat, 19 Dec 2026 02:13:55 GMT  
 		Size: 1.4 KB (1399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a518be6d4162d34fe38679b5ca447addb834a597df05f21fe0d6e5cc85b95e08`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 12.1 MB (12115717 bytes)  
+	-	`sha256:50013b411fca64e8c5b111c5059ff36b5d4fe8f99a024edd449ec2d215aa418e`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 12.1 MB (12115399 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nginx:trixie-perl` - unknown; unknown
 
 ```console
-$ docker pull nginx@sha256:5d7cccda2d468b234a315ebfade18cdde05b5689eb61724d285f65a7ab1290e2
+$ docker pull nginx@sha256:fe424c2b63ade050104ba8d004e0a044be9ef040746e52324c2688b964742459
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.3 MB (4283613 bytes)**  
+-	Total Size: **4.3 MB (4300906 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7003dc28c3df0a494e890808d07634b1dcf44941c6448c145d2ef683654ffb43`
+-	Image ID: `sha256:239befd1a7967f0d99581eca8cebb1d14190387baadbccc7a45bfe17ad2db335`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:99fde38c392579c8bbffe35a423d4e8fd5f21d0662914b807ae39b3f9bf072da`  
-		Last Modified: Wed, 09 Dec 2026 21:29:31 GMT  
-		Size: 4.3 MB (4258969 bytes)  
+	-	`sha256:6aecb7953599b26574a3438f825471b6f1efe236e17e7cc2164bb37fe540ac27`  
+		Last Modified: Sat, 19 Dec 2026 03:33:22 GMT  
+		Size: 4.3 MB (4276262 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e94876545ef0f123ec5a74514524f2f0d9dc9b89f21ea323ca9b9e7dc946de6e`  
-		Last Modified: Wed, 09 Dec 2026 21:29:30 GMT  
+	-	`sha256:5378300eee6c3bd25e434a1cf4e0d9762a5059a185ae61d05ff2ae2e9356ef7f`  
+		Last Modified: Sat, 19 Dec 2026 03:33:21 GMT  
 		Size: 24.6 KB (24644 bytes)  
 		MIME: application/vnd.in-toto+json
 
