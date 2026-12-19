@@ -13,7 +13,7 @@
 ## `nim:2`
 
 ```console
-$ docker pull nim@sha256:fbbdea44fe45a0b4880207f013b5bc590dc64b1a416306a38adf524549021b63
+$ docker pull nim@sha256:fc897e65ebabb903bf93f72c5e63f3fe6d11b79ba95a75ab843310507a439321
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -105,76 +105,76 @@ $ docker pull nim@sha256:f7bc97e123ce6db4b72fdca2922e9e79179a87b3a3f48c778bd933d
 ### `nim:2` - linux; arm variant v7
 
 ```console
-$ docker pull nim@sha256:292038ff705dd0931f6d97dcef7ec06854b85d42f75cd6173b93d25ed0476965
+$ docker pull nim@sha256:74fa4854f43d4faa9e9eee19af136aadff7ad097cddd296c8e54c30b21aaeead
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.4 MB (172371458 bytes)**  
+-	Total Size: **167.8 MB (167798463 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8faf7b8bf07d464609f67eff5a4c401cf83c6490b095548a1c32e182f5de0bad`
+-	Image ID: `sha256:e60751b4d25337ef9d5e1cfeb389226edf7b7dbc4d63cc82ec1854fa3e08c6eb`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:23:34 GMT
 RUN set -eux;   apt-get update;   apt-get install -y --no-install-recommends     gcc     g++     libc6-dev     git     ca-certificates     openssl     curl     xz-utils     libpcre3-dev libpcre3   ;   rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV NIM_VERSION=2.4.4
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/root/.nimble/bin:/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 WORKDIR /tmp
-# Tue, 15 Dec 2026 19:36:17 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 RUN set -eux;   dpkgArch="$(dpkg --print-architecture)";   case "${dpkgArch}" in     amd64) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x64.tar.xz'; sha256='8b6b8f7c633d2dd90051dbf22ab3b7cbac24a59d33dcf9a6426dceac2ac4ecd2' ;;     arm64) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_arm64.tar.xz'; sha256='b951de829180147c75f53cc253b0e10129a538d986de26d11096412612df879b' ;;     i386) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x32.tar.xz'; sha256='5384c0a11385a1f105e4c3f441cad9574bc49a50299434792004103654610b02' ;;     armhf) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_armv7l.tar.xz'; sha256='4cb83bdb4d603cf6d31f1976934bc3254d20ff3dec717b7cbe8d211549c70173' ;;     *) echo >&2 "error: unsupported architecture: ${dpkgArch}"; exit 1 ;;   esac;   curl --fail --location "$url" --output nim.tar.xz;   echo "$sha256 *nim.tar.xz" | sha256sum --check --strict -;   mkdir -p /opt/nim;   tar -xJf nim.tar.xz --strip-components=1 --directory /opt/nim "nim-2.4.4";   rm nim.tar.xz;   nim --version # buildkit
-# Tue, 15 Dec 2026 19:36:18 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 WORKDIR /usr/src/app
-# Tue, 15 Dec 2026 19:36:18 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:dbe4636f037e07987ed4c9269c75a4aa8678e0b031a1905bc2239bdd57cdf136`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 24.0 MB (23961330 bytes)  
+	-	`sha256:a126e0a0ce2b104ead657bb5f53a33d62e864479a04749d8b19c47b0d5aaceb9`  
+		Last Modified: Sat, 19 Dec 2026 01:15:04 GMT  
+		Size: 24.0 MB (23965348 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce1e1380619f2fca23e0e2efc576fe084c4874111ecd180dd4ac87e0c1b1bec4`  
-		Last Modified: Tue, 15 Dec 2026 19:36:32 GMT  
-		Size: 93.6 MB (93587284 bytes)  
+	-	`sha256:295c8fc83962246a29bcfbbc535803b10f724df4fa581b8484f2b108cd27e31d`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 89.0 MB (89010286 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c350a22bc1056de9fb3c6b70e8154ff846145bd48c445d98e4ee12ad6f5bcfc6`  
-		Last Modified: Tue, 15 Dec 2026 19:36:31 GMT  
-		Size: 54.8 MB (54822680 bytes)  
+	-	`sha256:3e116a33bac43afc4fc43cf9b6d43fe21d2413c915bb42ef3d5ef342ff05ed5b`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 54.8 MB (54822665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26eef76614909385cc55c1c3b02ce4580be775254b601e1002cc4f7dc1e62c39`  
-		Last Modified: Tue, 15 Dec 2026 19:36:29 GMT  
+	-	`sha256:5ec232607dbfd19052165abb1625e27a4e65a1a21e812c6c63e3a5c82525f2e3`  
+		Last Modified: Sat, 19 Dec 2026 02:23:50 GMT  
 		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nim:2` - unknown; unknown
 
 ```console
-$ docker pull nim@sha256:70d5021879bb8767d977ab5e4ddad91cc4d16fcdaab6dde834d2f4e81f10e134
+$ docker pull nim@sha256:a6a74107198ae8d5a8b59580a0cb5002607de6802a723c6b31dcbf38eea2322f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **14.5 KB (14517 bytes)**  
+-	Total Size: **14.5 KB (14518 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da965eb1f2e8edd6f1871b18828355d54b369c8fd2b733c04ea0c52b0fc323d4`
+-	Image ID: `sha256:a0cce85658c013bb467bdb06ec90fb95043abf6bd094091954b1473f8f216b82`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8969779e45058992bc64fe36506e90199157c1e0ac214a045ea8fc29c2ec4380`  
-		Last Modified: Tue, 15 Dec 2026 19:36:29 GMT  
-		Size: 14.5 KB (14517 bytes)  
+	-	`sha256:651fd0e30288940e76ae8d3ea69952af8676dc1fbe9077f011fa72faeb283838`  
+		Last Modified: Sat, 19 Dec 2026 02:23:49 GMT  
+		Size: 14.5 KB (14518 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nim:2` - linux; arm64 variant v8
@@ -330,7 +330,7 @@ $ docker pull nim@sha256:9f4d56e7adb465242fe1c520576f61f9efed02671f91967b07f00ba
 ## `nim:2.2`
 
 ```console
-$ docker pull nim@sha256:df699df5bbe152a60a98fb976899d46d9d2344bfc25741432cec35fe65279130
+$ docker pull nim@sha256:b5417f1000da5167acb88cae9f3f42803de3b9c8b2f4e16ceeee88a44ac0bf9d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -422,75 +422,75 @@ $ docker pull nim@sha256:85b475fa707c404f6813bd033ee8b1bdce7d1efedaf0f11bc6e8067
 ### `nim:2.2` - linux; arm variant v7
 
 ```console
-$ docker pull nim@sha256:daa50c0f8c49c2d290fb02a3ce55672f57d5f5d8f4bd045616bb6ef31cb5298a
+$ docker pull nim@sha256:d24fcac2c2cdc68de33fd58adda6c433a0dd99f33a9a94862e9536076fb882d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145384691 bytes)**  
+-	Total Size: **145.4 MB (145388520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:226d164dd5fad8d18b6cf479c63c98812f823f7552150241ec9cb03c057a17ce`
+-	Image ID: `sha256:3994ceb33cdc48eb90cb47adba7886803935e4e6c280d290b50f45f0f0c144c9`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:23:34 GMT
 RUN set -eux;   apt-get update;   apt-get install -y --no-install-recommends     gcc     g++     libc6-dev     git     ca-certificates     openssl     curl     xz-utils     libpcre3-dev libpcre3   ;   rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV NIM_VERSION=2.2.14
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/root/.nimble/bin:/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 WORKDIR /tmp
-# Tue, 24 Nov 2026 04:22:35 GMT
+# Sat, 19 Dec 2026 02:24:01 GMT
 RUN set -eux;   dpkgArch="$(dpkg --print-architecture)";   case "${dpkgArch}" in     amd64) url='https://github.com/nim-lang/nightlies/releases/download/2026-10-28-version-2-2-c5c2337564e347bb8252a510c79a74817a670231/nim-2.2.14-linux_x64.tar.xz'; sha256='c1cbd106f9ff0c856e38abebd0ac9503c23aa3393174fcfc3307ee3b2bfe909a' ;;     arm64) url='https://github.com/nim-lang/nightlies/releases/download/2026-10-28-version-2-2-c5c2337564e347bb8252a510c79a74817a670231/nim-2.2.14-linux_arm64.tar.xz'; sha256='74c03927d88f935a9acf18576d599eceb3d6f6bd1f7a4d267675c4b6007b901f' ;;     i386) url='https://github.com/nim-lang/nightlies/releases/download/2026-10-28-version-2-2-c5c2337564e347bb8252a510c79a74817a670231/nim-2.2.14-linux_x32.tar.xz'; sha256='0d91cd7e71db216ef880c309450f2878e5ac10478b014ab63e00f063e93dcc57' ;;     armhf) url='https://github.com/nim-lang/nightlies/releases/download/2026-10-28-version-2-2-c5c2337564e347bb8252a510c79a74817a670231/nim-2.2.14-linux_armv7l.tar.xz'; sha256='3852e6b15e0182a3643987b59efe1bb4cf7206ab7a247b9670654304492bd7c2' ;;     *) echo >&2 "error: unsupported architecture: ${dpkgArch}"; exit 1 ;;   esac;   curl --fail --location "$url" --output nim.tar.xz;   echo "$sha256 *nim.tar.xz" | sha256sum --check --strict -;   mkdir -p /opt/nim;   tar -xJf nim.tar.xz --strip-components=1 --directory /opt/nim "nim-2.2.14";   rm nim.tar.xz;   nim --version # buildkit
-# Tue, 24 Nov 2026 04:22:35 GMT
+# Sat, 19 Dec 2026 02:24:01 GMT
 WORKDIR /usr/src/app
-# Tue, 24 Nov 2026 04:22:35 GMT
+# Sat, 19 Dec 2026 02:24:01 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:dbe4636f037e07987ed4c9269c75a4aa8678e0b031a1905bc2239bdd57cdf136`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 24.0 MB (23961330 bytes)  
+	-	`sha256:a126e0a0ce2b104ead657bb5f53a33d62e864479a04749d8b19c47b0d5aaceb9`  
+		Last Modified: Sat, 19 Dec 2026 01:15:04 GMT  
+		Size: 24.0 MB (23965348 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:edf8455d6f6d4d81003022b7c6b106b3b2f7c27c33b4014a83479a8443e873fc`  
-		Last Modified: Tue, 24 Nov 2026 04:22:50 GMT  
-		Size: 89.0 MB (89010474 bytes)  
+	-	`sha256:295c8fc83962246a29bcfbbc535803b10f724df4fa581b8484f2b108cd27e31d`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 89.0 MB (89010286 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c292b687306afccedaf395b32fe77883a6ce126c5c8ec65015ced1d8c93a7d25`  
-		Last Modified: Tue, 24 Nov 2026 04:22:48 GMT  
-		Size: 32.4 MB (32412723 bytes)  
+	-	`sha256:552886ad7e7f10c90f80162ed0a699697c7b56dad5c5f054913e3aa736d35c77`  
+		Last Modified: Sat, 19 Dec 2026 02:24:09 GMT  
+		Size: 32.4 MB (32412722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:504ed9f687739c019438984caf6f0aab91db204fe3ac0299dac11c6f17819d00`  
-		Last Modified: Tue, 24 Nov 2026 04:22:47 GMT  
+	-	`sha256:89e3b9c774a444d98a4076e3370000d593256e2a28e72bec180ab73b04a115cf`  
+		Last Modified: Sat, 19 Dec 2026 02:24:09 GMT  
 		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nim:2.2` - unknown; unknown
 
 ```console
-$ docker pull nim@sha256:89c6467345d24d34ebe5a087db9817efa26c5887324c1786a2aa54b7138baf4d
+$ docker pull nim@sha256:5ac90815bd4ed7a051e1922b895922f04d6b2cc70f30cf4943dbca6fc48c20c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **13.9 KB (13947 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c9193edeae1f85ae2e408adcf65c123b39b1ab1920e77fd05ea688a71344f7d4`
+-	Image ID: `sha256:942f24a7627a497db6b5c3a82a0b46e1c2b4ad6c7b77d516bfe9b1e4f4bcd653`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aee708ff4522aead88fb042fca214b5942f8da01b1fec03d664bbc56b4f8e1f2`  
-		Last Modified: Tue, 24 Nov 2026 04:22:47 GMT  
+	-	`sha256:e5ad7463a9d6c748089176e954d16d76b087be4733a642b0026c88e979f10458`  
+		Last Modified: Sat, 19 Dec 2026 02:24:08 GMT  
 		Size: 13.9 KB (13947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -647,7 +647,7 @@ $ docker pull nim@sha256:6320e963a0bd25e1e7bf4ae24513849f4f8df2d06a14ddbf6635024
 ## `nim:2.2.14`
 
 ```console
-$ docker pull nim@sha256:df699df5bbe152a60a98fb976899d46d9d2344bfc25741432cec35fe65279130
+$ docker pull nim@sha256:b5417f1000da5167acb88cae9f3f42803de3b9c8b2f4e16ceeee88a44ac0bf9d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -739,75 +739,75 @@ $ docker pull nim@sha256:85b475fa707c404f6813bd033ee8b1bdce7d1efedaf0f11bc6e8067
 ### `nim:2.2.14` - linux; arm variant v7
 
 ```console
-$ docker pull nim@sha256:daa50c0f8c49c2d290fb02a3ce55672f57d5f5d8f4bd045616bb6ef31cb5298a
+$ docker pull nim@sha256:d24fcac2c2cdc68de33fd58adda6c433a0dd99f33a9a94862e9536076fb882d4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **145.4 MB (145384691 bytes)**  
+-	Total Size: **145.4 MB (145388520 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:226d164dd5fad8d18b6cf479c63c98812f823f7552150241ec9cb03c057a17ce`
+-	Image ID: `sha256:3994ceb33cdc48eb90cb47adba7886803935e4e6c280d290b50f45f0f0c144c9`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:23:34 GMT
 RUN set -eux;   apt-get update;   apt-get install -y --no-install-recommends     gcc     g++     libc6-dev     git     ca-certificates     openssl     curl     xz-utils     libpcre3-dev libpcre3   ;   rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV NIM_VERSION=2.2.14
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/root/.nimble/bin:/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 24 Nov 2026 04:22:32 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 WORKDIR /tmp
-# Tue, 24 Nov 2026 04:22:35 GMT
+# Sat, 19 Dec 2026 02:24:01 GMT
 RUN set -eux;   dpkgArch="$(dpkg --print-architecture)";   case "${dpkgArch}" in     amd64) url='https://github.com/nim-lang/nightlies/releases/download/2026-10-28-version-2-2-c5c2337564e347bb8252a510c79a74817a670231/nim-2.2.14-linux_x64.tar.xz'; sha256='c1cbd106f9ff0c856e38abebd0ac9503c23aa3393174fcfc3307ee3b2bfe909a' ;;     arm64) url='https://github.com/nim-lang/nightlies/releases/download/2026-10-28-version-2-2-c5c2337564e347bb8252a510c79a74817a670231/nim-2.2.14-linux_arm64.tar.xz'; sha256='74c03927d88f935a9acf18576d599eceb3d6f6bd1f7a4d267675c4b6007b901f' ;;     i386) url='https://github.com/nim-lang/nightlies/releases/download/2026-10-28-version-2-2-c5c2337564e347bb8252a510c79a74817a670231/nim-2.2.14-linux_x32.tar.xz'; sha256='0d91cd7e71db216ef880c309450f2878e5ac10478b014ab63e00f063e93dcc57' ;;     armhf) url='https://github.com/nim-lang/nightlies/releases/download/2026-10-28-version-2-2-c5c2337564e347bb8252a510c79a74817a670231/nim-2.2.14-linux_armv7l.tar.xz'; sha256='3852e6b15e0182a3643987b59efe1bb4cf7206ab7a247b9670654304492bd7c2' ;;     *) echo >&2 "error: unsupported architecture: ${dpkgArch}"; exit 1 ;;   esac;   curl --fail --location "$url" --output nim.tar.xz;   echo "$sha256 *nim.tar.xz" | sha256sum --check --strict -;   mkdir -p /opt/nim;   tar -xJf nim.tar.xz --strip-components=1 --directory /opt/nim "nim-2.2.14";   rm nim.tar.xz;   nim --version # buildkit
-# Tue, 24 Nov 2026 04:22:35 GMT
+# Sat, 19 Dec 2026 02:24:01 GMT
 WORKDIR /usr/src/app
-# Tue, 24 Nov 2026 04:22:35 GMT
+# Sat, 19 Dec 2026 02:24:01 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:dbe4636f037e07987ed4c9269c75a4aa8678e0b031a1905bc2239bdd57cdf136`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 24.0 MB (23961330 bytes)  
+	-	`sha256:a126e0a0ce2b104ead657bb5f53a33d62e864479a04749d8b19c47b0d5aaceb9`  
+		Last Modified: Sat, 19 Dec 2026 01:15:04 GMT  
+		Size: 24.0 MB (23965348 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:edf8455d6f6d4d81003022b7c6b106b3b2f7c27c33b4014a83479a8443e873fc`  
-		Last Modified: Tue, 24 Nov 2026 04:22:50 GMT  
-		Size: 89.0 MB (89010474 bytes)  
+	-	`sha256:295c8fc83962246a29bcfbbc535803b10f724df4fa581b8484f2b108cd27e31d`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 89.0 MB (89010286 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c292b687306afccedaf395b32fe77883a6ce126c5c8ec65015ced1d8c93a7d25`  
-		Last Modified: Tue, 24 Nov 2026 04:22:48 GMT  
-		Size: 32.4 MB (32412723 bytes)  
+	-	`sha256:552886ad7e7f10c90f80162ed0a699697c7b56dad5c5f054913e3aa736d35c77`  
+		Last Modified: Sat, 19 Dec 2026 02:24:09 GMT  
+		Size: 32.4 MB (32412722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:504ed9f687739c019438984caf6f0aab91db204fe3ac0299dac11c6f17819d00`  
-		Last Modified: Tue, 24 Nov 2026 04:22:47 GMT  
+	-	`sha256:89e3b9c774a444d98a4076e3370000d593256e2a28e72bec180ab73b04a115cf`  
+		Last Modified: Sat, 19 Dec 2026 02:24:09 GMT  
 		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nim:2.2.14` - unknown; unknown
 
 ```console
-$ docker pull nim@sha256:89c6467345d24d34ebe5a087db9817efa26c5887324c1786a2aa54b7138baf4d
+$ docker pull nim@sha256:5ac90815bd4ed7a051e1922b895922f04d6b2cc70f30cf4943dbca6fc48c20c4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **13.9 KB (13947 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c9193edeae1f85ae2e408adcf65c123b39b1ab1920e77fd05ea688a71344f7d4`
+-	Image ID: `sha256:942f24a7627a497db6b5c3a82a0b46e1c2b4ad6c7b77d516bfe9b1e4f4bcd653`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:aee708ff4522aead88fb042fca214b5942f8da01b1fec03d664bbc56b4f8e1f2`  
-		Last Modified: Tue, 24 Nov 2026 04:22:47 GMT  
+	-	`sha256:e5ad7463a9d6c748089176e954d16d76b087be4733a642b0026c88e979f10458`  
+		Last Modified: Sat, 19 Dec 2026 02:24:08 GMT  
 		Size: 13.9 KB (13947 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -964,7 +964,7 @@ $ docker pull nim@sha256:6320e963a0bd25e1e7bf4ae24513849f4f8df2d06a14ddbf6635024
 ## `nim:2.4`
 
 ```console
-$ docker pull nim@sha256:fbbdea44fe45a0b4880207f013b5bc590dc64b1a416306a38adf524549021b63
+$ docker pull nim@sha256:fc897e65ebabb903bf93f72c5e63f3fe6d11b79ba95a75ab843310507a439321
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1056,76 +1056,76 @@ $ docker pull nim@sha256:f7bc97e123ce6db4b72fdca2922e9e79179a87b3a3f48c778bd933d
 ### `nim:2.4` - linux; arm variant v7
 
 ```console
-$ docker pull nim@sha256:292038ff705dd0931f6d97dcef7ec06854b85d42f75cd6173b93d25ed0476965
+$ docker pull nim@sha256:74fa4854f43d4faa9e9eee19af136aadff7ad097cddd296c8e54c30b21aaeead
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.4 MB (172371458 bytes)**  
+-	Total Size: **167.8 MB (167798463 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8faf7b8bf07d464609f67eff5a4c401cf83c6490b095548a1c32e182f5de0bad`
+-	Image ID: `sha256:e60751b4d25337ef9d5e1cfeb389226edf7b7dbc4d63cc82ec1854fa3e08c6eb`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:23:34 GMT
 RUN set -eux;   apt-get update;   apt-get install -y --no-install-recommends     gcc     g++     libc6-dev     git     ca-certificates     openssl     curl     xz-utils     libpcre3-dev libpcre3   ;   rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV NIM_VERSION=2.4.4
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/root/.nimble/bin:/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 WORKDIR /tmp
-# Tue, 15 Dec 2026 19:36:17 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 RUN set -eux;   dpkgArch="$(dpkg --print-architecture)";   case "${dpkgArch}" in     amd64) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x64.tar.xz'; sha256='8b6b8f7c633d2dd90051dbf22ab3b7cbac24a59d33dcf9a6426dceac2ac4ecd2' ;;     arm64) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_arm64.tar.xz'; sha256='b951de829180147c75f53cc253b0e10129a538d986de26d11096412612df879b' ;;     i386) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x32.tar.xz'; sha256='5384c0a11385a1f105e4c3f441cad9574bc49a50299434792004103654610b02' ;;     armhf) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_armv7l.tar.xz'; sha256='4cb83bdb4d603cf6d31f1976934bc3254d20ff3dec717b7cbe8d211549c70173' ;;     *) echo >&2 "error: unsupported architecture: ${dpkgArch}"; exit 1 ;;   esac;   curl --fail --location "$url" --output nim.tar.xz;   echo "$sha256 *nim.tar.xz" | sha256sum --check --strict -;   mkdir -p /opt/nim;   tar -xJf nim.tar.xz --strip-components=1 --directory /opt/nim "nim-2.4.4";   rm nim.tar.xz;   nim --version # buildkit
-# Tue, 15 Dec 2026 19:36:18 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 WORKDIR /usr/src/app
-# Tue, 15 Dec 2026 19:36:18 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:dbe4636f037e07987ed4c9269c75a4aa8678e0b031a1905bc2239bdd57cdf136`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 24.0 MB (23961330 bytes)  
+	-	`sha256:a126e0a0ce2b104ead657bb5f53a33d62e864479a04749d8b19c47b0d5aaceb9`  
+		Last Modified: Sat, 19 Dec 2026 01:15:04 GMT  
+		Size: 24.0 MB (23965348 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce1e1380619f2fca23e0e2efc576fe084c4874111ecd180dd4ac87e0c1b1bec4`  
-		Last Modified: Tue, 15 Dec 2026 19:36:32 GMT  
-		Size: 93.6 MB (93587284 bytes)  
+	-	`sha256:295c8fc83962246a29bcfbbc535803b10f724df4fa581b8484f2b108cd27e31d`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 89.0 MB (89010286 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c350a22bc1056de9fb3c6b70e8154ff846145bd48c445d98e4ee12ad6f5bcfc6`  
-		Last Modified: Tue, 15 Dec 2026 19:36:31 GMT  
-		Size: 54.8 MB (54822680 bytes)  
+	-	`sha256:3e116a33bac43afc4fc43cf9b6d43fe21d2413c915bb42ef3d5ef342ff05ed5b`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 54.8 MB (54822665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26eef76614909385cc55c1c3b02ce4580be775254b601e1002cc4f7dc1e62c39`  
-		Last Modified: Tue, 15 Dec 2026 19:36:29 GMT  
+	-	`sha256:5ec232607dbfd19052165abb1625e27a4e65a1a21e812c6c63e3a5c82525f2e3`  
+		Last Modified: Sat, 19 Dec 2026 02:23:50 GMT  
 		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nim:2.4` - unknown; unknown
 
 ```console
-$ docker pull nim@sha256:70d5021879bb8767d977ab5e4ddad91cc4d16fcdaab6dde834d2f4e81f10e134
+$ docker pull nim@sha256:a6a74107198ae8d5a8b59580a0cb5002607de6802a723c6b31dcbf38eea2322f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **14.5 KB (14517 bytes)**  
+-	Total Size: **14.5 KB (14518 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da965eb1f2e8edd6f1871b18828355d54b369c8fd2b733c04ea0c52b0fc323d4`
+-	Image ID: `sha256:a0cce85658c013bb467bdb06ec90fb95043abf6bd094091954b1473f8f216b82`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8969779e45058992bc64fe36506e90199157c1e0ac214a045ea8fc29c2ec4380`  
-		Last Modified: Tue, 15 Dec 2026 19:36:29 GMT  
-		Size: 14.5 KB (14517 bytes)  
+	-	`sha256:651fd0e30288940e76ae8d3ea69952af8676dc1fbe9077f011fa72faeb283838`  
+		Last Modified: Sat, 19 Dec 2026 02:23:49 GMT  
+		Size: 14.5 KB (14518 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nim:2.4` - linux; arm64 variant v8
@@ -1281,7 +1281,7 @@ $ docker pull nim@sha256:9f4d56e7adb465242fe1c520576f61f9efed02671f91967b07f00ba
 ## `nim:2.4.2`
 
 ```console
-$ docker pull nim@sha256:038c4c5e243336f1cc5ee2bc42ce9ff0f531b4b1e09e961d5d9bfd9d1e5709ff
+$ docker pull nim@sha256:5726af560383231cb2a0eca09b0f02c42ec77e9a706a7b3a68bf9ddc99f8448e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1373,75 +1373,75 @@ $ docker pull nim@sha256:47221bbb20f10e8d59c49ef1e5e9495061d73ae948aa64cb22cd8bb
 ### `nim:2.4.2` - linux; arm variant v7
 
 ```console
-$ docker pull nim@sha256:ebe51b2b2f5f0edfb4e793ccaf0ef8709b3e041a423fb3e41f033cb355d99bca
+$ docker pull nim@sha256:c03a58685c45f77dbffd8897d13e14a4e0572fcb75be7561300fbd0c57590794
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **170.9 MB (170887196 bytes)**  
+-	Total Size: **166.3 MB (166313954 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:85d8840faa8e03303612105b0d20d3f29b74dceb5a1dec650e98dce2606711b9`
+-	Image ID: `sha256:657112e6c4718d0c0bb7f6090094159d2b88b794650dcc8aad439955c33701e2`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:24:13 GMT
 RUN set -eux;   apt-get update;   apt-get install -y --no-install-recommends     gcc     g++     libc6-dev     git     ca-certificates     openssl     curl     xz-utils     libpcre3-dev libpcre3   ;   rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:24:14 GMT
 ENV NIM_VERSION=2.4.2
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:24:14 GMT
 ENV PATH=/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:24:14 GMT
 ENV PATH=/root/.nimble/bin:/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:24:14 GMT
 WORKDIR /tmp
-# Tue, 15 Dec 2026 19:36:17 GMT
+# Sat, 19 Dec 2026 02:24:18 GMT
 RUN set -eux;   dpkgArch="$(dpkg --print-architecture)";   case "${dpkgArch}" in     amd64) url='https://github.com/nim-lang/nightlies/releases/download/2026-11-13-version-2-4-b27dcb4f70883978e984e427cc24b64eeb7c875f/nim-2.4.2-linux_x64.tar.xz'; sha256='0ee5b16e81852a956d4fddb4aa44b5958c645c992132fa43be45f489573ee325' ;;     arm64) url='https://github.com/nim-lang/nightlies/releases/download/2026-11-13-version-2-4-b27dcb4f70883978e984e427cc24b64eeb7c875f/nim-2.4.2-linux_arm64.tar.xz'; sha256='58e86d84e679d003ec04320b2411cd10aefd942132f9eaf6c583012b22be3595' ;;     i386) url='https://github.com/nim-lang/nightlies/releases/download/2026-11-13-version-2-4-b27dcb4f70883978e984e427cc24b64eeb7c875f/nim-2.4.2-linux_x32.tar.xz'; sha256='52c50476d396444224ee1e45d139888f7e247ff314ef4da936ef31115c948a5a' ;;     armhf) url='https://github.com/nim-lang/nightlies/releases/download/2026-11-13-version-2-4-b27dcb4f70883978e984e427cc24b64eeb7c875f/nim-2.4.2-linux_armv7l.tar.xz'; sha256='def8eab70da055ee526059238499ff4d20bf920157ac33c367664699eeb1e1e9' ;;     *) echo >&2 "error: unsupported architecture: ${dpkgArch}"; exit 1 ;;   esac;   curl --fail --location "$url" --output nim.tar.xz;   echo "$sha256 *nim.tar.xz" | sha256sum --check --strict -;   mkdir -p /opt/nim;   tar -xJf nim.tar.xz --strip-components=1 --directory /opt/nim "nim-2.4.2";   rm nim.tar.xz;   nim --version # buildkit
-# Tue, 15 Dec 2026 19:36:17 GMT
+# Sat, 19 Dec 2026 02:24:18 GMT
 WORKDIR /usr/src/app
-# Tue, 15 Dec 2026 19:36:17 GMT
+# Sat, 19 Dec 2026 02:24:18 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:dbe4636f037e07987ed4c9269c75a4aa8678e0b031a1905bc2239bdd57cdf136`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 24.0 MB (23961330 bytes)  
+	-	`sha256:a126e0a0ce2b104ead657bb5f53a33d62e864479a04749d8b19c47b0d5aaceb9`  
+		Last Modified: Sat, 19 Dec 2026 01:15:04 GMT  
+		Size: 24.0 MB (23965348 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6a5e2b92dcd0a6c3d9a87da11eb10ef64639b00183b01b226c523ecbe58b9d4`  
-		Last Modified: Tue, 15 Dec 2026 19:36:31 GMT  
-		Size: 93.6 MB (93587396 bytes)  
+	-	`sha256:86670b4aaf70320196e176968075d7149a2da0215081e2aab75e4931246fee46`  
+		Last Modified: Sat, 19 Dec 2026 02:24:32 GMT  
+		Size: 89.0 MB (89010124 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:34717289f54e6601083acb32f975eaed7ad9b15ec90e9b1a86af4613ed6be2b7`  
-		Last Modified: Tue, 15 Dec 2026 19:36:30 GMT  
-		Size: 53.3 MB (53338307 bytes)  
+	-	`sha256:f7ec5fed545d4c980d9de6b170b06beaef1b7c8ec75e54c1e2bd41090fabfcc9`  
+		Last Modified: Sat, 19 Dec 2026 02:24:31 GMT  
+		Size: 53.3 MB (53338318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f78c73a30ae703cad8f137ff1696d59149ca67c67796f2703261758ff366ccd`  
-		Last Modified: Tue, 15 Dec 2026 19:36:28 GMT  
-		Size: 131.0 B  
+	-	`sha256:b2befa7a2ab1c76cd809519cf271943a4e15af88810cc3203aa460c5dc78d944`  
+		Last Modified: Sat, 19 Dec 2026 02:24:29 GMT  
+		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nim:2.4.2` - unknown; unknown
 
 ```console
-$ docker pull nim@sha256:6b8520f35563c50b858db339da75cf7b65667b2c77cad61c387b06027a651ab0
+$ docker pull nim@sha256:5bc7bfa6290b67402cfcd070df5cd4cb034dcc9a92c97f5c06b311ab7231fc43
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **13.6 KB (13635 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a379356d02583903826addd95a8d08fa2ab28999837545f8c7a7a2263d312882`
+-	Image ID: `sha256:728d32c2db37713bc794a7175dc58c676bcb833f17e51aa4935c16666ff29fe5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:24c4b43a8b6d131660eaf0e675a6d67702a2f8e4d180e3e77e6095d874f7b4b3`  
-		Last Modified: Tue, 15 Dec 2026 19:36:28 GMT  
+	-	`sha256:2f457cf414047a9a1c76912e47609750715f6d2dbdc1f5446b3d6c463e178d10`  
+		Last Modified: Sat, 19 Dec 2026 02:24:29 GMT  
 		Size: 13.6 KB (13635 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1598,7 +1598,7 @@ $ docker pull nim@sha256:6bd88979aade6675a65669f0b198dc8a769a0e2668f112cd0e85d5f
 ## `nim:2.4.4`
 
 ```console
-$ docker pull nim@sha256:fbbdea44fe45a0b4880207f013b5bc590dc64b1a416306a38adf524549021b63
+$ docker pull nim@sha256:fc897e65ebabb903bf93f72c5e63f3fe6d11b79ba95a75ab843310507a439321
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1690,76 +1690,76 @@ $ docker pull nim@sha256:f7bc97e123ce6db4b72fdca2922e9e79179a87b3a3f48c778bd933d
 ### `nim:2.4.4` - linux; arm variant v7
 
 ```console
-$ docker pull nim@sha256:292038ff705dd0931f6d97dcef7ec06854b85d42f75cd6173b93d25ed0476965
+$ docker pull nim@sha256:74fa4854f43d4faa9e9eee19af136aadff7ad097cddd296c8e54c30b21aaeead
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.4 MB (172371458 bytes)**  
+-	Total Size: **167.8 MB (167798463 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8faf7b8bf07d464609f67eff5a4c401cf83c6490b095548a1c32e182f5de0bad`
+-	Image ID: `sha256:e60751b4d25337ef9d5e1cfeb389226edf7b7dbc4d63cc82ec1854fa3e08c6eb`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:23:34 GMT
 RUN set -eux;   apt-get update;   apt-get install -y --no-install-recommends     gcc     g++     libc6-dev     git     ca-certificates     openssl     curl     xz-utils     libpcre3-dev libpcre3   ;   rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV NIM_VERSION=2.4.4
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/root/.nimble/bin:/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 WORKDIR /tmp
-# Tue, 15 Dec 2026 19:36:17 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 RUN set -eux;   dpkgArch="$(dpkg --print-architecture)";   case "${dpkgArch}" in     amd64) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x64.tar.xz'; sha256='8b6b8f7c633d2dd90051dbf22ab3b7cbac24a59d33dcf9a6426dceac2ac4ecd2' ;;     arm64) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_arm64.tar.xz'; sha256='b951de829180147c75f53cc253b0e10129a538d986de26d11096412612df879b' ;;     i386) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x32.tar.xz'; sha256='5384c0a11385a1f105e4c3f441cad9574bc49a50299434792004103654610b02' ;;     armhf) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_armv7l.tar.xz'; sha256='4cb83bdb4d603cf6d31f1976934bc3254d20ff3dec717b7cbe8d211549c70173' ;;     *) echo >&2 "error: unsupported architecture: ${dpkgArch}"; exit 1 ;;   esac;   curl --fail --location "$url" --output nim.tar.xz;   echo "$sha256 *nim.tar.xz" | sha256sum --check --strict -;   mkdir -p /opt/nim;   tar -xJf nim.tar.xz --strip-components=1 --directory /opt/nim "nim-2.4.4";   rm nim.tar.xz;   nim --version # buildkit
-# Tue, 15 Dec 2026 19:36:18 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 WORKDIR /usr/src/app
-# Tue, 15 Dec 2026 19:36:18 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:dbe4636f037e07987ed4c9269c75a4aa8678e0b031a1905bc2239bdd57cdf136`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 24.0 MB (23961330 bytes)  
+	-	`sha256:a126e0a0ce2b104ead657bb5f53a33d62e864479a04749d8b19c47b0d5aaceb9`  
+		Last Modified: Sat, 19 Dec 2026 01:15:04 GMT  
+		Size: 24.0 MB (23965348 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce1e1380619f2fca23e0e2efc576fe084c4874111ecd180dd4ac87e0c1b1bec4`  
-		Last Modified: Tue, 15 Dec 2026 19:36:32 GMT  
-		Size: 93.6 MB (93587284 bytes)  
+	-	`sha256:295c8fc83962246a29bcfbbc535803b10f724df4fa581b8484f2b108cd27e31d`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 89.0 MB (89010286 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c350a22bc1056de9fb3c6b70e8154ff846145bd48c445d98e4ee12ad6f5bcfc6`  
-		Last Modified: Tue, 15 Dec 2026 19:36:31 GMT  
-		Size: 54.8 MB (54822680 bytes)  
+	-	`sha256:3e116a33bac43afc4fc43cf9b6d43fe21d2413c915bb42ef3d5ef342ff05ed5b`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 54.8 MB (54822665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26eef76614909385cc55c1c3b02ce4580be775254b601e1002cc4f7dc1e62c39`  
-		Last Modified: Tue, 15 Dec 2026 19:36:29 GMT  
+	-	`sha256:5ec232607dbfd19052165abb1625e27a4e65a1a21e812c6c63e3a5c82525f2e3`  
+		Last Modified: Sat, 19 Dec 2026 02:23:50 GMT  
 		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nim:2.4.4` - unknown; unknown
 
 ```console
-$ docker pull nim@sha256:70d5021879bb8767d977ab5e4ddad91cc4d16fcdaab6dde834d2f4e81f10e134
+$ docker pull nim@sha256:a6a74107198ae8d5a8b59580a0cb5002607de6802a723c6b31dcbf38eea2322f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **14.5 KB (14517 bytes)**  
+-	Total Size: **14.5 KB (14518 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da965eb1f2e8edd6f1871b18828355d54b369c8fd2b733c04ea0c52b0fc323d4`
+-	Image ID: `sha256:a0cce85658c013bb467bdb06ec90fb95043abf6bd094091954b1473f8f216b82`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8969779e45058992bc64fe36506e90199157c1e0ac214a045ea8fc29c2ec4380`  
-		Last Modified: Tue, 15 Dec 2026 19:36:29 GMT  
-		Size: 14.5 KB (14517 bytes)  
+	-	`sha256:651fd0e30288940e76ae8d3ea69952af8676dc1fbe9077f011fa72faeb283838`  
+		Last Modified: Sat, 19 Dec 2026 02:23:49 GMT  
+		Size: 14.5 KB (14518 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nim:2.4.4` - linux; arm64 variant v8
@@ -1915,7 +1915,7 @@ $ docker pull nim@sha256:9f4d56e7adb465242fe1c520576f61f9efed02671f91967b07f00ba
 ## `nim:latest`
 
 ```console
-$ docker pull nim@sha256:fbbdea44fe45a0b4880207f013b5bc590dc64b1a416306a38adf524549021b63
+$ docker pull nim@sha256:fc897e65ebabb903bf93f72c5e63f3fe6d11b79ba95a75ab843310507a439321
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2007,76 +2007,76 @@ $ docker pull nim@sha256:f7bc97e123ce6db4b72fdca2922e9e79179a87b3a3f48c778bd933d
 ### `nim:latest` - linux; arm variant v7
 
 ```console
-$ docker pull nim@sha256:292038ff705dd0931f6d97dcef7ec06854b85d42f75cd6173b93d25ed0476965
+$ docker pull nim@sha256:74fa4854f43d4faa9e9eee19af136aadff7ad097cddd296c8e54c30b21aaeead
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.4 MB (172371458 bytes)**  
+-	Total Size: **167.8 MB (167798463 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8faf7b8bf07d464609f67eff5a4c401cf83c6490b095548a1c32e182f5de0bad`
+-	Image ID: `sha256:e60751b4d25337ef9d5e1cfeb389226edf7b7dbc4d63cc82ec1854fa3e08c6eb`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1795392000'
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:23:34 GMT
 RUN set -eux;   apt-get update;   apt-get install -y --no-install-recommends     gcc     g++     libc6-dev     git     ca-certificates     openssl     curl     xz-utils     libpcre3-dev libpcre3   ;   rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV NIM_VERSION=2.4.4
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 ENV PATH=/root/.nimble/bin:/opt/nim/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 15 Dec 2026 19:36:13 GMT
+# Sat, 19 Dec 2026 02:23:34 GMT
 WORKDIR /tmp
-# Tue, 15 Dec 2026 19:36:17 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 RUN set -eux;   dpkgArch="$(dpkg --print-architecture)";   case "${dpkgArch}" in     amd64) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x64.tar.xz'; sha256='8b6b8f7c633d2dd90051dbf22ab3b7cbac24a59d33dcf9a6426dceac2ac4ecd2' ;;     arm64) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_arm64.tar.xz'; sha256='b951de829180147c75f53cc253b0e10129a538d986de26d11096412612df879b' ;;     i386) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_x32.tar.xz'; sha256='5384c0a11385a1f105e4c3f441cad9574bc49a50299434792004103654610b02' ;;     armhf) url='https://github.com/nim-lang/nightlies/releases/download/2026-12-14-version-2-4-fb70e19b9ad56e973408e95ddbf90eced9c41ce9/nim-2.4.4-linux_armv7l.tar.xz'; sha256='4cb83bdb4d603cf6d31f1976934bc3254d20ff3dec717b7cbe8d211549c70173' ;;     *) echo >&2 "error: unsupported architecture: ${dpkgArch}"; exit 1 ;;   esac;   curl --fail --location "$url" --output nim.tar.xz;   echo "$sha256 *nim.tar.xz" | sha256sum --check --strict -;   mkdir -p /opt/nim;   tar -xJf nim.tar.xz --strip-components=1 --directory /opt/nim "nim-2.4.4";   rm nim.tar.xz;   nim --version # buildkit
-# Tue, 15 Dec 2026 19:36:18 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 WORKDIR /usr/src/app
-# Tue, 15 Dec 2026 19:36:18 GMT
+# Sat, 19 Dec 2026 02:23:39 GMT
 CMD ["bash"]
 ```
 
 -	Layers:
-	-	`sha256:dbe4636f037e07987ed4c9269c75a4aa8678e0b031a1905bc2239bdd57cdf136`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 24.0 MB (23961330 bytes)  
+	-	`sha256:a126e0a0ce2b104ead657bb5f53a33d62e864479a04749d8b19c47b0d5aaceb9`  
+		Last Modified: Sat, 19 Dec 2026 01:15:04 GMT  
+		Size: 24.0 MB (23965348 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce1e1380619f2fca23e0e2efc576fe084c4874111ecd180dd4ac87e0c1b1bec4`  
-		Last Modified: Tue, 15 Dec 2026 19:36:32 GMT  
-		Size: 93.6 MB (93587284 bytes)  
+	-	`sha256:295c8fc83962246a29bcfbbc535803b10f724df4fa581b8484f2b108cd27e31d`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 89.0 MB (89010286 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c350a22bc1056de9fb3c6b70e8154ff846145bd48c445d98e4ee12ad6f5bcfc6`  
-		Last Modified: Tue, 15 Dec 2026 19:36:31 GMT  
-		Size: 54.8 MB (54822680 bytes)  
+	-	`sha256:3e116a33bac43afc4fc43cf9b6d43fe21d2413c915bb42ef3d5ef342ff05ed5b`  
+		Last Modified: Sat, 19 Dec 2026 02:23:52 GMT  
+		Size: 54.8 MB (54822665 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26eef76614909385cc55c1c3b02ce4580be775254b601e1002cc4f7dc1e62c39`  
-		Last Modified: Tue, 15 Dec 2026 19:36:29 GMT  
+	-	`sha256:5ec232607dbfd19052165abb1625e27a4e65a1a21e812c6c63e3a5c82525f2e3`  
+		Last Modified: Sat, 19 Dec 2026 02:23:50 GMT  
 		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `nim:latest` - unknown; unknown
 
 ```console
-$ docker pull nim@sha256:70d5021879bb8767d977ab5e4ddad91cc4d16fcdaab6dde834d2f4e81f10e134
+$ docker pull nim@sha256:a6a74107198ae8d5a8b59580a0cb5002607de6802a723c6b31dcbf38eea2322f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **14.5 KB (14517 bytes)**  
+-	Total Size: **14.5 KB (14518 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:da965eb1f2e8edd6f1871b18828355d54b369c8fd2b733c04ea0c52b0fc323d4`
+-	Image ID: `sha256:a0cce85658c013bb467bdb06ec90fb95043abf6bd094091954b1473f8f216b82`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8969779e45058992bc64fe36506e90199157c1e0ac214a045ea8fc29c2ec4380`  
-		Last Modified: Tue, 15 Dec 2026 19:36:29 GMT  
-		Size: 14.5 KB (14517 bytes)  
+	-	`sha256:651fd0e30288940e76ae8d3ea69952af8676dc1fbe9077f011fa72faeb283838`  
+		Last Modified: Sat, 19 Dec 2026 02:23:49 GMT  
+		Size: 14.5 KB (14518 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `nim:latest` - linux; arm64 variant v8
