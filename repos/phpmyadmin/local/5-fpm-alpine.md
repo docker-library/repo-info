@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:e05356a9f96339c0117b7f50e38ee3ed42d8902b8a3b8b690e4cf830fc2e9d8f`
-- Created: `2026-12-08T01:31:19.543283997Z`
-- Virtual Size: ~ 165.71 Mb  
+- Image ID: `sha256:ff346b9881083e5d44acc1839da6b385cc7b08b708c64a7a6191516dff80da44`
+- Created: `2026-12-17T15:11:03.517625671Z`
+- Virtual Size: ~ 165.76 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/docker-entrypoint.sh"]`
@@ -17,10 +17,10 @@
   - `PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_LDFLAGS=-Wl,-O1 -pie`
   - `GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC C28D937575603EB4ABB725861C0779DC5C0A9DE4 AFD8691FDAEDF03BDF6E460563F15A9B715376CA`
-  - `PHP_VERSION=8.3.37`
-  - `PHP_URL=https://www.php.net/distributions/php-8.3.37.tar.xz`
-  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.3.37.tar.xz.asc`
-  - `PHP_SHA256=0237af84478b7a7649d3964153f1b8653d622550b846f56d63062de683fb86bb`
+  - `PHP_VERSION=8.3.38`
+  - `PHP_URL=https://www.php.net/distributions/php-8.3.38.tar.xz`
+  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.3.38.tar.xz.asc`
+  - `PHP_SHA256=c66ae4a604629c44af9a702a60961053cbc989c3b1796c5d8f525a5a8f0ea415`
   - `UPLOAD_PROGRESS_EXT_URL=https://github.com/php/pecl-php-uploadprogress/archive/refs/tags/uploadprogress-2.0.2.tar.gz`
   - `UPLOAD_PROGRESS_SHA256=fe3f6cdfcedad563c970c4fd1cda31e422cfc0df5cc9a217d8c80ed3c8d137f5`
   - `PMA_SSL_DIR=/etc/phpmyadmin/ssl`
@@ -116,16 +116,16 @@ MIT
 ### `apk` package: `alpine-release`
 
 ```console
-alpine-release-3.25.0-r0 description:
+alpine-release-3.25.1-r0 description:
 Alpine release data
 
-alpine-release-3.25.0-r0 webpage:
+alpine-release-3.25.1-r0 webpage:
 https://alpinelinux.org
 
-alpine-release-3.25.0-r0 installed size:
+alpine-release-3.25.1-r0 installed size:
 343 B
 
-alpine-release-3.25.0-r0 license:
+alpine-release-3.25.1-r0 license:
 MIT
 
 ```
@@ -133,16 +133,16 @@ MIT
 ### `apk` package: `apk-tools`
 
 ```console
-apk-tools-3.0.11-r0 description:
+apk-tools-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-apk-tools-3.0.11-r0 webpage:
+apk-tools-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-apk-tools-3.0.11-r0 installed size:
+apk-tools-3.0.12-r0 installed size:
 112 KiB
 
-apk-tools-3.0.11-r0 license:
+apk-tools-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
@@ -286,16 +286,16 @@ MPL-2.0 AND MIT
 ### `apk` package: `curl`
 
 ```console
-curl-8.23.0-r0 description:
+curl-8.24.0-r0 description:
 URL retrieval utility and library
 
-curl-8.23.0-r0 webpage:
+curl-8.24.0-r0 webpage:
 https://curl.se/
 
-curl-8.23.0-r0 installed size:
-278 KiB
+curl-8.24.0-r0 installed size:
+282 KiB
 
-curl-8.23.0-r0 license:
+curl-8.24.0-r0 license:
 curl
 
 ```
@@ -575,16 +575,16 @@ GPL-3.0-or-later
 ### `apk` package: `libapk`
 
 ```console
-libapk-3.0.11-r0 description:
+libapk-3.0.12-r0 description:
 Alpine Package Keeper - package manager for alpine
 
-libapk-3.0.11-r0 webpage:
+libapk-3.0.12-r0 webpage:
 https://gitlab.alpinelinux.org/alpine/apk-tools
 
-libapk-3.0.11-r0 installed size:
-282 KiB
+libapk-3.0.12-r0 installed size:
+286 KiB
 
-libapk-3.0.11-r0 license:
+libapk-3.0.12-r0 license:
 GPL-2.0-only
 
 ```
@@ -660,16 +660,16 @@ Apache-2.0
 ### `apk` package: `libcurl`
 
 ```console
-libcurl-8.23.0-r0 description:
+libcurl-8.24.0-r0 description:
 The multiprotocol file transfer library
 
-libcurl-8.23.0-r0 webpage:
+libcurl-8.24.0-r0 webpage:
 https://curl.se/
 
-libcurl-8.23.0-r0 installed size:
-733 KiB
+libcurl-8.24.0-r0 installed size:
+753 KiB
 
-libcurl-8.23.0-r0 license:
+libcurl-8.24.0-r0 license:
 curl
 
 ```
@@ -677,16 +677,16 @@ curl
 ### `apk` package: `libffi`
 
 ```console
-libffi-3.8.2-r1 description:
+libffi-3.8.3-r0 description:
 portable, high level programming interface to various calling conventions.
 
-libffi-3.8.2-r1 webpage:
+libffi-3.8.3-r0 webpage:
 https://sourceware.org/libffi/
 
-libffi-3.8.2-r1 installed size:
+libffi-3.8.3-r0 installed size:
 42 KiB
 
-libffi-3.8.2-r1 license:
+libffi-3.8.3-r0 license:
 MIT
 
 ```
@@ -983,16 +983,16 @@ Apache-2.0
 ### `apk` package: `libtasn1`
 
 ```console
-libtasn1-4.21.0-r0 description:
+libtasn1-4.21.0-r1 description:
 The ASN.1 library used in GNUTLS
 
-libtasn1-4.21.0-r0 webpage:
+libtasn1-4.21.0-r1 webpage:
 https://www.gnu.org/software/gnutls/
 
-libtasn1-4.21.0-r0 installed size:
+libtasn1-4.21.0-r1 installed size:
 65 KiB
 
-libtasn1-4.21.0-r0 license:
+libtasn1-4.21.0-r1 license:
 LGPL-2.1-or-later
 
 ```
@@ -1408,16 +1408,16 @@ GPL-2.0-only
 ### `apk` package: `sqlite-libs`
 
 ```console
-sqlite-libs-3.54.1-r0 description:
+sqlite-libs-3.54.1-r1 description:
 C library that implements an SQL database engine (libraries)
 
-sqlite-libs-3.54.1-r0 webpage:
+sqlite-libs-3.54.1-r1 webpage:
 https://www.sqlite.org/
 
-sqlite-libs-3.54.1-r0 installed size:
+sqlite-libs-3.54.1-r1 installed size:
 1625 KiB
 
-sqlite-libs-3.54.1-r0 license:
+sqlite-libs-3.54.1-r1 license:
 blessing
 
 ```
