@@ -1,7 +1,7 @@
 ## `azul-zulu:21-headless-debian`
 
 ```console
-$ docker pull azul-zulu@sha256:056f45e3b78f5c6742220750266e984233b78c21f81b7a131536f0f0ce3c1d8f
+$ docker pull azul-zulu@sha256:f52804708335e123dc2c196f942287c6fae76e6070fe21d3800c55be45bd25fb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -72,57 +72,57 @@ $ docker pull azul-zulu@sha256:f2c3281a2d7a7ddc40b1645e3d55cb79d45ff4fb3c02bcf9a
 ### `azul-zulu:21-headless-debian` - linux; arm64 variant v8
 
 ```console
-$ docker pull azul-zulu@sha256:4954ff498c418acf7bada0f9c65f80afd95f226adcd44898b8ecf3e3010b4b7b
+$ docker pull azul-zulu@sha256:c927a38e6d4babbe8769cbbf5ae7fed5fb004227ff9344337f95245fea12fca5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **192.6 MB (192644287 bytes)**  
+-	Total Size: **192.7 MB (192689246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5dcc9b8d559eb6565e89a66843dcd56f1e0b8da01d43d3a8ff37f1f45c50ce39`
+-	Image ID: `sha256:07912f16d81f60ac89612ddaffe1e0eef356b1f279db7d70a35637303010a8ae`
 -	Default Command: `["jshell"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:42:01 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:43:30 GMT
 ARG REPO_HOST=repos.azul.com
-# Tue, 24 Nov 2026 04:42:01 GMT
+# Sat, 19 Dec 2026 02:43:30 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:42:01 GMT
+# Sat, 19 Dec 2026 02:43:30 GMT
 # ARGS: REPO_HOST=repos.azul.com
 RUN set -eux &&     apt-get update &&     apt-get install -y --no-install-recommends gnupg ca-certificates curl &&     GNUPGHOME="$(mktemp -d)" &&     export GNUPGHOME &&     curl -fsSL https://repos.azul.com/azul-repo.key | gpg --batch --import &&     gpg --batch --export --armor '27BC 0C8C B3D8 1623 F59B  DADC B199 8361 219B D9C9' > /usr/share/keyrings/azul.pgp.asc &&     gpgconf --kill all &&     rm -rf "$GNUPGHOME" &&     echo "deb [signed-by=/usr/share/keyrings/azul.pgp.asc] https://$REPO_HOST/zulu/deb stable main" | tee /etc/apt/sources.list.d/zulu.list &&     printf 'Package: zulu21-*\nPin: version 21.0.13.1-1\nPin-Priority: 1001\n' > /etc/apt/preferences &&     apt-get update &&     apt-get -y --no-install-recommends install zulu21-jdk-headless &&     apt-get -y purge --auto-remove gnupg curl &&     apt-get dist-clean &&     java -version # buildkit
-# Tue, 24 Nov 2026 04:42:01 GMT
+# Sat, 19 Dec 2026 02:43:30 GMT
 ENV JAVA_HOME=/usr/lib/jvm/zulu21
-# Tue, 24 Nov 2026 04:42:01 GMT
+# Sat, 19 Dec 2026 02:43:30 GMT
 CMD ["jshell"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ce7e90467480e6ef4f7ef40e95498fc57f4e35c026afa6faa8779a7a9fc40730`  
-		Last Modified: Tue, 24 Nov 2026 04:42:17 GMT  
-		Size: 162.4 MB (162446253 bytes)  
+	-	`sha256:dd6497a16f804cef6c55cf2c68c5ed732717f3cf1ae45a5e7d1c575db8c4054b`  
+		Last Modified: Sat, 19 Dec 2026 02:43:46 GMT  
+		Size: 162.4 MB (162404955 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `azul-zulu:21-headless-debian` - unknown; unknown
 
 ```console
-$ docker pull azul-zulu@sha256:6159000d1278c9b02608690af1f790b39922370fb88fabd94ecd1e2178e45004
+$ docker pull azul-zulu@sha256:d045454c909d85f7efdd2d57f0fd32c1470cb77432074e100bf39b28f0382b91
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **9.4 KB (9412 bytes)**  
+-	Total Size: **9.4 KB (9411 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:90353111877260c0be419b33ad0704e76ba2d99c1d5e6115298544aaf4cdd6cf`
+-	Image ID: `sha256:d762524cdb8dc0a196c3236ff5d50d3a412f426d092ac978dbc89a6e7ef05b33`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:34ac41665319a8452f393bdae959158db678b7adaff4389b207d18f7feef699d`  
-		Last Modified: Tue, 24 Nov 2026 04:42:14 GMT  
-		Size: 9.4 KB (9412 bytes)  
+	-	`sha256:5c1a785731a9ff1698de49ed2b93af379a1b77124e8abe742e3a686aae4da68e`  
+		Last Modified: Sat, 19 Dec 2026 02:43:43 GMT  
+		Size: 9.4 KB (9411 bytes)  
 		MIME: application/vnd.in-toto+json

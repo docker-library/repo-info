@@ -1,7 +1,7 @@
 ## `azul-zulu:8-jdk`
 
 ```console
-$ docker pull azul-zulu@sha256:f21527fe95c9526ada6f6a3ce8575b15027656049941876f10a5ec94256a53fb
+$ docker pull azul-zulu@sha256:59e8361c8116f30f7d7c85bbd791b5e4a96ecc419a998a85b7c19921d3a62600
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14,111 +14,111 @@ $ docker pull azul-zulu@sha256:f21527fe95c9526ada6f6a3ce8575b15027656049941876f1
 ### `azul-zulu:8-jdk` - linux; amd64
 
 ```console
-$ docker pull azul-zulu@sha256:6319b1ebbe16876290c592400448ce4f827689a60a14f004a917e285f6f75f5d
+$ docker pull azul-zulu@sha256:cbedec430790e283afbca6e4ee4d529f6cb2e275c780a6bcd676cd8908b78543
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **91.4 MB (91361446 bytes)**  
+-	Total Size: **91.4 MB (91408145 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20beb5cb099e80880623acc1f1895c57cc0abe8b30fd46831fac4f4c13a1896b`
+-	Image ID: `sha256:ad0eca414471843fd0bbd72674f678259f7a8d356bea5c0a9146adfbc20c2ec9`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:34:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:35:41 GMT
 ARG REPO_HOST=repos.azul.com
-# Tue, 24 Nov 2026 04:34:36 GMT
+# Sat, 19 Dec 2026 02:35:41 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:34:36 GMT
+# Sat, 19 Dec 2026 02:35:41 GMT
 # ARGS: REPO_HOST=repos.azul.com
 RUN set -eux &&     apt-get update &&     apt-get install -y --no-install-recommends gnupg ca-certificates curl &&     GNUPGHOME="$(mktemp -d)" &&     export GNUPGHOME &&     curl -fsSL https://repos.azul.com/azul-repo.key | gpg --batch --import &&     gpg --batch --export --armor '27BC 0C8C B3D8 1623 F59B  DADC B199 8361 219B D9C9' > /usr/share/keyrings/azul.pgp.asc &&     gpgconf --kill all &&     rm -rf "$GNUPGHOME" &&     echo "deb [signed-by=/usr/share/keyrings/azul.pgp.asc] https://$REPO_HOST/zulu/deb stable main" | tee /etc/apt/sources.list.d/zulu.list &&     printf 'Package: zulu8-*\nPin: version 8.0.514-1\nPin-Priority: 1001\n' > /etc/apt/preferences &&     apt-get update &&     apt-get -y --no-install-recommends install zulu8-jdk &&     apt-get -y purge --auto-remove gnupg curl &&     apt-get dist-clean &&     java -version # buildkit
-# Tue, 24 Nov 2026 04:34:36 GMT
+# Sat, 19 Dec 2026 02:35:41 GMT
 ENV JAVA_HOME=/usr/lib/jvm/zulu8
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2b1164b6e34a87dd35495c784570c000f9d6da633768950716d10d723d724971`  
-		Last Modified: Tue, 24 Nov 2026 04:34:46 GMT  
-		Size: 61.5 MB (61519264 bytes)  
+	-	`sha256:0d9e8e7260948c9d145407ed3eab8ad39acc571d4a79414af65e6b02b7f5b210`  
+		Last Modified: Sat, 19 Dec 2026 02:35:51 GMT  
+		Size: 61.5 MB (61478330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `azul-zulu:8-jdk` - unknown; unknown
 
 ```console
-$ docker pull azul-zulu@sha256:50b5a04de80094c4b1167237f2847a2b7bbf402722be68437adcc0799414f4f4
+$ docker pull azul-zulu@sha256:5e2b830a2aad00502839567161864741d73214cd83eb9010dd3d83cf8f3c5c1b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **9.5 KB (9468 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:73315ec4a7560ffc03bbfb9448361d4c34ffbe8134c191af2e03644e5ea79bb7`
+-	Image ID: `sha256:a758e97b58e0aa3569bdce75c79f767c47c920c69d512a376fed68656b807cb8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ccf4b07a372e40549eb9b5c6d3f00a71f9937ddf5e98ef618b983d86ae685c4e`  
-		Last Modified: Tue, 24 Nov 2026 04:34:44 GMT  
+	-	`sha256:4794b5050af10f895d7d4bc9c5053315656e9ba21187d5734895802903791b88`  
+		Last Modified: Sat, 19 Dec 2026 02:35:49 GMT  
 		Size: 9.5 KB (9468 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `azul-zulu:8-jdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull azul-zulu@sha256:f9da6f92225e87a2e1a41ac84a4c3ff3becec395db9d488407d172799148bbb2
+$ docker pull azul-zulu@sha256:74a201652c53516fbe5921580548239ecc752ae80d0c09bc317e77ac1aabe9dd
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **92.1 MB (92056828 bytes)**  
+-	Total Size: **92.1 MB (92101294 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1aa7f794932c2a24a311d4b812ee17fde2dde9c8f8529c27203d4fcc6b966c97`
+-	Image ID: `sha256:78b7cc9a44064709f37ea5b813b1fe41cf61ec2e626647c88641ed9463ab6968`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 04:38:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:40:06 GMT
 ARG REPO_HOST=repos.azul.com
-# Tue, 24 Nov 2026 04:38:50 GMT
+# Sat, 19 Dec 2026 02:40:06 GMT
 ENV LANG=C.UTF-8
-# Tue, 24 Nov 2026 04:38:50 GMT
+# Sat, 19 Dec 2026 02:40:06 GMT
 # ARGS: REPO_HOST=repos.azul.com
 RUN set -eux &&     apt-get update &&     apt-get install -y --no-install-recommends gnupg ca-certificates curl &&     GNUPGHOME="$(mktemp -d)" &&     export GNUPGHOME &&     curl -fsSL https://repos.azul.com/azul-repo.key | gpg --batch --import &&     gpg --batch --export --armor '27BC 0C8C B3D8 1623 F59B  DADC B199 8361 219B D9C9' > /usr/share/keyrings/azul.pgp.asc &&     gpgconf --kill all &&     rm -rf "$GNUPGHOME" &&     echo "deb [signed-by=/usr/share/keyrings/azul.pgp.asc] https://$REPO_HOST/zulu/deb stable main" | tee /etc/apt/sources.list.d/zulu.list &&     printf 'Package: zulu8-*\nPin: version 8.0.514-1\nPin-Priority: 1001\n' > /etc/apt/preferences &&     apt-get update &&     apt-get -y --no-install-recommends install zulu8-jdk &&     apt-get -y purge --auto-remove gnupg curl &&     apt-get dist-clean &&     java -version # buildkit
-# Tue, 24 Nov 2026 04:38:50 GMT
+# Sat, 19 Dec 2026 02:40:06 GMT
 ENV JAVA_HOME=/usr/lib/jvm/zulu8
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4b3543219bf998588b3350a6c09c249ba6d4bce9cb3561ef0bec8a3a0b988053`  
-		Last Modified: Tue, 24 Nov 2026 04:39:00 GMT  
-		Size: 61.9 MB (61858794 bytes)  
+	-	`sha256:a10e9e0af478f79bbf1345675c008d28d1878fe8715333788ee6b227d43678a6`  
+		Last Modified: Sat, 19 Dec 2026 02:40:16 GMT  
+		Size: 61.8 MB (61817003 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `azul-zulu:8-jdk` - unknown; unknown
 
 ```console
-$ docker pull azul-zulu@sha256:7dc0164ca3e605cb0722b5a3f5e4aa0d4cd41c56fae3401d7b1c6cb37c66d34a
+$ docker pull azul-zulu@sha256:ea2da056db5be30b768934e284e300f289dfffded179d67ef0a8e796f1e64dbb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **9.6 KB (9584 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c8a54008b1a6950447542218532657cd25cc10578bd49f78fe286ef913e7593`
+-	Image ID: `sha256:9238aac7218286efdf03a612f286465acd25376a776d075d403c0264d0941721`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:ddc3a726ddf1863e25960621f5c8858c7935dbd32a7d272220b24930b40ea4b3`  
-		Last Modified: Tue, 24 Nov 2026 04:38:58 GMT  
+	-	`sha256:8efeed14a0980f3fbec436c59117cb3304018630653e0cc4bba44655ab92042f`  
+		Last Modified: Sat, 19 Dec 2026 02:40:14 GMT  
 		Size: 9.6 KB (9584 bytes)  
 		MIME: application/vnd.in-toto+json
