@@ -1211,7 +1211,7 @@ $ docker pull pypy@sha256:6560c98279767bc4b1a45fb87c78862139a6d966cb419e73211732
 ## `pypy:2-8-slim`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1226,134 +1226,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2-8-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1427,7 +1427,7 @@ $ docker pull pypy@sha256:4b75af1a7cbfe3f75586af49c17e67e864408bc4e3bb89243260d0
 ## `pypy:2-8-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eeff8bee74feb
+$ docker pull pypy@sha256:f74f66f0d2818ba8784e943865e51d430ffbbff138f820ece69c3bc85d0d8fb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1442,135 +1442,135 @@ $ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eef
 ### `pypy:2-8-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:fb86cf3ebc9f8f41f5ca2c099386e0826f2d2df80843a12ee3fc0b8ab2bb1b39
+$ docker pull pypy@sha256:fd1e953c94ca8992ab50a8af2c86476d0aedcd85116ae84dd0fc563099b27766
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.9 MB (61927731 bytes)**  
+-	Total Size: **61.9 MB (61933746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+-	Image ID: `sha256:515829fa9a8465984d4349176e1d27fd7b7cf76ff9a7913a03fccaff56e0e72d`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:20:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5b7b1e8762c066f9824d2b0c33ef54c02c0d79feebd131ea0e9429abbbc4781`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 3.3 MB (3330176 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d045aa215cc1b3981682f9dcd8ad97865a956c4aa4762c85734f904b3db0fdd`  
-		Last Modified: Fri, 04 Dec 2026 01:20:28 GMT  
-		Size: 30.3 MB (30349595 bytes)  
+	-	`sha256:71e2cad84657c11a1ad5ec3613300c2f28619ac5eb17656b5a9e615dbc259ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 30.3 MB (30349820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:fe17c7c69696f8a6ae148a0474c68ea6f7ece721722fd0da27347ca9036fb035
+$ docker pull pypy@sha256:a7e92e65e444a84ccdce617258c0dede203c2ca0770ca7497b5164b6e3c3499b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2518599 bytes)**  
+-	Total Size: **2.5 MB (2529205 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07686ed9b6f3616f53a80f29c473b943b31fecb593f527095abf1ab810de20e1`
+-	Image ID: `sha256:8429d0a0432a7a46d06d5326aad32b88ffa4fc6bf2b00e266963325575d9980f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8dcca615871418bee4a2bd43e2a6974924b3b8c32c91267f7123e6c1efd99e23`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 2.5 MB (2499525 bytes)  
+	-	`sha256:2fa8aff06cd9cc49874aeeb1f5c0123d03c27a3f45f432aa368da7197b98069d`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 2.5 MB (2510131 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0482029dabb6ea5ec2327d58c7c052c8530faba6c6dc85a691ff6d7748cf6621`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
+	-	`sha256:3271aa723a7e384da159360c752f5469211235ef3143ac65a92ab94dc49eb347`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
 		Size: 19.1 KB (19074 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:9eb2621a32c5d9ca5b91bb8a76efdf8e1b9b2d6005d1f380238cf09b94b9df3e
+$ docker pull pypy@sha256:96e55ac44526a964244d8eac6c1d4c1be3730a9611c095654ff25a12674ed6d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.4 MB (60403768 bytes)**  
+-	Total Size: **60.4 MB (60413660 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c3de5d72de5f8e93f562ff0a1bd2543c29d26d6468be1cc3f9841bd2e5a4b4d`
+-	Image ID: `sha256:660fa40822761181b3328af86f88524dfb6208d486e9d695c9f9b020e436520b`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:19:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f482c1e188c5750d2ab5ad6c5e4749a35dae99e8082ec8fa9265b583943f090`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 3.2 MB (3161001 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d528a6f8b855f2e6b09612054fdda2eb0a2214870d4fe99dea1afc3276494ba9`  
-		Last Modified: Fri, 04 Dec 2026 01:20:20 GMT  
-		Size: 29.1 MB (29098462 bytes)  
+	-	`sha256:126371e868563801896d7d998cb7a070a38a2ff31b957b4a1793782e820f1890`  
+		Last Modified: Sat, 19 Dec 2026 02:58:39 GMT  
+		Size: 29.1 MB (29098536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:082ccd458d9b10fe767cf89eb22ca96c909b05c37545bc5914b3f5f2b3e8111c
+$ docker pull pypy@sha256:8bdce0e80c28d4989eaa2c4cab5d675c0b872df7cb217126f2bba1c23ff93072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2519071 bytes)**  
+-	Total Size: **2.5 MB (2529676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:917faaf37e0b29e6afd19284baa473d8bb2461d31eadf6d819ceecd2d466d01e`
+-	Image ID: `sha256:d17bfeb040d73a05245160519592a7e7370bde0b94a393df8600fe34ad264357`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6cfd106434825e9183f6f88f0d3d85c27810293dcf0f9eab393acd7b72325233`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 2.5 MB (2499830 bytes)  
+	-	`sha256:072d55ee8fca16939b40d7067370188631d0339e50b7e0abe23a9c028f642f61`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 2.5 MB (2510436 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebb4be6b48eb805ecb9521e5aaf7c0bfc1856b5e17d8fd48e67dd2010e3b9f53`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 19.2 KB (19241 bytes)  
+	-	`sha256:ef193592ddbd7f3e4a9ca1ff2832c6b5e10fec85e576c01cc40406e4680d6086`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 19.2 KB (19240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8-slim-bookworm` - linux; 386
@@ -1643,7 +1643,7 @@ $ docker pull pypy@sha256:076307250fc8b745b7dcfe7a517b9df57d78db8530a4faafc55703
 ## `pypy:2-8-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1658,134 +1658,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2-8-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3086,7 +3086,7 @@ $ docker pull pypy@sha256:6560c98279767bc4b1a45fb87c78862139a6d966cb419e73211732
 ## `pypy:2-8.1-slim`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3101,134 +3101,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2-8.1-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8.1-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3302,7 +3302,7 @@ $ docker pull pypy@sha256:4b75af1a7cbfe3f75586af49c17e67e864408bc4e3bb89243260d0
 ## `pypy:2-8.1-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eeff8bee74feb
+$ docker pull pypy@sha256:f74f66f0d2818ba8784e943865e51d430ffbbff138f820ece69c3bc85d0d8fb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3317,135 +3317,135 @@ $ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eef
 ### `pypy:2-8.1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:fb86cf3ebc9f8f41f5ca2c099386e0826f2d2df80843a12ee3fc0b8ab2bb1b39
+$ docker pull pypy@sha256:fd1e953c94ca8992ab50a8af2c86476d0aedcd85116ae84dd0fc563099b27766
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.9 MB (61927731 bytes)**  
+-	Total Size: **61.9 MB (61933746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+-	Image ID: `sha256:515829fa9a8465984d4349176e1d27fd7b7cf76ff9a7913a03fccaff56e0e72d`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:20:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5b7b1e8762c066f9824d2b0c33ef54c02c0d79feebd131ea0e9429abbbc4781`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 3.3 MB (3330176 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d045aa215cc1b3981682f9dcd8ad97865a956c4aa4762c85734f904b3db0fdd`  
-		Last Modified: Fri, 04 Dec 2026 01:20:28 GMT  
-		Size: 30.3 MB (30349595 bytes)  
+	-	`sha256:71e2cad84657c11a1ad5ec3613300c2f28619ac5eb17656b5a9e615dbc259ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 30.3 MB (30349820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:fe17c7c69696f8a6ae148a0474c68ea6f7ece721722fd0da27347ca9036fb035
+$ docker pull pypy@sha256:a7e92e65e444a84ccdce617258c0dede203c2ca0770ca7497b5164b6e3c3499b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2518599 bytes)**  
+-	Total Size: **2.5 MB (2529205 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07686ed9b6f3616f53a80f29c473b943b31fecb593f527095abf1ab810de20e1`
+-	Image ID: `sha256:8429d0a0432a7a46d06d5326aad32b88ffa4fc6bf2b00e266963325575d9980f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8dcca615871418bee4a2bd43e2a6974924b3b8c32c91267f7123e6c1efd99e23`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 2.5 MB (2499525 bytes)  
+	-	`sha256:2fa8aff06cd9cc49874aeeb1f5c0123d03c27a3f45f432aa368da7197b98069d`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 2.5 MB (2510131 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0482029dabb6ea5ec2327d58c7c052c8530faba6c6dc85a691ff6d7748cf6621`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
+	-	`sha256:3271aa723a7e384da159360c752f5469211235ef3143ac65a92ab94dc49eb347`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
 		Size: 19.1 KB (19074 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8.1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:9eb2621a32c5d9ca5b91bb8a76efdf8e1b9b2d6005d1f380238cf09b94b9df3e
+$ docker pull pypy@sha256:96e55ac44526a964244d8eac6c1d4c1be3730a9611c095654ff25a12674ed6d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.4 MB (60403768 bytes)**  
+-	Total Size: **60.4 MB (60413660 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c3de5d72de5f8e93f562ff0a1bd2543c29d26d6468be1cc3f9841bd2e5a4b4d`
+-	Image ID: `sha256:660fa40822761181b3328af86f88524dfb6208d486e9d695c9f9b020e436520b`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:19:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f482c1e188c5750d2ab5ad6c5e4749a35dae99e8082ec8fa9265b583943f090`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 3.2 MB (3161001 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d528a6f8b855f2e6b09612054fdda2eb0a2214870d4fe99dea1afc3276494ba9`  
-		Last Modified: Fri, 04 Dec 2026 01:20:20 GMT  
-		Size: 29.1 MB (29098462 bytes)  
+	-	`sha256:126371e868563801896d7d998cb7a070a38a2ff31b957b4a1793782e820f1890`  
+		Last Modified: Sat, 19 Dec 2026 02:58:39 GMT  
+		Size: 29.1 MB (29098536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:082ccd458d9b10fe767cf89eb22ca96c909b05c37545bc5914b3f5f2b3e8111c
+$ docker pull pypy@sha256:8bdce0e80c28d4989eaa2c4cab5d675c0b872df7cb217126f2bba1c23ff93072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2519071 bytes)**  
+-	Total Size: **2.5 MB (2529676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:917faaf37e0b29e6afd19284baa473d8bb2461d31eadf6d819ceecd2d466d01e`
+-	Image ID: `sha256:d17bfeb040d73a05245160519592a7e7370bde0b94a393df8600fe34ad264357`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6cfd106434825e9183f6f88f0d3d85c27810293dcf0f9eab393acd7b72325233`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 2.5 MB (2499830 bytes)  
+	-	`sha256:072d55ee8fca16939b40d7067370188631d0339e50b7e0abe23a9c028f642f61`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 2.5 MB (2510436 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebb4be6b48eb805ecb9521e5aaf7c0bfc1856b5e17d8fd48e67dd2010e3b9f53`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 19.2 KB (19241 bytes)  
+	-	`sha256:ef193592ddbd7f3e4a9ca1ff2832c6b5e10fec85e576c01cc40406e4680d6086`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 19.2 KB (19240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8.1-slim-bookworm` - linux; 386
@@ -3518,7 +3518,7 @@ $ docker pull pypy@sha256:076307250fc8b745b7dcfe7a517b9df57d78db8530a4faafc55703
 ## `pypy:2-8.1-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3533,134 +3533,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2-8.1-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8.1-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4961,7 +4961,7 @@ $ docker pull pypy@sha256:6560c98279767bc4b1a45fb87c78862139a6d966cb419e73211732
 ## `pypy:2-8.1.1-slim`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4976,134 +4976,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2-8.1.1-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8.1.1-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -5177,7 +5177,7 @@ $ docker pull pypy@sha256:4b75af1a7cbfe3f75586af49c17e67e864408bc4e3bb89243260d0
 ## `pypy:2-8.1.1-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eeff8bee74feb
+$ docker pull pypy@sha256:f74f66f0d2818ba8784e943865e51d430ffbbff138f820ece69c3bc85d0d8fb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5192,135 +5192,135 @@ $ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eef
 ### `pypy:2-8.1.1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:fb86cf3ebc9f8f41f5ca2c099386e0826f2d2df80843a12ee3fc0b8ab2bb1b39
+$ docker pull pypy@sha256:fd1e953c94ca8992ab50a8af2c86476d0aedcd85116ae84dd0fc563099b27766
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.9 MB (61927731 bytes)**  
+-	Total Size: **61.9 MB (61933746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+-	Image ID: `sha256:515829fa9a8465984d4349176e1d27fd7b7cf76ff9a7913a03fccaff56e0e72d`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:20:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5b7b1e8762c066f9824d2b0c33ef54c02c0d79feebd131ea0e9429abbbc4781`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 3.3 MB (3330176 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d045aa215cc1b3981682f9dcd8ad97865a956c4aa4762c85734f904b3db0fdd`  
-		Last Modified: Fri, 04 Dec 2026 01:20:28 GMT  
-		Size: 30.3 MB (30349595 bytes)  
+	-	`sha256:71e2cad84657c11a1ad5ec3613300c2f28619ac5eb17656b5a9e615dbc259ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 30.3 MB (30349820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:fe17c7c69696f8a6ae148a0474c68ea6f7ece721722fd0da27347ca9036fb035
+$ docker pull pypy@sha256:a7e92e65e444a84ccdce617258c0dede203c2ca0770ca7497b5164b6e3c3499b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2518599 bytes)**  
+-	Total Size: **2.5 MB (2529205 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07686ed9b6f3616f53a80f29c473b943b31fecb593f527095abf1ab810de20e1`
+-	Image ID: `sha256:8429d0a0432a7a46d06d5326aad32b88ffa4fc6bf2b00e266963325575d9980f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8dcca615871418bee4a2bd43e2a6974924b3b8c32c91267f7123e6c1efd99e23`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 2.5 MB (2499525 bytes)  
+	-	`sha256:2fa8aff06cd9cc49874aeeb1f5c0123d03c27a3f45f432aa368da7197b98069d`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 2.5 MB (2510131 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0482029dabb6ea5ec2327d58c7c052c8530faba6c6dc85a691ff6d7748cf6621`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
+	-	`sha256:3271aa723a7e384da159360c752f5469211235ef3143ac65a92ab94dc49eb347`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
 		Size: 19.1 KB (19074 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8.1.1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:9eb2621a32c5d9ca5b91bb8a76efdf8e1b9b2d6005d1f380238cf09b94b9df3e
+$ docker pull pypy@sha256:96e55ac44526a964244d8eac6c1d4c1be3730a9611c095654ff25a12674ed6d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.4 MB (60403768 bytes)**  
+-	Total Size: **60.4 MB (60413660 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c3de5d72de5f8e93f562ff0a1bd2543c29d26d6468be1cc3f9841bd2e5a4b4d`
+-	Image ID: `sha256:660fa40822761181b3328af86f88524dfb6208d486e9d695c9f9b020e436520b`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:19:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f482c1e188c5750d2ab5ad6c5e4749a35dae99e8082ec8fa9265b583943f090`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 3.2 MB (3161001 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d528a6f8b855f2e6b09612054fdda2eb0a2214870d4fe99dea1afc3276494ba9`  
-		Last Modified: Fri, 04 Dec 2026 01:20:20 GMT  
-		Size: 29.1 MB (29098462 bytes)  
+	-	`sha256:126371e868563801896d7d998cb7a070a38a2ff31b957b4a1793782e820f1890`  
+		Last Modified: Sat, 19 Dec 2026 02:58:39 GMT  
+		Size: 29.1 MB (29098536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:082ccd458d9b10fe767cf89eb22ca96c909b05c37545bc5914b3f5f2b3e8111c
+$ docker pull pypy@sha256:8bdce0e80c28d4989eaa2c4cab5d675c0b872df7cb217126f2bba1c23ff93072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2519071 bytes)**  
+-	Total Size: **2.5 MB (2529676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:917faaf37e0b29e6afd19284baa473d8bb2461d31eadf6d819ceecd2d466d01e`
+-	Image ID: `sha256:d17bfeb040d73a05245160519592a7e7370bde0b94a393df8600fe34ad264357`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6cfd106434825e9183f6f88f0d3d85c27810293dcf0f9eab393acd7b72325233`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 2.5 MB (2499830 bytes)  
+	-	`sha256:072d55ee8fca16939b40d7067370188631d0339e50b7e0abe23a9c028f642f61`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 2.5 MB (2510436 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebb4be6b48eb805ecb9521e5aaf7c0bfc1856b5e17d8fd48e67dd2010e3b9f53`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 19.2 KB (19241 bytes)  
+	-	`sha256:ef193592ddbd7f3e4a9ca1ff2832c6b5e10fec85e576c01cc40406e4680d6086`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 19.2 KB (19240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8.1.1-slim-bookworm` - linux; 386
@@ -5393,7 +5393,7 @@ $ docker pull pypy@sha256:076307250fc8b745b7dcfe7a517b9df57d78db8530a4faafc55703
 ## `pypy:2-8.1.1-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5408,134 +5408,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2-8.1.1-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-8.1.1-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-8.1.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6436,7 +6436,7 @@ $ docker pull pypy@sha256:6560c98279767bc4b1a45fb87c78862139a6d966cb419e73211732
 ## `pypy:2-slim`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6451,134 +6451,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -6652,7 +6652,7 @@ $ docker pull pypy@sha256:4b75af1a7cbfe3f75586af49c17e67e864408bc4e3bb89243260d0
 ## `pypy:2-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eeff8bee74feb
+$ docker pull pypy@sha256:f74f66f0d2818ba8784e943865e51d430ffbbff138f820ece69c3bc85d0d8fb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6667,135 +6667,135 @@ $ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eef
 ### `pypy:2-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:fb86cf3ebc9f8f41f5ca2c099386e0826f2d2df80843a12ee3fc0b8ab2bb1b39
+$ docker pull pypy@sha256:fd1e953c94ca8992ab50a8af2c86476d0aedcd85116ae84dd0fc563099b27766
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.9 MB (61927731 bytes)**  
+-	Total Size: **61.9 MB (61933746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+-	Image ID: `sha256:515829fa9a8465984d4349176e1d27fd7b7cf76ff9a7913a03fccaff56e0e72d`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:20:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5b7b1e8762c066f9824d2b0c33ef54c02c0d79feebd131ea0e9429abbbc4781`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 3.3 MB (3330176 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d045aa215cc1b3981682f9dcd8ad97865a956c4aa4762c85734f904b3db0fdd`  
-		Last Modified: Fri, 04 Dec 2026 01:20:28 GMT  
-		Size: 30.3 MB (30349595 bytes)  
+	-	`sha256:71e2cad84657c11a1ad5ec3613300c2f28619ac5eb17656b5a9e615dbc259ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 30.3 MB (30349820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:fe17c7c69696f8a6ae148a0474c68ea6f7ece721722fd0da27347ca9036fb035
+$ docker pull pypy@sha256:a7e92e65e444a84ccdce617258c0dede203c2ca0770ca7497b5164b6e3c3499b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2518599 bytes)**  
+-	Total Size: **2.5 MB (2529205 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07686ed9b6f3616f53a80f29c473b943b31fecb593f527095abf1ab810de20e1`
+-	Image ID: `sha256:8429d0a0432a7a46d06d5326aad32b88ffa4fc6bf2b00e266963325575d9980f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8dcca615871418bee4a2bd43e2a6974924b3b8c32c91267f7123e6c1efd99e23`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 2.5 MB (2499525 bytes)  
+	-	`sha256:2fa8aff06cd9cc49874aeeb1f5c0123d03c27a3f45f432aa368da7197b98069d`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 2.5 MB (2510131 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0482029dabb6ea5ec2327d58c7c052c8530faba6c6dc85a691ff6d7748cf6621`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
+	-	`sha256:3271aa723a7e384da159360c752f5469211235ef3143ac65a92ab94dc49eb347`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
 		Size: 19.1 KB (19074 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:9eb2621a32c5d9ca5b91bb8a76efdf8e1b9b2d6005d1f380238cf09b94b9df3e
+$ docker pull pypy@sha256:96e55ac44526a964244d8eac6c1d4c1be3730a9611c095654ff25a12674ed6d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.4 MB (60403768 bytes)**  
+-	Total Size: **60.4 MB (60413660 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c3de5d72de5f8e93f562ff0a1bd2543c29d26d6468be1cc3f9841bd2e5a4b4d`
+-	Image ID: `sha256:660fa40822761181b3328af86f88524dfb6208d486e9d695c9f9b020e436520b`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:19:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f482c1e188c5750d2ab5ad6c5e4749a35dae99e8082ec8fa9265b583943f090`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 3.2 MB (3161001 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d528a6f8b855f2e6b09612054fdda2eb0a2214870d4fe99dea1afc3276494ba9`  
-		Last Modified: Fri, 04 Dec 2026 01:20:20 GMT  
-		Size: 29.1 MB (29098462 bytes)  
+	-	`sha256:126371e868563801896d7d998cb7a070a38a2ff31b957b4a1793782e820f1890`  
+		Last Modified: Sat, 19 Dec 2026 02:58:39 GMT  
+		Size: 29.1 MB (29098536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:082ccd458d9b10fe767cf89eb22ca96c909b05c37545bc5914b3f5f2b3e8111c
+$ docker pull pypy@sha256:8bdce0e80c28d4989eaa2c4cab5d675c0b872df7cb217126f2bba1c23ff93072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2519071 bytes)**  
+-	Total Size: **2.5 MB (2529676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:917faaf37e0b29e6afd19284baa473d8bb2461d31eadf6d819ceecd2d466d01e`
+-	Image ID: `sha256:d17bfeb040d73a05245160519592a7e7370bde0b94a393df8600fe34ad264357`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6cfd106434825e9183f6f88f0d3d85c27810293dcf0f9eab393acd7b72325233`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 2.5 MB (2499830 bytes)  
+	-	`sha256:072d55ee8fca16939b40d7067370188631d0339e50b7e0abe23a9c028f642f61`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 2.5 MB (2510436 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebb4be6b48eb805ecb9521e5aaf7c0bfc1856b5e17d8fd48e67dd2010e3b9f53`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 19.2 KB (19241 bytes)  
+	-	`sha256:ef193592ddbd7f3e4a9ca1ff2832c6b5e10fec85e576c01cc40406e4680d6086`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 19.2 KB (19240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-slim-bookworm` - linux; 386
@@ -6868,7 +6868,7 @@ $ docker pull pypy@sha256:076307250fc8b745b7dcfe7a517b9df57d78db8530a4faafc55703
 ## `pypy:2-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6883,134 +6883,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8711,7 +8711,7 @@ $ docker pull pypy@sha256:6560c98279767bc4b1a45fb87c78862139a6d966cb419e73211732
 ## `pypy:2.7-8-slim`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8726,134 +8726,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2.7-8-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -8927,7 +8927,7 @@ $ docker pull pypy@sha256:4b75af1a7cbfe3f75586af49c17e67e864408bc4e3bb89243260d0
 ## `pypy:2.7-8-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eeff8bee74feb
+$ docker pull pypy@sha256:f74f66f0d2818ba8784e943865e51d430ffbbff138f820ece69c3bc85d0d8fb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -8942,135 +8942,135 @@ $ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eef
 ### `pypy:2.7-8-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:fb86cf3ebc9f8f41f5ca2c099386e0826f2d2df80843a12ee3fc0b8ab2bb1b39
+$ docker pull pypy@sha256:fd1e953c94ca8992ab50a8af2c86476d0aedcd85116ae84dd0fc563099b27766
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.9 MB (61927731 bytes)**  
+-	Total Size: **61.9 MB (61933746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+-	Image ID: `sha256:515829fa9a8465984d4349176e1d27fd7b7cf76ff9a7913a03fccaff56e0e72d`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:20:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5b7b1e8762c066f9824d2b0c33ef54c02c0d79feebd131ea0e9429abbbc4781`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 3.3 MB (3330176 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d045aa215cc1b3981682f9dcd8ad97865a956c4aa4762c85734f904b3db0fdd`  
-		Last Modified: Fri, 04 Dec 2026 01:20:28 GMT  
-		Size: 30.3 MB (30349595 bytes)  
+	-	`sha256:71e2cad84657c11a1ad5ec3613300c2f28619ac5eb17656b5a9e615dbc259ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 30.3 MB (30349820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:fe17c7c69696f8a6ae148a0474c68ea6f7ece721722fd0da27347ca9036fb035
+$ docker pull pypy@sha256:a7e92e65e444a84ccdce617258c0dede203c2ca0770ca7497b5164b6e3c3499b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2518599 bytes)**  
+-	Total Size: **2.5 MB (2529205 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07686ed9b6f3616f53a80f29c473b943b31fecb593f527095abf1ab810de20e1`
+-	Image ID: `sha256:8429d0a0432a7a46d06d5326aad32b88ffa4fc6bf2b00e266963325575d9980f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8dcca615871418bee4a2bd43e2a6974924b3b8c32c91267f7123e6c1efd99e23`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 2.5 MB (2499525 bytes)  
+	-	`sha256:2fa8aff06cd9cc49874aeeb1f5c0123d03c27a3f45f432aa368da7197b98069d`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 2.5 MB (2510131 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0482029dabb6ea5ec2327d58c7c052c8530faba6c6dc85a691ff6d7748cf6621`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
+	-	`sha256:3271aa723a7e384da159360c752f5469211235ef3143ac65a92ab94dc49eb347`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
 		Size: 19.1 KB (19074 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:9eb2621a32c5d9ca5b91bb8a76efdf8e1b9b2d6005d1f380238cf09b94b9df3e
+$ docker pull pypy@sha256:96e55ac44526a964244d8eac6c1d4c1be3730a9611c095654ff25a12674ed6d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.4 MB (60403768 bytes)**  
+-	Total Size: **60.4 MB (60413660 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c3de5d72de5f8e93f562ff0a1bd2543c29d26d6468be1cc3f9841bd2e5a4b4d`
+-	Image ID: `sha256:660fa40822761181b3328af86f88524dfb6208d486e9d695c9f9b020e436520b`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:19:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f482c1e188c5750d2ab5ad6c5e4749a35dae99e8082ec8fa9265b583943f090`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 3.2 MB (3161001 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d528a6f8b855f2e6b09612054fdda2eb0a2214870d4fe99dea1afc3276494ba9`  
-		Last Modified: Fri, 04 Dec 2026 01:20:20 GMT  
-		Size: 29.1 MB (29098462 bytes)  
+	-	`sha256:126371e868563801896d7d998cb7a070a38a2ff31b957b4a1793782e820f1890`  
+		Last Modified: Sat, 19 Dec 2026 02:58:39 GMT  
+		Size: 29.1 MB (29098536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:082ccd458d9b10fe767cf89eb22ca96c909b05c37545bc5914b3f5f2b3e8111c
+$ docker pull pypy@sha256:8bdce0e80c28d4989eaa2c4cab5d675c0b872df7cb217126f2bba1c23ff93072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2519071 bytes)**  
+-	Total Size: **2.5 MB (2529676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:917faaf37e0b29e6afd19284baa473d8bb2461d31eadf6d819ceecd2d466d01e`
+-	Image ID: `sha256:d17bfeb040d73a05245160519592a7e7370bde0b94a393df8600fe34ad264357`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6cfd106434825e9183f6f88f0d3d85c27810293dcf0f9eab393acd7b72325233`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 2.5 MB (2499830 bytes)  
+	-	`sha256:072d55ee8fca16939b40d7067370188631d0339e50b7e0abe23a9c028f642f61`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 2.5 MB (2510436 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebb4be6b48eb805ecb9521e5aaf7c0bfc1856b5e17d8fd48e67dd2010e3b9f53`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 19.2 KB (19241 bytes)  
+	-	`sha256:ef193592ddbd7f3e4a9ca1ff2832c6b5e10fec85e576c01cc40406e4680d6086`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 19.2 KB (19240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8-slim-bookworm` - linux; 386
@@ -9143,7 +9143,7 @@ $ docker pull pypy@sha256:076307250fc8b745b7dcfe7a517b9df57d78db8530a4faafc55703
 ## `pypy:2.7-8-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -9158,134 +9158,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2.7-8-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10586,7 +10586,7 @@ $ docker pull pypy@sha256:6560c98279767bc4b1a45fb87c78862139a6d966cb419e73211732
 ## `pypy:2.7-8.1-slim`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10601,134 +10601,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2.7-8.1-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8.1-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -10802,7 +10802,7 @@ $ docker pull pypy@sha256:4b75af1a7cbfe3f75586af49c17e67e864408bc4e3bb89243260d0
 ## `pypy:2.7-8.1-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eeff8bee74feb
+$ docker pull pypy@sha256:f74f66f0d2818ba8784e943865e51d430ffbbff138f820ece69c3bc85d0d8fb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10817,135 +10817,135 @@ $ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eef
 ### `pypy:2.7-8.1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:fb86cf3ebc9f8f41f5ca2c099386e0826f2d2df80843a12ee3fc0b8ab2bb1b39
+$ docker pull pypy@sha256:fd1e953c94ca8992ab50a8af2c86476d0aedcd85116ae84dd0fc563099b27766
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.9 MB (61927731 bytes)**  
+-	Total Size: **61.9 MB (61933746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+-	Image ID: `sha256:515829fa9a8465984d4349176e1d27fd7b7cf76ff9a7913a03fccaff56e0e72d`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:20:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5b7b1e8762c066f9824d2b0c33ef54c02c0d79feebd131ea0e9429abbbc4781`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 3.3 MB (3330176 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d045aa215cc1b3981682f9dcd8ad97865a956c4aa4762c85734f904b3db0fdd`  
-		Last Modified: Fri, 04 Dec 2026 01:20:28 GMT  
-		Size: 30.3 MB (30349595 bytes)  
+	-	`sha256:71e2cad84657c11a1ad5ec3613300c2f28619ac5eb17656b5a9e615dbc259ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 30.3 MB (30349820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:fe17c7c69696f8a6ae148a0474c68ea6f7ece721722fd0da27347ca9036fb035
+$ docker pull pypy@sha256:a7e92e65e444a84ccdce617258c0dede203c2ca0770ca7497b5164b6e3c3499b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2518599 bytes)**  
+-	Total Size: **2.5 MB (2529205 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07686ed9b6f3616f53a80f29c473b943b31fecb593f527095abf1ab810de20e1`
+-	Image ID: `sha256:8429d0a0432a7a46d06d5326aad32b88ffa4fc6bf2b00e266963325575d9980f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8dcca615871418bee4a2bd43e2a6974924b3b8c32c91267f7123e6c1efd99e23`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 2.5 MB (2499525 bytes)  
+	-	`sha256:2fa8aff06cd9cc49874aeeb1f5c0123d03c27a3f45f432aa368da7197b98069d`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 2.5 MB (2510131 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0482029dabb6ea5ec2327d58c7c052c8530faba6c6dc85a691ff6d7748cf6621`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
+	-	`sha256:3271aa723a7e384da159360c752f5469211235ef3143ac65a92ab94dc49eb347`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
 		Size: 19.1 KB (19074 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8.1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:9eb2621a32c5d9ca5b91bb8a76efdf8e1b9b2d6005d1f380238cf09b94b9df3e
+$ docker pull pypy@sha256:96e55ac44526a964244d8eac6c1d4c1be3730a9611c095654ff25a12674ed6d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.4 MB (60403768 bytes)**  
+-	Total Size: **60.4 MB (60413660 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c3de5d72de5f8e93f562ff0a1bd2543c29d26d6468be1cc3f9841bd2e5a4b4d`
+-	Image ID: `sha256:660fa40822761181b3328af86f88524dfb6208d486e9d695c9f9b020e436520b`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:19:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f482c1e188c5750d2ab5ad6c5e4749a35dae99e8082ec8fa9265b583943f090`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 3.2 MB (3161001 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d528a6f8b855f2e6b09612054fdda2eb0a2214870d4fe99dea1afc3276494ba9`  
-		Last Modified: Fri, 04 Dec 2026 01:20:20 GMT  
-		Size: 29.1 MB (29098462 bytes)  
+	-	`sha256:126371e868563801896d7d998cb7a070a38a2ff31b957b4a1793782e820f1890`  
+		Last Modified: Sat, 19 Dec 2026 02:58:39 GMT  
+		Size: 29.1 MB (29098536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:082ccd458d9b10fe767cf89eb22ca96c909b05c37545bc5914b3f5f2b3e8111c
+$ docker pull pypy@sha256:8bdce0e80c28d4989eaa2c4cab5d675c0b872df7cb217126f2bba1c23ff93072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2519071 bytes)**  
+-	Total Size: **2.5 MB (2529676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:917faaf37e0b29e6afd19284baa473d8bb2461d31eadf6d819ceecd2d466d01e`
+-	Image ID: `sha256:d17bfeb040d73a05245160519592a7e7370bde0b94a393df8600fe34ad264357`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6cfd106434825e9183f6f88f0d3d85c27810293dcf0f9eab393acd7b72325233`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 2.5 MB (2499830 bytes)  
+	-	`sha256:072d55ee8fca16939b40d7067370188631d0339e50b7e0abe23a9c028f642f61`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 2.5 MB (2510436 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebb4be6b48eb805ecb9521e5aaf7c0bfc1856b5e17d8fd48e67dd2010e3b9f53`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 19.2 KB (19241 bytes)  
+	-	`sha256:ef193592ddbd7f3e4a9ca1ff2832c6b5e10fec85e576c01cc40406e4680d6086`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 19.2 KB (19240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8.1-slim-bookworm` - linux; 386
@@ -11018,7 +11018,7 @@ $ docker pull pypy@sha256:076307250fc8b745b7dcfe7a517b9df57d78db8530a4faafc55703
 ## `pypy:2.7-8.1-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11033,134 +11033,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2.7-8.1-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8.1-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -12461,7 +12461,7 @@ $ docker pull pypy@sha256:6560c98279767bc4b1a45fb87c78862139a6d966cb419e73211732
 ## `pypy:2.7-8.1.1-slim`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12476,134 +12476,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2.7-8.1.1-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8.1.1-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -12677,7 +12677,7 @@ $ docker pull pypy@sha256:4b75af1a7cbfe3f75586af49c17e67e864408bc4e3bb89243260d0
 ## `pypy:2.7-8.1.1-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eeff8bee74feb
+$ docker pull pypy@sha256:f74f66f0d2818ba8784e943865e51d430ffbbff138f820ece69c3bc85d0d8fb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12692,135 +12692,135 @@ $ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eef
 ### `pypy:2.7-8.1.1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:fb86cf3ebc9f8f41f5ca2c099386e0826f2d2df80843a12ee3fc0b8ab2bb1b39
+$ docker pull pypy@sha256:fd1e953c94ca8992ab50a8af2c86476d0aedcd85116ae84dd0fc563099b27766
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.9 MB (61927731 bytes)**  
+-	Total Size: **61.9 MB (61933746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+-	Image ID: `sha256:515829fa9a8465984d4349176e1d27fd7b7cf76ff9a7913a03fccaff56e0e72d`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:20:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5b7b1e8762c066f9824d2b0c33ef54c02c0d79feebd131ea0e9429abbbc4781`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 3.3 MB (3330176 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d045aa215cc1b3981682f9dcd8ad97865a956c4aa4762c85734f904b3db0fdd`  
-		Last Modified: Fri, 04 Dec 2026 01:20:28 GMT  
-		Size: 30.3 MB (30349595 bytes)  
+	-	`sha256:71e2cad84657c11a1ad5ec3613300c2f28619ac5eb17656b5a9e615dbc259ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 30.3 MB (30349820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:fe17c7c69696f8a6ae148a0474c68ea6f7ece721722fd0da27347ca9036fb035
+$ docker pull pypy@sha256:a7e92e65e444a84ccdce617258c0dede203c2ca0770ca7497b5164b6e3c3499b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2518599 bytes)**  
+-	Total Size: **2.5 MB (2529205 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07686ed9b6f3616f53a80f29c473b943b31fecb593f527095abf1ab810de20e1`
+-	Image ID: `sha256:8429d0a0432a7a46d06d5326aad32b88ffa4fc6bf2b00e266963325575d9980f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8dcca615871418bee4a2bd43e2a6974924b3b8c32c91267f7123e6c1efd99e23`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 2.5 MB (2499525 bytes)  
+	-	`sha256:2fa8aff06cd9cc49874aeeb1f5c0123d03c27a3f45f432aa368da7197b98069d`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 2.5 MB (2510131 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0482029dabb6ea5ec2327d58c7c052c8530faba6c6dc85a691ff6d7748cf6621`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
+	-	`sha256:3271aa723a7e384da159360c752f5469211235ef3143ac65a92ab94dc49eb347`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
 		Size: 19.1 KB (19074 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8.1.1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:9eb2621a32c5d9ca5b91bb8a76efdf8e1b9b2d6005d1f380238cf09b94b9df3e
+$ docker pull pypy@sha256:96e55ac44526a964244d8eac6c1d4c1be3730a9611c095654ff25a12674ed6d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.4 MB (60403768 bytes)**  
+-	Total Size: **60.4 MB (60413660 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c3de5d72de5f8e93f562ff0a1bd2543c29d26d6468be1cc3f9841bd2e5a4b4d`
+-	Image ID: `sha256:660fa40822761181b3328af86f88524dfb6208d486e9d695c9f9b020e436520b`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:19:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f482c1e188c5750d2ab5ad6c5e4749a35dae99e8082ec8fa9265b583943f090`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 3.2 MB (3161001 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d528a6f8b855f2e6b09612054fdda2eb0a2214870d4fe99dea1afc3276494ba9`  
-		Last Modified: Fri, 04 Dec 2026 01:20:20 GMT  
-		Size: 29.1 MB (29098462 bytes)  
+	-	`sha256:126371e868563801896d7d998cb7a070a38a2ff31b957b4a1793782e820f1890`  
+		Last Modified: Sat, 19 Dec 2026 02:58:39 GMT  
+		Size: 29.1 MB (29098536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:082ccd458d9b10fe767cf89eb22ca96c909b05c37545bc5914b3f5f2b3e8111c
+$ docker pull pypy@sha256:8bdce0e80c28d4989eaa2c4cab5d675c0b872df7cb217126f2bba1c23ff93072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2519071 bytes)**  
+-	Total Size: **2.5 MB (2529676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:917faaf37e0b29e6afd19284baa473d8bb2461d31eadf6d819ceecd2d466d01e`
+-	Image ID: `sha256:d17bfeb040d73a05245160519592a7e7370bde0b94a393df8600fe34ad264357`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6cfd106434825e9183f6f88f0d3d85c27810293dcf0f9eab393acd7b72325233`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 2.5 MB (2499830 bytes)  
+	-	`sha256:072d55ee8fca16939b40d7067370188631d0339e50b7e0abe23a9c028f642f61`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 2.5 MB (2510436 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebb4be6b48eb805ecb9521e5aaf7c0bfc1856b5e17d8fd48e67dd2010e3b9f53`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 19.2 KB (19241 bytes)  
+	-	`sha256:ef193592ddbd7f3e4a9ca1ff2832c6b5e10fec85e576c01cc40406e4680d6086`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 19.2 KB (19240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8.1.1-slim-bookworm` - linux; 386
@@ -12893,7 +12893,7 @@ $ docker pull pypy@sha256:076307250fc8b745b7dcfe7a517b9df57d78db8530a4faafc55703
 ## `pypy:2.7-8.1.1-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12908,134 +12908,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2.7-8.1.1-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-8.1.1-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-8.1.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -13936,7 +13936,7 @@ $ docker pull pypy@sha256:6560c98279767bc4b1a45fb87c78862139a6d966cb419e73211732
 ## `pypy:2.7-slim`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -13951,134 +13951,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2.7-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -14152,7 +14152,7 @@ $ docker pull pypy@sha256:4b75af1a7cbfe3f75586af49c17e67e864408bc4e3bb89243260d0
 ## `pypy:2.7-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eeff8bee74feb
+$ docker pull pypy@sha256:f74f66f0d2818ba8784e943865e51d430ffbbff138f820ece69c3bc85d0d8fb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14167,135 +14167,135 @@ $ docker pull pypy@sha256:c48764bd44bf36b53abe4f06b3d9fdf968df41b207a301bbb97eef
 ### `pypy:2.7-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:fb86cf3ebc9f8f41f5ca2c099386e0826f2d2df80843a12ee3fc0b8ab2bb1b39
+$ docker pull pypy@sha256:fd1e953c94ca8992ab50a8af2c86476d0aedcd85116ae84dd0fc563099b27766
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.9 MB (61927731 bytes)**  
+-	Total Size: **61.9 MB (61933746 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e36d92ece5f3c38e4854ce50faec8d539c2ba1805be3d926e2c8f01d54bdc774`
+-	Image ID: `sha256:515829fa9a8465984d4349176e1d27fd7b7cf76ff9a7913a03fccaff56e0e72d`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:20:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:17 GMT
+# Sat, 19 Dec 2026 02:53:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5b7b1e8762c066f9824d2b0c33ef54c02c0d79feebd131ea0e9429abbbc4781`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 3.3 MB (3330176 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6d045aa215cc1b3981682f9dcd8ad97865a956c4aa4762c85734f904b3db0fdd`  
-		Last Modified: Fri, 04 Dec 2026 01:20:28 GMT  
-		Size: 30.3 MB (30349595 bytes)  
+	-	`sha256:71e2cad84657c11a1ad5ec3613300c2f28619ac5eb17656b5a9e615dbc259ab8`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 30.3 MB (30349820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:fe17c7c69696f8a6ae148a0474c68ea6f7ece721722fd0da27347ca9036fb035
+$ docker pull pypy@sha256:a7e92e65e444a84ccdce617258c0dede203c2ca0770ca7497b5164b6e3c3499b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2518599 bytes)**  
+-	Total Size: **2.5 MB (2529205 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:07686ed9b6f3616f53a80f29c473b943b31fecb593f527095abf1ab810de20e1`
+-	Image ID: `sha256:8429d0a0432a7a46d06d5326aad32b88ffa4fc6bf2b00e266963325575d9980f`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8dcca615871418bee4a2bd43e2a6974924b3b8c32c91267f7123e6c1efd99e23`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
-		Size: 2.5 MB (2499525 bytes)  
+	-	`sha256:2fa8aff06cd9cc49874aeeb1f5c0123d03c27a3f45f432aa368da7197b98069d`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
+		Size: 2.5 MB (2510131 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0482029dabb6ea5ec2327d58c7c052c8530faba6c6dc85a691ff6d7748cf6621`  
-		Last Modified: Fri, 04 Dec 2026 01:20:27 GMT  
+	-	`sha256:3271aa723a7e384da159360c752f5469211235ef3143ac65a92ab94dc49eb347`  
+		Last Modified: Sat, 19 Dec 2026 02:53:29 GMT  
 		Size: 19.1 KB (19074 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:9eb2621a32c5d9ca5b91bb8a76efdf8e1b9b2d6005d1f380238cf09b94b9df3e
+$ docker pull pypy@sha256:96e55ac44526a964244d8eac6c1d4c1be3730a9611c095654ff25a12674ed6d8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.4 MB (60403768 bytes)**  
+-	Total Size: **60.4 MB (60413660 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5c3de5d72de5f8e93f562ff0a1bd2543c29d26d6468be1cc3f9841bd2e5a4b4d`
+-	Image ID: `sha256:660fa40822761181b3328af86f88524dfb6208d486e9d695c9f9b020e436520b`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Fri, 04 Dec 2026 01:19:58 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:09 GMT
+# Sat, 19 Dec 2026 02:58:21 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f482c1e188c5750d2ab5ad6c5e4749a35dae99e8082ec8fa9265b583943f090`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 3.2 MB (3161001 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d528a6f8b855f2e6b09612054fdda2eb0a2214870d4fe99dea1afc3276494ba9`  
-		Last Modified: Fri, 04 Dec 2026 01:20:20 GMT  
-		Size: 29.1 MB (29098462 bytes)  
+	-	`sha256:126371e868563801896d7d998cb7a070a38a2ff31b957b4a1793782e820f1890`  
+		Last Modified: Sat, 19 Dec 2026 02:58:39 GMT  
+		Size: 29.1 MB (29098536 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:082ccd458d9b10fe767cf89eb22ca96c909b05c37545bc5914b3f5f2b3e8111c
+$ docker pull pypy@sha256:8bdce0e80c28d4989eaa2c4cab5d675c0b872df7cb217126f2bba1c23ff93072
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.5 MB (2519071 bytes)**  
+-	Total Size: **2.5 MB (2529676 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:917faaf37e0b29e6afd19284baa473d8bb2461d31eadf6d819ceecd2d466d01e`
+-	Image ID: `sha256:d17bfeb040d73a05245160519592a7e7370bde0b94a393df8600fe34ad264357`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6cfd106434825e9183f6f88f0d3d85c27810293dcf0f9eab393acd7b72325233`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 2.5 MB (2499830 bytes)  
+	-	`sha256:072d55ee8fca16939b40d7067370188631d0339e50b7e0abe23a9c028f642f61`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 2.5 MB (2510436 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ebb4be6b48eb805ecb9521e5aaf7c0bfc1856b5e17d8fd48e67dd2010e3b9f53`  
-		Last Modified: Fri, 04 Dec 2026 01:20:19 GMT  
-		Size: 19.2 KB (19241 bytes)  
+	-	`sha256:ef193592ddbd7f3e4a9ca1ff2832c6b5e10fec85e576c01cc40406e4680d6086`  
+		Last Modified: Sat, 19 Dec 2026 02:58:38 GMT  
+		Size: 19.2 KB (19240 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-slim-bookworm` - linux; 386
@@ -14368,7 +14368,7 @@ $ docker pull pypy@sha256:076307250fc8b745b7dcfe7a517b9df57d78db8530a4faafc55703
 ## `pypy:2.7-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd254036d9b80234e
+$ docker pull pypy@sha256:0afe8d01f53208e399f1e357edc2d39e241d865b923b653b0364f02224ae76c9
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -14383,134 +14383,134 @@ $ docker pull pypy@sha256:f2c5213c366eb1ac45c89381520de8544f1db828610b08dbd25403
 ### `pypy:2.7-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:c6f166dceacc45675b45507c83ad373daf46161cd35f912d2c78cd93e70bcbab
+$ docker pull pypy@sha256:1dd16fdbb7adfdd2ab13e754401d1cd53b26d8032b69dc1d51c9ac54842613a0
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **61.4 MB (61405066 bytes)**  
+-	Total Size: **61.5 MB (61496761 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:179edba05dd98bb82fee34a9e9f4c1afee7db27ae5577cf9ce3f2f862a0ccece`
+-	Image ID: `sha256:0c16c7e3a330e0da647671b692ec317ae502a8a15f24bc89e8b91ef36a659758`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:54 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:04 GMT
+# Sat, 19 Dec 2026 02:52:42 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7608ec4deb40501bfbbb8c6e7d03d105feb867046c8a2c60f54b88120e03fca1`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 1.2 MB (1218515 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4aaeb75a3ac99ad18b6bab3ee1f13661b53729b76cc24777b16d5e9da23debaa`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 30.3 MB (30344369 bytes)  
+	-	`sha256:2b134487ff09f78912635bd2282c8358fd3b914bd8bf0b06ba2d6329051f014a`  
+		Last Modified: Sat, 19 Dec 2026 02:52:59 GMT  
+		Size: 30.3 MB (30344628 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:35f490311a9b7b5c2366d4d87613319a654d1a481734769012ec25d31b5e7388
+$ docker pull pypy@sha256:ee605e48c278e6b08ebf45bdd0dcc52162d380986a2c7112090927f429c573ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2135484 bytes)**  
+-	Total Size: **2.1 MB (2147998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1c99b93c07ff26c298a5dd2fcd540ef7415f9e7c41716251eb6480d3deda5bc0`
+-	Image ID: `sha256:4170df9ba9dc4b5d1c262d8167f49ca07da2aaed1f2b626ae6c4779faae2e101`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f0752a9e3bfe11bb11e5d719fc0628253bdd25b04352a3698b81d8ce2c5c1335`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 2.1 MB (2114032 bytes)  
+	-	`sha256:42d0e9857470059de3ca4b2cc80f450116f72d6b3a96d90a8b9899d36b6edd59`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 2.1 MB (2126547 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70a55daceac310882079a870b993b7a4a2c01b15371babcb59164a7436f70ae3`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 21.5 KB (21452 bytes)  
+	-	`sha256:f4b2ca00810497834c25aed3b5ecb1904972e776395b716017f9dd14a7eddaf8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:58 GMT  
+		Size: 21.5 KB (21451 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:2.7-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:d1008a1101aed625f9b487290e63cd4604d2c58efa296217281a1e7294834c2f
+$ docker pull pypy@sha256:403aa7b5f661c7878a5cefc8f3a6327302dcbe8f7f927e57b142e37b6d3444a3
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **60.5 MB (60492623 bytes)**  
+-	Total Size: **60.6 MB (60582390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:98fa9b9ef79965c6363fba2bdf650e721159340b86ba1aa37f0456fe28bc6e2b`
+-	Image ID: `sha256:433e7277e4bbe71adaffea7a5fde9e8a5d1ea02efc8931d9c1bf27448654aa17`
 -	Default Command: `["pypy"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Fri, 04 Dec 2026 01:19:50 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV LANG=C.UTF-8
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 ENV PYPY_VERSION=8.1.1
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux64.tar.gz'; 			sha256='7f5b4e888da76bdf4c0e4d13a6bb978650b2d47bd715c89c72e7492808ba5812'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-aarch64.tar.gz'; 			sha256='a5b9128dfb83aa008c02efc2aa34f2185286644f04b5c7780b01d7b7638f4bb7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy2.7-v8.1.1-linux32.tar.gz'; 			sha256='fbd6857832a54ad01eb55dd23155be9124cc1d9b0afa7b5fe1adcb08e9121f3b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfreetype6 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy' /usr/local/bin/; 		pypy --version; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy --version; 		pypy -m ensurepip --default-pip; 	pip --version; 	pip install --disable-pip-version-check --no-cache-dir --no-compile 'wheel<0.46'; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Fri, 04 Dec 2026 01:20:02 GMT
+# Sat, 19 Dec 2026 02:58:13 GMT
 CMD ["pypy"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3d13a49af27533addaa44288adb0577d8ada9817ed4f5cf0eb8ddf5284117f7b`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 1.2 MB (1200868 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3951b2f48f0565a706ab48413271186ba9e07fb8dd7df67071ba93da642c1586`  
-		Last Modified: Fri, 04 Dec 2026 01:20:14 GMT  
-		Size: 29.1 MB (29093721 bytes)  
+	-	`sha256:e7e97570587fa7eb98544812460d7927b2e147f5479238b6d78f38e13b710919`  
+		Last Modified: Sat, 19 Dec 2026 02:58:31 GMT  
+		Size: 29.1 MB (29093820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:2.7-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f278e1fff1375d36fe704bca77596ef0c6405edfeb47df95f52cefc73b1b6fe5
+$ docker pull pypy@sha256:1ef5b84ae44b20e3eb40b9b30aab58f8b7c2a865ce4619cda4504c3ef0485d26
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.1 MB (2136141 bytes)**  
+-	Total Size: **2.1 MB (2148684 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ebd1b645131b668484fd14635842ab9b703a01f3c067fad30d86fcf64d9a2658`
+-	Image ID: `sha256:09572346d07aa4cacacbe90c25acf4ca1e785b78cc5cad514eaf48158e08ae4d`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:279c2f4e67ea53865c5de5c47b171dc851af0f66cca60294268e71df8b05168a`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
-		Size: 2.1 MB (2114426 bytes)  
+	-	`sha256:b2462b94a01cf8e53e87e5f35758d3b8165707d369c174b9c253f00fd007fb20`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
+		Size: 2.1 MB (2126969 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:6eeed3d4cfadf46988d0caead71ee78253d064ab83cc70bde471eace1c13d508`  
-		Last Modified: Fri, 04 Dec 2026 01:20:13 GMT  
+	-	`sha256:967871bfeffcd00845b1eb9bd3d3692056befdc76a30baf6c2454982a6f95beb`  
+		Last Modified: Sat, 19 Dec 2026 02:58:30 GMT  
 		Size: 21.7 KB (21715 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -16241,7 +16241,7 @@ $ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c22874
 ## `pypy:3-8-slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16256,135 +16256,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3-8-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8-slim` - linux; 386
@@ -16457,7 +16457,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:3-8-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16472,134 +16472,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:3-8-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -16673,7 +16673,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:3-8-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16688,135 +16688,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3-8-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8-slim-trixie` - linux; 386
@@ -18134,7 +18134,7 @@ $ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c22874
 ## `pypy:3-8.1-slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18149,135 +18149,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3-8.1-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1-slim` - linux; 386
@@ -18350,7 +18350,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:3-8.1-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18365,134 +18365,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:3-8.1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -18566,7 +18566,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:3-8.1-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18581,135 +18581,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3-8.1-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1-slim-trixie` - linux; 386
@@ -20027,7 +20027,7 @@ $ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c22874
 ## `pypy:3-8.1.1-slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20042,135 +20042,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3-8.1.1-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1.1-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1.1-slim` - linux; 386
@@ -20243,7 +20243,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:3-8.1.1-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20258,134 +20258,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:3-8.1.1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1.1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -20459,7 +20459,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:3-8.1.1-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -20474,135 +20474,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3-8.1.1-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1.1-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-8.1.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-8.1.1-slim-trixie` - linux; 386
@@ -21514,7 +21514,7 @@ $ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c22874
 ## `pypy:3-slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21529,135 +21529,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-slim` - linux; 386
@@ -21730,7 +21730,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:3-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21745,134 +21745,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:3-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -21946,7 +21946,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:3-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -21961,135 +21961,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3-slim-trixie` - linux; 386
@@ -23813,7 +23813,7 @@ $ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c22874
 ## `pypy:3.12-8-slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23828,135 +23828,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3.12-8-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8-slim` - linux; 386
@@ -24029,7 +24029,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:3.12-8-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24044,134 +24044,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:3.12-8-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -24245,7 +24245,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:3.12-8-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24260,135 +24260,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3.12-8-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8-slim-trixie` - linux; 386
@@ -25706,7 +25706,7 @@ $ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c22874
 ## `pypy:3.12-8.1-slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25721,135 +25721,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3.12-8.1-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1-slim` - linux; 386
@@ -25922,7 +25922,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:3.12-8.1-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -25937,134 +25937,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:3.12-8.1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -26138,7 +26138,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:3.12-8.1-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -26153,135 +26153,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3.12-8.1-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1-slim-trixie` - linux; 386
@@ -27599,7 +27599,7 @@ $ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c22874
 ## `pypy:3.12-8.1.1-slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27614,135 +27614,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3.12-8.1.1-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1.1-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1.1-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1.1-slim` - linux; 386
@@ -27815,7 +27815,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:3.12-8.1.1-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -27830,134 +27830,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:3.12-8.1.1-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1.1-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1.1-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -28031,7 +28031,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:3.12-8.1.1-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28046,135 +28046,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3.12-8.1.1-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1.1-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-8.1.1-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-8.1.1-slim-trixie` - linux; 386
@@ -29086,7 +29086,7 @@ $ docker pull pypy@sha256:7c320ef0c54cfbffd03b438ff608d19b642c865ad7573439c22874
 ## `pypy:3.12-slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29101,135 +29101,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3.12-slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-slim` - linux; 386
@@ -29302,7 +29302,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:3.12-slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29317,134 +29317,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:3.12-slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -29518,7 +29518,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:3.12-slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29533,135 +29533,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:3.12-slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:3.12-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:3.12-slim-trixie` - linux; 386
@@ -30979,7 +30979,7 @@ CMD ["pypy"]
 ## `pypy:slim`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30994,135 +30994,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:slim` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:slim` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:slim` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:slim` - linux; 386
@@ -31195,7 +31195,7 @@ $ docker pull pypy@sha256:66872cab635978ffb64449c5d58ed9dd7aacb0107dff1b2f779e8a
 ## `pypy:slim-bookworm`
 
 ```console
-$ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d94af32ee1df
+$ docker pull pypy@sha256:d06b55338b2ce07a6305e7a344c1514e2ea83ab18e157403260056d8a01aec8a
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -31210,134 +31210,134 @@ $ docker pull pypy@sha256:8e61508cd1491f142848bf5beb0895378f140d93cf746b2942a9d9
 ### `pypy:slim-bookworm` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:3e25c3fce030c700de86d243019b25ed0e72e09f4370c7fb47768be5f734449d
+$ docker pull pypy@sha256:aaba8694859cb3e136e40f17526793ca775067381b6687dfdebc2d166caf7f89
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **72.1 MB (72128475 bytes)**  
+-	Total Size: **66.3 MB (66261540 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b02deab55990e49cddff291fddb110f59319d52d59bdd17858a833b25e0f0500`
+-	Image ID: `sha256:8831fb79565dd89044b53d4d0518068b012081636232a13a71fc6ca329a2decd`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:51:14 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:52:00 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:51:54 GMT
+# Sat, 19 Dec 2026 02:52:39 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cbe1e915efadfbc23c261ac023a2952b477607c7220de2e4554b62a406a4396e`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 3.3 MB (3330130 bytes)  
+	-	`sha256:cf2164b29857da0ef6479518ff03108a6c9f8900f548e0ded8f0973a11cc3e40`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 3.3 MB (3330143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a4d4ad644238403905e961da29b2aec76813ef9327cd45dc8391d3b5cc2c8140`  
-		Last Modified: Tue, 08 Dec 2026 19:52:06 GMT  
-		Size: 40.6 MB (40550385 bytes)  
+	-	`sha256:fe1b9b8df27c9d5e1dd8480bd59969c4d283c1f3042d077de0dd92fa51a83d6b`  
+		Last Modified: Sat, 19 Dec 2026 02:52:57 GMT  
+		Size: 34.7 MB (34677614 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:0efa0ebb8af4ec74b6c4f6399161595b14891e98e48c91e30e7141fa917d4015
+$ docker pull pypy@sha256:6ad5b66c8147ca33fe20008b32052f0c094526eef59f844bfd39026f00c31707
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2657891 bytes)**  
+-	Total Size: **2.7 MB (2666246 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:20c0d4ac87cbcc204b4d58c4a60370f18acd93b7ea798c4ac74a8fbf6cdfb169`
+-	Image ID: `sha256:97a99ffb68bba061265e7c069ee6f2178898dc126d73c4747912e46b34ca5eee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:83529f34df8dccbff0834488adf6f49255067a5c53924b88df0001c6c10865a9`  
-		Last Modified: Tue, 08 Dec 2026 19:52:05 GMT  
-		Size: 2.6 MB (2635496 bytes)  
+	-	`sha256:9572733805a64cd710f3f7b0c8fe3d12a9ee9ce496f98276ca43496f75404897`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
+		Size: 2.6 MB (2643851 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:672126a01f7cb11398d98ce0068e6b5a8927f130a3357b10230160dbe6d20065`  
-		Last Modified: Tue, 08 Dec 2026 19:52:04 GMT  
+	-	`sha256:7a0110b180e53cf894948442f832b6d3f7f35bf7de8323793ec51fd369c15643`  
+		Last Modified: Sat, 19 Dec 2026 02:52:56 GMT  
 		Size: 22.4 KB (22395 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:slim-bookworm` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:3295932f248c5e579ac3dd22ebbbc7770981e090368f633cceef3850ffabd599
+$ docker pull pypy@sha256:f86d11760c306ba704441465ee458f73294c82e7ae38ff71d33c22be6f263586
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **70.1 MB (70121320 bytes)**  
+-	Total Size: **64.3 MB (64257325 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d864dd7122fd9fb2259f05cd1f5a1564336820e75135af5441601e2e5155efa8`
+-	Image ID: `sha256:c258e6cbe364dcfa1a4e6a974f6ebe6786d63af233d89b3cd52c403cf6f2b1e6`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1795392000'
-# Tue, 08 Dec 2026 19:52:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:57:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:28 GMT
+# Sat, 19 Dec 2026 02:57:43 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:7f1aa0b5c351d0542b2066749ed47608e5873bcdd1fd14f4df6f0a05cac02f8e`  
-		Last Modified: Tue, 24 Nov 2026 03:40:09 GMT  
-		Size: 28.1 MB (28144305 bytes)  
+	-	`sha256:e8aec582d9747d2837a39db4c7b4a443b1e28562159b1ad600f6237f25b83900`  
+		Last Modified: Sat, 19 Dec 2026 01:15:56 GMT  
+		Size: 28.2 MB (28154115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f63c21c3104d5e3083fd7466f23d6b67f9e45cd1323b360862c3a687e282a590`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 3.2 MB (3161020 bytes)  
+	-	`sha256:f6fdab3510095393c6b060dc7b5ad2dcc7c5eccd7c581bd37de529eff71020f1`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 3.2 MB (3161009 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:acd23adf80dbdf7d9141851986698815cbd7cfe3bd3614712cf662309b66e072`  
-		Last Modified: Tue, 08 Dec 2026 19:53:40 GMT  
-		Size: 38.8 MB (38815995 bytes)  
+	-	`sha256:a84493e51c930b0149599cbcc15b86f9f2fc6d6efcf348992cd6ee973c9ff88d`  
+		Last Modified: Sat, 19 Dec 2026 02:58:04 GMT  
+		Size: 32.9 MB (32942201 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:slim-bookworm` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:56eb89b37c2038227b28d5a1556ef6fc6cc89ffabec55c32a396e5513333519c
+$ docker pull pypy@sha256:68cefbc69d588b50b2cecbafb6f8805b4f73865cfb3f0104fa70623844b072ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.7 MB (2658401 bytes)**  
+-	Total Size: **2.7 MB (2666756 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c8e0f4025ead2113fa539fc78c0602ef11709b1c3a460e938b5b9069c2627502`
+-	Image ID: `sha256:fa5178dec0466acdd5f0123f9bcd8a04f88e3bebe8accfe880050fe46ad0714c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e58b7c5cc69011105a6f507114d6e77a4d82ea0c21dba495564918c34ee079cf`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
-		Size: 2.6 MB (2635827 bytes)  
+	-	`sha256:f7b22fa9ff13bed833fdd7278c0145a44f1696dda418793f12344cc650b069d3`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
+		Size: 2.6 MB (2644182 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9b4b70f74615ba425f8d75a5339db3e4f15bb20e1ffd0ab432078eb8d2ba673`  
-		Last Modified: Tue, 08 Dec 2026 19:53:39 GMT  
+	-	`sha256:8fd49ad395f6528563fe2de928a12cd202eba0a81fe8bc0d600fefadb8a232d2`  
+		Last Modified: Sat, 19 Dec 2026 02:58:03 GMT  
 		Size: 22.6 KB (22574 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -31411,7 +31411,7 @@ $ docker pull pypy@sha256:b3ae588bbd76656bb34cbc901ecad5732d2394d32b9c027216d825
 ## `pypy:slim-trixie`
 
 ```console
-$ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb14e0cce5496
+$ docker pull pypy@sha256:378b0d961c3d22ebf3157e51af1cd22594dbb29c160ea17d42418364364cfdb8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -31426,135 +31426,135 @@ $ docker pull pypy@sha256:f25aa32ba370eb60704d849190e6c290ee3f4a69c67ff5c0ce5bb1
 ### `pypy:slim-trixie` - linux; amd64
 
 ```console
-$ docker pull pypy@sha256:2136dbf6bdd7f8fcf8b47f0b45c9b6a788fb7ebab6fc831d9c30cedf1e36cb93
+$ docker pull pypy@sha256:eda1db38bef06d892e70e60cc069ac2722f5751ed221628d4f3cd2afeb474b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **74.2 MB (74231088 bytes)**  
+-	Total Size: **65.4 MB (65421280 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8e3a343872333503d627437675c41e09a42c739d63724f1a3acb23fa79fc0f46`
+-	Image ID: `sha256:94f616f0d76e68dfd3d9159064683425df206b3b64e11175500cac5e382a2ea7`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:51:36 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:51:26 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:52:16 GMT
+# Sat, 19 Dec 2026 02:52:09 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a080b17275d49ad95c8fb98200b5d111d686048f4027f851a8bb4640706e1cc`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 4.2 MB (4197219 bytes)  
+	-	`sha256:369f390cc823279ba083c3d76baa4bfa075393d4bb15b5b14c81388a5a6e65d7`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 1.2 MB (1222318 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65f6bb9c155b6337e632c005c47edd5d3fc848b3513bc30102fac04cb27db94b`  
-		Last Modified: Tue, 08 Dec 2026 19:52:28 GMT  
-		Size: 40.2 MB (40191687 bytes)  
+	-	`sha256:eb0dbf173a932fbd27a3cafe199c77a4cb3faba95f2befc3a5e531bd3d4af087`  
+		Last Modified: Sat, 19 Dec 2026 02:52:26 GMT  
+		Size: 34.3 MB (34269147 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:f14a638ea92c5f3e73e494c1ce5a34f17e1ef9889b2b4b1f229d69a6e48437dc
+$ docker pull pypy@sha256:d67505dc3c7350a76c3040cbf793e2512d6046e71bc9b421905cd29787a0fb6f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2275668 bytes)**  
+-	Total Size: **2.3 MB (2287639 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4018043a91317351ba07935e249d9a433d33a8a06bdfeca44d23719cafc6c6c5`
+-	Image ID: `sha256:191f29cdc0c3be9f2d59b852899ecda94c849d29c364b7332ac5b7e7fbfae9d5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:afe720609348287a3e9545191f15474c4a894a69741e5b12ce439da09b836f4a`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 2.3 MB (2250603 bytes)  
+	-	`sha256:6dcadddb7ce7503dcf0f724505b4f53e90e2e3f2e08820c4a2c867d3a53cd7c1`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 2.3 MB (2262572 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fe87d402df675bf6c89c8c500065f59c608ceb008ba29ca3b6c2f033d160d3df`  
-		Last Modified: Tue, 08 Dec 2026 19:52:27 GMT  
-		Size: 25.1 KB (25065 bytes)  
+	-	`sha256:1ea39179e80bac9f202b7627ebc3668161eb3bccaaa556f9b163f2ebfca7b0d8`  
+		Last Modified: Sat, 19 Dec 2026 02:52:25 GMT  
+		Size: 25.1 KB (25067 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:slim-trixie` - linux; arm64 variant v8
 
 ```console
-$ docker pull pypy@sha256:8877bc188b5f1842f8488b9e3127f4b410ce3a12d0ec5ab45bf673b24b6fccf6
+$ docker pull pypy@sha256:cfd2bc1dcba7b90b86b6f977a6659ec2074e12e4cfc5d0ed41d76a274376557c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **73.2 MB (73230476 bytes)**  
+-	Total Size: **64.0 MB (64033528 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:750ff0e5b877151373d10d5d5831e5466d8d49f744da7afcde60b424fbb0c872`
+-	Image ID: `sha256:25e73120f6fdf9f2cb7d6895310baab4737029dc447153ddaab13c4ae739e9a5`
 -	Default Command: `["pypy3"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1795392000'
-# Tue, 08 Dec 2026 19:52:37 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:56:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV LANG=C.UTF-8
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PATH=/opt/pypy/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 ENV PYPY_VERSION=8.1.1
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 RUN set -eux; 		dpkgArch="$(dpkg --print-architecture)"; 	case "${dpkgArch##*-}" in 		'amd64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux64.tar.gz'; 			sha256='19c877d8afcdf15bd7a05cb757ed7a8ad78a2f974cbbef942c3fc7b1c8586b99'; 			;; 		'arm64') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-aarch64.tar.gz'; 			sha256='f1841c126cc6c55eac52832c59c54afd62960f8672fc7a25b872ee1756fdf5d7'; 			;; 		'i386') 			url='https://downloads.python.org/pypy/pypy3.12-v8.1.1-linux32.tar.gz'; 			sha256='ed9106da2db85832a7b8ddbf9d164178f4f5b2da1b909616b8641be3bf7e6b9b'; 			;; 		*) echo >&2 "error: current architecture ($dpkgArch) does not have a corresponding PyPy $PYPY_VERSION binary release"; exit 1 ;; 	esac; 		savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends 		wget 		libfontconfig1 	; 		wget -O pypy.tar.gz "$url" --progress=dot:giga; 	echo "$sha256 *pypy.tar.gz" | sha256sum --check --strict -; 	mkdir /opt/pypy; 	tar -xzC /opt/pypy --strip-components=1 -f pypy.tar.gz; 	find /opt/pypy/lib* -depth -type d -a \( -name test -o -name tests \) -exec rm -rf '{}' +; 	rm pypy.tar.gz; 		rm -v /opt/pypy/lib/libtk*.so /opt/pypy/lib/libz.so*; 		ln -sv '/opt/pypy/bin/pypy3' /usr/local/bin/; 		pypy3 --version; 		cd /opt/pypy/lib/pypy3.12; 	if [ -f _gdbm_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libgdbm-dev; 		pypy3 _gdbm_build.py; 	fi; 	if [ -f _ssl_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libssl-dev; 		pypy3 _ssl_build.py; 	fi; 	if [ -f _lzma_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev liblzma-dev; 		pypy3 _lzma_build.py; 	fi; 	if [ -f _sqlite3_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev libsqlite3-dev; 		pypy3 _sqlite3_build.py; 	fi; 	if [ -f _tkinter/tklib_build.py ]; then 		apt-get install -y --no-install-recommends gcc libc6-dev tk-dev; 		pypy3 _tkinter/tklib_build.py; 	fi; 		apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	export shellPid="$$"; 	find /opt/pypy -type f -executable -exec ldd '{}' ';' 		| grep -vE 'lib(tcl|tk|X[a-z]*)[0-9]*[.]' 		| awk '/not found/ { print >> "/dev/stderr"; system("kill -9 -$shellPid") } /=>/ { so = $(NF-1); if (index(so, "/usr/local/") == 1 || index(so, "/opt/pypy/") == 1) { next }; gsub("^/(usr/)?", "", so); printf "*%s\n", so }' 		| sort -u 		| xargs -rt dpkg-query --search 		| awk 'sub(":$", "", $1) { print $1 }' 		| sort -u 		| xargs -r apt-mark manual 	; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	rm -rf /var/lib/apt/lists/*; 	pypy3 --version; 		pypy3 -m ensurepip --default-pip; 	pip --version; 		find /opt/pypy -depth 		\( 			\( -type d -a \( -name test -o -name tests \) \) 			-o 			\( -type f -a \( -name '*.pyc' -o -name '*.pyo' \) \) 		\) -exec rm -rf '{}' + # buildkit
-# Tue, 08 Dec 2026 19:53:23 GMT
+# Sat, 19 Dec 2026 02:57:34 GMT
 CMD ["pypy3"]
 ```
 
 -	Layers:
-	-	`sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03aadb5de0c52ae3f6`  
-		Last Modified: Tue, 24 Nov 2026 03:40:29 GMT  
-		Size: 30.2 MB (30198034 bytes)  
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d1e00e93ef45b261ca9d5d0de4d8202783d33c00dbb6f3fb638b2335887309c0`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 4.5 MB (4539665 bytes)  
+	-	`sha256:5938bc289a21da8a3c37c0e5c3ef46e2db4ed96fc999347d1b43cb6fc24d424e`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 1.2 MB (1204279 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:698fd06a9892f49fc57dec2b8840dd72947226f25a89297eb5c9d05a5a16ca4f`  
-		Last Modified: Tue, 08 Dec 2026 19:53:35 GMT  
-		Size: 38.5 MB (38492777 bytes)  
+	-	`sha256:a30a41bdddf1d1779f45d04a83132bf5aca5a2a886bf66cac895e21822e03986`  
+		Last Modified: Sat, 19 Dec 2026 02:57:54 GMT  
+		Size: 32.5 MB (32544958 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `pypy:slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull pypy@sha256:afb38b2511c59ddf2509e8594ecc7fe0c6737a2fc6156bfa97755511b00633bb
+$ docker pull pypy@sha256:cb501bc5b6247983ee1f2a7baec6e721e4fbea557c710a2891ff907bdafb0524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **2.3 MB (2276386 bytes)**  
+-	Total Size: **2.3 MB (2288384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:df429bcd230043ace05150dac49ca23bc6c4fa21657c5c544e256a284634784f`
+-	Image ID: `sha256:a32113a9a5477bb9e1943aa9da017b6813aa28d1719aa83268762a06be82e226`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:89682c10da9c7432b1726023da4474fd61ba21ca9bcf6e354fe5dd09fcf04e2d`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 2.3 MB (2251033 bytes)  
+	-	`sha256:e4e6e108b8ad33686e35bcad55c48884325507b4bb9427eb4d2ac3576eb2eb70`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 2.3 MB (2263030 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8edbb17da379c06f64a53354238b83f36b1ad213f9d3a8cd0f6fa8032dcd9373`  
-		Last Modified: Tue, 08 Dec 2026 19:53:34 GMT  
-		Size: 25.4 KB (25353 bytes)  
+	-	`sha256:f1d18b9d139272478701082bb978e5a817c7f1278b9feceb70158b626a02d00a`  
+		Last Modified: Sat, 19 Dec 2026 02:57:53 GMT  
+		Size: 25.4 KB (25354 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `pypy:slim-trixie` - linux; 386
