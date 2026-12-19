@@ -72,7 +72,7 @@
 ## `postgres:15`
 
 ```console
-$ docker pull postgres@sha256:788964e81c66a033b51feba7e5127cbd8cac0c26186dcf5f8046254a82685645
+$ docker pull postgres@sha256:96ff9ba474742e23f4b77a12f53c346c2ccf63725b639f8d089ebea9a2cc8a8e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -97,143 +97,143 @@ $ docker pull postgres@sha256:788964e81c66a033b51feba7e5127cbd8cac0c26186dcf5f80
 ### `postgres:15` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:cb8c53f99ac70c123639a8b2700689866853d50bd8669c65dbdd4a834c7a19bf
+$ docker pull postgres@sha256:214e313d7c40ae310772ea60c4c677643d3a14cc9040dd8f69c04c87e615ff60
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.5 MB (173473556 bytes)**  
+-	Total Size: **164.3 MB (164308950 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ba18946af8e5af9bc288c0d7706a9fb508ccffb99fa3fb34b6b335f96f3658c8`
+-	Image ID: `sha256:a6c6bbb2e8908a4efd6a04dbbcd7098fe3f63136c34a5e633c63edc1b89d0b11`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:32:03 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:32:09 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:32:15 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:32:15 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:32:20 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:32:20 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:22 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:22 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PG_VERSION=15.20-1.pgdg13+1
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
+	-	`sha256:8b5128e101ba9875b94d77e8bb3f4d70cb1006be5b0da2123bc5f7fc180668f3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:48dc53e33f9c4af87be4b9b351e5ef88c040db23cb330201ec9d0bcce2070ef3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 6.4 MB (6443114 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:df65ac01555ce88869488964013aa87fe1df7476481e400fcda8ef992d7f9a70`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 1.3 MB (1261766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:295900aa948739411f3484f305cc6f39107095bedbdd216e7954d942a0f7f57d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 8.2 MB (8207753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:81c3d587f073a99221a13f03a195e3461f3a1726398fe8a1d1e80a29b2a42639`  
+		Last Modified: Sat, 19 Dec 2026 02:32:58 GMT  
+		Size: 1.3 MB (1312174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:9d63a54136fcddb557436bff1f5be8465f525e35aaf0d53218de7c927e1a892b`  
+		Last Modified: Sat, 19 Dec 2026 02:32:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:25f00d9e74a548a1d00c0c625952930df03ddde979348c383691c37807d06aed`  
+		Last Modified: Sat, 19 Dec 2026 02:32:59 GMT  
+		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e9cf9fc7a48e2109a4a23fca5bd26329fb60cf2670a25bfa991c3a0a2143cb1`  
-		Last Modified: Wed, 16 Dec 2026 00:57:35 GMT  
-		Size: 117.1 MB (117134558 bytes)  
+	-	`sha256:d482f9bd02fecb9911cc2224be8bf7a400fe65bde341e755cb161f3a02278e76`  
+		Last Modified: Sat, 19 Dec 2026 02:33:01 GMT  
+		Size: 117.1 MB (117133282 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37637a34585a5ec11e2c9d6218a5c076b54b5e88de51b2b43f1cbda5d29786f`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 9.9 KB (9939 bytes)  
+	-	`sha256:53962c1174d8a490ea7f8ea528fa2e918b527b9d75e4731edd4405b8bbd26ee0`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
+		Size: 9.9 KB (9937 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1381fada2d439e2d3a7d654f718834ef0d42e86e44360e4eeb6f417d6610b89`  
-		Last Modified: Wed, 16 Dec 2026 00:57:33 GMT  
+	-	`sha256:ba116501bbc2f59ddc876fb130371ceb9d736d877bbcaba73fdf299a9a889f2b`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e188b0c2455457235bbe0b20c66e5582adc099fc7dbc528f2ea462868c25521`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:3af13a71c2d031d9c963eea9b4583e3b21f7168a57d88bab1a4213ccb124d039`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf79aaf9ea4501a907a7d438c0123cd0ec1465409c8dbb8cffdaf7e0d081b74d`  
-		Last Modified: Wed, 16 Dec 2026 00:57:34 GMT  
-		Size: 183.0 B  
+	-	`sha256:7a39096074da1b337e1fbe54dec162d799fa93005c9297db0f836721cd395ef3`  
+		Last Modified: Sat, 19 Dec 2026 02:33:01 GMT  
+		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b54fb847a1098f1628fafd1d09105585b2e55f347615781a199f915450b0a43c
+$ docker pull postgres@sha256:3d1952157e1a381f97a6e921c470cbbe21b5856ad875814ce3872f66cb69e2ec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.1 MB (6102378 bytes)**  
+-	Total Size: **6.1 MB (6102440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14202523c6d6c5312c093fb15c35335aa6e46b1d8e33d7bcdf6e0ecde557184e`
+-	Image ID: `sha256:9aaab303236b1f56f7107d44b0bf2a4b761fc4b47d49aedbd1d51aaeb2a6209a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6a890e907ce55db327b76db973ed3eb8dad503e3b44057a47d4024a5ad57602a`  
-		Last Modified: Wed, 16 Dec 2026 00:57:33 GMT  
-		Size: 6.1 MB (6050219 bytes)  
+	-	`sha256:0360cc66c05d6533d6e945629c4268ada2fb868bc4359f11b731527f1b5826e5`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 6.1 MB (6050291 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b5bdae22215ac95ea51eafa4409ebd02846ba45a519ba97ac9a2e1114729b355`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 52.2 KB (52159 bytes)  
+	-	`sha256:28dd597015ec5c2a7d6e2157819485f4a1ef5bface71b0ce03ffc5bee81d9a26`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 52.1 KB (52149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15` - linux; arm variant v5
@@ -665,143 +665,143 @@ $ docker pull postgres@sha256:39cc27481ab31f295673d8951a785f120c7ab00eeaa43f5487
 ### `postgres:15` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:2add9183577429a33e2c0e07d691d72adff907dec7e58fd887b8a206c069f20f
+$ docker pull postgres@sha256:9d75fc7406cd5c5399655d91955731077e85910b6b113e371b78212bf73a0a15
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.5 MB (109532480 bytes)**  
+-	Total Size: **100.8 MB (100829883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54b1f0001020368e5c1bbe1313adbf1fdf3a115b3f2e1123e5d67fadc1fc6a14`
+-	Image ID: `sha256:85dea67b7654210ed3ea06992e45768061eb52a7545a2ef501717f477e39be8d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:33:29 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:33:36 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:33:44 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:33:44 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:33:49 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:33:49 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:53 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:53 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PG_VERSION=15.20-1.pgdg13+1
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:16 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:2f24f0a554e0453eb57bc99e531bcdb286f3f76e3670412fec7191cb23dd7392`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:220633bdef4f2f2efe041a4d4f5338908fdd68f7164d9ca5c866643ed899ae65`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 6.6 MB (6631573 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:2241b3e7e7a0fee50c8e9ca7b5d876fcc4575356c9674675e5f05c1d4914d1f7`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 1.2 MB (1230311 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:1be9444ca02c3a6f6ef30b87df0085a27427935ca86301dc52c78c939ebab148`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 8.2 MB (8207896 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:c08648b568b692b08e7cfd1382e7a795fd8c970ce3bd2e1681fef793b7917425`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 1.3 MB (1309244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:84ddb25e7504eeed17a434a611f1e7dbc1b2b09858c4fbf1e93a59ba1949a215`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:2618816cb148b0dea61d2806c6c29525b1c2ae8bc91d69fd5bb44feef98e0291`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3cee6408c7e83a480db474b19e3360a012530822fa0f07d596fe63b2eccacff3`  
-		Last Modified: Wed, 16 Dec 2026 01:12:03 GMT  
-		Size: 52.0 MB (51985353 bytes)  
+	-	`sha256:3a228e68fa5ea05a71bb359f9de3383e6e3002df9b407808ce3f496ef2453c3d`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
+		Size: 52.0 MB (51984753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56e6340b0527e092629c9a511585f5f332d5d8a2a880ee8277748cf5629f3f86`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 9.9 KB (9934 bytes)  
+	-	`sha256:00d17a200c8de0dbf6dd8dcebcec495168d27a36f70cbaa07f374df2fa1de4ee`  
+		Last Modified: Sat, 19 Dec 2026 02:42:34 GMT  
+		Size: 9.9 KB (9937 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f98a61633f29a20c5d9e16ff405286a28da4440741c71f645136fc864e9cd1ac`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 168.0 B  
+	-	`sha256:20cbe93b3714e9e5ce71484071f76593aa5ec9f60158e15114fbb748e329b6d5`  
+		Last Modified: Sat, 19 Dec 2026 02:42:34 GMT  
+		Size: 166.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc397ea63a9b232e10b13a449a2122d5f828b752075e3db8310d1094b6019076`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:44b9b88a0c382aae4b70ddba2d622c97ed2841c87ff8d69ea858dfcba859623a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb336a960129779b3f8d59d03833ce20b6fd7e07bdf313dcf58fc88d41edb712`  
-		Last Modified: Wed, 16 Dec 2026 01:12:03 GMT  
+	-	`sha256:15e359e8350c709d40b71254c93a62b35981e11c787b881bc3535537165884d7`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
 		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:7c62b71b1b0e07867a50ff86f202189845cc36e363df6a7c5203984d4a72c4fd
+$ docker pull postgres@sha256:95a8a2e20883c0fa7582c72405cf9e852ed8aa1b394798daf63af6796a6676a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5485360 bytes)**  
+-	Total Size: **5.5 MB (5485424 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1cfeed0b703f76e4b09b2233350839329ba06639f88ce3bcc865aedc09eef8e9`
+-	Image ID: `sha256:86ff60f19a69d691556cd1a036f674d8a1238a887690ea1203b7ae30f75a18d2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cd518daea8a4266af08fdf02c5bcc4bec8db79a01273ca8f5c9a1490bccc366c`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 5.4 MB (5433259 bytes)  
+	-	`sha256:545c86960c0243011210177e1e8a94658341a8a7aac818295da2dee0b84da28b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 5.4 MB (5433331 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70c5c1a3c284045a3087550baec8d0b4d61e5d4262c64f8ae2c779154f3219e1`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 52.1 KB (52101 bytes)  
+	-	`sha256:673710d1f5d919338c0cab8a7a6db2b5c7b11362cee048884f2ca3777f9eed1e`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 52.1 KB (52093 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15` - linux; ppc64le
@@ -4368,7 +4368,7 @@ $ docker pull postgres@sha256:92f2785026bc373133e81cf168628f1dcb8165920f46ea4834
 ## `postgres:15-bookworm`
 
 ```console
-$ docker pull postgres@sha256:5228731a49c267494b8c6c5e48cf928754d75728d28774b0f410ae0b7748b147
+$ docker pull postgres@sha256:17a05028ab7b8bd7b73f30147d0600f91adfd54dd0e449c7e3b267645c03fb89
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4387,143 +4387,143 @@ $ docker pull postgres@sha256:5228731a49c267494b8c6c5e48cf928754d75728d28774b0f4
 ### `postgres:15-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:d5170709087cb3b60a5e073e5c5519588b5b4a9cd6ea9a7097e5d8898031995b
+$ docker pull postgres@sha256:345221c76319d9ebc9a11196356e7d51a19b76d26ad102be2d2258c612eed3e9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.2 MB (168191867 bytes)**  
+-	Total Size: **159.4 MB (159406068 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a1ca29bd44a6fdbf87a0a0c1083ba7427175549c31ea1dc13a3243882485cba`
+-	Image ID: `sha256:dc60d855bb81ae603b9b77fb3235045b4b0119aa0cb27cca9faeb933f4167d8d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:32:07 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:15 GMT
+# Sat, 19 Dec 2026 02:32:11 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:32:18 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:32:18 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:32:25 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:32:25 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:32:26 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:32:26 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:32:26 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:32:26 GMT
 ENV PG_VERSION=15.20-1.pgdg12+1
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7573b351a988138bb32acb0bedc1177830fce73a8712ffd3693dcecde712506b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:8b90d7d2fbeb0e7433650f415ff5ce45393d97ea18e4df3444a1b8b0e8de0d6c`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4336e98fe011c0b38bbfe1490e03ae101f1966dcd159fadd7783d0f920518877`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 4.5 MB (4534219 bytes)  
+	-	`sha256:6525b7af28aa96561c6b2cbcf31aeb03b44d762eeddc08cfd0b529180b384316`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 4.5 MB (4534293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b036db5dff993ff52f7e7afa977452452f79e1137498a39f6901731b19041b0`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 MB (1251422 bytes)  
+	-	`sha256:bd8c7207ab98b07651d7989262421c02400397d54103f8a7fa42edd2bc080e9c`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 1.3 MB (1251397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7949f9c047943909d59138230c1f9b14b1b8db440e748208eb59b12e8c87ba7c`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 13.9 MB (13853795 bytes)  
+	-	`sha256:07bdc7a6b00ea5476ade3699f62b811bb94287551d37c974f68ff525f7576913`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 8.1 MB (8066530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7bee7cee0b40ccf5b2226536659f3f050cd522822ebc8ce262e54ee41681581`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 1.5 MB (1536277 bytes)  
+	-	`sha256:f7a0c4e8a6d252e531a28fae35952e807f12e92dad006b2b025aba1159083712`  
+		Last Modified: Sat, 19 Dec 2026 02:33:03 GMT  
+		Size: 1.2 MB (1197410 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:cccc5b111a9c6506f5462b262a0584a56d5d7273d3774b5024c9732fcc85c225`  
+		Last Modified: Sat, 19 Dec 2026 02:33:03 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9cf8c0cfbb43eb0335069dc0dbce4063e53ce1100cd80bdd9dfbe6d0267f444`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:3396f9dc09fe40a0c541e89011f3f17463f64c70c140a77281db55f7a851b17c`  
+		Last Modified: Sat, 19 Dec 2026 02:33:03 GMT  
 		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a81882d1051b81f6a2cbd9389f34e06be486cfa8381719a30ccc4cb27fef015`  
-		Last Modified: Wed, 16 Dec 2026 00:57:44 GMT  
-		Size: 118.7 MB (118747258 bytes)  
+	-	`sha256:f4e139f0c7d2f3e95b20263298c5f888577230eea0a0c2e169053b137359b69b`  
+		Last Modified: Sat, 19 Dec 2026 02:33:06 GMT  
+		Size: 116.1 MB (116081713 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0a5e89f99213bc813ada777bc27df67ea1e49d787b9fd7dece231263a1e1f0b`  
-		Last Modified: Wed, 16 Dec 2026 00:57:41 GMT  
-		Size: 9.8 KB (9831 bytes)  
+	-	`sha256:b39fa3118b78988bea887461e0e4c034343505e0ab4e9fa0ed969e6a3508d476`  
+		Last Modified: Sat, 19 Dec 2026 02:33:04 GMT  
+		Size: 9.8 KB (9830 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f343726aca14e902c5acd98f295be632d03bb990de2f1edbba35bea896b2de65`  
-		Last Modified: Wed, 16 Dec 2026 00:57:41 GMT  
-		Size: 168.0 B  
+	-	`sha256:ebe5cd15725a0eede3dd9f34292780d9acacab33b467aac18a0f931745db8ed9`  
+		Last Modified: Sat, 19 Dec 2026 02:33:04 GMT  
+		Size: 165.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fd340798769b0dbb5327bd2bf2be42ffb24051f4270bd6de2da8f40dc13cbf4e`  
-		Last Modified: Wed, 16 Dec 2026 00:57:41 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:5b37620aac5140bc850a67f5dd0796dfd73c1dbb204dd2ddd11dd0e83717abc2`  
+		Last Modified: Sat, 19 Dec 2026 02:33:04 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17d5af550a438882fe06341074241a6e15ee22d8950bfe5cd84f90d01155df46`  
-		Last Modified: Wed, 16 Dec 2026 00:57:43 GMT  
-		Size: 183.0 B  
+	-	`sha256:93f65d505d8421b7b2a467532a4c9445664058da5586381d39d9dccb1826a524`  
+		Last Modified: Sat, 19 Dec 2026 02:33:05 GMT  
+		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:43ba95583b58baa8218f0efd2e9733aabb8fa9182b719c83403bf5acba58b6fd
+$ docker pull postgres@sha256:7dbb6f32996978375f570062f88e396f8f59ffe9f9864d0d41b9d0a0ec37b9ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.3 MB (6310572 bytes)**  
+-	Total Size: **6.3 MB (6310615 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8f4ed117e31fa482fce2bf1718b27199c1a748e3aab43ac6bb88f7a09a2e36d3`
+-	Image ID: `sha256:b6d6e0fa7166bd2717eb512cd77b691b319c47a2e532734b9dbc66a7624692f2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8e25994636e328d34c4c21e42d5e45777d719328e98a5580e8fd5d2680631749`  
-		Last Modified: Wed, 16 Dec 2026 00:57:42 GMT  
-		Size: 6.3 MB (6259007 bytes)  
+	-	`sha256:805998ecb252ca87d22ea18bff3c080303d21bcc92ef2ae64ea6c04e82328503`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 6.3 MB (6259059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f5620c5f0df94f2a735141f1265e268b83767e030b15f70837c748a1e4249a52`  
-		Last Modified: Wed, 16 Dec 2026 00:57:41 GMT  
-		Size: 51.6 KB (51565 bytes)  
+	-	`sha256:f41054375b98dd3567b277132f1a90eb51d44744882454ba0be1b68d31a7724c`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 51.6 KB (51556 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15-bookworm` - linux; arm variant v7
@@ -4813,143 +4813,143 @@ $ docker pull postgres@sha256:8ee559dc353cec6c8938e6ed34511aee430487729a914e98f2
 ### `postgres:15-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:e311679dcb86ffb2a9fccc3be3a18b3d76af9bce71818480890cc003efc55b82
+$ docker pull postgres@sha256:8c800661d3cb9a732acec889c055d2da17a5b1999323fa64f40d0458b1cb5065
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **106.7 MB (106725563 bytes)**  
+-	Total Size: **97.5 MB (97546192 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aee3d36446fe08d4dd11bb96f1cde75aa43c246281857ca7860d5fff25a067c5`
+-	Image ID: `sha256:1186b2acdc1408e04c5b5027d8e682bd66f1bc45671ee76de4198594a0937b00`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:54:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:33:46 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:46 GMT
+# Sat, 19 Dec 2026 02:33:50 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:33:56 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:33:56 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:34:01 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:34:01 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:03 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:04 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:04 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:04 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:04 GMT
 ENV PG_VERSION=15.20-1.pgdg12+1
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a586c27a3a32fa6906daed13d245e284fffa359286b3512e558aae825a1f871f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:fe5c03f4a9c2d975433b93862ad82ea74b6f8f49ab19692a24221f7c42e871c2`  
+		Last Modified: Sat, 19 Dec 2026 02:42:01 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:197b7486dd434ebc00e5afa553ae9ce8e51f64c795c8af07a0335ce01512ff71`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 5.0 MB (4966160 bytes)  
+	-	`sha256:5a78794dae04f0bd29ff85e5c757ace1b53b66dcdcb458f8aa2d6af875e6e138`  
+		Last Modified: Sat, 19 Dec 2026 02:42:02 GMT  
+		Size: 5.0 MB (4966132 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e18df29dd8433d2d98dda3261d9c6f1f7953bdcdab4592d7b08b701d50c2c96`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.2 MB (1219596 bytes)  
+	-	`sha256:716d80ac50dbdbe320f308d82d749382dbede50cd423e0136317b5eaa9ee8fff`  
+		Last Modified: Sat, 19 Dec 2026 02:42:02 GMT  
+		Size: 1.2 MB (1219562 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3690f08a6db50d1ca79b9af4386a1b4dd0417551137df813b88a616da7a6ea65`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 13.5 MB (13454929 bytes)  
+	-	`sha256:6f08472c18c328d5e6b5bca7f36215502028940ee0412b331f5fa90d56d2f50a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:02 GMT  
+		Size: 8.1 MB (8066564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:556ddc416d8b44ed58366869e58956e30432601ea1c8054d92d7b88b2f5028d1`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
-		Size: 1.5 MB (1457368 bytes)  
+	-	`sha256:b18ace75e5ae6ae963bc06b2c5e83b78e1bdbd075006ad7af1a13b47bf11e135`  
+		Last Modified: Sat, 19 Dec 2026 02:42:03 GMT  
+		Size: 1.1 MB (1138415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fe9fce1161effe480d60b4518b45103a41860d106bd24c2d7219a714d419420`  
-		Last Modified: Wed, 16 Dec 2026 00:58:20 GMT  
+	-	`sha256:6d9aad073cdcf5675c04aab0e2d4301a2ba298fed3b0b8d967a28143a94b5581`  
+		Last Modified: Sat, 19 Dec 2026 02:42:03 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5109849133e6d71d3ca6a8d5f12304fd8dbe62d9e34aff168b394472c2565b55`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
+	-	`sha256:7289b99ab8c2cdea6925dae5e6d67b42d2ed17c01513414f8cfe068ce651723d`  
+		Last Modified: Sat, 19 Dec 2026 02:42:03 GMT  
 		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5a0aa8c17259b08d761b42f703b7b0115ad46bbaff880fb47dbcdce0f755138`  
-		Last Modified: Wed, 16 Dec 2026 01:12:23 GMT  
-		Size: 56.4 MB (56367357 bytes)  
+	-	`sha256:2b7643e46f734494455bc3b885eaa9dc5c9cb79f3e3363f37295883b69f3803d`  
+		Last Modified: Sat, 19 Dec 2026 02:42:05 GMT  
+		Size: 52.9 MB (52892061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aec6f04c89302bcc8c185cb74928eb57964e480243f9331b46380e8549b9af1d`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
-		Size: 9.8 KB (9835 bytes)  
+	-	`sha256:10360566698061b42531cb6b81fa4107582343525fd5f9012dff71ccf2d76d96`  
+		Last Modified: Sat, 19 Dec 2026 02:42:04 GMT  
+		Size: 9.8 KB (9834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f9e94c7af849f9a4653325ce6cdbe78646cfb0a2ea6d754fdd05c8d3c02c5bd`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
+	-	`sha256:c75552262054e45f76e1ff87fc8df25551b7f8aeeebb3295788e1328533dcddf`  
+		Last Modified: Sat, 19 Dec 2026 02:42:04 GMT  
 		Size: 166.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:947fd4edb1de581e3b6d76245fe2f6d9c09f570fd8e16d1f41c5b090fea845dd`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
-		Size: 6.2 KB (6175 bytes)  
+	-	`sha256:60f0c2f5d17969e69f96b98e1d4b5d0a23c83202b41fe19b89c2953ec8fcb018`  
+		Last Modified: Sat, 19 Dec 2026 02:42:04 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7ae7da4fa3dd5a890230634ba41c29a226f9d3e8fed6473c9b3e4d2a258b1b6f`  
-		Last Modified: Wed, 16 Dec 2026 01:12:22 GMT  
-		Size: 185.0 B  
+	-	`sha256:66b59e355df6bf1c797a23ce30161302fd048a9d500b8e5dfa0edc65e459f51b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:05 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:c3526dfae744f5d50e89706561cf9a00b3552d248bd7ef5784b202eecba4a34f
+$ docker pull postgres@sha256:60a142a2309cab93a073b12ffaeeb64f96733bc2b86c7182174b0cf7b81e6529
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5752079 bytes)**  
+-	Total Size: **5.7 MB (5686622 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:32530c60df90291940c8ba5363320e08458f0f0191695762c96ae5e83edae2a2`
+-	Image ID: `sha256:147e592bdac10f03a79f34c4e1a6653e5cf8c69780a0d980e934c4cdfb466f7e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0363500c18677a0c9d25bf919b900bd87d15aa0cdebd659fd6e03c16f2181215`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
-		Size: 5.7 MB (5700561 bytes)  
+	-	`sha256:c210e202795ce8cdc7757419e6a333d547b9c2e03ae9443914d89982ebcfb0b2`  
+		Last Modified: Sat, 19 Dec 2026 02:42:02 GMT  
+		Size: 5.6 MB (5635114 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0e3273c1ad95828eea5d153a3f9c5896ac9ea0735f5f9e3f678fd3fa5ecfc5dd`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
-		Size: 51.5 KB (51518 bytes)  
+	-	`sha256:6b51835e7beb3de91ca755110fb6d17da4cf767b4e9076d9fe9a9726b62b2129`  
+		Last Modified: Sat, 19 Dec 2026 02:42:01 GMT  
+		Size: 51.5 KB (51508 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15-bookworm` - linux; ppc64le
@@ -5097,7 +5097,7 @@ $ docker pull postgres@sha256:c4e8e5b0b3e69f3a4c1ad74e0a7d2816911cbe67165dbbb284
 ## `postgres:15-trixie`
 
 ```console
-$ docker pull postgres@sha256:788964e81c66a033b51feba7e5127cbd8cac0c26186dcf5f8046254a82685645
+$ docker pull postgres@sha256:96ff9ba474742e23f4b77a12f53c346c2ccf63725b639f8d089ebea9a2cc8a8e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -5122,143 +5122,143 @@ $ docker pull postgres@sha256:788964e81c66a033b51feba7e5127cbd8cac0c26186dcf5f80
 ### `postgres:15-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:cb8c53f99ac70c123639a8b2700689866853d50bd8669c65dbdd4a834c7a19bf
+$ docker pull postgres@sha256:214e313d7c40ae310772ea60c4c677643d3a14cc9040dd8f69c04c87e615ff60
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.5 MB (173473556 bytes)**  
+-	Total Size: **164.3 MB (164308950 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ba18946af8e5af9bc288c0d7706a9fb508ccffb99fa3fb34b6b335f96f3658c8`
+-	Image ID: `sha256:a6c6bbb2e8908a4efd6a04dbbcd7098fe3f63136c34a5e633c63edc1b89d0b11`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:32:03 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:32:09 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:32:15 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:32:15 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:32:20 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:32:20 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:22 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:22 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PG_VERSION=15.20-1.pgdg13+1
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
+	-	`sha256:8b5128e101ba9875b94d77e8bb3f4d70cb1006be5b0da2123bc5f7fc180668f3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:48dc53e33f9c4af87be4b9b351e5ef88c040db23cb330201ec9d0bcce2070ef3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 6.4 MB (6443114 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:df65ac01555ce88869488964013aa87fe1df7476481e400fcda8ef992d7f9a70`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 1.3 MB (1261766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:295900aa948739411f3484f305cc6f39107095bedbdd216e7954d942a0f7f57d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 8.2 MB (8207753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:81c3d587f073a99221a13f03a195e3461f3a1726398fe8a1d1e80a29b2a42639`  
+		Last Modified: Sat, 19 Dec 2026 02:32:58 GMT  
+		Size: 1.3 MB (1312174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:9d63a54136fcddb557436bff1f5be8465f525e35aaf0d53218de7c927e1a892b`  
+		Last Modified: Sat, 19 Dec 2026 02:32:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:25f00d9e74a548a1d00c0c625952930df03ddde979348c383691c37807d06aed`  
+		Last Modified: Sat, 19 Dec 2026 02:32:59 GMT  
+		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e9cf9fc7a48e2109a4a23fca5bd26329fb60cf2670a25bfa991c3a0a2143cb1`  
-		Last Modified: Wed, 16 Dec 2026 00:57:35 GMT  
-		Size: 117.1 MB (117134558 bytes)  
+	-	`sha256:d482f9bd02fecb9911cc2224be8bf7a400fe65bde341e755cb161f3a02278e76`  
+		Last Modified: Sat, 19 Dec 2026 02:33:01 GMT  
+		Size: 117.1 MB (117133282 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37637a34585a5ec11e2c9d6218a5c076b54b5e88de51b2b43f1cbda5d29786f`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 9.9 KB (9939 bytes)  
+	-	`sha256:53962c1174d8a490ea7f8ea528fa2e918b527b9d75e4731edd4405b8bbd26ee0`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
+		Size: 9.9 KB (9937 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1381fada2d439e2d3a7d654f718834ef0d42e86e44360e4eeb6f417d6610b89`  
-		Last Modified: Wed, 16 Dec 2026 00:57:33 GMT  
+	-	`sha256:ba116501bbc2f59ddc876fb130371ceb9d736d877bbcaba73fdf299a9a889f2b`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e188b0c2455457235bbe0b20c66e5582adc099fc7dbc528f2ea462868c25521`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:3af13a71c2d031d9c963eea9b4583e3b21f7168a57d88bab1a4213ccb124d039`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf79aaf9ea4501a907a7d438c0123cd0ec1465409c8dbb8cffdaf7e0d081b74d`  
-		Last Modified: Wed, 16 Dec 2026 00:57:34 GMT  
-		Size: 183.0 B  
+	-	`sha256:7a39096074da1b337e1fbe54dec162d799fa93005c9297db0f836721cd395ef3`  
+		Last Modified: Sat, 19 Dec 2026 02:33:01 GMT  
+		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b54fb847a1098f1628fafd1d09105585b2e55f347615781a199f915450b0a43c
+$ docker pull postgres@sha256:3d1952157e1a381f97a6e921c470cbbe21b5856ad875814ce3872f66cb69e2ec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.1 MB (6102378 bytes)**  
+-	Total Size: **6.1 MB (6102440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14202523c6d6c5312c093fb15c35335aa6e46b1d8e33d7bcdf6e0ecde557184e`
+-	Image ID: `sha256:9aaab303236b1f56f7107d44b0bf2a4b761fc4b47d49aedbd1d51aaeb2a6209a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6a890e907ce55db327b76db973ed3eb8dad503e3b44057a47d4024a5ad57602a`  
-		Last Modified: Wed, 16 Dec 2026 00:57:33 GMT  
-		Size: 6.1 MB (6050219 bytes)  
+	-	`sha256:0360cc66c05d6533d6e945629c4268ada2fb868bc4359f11b731527f1b5826e5`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 6.1 MB (6050291 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b5bdae22215ac95ea51eafa4409ebd02846ba45a519ba97ac9a2e1114729b355`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 52.2 KB (52159 bytes)  
+	-	`sha256:28dd597015ec5c2a7d6e2157819485f4a1ef5bface71b0ce03ffc5bee81d9a26`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 52.1 KB (52149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15-trixie` - linux; arm variant v5
@@ -5690,143 +5690,143 @@ $ docker pull postgres@sha256:39cc27481ab31f295673d8951a785f120c7ab00eeaa43f5487
 ### `postgres:15-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:2add9183577429a33e2c0e07d691d72adff907dec7e58fd887b8a206c069f20f
+$ docker pull postgres@sha256:9d75fc7406cd5c5399655d91955731077e85910b6b113e371b78212bf73a0a15
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.5 MB (109532480 bytes)**  
+-	Total Size: **100.8 MB (100829883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54b1f0001020368e5c1bbe1313adbf1fdf3a115b3f2e1123e5d67fadc1fc6a14`
+-	Image ID: `sha256:85dea67b7654210ed3ea06992e45768061eb52a7545a2ef501717f477e39be8d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:33:29 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:33:36 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:33:44 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:33:44 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:33:49 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:33:49 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:53 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:53 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PG_VERSION=15.20-1.pgdg13+1
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:16 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:2f24f0a554e0453eb57bc99e531bcdb286f3f76e3670412fec7191cb23dd7392`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:220633bdef4f2f2efe041a4d4f5338908fdd68f7164d9ca5c866643ed899ae65`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 6.6 MB (6631573 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:2241b3e7e7a0fee50c8e9ca7b5d876fcc4575356c9674675e5f05c1d4914d1f7`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 1.2 MB (1230311 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:1be9444ca02c3a6f6ef30b87df0085a27427935ca86301dc52c78c939ebab148`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 8.2 MB (8207896 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:c08648b568b692b08e7cfd1382e7a795fd8c970ce3bd2e1681fef793b7917425`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 1.3 MB (1309244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:84ddb25e7504eeed17a434a611f1e7dbc1b2b09858c4fbf1e93a59ba1949a215`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:2618816cb148b0dea61d2806c6c29525b1c2ae8bc91d69fd5bb44feef98e0291`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3cee6408c7e83a480db474b19e3360a012530822fa0f07d596fe63b2eccacff3`  
-		Last Modified: Wed, 16 Dec 2026 01:12:03 GMT  
-		Size: 52.0 MB (51985353 bytes)  
+	-	`sha256:3a228e68fa5ea05a71bb359f9de3383e6e3002df9b407808ce3f496ef2453c3d`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
+		Size: 52.0 MB (51984753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56e6340b0527e092629c9a511585f5f332d5d8a2a880ee8277748cf5629f3f86`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 9.9 KB (9934 bytes)  
+	-	`sha256:00d17a200c8de0dbf6dd8dcebcec495168d27a36f70cbaa07f374df2fa1de4ee`  
+		Last Modified: Sat, 19 Dec 2026 02:42:34 GMT  
+		Size: 9.9 KB (9937 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f98a61633f29a20c5d9e16ff405286a28da4440741c71f645136fc864e9cd1ac`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 168.0 B  
+	-	`sha256:20cbe93b3714e9e5ce71484071f76593aa5ec9f60158e15114fbb748e329b6d5`  
+		Last Modified: Sat, 19 Dec 2026 02:42:34 GMT  
+		Size: 166.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc397ea63a9b232e10b13a449a2122d5f828b752075e3db8310d1094b6019076`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:44b9b88a0c382aae4b70ddba2d622c97ed2841c87ff8d69ea858dfcba859623a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb336a960129779b3f8d59d03833ce20b6fd7e07bdf313dcf58fc88d41edb712`  
-		Last Modified: Wed, 16 Dec 2026 01:12:03 GMT  
+	-	`sha256:15e359e8350c709d40b71254c93a62b35981e11c787b881bc3535537165884d7`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
 		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:7c62b71b1b0e07867a50ff86f202189845cc36e363df6a7c5203984d4a72c4fd
+$ docker pull postgres@sha256:95a8a2e20883c0fa7582c72405cf9e852ed8aa1b394798daf63af6796a6676a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5485360 bytes)**  
+-	Total Size: **5.5 MB (5485424 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1cfeed0b703f76e4b09b2233350839329ba06639f88ce3bcc865aedc09eef8e9`
+-	Image ID: `sha256:86ff60f19a69d691556cd1a036f674d8a1238a887690ea1203b7ae30f75a18d2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cd518daea8a4266af08fdf02c5bcc4bec8db79a01273ca8f5c9a1490bccc366c`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 5.4 MB (5433259 bytes)  
+	-	`sha256:545c86960c0243011210177e1e8a94658341a8a7aac818295da2dee0b84da28b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 5.4 MB (5433331 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70c5c1a3c284045a3087550baec8d0b4d61e5d4262c64f8ae2c779154f3219e1`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 52.1 KB (52101 bytes)  
+	-	`sha256:673710d1f5d919338c0cab8a7a6db2b5c7b11362cee048884f2ca3777f9eed1e`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 52.1 KB (52093 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15-trixie` - linux; ppc64le
@@ -6258,7 +6258,7 @@ $ docker pull postgres@sha256:d5fae71ced08474a29630ff88f46de291a7ea774fa48b37c2d
 ## `postgres:15.20`
 
 ```console
-$ docker pull postgres@sha256:788964e81c66a033b51feba7e5127cbd8cac0c26186dcf5f8046254a82685645
+$ docker pull postgres@sha256:96ff9ba474742e23f4b77a12f53c346c2ccf63725b639f8d089ebea9a2cc8a8e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -6283,143 +6283,143 @@ $ docker pull postgres@sha256:788964e81c66a033b51feba7e5127cbd8cac0c26186dcf5f80
 ### `postgres:15.20` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:cb8c53f99ac70c123639a8b2700689866853d50bd8669c65dbdd4a834c7a19bf
+$ docker pull postgres@sha256:214e313d7c40ae310772ea60c4c677643d3a14cc9040dd8f69c04c87e615ff60
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.5 MB (173473556 bytes)**  
+-	Total Size: **164.3 MB (164308950 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ba18946af8e5af9bc288c0d7706a9fb508ccffb99fa3fb34b6b335f96f3658c8`
+-	Image ID: `sha256:a6c6bbb2e8908a4efd6a04dbbcd7098fe3f63136c34a5e633c63edc1b89d0b11`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:32:03 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:32:09 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:32:15 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:32:15 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:32:20 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:32:20 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:22 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:22 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PG_VERSION=15.20-1.pgdg13+1
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
+	-	`sha256:8b5128e101ba9875b94d77e8bb3f4d70cb1006be5b0da2123bc5f7fc180668f3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:48dc53e33f9c4af87be4b9b351e5ef88c040db23cb330201ec9d0bcce2070ef3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 6.4 MB (6443114 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:df65ac01555ce88869488964013aa87fe1df7476481e400fcda8ef992d7f9a70`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 1.3 MB (1261766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:295900aa948739411f3484f305cc6f39107095bedbdd216e7954d942a0f7f57d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 8.2 MB (8207753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:81c3d587f073a99221a13f03a195e3461f3a1726398fe8a1d1e80a29b2a42639`  
+		Last Modified: Sat, 19 Dec 2026 02:32:58 GMT  
+		Size: 1.3 MB (1312174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:9d63a54136fcddb557436bff1f5be8465f525e35aaf0d53218de7c927e1a892b`  
+		Last Modified: Sat, 19 Dec 2026 02:32:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:25f00d9e74a548a1d00c0c625952930df03ddde979348c383691c37807d06aed`  
+		Last Modified: Sat, 19 Dec 2026 02:32:59 GMT  
+		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e9cf9fc7a48e2109a4a23fca5bd26329fb60cf2670a25bfa991c3a0a2143cb1`  
-		Last Modified: Wed, 16 Dec 2026 00:57:35 GMT  
-		Size: 117.1 MB (117134558 bytes)  
+	-	`sha256:d482f9bd02fecb9911cc2224be8bf7a400fe65bde341e755cb161f3a02278e76`  
+		Last Modified: Sat, 19 Dec 2026 02:33:01 GMT  
+		Size: 117.1 MB (117133282 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37637a34585a5ec11e2c9d6218a5c076b54b5e88de51b2b43f1cbda5d29786f`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 9.9 KB (9939 bytes)  
+	-	`sha256:53962c1174d8a490ea7f8ea528fa2e918b527b9d75e4731edd4405b8bbd26ee0`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
+		Size: 9.9 KB (9937 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1381fada2d439e2d3a7d654f718834ef0d42e86e44360e4eeb6f417d6610b89`  
-		Last Modified: Wed, 16 Dec 2026 00:57:33 GMT  
+	-	`sha256:ba116501bbc2f59ddc876fb130371ceb9d736d877bbcaba73fdf299a9a889f2b`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e188b0c2455457235bbe0b20c66e5582adc099fc7dbc528f2ea462868c25521`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:3af13a71c2d031d9c963eea9b4583e3b21f7168a57d88bab1a4213ccb124d039`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf79aaf9ea4501a907a7d438c0123cd0ec1465409c8dbb8cffdaf7e0d081b74d`  
-		Last Modified: Wed, 16 Dec 2026 00:57:34 GMT  
-		Size: 183.0 B  
+	-	`sha256:7a39096074da1b337e1fbe54dec162d799fa93005c9297db0f836721cd395ef3`  
+		Last Modified: Sat, 19 Dec 2026 02:33:01 GMT  
+		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15.20` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b54fb847a1098f1628fafd1d09105585b2e55f347615781a199f915450b0a43c
+$ docker pull postgres@sha256:3d1952157e1a381f97a6e921c470cbbe21b5856ad875814ce3872f66cb69e2ec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.1 MB (6102378 bytes)**  
+-	Total Size: **6.1 MB (6102440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14202523c6d6c5312c093fb15c35335aa6e46b1d8e33d7bcdf6e0ecde557184e`
+-	Image ID: `sha256:9aaab303236b1f56f7107d44b0bf2a4b761fc4b47d49aedbd1d51aaeb2a6209a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6a890e907ce55db327b76db973ed3eb8dad503e3b44057a47d4024a5ad57602a`  
-		Last Modified: Wed, 16 Dec 2026 00:57:33 GMT  
-		Size: 6.1 MB (6050219 bytes)  
+	-	`sha256:0360cc66c05d6533d6e945629c4268ada2fb868bc4359f11b731527f1b5826e5`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 6.1 MB (6050291 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b5bdae22215ac95ea51eafa4409ebd02846ba45a519ba97ac9a2e1114729b355`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 52.2 KB (52159 bytes)  
+	-	`sha256:28dd597015ec5c2a7d6e2157819485f4a1ef5bface71b0ce03ffc5bee81d9a26`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 52.1 KB (52149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15.20` - linux; arm variant v5
@@ -6851,143 +6851,143 @@ $ docker pull postgres@sha256:39cc27481ab31f295673d8951a785f120c7ab00eeaa43f5487
 ### `postgres:15.20` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:2add9183577429a33e2c0e07d691d72adff907dec7e58fd887b8a206c069f20f
+$ docker pull postgres@sha256:9d75fc7406cd5c5399655d91955731077e85910b6b113e371b78212bf73a0a15
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.5 MB (109532480 bytes)**  
+-	Total Size: **100.8 MB (100829883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54b1f0001020368e5c1bbe1313adbf1fdf3a115b3f2e1123e5d67fadc1fc6a14`
+-	Image ID: `sha256:85dea67b7654210ed3ea06992e45768061eb52a7545a2ef501717f477e39be8d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:33:29 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:33:36 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:33:44 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:33:44 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:33:49 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:33:49 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:53 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:53 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PG_VERSION=15.20-1.pgdg13+1
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:16 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:2f24f0a554e0453eb57bc99e531bcdb286f3f76e3670412fec7191cb23dd7392`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:220633bdef4f2f2efe041a4d4f5338908fdd68f7164d9ca5c866643ed899ae65`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 6.6 MB (6631573 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:2241b3e7e7a0fee50c8e9ca7b5d876fcc4575356c9674675e5f05c1d4914d1f7`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 1.2 MB (1230311 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:1be9444ca02c3a6f6ef30b87df0085a27427935ca86301dc52c78c939ebab148`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 8.2 MB (8207896 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:c08648b568b692b08e7cfd1382e7a795fd8c970ce3bd2e1681fef793b7917425`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 1.3 MB (1309244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:84ddb25e7504eeed17a434a611f1e7dbc1b2b09858c4fbf1e93a59ba1949a215`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:2618816cb148b0dea61d2806c6c29525b1c2ae8bc91d69fd5bb44feef98e0291`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3cee6408c7e83a480db474b19e3360a012530822fa0f07d596fe63b2eccacff3`  
-		Last Modified: Wed, 16 Dec 2026 01:12:03 GMT  
-		Size: 52.0 MB (51985353 bytes)  
+	-	`sha256:3a228e68fa5ea05a71bb359f9de3383e6e3002df9b407808ce3f496ef2453c3d`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
+		Size: 52.0 MB (51984753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56e6340b0527e092629c9a511585f5f332d5d8a2a880ee8277748cf5629f3f86`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 9.9 KB (9934 bytes)  
+	-	`sha256:00d17a200c8de0dbf6dd8dcebcec495168d27a36f70cbaa07f374df2fa1de4ee`  
+		Last Modified: Sat, 19 Dec 2026 02:42:34 GMT  
+		Size: 9.9 KB (9937 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f98a61633f29a20c5d9e16ff405286a28da4440741c71f645136fc864e9cd1ac`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 168.0 B  
+	-	`sha256:20cbe93b3714e9e5ce71484071f76593aa5ec9f60158e15114fbb748e329b6d5`  
+		Last Modified: Sat, 19 Dec 2026 02:42:34 GMT  
+		Size: 166.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc397ea63a9b232e10b13a449a2122d5f828b752075e3db8310d1094b6019076`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:44b9b88a0c382aae4b70ddba2d622c97ed2841c87ff8d69ea858dfcba859623a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb336a960129779b3f8d59d03833ce20b6fd7e07bdf313dcf58fc88d41edb712`  
-		Last Modified: Wed, 16 Dec 2026 01:12:03 GMT  
+	-	`sha256:15e359e8350c709d40b71254c93a62b35981e11c787b881bc3535537165884d7`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
 		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15.20` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:7c62b71b1b0e07867a50ff86f202189845cc36e363df6a7c5203984d4a72c4fd
+$ docker pull postgres@sha256:95a8a2e20883c0fa7582c72405cf9e852ed8aa1b394798daf63af6796a6676a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5485360 bytes)**  
+-	Total Size: **5.5 MB (5485424 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1cfeed0b703f76e4b09b2233350839329ba06639f88ce3bcc865aedc09eef8e9`
+-	Image ID: `sha256:86ff60f19a69d691556cd1a036f674d8a1238a887690ea1203b7ae30f75a18d2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cd518daea8a4266af08fdf02c5bcc4bec8db79a01273ca8f5c9a1490bccc366c`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 5.4 MB (5433259 bytes)  
+	-	`sha256:545c86960c0243011210177e1e8a94658341a8a7aac818295da2dee0b84da28b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 5.4 MB (5433331 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70c5c1a3c284045a3087550baec8d0b4d61e5d4262c64f8ae2c779154f3219e1`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 52.1 KB (52101 bytes)  
+	-	`sha256:673710d1f5d919338c0cab8a7a6db2b5c7b11362cee048884f2ca3777f9eed1e`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 52.1 KB (52093 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15.20` - linux; ppc64le
@@ -10554,7 +10554,7 @@ $ docker pull postgres@sha256:92f2785026bc373133e81cf168628f1dcb8165920f46ea4834
 ## `postgres:15.20-bookworm`
 
 ```console
-$ docker pull postgres@sha256:5228731a49c267494b8c6c5e48cf928754d75728d28774b0f410ae0b7748b147
+$ docker pull postgres@sha256:17a05028ab7b8bd7b73f30147d0600f91adfd54dd0e449c7e3b267645c03fb89
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -10573,143 +10573,143 @@ $ docker pull postgres@sha256:5228731a49c267494b8c6c5e48cf928754d75728d28774b0f4
 ### `postgres:15.20-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:d5170709087cb3b60a5e073e5c5519588b5b4a9cd6ea9a7097e5d8898031995b
+$ docker pull postgres@sha256:345221c76319d9ebc9a11196356e7d51a19b76d26ad102be2d2258c612eed3e9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **168.2 MB (168191867 bytes)**  
+-	Total Size: **159.4 MB (159406068 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4a1ca29bd44a6fdbf87a0a0c1083ba7427175549c31ea1dc13a3243882485cba`
+-	Image ID: `sha256:dc60d855bb81ae603b9b77fb3235045b4b0119aa0cb27cca9faeb933f4167d8d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:32:07 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:15 GMT
+# Sat, 19 Dec 2026 02:32:11 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:32:18 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:32:18 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:32:25 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:32:25 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:32:26 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:32:26 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:32:26 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:32:26 GMT
 ENV PG_VERSION=15.20-1.pgdg12+1
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:57:21 GMT
+# Sat, 19 Dec 2026 02:32:40 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7573b351a988138bb32acb0bedc1177830fce73a8712ffd3693dcecde712506b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:8b90d7d2fbeb0e7433650f415ff5ce45393d97ea18e4df3444a1b8b0e8de0d6c`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 1.3 KB (1331 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4336e98fe011c0b38bbfe1490e03ae101f1966dcd159fadd7783d0f920518877`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 4.5 MB (4534219 bytes)  
+	-	`sha256:6525b7af28aa96561c6b2cbcf31aeb03b44d762eeddc08cfd0b529180b384316`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 4.5 MB (4534293 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b036db5dff993ff52f7e7afa977452452f79e1137498a39f6901731b19041b0`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 MB (1251422 bytes)  
+	-	`sha256:bd8c7207ab98b07651d7989262421c02400397d54103f8a7fa42edd2bc080e9c`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 1.3 MB (1251397 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7949f9c047943909d59138230c1f9b14b1b8db440e748208eb59b12e8c87ba7c`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 13.9 MB (13853795 bytes)  
+	-	`sha256:07bdc7a6b00ea5476ade3699f62b811bb94287551d37c974f68ff525f7576913`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 8.1 MB (8066530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7bee7cee0b40ccf5b2226536659f3f050cd522822ebc8ce262e54ee41681581`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 1.5 MB (1536277 bytes)  
+	-	`sha256:f7a0c4e8a6d252e531a28fae35952e807f12e92dad006b2b025aba1159083712`  
+		Last Modified: Sat, 19 Dec 2026 02:33:03 GMT  
+		Size: 1.2 MB (1197410 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:cccc5b111a9c6506f5462b262a0584a56d5d7273d3774b5024c9732fcc85c225`  
+		Last Modified: Sat, 19 Dec 2026 02:33:03 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9cf8c0cfbb43eb0335069dc0dbce4063e53ce1100cd80bdd9dfbe6d0267f444`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:3396f9dc09fe40a0c541e89011f3f17463f64c70c140a77281db55f7a851b17c`  
+		Last Modified: Sat, 19 Dec 2026 02:33:03 GMT  
 		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9a81882d1051b81f6a2cbd9389f34e06be486cfa8381719a30ccc4cb27fef015`  
-		Last Modified: Wed, 16 Dec 2026 00:57:44 GMT  
-		Size: 118.7 MB (118747258 bytes)  
+	-	`sha256:f4e139f0c7d2f3e95b20263298c5f888577230eea0a0c2e169053b137359b69b`  
+		Last Modified: Sat, 19 Dec 2026 02:33:06 GMT  
+		Size: 116.1 MB (116081713 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0a5e89f99213bc813ada777bc27df67ea1e49d787b9fd7dece231263a1e1f0b`  
-		Last Modified: Wed, 16 Dec 2026 00:57:41 GMT  
-		Size: 9.8 KB (9831 bytes)  
+	-	`sha256:b39fa3118b78988bea887461e0e4c034343505e0ab4e9fa0ed969e6a3508d476`  
+		Last Modified: Sat, 19 Dec 2026 02:33:04 GMT  
+		Size: 9.8 KB (9830 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f343726aca14e902c5acd98f295be632d03bb990de2f1edbba35bea896b2de65`  
-		Last Modified: Wed, 16 Dec 2026 00:57:41 GMT  
-		Size: 168.0 B  
+	-	`sha256:ebe5cd15725a0eede3dd9f34292780d9acacab33b467aac18a0f931745db8ed9`  
+		Last Modified: Sat, 19 Dec 2026 02:33:04 GMT  
+		Size: 165.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fd340798769b0dbb5327bd2bf2be42ffb24051f4270bd6de2da8f40dc13cbf4e`  
-		Last Modified: Wed, 16 Dec 2026 00:57:41 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:5b37620aac5140bc850a67f5dd0796dfd73c1dbb204dd2ddd11dd0e83717abc2`  
+		Last Modified: Sat, 19 Dec 2026 02:33:04 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17d5af550a438882fe06341074241a6e15ee22d8950bfe5cd84f90d01155df46`  
-		Last Modified: Wed, 16 Dec 2026 00:57:43 GMT  
-		Size: 183.0 B  
+	-	`sha256:93f65d505d8421b7b2a467532a4c9445664058da5586381d39d9dccb1826a524`  
+		Last Modified: Sat, 19 Dec 2026 02:33:05 GMT  
+		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15.20-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:43ba95583b58baa8218f0efd2e9733aabb8fa9182b719c83403bf5acba58b6fd
+$ docker pull postgres@sha256:7dbb6f32996978375f570062f88e396f8f59ffe9f9864d0d41b9d0a0ec37b9ab
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.3 MB (6310572 bytes)**  
+-	Total Size: **6.3 MB (6310615 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8f4ed117e31fa482fce2bf1718b27199c1a748e3aab43ac6bb88f7a09a2e36d3`
+-	Image ID: `sha256:b6d6e0fa7166bd2717eb512cd77b691b319c47a2e532734b9dbc66a7624692f2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8e25994636e328d34c4c21e42d5e45777d719328e98a5580e8fd5d2680631749`  
-		Last Modified: Wed, 16 Dec 2026 00:57:42 GMT  
-		Size: 6.3 MB (6259007 bytes)  
+	-	`sha256:805998ecb252ca87d22ea18bff3c080303d21bcc92ef2ae64ea6c04e82328503`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 6.3 MB (6259059 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f5620c5f0df94f2a735141f1265e268b83767e030b15f70837c748a1e4249a52`  
-		Last Modified: Wed, 16 Dec 2026 00:57:41 GMT  
-		Size: 51.6 KB (51565 bytes)  
+	-	`sha256:f41054375b98dd3567b277132f1a90eb51d44744882454ba0be1b68d31a7724c`  
+		Last Modified: Sat, 19 Dec 2026 02:33:02 GMT  
+		Size: 51.6 KB (51556 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15.20-bookworm` - linux; arm variant v7
@@ -10999,143 +10999,143 @@ $ docker pull postgres@sha256:8ee559dc353cec6c8938e6ed34511aee430487729a914e98f2
 ### `postgres:15.20-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:e311679dcb86ffb2a9fccc3be3a18b3d76af9bce71818480890cc003efc55b82
+$ docker pull postgres@sha256:8c800661d3cb9a732acec889c055d2da17a5b1999323fa64f40d0458b1cb5065
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **106.7 MB (106725563 bytes)**  
+-	Total Size: **97.5 MB (97546192 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aee3d36446fe08d4dd11bb96f1cde75aa43c246281857ca7860d5fff25a067c5`
+-	Image ID: `sha256:1186b2acdc1408e04c5b5027d8e682bd66f1bc45671ee76de4198594a0937b00`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:54:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:33:46 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:46 GMT
+# Sat, 19 Dec 2026 02:33:50 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:33:56 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:33:56 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:34:01 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:34:01 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:03 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:03 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:04 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:04 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:04 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:34:04 GMT
 ENV PG_VERSION=15.20-1.pgdg12+1
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:12:06 GMT
+# Sat, 19 Dec 2026 02:41:47 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a586c27a3a32fa6906daed13d245e284fffa359286b3512e558aae825a1f871f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:fe5c03f4a9c2d975433b93862ad82ea74b6f8f49ab19692a24221f7c42e871c2`  
+		Last Modified: Sat, 19 Dec 2026 02:42:01 GMT  
+		Size: 1.3 KB (1327 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:197b7486dd434ebc00e5afa553ae9ce8e51f64c795c8af07a0335ce01512ff71`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 5.0 MB (4966160 bytes)  
+	-	`sha256:5a78794dae04f0bd29ff85e5c757ace1b53b66dcdcb458f8aa2d6af875e6e138`  
+		Last Modified: Sat, 19 Dec 2026 02:42:02 GMT  
+		Size: 5.0 MB (4966132 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e18df29dd8433d2d98dda3261d9c6f1f7953bdcdab4592d7b08b701d50c2c96`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.2 MB (1219596 bytes)  
+	-	`sha256:716d80ac50dbdbe320f308d82d749382dbede50cd423e0136317b5eaa9ee8fff`  
+		Last Modified: Sat, 19 Dec 2026 02:42:02 GMT  
+		Size: 1.2 MB (1219562 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3690f08a6db50d1ca79b9af4386a1b4dd0417551137df813b88a616da7a6ea65`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 13.5 MB (13454929 bytes)  
+	-	`sha256:6f08472c18c328d5e6b5bca7f36215502028940ee0412b331f5fa90d56d2f50a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:02 GMT  
+		Size: 8.1 MB (8066564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:556ddc416d8b44ed58366869e58956e30432601ea1c8054d92d7b88b2f5028d1`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
-		Size: 1.5 MB (1457368 bytes)  
+	-	`sha256:b18ace75e5ae6ae963bc06b2c5e83b78e1bdbd075006ad7af1a13b47bf11e135`  
+		Last Modified: Sat, 19 Dec 2026 02:42:03 GMT  
+		Size: 1.1 MB (1138415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fe9fce1161effe480d60b4518b45103a41860d106bd24c2d7219a714d419420`  
-		Last Modified: Wed, 16 Dec 2026 00:58:20 GMT  
+	-	`sha256:6d9aad073cdcf5675c04aab0e2d4301a2ba298fed3b0b8d967a28143a94b5581`  
+		Last Modified: Sat, 19 Dec 2026 02:42:03 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5109849133e6d71d3ca6a8d5f12304fd8dbe62d9e34aff168b394472c2565b55`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
+	-	`sha256:7289b99ab8c2cdea6925dae5e6d67b42d2ed17c01513414f8cfe068ce651723d`  
+		Last Modified: Sat, 19 Dec 2026 02:42:03 GMT  
 		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e5a0aa8c17259b08d761b42f703b7b0115ad46bbaff880fb47dbcdce0f755138`  
-		Last Modified: Wed, 16 Dec 2026 01:12:23 GMT  
-		Size: 56.4 MB (56367357 bytes)  
+	-	`sha256:2b7643e46f734494455bc3b885eaa9dc5c9cb79f3e3363f37295883b69f3803d`  
+		Last Modified: Sat, 19 Dec 2026 02:42:05 GMT  
+		Size: 52.9 MB (52892061 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aec6f04c89302bcc8c185cb74928eb57964e480243f9331b46380e8549b9af1d`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
-		Size: 9.8 KB (9835 bytes)  
+	-	`sha256:10360566698061b42531cb6b81fa4107582343525fd5f9012dff71ccf2d76d96`  
+		Last Modified: Sat, 19 Dec 2026 02:42:04 GMT  
+		Size: 9.8 KB (9834 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0f9e94c7af849f9a4653325ce6cdbe78646cfb0a2ea6d754fdd05c8d3c02c5bd`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
+	-	`sha256:c75552262054e45f76e1ff87fc8df25551b7f8aeeebb3295788e1328533dcddf`  
+		Last Modified: Sat, 19 Dec 2026 02:42:04 GMT  
 		Size: 166.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:947fd4edb1de581e3b6d76245fe2f6d9c09f570fd8e16d1f41c5b090fea845dd`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
-		Size: 6.2 KB (6175 bytes)  
+	-	`sha256:60f0c2f5d17969e69f96b98e1d4b5d0a23c83202b41fe19b89c2953ec8fcb018`  
+		Last Modified: Sat, 19 Dec 2026 02:42:04 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7ae7da4fa3dd5a890230634ba41c29a226f9d3e8fed6473c9b3e4d2a258b1b6f`  
-		Last Modified: Wed, 16 Dec 2026 01:12:22 GMT  
-		Size: 185.0 B  
+	-	`sha256:66b59e355df6bf1c797a23ce30161302fd048a9d500b8e5dfa0edc65e459f51b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:05 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15.20-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:c3526dfae744f5d50e89706561cf9a00b3552d248bd7ef5784b202eecba4a34f
+$ docker pull postgres@sha256:60a142a2309cab93a073b12ffaeeb64f96733bc2b86c7182174b0cf7b81e6529
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5752079 bytes)**  
+-	Total Size: **5.7 MB (5686622 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:32530c60df90291940c8ba5363320e08458f0f0191695762c96ae5e83edae2a2`
+-	Image ID: `sha256:147e592bdac10f03a79f34c4e1a6653e5cf8c69780a0d980e934c4cdfb466f7e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0363500c18677a0c9d25bf919b900bd87d15aa0cdebd659fd6e03c16f2181215`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
-		Size: 5.7 MB (5700561 bytes)  
+	-	`sha256:c210e202795ce8cdc7757419e6a333d547b9c2e03ae9443914d89982ebcfb0b2`  
+		Last Modified: Sat, 19 Dec 2026 02:42:02 GMT  
+		Size: 5.6 MB (5635114 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:0e3273c1ad95828eea5d153a3f9c5896ac9ea0735f5f9e3f678fd3fa5ecfc5dd`  
-		Last Modified: Wed, 16 Dec 2026 01:12:21 GMT  
-		Size: 51.5 KB (51518 bytes)  
+	-	`sha256:6b51835e7beb3de91ca755110fb6d17da4cf767b4e9076d9fe9a9726b62b2129`  
+		Last Modified: Sat, 19 Dec 2026 02:42:01 GMT  
+		Size: 51.5 KB (51508 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15.20-bookworm` - linux; ppc64le
@@ -11283,7 +11283,7 @@ $ docker pull postgres@sha256:c4e8e5b0b3e69f3a4c1ad74e0a7d2816911cbe67165dbbb284
 ## `postgres:15.20-trixie`
 
 ```console
-$ docker pull postgres@sha256:788964e81c66a033b51feba7e5127cbd8cac0c26186dcf5f8046254a82685645
+$ docker pull postgres@sha256:96ff9ba474742e23f4b77a12f53c346c2ccf63725b639f8d089ebea9a2cc8a8e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -11308,143 +11308,143 @@ $ docker pull postgres@sha256:788964e81c66a033b51feba7e5127cbd8cac0c26186dcf5f80
 ### `postgres:15.20-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:cb8c53f99ac70c123639a8b2700689866853d50bd8669c65dbdd4a834c7a19bf
+$ docker pull postgres@sha256:214e313d7c40ae310772ea60c4c677643d3a14cc9040dd8f69c04c87e615ff60
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.5 MB (173473556 bytes)**  
+-	Total Size: **164.3 MB (164308950 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ba18946af8e5af9bc288c0d7706a9fb508ccffb99fa3fb34b6b335f96f3658c8`
+-	Image ID: `sha256:a6c6bbb2e8908a4efd6a04dbbcd7098fe3f63136c34a5e633c63edc1b89d0b11`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:32:03 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:32:09 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:32:15 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:32:15 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:32:20 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:32:20 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:22 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:22 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:32:23 GMT
 ENV PG_VERSION=15.20-1.pgdg13+1
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:57:11 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:57:12 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
+	-	`sha256:8b5128e101ba9875b94d77e8bb3f4d70cb1006be5b0da2123bc5f7fc180668f3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:48dc53e33f9c4af87be4b9b351e5ef88c040db23cb330201ec9d0bcce2070ef3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 6.4 MB (6443114 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:df65ac01555ce88869488964013aa87fe1df7476481e400fcda8ef992d7f9a70`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 1.3 MB (1261766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:295900aa948739411f3484f305cc6f39107095bedbdd216e7954d942a0f7f57d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 8.2 MB (8207753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:81c3d587f073a99221a13f03a195e3461f3a1726398fe8a1d1e80a29b2a42639`  
+		Last Modified: Sat, 19 Dec 2026 02:32:58 GMT  
+		Size: 1.3 MB (1312174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:9d63a54136fcddb557436bff1f5be8465f525e35aaf0d53218de7c927e1a892b`  
+		Last Modified: Sat, 19 Dec 2026 02:32:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:25f00d9e74a548a1d00c0c625952930df03ddde979348c383691c37807d06aed`  
+		Last Modified: Sat, 19 Dec 2026 02:32:59 GMT  
+		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0e9cf9fc7a48e2109a4a23fca5bd26329fb60cf2670a25bfa991c3a0a2143cb1`  
-		Last Modified: Wed, 16 Dec 2026 00:57:35 GMT  
-		Size: 117.1 MB (117134558 bytes)  
+	-	`sha256:d482f9bd02fecb9911cc2224be8bf7a400fe65bde341e755cb161f3a02278e76`  
+		Last Modified: Sat, 19 Dec 2026 02:33:01 GMT  
+		Size: 117.1 MB (117133282 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e37637a34585a5ec11e2c9d6218a5c076b54b5e88de51b2b43f1cbda5d29786f`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 9.9 KB (9939 bytes)  
+	-	`sha256:53962c1174d8a490ea7f8ea528fa2e918b527b9d75e4731edd4405b8bbd26ee0`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
+		Size: 9.9 KB (9937 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1381fada2d439e2d3a7d654f718834ef0d42e86e44360e4eeb6f417d6610b89`  
-		Last Modified: Wed, 16 Dec 2026 00:57:33 GMT  
+	-	`sha256:ba116501bbc2f59ddc876fb130371ceb9d736d877bbcaba73fdf299a9a889f2b`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7e188b0c2455457235bbe0b20c66e5582adc099fc7dbc528f2ea462868c25521`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:3af13a71c2d031d9c963eea9b4583e3b21f7168a57d88bab1a4213ccb124d039`  
+		Last Modified: Sat, 19 Dec 2026 02:33:00 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bf79aaf9ea4501a907a7d438c0123cd0ec1465409c8dbb8cffdaf7e0d081b74d`  
-		Last Modified: Wed, 16 Dec 2026 00:57:34 GMT  
-		Size: 183.0 B  
+	-	`sha256:7a39096074da1b337e1fbe54dec162d799fa93005c9297db0f836721cd395ef3`  
+		Last Modified: Sat, 19 Dec 2026 02:33:01 GMT  
+		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15.20-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b54fb847a1098f1628fafd1d09105585b2e55f347615781a199f915450b0a43c
+$ docker pull postgres@sha256:3d1952157e1a381f97a6e921c470cbbe21b5856ad875814ce3872f66cb69e2ec
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.1 MB (6102378 bytes)**  
+-	Total Size: **6.1 MB (6102440 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:14202523c6d6c5312c093fb15c35335aa6e46b1d8e33d7bcdf6e0ecde557184e`
+-	Image ID: `sha256:9aaab303236b1f56f7107d44b0bf2a4b761fc4b47d49aedbd1d51aaeb2a6209a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6a890e907ce55db327b76db973ed3eb8dad503e3b44057a47d4024a5ad57602a`  
-		Last Modified: Wed, 16 Dec 2026 00:57:33 GMT  
-		Size: 6.1 MB (6050219 bytes)  
+	-	`sha256:0360cc66c05d6533d6e945629c4268ada2fb868bc4359f11b731527f1b5826e5`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 6.1 MB (6050291 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b5bdae22215ac95ea51eafa4409ebd02846ba45a519ba97ac9a2e1114729b355`  
-		Last Modified: Wed, 16 Dec 2026 00:57:32 GMT  
-		Size: 52.2 KB (52159 bytes)  
+	-	`sha256:28dd597015ec5c2a7d6e2157819485f4a1ef5bface71b0ce03ffc5bee81d9a26`  
+		Last Modified: Sat, 19 Dec 2026 02:32:57 GMT  
+		Size: 52.1 KB (52149 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15.20-trixie` - linux; arm variant v5
@@ -11876,143 +11876,143 @@ $ docker pull postgres@sha256:39cc27481ab31f295673d8951a785f120c7ab00eeaa43f5487
 ### `postgres:15.20-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:2add9183577429a33e2c0e07d691d72adff907dec7e58fd887b8a206c069f20f
+$ docker pull postgres@sha256:9d75fc7406cd5c5399655d91955731077e85910b6b113e371b78212bf73a0a15
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.5 MB (109532480 bytes)**  
+-	Total Size: **100.8 MB (100829883 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:54b1f0001020368e5c1bbe1313adbf1fdf3a115b3f2e1123e5d67fadc1fc6a14`
+-	Image ID: `sha256:85dea67b7654210ed3ea06992e45768061eb52a7545a2ef501717f477e39be8d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:33:29 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:33:36 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:33:44 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:33:44 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:33:49 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:33:49 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:53 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:53 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PG_MAJOR=15
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/15/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:33:54 GMT
 ENV PG_VERSION=15.20-1.pgdg13+1
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:16 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:11:47 GMT
+# Sat, 19 Dec 2026 02:42:17 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:2f24f0a554e0453eb57bc99e531bcdb286f3f76e3670412fec7191cb23dd7392`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:220633bdef4f2f2efe041a4d4f5338908fdd68f7164d9ca5c866643ed899ae65`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 6.6 MB (6631573 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:2241b3e7e7a0fee50c8e9ca7b5d876fcc4575356c9674675e5f05c1d4914d1f7`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 1.2 MB (1230311 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:1be9444ca02c3a6f6ef30b87df0085a27427935ca86301dc52c78c939ebab148`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 8.2 MB (8207896 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:c08648b568b692b08e7cfd1382e7a795fd8c970ce3bd2e1681fef793b7917425`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 1.3 MB (1309244 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:84ddb25e7504eeed17a434a611f1e7dbc1b2b09858c4fbf1e93a59ba1949a215`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:2618816cb148b0dea61d2806c6c29525b1c2ae8bc91d69fd5bb44feef98e0291`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3cee6408c7e83a480db474b19e3360a012530822fa0f07d596fe63b2eccacff3`  
-		Last Modified: Wed, 16 Dec 2026 01:12:03 GMT  
-		Size: 52.0 MB (51985353 bytes)  
+	-	`sha256:3a228e68fa5ea05a71bb359f9de3383e6e3002df9b407808ce3f496ef2453c3d`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
+		Size: 52.0 MB (51984753 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56e6340b0527e092629c9a511585f5f332d5d8a2a880ee8277748cf5629f3f86`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 9.9 KB (9934 bytes)  
+	-	`sha256:00d17a200c8de0dbf6dd8dcebcec495168d27a36f70cbaa07f374df2fa1de4ee`  
+		Last Modified: Sat, 19 Dec 2026 02:42:34 GMT  
+		Size: 9.9 KB (9937 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f98a61633f29a20c5d9e16ff405286a28da4440741c71f645136fc864e9cd1ac`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 168.0 B  
+	-	`sha256:20cbe93b3714e9e5ce71484071f76593aa5ec9f60158e15114fbb748e329b6d5`  
+		Last Modified: Sat, 19 Dec 2026 02:42:34 GMT  
+		Size: 166.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cc397ea63a9b232e10b13a449a2122d5f828b752075e3db8310d1094b6019076`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:44b9b88a0c382aae4b70ddba2d622c97ed2841c87ff8d69ea858dfcba859623a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fb336a960129779b3f8d59d03833ce20b6fd7e07bdf313dcf58fc88d41edb712`  
-		Last Modified: Wed, 16 Dec 2026 01:12:03 GMT  
+	-	`sha256:15e359e8350c709d40b71254c93a62b35981e11c787b881bc3535537165884d7`  
+		Last Modified: Sat, 19 Dec 2026 02:42:35 GMT  
 		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:15.20-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:7c62b71b1b0e07867a50ff86f202189845cc36e363df6a7c5203984d4a72c4fd
+$ docker pull postgres@sha256:95a8a2e20883c0fa7582c72405cf9e852ed8aa1b394798daf63af6796a6676a2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5485360 bytes)**  
+-	Total Size: **5.5 MB (5485424 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1cfeed0b703f76e4b09b2233350839329ba06639f88ce3bcc865aedc09eef8e9`
+-	Image ID: `sha256:86ff60f19a69d691556cd1a036f674d8a1238a887690ea1203b7ae30f75a18d2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:cd518daea8a4266af08fdf02c5bcc4bec8db79a01273ca8f5c9a1490bccc366c`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 5.4 MB (5433259 bytes)  
+	-	`sha256:545c86960c0243011210177e1e8a94658341a8a7aac818295da2dee0b84da28b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 5.4 MB (5433331 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:70c5c1a3c284045a3087550baec8d0b4d61e5d4262c64f8ae2c779154f3219e1`  
-		Last Modified: Wed, 16 Dec 2026 01:12:02 GMT  
-		Size: 52.1 KB (52101 bytes)  
+	-	`sha256:673710d1f5d919338c0cab8a7a6db2b5c7b11362cee048884f2ca3777f9eed1e`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 52.1 KB (52093 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:15.20-trixie` - linux; ppc64le
@@ -12444,7 +12444,7 @@ $ docker pull postgres@sha256:d5fae71ced08474a29630ff88f46de291a7ea774fa48b37c2d
 ## `postgres:16`
 
 ```console
-$ docker pull postgres@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c070af2939212c35
+$ docker pull postgres@sha256:46c592b0bb6e4fe0b4278f2263ce1fe1e82354d143ffb55469e17a07a0fe0a2f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12469,143 +12469,143 @@ $ docker pull postgres@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c0
 ### `postgres:16` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:93ae0bbaa24901043cb60b584589bc6b899e162bce714b9a78b2d4db5bbce11a
+$ docker pull postgres@sha256:73e58c1416f6a41db12def341b6ae0b2da6f279e7a8474c866ea7f81c5634986
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **175.5 MB (175450431 bytes)**  
+-	Total Size: **166.3 MB (166286293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:155e129b0469c5184dc0edef77ba121d569c287e8f986bee50c3cb0fdaebd503`
+-	Image ID: `sha256:ed7ec702e8139f8857382358c4cdd18602c4f57bfc30e03d7f53ddc1ca3fe4e5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=16.16-1.pgdg13+1
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db06145b6a5ca2724d35f7fe8225167c6a668f453b85ac1a79da2c684252150`  
-		Last Modified: Wed, 16 Dec 2026 00:56:52 GMT  
-		Size: 119.1 MB (119111260 bytes)  
+	-	`sha256:457ef333867d8877e4fe8a31711afe24c85a51fc8fd9ec4eb8e9f3818c019f84`  
+		Last Modified: Sat, 19 Dec 2026 02:32:09 GMT  
+		Size: 119.1 MB (119110460 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4be63d1704d52fe8d6b39b79c472edf36381ac324a8d9c126fd42016b3a5afe`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 10.1 KB (10111 bytes)  
+	-	`sha256:7180a4f6598dfd2c3819f28261e5aed57eb7dcef7328e4e756db282de6c6ff5c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 10.1 KB (10110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b9edd50d105cebd1cfc3ef583078342fe4ae32115aef417bb2da4649b9edba2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 166.0 B  
+	-	`sha256:c00221385dfdce52df668703fcc2edb43f13cc801269d9e0055a59390c85a79c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1873dc196d861daa6e1392322e9714b4260d53ca547f5d57a7e66515ebd45566`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
+	-	`sha256:bae90a3284fe03b6cf7cd9a4e3f09d1754b85367038ecfee126b42a4659a2783`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:327c2b405d520684b5376e3a1db7eea5103d7516de9683d9f8fd999bad3e5c4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:50 GMT  
-		Size: 184.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:ac0f98e5b27d9d0c0816031db328ddd78d474513a47989af3f5cff311318f46c
+$ docker pull postgres@sha256:e77a9758d83701a9546c7e9800a883997bcd1331e00f874e6b495b91f42af922
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6153385 bytes)**  
+-	Total Size: **6.2 MB (6153448 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c443d99f33dcb84cb927f5518128b1119d9a9405da211cb1f2a8dc297f6d5385`
+-	Image ID: `sha256:02511d19ed67aaa850c08c1b4561427c64b57a67d11fa655a1c93c50dc7bdc20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9cab9658c2be8e24b7728885fd1721b9bd4842fe5ce06f436c32bde85fb54189`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 6.1 MB (6101222 bytes)  
+	-	`sha256:4e75b22f1d8a37b09c3df38fab980fb2316ddeb2587e31a46e32cbbc7b9d4153`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.1 MB (6101294 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:19dfb194e289686dc6518424bb48c871a86b253ed7f7f121a658451c1bb06a1e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 52.2 KB (52163 bytes)  
+	-	`sha256:5287383d8b499e78091e1fcf12c857f439cf7884c65e21c84f9ab9e7dd29a3c2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 52.2 KB (52154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16` - linux; arm variant v5
@@ -13037,143 +13037,143 @@ $ docker pull postgres@sha256:0cd8cec75013890572750b6305a6cff7f407a7830c84513970
 ### `postgres:16` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:dd4abc55d7f4c291c64e13255f335f54fd06178af92b93f74a84a6356b35dcf8
+$ docker pull postgres@sha256:56ab068668b22d8adefc2b5ac9082b46038f4f5585d7680cdc14467f073e8c53
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **111.0 MB (111000933 bytes)**  
+-	Total Size: **102.3 MB (102298022 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e07b048b27669189c6261844dee0f66ca3740aaa66088c673aa7cd72003dc11a`
+-	Image ID: `sha256:db4e2750a9e68fc2ea1cbfad77930111c8e674a49752d403064708cf1d4125a6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:58:30 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:33:13 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:58:37 GMT
+# Sat, 19 Dec 2026 02:33:21 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:46 GMT
+# Sat, 19 Dec 2026 02:33:29 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:58:46 GMT
+# Sat, 19 Dec 2026 02:33:29 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:58:54 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:58:54 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:38 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PG_VERSION=16.16-1.pgdg13+1
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:29 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8da840f65c16025ebc06aabfba650067afeb01f9fba15545b87b9e91cd04bfbd`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:fe99269b30b015e11ff9e9dd3c1fffa4f326a6f2b5e027c9773d393df98fa747`  
+		Last Modified: Sat, 19 Dec 2026 02:42:45 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:096a7ce8c10d19bd4097b34fe0eb4a278c2c0eae887309b9412db850d535541d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 6.6 MB (6631397 bytes)  
+	-	`sha256:843ac6599ae6764f785c66f2f078ff2d7ba80606fc2672b61f3bdd2c5237803e`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 6.6 MB (6631572 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f8b07c049a8079fcf77b962f0baf97da20c570b81a54988e6216be3cd52e37d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 4.1 MB (4137193 bytes)  
+	-	`sha256:2a055acb1d897d890be14ae9a489d1dbe542c4ef970ecd87273bbd161b4f26b4`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 1.2 MB (1230320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:853dc4af1b30d5b8e472a68c04b15f00e1b3f636b127cd21b3469b0262b3ae49`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 13.7 MB (13725146 bytes)  
+	-	`sha256:9a0fba22274a05449931f75b55245ca8f322db5f8f8468c67d05f796e363a856`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 8.2 MB (8207888 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7381c1e40ed1bba09dc4e539fcb5ca92799d12ed15b0571448eaaf8d27df1e0`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 1.7 MB (1674571 bytes)  
+	-	`sha256:e82894ac52933f6be45dc078268a43cbfc16edb593105e4193d22e888388bb23`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
+		Size: 1.3 MB (1309233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8c9ce4f0381746069e3284beea0cc9682b457295caa0b93299a91aad3fdb2c9f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
+	-	`sha256:5d927030511f0cfb7b16dd4b28de911be48aab80c6b008278213f9cc32619255`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c859e21c7286d638a155a9bce587eaafda5cb049ce471b7f909f4b1a4da43552`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
-		Size: 3.1 KB (3145 bytes)  
+	-	`sha256:152cd8471072c409fb3d5393fbaba063b42166db06dbf3d8275f8e261a70da79`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
+		Size: 3.1 KB (3139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cbcfae39db99b414906638ab3004d258e75f5e6acd1f066e829043dbfee850f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
-		Size: 53.5 MB (53453485 bytes)  
+	-	`sha256:8d0235048cfb83aef70e0cdad40a15ad8c20c478fb2968c31d2dee209eecc4bd`  
+		Last Modified: Sat, 19 Dec 2026 02:42:49 GMT  
+		Size: 53.5 MB (53452723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0c9b06cdb45ad223269539142e44dac8466b8d9ecc7da77c21af6705ae36e16`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
+	-	`sha256:8214415a846e899249daf0c650b85cc142e0338a9e3169ae47894914f04660dc`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 10.1 KB (10115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:450a8d892f4f214947da5e352ea411fda8c08f04df81a8f60c55490413ab217f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
+	-	`sha256:2ffbbb5a6d49d6be9dffd78f8730f7ef2be96c78947eb7968f64e6ba2bba05f6`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cea977ebf1bd4e6c3d0edcc431e18d5ce3f5932062fcdcd8a6e77558aa657b3`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
+	-	`sha256:cf1e7407844ca3b3636da476d31f1fb824eb596fc971e924bbbf557153eee97a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c0e6af82882539b38621a829ffe48c8763e868ecd088b77d795dcd75d0c969c`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
-		Size: 183.0 B  
+	-	`sha256:e4b58fa6a6428aaf5fc4c32b324749faa4cebd7399bf41e978723fa5d25edb67`  
+		Last Modified: Sat, 19 Dec 2026 02:42:49 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:dda153f10b180e51347487728bbb0dea718fb3d6432b6ec6096e3cfc9f8716f2
+$ docker pull postgres@sha256:4fd7dcd371f0da00462f60ff4e94c095f170e399b9b2e57ff415f691775bf8bb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5524601 bytes)**  
+-	Total Size: **5.5 MB (5524664 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b7d9f889756d69d6d7f33086bc760fc941b2578ac239e35653132cdaa901d81`
+-	Image ID: `sha256:b1d82be805434e00f0634fdbdd23fbb14ab1a8d04a6f60fd6cfd1c836058cdd8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:995e48d02939b84ef9e5c6dfc868081ed2077c20f236423e9081d03ae0ed965d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 5.5 MB (5472495 bytes)  
+	-	`sha256:4eb86abd61932b6b93e85fc2025a4dbf2f3a01251973e153265ad1c9a6365b7b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 5.5 MB (5472567 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69145795f977e001cfe667ee9ae1972f94798a7e1f7758ea23a356bc766e988f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 52.1 KB (52106 bytes)  
+	-	`sha256:8700c6befdc1a82e67a5e06914d40def901347a505fd1b71aeb18b92b918f652`  
+		Last Modified: Sat, 19 Dec 2026 02:42:45 GMT  
+		Size: 52.1 KB (52097 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16` - linux; ppc64le
@@ -16740,7 +16740,7 @@ $ docker pull postgres@sha256:68a1ace05d0a8e2c1cc88e1c0ecfd52b3bf6fc9c6ef8b238df
 ## `postgres:16-bookworm`
 
 ```console
-$ docker pull postgres@sha256:85c4db7e2eec4e087c16d3ae09c94a44b622b857d7c3517650a58a0fca47dd1b
+$ docker pull postgres@sha256:0c3a51a45c1223b934346360b8aed8b9bc3e44a832de817d5bd2d525eccb9129
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -16759,143 +16759,143 @@ $ docker pull postgres@sha256:85c4db7e2eec4e087c16d3ae09c94a44b622b857d7c3517650
 ### `postgres:16-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:3f9514d13b464ba211d65cc5b5da2d934fd76504ed9f798f84690fc43ad6c65e
+$ docker pull postgres@sha256:da65aeb3d0418e47f1939a325595e6d33d2679bba09a8b52dbca501ce9f705f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **170.2 MB (170152076 bytes)**  
+-	Total Size: **161.4 MB (161392166 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:99c20cb9919daff453336666d3f23204fbb32796d3a2d7f8dccb8aa92c8f8b52`
+-	Image ID: `sha256:2124713147eba71a96bc8d4ba2614cb30f5ff42da4326afaaaff0f53cfdd5164`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:30:49 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:15 GMT
+# Sat, 19 Dec 2026 02:30:53 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_VERSION=16.16-1.pgdg12+1
-# Wed, 16 Dec 2026 00:56:34 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:56:34 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:56:34 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7573b351a988138bb32acb0bedc1177830fce73a8712ffd3693dcecde712506b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
+	-	`sha256:41b1c5a9b9f0b5cdce26d7047a07ce04ef9342d79278ce69fb39244119972c6c`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
 		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4336e98fe011c0b38bbfe1490e03ae101f1966dcd159fadd7783d0f920518877`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 4.5 MB (4534219 bytes)  
+	-	`sha256:6a1005bab8c6b26856915af74d1cd2e3018cc790622c8afb9154c82d31f60117`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 4.5 MB (4534323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b036db5dff993ff52f7e7afa977452452f79e1137498a39f6901731b19041b0`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 MB (1251422 bytes)  
+	-	`sha256:0002b02093c6fc77c9c7c58df3b7491e6785bae7b20e1573d5ca2ff09e5fccd6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 1.3 MB (1251455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7949f9c047943909d59138230c1f9b14b1b8db440e748208eb59b12e8c87ba7c`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 13.9 MB (13853795 bytes)  
+	-	`sha256:f89ec649c3f950d8049c0985c900905bfc7cf9f183827dcb08cf24e140b25edf`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 8.1 MB (8066552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7bee7cee0b40ccf5b2226536659f3f050cd522822ebc8ce262e54ee41681581`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 1.5 MB (1536277 bytes)  
+	-	`sha256:ca6be2f6e4f7fd8a411bc9aca02908c5f85ef93135635076c472aeb0fd4fc19a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
+		Size: 1.2 MB (1197437 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:0c782997ab8d20cd8414324d157c16473aec585e37da6844640d09f7971baa4a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9cf8c0cfbb43eb0335069dc0dbce4063e53ce1100cd80bdd9dfbe6d0267f444`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:80de04b1dde5e807259e131e53d7b29d615f1622ed552cda9ee408fc1e5adac1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
 		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f20b7b69d36573376c414d07d60277b4bf8145f3502e155d88f41ded8cd5930c`  
-		Last Modified: Wed, 16 Dec 2026 00:56:58 GMT  
-		Size: 120.7 MB (120707275 bytes)  
+	-	`sha256:d47e61d2e8b964e8594dcf84f4948f296dc176e24341c036d20989a7d03be48a`  
+		Last Modified: Sat, 19 Dec 2026 02:32:31 GMT  
+		Size: 118.1 MB (118067495 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ad48e6f69610fd98dcb415474d3fb514cb3faa8b83794f5e1c72051ef5ea651`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 10.0 KB (10021 bytes)  
+	-	`sha256:ff73ff72a489fa0c3d3445f682c8515a1e1b88014b33b9172f90563727fa6ef2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:28 GMT  
+		Size: 10.0 KB (10015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a6ce8db767f931fd5854d243c4ea3b7439b1ab5736e96eb72be6c24a0c4e929`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 166.0 B  
+	-	`sha256:8f02b3eb968170b6ac408c5c76715e1348f3512c260e464f996673152cd0b01d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:28 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1fa4d155f270fd0c7c8e7de0b060585a8d0eb412831d2418f4f4d4e5a00fc0d`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:31eed302c5ec5cebb7301655e0f6d596e452cc49a0a0dc974fda4328a87ed203`  
+		Last Modified: Sat, 19 Dec 2026 02:32:28 GMT  
+		Size: 6.2 KB (6170 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78b42be64d1508f39139f97edbd117f38ba9d57f0232a4acc7ac4dfd0b2a60ef`  
-		Last Modified: Wed, 16 Dec 2026 00:56:56 GMT  
-		Size: 184.0 B  
+	-	`sha256:9a287b6ac6f7745ef62ab49e44da83fe29dcda93d19898cbacc69b34ca1f737f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:30 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:fc0a62b431f36eed64a422d4d20a06d7aa77cf57c78b59c49e1c237c1e0e3f8e
+$ docker pull postgres@sha256:01874503534a40a462c786648fe0a9a37bacf97fda48c73fc25391cd9fbeb45e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6361579 bytes)**  
+-	Total Size: **6.4 MB (6361621 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60a2c6ae4967ee42474c677885fa72a32fb58f678e05246b5106d3a63ff10b18`
+-	Image ID: `sha256:3273d7182ae27e6346e1835f722a60637fdcca6f854537443ebf76f578c7c51c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1521a469ca1f728802250450beeac4c9f726ac9ce656b7121a0a0daf36d16d65`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 6.3 MB (6310010 bytes)  
+	-	`sha256:6bf3ded1c38d997902ad03eb9c1118b6e1d51f162d670b1ad00047fb45dd6639`  
+		Last Modified: Sat, 19 Dec 2026 02:32:29 GMT  
+		Size: 6.3 MB (6310062 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e2997054a0b08d5188b64e06cf46c09c6247295850e0f8fee67ee3be69984770`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 51.6 KB (51569 bytes)  
+	-	`sha256:69a7fcc96874b273a81510a16ebdf4bf10743781a45d4c27589143526d162ca3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:28 GMT  
+		Size: 51.6 KB (51559 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16-bookworm` - linux; arm variant v7
@@ -17185,143 +17185,143 @@ $ docker pull postgres@sha256:6d2e256013bb976341ee3ec43d2ea60dab5d98185f77739d96
 ### `postgres:16-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:c27ccc2449f8c6604bb69048061b76cc9d964adfaba6f2d3183aa28aec66a60b
+$ docker pull postgres@sha256:e1ee20021272eea9b9b274fbf805baeb0def4951d49f3ac8428e1f0bf13e3b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **108.2 MB (108238224 bytes)**  
+-	Total Size: **99.1 MB (99071194 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6354e2e57af9325900b13cb3089bf48513549cafb7701ff4a7428d662ad9c880`
+-	Image ID: `sha256:8c8c44a873df0684b9f2735597fe105b4055f6f4da9d202c79ed1ff8f0a1ab0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:58:39 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:33:16 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:58:43 GMT
+# Sat, 19 Dec 2026 02:33:21 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:50 GMT
+# Sat, 19 Dec 2026 02:33:27 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:58:50 GMT
+# Sat, 19 Dec 2026 02:33:27 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:31 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:31 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:59:01 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:59:01 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:59:02 GMT
+# Sat, 19 Dec 2026 02:33:35 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:59:02 GMT
+# Sat, 19 Dec 2026 02:33:35 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:59:02 GMT
+# Sat, 19 Dec 2026 02:33:35 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:59:02 GMT
+# Sat, 19 Dec 2026 02:33:35 GMT
 ENV PG_VERSION=16.16-1.pgdg12+1
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f732184638d80cd07a8c5cef320d8fb6aaf7b67f8e61ac7ae452f98ccf4c5ddb`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:5c28c512e31a4333de242b6935f1f7055fec8f68c5acbf3679bf09029add00b2`  
+		Last Modified: Sat, 19 Dec 2026 02:41:42 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5020eefba959a5ecfc2388c5a787ee4e53f239095a667cbd59cf9cbb59c552a9`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 5.0 MB (4966090 bytes)  
+	-	`sha256:3ecdf95cf2fcb0c56927ff66d1c6c35466cce2263fe07b66c677ddbf258a8917`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 5.0 MB (4966175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d931c084d718f242a97c51982c5a429095f100223db6a9fd50ea1a63a99aaeba`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 1.2 MB (1219545 bytes)  
+	-	`sha256:fb3447949d38b9b89d727f03146c7c56c909da9f1c77597912ea9a1e22a18e4c`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 1.2 MB (1219592 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97acc469335434be7fa3d2e6114df693b4f8c52738fba3eb98b95936f8f24ef2`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 13.5 MB (13454911 bytes)  
+	-	`sha256:2bd6801c588cf05ed9f2b18656e2bcae4a219f29d7790a652a7d7146cefdfcd8`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 8.1 MB (8066567 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0a6fd37c4d4866539a4e8967eb6933bc877865f46efdf5d907a800f1b044e08`  
-		Last Modified: Wed, 16 Dec 2026 01:08:17 GMT  
-		Size: 1.5 MB (1457343 bytes)  
+	-	`sha256:c0c8892e557bc434ca8a7cf0012ecaa5731267ba5753228da3b864eac98777b9`  
+		Last Modified: Sat, 19 Dec 2026 02:41:44 GMT  
+		Size: 1.1 MB (1138415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f9cbe5ae7d32916a3d29c4036e7eefc987fae66ac6a06f360181ae9de1777cc3`  
-		Last Modified: Wed, 16 Dec 2026 01:08:17 GMT  
+	-	`sha256:84c10895f46c1a6a07b102262631b2b9e3ebdfc3f5352dae379dd2be38e54989`  
+		Last Modified: Sat, 19 Dec 2026 02:41:44 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f8e161d9c400156ce9cdedc1f624a6cd6edd7e36b57579f583c5e852d6e646d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:17 GMT  
+	-	`sha256:1ca70acb6dc42b772ca1a7d2d56689f2dd7b5d43b212678bb48246c82fc7ba00`  
+		Last Modified: Sat, 19 Dec 2026 02:41:44 GMT  
 		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b34642cca3aec598399246af4d0ae343c0e5bb0f7b878a7b372f0c43335083d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 57.9 MB (57879989 bytes)  
+	-	`sha256:5a278ada4c6e26fae31ecc7146aa3ad3e7018f55224faa7fb6afe5cba92ac293`  
+		Last Modified: Sat, 19 Dec 2026 02:41:46 GMT  
+		Size: 54.4 MB (54416801 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2babcaa422678dcfb6d3a50db4c032de0747423c3fde95f0f085909f5b3f0708`  
-		Last Modified: Wed, 16 Dec 2026 01:08:18 GMT  
-		Size: 10.0 KB (10022 bytes)  
+	-	`sha256:fd1818ab0103e44172b6fec13b68aed19413f27bfaa3e052394c315ed1ac4332`  
+		Last Modified: Sat, 19 Dec 2026 02:41:45 GMT  
+		Size: 10.0 KB (10018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a9c270e6cbaab8858535e8ed65bec24ce972e112876ca9b4dd5d6f3ca1a8732`  
-		Last Modified: Wed, 16 Dec 2026 01:08:18 GMT  
-		Size: 168.0 B  
+	-	`sha256:873dad0f02d5afd569f3e98b86bd945ce1c1a753b0cf797c71cc9f8a0fbbf410`  
+		Last Modified: Sat, 19 Dec 2026 02:41:45 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:121ed0e34d5d0896454412eaf0a0624112153b5f4e392d83a93b7a842e8571f1`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:ef077897162aa20fd636c5c54d0fd0d2b12878f59db96df0d209550119021788`  
+		Last Modified: Sat, 19 Dec 2026 02:41:45 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:239fe7f8f7b127f458bc1658ef5fde08e9c8709dfb9b328098be2bed55946d2a`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 184.0 B  
+	-	`sha256:d11e64cccc0a5da9c12d516893f22e89aee863c355cbdaca65064bd1de2ae8e5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:46 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b563cdd86c8f78fd49b7cb9cc722ea4148d84eaa95d40faff3602920b6985cf0
+$ docker pull postgres@sha256:e9fa7114d929c553cbf0061b428ab701dde8a4acbff92326302418a77f25065a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5794514 bytes)**  
+-	Total Size: **5.7 MB (5729057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8141052f262746edf7fe72d7042caee9ad94e35a2826ca13b9fc11b786a42a6b`
+-	Image ID: `sha256:58b6e6bb589c8e407760f7248f7fb96cbd68f10d42a3ef7da3d85a1b63d95767`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8f5aba2c6e426649780896cfbf5b9d85e69bf84d6baf88e7a57f9d45061cd3e2`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 5.7 MB (5742992 bytes)  
+	-	`sha256:31806d9ab0611037d919d9ddd7b7a6213b447203d1b139851b29487d1b034d81`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 5.7 MB (5677545 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:321b5236b8fc652b7169f098cfb7300e57a9ad00171245d8c044e5de399eb655`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 51.5 KB (51522 bytes)  
+	-	`sha256:3e6ea5318a875ea387dba80ad0f3e6cccc70aa514a5c7e3bdbb8013dc1e6fe83`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 51.5 KB (51512 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16-bookworm` - linux; ppc64le
@@ -17469,7 +17469,7 @@ $ docker pull postgres@sha256:4525003b354751482385180e280bc375fdb03ff564431cb6a4
 ## `postgres:16-trixie`
 
 ```console
-$ docker pull postgres@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c070af2939212c35
+$ docker pull postgres@sha256:46c592b0bb6e4fe0b4278f2263ce1fe1e82354d143ffb55469e17a07a0fe0a2f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -17494,143 +17494,143 @@ $ docker pull postgres@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c0
 ### `postgres:16-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:93ae0bbaa24901043cb60b584589bc6b899e162bce714b9a78b2d4db5bbce11a
+$ docker pull postgres@sha256:73e58c1416f6a41db12def341b6ae0b2da6f279e7a8474c866ea7f81c5634986
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **175.5 MB (175450431 bytes)**  
+-	Total Size: **166.3 MB (166286293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:155e129b0469c5184dc0edef77ba121d569c287e8f986bee50c3cb0fdaebd503`
+-	Image ID: `sha256:ed7ec702e8139f8857382358c4cdd18602c4f57bfc30e03d7f53ddc1ca3fe4e5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=16.16-1.pgdg13+1
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db06145b6a5ca2724d35f7fe8225167c6a668f453b85ac1a79da2c684252150`  
-		Last Modified: Wed, 16 Dec 2026 00:56:52 GMT  
-		Size: 119.1 MB (119111260 bytes)  
+	-	`sha256:457ef333867d8877e4fe8a31711afe24c85a51fc8fd9ec4eb8e9f3818c019f84`  
+		Last Modified: Sat, 19 Dec 2026 02:32:09 GMT  
+		Size: 119.1 MB (119110460 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4be63d1704d52fe8d6b39b79c472edf36381ac324a8d9c126fd42016b3a5afe`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 10.1 KB (10111 bytes)  
+	-	`sha256:7180a4f6598dfd2c3819f28261e5aed57eb7dcef7328e4e756db282de6c6ff5c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 10.1 KB (10110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b9edd50d105cebd1cfc3ef583078342fe4ae32115aef417bb2da4649b9edba2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 166.0 B  
+	-	`sha256:c00221385dfdce52df668703fcc2edb43f13cc801269d9e0055a59390c85a79c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1873dc196d861daa6e1392322e9714b4260d53ca547f5d57a7e66515ebd45566`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
+	-	`sha256:bae90a3284fe03b6cf7cd9a4e3f09d1754b85367038ecfee126b42a4659a2783`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:327c2b405d520684b5376e3a1db7eea5103d7516de9683d9f8fd999bad3e5c4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:50 GMT  
-		Size: 184.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:ac0f98e5b27d9d0c0816031db328ddd78d474513a47989af3f5cff311318f46c
+$ docker pull postgres@sha256:e77a9758d83701a9546c7e9800a883997bcd1331e00f874e6b495b91f42af922
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6153385 bytes)**  
+-	Total Size: **6.2 MB (6153448 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c443d99f33dcb84cb927f5518128b1119d9a9405da211cb1f2a8dc297f6d5385`
+-	Image ID: `sha256:02511d19ed67aaa850c08c1b4561427c64b57a67d11fa655a1c93c50dc7bdc20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9cab9658c2be8e24b7728885fd1721b9bd4842fe5ce06f436c32bde85fb54189`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 6.1 MB (6101222 bytes)  
+	-	`sha256:4e75b22f1d8a37b09c3df38fab980fb2316ddeb2587e31a46e32cbbc7b9d4153`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.1 MB (6101294 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:19dfb194e289686dc6518424bb48c871a86b253ed7f7f121a658451c1bb06a1e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 52.2 KB (52163 bytes)  
+	-	`sha256:5287383d8b499e78091e1fcf12c857f439cf7884c65e21c84f9ab9e7dd29a3c2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 52.2 KB (52154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16-trixie` - linux; arm variant v5
@@ -18062,143 +18062,143 @@ $ docker pull postgres@sha256:0cd8cec75013890572750b6305a6cff7f407a7830c84513970
 ### `postgres:16-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:dd4abc55d7f4c291c64e13255f335f54fd06178af92b93f74a84a6356b35dcf8
+$ docker pull postgres@sha256:56ab068668b22d8adefc2b5ac9082b46038f4f5585d7680cdc14467f073e8c53
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **111.0 MB (111000933 bytes)**  
+-	Total Size: **102.3 MB (102298022 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e07b048b27669189c6261844dee0f66ca3740aaa66088c673aa7cd72003dc11a`
+-	Image ID: `sha256:db4e2750a9e68fc2ea1cbfad77930111c8e674a49752d403064708cf1d4125a6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:58:30 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:33:13 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:58:37 GMT
+# Sat, 19 Dec 2026 02:33:21 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:46 GMT
+# Sat, 19 Dec 2026 02:33:29 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:58:46 GMT
+# Sat, 19 Dec 2026 02:33:29 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:58:54 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:58:54 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:38 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PG_VERSION=16.16-1.pgdg13+1
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:29 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8da840f65c16025ebc06aabfba650067afeb01f9fba15545b87b9e91cd04bfbd`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:fe99269b30b015e11ff9e9dd3c1fffa4f326a6f2b5e027c9773d393df98fa747`  
+		Last Modified: Sat, 19 Dec 2026 02:42:45 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:096a7ce8c10d19bd4097b34fe0eb4a278c2c0eae887309b9412db850d535541d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 6.6 MB (6631397 bytes)  
+	-	`sha256:843ac6599ae6764f785c66f2f078ff2d7ba80606fc2672b61f3bdd2c5237803e`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 6.6 MB (6631572 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f8b07c049a8079fcf77b962f0baf97da20c570b81a54988e6216be3cd52e37d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 4.1 MB (4137193 bytes)  
+	-	`sha256:2a055acb1d897d890be14ae9a489d1dbe542c4ef970ecd87273bbd161b4f26b4`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 1.2 MB (1230320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:853dc4af1b30d5b8e472a68c04b15f00e1b3f636b127cd21b3469b0262b3ae49`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 13.7 MB (13725146 bytes)  
+	-	`sha256:9a0fba22274a05449931f75b55245ca8f322db5f8f8468c67d05f796e363a856`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 8.2 MB (8207888 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7381c1e40ed1bba09dc4e539fcb5ca92799d12ed15b0571448eaaf8d27df1e0`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 1.7 MB (1674571 bytes)  
+	-	`sha256:e82894ac52933f6be45dc078268a43cbfc16edb593105e4193d22e888388bb23`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
+		Size: 1.3 MB (1309233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8c9ce4f0381746069e3284beea0cc9682b457295caa0b93299a91aad3fdb2c9f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
+	-	`sha256:5d927030511f0cfb7b16dd4b28de911be48aab80c6b008278213f9cc32619255`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c859e21c7286d638a155a9bce587eaafda5cb049ce471b7f909f4b1a4da43552`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
-		Size: 3.1 KB (3145 bytes)  
+	-	`sha256:152cd8471072c409fb3d5393fbaba063b42166db06dbf3d8275f8e261a70da79`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
+		Size: 3.1 KB (3139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cbcfae39db99b414906638ab3004d258e75f5e6acd1f066e829043dbfee850f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
-		Size: 53.5 MB (53453485 bytes)  
+	-	`sha256:8d0235048cfb83aef70e0cdad40a15ad8c20c478fb2968c31d2dee209eecc4bd`  
+		Last Modified: Sat, 19 Dec 2026 02:42:49 GMT  
+		Size: 53.5 MB (53452723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0c9b06cdb45ad223269539142e44dac8466b8d9ecc7da77c21af6705ae36e16`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
+	-	`sha256:8214415a846e899249daf0c650b85cc142e0338a9e3169ae47894914f04660dc`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 10.1 KB (10115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:450a8d892f4f214947da5e352ea411fda8c08f04df81a8f60c55490413ab217f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
+	-	`sha256:2ffbbb5a6d49d6be9dffd78f8730f7ef2be96c78947eb7968f64e6ba2bba05f6`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cea977ebf1bd4e6c3d0edcc431e18d5ce3f5932062fcdcd8a6e77558aa657b3`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
+	-	`sha256:cf1e7407844ca3b3636da476d31f1fb824eb596fc971e924bbbf557153eee97a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c0e6af82882539b38621a829ffe48c8763e868ecd088b77d795dcd75d0c969c`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
-		Size: 183.0 B  
+	-	`sha256:e4b58fa6a6428aaf5fc4c32b324749faa4cebd7399bf41e978723fa5d25edb67`  
+		Last Modified: Sat, 19 Dec 2026 02:42:49 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:dda153f10b180e51347487728bbb0dea718fb3d6432b6ec6096e3cfc9f8716f2
+$ docker pull postgres@sha256:4fd7dcd371f0da00462f60ff4e94c095f170e399b9b2e57ff415f691775bf8bb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5524601 bytes)**  
+-	Total Size: **5.5 MB (5524664 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b7d9f889756d69d6d7f33086bc760fc941b2578ac239e35653132cdaa901d81`
+-	Image ID: `sha256:b1d82be805434e00f0634fdbdd23fbb14ab1a8d04a6f60fd6cfd1c836058cdd8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:995e48d02939b84ef9e5c6dfc868081ed2077c20f236423e9081d03ae0ed965d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 5.5 MB (5472495 bytes)  
+	-	`sha256:4eb86abd61932b6b93e85fc2025a4dbf2f3a01251973e153265ad1c9a6365b7b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 5.5 MB (5472567 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69145795f977e001cfe667ee9ae1972f94798a7e1f7758ea23a356bc766e988f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 52.1 KB (52106 bytes)  
+	-	`sha256:8700c6befdc1a82e67a5e06914d40def901347a505fd1b71aeb18b92b918f652`  
+		Last Modified: Sat, 19 Dec 2026 02:42:45 GMT  
+		Size: 52.1 KB (52097 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16-trixie` - linux; ppc64le
@@ -18630,7 +18630,7 @@ $ docker pull postgres@sha256:83b72f9344928caf1d643b9160bdf09d31b785ca80d1543a41
 ## `postgres:16.16`
 
 ```console
-$ docker pull postgres@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c070af2939212c35
+$ docker pull postgres@sha256:46c592b0bb6e4fe0b4278f2263ce1fe1e82354d143ffb55469e17a07a0fe0a2f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -18655,143 +18655,143 @@ $ docker pull postgres@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c0
 ### `postgres:16.16` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:93ae0bbaa24901043cb60b584589bc6b899e162bce714b9a78b2d4db5bbce11a
+$ docker pull postgres@sha256:73e58c1416f6a41db12def341b6ae0b2da6f279e7a8474c866ea7f81c5634986
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **175.5 MB (175450431 bytes)**  
+-	Total Size: **166.3 MB (166286293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:155e129b0469c5184dc0edef77ba121d569c287e8f986bee50c3cb0fdaebd503`
+-	Image ID: `sha256:ed7ec702e8139f8857382358c4cdd18602c4f57bfc30e03d7f53ddc1ca3fe4e5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=16.16-1.pgdg13+1
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db06145b6a5ca2724d35f7fe8225167c6a668f453b85ac1a79da2c684252150`  
-		Last Modified: Wed, 16 Dec 2026 00:56:52 GMT  
-		Size: 119.1 MB (119111260 bytes)  
+	-	`sha256:457ef333867d8877e4fe8a31711afe24c85a51fc8fd9ec4eb8e9f3818c019f84`  
+		Last Modified: Sat, 19 Dec 2026 02:32:09 GMT  
+		Size: 119.1 MB (119110460 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4be63d1704d52fe8d6b39b79c472edf36381ac324a8d9c126fd42016b3a5afe`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 10.1 KB (10111 bytes)  
+	-	`sha256:7180a4f6598dfd2c3819f28261e5aed57eb7dcef7328e4e756db282de6c6ff5c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 10.1 KB (10110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b9edd50d105cebd1cfc3ef583078342fe4ae32115aef417bb2da4649b9edba2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 166.0 B  
+	-	`sha256:c00221385dfdce52df668703fcc2edb43f13cc801269d9e0055a59390c85a79c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1873dc196d861daa6e1392322e9714b4260d53ca547f5d57a7e66515ebd45566`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
+	-	`sha256:bae90a3284fe03b6cf7cd9a4e3f09d1754b85367038ecfee126b42a4659a2783`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:327c2b405d520684b5376e3a1db7eea5103d7516de9683d9f8fd999bad3e5c4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:50 GMT  
-		Size: 184.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16.16` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:ac0f98e5b27d9d0c0816031db328ddd78d474513a47989af3f5cff311318f46c
+$ docker pull postgres@sha256:e77a9758d83701a9546c7e9800a883997bcd1331e00f874e6b495b91f42af922
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6153385 bytes)**  
+-	Total Size: **6.2 MB (6153448 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c443d99f33dcb84cb927f5518128b1119d9a9405da211cb1f2a8dc297f6d5385`
+-	Image ID: `sha256:02511d19ed67aaa850c08c1b4561427c64b57a67d11fa655a1c93c50dc7bdc20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9cab9658c2be8e24b7728885fd1721b9bd4842fe5ce06f436c32bde85fb54189`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 6.1 MB (6101222 bytes)  
+	-	`sha256:4e75b22f1d8a37b09c3df38fab980fb2316ddeb2587e31a46e32cbbc7b9d4153`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.1 MB (6101294 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:19dfb194e289686dc6518424bb48c871a86b253ed7f7f121a658451c1bb06a1e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 52.2 KB (52163 bytes)  
+	-	`sha256:5287383d8b499e78091e1fcf12c857f439cf7884c65e21c84f9ab9e7dd29a3c2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 52.2 KB (52154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16.16` - linux; arm variant v5
@@ -19223,143 +19223,143 @@ $ docker pull postgres@sha256:0cd8cec75013890572750b6305a6cff7f407a7830c84513970
 ### `postgres:16.16` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:dd4abc55d7f4c291c64e13255f335f54fd06178af92b93f74a84a6356b35dcf8
+$ docker pull postgres@sha256:56ab068668b22d8adefc2b5ac9082b46038f4f5585d7680cdc14467f073e8c53
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **111.0 MB (111000933 bytes)**  
+-	Total Size: **102.3 MB (102298022 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e07b048b27669189c6261844dee0f66ca3740aaa66088c673aa7cd72003dc11a`
+-	Image ID: `sha256:db4e2750a9e68fc2ea1cbfad77930111c8e674a49752d403064708cf1d4125a6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:58:30 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:33:13 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:58:37 GMT
+# Sat, 19 Dec 2026 02:33:21 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:46 GMT
+# Sat, 19 Dec 2026 02:33:29 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:58:46 GMT
+# Sat, 19 Dec 2026 02:33:29 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:58:54 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:58:54 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:38 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PG_VERSION=16.16-1.pgdg13+1
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:29 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8da840f65c16025ebc06aabfba650067afeb01f9fba15545b87b9e91cd04bfbd`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:fe99269b30b015e11ff9e9dd3c1fffa4f326a6f2b5e027c9773d393df98fa747`  
+		Last Modified: Sat, 19 Dec 2026 02:42:45 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:096a7ce8c10d19bd4097b34fe0eb4a278c2c0eae887309b9412db850d535541d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 6.6 MB (6631397 bytes)  
+	-	`sha256:843ac6599ae6764f785c66f2f078ff2d7ba80606fc2672b61f3bdd2c5237803e`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 6.6 MB (6631572 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f8b07c049a8079fcf77b962f0baf97da20c570b81a54988e6216be3cd52e37d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 4.1 MB (4137193 bytes)  
+	-	`sha256:2a055acb1d897d890be14ae9a489d1dbe542c4ef970ecd87273bbd161b4f26b4`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 1.2 MB (1230320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:853dc4af1b30d5b8e472a68c04b15f00e1b3f636b127cd21b3469b0262b3ae49`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 13.7 MB (13725146 bytes)  
+	-	`sha256:9a0fba22274a05449931f75b55245ca8f322db5f8f8468c67d05f796e363a856`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 8.2 MB (8207888 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7381c1e40ed1bba09dc4e539fcb5ca92799d12ed15b0571448eaaf8d27df1e0`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 1.7 MB (1674571 bytes)  
+	-	`sha256:e82894ac52933f6be45dc078268a43cbfc16edb593105e4193d22e888388bb23`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
+		Size: 1.3 MB (1309233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8c9ce4f0381746069e3284beea0cc9682b457295caa0b93299a91aad3fdb2c9f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
+	-	`sha256:5d927030511f0cfb7b16dd4b28de911be48aab80c6b008278213f9cc32619255`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c859e21c7286d638a155a9bce587eaafda5cb049ce471b7f909f4b1a4da43552`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
-		Size: 3.1 KB (3145 bytes)  
+	-	`sha256:152cd8471072c409fb3d5393fbaba063b42166db06dbf3d8275f8e261a70da79`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
+		Size: 3.1 KB (3139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cbcfae39db99b414906638ab3004d258e75f5e6acd1f066e829043dbfee850f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
-		Size: 53.5 MB (53453485 bytes)  
+	-	`sha256:8d0235048cfb83aef70e0cdad40a15ad8c20c478fb2968c31d2dee209eecc4bd`  
+		Last Modified: Sat, 19 Dec 2026 02:42:49 GMT  
+		Size: 53.5 MB (53452723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0c9b06cdb45ad223269539142e44dac8466b8d9ecc7da77c21af6705ae36e16`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
+	-	`sha256:8214415a846e899249daf0c650b85cc142e0338a9e3169ae47894914f04660dc`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 10.1 KB (10115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:450a8d892f4f214947da5e352ea411fda8c08f04df81a8f60c55490413ab217f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
+	-	`sha256:2ffbbb5a6d49d6be9dffd78f8730f7ef2be96c78947eb7968f64e6ba2bba05f6`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cea977ebf1bd4e6c3d0edcc431e18d5ce3f5932062fcdcd8a6e77558aa657b3`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
+	-	`sha256:cf1e7407844ca3b3636da476d31f1fb824eb596fc971e924bbbf557153eee97a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c0e6af82882539b38621a829ffe48c8763e868ecd088b77d795dcd75d0c969c`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
-		Size: 183.0 B  
+	-	`sha256:e4b58fa6a6428aaf5fc4c32b324749faa4cebd7399bf41e978723fa5d25edb67`  
+		Last Modified: Sat, 19 Dec 2026 02:42:49 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16.16` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:dda153f10b180e51347487728bbb0dea718fb3d6432b6ec6096e3cfc9f8716f2
+$ docker pull postgres@sha256:4fd7dcd371f0da00462f60ff4e94c095f170e399b9b2e57ff415f691775bf8bb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5524601 bytes)**  
+-	Total Size: **5.5 MB (5524664 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b7d9f889756d69d6d7f33086bc760fc941b2578ac239e35653132cdaa901d81`
+-	Image ID: `sha256:b1d82be805434e00f0634fdbdd23fbb14ab1a8d04a6f60fd6cfd1c836058cdd8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:995e48d02939b84ef9e5c6dfc868081ed2077c20f236423e9081d03ae0ed965d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 5.5 MB (5472495 bytes)  
+	-	`sha256:4eb86abd61932b6b93e85fc2025a4dbf2f3a01251973e153265ad1c9a6365b7b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 5.5 MB (5472567 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69145795f977e001cfe667ee9ae1972f94798a7e1f7758ea23a356bc766e988f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 52.1 KB (52106 bytes)  
+	-	`sha256:8700c6befdc1a82e67a5e06914d40def901347a505fd1b71aeb18b92b918f652`  
+		Last Modified: Sat, 19 Dec 2026 02:42:45 GMT  
+		Size: 52.1 KB (52097 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16.16` - linux; ppc64le
@@ -22926,7 +22926,7 @@ $ docker pull postgres@sha256:68a1ace05d0a8e2c1cc88e1c0ecfd52b3bf6fc9c6ef8b238df
 ## `postgres:16.16-bookworm`
 
 ```console
-$ docker pull postgres@sha256:85c4db7e2eec4e087c16d3ae09c94a44b622b857d7c3517650a58a0fca47dd1b
+$ docker pull postgres@sha256:0c3a51a45c1223b934346360b8aed8b9bc3e44a832de817d5bd2d525eccb9129
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -22945,143 +22945,143 @@ $ docker pull postgres@sha256:85c4db7e2eec4e087c16d3ae09c94a44b622b857d7c3517650
 ### `postgres:16.16-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:3f9514d13b464ba211d65cc5b5da2d934fd76504ed9f798f84690fc43ad6c65e
+$ docker pull postgres@sha256:da65aeb3d0418e47f1939a325595e6d33d2679bba09a8b52dbca501ce9f705f6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **170.2 MB (170152076 bytes)**  
+-	Total Size: **161.4 MB (161392166 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:99c20cb9919daff453336666d3f23204fbb32796d3a2d7f8dccb8aa92c8f8b52`
+-	Image ID: `sha256:2124713147eba71a96bc8d4ba2614cb30f5ff42da4326afaaaff0f53cfdd5164`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:30:49 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:15 GMT
+# Sat, 19 Dec 2026 02:30:53 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_VERSION=16.16-1.pgdg12+1
-# Wed, 16 Dec 2026 00:56:34 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:56:34 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:56:34 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:56:35 GMT
+# Sat, 19 Dec 2026 02:32:08 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7573b351a988138bb32acb0bedc1177830fce73a8712ffd3693dcecde712506b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
+	-	`sha256:41b1c5a9b9f0b5cdce26d7047a07ce04ef9342d79278ce69fb39244119972c6c`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
 		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4336e98fe011c0b38bbfe1490e03ae101f1966dcd159fadd7783d0f920518877`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 4.5 MB (4534219 bytes)  
+	-	`sha256:6a1005bab8c6b26856915af74d1cd2e3018cc790622c8afb9154c82d31f60117`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 4.5 MB (4534323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b036db5dff993ff52f7e7afa977452452f79e1137498a39f6901731b19041b0`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 MB (1251422 bytes)  
+	-	`sha256:0002b02093c6fc77c9c7c58df3b7491e6785bae7b20e1573d5ca2ff09e5fccd6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 1.3 MB (1251455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7949f9c047943909d59138230c1f9b14b1b8db440e748208eb59b12e8c87ba7c`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 13.9 MB (13853795 bytes)  
+	-	`sha256:f89ec649c3f950d8049c0985c900905bfc7cf9f183827dcb08cf24e140b25edf`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 8.1 MB (8066552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7bee7cee0b40ccf5b2226536659f3f050cd522822ebc8ce262e54ee41681581`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 1.5 MB (1536277 bytes)  
+	-	`sha256:ca6be2f6e4f7fd8a411bc9aca02908c5f85ef93135635076c472aeb0fd4fc19a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
+		Size: 1.2 MB (1197437 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:0c782997ab8d20cd8414324d157c16473aec585e37da6844640d09f7971baa4a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9cf8c0cfbb43eb0335069dc0dbce4063e53ce1100cd80bdd9dfbe6d0267f444`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:80de04b1dde5e807259e131e53d7b29d615f1622ed552cda9ee408fc1e5adac1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
 		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f20b7b69d36573376c414d07d60277b4bf8145f3502e155d88f41ded8cd5930c`  
-		Last Modified: Wed, 16 Dec 2026 00:56:58 GMT  
-		Size: 120.7 MB (120707275 bytes)  
+	-	`sha256:d47e61d2e8b964e8594dcf84f4948f296dc176e24341c036d20989a7d03be48a`  
+		Last Modified: Sat, 19 Dec 2026 02:32:31 GMT  
+		Size: 118.1 MB (118067495 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5ad48e6f69610fd98dcb415474d3fb514cb3faa8b83794f5e1c72051ef5ea651`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 10.0 KB (10021 bytes)  
+	-	`sha256:ff73ff72a489fa0c3d3445f682c8515a1e1b88014b33b9172f90563727fa6ef2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:28 GMT  
+		Size: 10.0 KB (10015 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a6ce8db767f931fd5854d243c4ea3b7439b1ab5736e96eb72be6c24a0c4e929`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 166.0 B  
+	-	`sha256:8f02b3eb968170b6ac408c5c76715e1348f3512c260e464f996673152cd0b01d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:28 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1fa4d155f270fd0c7c8e7de0b060585a8d0eb412831d2418f4f4d4e5a00fc0d`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:31eed302c5ec5cebb7301655e0f6d596e452cc49a0a0dc974fda4328a87ed203`  
+		Last Modified: Sat, 19 Dec 2026 02:32:28 GMT  
+		Size: 6.2 KB (6170 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:78b42be64d1508f39139f97edbd117f38ba9d57f0232a4acc7ac4dfd0b2a60ef`  
-		Last Modified: Wed, 16 Dec 2026 00:56:56 GMT  
-		Size: 184.0 B  
+	-	`sha256:9a287b6ac6f7745ef62ab49e44da83fe29dcda93d19898cbacc69b34ca1f737f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:30 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16.16-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:fc0a62b431f36eed64a422d4d20a06d7aa77cf57c78b59c49e1c237c1e0e3f8e
+$ docker pull postgres@sha256:01874503534a40a462c786648fe0a9a37bacf97fda48c73fc25391cd9fbeb45e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6361579 bytes)**  
+-	Total Size: **6.4 MB (6361621 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:60a2c6ae4967ee42474c677885fa72a32fb58f678e05246b5106d3a63ff10b18`
+-	Image ID: `sha256:3273d7182ae27e6346e1835f722a60637fdcca6f854537443ebf76f578c7c51c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:1521a469ca1f728802250450beeac4c9f726ac9ce656b7121a0a0daf36d16d65`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 6.3 MB (6310010 bytes)  
+	-	`sha256:6bf3ded1c38d997902ad03eb9c1118b6e1d51f162d670b1ad00047fb45dd6639`  
+		Last Modified: Sat, 19 Dec 2026 02:32:29 GMT  
+		Size: 6.3 MB (6310062 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e2997054a0b08d5188b64e06cf46c09c6247295850e0f8fee67ee3be69984770`  
-		Last Modified: Wed, 16 Dec 2026 00:56:55 GMT  
-		Size: 51.6 KB (51569 bytes)  
+	-	`sha256:69a7fcc96874b273a81510a16ebdf4bf10743781a45d4c27589143526d162ca3`  
+		Last Modified: Sat, 19 Dec 2026 02:32:28 GMT  
+		Size: 51.6 KB (51559 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16.16-bookworm` - linux; arm variant v7
@@ -23371,143 +23371,143 @@ $ docker pull postgres@sha256:6d2e256013bb976341ee3ec43d2ea60dab5d98185f77739d96
 ### `postgres:16.16-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:c27ccc2449f8c6604bb69048061b76cc9d964adfaba6f2d3183aa28aec66a60b
+$ docker pull postgres@sha256:e1ee20021272eea9b9b274fbf805baeb0def4951d49f3ac8428e1f0bf13e3b93
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **108.2 MB (108238224 bytes)**  
+-	Total Size: **99.1 MB (99071194 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6354e2e57af9325900b13cb3089bf48513549cafb7701ff4a7428d662ad9c880`
+-	Image ID: `sha256:8c8c44a873df0684b9f2735597fe105b4055f6f4da9d202c79ed1ff8f0a1ab0c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:58:39 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:33:16 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:58:43 GMT
+# Sat, 19 Dec 2026 02:33:21 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:50 GMT
+# Sat, 19 Dec 2026 02:33:27 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:58:50 GMT
+# Sat, 19 Dec 2026 02:33:27 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:31 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:31 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:59:01 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:59:01 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:59:02 GMT
+# Sat, 19 Dec 2026 02:33:35 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:59:02 GMT
+# Sat, 19 Dec 2026 02:33:35 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:59:02 GMT
+# Sat, 19 Dec 2026 02:33:35 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:59:02 GMT
+# Sat, 19 Dec 2026 02:33:35 GMT
 ENV PG_VERSION=16.16-1.pgdg12+1
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:07:59 GMT
+# Sat, 19 Dec 2026 02:41:28 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f732184638d80cd07a8c5cef320d8fb6aaf7b67f8e61ac7ae452f98ccf4c5ddb`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 1.3 KB (1327 bytes)  
+	-	`sha256:5c28c512e31a4333de242b6935f1f7055fec8f68c5acbf3679bf09029add00b2`  
+		Last Modified: Sat, 19 Dec 2026 02:41:42 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5020eefba959a5ecfc2388c5a787ee4e53f239095a667cbd59cf9cbb59c552a9`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 5.0 MB (4966090 bytes)  
+	-	`sha256:3ecdf95cf2fcb0c56927ff66d1c6c35466cce2263fe07b66c677ddbf258a8917`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 5.0 MB (4966175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d931c084d718f242a97c51982c5a429095f100223db6a9fd50ea1a63a99aaeba`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 1.2 MB (1219545 bytes)  
+	-	`sha256:fb3447949d38b9b89d727f03146c7c56c909da9f1c77597912ea9a1e22a18e4c`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 1.2 MB (1219592 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97acc469335434be7fa3d2e6114df693b4f8c52738fba3eb98b95936f8f24ef2`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 13.5 MB (13454911 bytes)  
+	-	`sha256:2bd6801c588cf05ed9f2b18656e2bcae4a219f29d7790a652a7d7146cefdfcd8`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 8.1 MB (8066567 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0a6fd37c4d4866539a4e8967eb6933bc877865f46efdf5d907a800f1b044e08`  
-		Last Modified: Wed, 16 Dec 2026 01:08:17 GMT  
-		Size: 1.5 MB (1457343 bytes)  
+	-	`sha256:c0c8892e557bc434ca8a7cf0012ecaa5731267ba5753228da3b864eac98777b9`  
+		Last Modified: Sat, 19 Dec 2026 02:41:44 GMT  
+		Size: 1.1 MB (1138415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f9cbe5ae7d32916a3d29c4036e7eefc987fae66ac6a06f360181ae9de1777cc3`  
-		Last Modified: Wed, 16 Dec 2026 01:08:17 GMT  
+	-	`sha256:84c10895f46c1a6a07b102262631b2b9e3ebdfc3f5352dae379dd2be38e54989`  
+		Last Modified: Sat, 19 Dec 2026 02:41:44 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7f8e161d9c400156ce9cdedc1f624a6cd6edd7e36b57579f583c5e852d6e646d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:17 GMT  
+	-	`sha256:1ca70acb6dc42b772ca1a7d2d56689f2dd7b5d43b212678bb48246c82fc7ba00`  
+		Last Modified: Sat, 19 Dec 2026 02:41:44 GMT  
 		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b34642cca3aec598399246af4d0ae343c0e5bb0f7b878a7b372f0c43335083d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 57.9 MB (57879989 bytes)  
+	-	`sha256:5a278ada4c6e26fae31ecc7146aa3ad3e7018f55224faa7fb6afe5cba92ac293`  
+		Last Modified: Sat, 19 Dec 2026 02:41:46 GMT  
+		Size: 54.4 MB (54416801 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2babcaa422678dcfb6d3a50db4c032de0747423c3fde95f0f085909f5b3f0708`  
-		Last Modified: Wed, 16 Dec 2026 01:08:18 GMT  
-		Size: 10.0 KB (10022 bytes)  
+	-	`sha256:fd1818ab0103e44172b6fec13b68aed19413f27bfaa3e052394c315ed1ac4332`  
+		Last Modified: Sat, 19 Dec 2026 02:41:45 GMT  
+		Size: 10.0 KB (10018 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a9c270e6cbaab8858535e8ed65bec24ce972e112876ca9b4dd5d6f3ca1a8732`  
-		Last Modified: Wed, 16 Dec 2026 01:08:18 GMT  
-		Size: 168.0 B  
+	-	`sha256:873dad0f02d5afd569f3e98b86bd945ce1c1a753b0cf797c71cc9f8a0fbbf410`  
+		Last Modified: Sat, 19 Dec 2026 02:41:45 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:121ed0e34d5d0896454412eaf0a0624112153b5f4e392d83a93b7a842e8571f1`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:ef077897162aa20fd636c5c54d0fd0d2b12878f59db96df0d209550119021788`  
+		Last Modified: Sat, 19 Dec 2026 02:41:45 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:239fe7f8f7b127f458bc1658ef5fde08e9c8709dfb9b328098be2bed55946d2a`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 184.0 B  
+	-	`sha256:d11e64cccc0a5da9c12d516893f22e89aee863c355cbdaca65064bd1de2ae8e5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:46 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16.16-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b563cdd86c8f78fd49b7cb9cc722ea4148d84eaa95d40faff3602920b6985cf0
+$ docker pull postgres@sha256:e9fa7114d929c553cbf0061b428ab701dde8a4acbff92326302418a77f25065a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5794514 bytes)**  
+-	Total Size: **5.7 MB (5729057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8141052f262746edf7fe72d7042caee9ad94e35a2826ca13b9fc11b786a42a6b`
+-	Image ID: `sha256:58b6e6bb589c8e407760f7248f7fb96cbd68f10d42a3ef7da3d85a1b63d95767`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:8f5aba2c6e426649780896cfbf5b9d85e69bf84d6baf88e7a57f9d45061cd3e2`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 5.7 MB (5742992 bytes)  
+	-	`sha256:31806d9ab0611037d919d9ddd7b7a6213b447203d1b139851b29487d1b034d81`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 5.7 MB (5677545 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:321b5236b8fc652b7169f098cfb7300e57a9ad00171245d8c044e5de399eb655`  
-		Last Modified: Wed, 16 Dec 2026 01:08:16 GMT  
-		Size: 51.5 KB (51522 bytes)  
+	-	`sha256:3e6ea5318a875ea387dba80ad0f3e6cccc70aa514a5c7e3bdbb8013dc1e6fe83`  
+		Last Modified: Sat, 19 Dec 2026 02:41:43 GMT  
+		Size: 51.5 KB (51512 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16.16-bookworm` - linux; ppc64le
@@ -23655,7 +23655,7 @@ $ docker pull postgres@sha256:4525003b354751482385180e280bc375fdb03ff564431cb6a4
 ## `postgres:16.16-trixie`
 
 ```console
-$ docker pull postgres@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c070af2939212c35
+$ docker pull postgres@sha256:46c592b0bb6e4fe0b4278f2263ce1fe1e82354d143ffb55469e17a07a0fe0a2f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -23680,143 +23680,143 @@ $ docker pull postgres@sha256:3957980a6b96dafeab963829ce54801e9c094f0c1cf54272c0
 ### `postgres:16.16-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:93ae0bbaa24901043cb60b584589bc6b899e162bce714b9a78b2d4db5bbce11a
+$ docker pull postgres@sha256:73e58c1416f6a41db12def341b6ae0b2da6f279e7a8474c866ea7f81c5634986
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **175.5 MB (175450431 bytes)**  
+-	Total Size: **166.3 MB (166286293 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:155e129b0469c5184dc0edef77ba121d569c287e8f986bee50c3cb0fdaebd503`
+-	Image ID: `sha256:ed7ec702e8139f8857382358c4cdd18602c4f57bfc30e03d7f53ddc1ca3fe4e5`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=16.16-1.pgdg13+1
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:56:28 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0db06145b6a5ca2724d35f7fe8225167c6a668f453b85ac1a79da2c684252150`  
-		Last Modified: Wed, 16 Dec 2026 00:56:52 GMT  
-		Size: 119.1 MB (119111260 bytes)  
+	-	`sha256:457ef333867d8877e4fe8a31711afe24c85a51fc8fd9ec4eb8e9f3818c019f84`  
+		Last Modified: Sat, 19 Dec 2026 02:32:09 GMT  
+		Size: 119.1 MB (119110460 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4be63d1704d52fe8d6b39b79c472edf36381ac324a8d9c126fd42016b3a5afe`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 10.1 KB (10111 bytes)  
+	-	`sha256:7180a4f6598dfd2c3819f28261e5aed57eb7dcef7328e4e756db282de6c6ff5c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 10.1 KB (10110 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8b9edd50d105cebd1cfc3ef583078342fe4ae32115aef417bb2da4649b9edba2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 166.0 B  
+	-	`sha256:c00221385dfdce52df668703fcc2edb43f13cc801269d9e0055a59390c85a79c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1873dc196d861daa6e1392322e9714b4260d53ca547f5d57a7e66515ebd45566`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
+	-	`sha256:bae90a3284fe03b6cf7cd9a4e3f09d1754b85367038ecfee126b42a4659a2783`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:327c2b405d520684b5376e3a1db7eea5103d7516de9683d9f8fd999bad3e5c4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:50 GMT  
-		Size: 184.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16.16-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:ac0f98e5b27d9d0c0816031db328ddd78d474513a47989af3f5cff311318f46c
+$ docker pull postgres@sha256:e77a9758d83701a9546c7e9800a883997bcd1331e00f874e6b495b91f42af922
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6153385 bytes)**  
+-	Total Size: **6.2 MB (6153448 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c443d99f33dcb84cb927f5518128b1119d9a9405da211cb1f2a8dc297f6d5385`
+-	Image ID: `sha256:02511d19ed67aaa850c08c1b4561427c64b57a67d11fa655a1c93c50dc7bdc20`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9cab9658c2be8e24b7728885fd1721b9bd4842fe5ce06f436c32bde85fb54189`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 6.1 MB (6101222 bytes)  
+	-	`sha256:4e75b22f1d8a37b09c3df38fab980fb2316ddeb2587e31a46e32cbbc7b9d4153`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.1 MB (6101294 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:19dfb194e289686dc6518424bb48c871a86b253ed7f7f121a658451c1bb06a1e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:49 GMT  
-		Size: 52.2 KB (52163 bytes)  
+	-	`sha256:5287383d8b499e78091e1fcf12c857f439cf7884c65e21c84f9ab9e7dd29a3c2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 52.2 KB (52154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16.16-trixie` - linux; arm variant v5
@@ -24248,143 +24248,143 @@ $ docker pull postgres@sha256:0cd8cec75013890572750b6305a6cff7f407a7830c84513970
 ### `postgres:16.16-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:dd4abc55d7f4c291c64e13255f335f54fd06178af92b93f74a84a6356b35dcf8
+$ docker pull postgres@sha256:56ab068668b22d8adefc2b5ac9082b46038f4f5585d7680cdc14467f073e8c53
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **111.0 MB (111000933 bytes)**  
+-	Total Size: **102.3 MB (102298022 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e07b048b27669189c6261844dee0f66ca3740aaa66088c673aa7cd72003dc11a`
+-	Image ID: `sha256:db4e2750a9e68fc2ea1cbfad77930111c8e674a49752d403064708cf1d4125a6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:58:30 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:33:13 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:58:37 GMT
+# Sat, 19 Dec 2026 02:33:21 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:46 GMT
+# Sat, 19 Dec 2026 02:33:29 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:58:46 GMT
+# Sat, 19 Dec 2026 02:33:29 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:58:54 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:58:54 GMT
+# Sat, 19 Dec 2026 02:33:34 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:38 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:58:58 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PG_MAJOR=16
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/16/bin
-# Wed, 16 Dec 2026 00:58:59 GMT
+# Sat, 19 Dec 2026 02:33:39 GMT
 ENV PG_VERSION=16.16-1.pgdg13+1
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:29 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:08:02 GMT
+# Sat, 19 Dec 2026 02:42:30 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8da840f65c16025ebc06aabfba650067afeb01f9fba15545b87b9e91cd04bfbd`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 1.3 KB (1322 bytes)  
+	-	`sha256:fe99269b30b015e11ff9e9dd3c1fffa4f326a6f2b5e027c9773d393df98fa747`  
+		Last Modified: Sat, 19 Dec 2026 02:42:45 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:096a7ce8c10d19bd4097b34fe0eb4a278c2c0eae887309b9412db850d535541d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 6.6 MB (6631397 bytes)  
+	-	`sha256:843ac6599ae6764f785c66f2f078ff2d7ba80606fc2672b61f3bdd2c5237803e`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 6.6 MB (6631572 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f8b07c049a8079fcf77b962f0baf97da20c570b81a54988e6216be3cd52e37d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 4.1 MB (4137193 bytes)  
+	-	`sha256:2a055acb1d897d890be14ae9a489d1dbe542c4ef970ecd87273bbd161b4f26b4`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 1.2 MB (1230320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:853dc4af1b30d5b8e472a68c04b15f00e1b3f636b127cd21b3469b0262b3ae49`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 13.7 MB (13725146 bytes)  
+	-	`sha256:9a0fba22274a05449931f75b55245ca8f322db5f8f8468c67d05f796e363a856`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 8.2 MB (8207888 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7381c1e40ed1bba09dc4e539fcb5ca92799d12ed15b0571448eaaf8d27df1e0`  
-		Last Modified: Wed, 16 Dec 2026 01:08:20 GMT  
-		Size: 1.7 MB (1674571 bytes)  
+	-	`sha256:e82894ac52933f6be45dc078268a43cbfc16edb593105e4193d22e888388bb23`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
+		Size: 1.3 MB (1309233 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8c9ce4f0381746069e3284beea0cc9682b457295caa0b93299a91aad3fdb2c9f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
+	-	`sha256:5d927030511f0cfb7b16dd4b28de911be48aab80c6b008278213f9cc32619255`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c859e21c7286d638a155a9bce587eaafda5cb049ce471b7f909f4b1a4da43552`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
-		Size: 3.1 KB (3145 bytes)  
+	-	`sha256:152cd8471072c409fb3d5393fbaba063b42166db06dbf3d8275f8e261a70da79`  
+		Last Modified: Sat, 19 Dec 2026 02:42:47 GMT  
+		Size: 3.1 KB (3139 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4cbcfae39db99b414906638ab3004d258e75f5e6acd1f066e829043dbfee850f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
-		Size: 53.5 MB (53453485 bytes)  
+	-	`sha256:8d0235048cfb83aef70e0cdad40a15ad8c20c478fb2968c31d2dee209eecc4bd`  
+		Last Modified: Sat, 19 Dec 2026 02:42:49 GMT  
+		Size: 53.5 MB (53452723 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a0c9b06cdb45ad223269539142e44dac8466b8d9ecc7da77c21af6705ae36e16`  
-		Last Modified: Wed, 16 Dec 2026 01:08:21 GMT  
+	-	`sha256:8214415a846e899249daf0c650b85cc142e0338a9e3169ae47894914f04660dc`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 10.1 KB (10115 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:450a8d892f4f214947da5e352ea411fda8c08f04df81a8f60c55490413ab217f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
+	-	`sha256:2ffbbb5a6d49d6be9dffd78f8730f7ef2be96c78947eb7968f64e6ba2bba05f6`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5cea977ebf1bd4e6c3d0edcc431e18d5ce3f5932062fcdcd8a6e77558aa657b3`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
+	-	`sha256:cf1e7407844ca3b3636da476d31f1fb824eb596fc971e924bbbf557153eee97a`  
+		Last Modified: Sat, 19 Dec 2026 02:42:48 GMT  
 		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5c0e6af82882539b38621a829ffe48c8763e868ecd088b77d795dcd75d0c969c`  
-		Last Modified: Wed, 16 Dec 2026 01:08:22 GMT  
-		Size: 183.0 B  
+	-	`sha256:e4b58fa6a6428aaf5fc4c32b324749faa4cebd7399bf41e978723fa5d25edb67`  
+		Last Modified: Sat, 19 Dec 2026 02:42:49 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:16.16-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:dda153f10b180e51347487728bbb0dea718fb3d6432b6ec6096e3cfc9f8716f2
+$ docker pull postgres@sha256:4fd7dcd371f0da00462f60ff4e94c095f170e399b9b2e57ff415f691775bf8bb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5524601 bytes)**  
+-	Total Size: **5.5 MB (5524664 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b7d9f889756d69d6d7f33086bc760fc941b2578ac239e35653132cdaa901d81`
+-	Image ID: `sha256:b1d82be805434e00f0634fdbdd23fbb14ab1a8d04a6f60fd6cfd1c836058cdd8`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:995e48d02939b84ef9e5c6dfc868081ed2077c20f236423e9081d03ae0ed965d`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 5.5 MB (5472495 bytes)  
+	-	`sha256:4eb86abd61932b6b93e85fc2025a4dbf2f3a01251973e153265ad1c9a6365b7b`  
+		Last Modified: Sat, 19 Dec 2026 02:42:46 GMT  
+		Size: 5.5 MB (5472567 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:69145795f977e001cfe667ee9ae1972f94798a7e1f7758ea23a356bc766e988f`  
-		Last Modified: Wed, 16 Dec 2026 01:08:19 GMT  
-		Size: 52.1 KB (52106 bytes)  
+	-	`sha256:8700c6befdc1a82e67a5e06914d40def901347a505fd1b71aeb18b92b918f652`  
+		Last Modified: Sat, 19 Dec 2026 02:42:45 GMT  
+		Size: 52.1 KB (52097 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:16.16-trixie` - linux; ppc64le
@@ -24816,7 +24816,7 @@ $ docker pull postgres@sha256:83b72f9344928caf1d643b9160bdf09d31b785ca80d1543a41
 ## `postgres:17`
 
 ```console
-$ docker pull postgres@sha256:6525076e7f52379c00944325cbe0c01d649cc01a505e24d9873b2a5199cadb30
+$ docker pull postgres@sha256:aeac2e34763ea1a47606d94ebee87f87da534d7d0620b29590d63b1754877101
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -24841,143 +24841,143 @@ $ docker pull postgres@sha256:6525076e7f52379c00944325cbe0c01d649cc01a505e24d987
 ### `postgres:17` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66
+$ docker pull postgres@sha256:6114b760ee2297b648beb51c25a7beb32c5096e4a7c20d9f74191a58f6206934
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **176.6 MB (176591705 bytes)**  
+-	Total Size: **167.4 MB (167427354 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:efcb3e334688a3d2f3f953d4cdb111a2db966c0dbebb821a386bca053f9b22a7`
+-	Image ID: `sha256:4b444e65387d720c34e85ca9a6ae6b1c232d0d02d23f874dbaf8779a34c35359`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:14 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:26 GMT
+# Sat, 19 Dec 2026 02:31:18 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:33 GMT
+# Sat, 19 Dec 2026 02:31:24 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:33 GMT
+# Sat, 19 Dec 2026 02:31:24 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:28 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:28 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:31 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PG_VERSION=17.12-1.pgdg13+1
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:06151462f10597a893312ed56ab4733c3a3786ce13fe4ff7d2209ab2f44f6df3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:7d197462993f33434d3afb5392c133d6ba30a00b8a6fa230e8d52ab765cf3c35`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 1.3 KB (1330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abab87b7799abab000ba67a39d479e818983d2abbb0666e4a1fc771f0096169f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 6.4 MB (6442996 bytes)  
+	-	`sha256:94de3baf1e1de5adb246dd0b0795bbcc5d3137c4dc68431f133b720d2f5f8e7f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.4 MB (6443069 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb783a9a8ecc21244bd695765341c7a8027ab6922e40d70a653bdafc1a46b170`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 4.2 MB (4233393 bytes)  
+	-	`sha256:3383318ae9c41b0268f03fe72e2efb40ebff0ed0bb87ad884defafe6f1eb429e`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 1.3 MB (1261754 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:646912c044e50ee9ec28dde6f5128fa369057c8ccb599fc75b37cce6a0d84561`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 14.1 MB (14128013 bytes)  
+	-	`sha256:1e12a0b738719f4374dc7d624ef76e7184cdab03c1a80c0559092b890724d08d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 8.2 MB (8207713 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268231f7a58b976f1de3db036b1f238a5a8278a7a6ade9ea94f5a77daa7d70cd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
-		Size: 1.7 MB (1671510 bytes)  
+	-	`sha256:1782b809e72de740b3959008c11532543826bea826b82e28b0582352546924aa`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 1.3 MB (1312157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3209381654428150bcedaedece2eebc8b94819456a7b6085646c996fe6223544`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
+	-	`sha256:0f1f6d062cefce825b5df7195aa6853ded4c57855236359dc213230d4a369453`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1ea764e75b37f30822b124634f7b74ebf9a5cf54e8265527678599ee1a06ad8`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:a7fa6ac99ccd2e0e2f1a52798b2633385439e8571e44a1761f53eaabaf2092c4`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c90f006c09cf65e2f4be2f5e2b6e27b2a863fb5d40146101af0a49dcba0cc9f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:20 GMT  
-		Size: 120.3 MB (120252054 bytes)  
+	-	`sha256:b9658c7bf477d8ff72c139cdbf89379fb5b17c3b1bd23e600c1570782426a24f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:10 GMT  
+		Size: 120.3 MB (120251283 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3451f66f00fffb09d1d90c69837bff1c46657dd7e2b8183a7af5b2a65f67b50`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
-		Size: 10.5 KB (10451 bytes)  
+	-	`sha256:c70626a1460f3e3f86449bc16d3fff0a984530ef1947055846f2da54f7d21a53`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 10.4 KB (10450 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c6b15edfad21c44b7ce3021db4d2ac502f7d07ef8ee8d6b50dd2ec983cebdb`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
+	-	`sha256:216fad7436335f2300d3da3691a159d2ceb86835fd00cfd297bf9759bebc8c2e`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
 		Size: 168.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c169d8919509ee61a26fd728fea29b134887a8fe2a1d4fa498c56ae9c988c747`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:090254e1d214bfab7f15b8b1533eef0fcc70204ae6e495d893bb644918e17027`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9d1d91f676e646228c2046a4a232cb713094abd6450826ffec42bc231be59a3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:19 GMT  
-		Size: 183.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b3425b146b06a08611cecc51023810e6267b521b583cf3db80a19fa381867a12
+$ docker pull postgres@sha256:e87a7e92fadbf1596fd79af40f2b1da18063afd43d683a133b10cc7996b3388d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6176930 bytes)**  
+-	Total Size: **6.2 MB (6176993 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecd70c94140aa4976abb3058fce25bbeab59199387aef95372dffdfe9a534877`
+-	Image ID: `sha256:8945779dd8878db420e399f98417f4ff6af4a4d719d22a2bed9514c134b6c791`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:139f4b8a80acb308fd75cfef9ed16a4198edcf39b63a2726e2365e8317fa5f8f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 6.1 MB (6124767 bytes)  
+	-	`sha256:53f7c869682927160d48d2c4efe3f48471472018da049f30813a160e0c62db1d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.1 MB (6124839 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:165e2ac1a3b3d0a1f73c84708f4965a0f655b735195ede3344a3713450af4ca6`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 52.2 KB (52163 bytes)  
+	-	`sha256:0b6832846e5f20f64cc619ca89b8c1f0f3831a58c334983205d3d91ed746b7b2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 52.2 KB (52154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17` - linux; arm variant v5
@@ -25409,143 +25409,143 @@ $ docker pull postgres@sha256:b7970917b10abd635092aaf9af71af8df2abba186eea150acc
 ### `postgres:17` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:84fa31b3ebb3657f5fe81a1ebc3814a8aff4d1f119b4847116b0ef78b70c7231
+$ docker pull postgres@sha256:2343559a91732deca68cae34cb6b977c611bd87ee94e0e505e5fb35783e80e81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **111.8 MB (111790615 bytes)**  
+-	Total Size: **103.1 MB (103087998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88be73d335944bc2e761c87c52d230ac4d521498611a350d7a4505d7cc7d949a`
+-	Image ID: `sha256:22a0753743c7dec1e595d83b5d4722472c27d95a2ac7bd1d6ccf1344bf5f8461`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:41 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:34 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:02 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:02 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:05 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PG_VERSION=17.12-1.pgdg13+1
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d59bdbb3634ad437a1dee61a1d76d2faf377735ebdbacf4c40ff01f2dd0f5fbf`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:f742100294d811d9ae73dd11eef85f81a94c0066500ad70bf58017539d8f4433`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:63539eb930c3b30758b8fc0acd0525ec29403b80bf78fe09c8344a4172f77278`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 6.6 MB (6631440 bytes)  
+	-	`sha256:69299406b798ebe5cdb314732e2f82391bb4105e38dd765d2eece55471e50fe5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 6.6 MB (6631558 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:897ef44427a8b1e72411dcfcf8849d476617752b5f9264883b9e4bb081ec722a`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 4.1 MB (4137206 bytes)  
+	-	`sha256:cef1eb13e0375fb99924291543ac99b6c93ad0ecbac8ba1bf0f1ccf1526a048f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 1.2 MB (1230320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3aa394c4bf408a70cc7312cd7ebaa18d246516bb9b16f811f3d1622b1381fb4`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 13.7 MB (13725170 bytes)  
+	-	`sha256:6627100bb1d31d02c846d1aacb2d292f3cf65153afa196203b02593a43d8ee5b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 8.2 MB (8207882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b862e4a550848761ad4dbff0040cc3ff3009324dd9894e0b18b007422e1a260`  
-		Last Modified: Wed, 16 Dec 2026 01:05:42 GMT  
-		Size: 1.7 MB (1674599 bytes)  
+	-	`sha256:0acd441511d2094f50983836b81cf3536b9d6b3fcd76e123c5716b846f43e617`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e59417b6765b679f682e2642bfdb569ca951813c79dea957cc68a1a9effd650f`  
-		Last Modified: Wed, 16 Dec 2026 00:58:26 GMT  
+	-	`sha256:d9a690abff3303f5e6b8f106d85b711c8e3a66c7e950ee517cfee9be10017c0f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:382c9db536cd05d22f5991c8b273ed4282e2b3a8c9d2b3a6fef11874b3f9140f`  
-		Last Modified: Wed, 16 Dec 2026 01:05:42 GMT  
+	-	`sha256:278ba97e029d6f66b113daf107d81bc3716e06d00864d6b344c53d529d49dd65`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
 		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46a6e6a9d5060827aa15606e41653284ce3b246b6db804d91d95b2d682039f3c`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 54.2 MB (54242737 bytes)  
+	-	`sha256:a33260e37e767b145288d75c818c0607fc81fbac1e60f9b414a378e2a2617fae`  
+		Last Modified: Sat, 19 Dec 2026 02:41:38 GMT  
+		Size: 54.2 MB (54242392 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ed207144b16dd1593e980a244a1725a9d73deb9c3e6a2b7b2cd0468e5abb819`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 10.4 KB (10441 bytes)  
+	-	`sha256:770e790e57f8f05ae4c4e0b750b7ad1e98acd370f973fdd4a2315e4ec9287a63`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
+		Size: 10.5 KB (10451 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ef76200a982e19d285522b72151a906350caec5a6a1dd9b5eebcb683c467944`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
+	-	`sha256:3b33bc22b8a4fe474d05932b3aaae2ba58a7c3d19dc77088775864d94a14f924`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc867c8f4f2eeb01b3c96f9fcfd7e1a355931e4f03f4ff5465cd89368814744c`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:41f0e3177ddfa336e235e1599475b64d490733d91a1d305bccb7bf4ecbd0cfee`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
+		Size: 6.2 KB (6175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e34801d44e4e45a08a80a3bf26f0fec76caef53fc80c666ca00d605d9d83fb0`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 184.0 B  
+	-	`sha256:a013f7eb0935c9cfaef44a4b185f984fd7097a6983696362925c32ba979ff63f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:38 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:c00249763617641410508fc21ebfc408ee719e74a77d6f5596cdb57abb4e8aad
+$ docker pull postgres@sha256:5237b7a1f2d6ae487d89a4f1d4a9da8f52460db8a4ee71fe554d7eb98db2bb32
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5540571 bytes)**  
+-	Total Size: **5.5 MB (5540634 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69d4709252f58f575130b3ee093a11a7ee75472eaeca9e7a7c41fdf0a576cc91`
+-	Image ID: `sha256:04a42b57ff7c8a28fcc91174cc00814bc2cde2363e46a4f3374b0032f465ddc7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b8b970a24a283acf689f0e1594fafa018174ad87420b28ed7d3fd6308b2e8de`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 5.5 MB (5488465 bytes)  
+	-	`sha256:42a94d096a17d4028a8859beb2c9c7de06a95d59f811e52ee9f7f531faa36189`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 5.5 MB (5488537 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f79165635d854d8bf39f825b34a7df338d3b20f92ab8dd2e737a242fed83a11b`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 52.1 KB (52106 bytes)  
+	-	`sha256:658f5e0694091a72d8c776577c872494ddef1444941c9a69185c8e7da37daa76`  
+		Last Modified: Sat, 19 Dec 2026 02:41:34 GMT  
+		Size: 52.1 KB (52097 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17` - linux; ppc64le
@@ -28968,7 +28968,7 @@ $ docker pull postgres@sha256:8634ee53a5c6f0507c4f5b851272844676b42e42c44c894154
 ## `postgres:17-bookworm`
 
 ```console
-$ docker pull postgres@sha256:73ff6ad13849baed31c40cddafedc540c259970a7217455e7ef0564b5e833708
+$ docker pull postgres@sha256:9022147e05b362b1e08f5c765dfffc9c880b322bfa59501c24190c92f6ee77b7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -28987,143 +28987,143 @@ $ docker pull postgres@sha256:73ff6ad13849baed31c40cddafedc540c259970a7217455e7e
 ### `postgres:17-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:d77b12f0cf2948cd22e3399a965e2fc73d59e6b2b34c4e103738999a5464393c
+$ docker pull postgres@sha256:c971265bf9c7e0a53d124a8d1d08ec8ced4d51476eba8ae119301a925f8b83f5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **171.3 MB (171279723 bytes)**  
+-	Total Size: **162.5 MB (162535928 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e6553d0c058e08730eefcf8a8e9bddf6301c4837bf2e0912ff6fc71f0dbb6c69`
+-	Image ID: `sha256:41bd62b1c39c6fc5d2d7d29f684f5a0039f7ffecd215e31a92a807494c201b09`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:34 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:26 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:30 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:44 GMT
+# Sat, 19 Dec 2026 02:31:36 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:44 GMT
+# Sat, 19 Dec 2026 02:31:36 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:51 GMT
+# Sat, 19 Dec 2026 02:31:40 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:51 GMT
+# Sat, 19 Dec 2026 02:31:40 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:53 GMT
+# Sat, 19 Dec 2026 02:31:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:53 GMT
+# Sat, 19 Dec 2026 02:31:42 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV PG_VERSION=17.12-1.pgdg12+1
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:55 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8bea284e8a5eebf0b9423cdb44961ac6dc5cc9399e559dbe4570b1ab45e924c8`  
-		Last Modified: Wed, 16 Dec 2026 00:56:30 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:874fa737613a5df47658c45526dd5feb9c99eee9a52de4408f3072c41eefffc8`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:77c89bb8d0bd6649216983491d79f0571ff594811816bd7ac92f33e958aebe08`  
-		Last Modified: Wed, 16 Dec 2026 00:56:31 GMT  
-		Size: 4.5 MB (4534245 bytes)  
+	-	`sha256:9874add2db3640ee3d481763484755726218c79aca3bd71ebdd855f867843b07`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 4.5 MB (4534340 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:156f7076be9a1d7f0cf1ddd512bc2853e17b8f5db4d3b31706a0f09bf9e36f0b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:31 GMT  
-		Size: 1.3 MB (1251402 bytes)  
+	-	`sha256:115d934598731909de38f5e2a000e5b3d8f6878930877a087ebd4d8d32cbce84`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 1.3 MB (1251474 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:397102f9b42117849f4ab8991481fa4daa544ae941b93cb2e2a5a19a9da0a703`  
-		Last Modified: Wed, 16 Dec 2026 00:56:31 GMT  
-		Size: 13.9 MB (13853790 bytes)  
+	-	`sha256:fd9b637ab687ef7af80d76caac3f97f1bb504ded8365dd1d7b2edd54c82d3c57`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 8.1 MB (8066544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa04d3bd83112a3943e98bbd7a1502157f675d3aafdc6bb92d6defd708a795c4`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
-		Size: 1.5 MB (1536278 bytes)  
+	-	`sha256:8f6e645526191385a508eba49a32a194a5c41b879dd03c8c008529733e684767`  
+		Last Modified: Sat, 19 Dec 2026 02:32:18 GMT  
+		Size: 1.2 MB (1197409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4bccea5bb22cf1f815741cae23694fa3a9238b69a526dc1ec7c99c2cc960a122`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
+	-	`sha256:4bf4895930ec80e784a78b292f5f9dc7d8340eb2d6a254c4ce153f7cb8e9057a`  
+		Last Modified: Sat, 19 Dec 2026 02:32:18 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e00dfaabfeee5a74bd55ba9d53eca7a5e00c810593d63000155b3e85becc021`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:1a22273b9e846e49858c695a57e411629b3a156f42062a83e754f54d2715be3d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:18 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5171c348f85bc228609621a6ed2e0c2b6f271ed6ba10823136da6ea04bf34091`  
-		Last Modified: Wed, 16 Dec 2026 00:56:35 GMT  
-		Size: 121.8 MB (121834588 bytes)  
+	-	`sha256:1dd8efd4222518d4e04ad9ccccf61ecbe6967ac540f41c981d624d564a378b34`  
+		Last Modified: Sat, 19 Dec 2026 02:32:21 GMT  
+		Size: 119.2 MB (119210920 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0f4a917e1cc1acaba650d1f74eb38ae020294d90ddef3b64120ffdabaa1999f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:33 GMT  
-		Size: 10.4 KB (10354 bytes)  
+	-	`sha256:f439c8fcacb431819017d83ef0b8ab37b9d41d9cfef206c43b03adfba08e2160`  
+		Last Modified: Sat, 19 Dec 2026 02:32:19 GMT  
+		Size: 10.4 KB (10353 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1848df8edc0a9c9c308ba73bc4b1bfe6f7e9de5b26d84718dca69c3925b432cd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:33 GMT  
-		Size: 166.0 B  
+	-	`sha256:3e74bd71323f524ee712a2d1bbf2ca99d0e7ce49703ea21145a070449de85f24`  
+		Last Modified: Sat, 19 Dec 2026 02:32:20 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2eb714f935bef6e837572316ce6311e633c4e8f035ee995ecb83d56a030acd48`  
-		Last Modified: Wed, 16 Dec 2026 00:56:33 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:e83aa9dfadac24066416c0c323ae69282d09ba7188feddbe011f40dba525e891`  
+		Last Modified: Sat, 19 Dec 2026 02:32:20 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5e0a53ddd3509d27c61a9bdd558b663c19a414808c2f890eba947b17c3e60442`  
-		Last Modified: Wed, 16 Dec 2026 00:56:34 GMT  
-		Size: 184.0 B  
+	-	`sha256:e0d4d13ac81ecfc0e92fb7048ddad1b871edd940a9e4fa1fa0643db9b8f87604`  
+		Last Modified: Sat, 19 Dec 2026 02:32:20 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:c4202b9203769280be3e91ae72ed28fa87325936ac44f094394a61bfe4089117
+$ docker pull postgres@sha256:65c002e82b75045e3ea5991eb81af23349702669d411f4a2aa51e8e95a36038a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6385124 bytes)**  
+-	Total Size: **6.4 MB (6385167 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55271923a3e81346600fd988efa6e74e83e6d56daedd9c0af9b873cab1c43aa8`
+-	Image ID: `sha256:9f076ec608b8a790c425bea6e70de3eb3981f144a19808a21e4f49efc62f3eff`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c08872c6547043c5176bd8d021a7d67711396af22792af3784a067a7165ebfbe`  
-		Last Modified: Wed, 16 Dec 2026 00:56:31 GMT  
-		Size: 6.3 MB (6333555 bytes)  
+	-	`sha256:b1b9bcb7cfda7090b492e755cb0b43516fe49fef9b942891560ccd38f23027ee`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 6.3 MB (6333607 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:16954c659411e5276d85965fb89d7d5816cdba4e558c01ed81c00d1a05497209`  
-		Last Modified: Wed, 16 Dec 2026 00:56:30 GMT  
-		Size: 51.6 KB (51569 bytes)  
+	-	`sha256:3472b64864e3d317447b0a35562188da9549371cabc3bf0e66f1517a3fe47b95`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 51.6 KB (51560 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17-bookworm` - linux; arm variant v7
@@ -29413,143 +29413,143 @@ $ docker pull postgres@sha256:d4ae2b60e78e6a0c5e01492dc9ab187d51886fcace8d1254f8
 ### `postgres:17-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:aef8e498d21b602a4f5c275ea6087a9644b7f3c6659dc7f05d3e4d9f18dfc944
+$ docker pull postgres@sha256:454628f8f0c9df244daf8e2debf0ddd58d945e5c4708055219a88f064ac3735b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.0 MB (109036520 bytes)**  
+-	Total Size: **99.9 MB (99886133 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b729c025f7785ed9653e5e29acdc958b45712baf77c8ca1c6d99e85452a474e1`
+-	Image ID: `sha256:c005b3e4b521f9362640883e240e5b78b6cb1178910e0bfc4e171d71cdd9fa5d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:32:30 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:36 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:32:43 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:32:43 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:48 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:48 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:53 GMT
+# Sat, 19 Dec 2026 02:32:51 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:53 GMT
+# Sat, 19 Dec 2026 02:32:51 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:32:52 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:32:52 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:32:52 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:32:52 GMT
 ENV PG_VERSION=17.12-1.pgdg12+1
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:13 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:83938781b8698266bd540533824bb19bbf586aef00396f6d9835a0c8c6a7d265`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 1.3 KB (1330 bytes)  
+	-	`sha256:714938f540a49bab23c2d5adffcaedb03319553da0e1d381e2d4c8143e9c52d1`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2745d2bb11f84241d717d850823af5788d8a79a7a7a42096b6b16044f6e5e90c`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 5.0 MB (4966145 bytes)  
+	-	`sha256:5c3b43bba328fa3c2499b42abe92528b8f19b384033810803bb2f35ea1fa60fd`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 5.0 MB (4966137 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8bf52689aa2999c8f25c51c8124942feab4518081de7aa6b6f3c71121b64a35d`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 1.2 MB (1219592 bytes)  
+	-	`sha256:4e3f3ec16ddfb20fe287ba942f387cac6a2627cc65076b504ecad614af3912d6`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 1.2 MB (1219590 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:348ed88d2cecc226b69a5e4f6d5d2dc3c11d9ee04aa757585195ea4e10a2f4da`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 13.5 MB (13454882 bytes)  
+	-	`sha256:bb29f3cbd51ee1a72daf41e3fce21054423ac3ea023a4191585aee9f6a825cf3`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 8.1 MB (8066564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:42e48ebe7a014aa1d3938e2098e154203f485c3c7346a16992058066f257401d`  
-		Last Modified: Wed, 16 Dec 2026 01:04:19 GMT  
-		Size: 1.5 MB (1457358 bytes)  
+	-	`sha256:e4991d6492f49300892c36f7b650362a0490d17cbafd2bb04ee5f8c5998526d6`  
+		Last Modified: Sat, 19 Dec 2026 02:42:31 GMT  
+		Size: 1.1 MB (1138421 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4bccea5bb22cf1f815741cae23694fa3a9238b69a526dc1ec7c99c2cc960a122`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
+	-	`sha256:768f3706396aa81f13861dfd37e06ffa6df04dba6d908b0da7fe0f21638e5d26`  
+		Last Modified: Sat, 19 Dec 2026 02:42:31 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e00dfaabfeee5a74bd55ba9d53eca7a5e00c810593d63000155b3e85becc021`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
+	-	`sha256:d78c5557e38158943298e6ec6f05e96b99d2981f8e8d50939e1a7b9420c5b4b5`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
 		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9048635d24bc10bfb6c50beb8dd5a9499fa5fd9db3de389ec178bf5a247dc811`  
-		Last Modified: Wed, 16 Dec 2026 01:04:21 GMT  
-		Size: 58.7 MB (58677863 bytes)  
+	-	`sha256:7b4a74b96121118ca73165fb55f7da0268659631cd058805eaa387e774eb8fff`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 55.2 MB (55231435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17bef3d8d63649827cc844f6715a73a15b94bfa6bf568e9826c98e93a34f2ded`  
-		Last Modified: Wed, 16 Dec 2026 01:04:20 GMT  
-		Size: 10.4 KB (10353 bytes)  
+	-	`sha256:c19ea44b129169398d0a36efb1bde2b3e92362e6f703253d2819d3679bfe68b4`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 10.4 KB (10357 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0bb1273597660bb590009faaa548a5b297aea0c7f2e5e5c06fa98145daf5bac2`  
-		Last Modified: Wed, 16 Dec 2026 01:04:20 GMT  
+	-	`sha256:7c9736491cd47f09415048f0df5d1c35aadd869a63bfe5c1caf93b894140eb6f`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
 		Size: 166.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4d9dfd1aa690168429e6134fe52c5b07d9ed56655fc90c18935642750f151da`  
-		Last Modified: Wed, 16 Dec 2026 01:04:20 GMT  
-		Size: 6.2 KB (6174 bytes)  
+	-	`sha256:f33fb3ef6a3b6e0af2e7e0185ea20c8c2f2ba82a710c9099479e7fd08bb9fd24`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 6.2 KB (6175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7c0e7e834aa61c4c85404d9163618da1dfcace9b9c79252463a448c65a1f90af`  
-		Last Modified: Wed, 16 Dec 2026 01:04:21 GMT  
+	-	`sha256:b66d2e5e0a52f43e6906b47ec0069d471134bd3fccf424cf656094bafbe24ab1`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
 		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:8fe748530d3846dbaf70434c32816d4d7787c75432b384fb0c2c36ed0191869c
+$ docker pull postgres@sha256:c1fdf2091e15f15b01537b36a7562568cbd0a8f7ecaafae71d9844143fed950f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5811216 bytes)**  
+-	Total Size: **5.7 MB (5745759 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33cb33c27f58d63e6eb4a22f1164ea067928e171ef1baa0526c15ccef02a9963`
+-	Image ID: `sha256:5c785a28a1258b5b30e9bb5ff98e23669d6e13e93706fffb8a3939213e1d81c3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9090d390e89a6195d894a02ea7d1af10ee4d07769189a4027338a6516a4a66bf`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 5.8 MB (5759694 bytes)  
+	-	`sha256:c68262de3988b1b44a2a17aa3a1c88c315c8e55ebc019d704bed828df3d54d1f`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 5.7 MB (5694247 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:efb0f5cb2042c8593886eebf60c608872b66280264c415dc1d422d25d8ddd90d`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 51.5 KB (51522 bytes)  
+	-	`sha256:ab78a7989b781d11c13d7874990b6237a07ab3db4671b493fd66e569532137fd`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 51.5 KB (51512 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17-bookworm` - linux; ppc64le
@@ -29697,7 +29697,7 @@ $ docker pull postgres@sha256:f94045afdcef1bda0510363d08183ea32017cfd75ed210be92
 ## `postgres:17-trixie`
 
 ```console
-$ docker pull postgres@sha256:6525076e7f52379c00944325cbe0c01d649cc01a505e24d9873b2a5199cadb30
+$ docker pull postgres@sha256:aeac2e34763ea1a47606d94ebee87f87da534d7d0620b29590d63b1754877101
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -29722,143 +29722,143 @@ $ docker pull postgres@sha256:6525076e7f52379c00944325cbe0c01d649cc01a505e24d987
 ### `postgres:17-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66
+$ docker pull postgres@sha256:6114b760ee2297b648beb51c25a7beb32c5096e4a7c20d9f74191a58f6206934
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **176.6 MB (176591705 bytes)**  
+-	Total Size: **167.4 MB (167427354 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:efcb3e334688a3d2f3f953d4cdb111a2db966c0dbebb821a386bca053f9b22a7`
+-	Image ID: `sha256:4b444e65387d720c34e85ca9a6ae6b1c232d0d02d23f874dbaf8779a34c35359`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:14 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:26 GMT
+# Sat, 19 Dec 2026 02:31:18 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:33 GMT
+# Sat, 19 Dec 2026 02:31:24 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:33 GMT
+# Sat, 19 Dec 2026 02:31:24 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:28 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:28 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:31 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PG_VERSION=17.12-1.pgdg13+1
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:06151462f10597a893312ed56ab4733c3a3786ce13fe4ff7d2209ab2f44f6df3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:7d197462993f33434d3afb5392c133d6ba30a00b8a6fa230e8d52ab765cf3c35`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 1.3 KB (1330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abab87b7799abab000ba67a39d479e818983d2abbb0666e4a1fc771f0096169f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 6.4 MB (6442996 bytes)  
+	-	`sha256:94de3baf1e1de5adb246dd0b0795bbcc5d3137c4dc68431f133b720d2f5f8e7f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.4 MB (6443069 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb783a9a8ecc21244bd695765341c7a8027ab6922e40d70a653bdafc1a46b170`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 4.2 MB (4233393 bytes)  
+	-	`sha256:3383318ae9c41b0268f03fe72e2efb40ebff0ed0bb87ad884defafe6f1eb429e`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 1.3 MB (1261754 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:646912c044e50ee9ec28dde6f5128fa369057c8ccb599fc75b37cce6a0d84561`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 14.1 MB (14128013 bytes)  
+	-	`sha256:1e12a0b738719f4374dc7d624ef76e7184cdab03c1a80c0559092b890724d08d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 8.2 MB (8207713 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268231f7a58b976f1de3db036b1f238a5a8278a7a6ade9ea94f5a77daa7d70cd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
-		Size: 1.7 MB (1671510 bytes)  
+	-	`sha256:1782b809e72de740b3959008c11532543826bea826b82e28b0582352546924aa`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 1.3 MB (1312157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3209381654428150bcedaedece2eebc8b94819456a7b6085646c996fe6223544`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
+	-	`sha256:0f1f6d062cefce825b5df7195aa6853ded4c57855236359dc213230d4a369453`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1ea764e75b37f30822b124634f7b74ebf9a5cf54e8265527678599ee1a06ad8`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:a7fa6ac99ccd2e0e2f1a52798b2633385439e8571e44a1761f53eaabaf2092c4`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c90f006c09cf65e2f4be2f5e2b6e27b2a863fb5d40146101af0a49dcba0cc9f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:20 GMT  
-		Size: 120.3 MB (120252054 bytes)  
+	-	`sha256:b9658c7bf477d8ff72c139cdbf89379fb5b17c3b1bd23e600c1570782426a24f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:10 GMT  
+		Size: 120.3 MB (120251283 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3451f66f00fffb09d1d90c69837bff1c46657dd7e2b8183a7af5b2a65f67b50`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
-		Size: 10.5 KB (10451 bytes)  
+	-	`sha256:c70626a1460f3e3f86449bc16d3fff0a984530ef1947055846f2da54f7d21a53`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 10.4 KB (10450 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c6b15edfad21c44b7ce3021db4d2ac502f7d07ef8ee8d6b50dd2ec983cebdb`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
+	-	`sha256:216fad7436335f2300d3da3691a159d2ceb86835fd00cfd297bf9759bebc8c2e`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
 		Size: 168.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c169d8919509ee61a26fd728fea29b134887a8fe2a1d4fa498c56ae9c988c747`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:090254e1d214bfab7f15b8b1533eef0fcc70204ae6e495d893bb644918e17027`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9d1d91f676e646228c2046a4a232cb713094abd6450826ffec42bc231be59a3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:19 GMT  
-		Size: 183.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b3425b146b06a08611cecc51023810e6267b521b583cf3db80a19fa381867a12
+$ docker pull postgres@sha256:e87a7e92fadbf1596fd79af40f2b1da18063afd43d683a133b10cc7996b3388d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6176930 bytes)**  
+-	Total Size: **6.2 MB (6176993 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecd70c94140aa4976abb3058fce25bbeab59199387aef95372dffdfe9a534877`
+-	Image ID: `sha256:8945779dd8878db420e399f98417f4ff6af4a4d719d22a2bed9514c134b6c791`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:139f4b8a80acb308fd75cfef9ed16a4198edcf39b63a2726e2365e8317fa5f8f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 6.1 MB (6124767 bytes)  
+	-	`sha256:53f7c869682927160d48d2c4efe3f48471472018da049f30813a160e0c62db1d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.1 MB (6124839 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:165e2ac1a3b3d0a1f73c84708f4965a0f655b735195ede3344a3713450af4ca6`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 52.2 KB (52163 bytes)  
+	-	`sha256:0b6832846e5f20f64cc619ca89b8c1f0f3831a58c334983205d3d91ed746b7b2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 52.2 KB (52154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17-trixie` - linux; arm variant v5
@@ -30290,143 +30290,143 @@ $ docker pull postgres@sha256:b7970917b10abd635092aaf9af71af8df2abba186eea150acc
 ### `postgres:17-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:84fa31b3ebb3657f5fe81a1ebc3814a8aff4d1f119b4847116b0ef78b70c7231
+$ docker pull postgres@sha256:2343559a91732deca68cae34cb6b977c611bd87ee94e0e505e5fb35783e80e81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **111.8 MB (111790615 bytes)**  
+-	Total Size: **103.1 MB (103087998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88be73d335944bc2e761c87c52d230ac4d521498611a350d7a4505d7cc7d949a`
+-	Image ID: `sha256:22a0753743c7dec1e595d83b5d4722472c27d95a2ac7bd1d6ccf1344bf5f8461`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:41 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:34 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:02 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:02 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:05 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PG_VERSION=17.12-1.pgdg13+1
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d59bdbb3634ad437a1dee61a1d76d2faf377735ebdbacf4c40ff01f2dd0f5fbf`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:f742100294d811d9ae73dd11eef85f81a94c0066500ad70bf58017539d8f4433`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:63539eb930c3b30758b8fc0acd0525ec29403b80bf78fe09c8344a4172f77278`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 6.6 MB (6631440 bytes)  
+	-	`sha256:69299406b798ebe5cdb314732e2f82391bb4105e38dd765d2eece55471e50fe5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 6.6 MB (6631558 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:897ef44427a8b1e72411dcfcf8849d476617752b5f9264883b9e4bb081ec722a`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 4.1 MB (4137206 bytes)  
+	-	`sha256:cef1eb13e0375fb99924291543ac99b6c93ad0ecbac8ba1bf0f1ccf1526a048f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 1.2 MB (1230320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3aa394c4bf408a70cc7312cd7ebaa18d246516bb9b16f811f3d1622b1381fb4`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 13.7 MB (13725170 bytes)  
+	-	`sha256:6627100bb1d31d02c846d1aacb2d292f3cf65153afa196203b02593a43d8ee5b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 8.2 MB (8207882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b862e4a550848761ad4dbff0040cc3ff3009324dd9894e0b18b007422e1a260`  
-		Last Modified: Wed, 16 Dec 2026 01:05:42 GMT  
-		Size: 1.7 MB (1674599 bytes)  
+	-	`sha256:0acd441511d2094f50983836b81cf3536b9d6b3fcd76e123c5716b846f43e617`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e59417b6765b679f682e2642bfdb569ca951813c79dea957cc68a1a9effd650f`  
-		Last Modified: Wed, 16 Dec 2026 00:58:26 GMT  
+	-	`sha256:d9a690abff3303f5e6b8f106d85b711c8e3a66c7e950ee517cfee9be10017c0f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:382c9db536cd05d22f5991c8b273ed4282e2b3a8c9d2b3a6fef11874b3f9140f`  
-		Last Modified: Wed, 16 Dec 2026 01:05:42 GMT  
+	-	`sha256:278ba97e029d6f66b113daf107d81bc3716e06d00864d6b344c53d529d49dd65`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
 		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46a6e6a9d5060827aa15606e41653284ce3b246b6db804d91d95b2d682039f3c`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 54.2 MB (54242737 bytes)  
+	-	`sha256:a33260e37e767b145288d75c818c0607fc81fbac1e60f9b414a378e2a2617fae`  
+		Last Modified: Sat, 19 Dec 2026 02:41:38 GMT  
+		Size: 54.2 MB (54242392 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ed207144b16dd1593e980a244a1725a9d73deb9c3e6a2b7b2cd0468e5abb819`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 10.4 KB (10441 bytes)  
+	-	`sha256:770e790e57f8f05ae4c4e0b750b7ad1e98acd370f973fdd4a2315e4ec9287a63`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
+		Size: 10.5 KB (10451 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ef76200a982e19d285522b72151a906350caec5a6a1dd9b5eebcb683c467944`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
+	-	`sha256:3b33bc22b8a4fe474d05932b3aaae2ba58a7c3d19dc77088775864d94a14f924`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc867c8f4f2eeb01b3c96f9fcfd7e1a355931e4f03f4ff5465cd89368814744c`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:41f0e3177ddfa336e235e1599475b64d490733d91a1d305bccb7bf4ecbd0cfee`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
+		Size: 6.2 KB (6175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e34801d44e4e45a08a80a3bf26f0fec76caef53fc80c666ca00d605d9d83fb0`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 184.0 B  
+	-	`sha256:a013f7eb0935c9cfaef44a4b185f984fd7097a6983696362925c32ba979ff63f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:38 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:c00249763617641410508fc21ebfc408ee719e74a77d6f5596cdb57abb4e8aad
+$ docker pull postgres@sha256:5237b7a1f2d6ae487d89a4f1d4a9da8f52460db8a4ee71fe554d7eb98db2bb32
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5540571 bytes)**  
+-	Total Size: **5.5 MB (5540634 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69d4709252f58f575130b3ee093a11a7ee75472eaeca9e7a7c41fdf0a576cc91`
+-	Image ID: `sha256:04a42b57ff7c8a28fcc91174cc00814bc2cde2363e46a4f3374b0032f465ddc7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b8b970a24a283acf689f0e1594fafa018174ad87420b28ed7d3fd6308b2e8de`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 5.5 MB (5488465 bytes)  
+	-	`sha256:42a94d096a17d4028a8859beb2c9c7de06a95d59f811e52ee9f7f531faa36189`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 5.5 MB (5488537 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f79165635d854d8bf39f825b34a7df338d3b20f92ab8dd2e737a242fed83a11b`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 52.1 KB (52106 bytes)  
+	-	`sha256:658f5e0694091a72d8c776577c872494ddef1444941c9a69185c8e7da37daa76`  
+		Last Modified: Sat, 19 Dec 2026 02:41:34 GMT  
+		Size: 52.1 KB (52097 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17-trixie` - linux; ppc64le
@@ -30858,7 +30858,7 @@ $ docker pull postgres@sha256:ee5fb31c92085bffbb3cf88ee155372b2178cc272562e8c65a
 ## `postgres:17.12`
 
 ```console
-$ docker pull postgres@sha256:6525076e7f52379c00944325cbe0c01d649cc01a505e24d9873b2a5199cadb30
+$ docker pull postgres@sha256:aeac2e34763ea1a47606d94ebee87f87da534d7d0620b29590d63b1754877101
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -30883,143 +30883,143 @@ $ docker pull postgres@sha256:6525076e7f52379c00944325cbe0c01d649cc01a505e24d987
 ### `postgres:17.12` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66
+$ docker pull postgres@sha256:6114b760ee2297b648beb51c25a7beb32c5096e4a7c20d9f74191a58f6206934
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **176.6 MB (176591705 bytes)**  
+-	Total Size: **167.4 MB (167427354 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:efcb3e334688a3d2f3f953d4cdb111a2db966c0dbebb821a386bca053f9b22a7`
+-	Image ID: `sha256:4b444e65387d720c34e85ca9a6ae6b1c232d0d02d23f874dbaf8779a34c35359`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:14 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:26 GMT
+# Sat, 19 Dec 2026 02:31:18 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:33 GMT
+# Sat, 19 Dec 2026 02:31:24 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:33 GMT
+# Sat, 19 Dec 2026 02:31:24 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:28 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:28 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:31 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PG_VERSION=17.12-1.pgdg13+1
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:06151462f10597a893312ed56ab4733c3a3786ce13fe4ff7d2209ab2f44f6df3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:7d197462993f33434d3afb5392c133d6ba30a00b8a6fa230e8d52ab765cf3c35`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 1.3 KB (1330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abab87b7799abab000ba67a39d479e818983d2abbb0666e4a1fc771f0096169f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 6.4 MB (6442996 bytes)  
+	-	`sha256:94de3baf1e1de5adb246dd0b0795bbcc5d3137c4dc68431f133b720d2f5f8e7f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.4 MB (6443069 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb783a9a8ecc21244bd695765341c7a8027ab6922e40d70a653bdafc1a46b170`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 4.2 MB (4233393 bytes)  
+	-	`sha256:3383318ae9c41b0268f03fe72e2efb40ebff0ed0bb87ad884defafe6f1eb429e`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 1.3 MB (1261754 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:646912c044e50ee9ec28dde6f5128fa369057c8ccb599fc75b37cce6a0d84561`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 14.1 MB (14128013 bytes)  
+	-	`sha256:1e12a0b738719f4374dc7d624ef76e7184cdab03c1a80c0559092b890724d08d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 8.2 MB (8207713 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268231f7a58b976f1de3db036b1f238a5a8278a7a6ade9ea94f5a77daa7d70cd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
-		Size: 1.7 MB (1671510 bytes)  
+	-	`sha256:1782b809e72de740b3959008c11532543826bea826b82e28b0582352546924aa`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 1.3 MB (1312157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3209381654428150bcedaedece2eebc8b94819456a7b6085646c996fe6223544`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
+	-	`sha256:0f1f6d062cefce825b5df7195aa6853ded4c57855236359dc213230d4a369453`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1ea764e75b37f30822b124634f7b74ebf9a5cf54e8265527678599ee1a06ad8`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:a7fa6ac99ccd2e0e2f1a52798b2633385439e8571e44a1761f53eaabaf2092c4`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c90f006c09cf65e2f4be2f5e2b6e27b2a863fb5d40146101af0a49dcba0cc9f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:20 GMT  
-		Size: 120.3 MB (120252054 bytes)  
+	-	`sha256:b9658c7bf477d8ff72c139cdbf89379fb5b17c3b1bd23e600c1570782426a24f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:10 GMT  
+		Size: 120.3 MB (120251283 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3451f66f00fffb09d1d90c69837bff1c46657dd7e2b8183a7af5b2a65f67b50`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
-		Size: 10.5 KB (10451 bytes)  
+	-	`sha256:c70626a1460f3e3f86449bc16d3fff0a984530ef1947055846f2da54f7d21a53`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 10.4 KB (10450 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c6b15edfad21c44b7ce3021db4d2ac502f7d07ef8ee8d6b50dd2ec983cebdb`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
+	-	`sha256:216fad7436335f2300d3da3691a159d2ceb86835fd00cfd297bf9759bebc8c2e`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
 		Size: 168.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c169d8919509ee61a26fd728fea29b134887a8fe2a1d4fa498c56ae9c988c747`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:090254e1d214bfab7f15b8b1533eef0fcc70204ae6e495d893bb644918e17027`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9d1d91f676e646228c2046a4a232cb713094abd6450826ffec42bc231be59a3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:19 GMT  
-		Size: 183.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17.12` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b3425b146b06a08611cecc51023810e6267b521b583cf3db80a19fa381867a12
+$ docker pull postgres@sha256:e87a7e92fadbf1596fd79af40f2b1da18063afd43d683a133b10cc7996b3388d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6176930 bytes)**  
+-	Total Size: **6.2 MB (6176993 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecd70c94140aa4976abb3058fce25bbeab59199387aef95372dffdfe9a534877`
+-	Image ID: `sha256:8945779dd8878db420e399f98417f4ff6af4a4d719d22a2bed9514c134b6c791`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:139f4b8a80acb308fd75cfef9ed16a4198edcf39b63a2726e2365e8317fa5f8f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 6.1 MB (6124767 bytes)  
+	-	`sha256:53f7c869682927160d48d2c4efe3f48471472018da049f30813a160e0c62db1d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.1 MB (6124839 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:165e2ac1a3b3d0a1f73c84708f4965a0f655b735195ede3344a3713450af4ca6`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 52.2 KB (52163 bytes)  
+	-	`sha256:0b6832846e5f20f64cc619ca89b8c1f0f3831a58c334983205d3d91ed746b7b2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 52.2 KB (52154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17.12` - linux; arm variant v5
@@ -31451,143 +31451,143 @@ $ docker pull postgres@sha256:b7970917b10abd635092aaf9af71af8df2abba186eea150acc
 ### `postgres:17.12` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:84fa31b3ebb3657f5fe81a1ebc3814a8aff4d1f119b4847116b0ef78b70c7231
+$ docker pull postgres@sha256:2343559a91732deca68cae34cb6b977c611bd87ee94e0e505e5fb35783e80e81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **111.8 MB (111790615 bytes)**  
+-	Total Size: **103.1 MB (103087998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88be73d335944bc2e761c87c52d230ac4d521498611a350d7a4505d7cc7d949a`
+-	Image ID: `sha256:22a0753743c7dec1e595d83b5d4722472c27d95a2ac7bd1d6ccf1344bf5f8461`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:41 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:34 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:02 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:02 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:05 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PG_VERSION=17.12-1.pgdg13+1
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d59bdbb3634ad437a1dee61a1d76d2faf377735ebdbacf4c40ff01f2dd0f5fbf`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:f742100294d811d9ae73dd11eef85f81a94c0066500ad70bf58017539d8f4433`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:63539eb930c3b30758b8fc0acd0525ec29403b80bf78fe09c8344a4172f77278`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 6.6 MB (6631440 bytes)  
+	-	`sha256:69299406b798ebe5cdb314732e2f82391bb4105e38dd765d2eece55471e50fe5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 6.6 MB (6631558 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:897ef44427a8b1e72411dcfcf8849d476617752b5f9264883b9e4bb081ec722a`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 4.1 MB (4137206 bytes)  
+	-	`sha256:cef1eb13e0375fb99924291543ac99b6c93ad0ecbac8ba1bf0f1ccf1526a048f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 1.2 MB (1230320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3aa394c4bf408a70cc7312cd7ebaa18d246516bb9b16f811f3d1622b1381fb4`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 13.7 MB (13725170 bytes)  
+	-	`sha256:6627100bb1d31d02c846d1aacb2d292f3cf65153afa196203b02593a43d8ee5b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 8.2 MB (8207882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b862e4a550848761ad4dbff0040cc3ff3009324dd9894e0b18b007422e1a260`  
-		Last Modified: Wed, 16 Dec 2026 01:05:42 GMT  
-		Size: 1.7 MB (1674599 bytes)  
+	-	`sha256:0acd441511d2094f50983836b81cf3536b9d6b3fcd76e123c5716b846f43e617`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e59417b6765b679f682e2642bfdb569ca951813c79dea957cc68a1a9effd650f`  
-		Last Modified: Wed, 16 Dec 2026 00:58:26 GMT  
+	-	`sha256:d9a690abff3303f5e6b8f106d85b711c8e3a66c7e950ee517cfee9be10017c0f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:382c9db536cd05d22f5991c8b273ed4282e2b3a8c9d2b3a6fef11874b3f9140f`  
-		Last Modified: Wed, 16 Dec 2026 01:05:42 GMT  
+	-	`sha256:278ba97e029d6f66b113daf107d81bc3716e06d00864d6b344c53d529d49dd65`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
 		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46a6e6a9d5060827aa15606e41653284ce3b246b6db804d91d95b2d682039f3c`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 54.2 MB (54242737 bytes)  
+	-	`sha256:a33260e37e767b145288d75c818c0607fc81fbac1e60f9b414a378e2a2617fae`  
+		Last Modified: Sat, 19 Dec 2026 02:41:38 GMT  
+		Size: 54.2 MB (54242392 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ed207144b16dd1593e980a244a1725a9d73deb9c3e6a2b7b2cd0468e5abb819`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 10.4 KB (10441 bytes)  
+	-	`sha256:770e790e57f8f05ae4c4e0b750b7ad1e98acd370f973fdd4a2315e4ec9287a63`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
+		Size: 10.5 KB (10451 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ef76200a982e19d285522b72151a906350caec5a6a1dd9b5eebcb683c467944`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
+	-	`sha256:3b33bc22b8a4fe474d05932b3aaae2ba58a7c3d19dc77088775864d94a14f924`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc867c8f4f2eeb01b3c96f9fcfd7e1a355931e4f03f4ff5465cd89368814744c`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:41f0e3177ddfa336e235e1599475b64d490733d91a1d305bccb7bf4ecbd0cfee`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
+		Size: 6.2 KB (6175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e34801d44e4e45a08a80a3bf26f0fec76caef53fc80c666ca00d605d9d83fb0`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 184.0 B  
+	-	`sha256:a013f7eb0935c9cfaef44a4b185f984fd7097a6983696362925c32ba979ff63f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:38 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17.12` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:c00249763617641410508fc21ebfc408ee719e74a77d6f5596cdb57abb4e8aad
+$ docker pull postgres@sha256:5237b7a1f2d6ae487d89a4f1d4a9da8f52460db8a4ee71fe554d7eb98db2bb32
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5540571 bytes)**  
+-	Total Size: **5.5 MB (5540634 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69d4709252f58f575130b3ee093a11a7ee75472eaeca9e7a7c41fdf0a576cc91`
+-	Image ID: `sha256:04a42b57ff7c8a28fcc91174cc00814bc2cde2363e46a4f3374b0032f465ddc7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b8b970a24a283acf689f0e1594fafa018174ad87420b28ed7d3fd6308b2e8de`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 5.5 MB (5488465 bytes)  
+	-	`sha256:42a94d096a17d4028a8859beb2c9c7de06a95d59f811e52ee9f7f531faa36189`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 5.5 MB (5488537 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f79165635d854d8bf39f825b34a7df338d3b20f92ab8dd2e737a242fed83a11b`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 52.1 KB (52106 bytes)  
+	-	`sha256:658f5e0694091a72d8c776577c872494ddef1444941c9a69185c8e7da37daa76`  
+		Last Modified: Sat, 19 Dec 2026 02:41:34 GMT  
+		Size: 52.1 KB (52097 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17.12` - linux; ppc64le
@@ -35010,7 +35010,7 @@ $ docker pull postgres@sha256:8634ee53a5c6f0507c4f5b851272844676b42e42c44c894154
 ## `postgres:17.12-bookworm`
 
 ```console
-$ docker pull postgres@sha256:73ff6ad13849baed31c40cddafedc540c259970a7217455e7ef0564b5e833708
+$ docker pull postgres@sha256:9022147e05b362b1e08f5c765dfffc9c880b322bfa59501c24190c92f6ee77b7
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35029,143 +35029,143 @@ $ docker pull postgres@sha256:73ff6ad13849baed31c40cddafedc540c259970a7217455e7e
 ### `postgres:17.12-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:d77b12f0cf2948cd22e3399a965e2fc73d59e6b2b34c4e103738999a5464393c
+$ docker pull postgres@sha256:c971265bf9c7e0a53d124a8d1d08ec8ced4d51476eba8ae119301a925f8b83f5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **171.3 MB (171279723 bytes)**  
+-	Total Size: **162.5 MB (162535928 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e6553d0c058e08730eefcf8a8e9bddf6301c4837bf2e0912ff6fc71f0dbb6c69`
+-	Image ID: `sha256:41bd62b1c39c6fc5d2d7d29f684f5a0039f7ffecd215e31a92a807494c201b09`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:34 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:26 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:30 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:44 GMT
+# Sat, 19 Dec 2026 02:31:36 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:44 GMT
+# Sat, 19 Dec 2026 02:31:36 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:51 GMT
+# Sat, 19 Dec 2026 02:31:40 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:51 GMT
+# Sat, 19 Dec 2026 02:31:40 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:53 GMT
+# Sat, 19 Dec 2026 02:31:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:53 GMT
+# Sat, 19 Dec 2026 02:31:42 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV PG_VERSION=17.12-1.pgdg12+1
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:55 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:56:09 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8bea284e8a5eebf0b9423cdb44961ac6dc5cc9399e559dbe4570b1ab45e924c8`  
-		Last Modified: Wed, 16 Dec 2026 00:56:30 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:874fa737613a5df47658c45526dd5feb9c99eee9a52de4408f3072c41eefffc8`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:77c89bb8d0bd6649216983491d79f0571ff594811816bd7ac92f33e958aebe08`  
-		Last Modified: Wed, 16 Dec 2026 00:56:31 GMT  
-		Size: 4.5 MB (4534245 bytes)  
+	-	`sha256:9874add2db3640ee3d481763484755726218c79aca3bd71ebdd855f867843b07`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 4.5 MB (4534340 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:156f7076be9a1d7f0cf1ddd512bc2853e17b8f5db4d3b31706a0f09bf9e36f0b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:31 GMT  
-		Size: 1.3 MB (1251402 bytes)  
+	-	`sha256:115d934598731909de38f5e2a000e5b3d8f6878930877a087ebd4d8d32cbce84`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 1.3 MB (1251474 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:397102f9b42117849f4ab8991481fa4daa544ae941b93cb2e2a5a19a9da0a703`  
-		Last Modified: Wed, 16 Dec 2026 00:56:31 GMT  
-		Size: 13.9 MB (13853790 bytes)  
+	-	`sha256:fd9b637ab687ef7af80d76caac3f97f1bb504ded8365dd1d7b2edd54c82d3c57`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 8.1 MB (8066544 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:aa04d3bd83112a3943e98bbd7a1502157f675d3aafdc6bb92d6defd708a795c4`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
-		Size: 1.5 MB (1536278 bytes)  
+	-	`sha256:8f6e645526191385a508eba49a32a194a5c41b879dd03c8c008529733e684767`  
+		Last Modified: Sat, 19 Dec 2026 02:32:18 GMT  
+		Size: 1.2 MB (1197409 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4bccea5bb22cf1f815741cae23694fa3a9238b69a526dc1ec7c99c2cc960a122`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
+	-	`sha256:4bf4895930ec80e784a78b292f5f9dc7d8340eb2d6a254c4ce153f7cb8e9057a`  
+		Last Modified: Sat, 19 Dec 2026 02:32:18 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e00dfaabfeee5a74bd55ba9d53eca7a5e00c810593d63000155b3e85becc021`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:1a22273b9e846e49858c695a57e411629b3a156f42062a83e754f54d2715be3d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:18 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5171c348f85bc228609621a6ed2e0c2b6f271ed6ba10823136da6ea04bf34091`  
-		Last Modified: Wed, 16 Dec 2026 00:56:35 GMT  
-		Size: 121.8 MB (121834588 bytes)  
+	-	`sha256:1dd8efd4222518d4e04ad9ccccf61ecbe6967ac540f41c981d624d564a378b34`  
+		Last Modified: Sat, 19 Dec 2026 02:32:21 GMT  
+		Size: 119.2 MB (119210920 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f0f4a917e1cc1acaba650d1f74eb38ae020294d90ddef3b64120ffdabaa1999f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:33 GMT  
-		Size: 10.4 KB (10354 bytes)  
+	-	`sha256:f439c8fcacb431819017d83ef0b8ab37b9d41d9cfef206c43b03adfba08e2160`  
+		Last Modified: Sat, 19 Dec 2026 02:32:19 GMT  
+		Size: 10.4 KB (10353 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1848df8edc0a9c9c308ba73bc4b1bfe6f7e9de5b26d84718dca69c3925b432cd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:33 GMT  
-		Size: 166.0 B  
+	-	`sha256:3e74bd71323f524ee712a2d1bbf2ca99d0e7ce49703ea21145a070449de85f24`  
+		Last Modified: Sat, 19 Dec 2026 02:32:20 GMT  
+		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2eb714f935bef6e837572316ce6311e633c4e8f035ee995ecb83d56a030acd48`  
-		Last Modified: Wed, 16 Dec 2026 00:56:33 GMT  
-		Size: 6.2 KB (6173 bytes)  
+	-	`sha256:e83aa9dfadac24066416c0c323ae69282d09ba7188feddbe011f40dba525e891`  
+		Last Modified: Sat, 19 Dec 2026 02:32:20 GMT  
+		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5e0a53ddd3509d27c61a9bdd558b663c19a414808c2f890eba947b17c3e60442`  
-		Last Modified: Wed, 16 Dec 2026 00:56:34 GMT  
-		Size: 184.0 B  
+	-	`sha256:e0d4d13ac81ecfc0e92fb7048ddad1b871edd940a9e4fa1fa0643db9b8f87604`  
+		Last Modified: Sat, 19 Dec 2026 02:32:20 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17.12-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:c4202b9203769280be3e91ae72ed28fa87325936ac44f094394a61bfe4089117
+$ docker pull postgres@sha256:65c002e82b75045e3ea5991eb81af23349702669d411f4a2aa51e8e95a36038a
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6385124 bytes)**  
+-	Total Size: **6.4 MB (6385167 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:55271923a3e81346600fd988efa6e74e83e6d56daedd9c0af9b873cab1c43aa8`
+-	Image ID: `sha256:9f076ec608b8a790c425bea6e70de3eb3981f144a19808a21e4f49efc62f3eff`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c08872c6547043c5176bd8d021a7d67711396af22792af3784a067a7165ebfbe`  
-		Last Modified: Wed, 16 Dec 2026 00:56:31 GMT  
-		Size: 6.3 MB (6333555 bytes)  
+	-	`sha256:b1b9bcb7cfda7090b492e755cb0b43516fe49fef9b942891560ccd38f23027ee`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 6.3 MB (6333607 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:16954c659411e5276d85965fb89d7d5816cdba4e558c01ed81c00d1a05497209`  
-		Last Modified: Wed, 16 Dec 2026 00:56:30 GMT  
-		Size: 51.6 KB (51569 bytes)  
+	-	`sha256:3472b64864e3d317447b0a35562188da9549371cabc3bf0e66f1517a3fe47b95`  
+		Last Modified: Sat, 19 Dec 2026 02:32:17 GMT  
+		Size: 51.6 KB (51560 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17.12-bookworm` - linux; arm variant v7
@@ -35455,143 +35455,143 @@ $ docker pull postgres@sha256:d4ae2b60e78e6a0c5e01492dc9ab187d51886fcace8d1254f8
 ### `postgres:17.12-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:aef8e498d21b602a4f5c275ea6087a9644b7f3c6659dc7f05d3e4d9f18dfc944
+$ docker pull postgres@sha256:454628f8f0c9df244daf8e2debf0ddd58d945e5c4708055219a88f064ac3735b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.0 MB (109036520 bytes)**  
+-	Total Size: **99.9 MB (99886133 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b729c025f7785ed9653e5e29acdc958b45712baf77c8ca1c6d99e85452a474e1`
+-	Image ID: `sha256:c005b3e4b521f9362640883e240e5b78b6cb1178910e0bfc4e171d71cdd9fa5d`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:32:30 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:36 GMT
+# Sat, 19 Dec 2026 02:32:36 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:32:43 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:32:43 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:48 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:48 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:53 GMT
+# Sat, 19 Dec 2026 02:32:51 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:53 GMT
+# Sat, 19 Dec 2026 02:32:51 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:32:52 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:32:52 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:32:52 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:32:52 GMT
 ENV PG_VERSION=17.12-1.pgdg12+1
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:13 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:04:02 GMT
+# Sat, 19 Dec 2026 02:42:14 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:83938781b8698266bd540533824bb19bbf586aef00396f6d9835a0c8c6a7d265`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 1.3 KB (1330 bytes)  
+	-	`sha256:714938f540a49bab23c2d5adffcaedb03319553da0e1d381e2d4c8143e9c52d1`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2745d2bb11f84241d717d850823af5788d8a79a7a7a42096b6b16044f6e5e90c`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 5.0 MB (4966145 bytes)  
+	-	`sha256:5c3b43bba328fa3c2499b42abe92528b8f19b384033810803bb2f35ea1fa60fd`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 5.0 MB (4966137 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8bf52689aa2999c8f25c51c8124942feab4518081de7aa6b6f3c71121b64a35d`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 1.2 MB (1219592 bytes)  
+	-	`sha256:4e3f3ec16ddfb20fe287ba942f387cac6a2627cc65076b504ecad614af3912d6`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 1.2 MB (1219590 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:348ed88d2cecc226b69a5e4f6d5d2dc3c11d9ee04aa757585195ea4e10a2f4da`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 13.5 MB (13454882 bytes)  
+	-	`sha256:bb29f3cbd51ee1a72daf41e3fce21054423ac3ea023a4191585aee9f6a825cf3`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 8.1 MB (8066564 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:42e48ebe7a014aa1d3938e2098e154203f485c3c7346a16992058066f257401d`  
-		Last Modified: Wed, 16 Dec 2026 01:04:19 GMT  
-		Size: 1.5 MB (1457358 bytes)  
+	-	`sha256:e4991d6492f49300892c36f7b650362a0490d17cbafd2bb04ee5f8c5998526d6`  
+		Last Modified: Sat, 19 Dec 2026 02:42:31 GMT  
+		Size: 1.1 MB (1138421 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4bccea5bb22cf1f815741cae23694fa3a9238b69a526dc1ec7c99c2cc960a122`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
+	-	`sha256:768f3706396aa81f13861dfd37e06ffa6df04dba6d908b0da7fe0f21638e5d26`  
+		Last Modified: Sat, 19 Dec 2026 02:42:31 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e00dfaabfeee5a74bd55ba9d53eca7a5e00c810593d63000155b3e85becc021`  
-		Last Modified: Wed, 16 Dec 2026 00:56:32 GMT  
+	-	`sha256:d78c5557e38158943298e6ec6f05e96b99d2981f8e8d50939e1a7b9420c5b4b5`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
 		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9048635d24bc10bfb6c50beb8dd5a9499fa5fd9db3de389ec178bf5a247dc811`  
-		Last Modified: Wed, 16 Dec 2026 01:04:21 GMT  
-		Size: 58.7 MB (58677863 bytes)  
+	-	`sha256:7b4a74b96121118ca73165fb55f7da0268659631cd058805eaa387e774eb8fff`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 55.2 MB (55231435 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:17bef3d8d63649827cc844f6715a73a15b94bfa6bf568e9826c98e93a34f2ded`  
-		Last Modified: Wed, 16 Dec 2026 01:04:20 GMT  
-		Size: 10.4 KB (10353 bytes)  
+	-	`sha256:c19ea44b129169398d0a36efb1bde2b3e92362e6f703253d2819d3679bfe68b4`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
+		Size: 10.4 KB (10357 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0bb1273597660bb590009faaa548a5b297aea0c7f2e5e5c06fa98145daf5bac2`  
-		Last Modified: Wed, 16 Dec 2026 01:04:20 GMT  
+	-	`sha256:7c9736491cd47f09415048f0df5d1c35aadd869a63bfe5c1caf93b894140eb6f`  
+		Last Modified: Sat, 19 Dec 2026 02:42:32 GMT  
 		Size: 166.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f4d9dfd1aa690168429e6134fe52c5b07d9ed56655fc90c18935642750f151da`  
-		Last Modified: Wed, 16 Dec 2026 01:04:20 GMT  
-		Size: 6.2 KB (6174 bytes)  
+	-	`sha256:f33fb3ef6a3b6e0af2e7e0185ea20c8c2f2ba82a710c9099479e7fd08bb9fd24`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
+		Size: 6.2 KB (6175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7c0e7e834aa61c4c85404d9163618da1dfcace9b9c79252463a448c65a1f90af`  
-		Last Modified: Wed, 16 Dec 2026 01:04:21 GMT  
+	-	`sha256:b66d2e5e0a52f43e6906b47ec0069d471134bd3fccf424cf656094bafbe24ab1`  
+		Last Modified: Sat, 19 Dec 2026 02:42:33 GMT  
 		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17.12-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:8fe748530d3846dbaf70434c32816d4d7787c75432b384fb0c2c36ed0191869c
+$ docker pull postgres@sha256:c1fdf2091e15f15b01537b36a7562568cbd0a8f7ecaafae71d9844143fed950f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5811216 bytes)**  
+-	Total Size: **5.7 MB (5745759 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:33cb33c27f58d63e6eb4a22f1164ea067928e171ef1baa0526c15ccef02a9963`
+-	Image ID: `sha256:5c785a28a1258b5b30e9bb5ff98e23669d6e13e93706fffb8a3939213e1d81c3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:9090d390e89a6195d894a02ea7d1af10ee4d07769189a4027338a6516a4a66bf`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 5.8 MB (5759694 bytes)  
+	-	`sha256:c68262de3988b1b44a2a17aa3a1c88c315c8e55ebc019d704bed828df3d54d1f`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 5.7 MB (5694247 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:efb0f5cb2042c8593886eebf60c608872b66280264c415dc1d422d25d8ddd90d`  
-		Last Modified: Wed, 16 Dec 2026 01:04:18 GMT  
-		Size: 51.5 KB (51522 bytes)  
+	-	`sha256:ab78a7989b781d11c13d7874990b6237a07ab3db4671b493fd66e569532137fd`  
+		Last Modified: Sat, 19 Dec 2026 02:42:30 GMT  
+		Size: 51.5 KB (51512 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17.12-bookworm` - linux; ppc64le
@@ -35739,7 +35739,7 @@ $ docker pull postgres@sha256:f94045afdcef1bda0510363d08183ea32017cfd75ed210be92
 ## `postgres:17.12-trixie`
 
 ```console
-$ docker pull postgres@sha256:6525076e7f52379c00944325cbe0c01d649cc01a505e24d9873b2a5199cadb30
+$ docker pull postgres@sha256:aeac2e34763ea1a47606d94ebee87f87da534d7d0620b29590d63b1754877101
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -35764,143 +35764,143 @@ $ docker pull postgres@sha256:6525076e7f52379c00944325cbe0c01d649cc01a505e24d987
 ### `postgres:17.12-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66
+$ docker pull postgres@sha256:6114b760ee2297b648beb51c25a7beb32c5096e4a7c20d9f74191a58f6206934
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **176.6 MB (176591705 bytes)**  
+-	Total Size: **167.4 MB (167427354 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:efcb3e334688a3d2f3f953d4cdb111a2db966c0dbebb821a386bca053f9b22a7`
+-	Image ID: `sha256:4b444e65387d720c34e85ca9a6ae6b1c232d0d02d23f874dbaf8779a34c35359`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:14 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:26 GMT
+# Sat, 19 Dec 2026 02:31:18 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:33 GMT
+# Sat, 19 Dec 2026 02:31:24 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:33 GMT
+# Sat, 19 Dec 2026 02:31:24 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:28 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:38 GMT
+# Sat, 19 Dec 2026 02:31:28 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:31 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:31 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:42 GMT
+# Sat, 19 Dec 2026 02:31:32 GMT
 ENV PG_VERSION=17.12-1.pgdg13+1
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:44 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:54 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:06151462f10597a893312ed56ab4733c3a3786ce13fe4ff7d2209ab2f44f6df3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:7d197462993f33434d3afb5392c133d6ba30a00b8a6fa230e8d52ab765cf3c35`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 1.3 KB (1330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:abab87b7799abab000ba67a39d479e818983d2abbb0666e4a1fc771f0096169f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 6.4 MB (6442996 bytes)  
+	-	`sha256:94de3baf1e1de5adb246dd0b0795bbcc5d3137c4dc68431f133b720d2f5f8e7f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.4 MB (6443069 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bb783a9a8ecc21244bd695765341c7a8027ab6922e40d70a653bdafc1a46b170`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 4.2 MB (4233393 bytes)  
+	-	`sha256:3383318ae9c41b0268f03fe72e2efb40ebff0ed0bb87ad884defafe6f1eb429e`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 1.3 MB (1261754 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:646912c044e50ee9ec28dde6f5128fa369057c8ccb599fc75b37cce6a0d84561`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 14.1 MB (14128013 bytes)  
+	-	`sha256:1e12a0b738719f4374dc7d624ef76e7184cdab03c1a80c0559092b890724d08d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 8.2 MB (8207713 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:268231f7a58b976f1de3db036b1f238a5a8278a7a6ade9ea94f5a77daa7d70cd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
-		Size: 1.7 MB (1671510 bytes)  
+	-	`sha256:1782b809e72de740b3959008c11532543826bea826b82e28b0582352546924aa`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 1.3 MB (1312157 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3209381654428150bcedaedece2eebc8b94819456a7b6085646c996fe6223544`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
+	-	`sha256:0f1f6d062cefce825b5df7195aa6853ded4c57855236359dc213230d4a369453`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c1ea764e75b37f30822b124634f7b74ebf9a5cf54e8265527678599ee1a06ad8`  
-		Last Modified: Wed, 16 Dec 2026 00:56:17 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:a7fa6ac99ccd2e0e2f1a52798b2633385439e8571e44a1761f53eaabaf2092c4`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c90f006c09cf65e2f4be2f5e2b6e27b2a863fb5d40146101af0a49dcba0cc9f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:20 GMT  
-		Size: 120.3 MB (120252054 bytes)  
+	-	`sha256:b9658c7bf477d8ff72c139cdbf89379fb5b17c3b1bd23e600c1570782426a24f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:10 GMT  
+		Size: 120.3 MB (120251283 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a3451f66f00fffb09d1d90c69837bff1c46657dd7e2b8183a7af5b2a65f67b50`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
-		Size: 10.5 KB (10451 bytes)  
+	-	`sha256:c70626a1460f3e3f86449bc16d3fff0a984530ef1947055846f2da54f7d21a53`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 10.4 KB (10450 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a8c6b15edfad21c44b7ce3021db4d2ac502f7d07ef8ee8d6b50dd2ec983cebdb`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
+	-	`sha256:216fad7436335f2300d3da3691a159d2ceb86835fd00cfd297bf9759bebc8c2e`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
 		Size: 168.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c169d8919509ee61a26fd728fea29b134887a8fe2a1d4fa498c56ae9c988c747`  
-		Last Modified: Wed, 16 Dec 2026 00:56:18 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:090254e1d214bfab7f15b8b1533eef0fcc70204ae6e495d893bb644918e17027`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9d1d91f676e646228c2046a4a232cb713094abd6450826ffec42bc231be59a3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:19 GMT  
-		Size: 183.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17.12-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:b3425b146b06a08611cecc51023810e6267b521b583cf3db80a19fa381867a12
+$ docker pull postgres@sha256:e87a7e92fadbf1596fd79af40f2b1da18063afd43d683a133b10cc7996b3388d
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.2 MB (6176930 bytes)**  
+-	Total Size: **6.2 MB (6176993 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ecd70c94140aa4976abb3058fce25bbeab59199387aef95372dffdfe9a534877`
+-	Image ID: `sha256:8945779dd8878db420e399f98417f4ff6af4a4d719d22a2bed9514c134b6c791`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:139f4b8a80acb308fd75cfef9ed16a4198edcf39b63a2726e2365e8317fa5f8f`  
-		Last Modified: Wed, 16 Dec 2026 00:56:16 GMT  
-		Size: 6.1 MB (6124767 bytes)  
+	-	`sha256:53f7c869682927160d48d2c4efe3f48471472018da049f30813a160e0c62db1d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.1 MB (6124839 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:165e2ac1a3b3d0a1f73c84708f4965a0f655b735195ede3344a3713450af4ca6`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 52.2 KB (52163 bytes)  
+	-	`sha256:0b6832846e5f20f64cc619ca89b8c1f0f3831a58c334983205d3d91ed746b7b2`  
+		Last Modified: Sat, 19 Dec 2026 02:32:05 GMT  
+		Size: 52.2 KB (52154 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17.12-trixie` - linux; arm variant v5
@@ -36332,143 +36332,143 @@ $ docker pull postgres@sha256:b7970917b10abd635092aaf9af71af8df2abba186eea150acc
 ### `postgres:17.12-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:84fa31b3ebb3657f5fe81a1ebc3814a8aff4d1f119b4847116b0ef78b70c7231
+$ docker pull postgres@sha256:2343559a91732deca68cae34cb6b977c611bd87ee94e0e505e5fb35783e80e81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **111.8 MB (111790615 bytes)**  
+-	Total Size: **103.1 MB (103087998 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:88be73d335944bc2e761c87c52d230ac4d521498611a350d7a4505d7cc7d949a`
+-	Image ID: `sha256:22a0753743c7dec1e595d83b5d4722472c27d95a2ac7bd1d6ccf1344bf5f8461`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:26 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:41 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:34 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:43 GMT
+# Sat, 19 Dec 2026 02:31:56 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:02 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:50 GMT
+# Sat, 19 Dec 2026 02:32:02 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:05 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PG_MAJOR=17
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/17/bin
-# Wed, 16 Dec 2026 00:55:55 GMT
+# Sat, 19 Dec 2026 02:32:06 GMT
 ENV PG_VERSION=17.12-1.pgdg13+1
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:05:23 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 ENV PGDATA=/var/lib/postgresql/data
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN install --verbose --directory --owner postgres --group postgres --mode 1777 "$PGDATA" # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 VOLUME [/var/lib/postgresql/data]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:05:24 GMT
+# Sat, 19 Dec 2026 02:41:18 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d59bdbb3634ad437a1dee61a1d76d2faf377735ebdbacf4c40ff01f2dd0f5fbf`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:f742100294d811d9ae73dd11eef85f81a94c0066500ad70bf58017539d8f4433`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:63539eb930c3b30758b8fc0acd0525ec29403b80bf78fe09c8344a4172f77278`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 6.6 MB (6631440 bytes)  
+	-	`sha256:69299406b798ebe5cdb314732e2f82391bb4105e38dd765d2eece55471e50fe5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 6.6 MB (6631558 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:897ef44427a8b1e72411dcfcf8849d476617752b5f9264883b9e4bb081ec722a`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 4.1 MB (4137206 bytes)  
+	-	`sha256:cef1eb13e0375fb99924291543ac99b6c93ad0ecbac8ba1bf0f1ccf1526a048f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 1.2 MB (1230320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d3aa394c4bf408a70cc7312cd7ebaa18d246516bb9b16f811f3d1622b1381fb4`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 13.7 MB (13725170 bytes)  
+	-	`sha256:6627100bb1d31d02c846d1aacb2d292f3cf65153afa196203b02593a43d8ee5b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 8.2 MB (8207882 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0b862e4a550848761ad4dbff0040cc3ff3009324dd9894e0b18b007422e1a260`  
-		Last Modified: Wed, 16 Dec 2026 01:05:42 GMT  
-		Size: 1.7 MB (1674599 bytes)  
+	-	`sha256:0acd441511d2094f50983836b81cf3536b9d6b3fcd76e123c5716b846f43e617`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e59417b6765b679f682e2642bfdb569ca951813c79dea957cc68a1a9effd650f`  
-		Last Modified: Wed, 16 Dec 2026 00:58:26 GMT  
+	-	`sha256:d9a690abff3303f5e6b8f106d85b711c8e3a66c7e950ee517cfee9be10017c0f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:382c9db536cd05d22f5991c8b273ed4282e2b3a8c9d2b3a6fef11874b3f9140f`  
-		Last Modified: Wed, 16 Dec 2026 01:05:42 GMT  
+	-	`sha256:278ba97e029d6f66b113daf107d81bc3716e06d00864d6b344c53d529d49dd65`  
+		Last Modified: Sat, 19 Dec 2026 02:41:36 GMT  
 		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:46a6e6a9d5060827aa15606e41653284ce3b246b6db804d91d95b2d682039f3c`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 54.2 MB (54242737 bytes)  
+	-	`sha256:a33260e37e767b145288d75c818c0607fc81fbac1e60f9b414a378e2a2617fae`  
+		Last Modified: Sat, 19 Dec 2026 02:41:38 GMT  
+		Size: 54.2 MB (54242392 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ed207144b16dd1593e980a244a1725a9d73deb9c3e6a2b7b2cd0468e5abb819`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 10.4 KB (10441 bytes)  
+	-	`sha256:770e790e57f8f05ae4c4e0b750b7ad1e98acd370f973fdd4a2315e4ec9287a63`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
+		Size: 10.5 KB (10451 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ef76200a982e19d285522b72151a906350caec5a6a1dd9b5eebcb683c467944`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
+	-	`sha256:3b33bc22b8a4fe474d05932b3aaae2ba58a7c3d19dc77088775864d94a14f924`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
 		Size: 167.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fc867c8f4f2eeb01b3c96f9fcfd7e1a355931e4f03f4ff5465cd89368814744c`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:41f0e3177ddfa336e235e1599475b64d490733d91a1d305bccb7bf4ecbd0cfee`  
+		Last Modified: Sat, 19 Dec 2026 02:41:37 GMT  
+		Size: 6.2 KB (6175 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e34801d44e4e45a08a80a3bf26f0fec76caef53fc80c666ca00d605d9d83fb0`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 184.0 B  
+	-	`sha256:a013f7eb0935c9cfaef44a4b185f984fd7097a6983696362925c32ba979ff63f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:38 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:17.12-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:c00249763617641410508fc21ebfc408ee719e74a77d6f5596cdb57abb4e8aad
+$ docker pull postgres@sha256:5237b7a1f2d6ae487d89a4f1d4a9da8f52460db8a4ee71fe554d7eb98db2bb32
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.5 MB (5540571 bytes)**  
+-	Total Size: **5.5 MB (5540634 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:69d4709252f58f575130b3ee093a11a7ee75472eaeca9e7a7c41fdf0a576cc91`
+-	Image ID: `sha256:04a42b57ff7c8a28fcc91174cc00814bc2cde2363e46a4f3374b0032f465ddc7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:2b8b970a24a283acf689f0e1594fafa018174ad87420b28ed7d3fd6308b2e8de`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 5.5 MB (5488465 bytes)  
+	-	`sha256:42a94d096a17d4028a8859beb2c9c7de06a95d59f811e52ee9f7f531faa36189`  
+		Last Modified: Sat, 19 Dec 2026 02:41:35 GMT  
+		Size: 5.5 MB (5488537 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:f79165635d854d8bf39f825b34a7df338d3b20f92ab8dd2e737a242fed83a11b`  
-		Last Modified: Wed, 16 Dec 2026 01:05:41 GMT  
-		Size: 52.1 KB (52106 bytes)  
+	-	`sha256:658f5e0694091a72d8c776577c872494ddef1444941c9a69185c8e7da37daa76`  
+		Last Modified: Sat, 19 Dec 2026 02:41:34 GMT  
+		Size: 52.1 KB (52097 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:17.12-trixie` - linux; ppc64le
@@ -36900,7 +36900,7 @@ $ docker pull postgres@sha256:ee5fb31c92085bffbb3cf88ee155372b2178cc272562e8c65a
 ## `postgres:18`
 
 ```console
-$ docker pull postgres@sha256:3eab16bcc9f03c3cda15c4195d98f241677556ca95ade20ead13fabb1c089ac9
+$ docker pull postgres@sha256:d1c808ec33bc29f4c3cc461e6fb551b6c3573efa740e807b65834d349df1959d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -36925,137 +36925,137 @@ $ docker pull postgres@sha256:3eab16bcc9f03c3cda15c4195d98f241677556ca95ade20ead
 ### `postgres:18` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:7b85bf2b98fb1381966cd4ac59b82ac3a23280a76550c77be7e446a20a816394
+$ docker pull postgres@sha256:07315615d76e42127d2030b527f049d8a0af49e64f2b6fe6fcde26f9ce4bf786
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **177.8 MB (177788005 bytes)**  
+-	Total Size: **168.6 MB (168623404 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fbd40b6bbce8784afddb55746b9104cc7f10f1620158c797b39118f41d8ac1df`
+-	Image ID: `sha256:d476eb14946f8bdb46d61e914fdba97ba0d471db07f0d96b111235dff4b1489c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:31:10 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:31:10 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:31:14 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:31:14 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=18.7-1.pgdg13+5
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
+	-	`sha256:88d96af4dbb16592da1485a1805f520f8d8d28986d28aa5bd5e4e1db5fa40fe0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:a71e8e796aa03f4b2a91cb68c09a671369878d3d1f698b762faacbc23d4c8919`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 6.4 MB (6443103 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:88fd012a6f18f11b897bafeddd72751049fd018aa557f495f61d88edc069bcf0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
+		Size: 1.3 MB (1261778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:cbdfa47d949d5740df7397574f61a0f784df5888fb19b6c9f9fc5b227eba872a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 8.2 MB (8207738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:873803346d999cd8d9924e567ad38005f689cd3565c89299e0b62b1ca1ecf114`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 1.3 MB (1312161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:387ca713888dac18183f5b947c6ca3c1b3efece6f7c5e05f8cc16251dba146ab`  
+		Last Modified: Sat, 19 Dec 2026 02:31:57 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:9c1f5d46005a47d8bf7ca21a96d54fa83ce0175f3431e13ffd7e6a79b1491d2f`  
+		Last Modified: Sat, 19 Dec 2026 02:31:57 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f8fbab6faf4ad95fff1b11f27480d53dcde6e2697d3677fcb7734679df6e81`  
-		Last Modified: Wed, 16 Dec 2026 00:56:08 GMT  
-		Size: 121.4 MB (121439687 bytes)  
+	-	`sha256:ada86e5bad4b21d256fd3b9199c14d5edb2959c7380752ac80808222bda912eb`  
+		Last Modified: Sat, 19 Dec 2026 02:32:00 GMT  
+		Size: 121.4 MB (121438448 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cea1c879d4835ba8e5840bf29473984cb5e5476479286c9304b32c047f9c5ae2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 19.4 KB (19423 bytes)  
+	-	`sha256:b6c4ca832db2c6e1ed34c5c25d757180c7f561c2972c36630af82f9da01a08a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 19.4 KB (19422 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e9131ba2f1524d6d8adc82e50ffcc8da8e2a647d5e305494d2a39eaf38983ff`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:1722ddc50835fc89bc7ba4027051912ef2a23f88db0e404bad726169a0929597`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca6530c991d061042cb6d516297f054037ac70dfe111703011c55dadad5eb129`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 184.0 B  
+	-	`sha256:df96906c2f7dc1a4df421007942a54fc19a1b65b55336673cd9a59b50e9396fc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:be9440ff03501d9ca6b50ebd3e9a207234ed128569f7505c32518f30cf1abc17
+$ docker pull postgres@sha256:5b7bea664d6bf23fa76a54b63ba6ecb34dd8de1ae9da964346f2c9883dae29b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6407309 bytes)**  
+-	Total Size: **6.4 MB (6407374 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:99b0d97f61fee54c93a540b4f0a9b3edfbbb38ba010ff38b94f7a78ef2b11cb1`
+-	Image ID: `sha256:a166638fe5938c66ba7e20543018205738217b567de0e89ed69fcbda3366eb0c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:341242d40a353f5ac0b5a3dfdb6cca032e8bcd78f07294d160dc4678c1d9f63e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6357012 bytes)  
+	-	`sha256:6bfeadd4b68077646fb66fd57afdc33b6c2d184071aaec77519c5c56cc9a0fd7`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 6.4 MB (6357084 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9dbffec5bf13b3e134e1b1f97970dcff63b97c57f2e64c2046a5bd972aac423`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 50.3 KB (50297 bytes)  
+	-	`sha256:2421cef28c0d5ee5e68f2b164317a937697f8fda5a1544d0db17d9eccbe195e8`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
+		Size: 50.3 KB (50290 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18` - linux; arm variant v5
@@ -37469,137 +37469,137 @@ $ docker pull postgres@sha256:828598d53296b6943aab64172d046157f3304175130470a8c1
 ### `postgres:18` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:091fffa7e2c298a559dfcf5b1cba007e5d7bb043366991c556ee90bece7c7ec5
+$ docker pull postgres@sha256:269d3e0adf963fc66225fc9a09a42ead1b37848741523af56947a9694a4fd8c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **112.6 MB (112556860 bytes)**  
+-	Total Size: **103.9 MB (103853719 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:58a91e5a39ce53eef593b5a9bbae950288b32bffc27f1a6e4ae344673cfd14fb`
+-	Image ID: `sha256:1e062709080581be11fb4465b1ef50eebe47fa2d6e386fa193806619cc36ee86`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:02 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:09 GMT
+# Sat, 19 Dec 2026 02:31:27 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:17 GMT
+# Sat, 19 Dec 2026 02:31:37 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:17 GMT
+# Sat, 19 Dec 2026 02:31:37 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:25 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:25 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:47 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PG_VERSION=18.7-1.pgdg13+5
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972de4bcc69c524fffc3a69a2da6633fa3a375d78d4d14cd49dc3d3ff3ea8ea1`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:2f2d03c88f968e600341b3136045bf94b353b4f1824f5295602285d86e6daf38`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3aa9e5fd427765f45b76c2290cd5b63e0f740274a4fd261ef577f46fdfb88509`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 6.6 MB (6631449 bytes)  
+	-	`sha256:499beb360c7e132ae9da7aefecebde3681797273bae46a2bafaf131b45d4aa67`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 6.6 MB (6631529 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cec834940e8a02a7e0abcdf83c58a86b4b9280c57a87a9b53983b411b12e2a89`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 4.1 MB (4137210 bytes)  
+	-	`sha256:44ec2366caa8429e6335a7827da15a759ec3244ea2cf750f6143c09bffd526cf`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 1.2 MB (1230301 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0cd480c83e35a8d3c12295333f51cdfa7492f7b3f88f9a9d6e3af1051df1113d`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 13.7 MB (13725225 bytes)  
+	-	`sha256:2bed05ed53cf4bc74db2a1915cb238ac373d30d7ea849dd005dce42b3c5cccd5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 8.2 MB (8207884 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c05fd7d9b72685a9e1a26e75380988bb4db5ebfb425f6b948494223fd446848d`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 1.7 MB (1674608 bytes)  
+	-	`sha256:65b6c44f57cf7f7dbc068f583b9ab24e7e3c962c4c18e12aab88c4dfd0a1d389`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
+		Size: 1.3 MB (1309220 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:a1f81954d32125f91b012501c843ae3ff7a4a29c3eab2c9c6f25692226c1176a`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a2f2509cf8aa8b6b2984dd3351a2c03d599e1ca71e399d0c36bdff852ae6df6`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:761b473c3ff6f1017bd9238381f61c5ad1cda87dddce87f7495c843ec2f35a39`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a2a12162a19b6d3b64ae3605c572780c144f1a3d8cd81f0d78bc400dfb85549e`  
-		Last Modified: Wed, 16 Dec 2026 01:05:46 GMT  
-		Size: 55.0 MB (55000094 bytes)  
+	-	`sha256:6284b37b8c0aee6f714ba99010149073e5137d8ed84a4382c169ff03ebbefb49`  
+		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
+		Size: 55.0 MB (54999364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8d87870530bf43e2f9844e4a1f70db3abc756775ffddfc398f44b0b93b85c96`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 19.4 KB (19417 bytes)  
+	-	`sha256:2018ca595c1c8aebbcd66f0c437e400f5b55f014335775db7e3894d6316f0b73`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
+		Size: 19.4 KB (19415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d650a21c6e5704eb5391215ec85bbba8d56a143ddd955e60abcfd9c5c6cba58`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 6.2 KB (6174 bytes)  
+	-	`sha256:3ca66baa0f6f42928788ffd9e1bc1d479b932fb52d085e97cc8ee3933a3fde87`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
+		Size: 6.2 KB (6173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70c95c9e86a12183c625263fbacef8e07ed9570a7f2b6b4fa30262acfb7aedba`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
+	-	`sha256:ac95cd25e9b922a4e133707177f37c767ae6fead36e3234c006334342fa22904`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
 		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:28002c037a269f73fce1f4aa79b47c26c48b9c9e3558e5b25954aa06d9c960ba
+$ docker pull postgres@sha256:10002653a4f70fae65e715efe248ca25540328541f2fff279a08466bf0ef8d47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5563860 bytes)**  
+-	Total Size: **5.6 MB (5563924 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a0154040c824a6470aafa6aa5ac2eede0080c54c2ff9bdbf443a2afbcef1341d`
+-	Image ID: `sha256:908edd28a7999a8cc798f716f75bff4a7b49fef469dadc68c760fd35642d73d3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:46f650e4d00f67af5dc39cfd44655e9d77de5ca3626b019bf759b0069371faff`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 5.5 MB (5513616 bytes)  
+	-	`sha256:f5c037089b0ff9bbbf8d957aa2d6976718171a447552ff6efbecfff6fc3b8057`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 5.5 MB (5513688 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82a9e22ad70832ba0dc81e136b524f28d1d1bb1c64ac79646b2cc5a12be86190`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 50.2 KB (50244 bytes)  
+	-	`sha256:f5a4c683fb5adf3a47459560c92aca9a1bed3976a685a47a64bba54f051404ca`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 50.2 KB (50236 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18` - linux; ppc64le
@@ -40860,7 +40860,7 @@ $ docker pull postgres@sha256:76dc5c2b3efa8099fb3e6b85dcaaa03a7b15c1896c92590b09
 ## `postgres:18-bookworm`
 
 ```console
-$ docker pull postgres@sha256:7a4bf9c1a7b850dfb1fc0851ef60bd4c0bd9ddce8e1d3627ba96cfef4753f3f3
+$ docker pull postgres@sha256:b93c5d8599e267e57dceb15cf952847498d75acbf161451eb72d7f5a863fb3fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -40879,137 +40879,137 @@ $ docker pull postgres@sha256:7a4bf9c1a7b850dfb1fc0851ef60bd4c0bd9ddce8e1d3627ba
 ### `postgres:18-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:9de48fa2ddf18d60a94eca863cd5148ac818b5e896e5ec7801430e2bb9fec06a
+$ docker pull postgres@sha256:6cac465fdb2d06f43c6ea5460c735aeab0040349dde4999a13b5f50ac48cf774
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.4 MB (172411183 bytes)**  
+-	Total Size: **163.6 MB (163644177 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c6b75e08e99350dcccd98791a9a9992bb21e6d93bf5f00f2550a93ee71efe503`
+-	Image ID: `sha256:5b9bcddf45e758327235af3257ad7bab2dcccd904a35e8e3c1028d1b5238aafa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:12 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:15 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:31:26 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:31:26 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 ENV PG_VERSION=18.7-1.pgdg12+5
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7573b351a988138bb32acb0bedc1177830fce73a8712ffd3693dcecde712506b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:b5ca8a349b39e2e2c52aaf11270d2459f8695ff23c23df06acc85a21f656bf35`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4336e98fe011c0b38bbfe1490e03ae101f1966dcd159fadd7783d0f920518877`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 4.5 MB (4534219 bytes)  
+	-	`sha256:1f86ac1451841e13cb0ecc0702cda835881d52bfc608072daf8df0daf488d2fb`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 4.5 MB (4534282 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b036db5dff993ff52f7e7afa977452452f79e1137498a39f6901731b19041b0`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 MB (1251422 bytes)  
+	-	`sha256:8eb49a02cbe3b15b5b90910d413c3024a11b6312a3f9d4d8321342094f6d2417`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 1.3 MB (1251418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7949f9c047943909d59138230c1f9b14b1b8db440e748208eb59b12e8c87ba7c`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 13.9 MB (13853795 bytes)  
+	-	`sha256:9d8670315b69f3403125c80645f2c60c594b23d44bf44f4c344e7f635bf773aa`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 8.1 MB (8066530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7bee7cee0b40ccf5b2226536659f3f050cd522822ebc8ce262e54ee41681581`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 1.5 MB (1536277 bytes)  
+	-	`sha256:dacb360d567f5edd5176b21590490982e2346de80e4e1919a7ff45b743f30f22`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 1.2 MB (1197436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:95c5cf0fec37acd272ca547839f189f522036a10ea429c3696a6cd266aff75f4`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9cf8c0cfbb43eb0335069dc0dbce4063e53ce1100cd80bdd9dfbe6d0267f444`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:523a4a7419816e5b720036f4707ed6387fea289f32c73476c603cf786b271c2d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5bcd949fed238b805e78cdbc26d59630e0be6d7ab65b57ae08cac97ec1cfcd8a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 123.0 MB (122957245 bytes)  
+	-	`sha256:17a25107009ad2bb247322c9471f5b5c7617981ac90af44cec49436365199630`  
+		Last Modified: Sat, 19 Dec 2026 02:32:10 GMT  
+		Size: 120.3 MB (120310464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d2ccb98a9218ab14694f2b6becdc33b4227c6dc8f56d96bc9e7bf1f4cedba8d1`  
-		Last Modified: Wed, 16 Dec 2026 00:56:12 GMT  
+	-	`sha256:2413dc088e5ca121e483e8f65fe039323a358a925641c5923f35839f64c8cad1`  
+		Last Modified: Sat, 19 Dec 2026 02:32:09 GMT  
 		Size: 19.3 KB (19323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67529025299c775d57b487b444e427513de50baf2de68fe8b5b9a9e740b5f7b0`  
-		Last Modified: Wed, 16 Dec 2026 00:56:13 GMT  
+	-	`sha256:ac36b81549190221582e12f914e34c7b7e79e090a079f1b983a6be846c0630af`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
 		Size: 6.2 KB (6173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff03ea15d547b71f4fbe2447ab587aaf70bc19d3e7e031da1597643705c32790`  
-		Last Modified: Wed, 16 Dec 2026 00:56:12 GMT  
-		Size: 185.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:5650025abc7e9455591c3b341cd45c4f21b1aa8a951cf88fc90490a0e2bef284
+$ docker pull postgres@sha256:e2765c1a395e8fa48bfc82f5ee7b90c209c893b43609379856c1a14acdde7799
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6614722 bytes)**  
+-	Total Size: **6.6 MB (6614766 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f27278d108cc73a889dc54096b42e3b3c48b4fe8efcb7e6e17dac2a3a1b38c6a`
+-	Image ID: `sha256:ae8d2687bd1f4c5daa7fd83c752436d0607e83b72c740d5811044ea724c8c041`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0aa39395736d349a6215cb0e6c66373ff77cbad720bd948b7b70e7dbd59d68e2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 6.6 MB (6565016 bytes)  
+	-	`sha256:bdd4998da4d2f2d7a084d2d45c64b9f1e5f991ff4609b7c70a0e43e4c9bc5603`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.6 MB (6565068 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:87ba104ba17828b43328f8f4ef5b98e25f40409102408034dc39d1bfcbf43af3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 49.7 KB (49706 bytes)  
+	-	`sha256:22c84912c12e4bac2c4d3536ad64d1c7c007a6a67ed43041c2cf9e36651d651c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 49.7 KB (49698 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18-bookworm` - linux; arm variant v7
@@ -41287,137 +41287,137 @@ $ docker pull postgres@sha256:29eeeac119c97dba6e66bcd763fe991d414c4e3accc412d1e8
 ### `postgres:18-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:933da6d411e1135d167e28f76153c56e191dd1b18697e1a7c79d5ad54514fdfe
+$ docker pull postgres@sha256:31dd37099698d80c8090933c3a7a53306251e9af4fdd0bf0f4029824aaff076b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.7 MB (109725151 bytes)**  
+-	Total Size: **100.6 MB (100560863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53d6088d4affce6b3e2a19a9fa23225b254d5e4525f92250fb281fc893fb349e`
+-	Image ID: `sha256:71f7b685fb0e58fada4162981b6b105791839e6f998bd3b04fc0fdce32c3b0bc`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:06 GMT
+# Sat, 19 Dec 2026 02:31:39 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:13 GMT
+# Sat, 19 Dec 2026 02:31:46 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:13 GMT
+# Sat, 19 Dec 2026 02:31:46 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:50 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:50 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:23 GMT
+# Sat, 19 Dec 2026 02:31:53 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:23 GMT
+# Sat, 19 Dec 2026 02:31:53 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:24 GMT
+# Sat, 19 Dec 2026 02:31:54 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:24 GMT
+# Sat, 19 Dec 2026 02:31:54 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:24 GMT
+# Sat, 19 Dec 2026 02:31:54 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:24 GMT
+# Sat, 19 Dec 2026 02:31:54 GMT
 ENV PG_VERSION=18.7-1.pgdg12+5
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:243627239ff92bde127e8b7744878b6da5dc09b5edb4e300aba01052ad575376`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7612ec4b9460a185a7a9cd1c5b55387839ad6bd3d59de3c74f658ab9917f46`  
-		Last Modified: Wed, 16 Dec 2026 01:04:54 GMT  
-		Size: 5.0 MB (4966134 bytes)  
+	-	`sha256:96fbcb8064950bedbfafea2807f142e20e3bec5ef32b0b1c1a3810494edac90f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 5.0 MB (4966171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de21575c38ad8bd7058619f7decca3030e54c2f89991b1ac1d13232371d14fff`  
-		Last Modified: Wed, 16 Dec 2026 01:04:54 GMT  
-		Size: 1.2 MB (1219609 bytes)  
+	-	`sha256:b873560f8a3cdf5f45b7aef2d35699a786e40f02b79e160c7b3e74c6626e170b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 1.2 MB (1219604 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4825d7f2ce5664f54d1f3d1ee4562bfccfa274451d53e400721ac30f29292e5b`  
-		Last Modified: Wed, 16 Dec 2026 01:04:55 GMT  
-		Size: 13.5 MB (13454937 bytes)  
+	-	`sha256:7783a41e84828f2cb4dffce320655d6fb1fea81caebc3e4c3ec245b2d45ba85b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:16 GMT  
+		Size: 8.1 MB (8066561 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:53e45a83b9af08b4410a281b30c748ebc3376cc3e2a22d43b4318ebe610b1221`  
-		Last Modified: Wed, 16 Dec 2026 01:04:55 GMT  
-		Size: 1.5 MB (1457323 bytes)  
+	-	`sha256:b8e69acc1f09bd0e525161956d925ffa862d52972d198b719d9d5c45a3f00899`  
+		Last Modified: Sat, 19 Dec 2026 02:41:16 GMT  
+		Size: 1.1 MB (1138429 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e89734614b1ba7a63bcd31401488adc16144effadf0b9cbd7a073d2ce36878d`  
-		Last Modified: Wed, 16 Dec 2026 01:04:55 GMT  
+	-	`sha256:024eed2e15263d5900d74f73fd65e2261ad7817daccb10425eeb8d74c2ae53c1`  
+		Last Modified: Sat, 19 Dec 2026 02:41:16 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9af3d124a48dd86766b0523b85094c94ecd633abf13820d7544a6e81d6ff8d3`  
-		Last Modified: Wed, 16 Dec 2026 01:04:55 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:a493b7ba4e45d2f898b94086b132049d239adb94d3261a837ba9ce4912878242`  
+		Last Modified: Sat, 19 Dec 2026 02:41:17 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26712164e98fd84c927d1328964a9a09fb4ab32b2fc217a14bbea1be7641800f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:58 GMT  
-		Size: 59.4 MB (59357669 bytes)  
+	-	`sha256:0895376365cef94d2abc5d989390b9ba8589fde9b384a7d18117cf796893c825`  
+		Last Modified: Sat, 19 Dec 2026 02:41:18 GMT  
+		Size: 55.9 MB (55897320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7612f0d5f11063682612262e97e23e514dfb865739ec220bc965d3b8251edd7`  
-		Last Modified: Wed, 16 Dec 2026 01:04:56 GMT  
-		Size: 19.3 KB (19322 bytes)  
+	-	`sha256:ffe6795afde32490d11553223b9263247435cce3d9efc343f50c4703ce56d6a6`  
+		Last Modified: Sat, 19 Dec 2026 02:41:17 GMT  
+		Size: 19.3 KB (19321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d32aa1ab0fabd2e56862f5f1cacd5d4b789eac2874ae62064344c14149416928`  
-		Last Modified: Wed, 16 Dec 2026 01:04:57 GMT  
+	-	`sha256:f8579afd6fd7f618c9660917013929a6ef81f638057490108c1b553f23e54ddb`  
+		Last Modified: Sat, 19 Dec 2026 02:41:18 GMT  
 		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aaede3749fe66aedf6093be02ac69d160202a05d9cdb27e76c6f05cc06de727`  
-		Last Modified: Wed, 16 Dec 2026 01:04:57 GMT  
+	-	`sha256:5f65633a5277d67bdd8c320a2d03cca4dc6b64dac9b0ef5dc846e5fa0d850695`  
+		Last Modified: Sat, 19 Dec 2026 02:41:18 GMT  
 		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:2cfdcfa3998d49743a839b49213e91c31bb42d1b6dce1b8fd532c8eb3290a9a9
+$ docker pull postgres@sha256:200c6d90d087fc87d8703d1a22568b24b820f4b2af9280a124ad83109d6e01c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5833721 bytes)**  
+-	Total Size: **5.8 MB (5768265 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a240c6c3a406cbb3f8c28f87d9ada0ddaca977f95de152861ef9bab71512225b`
+-	Image ID: `sha256:06422ec5137f9901e857778f49c9f4b4f1caad2a630a4e3fe73e2049bd71884c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5389d03d5c7fd118f9ae986573f2b020de8d7dd89c86698ff2ceec37cd49b224`  
-		Last Modified: Wed, 16 Dec 2026 01:04:54 GMT  
-		Size: 5.8 MB (5784059 bytes)  
+	-	`sha256:374e07659ad23f31285a4573d6a87bb13325a44d6cac4d717ce560f8f16da694`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 5.7 MB (5718612 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1389f25370deb415d689c3755e0644159938166a9aaf18558645093d203fb43f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:54 GMT  
-		Size: 49.7 KB (49662 bytes)  
+	-	`sha256:b8b7d1330f3d3af8c322b08f2f7f31370ed417704de2be70d2672642db28d638`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 49.7 KB (49653 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18-bookworm` - linux; ppc64le
@@ -41559,7 +41559,7 @@ $ docker pull postgres@sha256:74f3b67cb3ef279762d2d308cc3ac6af90e17e76563b9b2a53
 ## `postgres:18-trixie`
 
 ```console
-$ docker pull postgres@sha256:3eab16bcc9f03c3cda15c4195d98f241677556ca95ade20ead13fabb1c089ac9
+$ docker pull postgres@sha256:d1c808ec33bc29f4c3cc461e6fb551b6c3573efa740e807b65834d349df1959d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -41584,137 +41584,137 @@ $ docker pull postgres@sha256:3eab16bcc9f03c3cda15c4195d98f241677556ca95ade20ead
 ### `postgres:18-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:7b85bf2b98fb1381966cd4ac59b82ac3a23280a76550c77be7e446a20a816394
+$ docker pull postgres@sha256:07315615d76e42127d2030b527f049d8a0af49e64f2b6fe6fcde26f9ce4bf786
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **177.8 MB (177788005 bytes)**  
+-	Total Size: **168.6 MB (168623404 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fbd40b6bbce8784afddb55746b9104cc7f10f1620158c797b39118f41d8ac1df`
+-	Image ID: `sha256:d476eb14946f8bdb46d61e914fdba97ba0d471db07f0d96b111235dff4b1489c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:31:10 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:31:10 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:31:14 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:31:14 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=18.7-1.pgdg13+5
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
+	-	`sha256:88d96af4dbb16592da1485a1805f520f8d8d28986d28aa5bd5e4e1db5fa40fe0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:a71e8e796aa03f4b2a91cb68c09a671369878d3d1f698b762faacbc23d4c8919`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 6.4 MB (6443103 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:88fd012a6f18f11b897bafeddd72751049fd018aa557f495f61d88edc069bcf0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
+		Size: 1.3 MB (1261778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:cbdfa47d949d5740df7397574f61a0f784df5888fb19b6c9f9fc5b227eba872a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 8.2 MB (8207738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:873803346d999cd8d9924e567ad38005f689cd3565c89299e0b62b1ca1ecf114`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 1.3 MB (1312161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:387ca713888dac18183f5b947c6ca3c1b3efece6f7c5e05f8cc16251dba146ab`  
+		Last Modified: Sat, 19 Dec 2026 02:31:57 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:9c1f5d46005a47d8bf7ca21a96d54fa83ce0175f3431e13ffd7e6a79b1491d2f`  
+		Last Modified: Sat, 19 Dec 2026 02:31:57 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f8fbab6faf4ad95fff1b11f27480d53dcde6e2697d3677fcb7734679df6e81`  
-		Last Modified: Wed, 16 Dec 2026 00:56:08 GMT  
-		Size: 121.4 MB (121439687 bytes)  
+	-	`sha256:ada86e5bad4b21d256fd3b9199c14d5edb2959c7380752ac80808222bda912eb`  
+		Last Modified: Sat, 19 Dec 2026 02:32:00 GMT  
+		Size: 121.4 MB (121438448 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cea1c879d4835ba8e5840bf29473984cb5e5476479286c9304b32c047f9c5ae2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 19.4 KB (19423 bytes)  
+	-	`sha256:b6c4ca832db2c6e1ed34c5c25d757180c7f561c2972c36630af82f9da01a08a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 19.4 KB (19422 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e9131ba2f1524d6d8adc82e50ffcc8da8e2a647d5e305494d2a39eaf38983ff`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:1722ddc50835fc89bc7ba4027051912ef2a23f88db0e404bad726169a0929597`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca6530c991d061042cb6d516297f054037ac70dfe111703011c55dadad5eb129`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 184.0 B  
+	-	`sha256:df96906c2f7dc1a4df421007942a54fc19a1b65b55336673cd9a59b50e9396fc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:be9440ff03501d9ca6b50ebd3e9a207234ed128569f7505c32518f30cf1abc17
+$ docker pull postgres@sha256:5b7bea664d6bf23fa76a54b63ba6ecb34dd8de1ae9da964346f2c9883dae29b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6407309 bytes)**  
+-	Total Size: **6.4 MB (6407374 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:99b0d97f61fee54c93a540b4f0a9b3edfbbb38ba010ff38b94f7a78ef2b11cb1`
+-	Image ID: `sha256:a166638fe5938c66ba7e20543018205738217b567de0e89ed69fcbda3366eb0c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:341242d40a353f5ac0b5a3dfdb6cca032e8bcd78f07294d160dc4678c1d9f63e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6357012 bytes)  
+	-	`sha256:6bfeadd4b68077646fb66fd57afdc33b6c2d184071aaec77519c5c56cc9a0fd7`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 6.4 MB (6357084 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9dbffec5bf13b3e134e1b1f97970dcff63b97c57f2e64c2046a5bd972aac423`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 50.3 KB (50297 bytes)  
+	-	`sha256:2421cef28c0d5ee5e68f2b164317a937697f8fda5a1544d0db17d9eccbe195e8`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
+		Size: 50.3 KB (50290 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18-trixie` - linux; arm variant v5
@@ -42128,137 +42128,137 @@ $ docker pull postgres@sha256:828598d53296b6943aab64172d046157f3304175130470a8c1
 ### `postgres:18-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:091fffa7e2c298a559dfcf5b1cba007e5d7bb043366991c556ee90bece7c7ec5
+$ docker pull postgres@sha256:269d3e0adf963fc66225fc9a09a42ead1b37848741523af56947a9694a4fd8c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **112.6 MB (112556860 bytes)**  
+-	Total Size: **103.9 MB (103853719 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:58a91e5a39ce53eef593b5a9bbae950288b32bffc27f1a6e4ae344673cfd14fb`
+-	Image ID: `sha256:1e062709080581be11fb4465b1ef50eebe47fa2d6e386fa193806619cc36ee86`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:02 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:09 GMT
+# Sat, 19 Dec 2026 02:31:27 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:17 GMT
+# Sat, 19 Dec 2026 02:31:37 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:17 GMT
+# Sat, 19 Dec 2026 02:31:37 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:25 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:25 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:47 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PG_VERSION=18.7-1.pgdg13+5
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972de4bcc69c524fffc3a69a2da6633fa3a375d78d4d14cd49dc3d3ff3ea8ea1`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:2f2d03c88f968e600341b3136045bf94b353b4f1824f5295602285d86e6daf38`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3aa9e5fd427765f45b76c2290cd5b63e0f740274a4fd261ef577f46fdfb88509`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 6.6 MB (6631449 bytes)  
+	-	`sha256:499beb360c7e132ae9da7aefecebde3681797273bae46a2bafaf131b45d4aa67`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 6.6 MB (6631529 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cec834940e8a02a7e0abcdf83c58a86b4b9280c57a87a9b53983b411b12e2a89`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 4.1 MB (4137210 bytes)  
+	-	`sha256:44ec2366caa8429e6335a7827da15a759ec3244ea2cf750f6143c09bffd526cf`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 1.2 MB (1230301 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0cd480c83e35a8d3c12295333f51cdfa7492f7b3f88f9a9d6e3af1051df1113d`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 13.7 MB (13725225 bytes)  
+	-	`sha256:2bed05ed53cf4bc74db2a1915cb238ac373d30d7ea849dd005dce42b3c5cccd5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 8.2 MB (8207884 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c05fd7d9b72685a9e1a26e75380988bb4db5ebfb425f6b948494223fd446848d`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 1.7 MB (1674608 bytes)  
+	-	`sha256:65b6c44f57cf7f7dbc068f583b9ab24e7e3c962c4c18e12aab88c4dfd0a1d389`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
+		Size: 1.3 MB (1309220 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:a1f81954d32125f91b012501c843ae3ff7a4a29c3eab2c9c6f25692226c1176a`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a2f2509cf8aa8b6b2984dd3351a2c03d599e1ca71e399d0c36bdff852ae6df6`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:761b473c3ff6f1017bd9238381f61c5ad1cda87dddce87f7495c843ec2f35a39`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a2a12162a19b6d3b64ae3605c572780c144f1a3d8cd81f0d78bc400dfb85549e`  
-		Last Modified: Wed, 16 Dec 2026 01:05:46 GMT  
-		Size: 55.0 MB (55000094 bytes)  
+	-	`sha256:6284b37b8c0aee6f714ba99010149073e5137d8ed84a4382c169ff03ebbefb49`  
+		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
+		Size: 55.0 MB (54999364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8d87870530bf43e2f9844e4a1f70db3abc756775ffddfc398f44b0b93b85c96`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 19.4 KB (19417 bytes)  
+	-	`sha256:2018ca595c1c8aebbcd66f0c437e400f5b55f014335775db7e3894d6316f0b73`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
+		Size: 19.4 KB (19415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d650a21c6e5704eb5391215ec85bbba8d56a143ddd955e60abcfd9c5c6cba58`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 6.2 KB (6174 bytes)  
+	-	`sha256:3ca66baa0f6f42928788ffd9e1bc1d479b932fb52d085e97cc8ee3933a3fde87`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
+		Size: 6.2 KB (6173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70c95c9e86a12183c625263fbacef8e07ed9570a7f2b6b4fa30262acfb7aedba`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
+	-	`sha256:ac95cd25e9b922a4e133707177f37c767ae6fead36e3234c006334342fa22904`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
 		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:28002c037a269f73fce1f4aa79b47c26c48b9c9e3558e5b25954aa06d9c960ba
+$ docker pull postgres@sha256:10002653a4f70fae65e715efe248ca25540328541f2fff279a08466bf0ef8d47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5563860 bytes)**  
+-	Total Size: **5.6 MB (5563924 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a0154040c824a6470aafa6aa5ac2eede0080c54c2ff9bdbf443a2afbcef1341d`
+-	Image ID: `sha256:908edd28a7999a8cc798f716f75bff4a7b49fef469dadc68c760fd35642d73d3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:46f650e4d00f67af5dc39cfd44655e9d77de5ca3626b019bf759b0069371faff`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 5.5 MB (5513616 bytes)  
+	-	`sha256:f5c037089b0ff9bbbf8d957aa2d6976718171a447552ff6efbecfff6fc3b8057`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 5.5 MB (5513688 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82a9e22ad70832ba0dc81e136b524f28d1d1bb1c64ac79646b2cc5a12be86190`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 50.2 KB (50244 bytes)  
+	-	`sha256:f5a4c683fb5adf3a47459560c92aca9a1bed3976a685a47a64bba54f051404ca`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 50.2 KB (50236 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18-trixie` - linux; ppc64le
@@ -42672,7 +42672,7 @@ $ docker pull postgres@sha256:6ee92355c561f9900a366ab386ccb1f43b61df3f872c18cd0e
 ## `postgres:18.7`
 
 ```console
-$ docker pull postgres@sha256:3eab16bcc9f03c3cda15c4195d98f241677556ca95ade20ead13fabb1c089ac9
+$ docker pull postgres@sha256:d1c808ec33bc29f4c3cc461e6fb551b6c3573efa740e807b65834d349df1959d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -42697,137 +42697,137 @@ $ docker pull postgres@sha256:3eab16bcc9f03c3cda15c4195d98f241677556ca95ade20ead
 ### `postgres:18.7` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:7b85bf2b98fb1381966cd4ac59b82ac3a23280a76550c77be7e446a20a816394
+$ docker pull postgres@sha256:07315615d76e42127d2030b527f049d8a0af49e64f2b6fe6fcde26f9ce4bf786
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **177.8 MB (177788005 bytes)**  
+-	Total Size: **168.6 MB (168623404 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fbd40b6bbce8784afddb55746b9104cc7f10f1620158c797b39118f41d8ac1df`
+-	Image ID: `sha256:d476eb14946f8bdb46d61e914fdba97ba0d471db07f0d96b111235dff4b1489c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:31:10 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:31:10 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:31:14 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:31:14 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=18.7-1.pgdg13+5
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
+	-	`sha256:88d96af4dbb16592da1485a1805f520f8d8d28986d28aa5bd5e4e1db5fa40fe0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:a71e8e796aa03f4b2a91cb68c09a671369878d3d1f698b762faacbc23d4c8919`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 6.4 MB (6443103 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:88fd012a6f18f11b897bafeddd72751049fd018aa557f495f61d88edc069bcf0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
+		Size: 1.3 MB (1261778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:cbdfa47d949d5740df7397574f61a0f784df5888fb19b6c9f9fc5b227eba872a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 8.2 MB (8207738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:873803346d999cd8d9924e567ad38005f689cd3565c89299e0b62b1ca1ecf114`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 1.3 MB (1312161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:387ca713888dac18183f5b947c6ca3c1b3efece6f7c5e05f8cc16251dba146ab`  
+		Last Modified: Sat, 19 Dec 2026 02:31:57 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:9c1f5d46005a47d8bf7ca21a96d54fa83ce0175f3431e13ffd7e6a79b1491d2f`  
+		Last Modified: Sat, 19 Dec 2026 02:31:57 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f8fbab6faf4ad95fff1b11f27480d53dcde6e2697d3677fcb7734679df6e81`  
-		Last Modified: Wed, 16 Dec 2026 00:56:08 GMT  
-		Size: 121.4 MB (121439687 bytes)  
+	-	`sha256:ada86e5bad4b21d256fd3b9199c14d5edb2959c7380752ac80808222bda912eb`  
+		Last Modified: Sat, 19 Dec 2026 02:32:00 GMT  
+		Size: 121.4 MB (121438448 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cea1c879d4835ba8e5840bf29473984cb5e5476479286c9304b32c047f9c5ae2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 19.4 KB (19423 bytes)  
+	-	`sha256:b6c4ca832db2c6e1ed34c5c25d757180c7f561c2972c36630af82f9da01a08a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 19.4 KB (19422 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e9131ba2f1524d6d8adc82e50ffcc8da8e2a647d5e305494d2a39eaf38983ff`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:1722ddc50835fc89bc7ba4027051912ef2a23f88db0e404bad726169a0929597`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca6530c991d061042cb6d516297f054037ac70dfe111703011c55dadad5eb129`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 184.0 B  
+	-	`sha256:df96906c2f7dc1a4df421007942a54fc19a1b65b55336673cd9a59b50e9396fc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18.7` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:be9440ff03501d9ca6b50ebd3e9a207234ed128569f7505c32518f30cf1abc17
+$ docker pull postgres@sha256:5b7bea664d6bf23fa76a54b63ba6ecb34dd8de1ae9da964346f2c9883dae29b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6407309 bytes)**  
+-	Total Size: **6.4 MB (6407374 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:99b0d97f61fee54c93a540b4f0a9b3edfbbb38ba010ff38b94f7a78ef2b11cb1`
+-	Image ID: `sha256:a166638fe5938c66ba7e20543018205738217b567de0e89ed69fcbda3366eb0c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:341242d40a353f5ac0b5a3dfdb6cca032e8bcd78f07294d160dc4678c1d9f63e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6357012 bytes)  
+	-	`sha256:6bfeadd4b68077646fb66fd57afdc33b6c2d184071aaec77519c5c56cc9a0fd7`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 6.4 MB (6357084 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9dbffec5bf13b3e134e1b1f97970dcff63b97c57f2e64c2046a5bd972aac423`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 50.3 KB (50297 bytes)  
+	-	`sha256:2421cef28c0d5ee5e68f2b164317a937697f8fda5a1544d0db17d9eccbe195e8`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
+		Size: 50.3 KB (50290 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18.7` - linux; arm variant v5
@@ -43241,137 +43241,137 @@ $ docker pull postgres@sha256:828598d53296b6943aab64172d046157f3304175130470a8c1
 ### `postgres:18.7` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:091fffa7e2c298a559dfcf5b1cba007e5d7bb043366991c556ee90bece7c7ec5
+$ docker pull postgres@sha256:269d3e0adf963fc66225fc9a09a42ead1b37848741523af56947a9694a4fd8c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **112.6 MB (112556860 bytes)**  
+-	Total Size: **103.9 MB (103853719 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:58a91e5a39ce53eef593b5a9bbae950288b32bffc27f1a6e4ae344673cfd14fb`
+-	Image ID: `sha256:1e062709080581be11fb4465b1ef50eebe47fa2d6e386fa193806619cc36ee86`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:02 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:09 GMT
+# Sat, 19 Dec 2026 02:31:27 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:17 GMT
+# Sat, 19 Dec 2026 02:31:37 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:17 GMT
+# Sat, 19 Dec 2026 02:31:37 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:25 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:25 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:47 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PG_VERSION=18.7-1.pgdg13+5
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972de4bcc69c524fffc3a69a2da6633fa3a375d78d4d14cd49dc3d3ff3ea8ea1`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:2f2d03c88f968e600341b3136045bf94b353b4f1824f5295602285d86e6daf38`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3aa9e5fd427765f45b76c2290cd5b63e0f740274a4fd261ef577f46fdfb88509`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 6.6 MB (6631449 bytes)  
+	-	`sha256:499beb360c7e132ae9da7aefecebde3681797273bae46a2bafaf131b45d4aa67`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 6.6 MB (6631529 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cec834940e8a02a7e0abcdf83c58a86b4b9280c57a87a9b53983b411b12e2a89`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 4.1 MB (4137210 bytes)  
+	-	`sha256:44ec2366caa8429e6335a7827da15a759ec3244ea2cf750f6143c09bffd526cf`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 1.2 MB (1230301 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0cd480c83e35a8d3c12295333f51cdfa7492f7b3f88f9a9d6e3af1051df1113d`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 13.7 MB (13725225 bytes)  
+	-	`sha256:2bed05ed53cf4bc74db2a1915cb238ac373d30d7ea849dd005dce42b3c5cccd5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 8.2 MB (8207884 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c05fd7d9b72685a9e1a26e75380988bb4db5ebfb425f6b948494223fd446848d`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 1.7 MB (1674608 bytes)  
+	-	`sha256:65b6c44f57cf7f7dbc068f583b9ab24e7e3c962c4c18e12aab88c4dfd0a1d389`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
+		Size: 1.3 MB (1309220 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:a1f81954d32125f91b012501c843ae3ff7a4a29c3eab2c9c6f25692226c1176a`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a2f2509cf8aa8b6b2984dd3351a2c03d599e1ca71e399d0c36bdff852ae6df6`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:761b473c3ff6f1017bd9238381f61c5ad1cda87dddce87f7495c843ec2f35a39`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a2a12162a19b6d3b64ae3605c572780c144f1a3d8cd81f0d78bc400dfb85549e`  
-		Last Modified: Wed, 16 Dec 2026 01:05:46 GMT  
-		Size: 55.0 MB (55000094 bytes)  
+	-	`sha256:6284b37b8c0aee6f714ba99010149073e5137d8ed84a4382c169ff03ebbefb49`  
+		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
+		Size: 55.0 MB (54999364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8d87870530bf43e2f9844e4a1f70db3abc756775ffddfc398f44b0b93b85c96`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 19.4 KB (19417 bytes)  
+	-	`sha256:2018ca595c1c8aebbcd66f0c437e400f5b55f014335775db7e3894d6316f0b73`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
+		Size: 19.4 KB (19415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d650a21c6e5704eb5391215ec85bbba8d56a143ddd955e60abcfd9c5c6cba58`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 6.2 KB (6174 bytes)  
+	-	`sha256:3ca66baa0f6f42928788ffd9e1bc1d479b932fb52d085e97cc8ee3933a3fde87`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
+		Size: 6.2 KB (6173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70c95c9e86a12183c625263fbacef8e07ed9570a7f2b6b4fa30262acfb7aedba`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
+	-	`sha256:ac95cd25e9b922a4e133707177f37c767ae6fead36e3234c006334342fa22904`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
 		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18.7` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:28002c037a269f73fce1f4aa79b47c26c48b9c9e3558e5b25954aa06d9c960ba
+$ docker pull postgres@sha256:10002653a4f70fae65e715efe248ca25540328541f2fff279a08466bf0ef8d47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5563860 bytes)**  
+-	Total Size: **5.6 MB (5563924 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a0154040c824a6470aafa6aa5ac2eede0080c54c2ff9bdbf443a2afbcef1341d`
+-	Image ID: `sha256:908edd28a7999a8cc798f716f75bff4a7b49fef469dadc68c760fd35642d73d3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:46f650e4d00f67af5dc39cfd44655e9d77de5ca3626b019bf759b0069371faff`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 5.5 MB (5513616 bytes)  
+	-	`sha256:f5c037089b0ff9bbbf8d957aa2d6976718171a447552ff6efbecfff6fc3b8057`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 5.5 MB (5513688 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82a9e22ad70832ba0dc81e136b524f28d1d1bb1c64ac79646b2cc5a12be86190`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 50.2 KB (50244 bytes)  
+	-	`sha256:f5a4c683fb5adf3a47459560c92aca9a1bed3976a685a47a64bba54f051404ca`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 50.2 KB (50236 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18.7` - linux; ppc64le
@@ -46632,7 +46632,7 @@ $ docker pull postgres@sha256:76dc5c2b3efa8099fb3e6b85dcaaa03a7b15c1896c92590b09
 ## `postgres:18.7-bookworm`
 
 ```console
-$ docker pull postgres@sha256:7a4bf9c1a7b850dfb1fc0851ef60bd4c0bd9ddce8e1d3627ba96cfef4753f3f3
+$ docker pull postgres@sha256:b93c5d8599e267e57dceb15cf952847498d75acbf161451eb72d7f5a863fb3fa
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -46651,137 +46651,137 @@ $ docker pull postgres@sha256:7a4bf9c1a7b850dfb1fc0851ef60bd4c0bd9ddce8e1d3627ba
 ### `postgres:18.7-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:9de48fa2ddf18d60a94eca863cd5148ac818b5e896e5ec7801430e2bb9fec06a
+$ docker pull postgres@sha256:6cac465fdb2d06f43c6ea5460c735aeab0040349dde4999a13b5f50ac48cf774
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **172.4 MB (172411183 bytes)**  
+-	Total Size: **163.6 MB (163644177 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c6b75e08e99350dcccd98791a9a9992bb21e6d93bf5f00f2550a93ee71efe503`
+-	Image ID: `sha256:5b9bcddf45e758327235af3257ad7bab2dcccd904a35e8e3c1028d1b5238aafa`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:11 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:12 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:15 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:21 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:31:26 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:28 GMT
+# Sat, 19 Dec 2026 02:31:26 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:31 GMT
+# Sat, 19 Dec 2026 02:31:29 GMT
 ENV PG_VERSION=18.7-1.pgdg12+5
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:48 GMT
+# Sat, 19 Dec 2026 02:31:45 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7573b351a988138bb32acb0bedc1177830fce73a8712ffd3693dcecde712506b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:b5ca8a349b39e2e2c52aaf11270d2459f8695ff23c23df06acc85a21f656bf35`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4336e98fe011c0b38bbfe1490e03ae101f1966dcd159fadd7783d0f920518877`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 4.5 MB (4534219 bytes)  
+	-	`sha256:1f86ac1451841e13cb0ecc0702cda835881d52bfc608072daf8df0daf488d2fb`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 4.5 MB (4534282 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7b036db5dff993ff52f7e7afa977452452f79e1137498a39f6901731b19041b0`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 1.3 MB (1251422 bytes)  
+	-	`sha256:8eb49a02cbe3b15b5b90910d413c3024a11b6312a3f9d4d8321342094f6d2417`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 1.3 MB (1251418 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7949f9c047943909d59138230c1f9b14b1b8db440e748208eb59b12e8c87ba7c`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 13.9 MB (13853795 bytes)  
+	-	`sha256:9d8670315b69f3403125c80645f2c60c594b23d44bf44f4c344e7f635bf773aa`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 8.1 MB (8066530 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7bee7cee0b40ccf5b2226536659f3f050cd522822ebc8ce262e54ee41681581`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 1.5 MB (1536277 bytes)  
+	-	`sha256:dacb360d567f5edd5176b21590490982e2346de80e4e1919a7ff45b743f30f22`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 1.2 MB (1197436 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:95c5cf0fec37acd272ca547839f189f522036a10ea429c3696a6cd266aff75f4`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e9cf8c0cfbb43eb0335069dc0dbce4063e53ce1100cd80bdd9dfbe6d0267f444`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:523a4a7419816e5b720036f4707ed6387fea289f32c73476c603cf786b271c2d`  
+		Last Modified: Sat, 19 Dec 2026 02:32:07 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5bcd949fed238b805e78cdbc26d59630e0be6d7ab65b57ae08cac97ec1cfcd8a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:15 GMT  
-		Size: 123.0 MB (122957245 bytes)  
+	-	`sha256:17a25107009ad2bb247322c9471f5b5c7617981ac90af44cec49436365199630`  
+		Last Modified: Sat, 19 Dec 2026 02:32:10 GMT  
+		Size: 120.3 MB (120310464 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d2ccb98a9218ab14694f2b6becdc33b4227c6dc8f56d96bc9e7bf1f4cedba8d1`  
-		Last Modified: Wed, 16 Dec 2026 00:56:12 GMT  
+	-	`sha256:2413dc088e5ca121e483e8f65fe039323a358a925641c5923f35839f64c8cad1`  
+		Last Modified: Sat, 19 Dec 2026 02:32:09 GMT  
 		Size: 19.3 KB (19323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:67529025299c775d57b487b444e427513de50baf2de68fe8b5b9a9e740b5f7b0`  
-		Last Modified: Wed, 16 Dec 2026 00:56:13 GMT  
+	-	`sha256:ac36b81549190221582e12f914e34c7b7e79e090a079f1b983a6be846c0630af`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
 		Size: 6.2 KB (6173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ff03ea15d547b71f4fbe2447ab587aaf70bc19d3e7e031da1597643705c32790`  
-		Last Modified: Wed, 16 Dec 2026 00:56:12 GMT  
-		Size: 185.0 B  
+	-	`sha256:2189c7097eedae6559612fce925cddd37ce1ef01d4bc126a00cf6b0ecf0d279f`  
+		Last Modified: Sat, 19 Dec 2026 02:32:08 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18.7-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:5650025abc7e9455591c3b341cd45c4f21b1aa8a951cf88fc90490a0e2bef284
+$ docker pull postgres@sha256:e2765c1a395e8fa48bfc82f5ee7b90c209c893b43609379856c1a14acdde7799
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.6 MB (6614722 bytes)**  
+-	Total Size: **6.6 MB (6614766 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f27278d108cc73a889dc54096b42e3b3c48b4fe8efcb7e6e17dac2a3a1b38c6a`
+-	Image ID: `sha256:ae8d2687bd1f4c5daa7fd83c752436d0607e83b72c740d5811044ea724c8c041`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0aa39395736d349a6215cb0e6c66373ff77cbad720bd948b7b70e7dbd59d68e2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 6.6 MB (6565016 bytes)  
+	-	`sha256:bdd4998da4d2f2d7a084d2d45c64b9f1e5f991ff4609b7c70a0e43e4c9bc5603`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 6.6 MB (6565068 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:87ba104ba17828b43328f8f4ef5b98e25f40409102408034dc39d1bfcbf43af3`  
-		Last Modified: Wed, 16 Dec 2026 00:56:10 GMT  
-		Size: 49.7 KB (49706 bytes)  
+	-	`sha256:22c84912c12e4bac2c4d3536ad64d1c7c007a6a67ed43041c2cf9e36651d651c`  
+		Last Modified: Sat, 19 Dec 2026 02:32:06 GMT  
+		Size: 49.7 KB (49698 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18.7-bookworm` - linux; arm variant v7
@@ -47059,137 +47059,137 @@ $ docker pull postgres@sha256:29eeeac119c97dba6e66bcd763fe991d414c4e3accc412d1e8
 ### `postgres:18.7-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:933da6d411e1135d167e28f76153c56e191dd1b18697e1a7c79d5ad54514fdfe
+$ docker pull postgres@sha256:31dd37099698d80c8090933c3a7a53306251e9af4fdd0bf0f4029824aaff076b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **109.7 MB (109725151 bytes)**  
+-	Total Size: **100.6 MB (100560863 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:53d6088d4affce6b3e2a19a9fa23225b254d5e4525f92250fb281fc893fb349e`
+-	Image ID: `sha256:71f7b685fb0e58fada4162981b6b105791839e6f998bd3b04fc0fdce32c3b0bc`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:06 GMT
+# Sat, 19 Dec 2026 02:31:39 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:13 GMT
+# Sat, 19 Dec 2026 02:31:46 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:13 GMT
+# Sat, 19 Dec 2026 02:31:46 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:50 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:50 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:23 GMT
+# Sat, 19 Dec 2026 02:31:53 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:23 GMT
+# Sat, 19 Dec 2026 02:31:53 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:24 GMT
+# Sat, 19 Dec 2026 02:31:54 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:24 GMT
+# Sat, 19 Dec 2026 02:31:54 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:24 GMT
+# Sat, 19 Dec 2026 02:31:54 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:24 GMT
+# Sat, 19 Dec 2026 02:31:54 GMT
 ENV PG_VERSION=18.7-1.pgdg12+5
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:04:37 GMT
+# Sat, 19 Dec 2026 02:40:59 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:243627239ff92bde127e8b7744878b6da5dc09b5edb4e300aba01052ad575376`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:be7612ec4b9460a185a7a9cd1c5b55387839ad6bd3d59de3c74f658ab9917f46`  
-		Last Modified: Wed, 16 Dec 2026 01:04:54 GMT  
-		Size: 5.0 MB (4966134 bytes)  
+	-	`sha256:96fbcb8064950bedbfafea2807f142e20e3bec5ef32b0b1c1a3810494edac90f`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 5.0 MB (4966171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:de21575c38ad8bd7058619f7decca3030e54c2f89991b1ac1d13232371d14fff`  
-		Last Modified: Wed, 16 Dec 2026 01:04:54 GMT  
-		Size: 1.2 MB (1219609 bytes)  
+	-	`sha256:b873560f8a3cdf5f45b7aef2d35699a786e40f02b79e160c7b3e74c6626e170b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 1.2 MB (1219604 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4825d7f2ce5664f54d1f3d1ee4562bfccfa274451d53e400721ac30f29292e5b`  
-		Last Modified: Wed, 16 Dec 2026 01:04:55 GMT  
-		Size: 13.5 MB (13454937 bytes)  
+	-	`sha256:7783a41e84828f2cb4dffce320655d6fb1fea81caebc3e4c3ec245b2d45ba85b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:16 GMT  
+		Size: 8.1 MB (8066561 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:53e45a83b9af08b4410a281b30c748ebc3376cc3e2a22d43b4318ebe610b1221`  
-		Last Modified: Wed, 16 Dec 2026 01:04:55 GMT  
-		Size: 1.5 MB (1457323 bytes)  
+	-	`sha256:b8e69acc1f09bd0e525161956d925ffa862d52972d198b719d9d5c45a3f00899`  
+		Last Modified: Sat, 19 Dec 2026 02:41:16 GMT  
+		Size: 1.1 MB (1138429 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2e89734614b1ba7a63bcd31401488adc16144effadf0b9cbd7a073d2ce36878d`  
-		Last Modified: Wed, 16 Dec 2026 01:04:55 GMT  
+	-	`sha256:024eed2e15263d5900d74f73fd65e2261ad7817daccb10425eeb8d74c2ae53c1`  
+		Last Modified: Sat, 19 Dec 2026 02:41:16 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a9af3d124a48dd86766b0523b85094c94ecd633abf13820d7544a6e81d6ff8d3`  
-		Last Modified: Wed, 16 Dec 2026 01:04:55 GMT  
-		Size: 3.1 KB (3144 bytes)  
+	-	`sha256:a493b7ba4e45d2f898b94086b132049d239adb94d3261a837ba9ce4912878242`  
+		Last Modified: Sat, 19 Dec 2026 02:41:17 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:26712164e98fd84c927d1328964a9a09fb4ab32b2fc217a14bbea1be7641800f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:58 GMT  
-		Size: 59.4 MB (59357669 bytes)  
+	-	`sha256:0895376365cef94d2abc5d989390b9ba8589fde9b384a7d18117cf796893c825`  
+		Last Modified: Sat, 19 Dec 2026 02:41:18 GMT  
+		Size: 55.9 MB (55897320 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c7612f0d5f11063682612262e97e23e514dfb865739ec220bc965d3b8251edd7`  
-		Last Modified: Wed, 16 Dec 2026 01:04:56 GMT  
-		Size: 19.3 KB (19322 bytes)  
+	-	`sha256:ffe6795afde32490d11553223b9263247435cce3d9efc343f50c4703ce56d6a6`  
+		Last Modified: Sat, 19 Dec 2026 02:41:17 GMT  
+		Size: 19.3 KB (19321 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d32aa1ab0fabd2e56862f5f1cacd5d4b789eac2874ae62064344c14149416928`  
-		Last Modified: Wed, 16 Dec 2026 01:04:57 GMT  
+	-	`sha256:f8579afd6fd7f618c9660917013929a6ef81f638057490108c1b553f23e54ddb`  
+		Last Modified: Sat, 19 Dec 2026 02:41:18 GMT  
 		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7aaede3749fe66aedf6093be02ac69d160202a05d9cdb27e76c6f05cc06de727`  
-		Last Modified: Wed, 16 Dec 2026 01:04:57 GMT  
+	-	`sha256:5f65633a5277d67bdd8c320a2d03cca4dc6b64dac9b0ef5dc846e5fa0d850695`  
+		Last Modified: Sat, 19 Dec 2026 02:41:18 GMT  
 		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18.7-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:2cfdcfa3998d49743a839b49213e91c31bb42d1b6dce1b8fd532c8eb3290a9a9
+$ docker pull postgres@sha256:200c6d90d087fc87d8703d1a22568b24b820f4b2af9280a124ad83109d6e01c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5833721 bytes)**  
+-	Total Size: **5.8 MB (5768265 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a240c6c3a406cbb3f8c28f87d9ada0ddaca977f95de152861ef9bab71512225b`
+-	Image ID: `sha256:06422ec5137f9901e857778f49c9f4b4f1caad2a630a4e3fe73e2049bd71884c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5389d03d5c7fd118f9ae986573f2b020de8d7dd89c86698ff2ceec37cd49b224`  
-		Last Modified: Wed, 16 Dec 2026 01:04:54 GMT  
-		Size: 5.8 MB (5784059 bytes)  
+	-	`sha256:374e07659ad23f31285a4573d6a87bb13325a44d6cac4d717ce560f8f16da694`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 5.7 MB (5718612 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1389f25370deb415d689c3755e0644159938166a9aaf18558645093d203fb43f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:54 GMT  
-		Size: 49.7 KB (49662 bytes)  
+	-	`sha256:b8b7d1330f3d3af8c322b08f2f7f31370ed417704de2be70d2672642db28d638`  
+		Last Modified: Sat, 19 Dec 2026 02:41:15 GMT  
+		Size: 49.7 KB (49653 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18.7-bookworm` - linux; ppc64le
@@ -47331,7 +47331,7 @@ $ docker pull postgres@sha256:74f3b67cb3ef279762d2d308cc3ac6af90e17e76563b9b2a53
 ## `postgres:18.7-trixie`
 
 ```console
-$ docker pull postgres@sha256:3eab16bcc9f03c3cda15c4195d98f241677556ca95ade20ead13fabb1c089ac9
+$ docker pull postgres@sha256:d1c808ec33bc29f4c3cc461e6fb551b6c3573efa740e807b65834d349df1959d
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -47356,137 +47356,137 @@ $ docker pull postgres@sha256:3eab16bcc9f03c3cda15c4195d98f241677556ca95ade20ead
 ### `postgres:18.7-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:7b85bf2b98fb1381966cd4ac59b82ac3a23280a76550c77be7e446a20a816394
+$ docker pull postgres@sha256:07315615d76e42127d2030b527f049d8a0af49e64f2b6fe6fcde26f9ce4bf786
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **177.8 MB (177788005 bytes)**  
+-	Total Size: **168.6 MB (168623404 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:fbd40b6bbce8784afddb55746b9104cc7f10f1620158c797b39118f41d8ac1df`
+-	Image ID: `sha256:d476eb14946f8bdb46d61e914fdba97ba0d471db07f0d96b111235dff4b1489c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:59 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:05 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:31:10 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:12 GMT
+# Sat, 19 Dec 2026 02:31:10 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:31:14 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:18 GMT
+# Sat, 19 Dec 2026 02:31:14 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:22 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=18.7-1.pgdg13+5
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:41 GMT
+# Sat, 19 Dec 2026 02:31:34 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:675277a6685426b38951253da482f6857b80f57fb202be2b05291c2b0a875632`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
+	-	`sha256:88d96af4dbb16592da1485a1805f520f8d8d28986d28aa5bd5e4e1db5fa40fe0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
 		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a7263c26aee2e67a2491f7ca76e6bea9f5284b3f7c43a7f19d0b8d772aea3bca`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6443049 bytes)  
+	-	`sha256:a71e8e796aa03f4b2a91cb68c09a671369878d3d1f698b762faacbc23d4c8919`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 6.4 MB (6443103 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1c50fdadfc41c6a90439376ba9cfd896256923fcb96ce80558a43d9f3dbefe4a`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 4.2 MB (4233391 bytes)  
+	-	`sha256:88fd012a6f18f11b897bafeddd72751049fd018aa557f495f61d88edc069bcf0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
+		Size: 1.3 MB (1261778 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1a564f044627c2d3614f21c523d7251003ef3512ed6dd3a2a478d9cf9e8e2712`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 14.1 MB (14127810 bytes)  
+	-	`sha256:cbdfa47d949d5740df7397574f61a0f784df5888fb19b6c9f9fc5b227eba872a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 8.2 MB (8207738 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8cdb35e48808b5c9d82bc28df275d1bbc3bef41092f66aae7cae150c53137b2b`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 1.7 MB (1671524 bytes)  
+	-	`sha256:873803346d999cd8d9924e567ad38005f689cd3565c89299e0b62b1ca1ecf114`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 1.3 MB (1312161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f1455b3e57679e722736ffd926f45c96b7b00845bbafe4acbb5176ec3ca4919e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
+	-	`sha256:387ca713888dac18183f5b947c6ca3c1b3efece6f7c5e05f8cc16251dba146ab`  
+		Last Modified: Sat, 19 Dec 2026 02:31:57 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d4a7a0674683b6e43d881565416071d67a48235afa92de05d91f7e9f55de6666`  
-		Last Modified: Wed, 16 Dec 2026 00:56:05 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:9c1f5d46005a47d8bf7ca21a96d54fa83ce0175f3431e13ffd7e6a79b1491d2f`  
+		Last Modified: Sat, 19 Dec 2026 02:31:57 GMT  
+		Size: 3.1 KB (3140 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:54f8fbab6faf4ad95fff1b11f27480d53dcde6e2697d3677fcb7734679df6e81`  
-		Last Modified: Wed, 16 Dec 2026 00:56:08 GMT  
-		Size: 121.4 MB (121439687 bytes)  
+	-	`sha256:ada86e5bad4b21d256fd3b9199c14d5edb2959c7380752ac80808222bda912eb`  
+		Last Modified: Sat, 19 Dec 2026 02:32:00 GMT  
+		Size: 121.4 MB (121438448 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cea1c879d4835ba8e5840bf29473984cb5e5476479286c9304b32c047f9c5ae2`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 19.4 KB (19423 bytes)  
+	-	`sha256:b6c4ca832db2c6e1ed34c5c25d757180c7f561c2972c36630af82f9da01a08a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 19.4 KB (19422 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1e9131ba2f1524d6d8adc82e50ffcc8da8e2a647d5e305494d2a39eaf38983ff`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:1722ddc50835fc89bc7ba4027051912ef2a23f88db0e404bad726169a0929597`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ca6530c991d061042cb6d516297f054037ac70dfe111703011c55dadad5eb129`  
-		Last Modified: Wed, 16 Dec 2026 00:56:06 GMT  
-		Size: 184.0 B  
+	-	`sha256:df96906c2f7dc1a4df421007942a54fc19a1b65b55336673cd9a59b50e9396fc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:58 GMT  
+		Size: 186.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18.7-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:be9440ff03501d9ca6b50ebd3e9a207234ed128569f7505c32518f30cf1abc17
+$ docker pull postgres@sha256:5b7bea664d6bf23fa76a54b63ba6ecb34dd8de1ae9da964346f2c9883dae29b2
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6407309 bytes)**  
+-	Total Size: **6.4 MB (6407374 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:99b0d97f61fee54c93a540b4f0a9b3edfbbb38ba010ff38b94f7a78ef2b11cb1`
+-	Image ID: `sha256:a166638fe5938c66ba7e20543018205738217b567de0e89ed69fcbda3366eb0c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:341242d40a353f5ac0b5a3dfdb6cca032e8bcd78f07294d160dc4678c1d9f63e`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 6.4 MB (6357012 bytes)  
+	-	`sha256:6bfeadd4b68077646fb66fd57afdc33b6c2d184071aaec77519c5c56cc9a0fd7`  
+		Last Modified: Sat, 19 Dec 2026 02:31:56 GMT  
+		Size: 6.4 MB (6357084 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:a9dbffec5bf13b3e134e1b1f97970dcff63b97c57f2e64c2046a5bd972aac423`  
-		Last Modified: Wed, 16 Dec 2026 00:56:04 GMT  
-		Size: 50.3 KB (50297 bytes)  
+	-	`sha256:2421cef28c0d5ee5e68f2b164317a937697f8fda5a1544d0db17d9eccbe195e8`  
+		Last Modified: Sat, 19 Dec 2026 02:31:55 GMT  
+		Size: 50.3 KB (50290 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18.7-trixie` - linux; arm variant v5
@@ -47900,137 +47900,137 @@ $ docker pull postgres@sha256:828598d53296b6943aab64172d046157f3304175130470a8c1
 ### `postgres:18.7-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:091fffa7e2c298a559dfcf5b1cba007e5d7bb043366991c556ee90bece7c7ec5
+$ docker pull postgres@sha256:269d3e0adf963fc66225fc9a09a42ead1b37848741523af56947a9694a4fd8c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **112.6 MB (112556860 bytes)**  
+-	Total Size: **103.9 MB (103853719 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:58a91e5a39ce53eef593b5a9bbae950288b32bffc27f1a6e4ae344673cfd14fb`
+-	Image ID: `sha256:1e062709080581be11fb4465b1ef50eebe47fa2d6e386fa193806619cc36ee86`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:55:02 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:31:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:55:09 GMT
+# Sat, 19 Dec 2026 02:31:27 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:17 GMT
+# Sat, 19 Dec 2026 02:31:37 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:55:17 GMT
+# Sat, 19 Dec 2026 02:31:37 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:25 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:25 GMT
+# Sat, 19 Dec 2026 02:31:43 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:47 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:47 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PG_MAJOR=18
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/18/bin
-# Wed, 16 Dec 2026 00:55:30 GMT
+# Sat, 19 Dec 2026 02:31:48 GMT
 ENV PG_VERSION=18.7-1.pgdg13+5
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 ENV PGDATA=/var/lib/postgresql/18/docker
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:05:25 GMT
+# Sat, 19 Dec 2026 02:41:37 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972de4bcc69c524fffc3a69a2da6633fa3a375d78d4d14cd49dc3d3ff3ea8ea1`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 1.3 KB (1323 bytes)  
+	-	`sha256:2f2d03c88f968e600341b3136045bf94b353b4f1824f5295602285d86e6daf38`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 1.3 KB (1325 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3aa9e5fd427765f45b76c2290cd5b63e0f740274a4fd261ef577f46fdfb88509`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 6.6 MB (6631449 bytes)  
+	-	`sha256:499beb360c7e132ae9da7aefecebde3681797273bae46a2bafaf131b45d4aa67`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 6.6 MB (6631529 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:cec834940e8a02a7e0abcdf83c58a86b4b9280c57a87a9b53983b411b12e2a89`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 4.1 MB (4137210 bytes)  
+	-	`sha256:44ec2366caa8429e6335a7827da15a759ec3244ea2cf750f6143c09bffd526cf`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 1.2 MB (1230301 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0cd480c83e35a8d3c12295333f51cdfa7492f7b3f88f9a9d6e3af1051df1113d`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 13.7 MB (13725225 bytes)  
+	-	`sha256:2bed05ed53cf4bc74db2a1915cb238ac373d30d7ea849dd005dce42b3c5cccd5`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 8.2 MB (8207884 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c05fd7d9b72685a9e1a26e75380988bb4db5ebfb425f6b948494223fd446848d`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 1.7 MB (1674608 bytes)  
+	-	`sha256:65b6c44f57cf7f7dbc068f583b9ab24e7e3c962c4c18e12aab88c4dfd0a1d389`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
+		Size: 1.3 MB (1309220 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b87d1fdb7e65d7ee13806a873e95306420d02608dac6039a3d882e7124a8cacd`  
-		Last Modified: Wed, 16 Dec 2026 00:56:11 GMT  
+	-	`sha256:a1f81954d32125f91b012501c843ae3ff7a4a29c3eab2c9c6f25692226c1176a`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a2f2509cf8aa8b6b2984dd3351a2c03d599e1ca71e399d0c36bdff852ae6df6`  
-		Last Modified: Wed, 16 Dec 2026 01:05:44 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:761b473c3ff6f1017bd9238381f61c5ad1cda87dddce87f7495c843ec2f35a39`  
+		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a2a12162a19b6d3b64ae3605c572780c144f1a3d8cd81f0d78bc400dfb85549e`  
-		Last Modified: Wed, 16 Dec 2026 01:05:46 GMT  
-		Size: 55.0 MB (55000094 bytes)  
+	-	`sha256:6284b37b8c0aee6f714ba99010149073e5137d8ed84a4382c169ff03ebbefb49`  
+		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
+		Size: 55.0 MB (54999364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e8d87870530bf43e2f9844e4a1f70db3abc756775ffddfc398f44b0b93b85c96`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 19.4 KB (19417 bytes)  
+	-	`sha256:2018ca595c1c8aebbcd66f0c437e400f5b55f014335775db7e3894d6316f0b73`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
+		Size: 19.4 KB (19415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d650a21c6e5704eb5391215ec85bbba8d56a143ddd955e60abcfd9c5c6cba58`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
-		Size: 6.2 KB (6174 bytes)  
+	-	`sha256:3ca66baa0f6f42928788ffd9e1bc1d479b932fb52d085e97cc8ee3933a3fde87`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
+		Size: 6.2 KB (6173 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:70c95c9e86a12183c625263fbacef8e07ed9570a7f2b6b4fa30262acfb7aedba`  
-		Last Modified: Wed, 16 Dec 2026 01:05:45 GMT  
+	-	`sha256:ac95cd25e9b922a4e133707177f37c767ae6fead36e3234c006334342fa22904`  
+		Last Modified: Sat, 19 Dec 2026 02:41:55 GMT  
 		Size: 184.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:18.7-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:28002c037a269f73fce1f4aa79b47c26c48b9c9e3558e5b25954aa06d9c960ba
+$ docker pull postgres@sha256:10002653a4f70fae65e715efe248ca25540328541f2fff279a08466bf0ef8d47
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5563860 bytes)**  
+-	Total Size: **5.6 MB (5563924 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a0154040c824a6470aafa6aa5ac2eede0080c54c2ff9bdbf443a2afbcef1341d`
+-	Image ID: `sha256:908edd28a7999a8cc798f716f75bff4a7b49fef469dadc68c760fd35642d73d3`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:46f650e4d00f67af5dc39cfd44655e9d77de5ca3626b019bf759b0069371faff`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 5.5 MB (5513616 bytes)  
+	-	`sha256:f5c037089b0ff9bbbf8d957aa2d6976718171a447552ff6efbecfff6fc3b8057`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 5.5 MB (5513688 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:82a9e22ad70832ba0dc81e136b524f28d1d1bb1c64ac79646b2cc5a12be86190`  
-		Last Modified: Wed, 16 Dec 2026 01:05:43 GMT  
-		Size: 50.2 KB (50244 bytes)  
+	-	`sha256:f5a4c683fb5adf3a47459560c92aca9a1bed3976a685a47a64bba54f051404ca`  
+		Last Modified: Sat, 19 Dec 2026 02:41:53 GMT  
+		Size: 50.2 KB (50236 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:18.7-trixie` - linux; ppc64le
@@ -48444,7 +48444,7 @@ $ docker pull postgres@sha256:6ee92355c561f9900a366ab386ccb1f43b61df3f872c18cd0e
 ## `postgres:19`
 
 ```console
-$ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c9270984041e274027
+$ docker pull postgres@sha256:20b384dbfbfa8097f8714aac02995252948d22b8592121637f3dac525d031752
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -48469,137 +48469,137 @@ $ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c927
 ### `postgres:19` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372
+$ docker pull postgres@sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **179.1 MB (179136157 bytes)**  
+-	Total Size: **170.0 MB (169972229 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a74a5e6d9036770350c0f8083ffe5f4b21381453146a1cdde097f41f5572d657`
+-	Image ID: `sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:14 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07f747268f9e6443a2ab3a4dbcd74197edd46a75c3600ca1cc301e1cd617dec2`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b8e217135b303db13b0f7c1f95c2a6a79020ceefc2217186ba03843b868cc16`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6443001 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bba2d59ed0793625975cbfb123b32342da66d5cf5c88749cb634ed9134f6ce2d`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 4.2 MB (4233412 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48582dfe3c3a045c8ddb68eeaf2241fa9cf2540652ded95c084a10148ad709e5`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 14.1 MB (14128032 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19774180753e1b758b1aeecd9fabd58a37bc98c29dbddebea0fa7fe8ef26821c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 1.7 MB (1671515 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57c278cd3c2800789693ada5e5fdc0106ef959cfdef354b22eea1fa2c30ea733`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6ce114670a8ec505fefa19ea6583fbcff7b3accbf1a3dd629b35f27c226bae7`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 3.1 KB (3146 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6c01c6919b29b8f7878e0ef7b6796eaf6a3694b12ace780271f564faa74265c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:15 GMT  
-		Size: 122.8 MB (122785471 bytes)  
+	-	`sha256:bedcd3df2fb7529bd40b2d493645bd174b99d1b2c61b17de282b6d6ffe1e57a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:25 GMT  
+		Size: 122.8 MB (122785068 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d015c76f7a5d66e0cc588a7c0c541366d37f4d8dc3d6101c920dc829a6b11d8a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
-		Size: 21.6 KB (21602 bytes)  
+	-	`sha256:0dfbc1cd1ed6bb617414cdc72148e983fd03c72995f8200d08b42bb9cb9e3f0a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 21.6 KB (21605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49a8e5355b45f9e7f7c71af443c9f3df7fcc68755d6b6063df629dae400653fc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
+	-	`sha256:d2389964a5f5674347526774db0f6755f48499c2fbe21dd08bcf8b4476b3a4b3`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
 		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e77788ac02bc576cf71f88c3357104a225bdddd70122b935e8be412955f43a63`  
-		Last Modified: Wed, 16 Dec 2026 00:55:14 GMT  
-		Size: 184.0 B  
+	-	`sha256:9a64aceb311e0866edcb9092205eb9aa46a59c82ec834eb2baf6f9eb00a7afec`  
+		Last Modified: Sat, 19 Dec 2026 02:31:24 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:2ab418e0ee765cd560886d5a3555da43192e5a5f273dd316c7f1c68792b4c451
+$ docker pull postgres@sha256:5749de7593762f0e2574b99390d161bcb7e16139c1d126bbf4388dd0bac0c79b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6448066 bytes)**  
+-	Total Size: **6.4 MB (6448130 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41fa4633c5ec25811dbaf6f027f49a662057c0f7b7894253a58a84d139b9e158`
+-	Image ID: `sha256:4c6ce1972effbac991cd64d9a1519489727332c1bcf3a1458be4a3ec1b12dee0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:70fd91b8255cad0c775410f6222b805b1bab2c1f423cceadd29726f51fb6d5c6`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6397164 bytes)  
+	-	`sha256:fb6e144a332203e4687c0cc53844f2c155a13907a19dc4a72b0749ad713d8b19`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6397236 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:af9dab86c68d8592cbad4c8c9d195a923167ba6b51202526b9164c69fd8fc98a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 50.9 KB (50902 bytes)  
+	-	`sha256:12351a210c99ef8bd3a0f0029a053cb1d8e3390fabd51db7efea90b54d4562c1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 50.9 KB (50894 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19` - linux; arm variant v5
@@ -49013,137 +49013,137 @@ $ docker pull postgres@sha256:ea14b897cf3cc6a4517d98a822fb841b509c211686b6562f46
 ### `postgres:19` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:915993c95f517eb203aa500b9694c899ca25a32b8072093ec9dd60a5e7975f4b
+$ docker pull postgres@sha256:ebfdc9dd35ede4e5c25b72c0367c519bb7aa8130041f69f59c5baf7cb80ada0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **113.3 MB (113330363 bytes)**  
+-	Total Size: **104.6 MB (104627773 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5e96c4fbc6f783477b15cbbec643cdd0c5947d6ad8c10fec57996dde742b49b`
+-	Image ID: `sha256:46aacb4e127cf9a0c7feb456ac7df43d70a05ba6146bde4dd77a7b3c6012f9c6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:51 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:40 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:19c75428322eb982e961f72446ff8442e37126a1e1e103815bb28fd1d921e5e2`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:2fcfc4f1d0ce1ccfb40488e000b7741c9c765bdbee078a4d057e8c6bd2e94398`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 6.6 MB (6631589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:ebc9c0170866affae89729a4e366e94b69fbffd6b05106f4aeb5995cc2f7123a`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.2 MB (1230330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:76b150706474fc2720b99386a4e089560083da0d5ffc9162f4685f03cf842228`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.2 MB (8207909 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:7c88584d5eca6e5da6bf29afee378409bf45a759e7ac319ee26da88892a1220d`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:56cd76645c8885461893d0152046a0fe2d76864fc559b988a44077b3dbc9c9bf`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:d6e92992ba1622fc74a4a0d9e448c6b0e21f9aad2363158a161b7326417b9af5`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b861349c12e4f58a24702e2547eba10526320f92acd081f467db031c169d7f7`  
-		Last Modified: Wed, 16 Dec 2026 01:03:57 GMT  
-		Size: 55.8 MB (55771737 bytes)  
+	-	`sha256:cf165bbd85e3047e67b8db5205255817c5a2716a57ec0b4b430f20f37afbc033`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 55.8 MB (55771111 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27a9c6e384e33972d24e8b88b1be6a3ce725ec4bb0b1f77f0dcaf3f625fe9395`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 21.6 KB (21603 bytes)  
+	-	`sha256:4792d5b10956d686ce4e26f6fe4cc99429f1567fd88dd86621ab93276c1dcb1b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.6 KB (21606 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972d515487e2c4175f1679d713dc98de3aecfc82d59e2367597cd268635a0de1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
+	-	`sha256:591ffa27dcd443ba892b395d4421c1d3e06a48f24d7034754437b2f77361abed`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1188b765838d1120ac5cde045048824cb85b60b271e789a8007d20ea05be8521`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 184.0 B  
+	-	`sha256:9ea5484edf89f6ddd0e93de27cc1e97d1f979700d45d99b88321a37046c2a2bc`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:d9a15f38af7c006c5a38507fe89aab42affd105ab105326a874ce5265e7ab188
+$ docker pull postgres@sha256:bf23d38359802963def98a9717c670f2aee26aa2af333eed883ee0a4b1674078
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5576241 bytes)**  
+-	Total Size: **5.6 MB (5576305 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:381cda036274e1ae709729fa98458ab77c37485257c5ce91e1c42437f76775ad`
+-	Image ID: `sha256:5b4e99bcad4f5ae96272e7fbb306f94880dfd68b46bca72ca38d613afbf5f95c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eabf7ea89f2717f9ebfb64c0954845d8b0831e04a501670664221273493350c4`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 5.5 MB (5525403 bytes)  
+	-	`sha256:a1dfb71ecef385fb2562bb91a87ff6d28ab9bad24d134e45522b93eb5515b209`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.5 MB (5525475 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1485c738769a9e8074a73ae9251df7c9e320fd9119bfea9ecde7ffd13b35bb00`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 50.8 KB (50838 bytes)  
+	-	`sha256:895c5287534cd753f912ad53efea4aeb5cf7885722988b76201c512bcee509b0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 50.8 KB (50830 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19` - linux; ppc64le
@@ -52404,7 +52404,7 @@ $ docker pull postgres@sha256:704e23f7ac8c4cdda8e371fd411acea1b12099061df558bff9
 ## `postgres:19-bookworm`
 
 ```console
-$ docker pull postgres@sha256:4a7c215292cef3a2bfa4c9340285d8009d0cb99a4781729a7733ef229b509be7
+$ docker pull postgres@sha256:b6dbb022a3832df5910dc1e70e02ac21439eac242e6e7a0e0efb9a4a2e79bc63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -52423,137 +52423,137 @@ $ docker pull postgres@sha256:4a7c215292cef3a2bfa4c9340285d8009d0cb99a4781729a77
 ### `postgres:19-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:b18739933634c5e3dd70141a856b82a431f17be78cc9e9a1dd57eb4c8496802d
+$ docker pull postgres@sha256:f421e087ff12ad46b3e93ae17172e618f48084308185c87d187140ed3c0bc4ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.7 MB (173741273 bytes)**  
+-	Total Size: **165.0 MB (164979100 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b119c9d922d0aa0ba57f654246c9ba33b6f06a76ff39467c9383f97a3d1505b`
+-	Image ID: `sha256:9487e36582e594cc117587fd35a0c7ce4ca6e565607cefe7e0c6ce0cffa1c788`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:54:40 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:30:49 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:45 GMT
+# Sat, 19 Dec 2026 02:30:53 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:51 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:51 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:58 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:58 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_VERSION=19.0-2.pgdg12+1
-# Wed, 16 Dec 2026 00:55:19 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ff56af30f379057f85a906b221a0b28d932e251ee390ad32de5969a4f426998`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:41b1c5a9b9f0b5cdce26d7047a07ce04ef9342d79278ce69fb39244119972c6c`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:83bc6c55d5eb5a748754faa59f25f7a009041d53b11442294ab6c2151ca21977`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 4.5 MB (4534211 bytes)  
+	-	`sha256:6a1005bab8c6b26856915af74d1cd2e3018cc790622c8afb9154c82d31f60117`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 4.5 MB (4534323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:50c6029131ac643826fb91073a799f28be81b9a4d8e3aeb6f17cf9866c6c9464`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 1.3 MB (1251392 bytes)  
+	-	`sha256:0002b02093c6fc77c9c7c58df3b7491e6785bae7b20e1573d5ca2ff09e5fccd6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 1.3 MB (1251455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a7dad3f1e9dddaf725cb4a428a1e45c3fc8b34d3fc9546340de2d3194a991b0`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 13.9 MB (13853768 bytes)  
+	-	`sha256:f89ec649c3f950d8049c0985c900905bfc7cf9f183827dcb08cf24e140b25edf`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 8.1 MB (8066552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b63b9cfa04ea2fddf9f77730784c7c9d88ce669bad01dddd2d2d39bd974c2ab0`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
-		Size: 1.5 MB (1536259 bytes)  
+	-	`sha256:ca6be2f6e4f7fd8a411bc9aca02908c5f85ef93135635076c472aeb0fd4fc19a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
+		Size: 1.2 MB (1197437 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4d4901e97930608675e18f3c697d18b41c25fa826ca92d2f77de51c849181ee`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
+	-	`sha256:0c782997ab8d20cd8414324d157c16473aec585e37da6844640d09f7971baa4a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad55d964ba31384aa08c4f0852afcc422034e98d9ea7447e0980b86460278ee`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:80de04b1dde5e807259e131e53d7b29d615f1622ed552cda9ee408fc1e5adac1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
+		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f1062819a6dea4185dc9389a1dfac6381d85db68b82366c44e6fe083d90f99a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:46 GMT  
-		Size: 124.3 MB (124285241 bytes)  
+	-	`sha256:255fee29a793ba23d3cbb1be2c36a3f5f4f442435daef5b35c53c916d894a4a0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:49 GMT  
+		Size: 121.6 MB (121643104 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f3e59aac1998a682544ec51971ce6d2088ba900ebf4e80188c4604ffd2b28dc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:44 GMT  
+	-	`sha256:7dd89e437124c61a2ee1cef0f7d306a1b9a0be655fb891242e1400c7768cd3db`  
+		Last Modified: Sat, 19 Dec 2026 02:31:46 GMT  
 		Size: 21.5 KB (21506 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac6e3ea80c4eb787934b29fca0c330375e2bc51a0af49b13a596b40fed486279`  
-		Last Modified: Wed, 16 Dec 2026 00:55:44 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:7cad4b24437cd51fa7dfd7b8bba9f005fbbc71f67ef16e7aecbfec46f68eea31`  
+		Last Modified: Sat, 19 Dec 2026 02:31:46 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a517b239d6097133b1adbbb19fa1760239ce6c3fdd4dec7a1519a1e2b421c13`  
-		Last Modified: Wed, 16 Dec 2026 00:55:45 GMT  
-		Size: 183.0 B  
+	-	`sha256:b17f3ec8d5cb63fbc1e6a2ce6cf9bbf4a6416c646dc9d06e5f33a1492e82a6fa`  
+		Last Modified: Sat, 19 Dec 2026 02:31:47 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:80e49072fb3b588b6e0f3313ac715a4caa55188d53a8d055f6dcaac042e576a0
+$ docker pull postgres@sha256:bdb0b0bfc0ba86607fc3fe1d8442381b11bd520bd5511eb35b87777b46691faf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6654882 bytes)**  
+-	Total Size: **6.7 MB (6654926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70ba50f5ed2b104dc56a1dff17e8d145ac3d8c69c6ac2be3b6fa7c2cee8a2ad5`
+-	Image ID: `sha256:519ad61b4aee7fe02710e22b2dbbb57b01b34eea0f72dff87c510a8fc786d915`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d8f99cf511255102cce0e74d789a6da644049aa0b2631f5df4cb65740f1333a8`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 6.6 MB (6604870 bytes)  
+	-	`sha256:027b8e1bacb635fa08909f74fb3c68bfe3ac0254d8650b47439eb114c50fe098`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 6.6 MB (6604922 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8168ec34d5a11225a8bc3a2c8be7feaced3150dae745888ed7d4b12636768161`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 50.0 KB (50012 bytes)  
+	-	`sha256:73f3cbd91e7aeef069095196c99deeb472dd18cbf8fb7d0450c2ad9b3685851e`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 50.0 KB (50004 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19-bookworm` - linux; arm variant v7
@@ -52831,137 +52831,137 @@ $ docker pull postgres@sha256:d4832ea410f29133bdd8439e0c0923e36d5d081397f675e189
 ### `postgres:19-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:09f301843d986c51e325f36d5688981c890d4c25c1fc679f9e8f5952b9863ea9
+$ docker pull postgres@sha256:6302e8592237309493691b6730d52d7e08fba5d6ff4cf7956c3b59bb47aaa159
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **110.5 MB (110492724 bytes)**  
+-	Total Size: **101.3 MB (101336686 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aeac7cb4251629abb0f22b6e0f2b1a4a92adbcc71fba16143bb08e4b0878b289`
+-	Image ID: `sha256:7092f4e9a88235313e2cd65566d9b76842f46ed44d8e336ab354df5a3c7a725c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:54:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:00 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:46 GMT
+# Sat, 19 Dec 2026 02:31:05 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:31:13 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:31:13 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:20 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PG_VERSION=19.0-2.pgdg12+1
-# Wed, 16 Dec 2026 01:03:55 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a586c27a3a32fa6906daed13d245e284fffa359286b3512e558aae825a1f871f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:b9e73a1b76d6c873f528d3d73c3194b6413736d69cd9dc040de28c6bbafd9ec0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:197b7486dd434ebc00e5afa553ae9ce8e51f64c795c8af07a0335ce01512ff71`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 5.0 MB (4966160 bytes)  
+	-	`sha256:57736937189f2d87fc31d304a0aaa32b8d8de9f2d6738f914900088d0745c59e`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.0 MB (4966161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e18df29dd8433d2d98dda3261d9c6f1f7953bdcdab4592d7b08b701d50c2c96`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.2 MB (1219596 bytes)  
+	-	`sha256:b58c99a834015d040af626428dd011ee52c543f3a44fab55b3a8fe8f41470342`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.2 MB (1219608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3690f08a6db50d1ca79b9af4386a1b4dd0417551137df813b88a616da7a6ea65`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 13.5 MB (13454929 bytes)  
+	-	`sha256:eb30c1c7f7dd02a52aeed718e1a1b52ac30d779b1d9b7602e303de104230c513`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.1 MB (8066565 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:556ddc416d8b44ed58366869e58956e30432601ea1c8054d92d7b88b2f5028d1`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
-		Size: 1.5 MB (1457368 bytes)  
+	-	`sha256:41fc75a12b17f66cd4b8e854d97aec1bbcfe2ec5fff37b22782f3d2f7e5224b9`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 1.1 MB (1138415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fe9fce1161effe480d60b4518b45103a41860d106bd24c2d7219a714d419420`  
-		Last Modified: Wed, 16 Dec 2026 00:58:20 GMT  
+	-	`sha256:dc676be4daf46e745b2225f7b27978efe169d5e590af8a50176bb25f7933a102`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5109849133e6d71d3ca6a8d5f12304fd8dbe62d9e34aff168b394472c2565b55`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:3b49b49f8241be06f8ca06cd7344ecbd60e455b8c98959b3e245fa0389495d23`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4abc483927eca0e3066ff5ea81c2c15f28e58e8c4cae4225ed17dd9106be7e4`  
-		Last Modified: Wed, 16 Dec 2026 01:04:16 GMT  
-		Size: 60.1 MB (60123014 bytes)  
+	-	`sha256:18683aa61c861eebe56d834420871265816b933a35d26148d1584b99e17ff1b9`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 56.7 MB (56670969 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66c5cbb8b83ba42226eab4fbaeff11210e16d54bd961224caab076f2e76bda92`  
-		Last Modified: Wed, 16 Dec 2026 01:04:14 GMT  
-		Size: 21.5 KB (21509 bytes)  
+	-	`sha256:4bebb01c92a7b88803a5415109d6fdb0bac99506d08ded5f6f6cf46c2b540a5e`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.5 KB (21508 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a2afb2565f82dc563410124ab3fd8321411e2bdb0ce2091d2c15cbd26d11b38`  
-		Last Modified: Wed, 16 Dec 2026 01:04:14 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:61bb6fed2d0e9df9d8aa4b65e8e310156979eab5425acdea3e189f56f9404f5a`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b704ce169fcabe1797f86823aa6ba83d442fb058161d3aebfb9cffc340af941f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:15 GMT  
-		Size: 184.0 B  
+	-	`sha256:c90f6a89c07570a3a334773f50001b370a125715d304d0ac61e602507ab560d1`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:6cf0b550a0b8a62d6ff50856c273a78fc645f10db7655593db51216fb6d26e26
+$ docker pull postgres@sha256:e6b47cc84f546be1785bebe3bcb6400d0183709638eb79b77c183ac0a17748fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5845516 bytes)**  
+-	Total Size: **5.8 MB (5780061 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e5be2968e5c3ea20ee8e870deff23a36cacb2e11d624bb0e189afe0f0a8c6109`
+-	Image ID: `sha256:3250792901d0783ebbac2201ae3639604a01e29e034a403d1f6cbcc47a04f554`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e2698d69ccb12c852eb5e0fda5eae8d24bf73f3c08fbf9e2758a658839e21e7`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 5.8 MB (5795553 bytes)  
+	-	`sha256:c00d21e2abeead1d5fba5b52abc8f3610dba1fa4742bde70bf5941860d5bd858`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.7 MB (5730106 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b6412364555c732c3d792e67d3c8a48e69b51bfaca0dd2f1f9ed3917349a01a9`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 50.0 KB (49963 bytes)  
+	-	`sha256:9b3cd7b917fbe61b064efc8e6c167679cbcc0673e5290c8bbc96154b08aaded0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 50.0 KB (49955 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19-bookworm` - linux; ppc64le
@@ -53103,7 +53103,7 @@ $ docker pull postgres@sha256:9857f2e50ffdccb82b798d3db85691cee3dde41c6232b5b05f
 ## `postgres:19-trixie`
 
 ```console
-$ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c9270984041e274027
+$ docker pull postgres@sha256:20b384dbfbfa8097f8714aac02995252948d22b8592121637f3dac525d031752
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -53128,137 +53128,137 @@ $ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c927
 ### `postgres:19-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372
+$ docker pull postgres@sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **179.1 MB (179136157 bytes)**  
+-	Total Size: **170.0 MB (169972229 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a74a5e6d9036770350c0f8083ffe5f4b21381453146a1cdde097f41f5572d657`
+-	Image ID: `sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:14 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07f747268f9e6443a2ab3a4dbcd74197edd46a75c3600ca1cc301e1cd617dec2`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b8e217135b303db13b0f7c1f95c2a6a79020ceefc2217186ba03843b868cc16`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6443001 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bba2d59ed0793625975cbfb123b32342da66d5cf5c88749cb634ed9134f6ce2d`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 4.2 MB (4233412 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48582dfe3c3a045c8ddb68eeaf2241fa9cf2540652ded95c084a10148ad709e5`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 14.1 MB (14128032 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19774180753e1b758b1aeecd9fabd58a37bc98c29dbddebea0fa7fe8ef26821c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 1.7 MB (1671515 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57c278cd3c2800789693ada5e5fdc0106ef959cfdef354b22eea1fa2c30ea733`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6ce114670a8ec505fefa19ea6583fbcff7b3accbf1a3dd629b35f27c226bae7`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 3.1 KB (3146 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6c01c6919b29b8f7878e0ef7b6796eaf6a3694b12ace780271f564faa74265c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:15 GMT  
-		Size: 122.8 MB (122785471 bytes)  
+	-	`sha256:bedcd3df2fb7529bd40b2d493645bd174b99d1b2c61b17de282b6d6ffe1e57a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:25 GMT  
+		Size: 122.8 MB (122785068 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d015c76f7a5d66e0cc588a7c0c541366d37f4d8dc3d6101c920dc829a6b11d8a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
-		Size: 21.6 KB (21602 bytes)  
+	-	`sha256:0dfbc1cd1ed6bb617414cdc72148e983fd03c72995f8200d08b42bb9cb9e3f0a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 21.6 KB (21605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49a8e5355b45f9e7f7c71af443c9f3df7fcc68755d6b6063df629dae400653fc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
+	-	`sha256:d2389964a5f5674347526774db0f6755f48499c2fbe21dd08bcf8b4476b3a4b3`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
 		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e77788ac02bc576cf71f88c3357104a225bdddd70122b935e8be412955f43a63`  
-		Last Modified: Wed, 16 Dec 2026 00:55:14 GMT  
-		Size: 184.0 B  
+	-	`sha256:9a64aceb311e0866edcb9092205eb9aa46a59c82ec834eb2baf6f9eb00a7afec`  
+		Last Modified: Sat, 19 Dec 2026 02:31:24 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:2ab418e0ee765cd560886d5a3555da43192e5a5f273dd316c7f1c68792b4c451
+$ docker pull postgres@sha256:5749de7593762f0e2574b99390d161bcb7e16139c1d126bbf4388dd0bac0c79b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6448066 bytes)**  
+-	Total Size: **6.4 MB (6448130 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41fa4633c5ec25811dbaf6f027f49a662057c0f7b7894253a58a84d139b9e158`
+-	Image ID: `sha256:4c6ce1972effbac991cd64d9a1519489727332c1bcf3a1458be4a3ec1b12dee0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:70fd91b8255cad0c775410f6222b805b1bab2c1f423cceadd29726f51fb6d5c6`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6397164 bytes)  
+	-	`sha256:fb6e144a332203e4687c0cc53844f2c155a13907a19dc4a72b0749ad713d8b19`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6397236 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:af9dab86c68d8592cbad4c8c9d195a923167ba6b51202526b9164c69fd8fc98a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 50.9 KB (50902 bytes)  
+	-	`sha256:12351a210c99ef8bd3a0f0029a053cb1d8e3390fabd51db7efea90b54d4562c1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 50.9 KB (50894 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19-trixie` - linux; arm variant v5
@@ -53672,137 +53672,137 @@ $ docker pull postgres@sha256:ea14b897cf3cc6a4517d98a822fb841b509c211686b6562f46
 ### `postgres:19-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:915993c95f517eb203aa500b9694c899ca25a32b8072093ec9dd60a5e7975f4b
+$ docker pull postgres@sha256:ebfdc9dd35ede4e5c25b72c0367c519bb7aa8130041f69f59c5baf7cb80ada0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **113.3 MB (113330363 bytes)**  
+-	Total Size: **104.6 MB (104627773 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5e96c4fbc6f783477b15cbbec643cdd0c5947d6ad8c10fec57996dde742b49b`
+-	Image ID: `sha256:46aacb4e127cf9a0c7feb456ac7df43d70a05ba6146bde4dd77a7b3c6012f9c6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:51 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:40 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:19c75428322eb982e961f72446ff8442e37126a1e1e103815bb28fd1d921e5e2`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:2fcfc4f1d0ce1ccfb40488e000b7741c9c765bdbee078a4d057e8c6bd2e94398`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 6.6 MB (6631589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:ebc9c0170866affae89729a4e366e94b69fbffd6b05106f4aeb5995cc2f7123a`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.2 MB (1230330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:76b150706474fc2720b99386a4e089560083da0d5ffc9162f4685f03cf842228`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.2 MB (8207909 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:7c88584d5eca6e5da6bf29afee378409bf45a759e7ac319ee26da88892a1220d`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:56cd76645c8885461893d0152046a0fe2d76864fc559b988a44077b3dbc9c9bf`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:d6e92992ba1622fc74a4a0d9e448c6b0e21f9aad2363158a161b7326417b9af5`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b861349c12e4f58a24702e2547eba10526320f92acd081f467db031c169d7f7`  
-		Last Modified: Wed, 16 Dec 2026 01:03:57 GMT  
-		Size: 55.8 MB (55771737 bytes)  
+	-	`sha256:cf165bbd85e3047e67b8db5205255817c5a2716a57ec0b4b430f20f37afbc033`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 55.8 MB (55771111 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27a9c6e384e33972d24e8b88b1be6a3ce725ec4bb0b1f77f0dcaf3f625fe9395`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 21.6 KB (21603 bytes)  
+	-	`sha256:4792d5b10956d686ce4e26f6fe4cc99429f1567fd88dd86621ab93276c1dcb1b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.6 KB (21606 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972d515487e2c4175f1679d713dc98de3aecfc82d59e2367597cd268635a0de1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
+	-	`sha256:591ffa27dcd443ba892b395d4421c1d3e06a48f24d7034754437b2f77361abed`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1188b765838d1120ac5cde045048824cb85b60b271e789a8007d20ea05be8521`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 184.0 B  
+	-	`sha256:9ea5484edf89f6ddd0e93de27cc1e97d1f979700d45d99b88321a37046c2a2bc`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:d9a15f38af7c006c5a38507fe89aab42affd105ab105326a874ce5265e7ab188
+$ docker pull postgres@sha256:bf23d38359802963def98a9717c670f2aee26aa2af333eed883ee0a4b1674078
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5576241 bytes)**  
+-	Total Size: **5.6 MB (5576305 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:381cda036274e1ae709729fa98458ab77c37485257c5ce91e1c42437f76775ad`
+-	Image ID: `sha256:5b4e99bcad4f5ae96272e7fbb306f94880dfd68b46bca72ca38d613afbf5f95c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eabf7ea89f2717f9ebfb64c0954845d8b0831e04a501670664221273493350c4`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 5.5 MB (5525403 bytes)  
+	-	`sha256:a1dfb71ecef385fb2562bb91a87ff6d28ab9bad24d134e45522b93eb5515b209`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.5 MB (5525475 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1485c738769a9e8074a73ae9251df7c9e320fd9119bfea9ecde7ffd13b35bb00`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 50.8 KB (50838 bytes)  
+	-	`sha256:895c5287534cd753f912ad53efea4aeb5cf7885722988b76201c512bcee509b0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 50.8 KB (50830 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19-trixie` - linux; ppc64le
@@ -54216,7 +54216,7 @@ $ docker pull postgres@sha256:94c7a4ce638deee8bc5a79f153bcd43855541b8b25a292e0bc
 ## `postgres:19.0`
 
 ```console
-$ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c9270984041e274027
+$ docker pull postgres@sha256:20b384dbfbfa8097f8714aac02995252948d22b8592121637f3dac525d031752
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -54241,137 +54241,137 @@ $ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c927
 ### `postgres:19.0` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372
+$ docker pull postgres@sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **179.1 MB (179136157 bytes)**  
+-	Total Size: **170.0 MB (169972229 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a74a5e6d9036770350c0f8083ffe5f4b21381453146a1cdde097f41f5572d657`
+-	Image ID: `sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:14 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07f747268f9e6443a2ab3a4dbcd74197edd46a75c3600ca1cc301e1cd617dec2`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b8e217135b303db13b0f7c1f95c2a6a79020ceefc2217186ba03843b868cc16`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6443001 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bba2d59ed0793625975cbfb123b32342da66d5cf5c88749cb634ed9134f6ce2d`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 4.2 MB (4233412 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48582dfe3c3a045c8ddb68eeaf2241fa9cf2540652ded95c084a10148ad709e5`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 14.1 MB (14128032 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19774180753e1b758b1aeecd9fabd58a37bc98c29dbddebea0fa7fe8ef26821c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 1.7 MB (1671515 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57c278cd3c2800789693ada5e5fdc0106ef959cfdef354b22eea1fa2c30ea733`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6ce114670a8ec505fefa19ea6583fbcff7b3accbf1a3dd629b35f27c226bae7`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 3.1 KB (3146 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6c01c6919b29b8f7878e0ef7b6796eaf6a3694b12ace780271f564faa74265c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:15 GMT  
-		Size: 122.8 MB (122785471 bytes)  
+	-	`sha256:bedcd3df2fb7529bd40b2d493645bd174b99d1b2c61b17de282b6d6ffe1e57a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:25 GMT  
+		Size: 122.8 MB (122785068 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d015c76f7a5d66e0cc588a7c0c541366d37f4d8dc3d6101c920dc829a6b11d8a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
-		Size: 21.6 KB (21602 bytes)  
+	-	`sha256:0dfbc1cd1ed6bb617414cdc72148e983fd03c72995f8200d08b42bb9cb9e3f0a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 21.6 KB (21605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49a8e5355b45f9e7f7c71af443c9f3df7fcc68755d6b6063df629dae400653fc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
+	-	`sha256:d2389964a5f5674347526774db0f6755f48499c2fbe21dd08bcf8b4476b3a4b3`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
 		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e77788ac02bc576cf71f88c3357104a225bdddd70122b935e8be412955f43a63`  
-		Last Modified: Wed, 16 Dec 2026 00:55:14 GMT  
-		Size: 184.0 B  
+	-	`sha256:9a64aceb311e0866edcb9092205eb9aa46a59c82ec834eb2baf6f9eb00a7afec`  
+		Last Modified: Sat, 19 Dec 2026 02:31:24 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19.0` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:2ab418e0ee765cd560886d5a3555da43192e5a5f273dd316c7f1c68792b4c451
+$ docker pull postgres@sha256:5749de7593762f0e2574b99390d161bcb7e16139c1d126bbf4388dd0bac0c79b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6448066 bytes)**  
+-	Total Size: **6.4 MB (6448130 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41fa4633c5ec25811dbaf6f027f49a662057c0f7b7894253a58a84d139b9e158`
+-	Image ID: `sha256:4c6ce1972effbac991cd64d9a1519489727332c1bcf3a1458be4a3ec1b12dee0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:70fd91b8255cad0c775410f6222b805b1bab2c1f423cceadd29726f51fb6d5c6`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6397164 bytes)  
+	-	`sha256:fb6e144a332203e4687c0cc53844f2c155a13907a19dc4a72b0749ad713d8b19`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6397236 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:af9dab86c68d8592cbad4c8c9d195a923167ba6b51202526b9164c69fd8fc98a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 50.9 KB (50902 bytes)  
+	-	`sha256:12351a210c99ef8bd3a0f0029a053cb1d8e3390fabd51db7efea90b54d4562c1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 50.9 KB (50894 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19.0` - linux; arm variant v5
@@ -54785,137 +54785,137 @@ $ docker pull postgres@sha256:ea14b897cf3cc6a4517d98a822fb841b509c211686b6562f46
 ### `postgres:19.0` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:915993c95f517eb203aa500b9694c899ca25a32b8072093ec9dd60a5e7975f4b
+$ docker pull postgres@sha256:ebfdc9dd35ede4e5c25b72c0367c519bb7aa8130041f69f59c5baf7cb80ada0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **113.3 MB (113330363 bytes)**  
+-	Total Size: **104.6 MB (104627773 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5e96c4fbc6f783477b15cbbec643cdd0c5947d6ad8c10fec57996dde742b49b`
+-	Image ID: `sha256:46aacb4e127cf9a0c7feb456ac7df43d70a05ba6146bde4dd77a7b3c6012f9c6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:51 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:40 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:19c75428322eb982e961f72446ff8442e37126a1e1e103815bb28fd1d921e5e2`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:2fcfc4f1d0ce1ccfb40488e000b7741c9c765bdbee078a4d057e8c6bd2e94398`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 6.6 MB (6631589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:ebc9c0170866affae89729a4e366e94b69fbffd6b05106f4aeb5995cc2f7123a`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.2 MB (1230330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:76b150706474fc2720b99386a4e089560083da0d5ffc9162f4685f03cf842228`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.2 MB (8207909 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:7c88584d5eca6e5da6bf29afee378409bf45a759e7ac319ee26da88892a1220d`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:56cd76645c8885461893d0152046a0fe2d76864fc559b988a44077b3dbc9c9bf`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:d6e92992ba1622fc74a4a0d9e448c6b0e21f9aad2363158a161b7326417b9af5`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b861349c12e4f58a24702e2547eba10526320f92acd081f467db031c169d7f7`  
-		Last Modified: Wed, 16 Dec 2026 01:03:57 GMT  
-		Size: 55.8 MB (55771737 bytes)  
+	-	`sha256:cf165bbd85e3047e67b8db5205255817c5a2716a57ec0b4b430f20f37afbc033`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 55.8 MB (55771111 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27a9c6e384e33972d24e8b88b1be6a3ce725ec4bb0b1f77f0dcaf3f625fe9395`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 21.6 KB (21603 bytes)  
+	-	`sha256:4792d5b10956d686ce4e26f6fe4cc99429f1567fd88dd86621ab93276c1dcb1b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.6 KB (21606 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972d515487e2c4175f1679d713dc98de3aecfc82d59e2367597cd268635a0de1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
+	-	`sha256:591ffa27dcd443ba892b395d4421c1d3e06a48f24d7034754437b2f77361abed`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1188b765838d1120ac5cde045048824cb85b60b271e789a8007d20ea05be8521`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 184.0 B  
+	-	`sha256:9ea5484edf89f6ddd0e93de27cc1e97d1f979700d45d99b88321a37046c2a2bc`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19.0` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:d9a15f38af7c006c5a38507fe89aab42affd105ab105326a874ce5265e7ab188
+$ docker pull postgres@sha256:bf23d38359802963def98a9717c670f2aee26aa2af333eed883ee0a4b1674078
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5576241 bytes)**  
+-	Total Size: **5.6 MB (5576305 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:381cda036274e1ae709729fa98458ab77c37485257c5ce91e1c42437f76775ad`
+-	Image ID: `sha256:5b4e99bcad4f5ae96272e7fbb306f94880dfd68b46bca72ca38d613afbf5f95c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eabf7ea89f2717f9ebfb64c0954845d8b0831e04a501670664221273493350c4`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 5.5 MB (5525403 bytes)  
+	-	`sha256:a1dfb71ecef385fb2562bb91a87ff6d28ab9bad24d134e45522b93eb5515b209`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.5 MB (5525475 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1485c738769a9e8074a73ae9251df7c9e320fd9119bfea9ecde7ffd13b35bb00`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 50.8 KB (50838 bytes)  
+	-	`sha256:895c5287534cd753f912ad53efea4aeb5cf7885722988b76201c512bcee509b0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 50.8 KB (50830 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19.0` - linux; ppc64le
@@ -58176,7 +58176,7 @@ $ docker pull postgres@sha256:704e23f7ac8c4cdda8e371fd411acea1b12099061df558bff9
 ## `postgres:19.0-bookworm`
 
 ```console
-$ docker pull postgres@sha256:4a7c215292cef3a2bfa4c9340285d8009d0cb99a4781729a7733ef229b509be7
+$ docker pull postgres@sha256:b6dbb022a3832df5910dc1e70e02ac21439eac242e6e7a0e0efb9a4a2e79bc63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -58195,137 +58195,137 @@ $ docker pull postgres@sha256:4a7c215292cef3a2bfa4c9340285d8009d0cb99a4781729a77
 ### `postgres:19.0-bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:b18739933634c5e3dd70141a856b82a431f17be78cc9e9a1dd57eb4c8496802d
+$ docker pull postgres@sha256:f421e087ff12ad46b3e93ae17172e618f48084308185c87d187140ed3c0bc4ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.7 MB (173741273 bytes)**  
+-	Total Size: **165.0 MB (164979100 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b119c9d922d0aa0ba57f654246c9ba33b6f06a76ff39467c9383f97a3d1505b`
+-	Image ID: `sha256:9487e36582e594cc117587fd35a0c7ce4ca6e565607cefe7e0c6ce0cffa1c788`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:54:40 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:30:49 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:45 GMT
+# Sat, 19 Dec 2026 02:30:53 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:51 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:51 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:58 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:58 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_VERSION=19.0-2.pgdg12+1
-# Wed, 16 Dec 2026 00:55:19 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ff56af30f379057f85a906b221a0b28d932e251ee390ad32de5969a4f426998`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:41b1c5a9b9f0b5cdce26d7047a07ce04ef9342d79278ce69fb39244119972c6c`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:83bc6c55d5eb5a748754faa59f25f7a009041d53b11442294ab6c2151ca21977`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 4.5 MB (4534211 bytes)  
+	-	`sha256:6a1005bab8c6b26856915af74d1cd2e3018cc790622c8afb9154c82d31f60117`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 4.5 MB (4534323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:50c6029131ac643826fb91073a799f28be81b9a4d8e3aeb6f17cf9866c6c9464`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 1.3 MB (1251392 bytes)  
+	-	`sha256:0002b02093c6fc77c9c7c58df3b7491e6785bae7b20e1573d5ca2ff09e5fccd6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 1.3 MB (1251455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a7dad3f1e9dddaf725cb4a428a1e45c3fc8b34d3fc9546340de2d3194a991b0`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 13.9 MB (13853768 bytes)  
+	-	`sha256:f89ec649c3f950d8049c0985c900905bfc7cf9f183827dcb08cf24e140b25edf`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 8.1 MB (8066552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b63b9cfa04ea2fddf9f77730784c7c9d88ce669bad01dddd2d2d39bd974c2ab0`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
-		Size: 1.5 MB (1536259 bytes)  
+	-	`sha256:ca6be2f6e4f7fd8a411bc9aca02908c5f85ef93135635076c472aeb0fd4fc19a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
+		Size: 1.2 MB (1197437 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4d4901e97930608675e18f3c697d18b41c25fa826ca92d2f77de51c849181ee`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
+	-	`sha256:0c782997ab8d20cd8414324d157c16473aec585e37da6844640d09f7971baa4a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad55d964ba31384aa08c4f0852afcc422034e98d9ea7447e0980b86460278ee`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:80de04b1dde5e807259e131e53d7b29d615f1622ed552cda9ee408fc1e5adac1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
+		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f1062819a6dea4185dc9389a1dfac6381d85db68b82366c44e6fe083d90f99a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:46 GMT  
-		Size: 124.3 MB (124285241 bytes)  
+	-	`sha256:255fee29a793ba23d3cbb1be2c36a3f5f4f442435daef5b35c53c916d894a4a0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:49 GMT  
+		Size: 121.6 MB (121643104 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f3e59aac1998a682544ec51971ce6d2088ba900ebf4e80188c4604ffd2b28dc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:44 GMT  
+	-	`sha256:7dd89e437124c61a2ee1cef0f7d306a1b9a0be655fb891242e1400c7768cd3db`  
+		Last Modified: Sat, 19 Dec 2026 02:31:46 GMT  
 		Size: 21.5 KB (21506 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac6e3ea80c4eb787934b29fca0c330375e2bc51a0af49b13a596b40fed486279`  
-		Last Modified: Wed, 16 Dec 2026 00:55:44 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:7cad4b24437cd51fa7dfd7b8bba9f005fbbc71f67ef16e7aecbfec46f68eea31`  
+		Last Modified: Sat, 19 Dec 2026 02:31:46 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a517b239d6097133b1adbbb19fa1760239ce6c3fdd4dec7a1519a1e2b421c13`  
-		Last Modified: Wed, 16 Dec 2026 00:55:45 GMT  
-		Size: 183.0 B  
+	-	`sha256:b17f3ec8d5cb63fbc1e6a2ce6cf9bbf4a6416c646dc9d06e5f33a1492e82a6fa`  
+		Last Modified: Sat, 19 Dec 2026 02:31:47 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19.0-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:80e49072fb3b588b6e0f3313ac715a4caa55188d53a8d055f6dcaac042e576a0
+$ docker pull postgres@sha256:bdb0b0bfc0ba86607fc3fe1d8442381b11bd520bd5511eb35b87777b46691faf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6654882 bytes)**  
+-	Total Size: **6.7 MB (6654926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70ba50f5ed2b104dc56a1dff17e8d145ac3d8c69c6ac2be3b6fa7c2cee8a2ad5`
+-	Image ID: `sha256:519ad61b4aee7fe02710e22b2dbbb57b01b34eea0f72dff87c510a8fc786d915`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d8f99cf511255102cce0e74d789a6da644049aa0b2631f5df4cb65740f1333a8`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 6.6 MB (6604870 bytes)  
+	-	`sha256:027b8e1bacb635fa08909f74fb3c68bfe3ac0254d8650b47439eb114c50fe098`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 6.6 MB (6604922 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8168ec34d5a11225a8bc3a2c8be7feaced3150dae745888ed7d4b12636768161`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 50.0 KB (50012 bytes)  
+	-	`sha256:73f3cbd91e7aeef069095196c99deeb472dd18cbf8fb7d0450c2ad9b3685851e`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 50.0 KB (50004 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19.0-bookworm` - linux; arm variant v7
@@ -58603,137 +58603,137 @@ $ docker pull postgres@sha256:d4832ea410f29133bdd8439e0c0923e36d5d081397f675e189
 ### `postgres:19.0-bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:09f301843d986c51e325f36d5688981c890d4c25c1fc679f9e8f5952b9863ea9
+$ docker pull postgres@sha256:6302e8592237309493691b6730d52d7e08fba5d6ff4cf7956c3b59bb47aaa159
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **110.5 MB (110492724 bytes)**  
+-	Total Size: **101.3 MB (101336686 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aeac7cb4251629abb0f22b6e0f2b1a4a92adbcc71fba16143bb08e4b0878b289`
+-	Image ID: `sha256:7092f4e9a88235313e2cd65566d9b76842f46ed44d8e336ab354df5a3c7a725c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:54:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:00 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:46 GMT
+# Sat, 19 Dec 2026 02:31:05 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:31:13 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:31:13 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:20 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PG_VERSION=19.0-2.pgdg12+1
-# Wed, 16 Dec 2026 01:03:55 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a586c27a3a32fa6906daed13d245e284fffa359286b3512e558aae825a1f871f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:b9e73a1b76d6c873f528d3d73c3194b6413736d69cd9dc040de28c6bbafd9ec0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:197b7486dd434ebc00e5afa553ae9ce8e51f64c795c8af07a0335ce01512ff71`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 5.0 MB (4966160 bytes)  
+	-	`sha256:57736937189f2d87fc31d304a0aaa32b8d8de9f2d6738f914900088d0745c59e`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.0 MB (4966161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e18df29dd8433d2d98dda3261d9c6f1f7953bdcdab4592d7b08b701d50c2c96`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.2 MB (1219596 bytes)  
+	-	`sha256:b58c99a834015d040af626428dd011ee52c543f3a44fab55b3a8fe8f41470342`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.2 MB (1219608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3690f08a6db50d1ca79b9af4386a1b4dd0417551137df813b88a616da7a6ea65`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 13.5 MB (13454929 bytes)  
+	-	`sha256:eb30c1c7f7dd02a52aeed718e1a1b52ac30d779b1d9b7602e303de104230c513`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.1 MB (8066565 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:556ddc416d8b44ed58366869e58956e30432601ea1c8054d92d7b88b2f5028d1`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
-		Size: 1.5 MB (1457368 bytes)  
+	-	`sha256:41fc75a12b17f66cd4b8e854d97aec1bbcfe2ec5fff37b22782f3d2f7e5224b9`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 1.1 MB (1138415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fe9fce1161effe480d60b4518b45103a41860d106bd24c2d7219a714d419420`  
-		Last Modified: Wed, 16 Dec 2026 00:58:20 GMT  
+	-	`sha256:dc676be4daf46e745b2225f7b27978efe169d5e590af8a50176bb25f7933a102`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5109849133e6d71d3ca6a8d5f12304fd8dbe62d9e34aff168b394472c2565b55`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:3b49b49f8241be06f8ca06cd7344ecbd60e455b8c98959b3e245fa0389495d23`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4abc483927eca0e3066ff5ea81c2c15f28e58e8c4cae4225ed17dd9106be7e4`  
-		Last Modified: Wed, 16 Dec 2026 01:04:16 GMT  
-		Size: 60.1 MB (60123014 bytes)  
+	-	`sha256:18683aa61c861eebe56d834420871265816b933a35d26148d1584b99e17ff1b9`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 56.7 MB (56670969 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66c5cbb8b83ba42226eab4fbaeff11210e16d54bd961224caab076f2e76bda92`  
-		Last Modified: Wed, 16 Dec 2026 01:04:14 GMT  
-		Size: 21.5 KB (21509 bytes)  
+	-	`sha256:4bebb01c92a7b88803a5415109d6fdb0bac99506d08ded5f6f6cf46c2b540a5e`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.5 KB (21508 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a2afb2565f82dc563410124ab3fd8321411e2bdb0ce2091d2c15cbd26d11b38`  
-		Last Modified: Wed, 16 Dec 2026 01:04:14 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:61bb6fed2d0e9df9d8aa4b65e8e310156979eab5425acdea3e189f56f9404f5a`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b704ce169fcabe1797f86823aa6ba83d442fb058161d3aebfb9cffc340af941f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:15 GMT  
-		Size: 184.0 B  
+	-	`sha256:c90f6a89c07570a3a334773f50001b370a125715d304d0ac61e602507ab560d1`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19.0-bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:6cf0b550a0b8a62d6ff50856c273a78fc645f10db7655593db51216fb6d26e26
+$ docker pull postgres@sha256:e6b47cc84f546be1785bebe3bcb6400d0183709638eb79b77c183ac0a17748fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5845516 bytes)**  
+-	Total Size: **5.8 MB (5780061 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e5be2968e5c3ea20ee8e870deff23a36cacb2e11d624bb0e189afe0f0a8c6109`
+-	Image ID: `sha256:3250792901d0783ebbac2201ae3639604a01e29e034a403d1f6cbcc47a04f554`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e2698d69ccb12c852eb5e0fda5eae8d24bf73f3c08fbf9e2758a658839e21e7`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 5.8 MB (5795553 bytes)  
+	-	`sha256:c00d21e2abeead1d5fba5b52abc8f3610dba1fa4742bde70bf5941860d5bd858`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.7 MB (5730106 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b6412364555c732c3d792e67d3c8a48e69b51bfaca0dd2f1f9ed3917349a01a9`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 50.0 KB (49963 bytes)  
+	-	`sha256:9b3cd7b917fbe61b064efc8e6c167679cbcc0673e5290c8bbc96154b08aaded0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 50.0 KB (49955 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19.0-bookworm` - linux; ppc64le
@@ -58875,7 +58875,7 @@ $ docker pull postgres@sha256:9857f2e50ffdccb82b798d3db85691cee3dde41c6232b5b05f
 ## `postgres:19.0-trixie`
 
 ```console
-$ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c9270984041e274027
+$ docker pull postgres@sha256:20b384dbfbfa8097f8714aac02995252948d22b8592121637f3dac525d031752
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -58900,137 +58900,137 @@ $ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c927
 ### `postgres:19.0-trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372
+$ docker pull postgres@sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **179.1 MB (179136157 bytes)**  
+-	Total Size: **170.0 MB (169972229 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a74a5e6d9036770350c0f8083ffe5f4b21381453146a1cdde097f41f5572d657`
+-	Image ID: `sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:14 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07f747268f9e6443a2ab3a4dbcd74197edd46a75c3600ca1cc301e1cd617dec2`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b8e217135b303db13b0f7c1f95c2a6a79020ceefc2217186ba03843b868cc16`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6443001 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bba2d59ed0793625975cbfb123b32342da66d5cf5c88749cb634ed9134f6ce2d`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 4.2 MB (4233412 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48582dfe3c3a045c8ddb68eeaf2241fa9cf2540652ded95c084a10148ad709e5`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 14.1 MB (14128032 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19774180753e1b758b1aeecd9fabd58a37bc98c29dbddebea0fa7fe8ef26821c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 1.7 MB (1671515 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57c278cd3c2800789693ada5e5fdc0106ef959cfdef354b22eea1fa2c30ea733`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6ce114670a8ec505fefa19ea6583fbcff7b3accbf1a3dd629b35f27c226bae7`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 3.1 KB (3146 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6c01c6919b29b8f7878e0ef7b6796eaf6a3694b12ace780271f564faa74265c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:15 GMT  
-		Size: 122.8 MB (122785471 bytes)  
+	-	`sha256:bedcd3df2fb7529bd40b2d493645bd174b99d1b2c61b17de282b6d6ffe1e57a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:25 GMT  
+		Size: 122.8 MB (122785068 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d015c76f7a5d66e0cc588a7c0c541366d37f4d8dc3d6101c920dc829a6b11d8a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
-		Size: 21.6 KB (21602 bytes)  
+	-	`sha256:0dfbc1cd1ed6bb617414cdc72148e983fd03c72995f8200d08b42bb9cb9e3f0a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 21.6 KB (21605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49a8e5355b45f9e7f7c71af443c9f3df7fcc68755d6b6063df629dae400653fc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
+	-	`sha256:d2389964a5f5674347526774db0f6755f48499c2fbe21dd08bcf8b4476b3a4b3`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
 		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e77788ac02bc576cf71f88c3357104a225bdddd70122b935e8be412955f43a63`  
-		Last Modified: Wed, 16 Dec 2026 00:55:14 GMT  
-		Size: 184.0 B  
+	-	`sha256:9a64aceb311e0866edcb9092205eb9aa46a59c82ec834eb2baf6f9eb00a7afec`  
+		Last Modified: Sat, 19 Dec 2026 02:31:24 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19.0-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:2ab418e0ee765cd560886d5a3555da43192e5a5f273dd316c7f1c68792b4c451
+$ docker pull postgres@sha256:5749de7593762f0e2574b99390d161bcb7e16139c1d126bbf4388dd0bac0c79b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6448066 bytes)**  
+-	Total Size: **6.4 MB (6448130 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41fa4633c5ec25811dbaf6f027f49a662057c0f7b7894253a58a84d139b9e158`
+-	Image ID: `sha256:4c6ce1972effbac991cd64d9a1519489727332c1bcf3a1458be4a3ec1b12dee0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:70fd91b8255cad0c775410f6222b805b1bab2c1f423cceadd29726f51fb6d5c6`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6397164 bytes)  
+	-	`sha256:fb6e144a332203e4687c0cc53844f2c155a13907a19dc4a72b0749ad713d8b19`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6397236 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:af9dab86c68d8592cbad4c8c9d195a923167ba6b51202526b9164c69fd8fc98a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 50.9 KB (50902 bytes)  
+	-	`sha256:12351a210c99ef8bd3a0f0029a053cb1d8e3390fabd51db7efea90b54d4562c1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 50.9 KB (50894 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19.0-trixie` - linux; arm variant v5
@@ -59444,137 +59444,137 @@ $ docker pull postgres@sha256:ea14b897cf3cc6a4517d98a822fb841b509c211686b6562f46
 ### `postgres:19.0-trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:915993c95f517eb203aa500b9694c899ca25a32b8072093ec9dd60a5e7975f4b
+$ docker pull postgres@sha256:ebfdc9dd35ede4e5c25b72c0367c519bb7aa8130041f69f59c5baf7cb80ada0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **113.3 MB (113330363 bytes)**  
+-	Total Size: **104.6 MB (104627773 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5e96c4fbc6f783477b15cbbec643cdd0c5947d6ad8c10fec57996dde742b49b`
+-	Image ID: `sha256:46aacb4e127cf9a0c7feb456ac7df43d70a05ba6146bde4dd77a7b3c6012f9c6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:51 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:40 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:19c75428322eb982e961f72446ff8442e37126a1e1e103815bb28fd1d921e5e2`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:2fcfc4f1d0ce1ccfb40488e000b7741c9c765bdbee078a4d057e8c6bd2e94398`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 6.6 MB (6631589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:ebc9c0170866affae89729a4e366e94b69fbffd6b05106f4aeb5995cc2f7123a`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.2 MB (1230330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:76b150706474fc2720b99386a4e089560083da0d5ffc9162f4685f03cf842228`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.2 MB (8207909 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:7c88584d5eca6e5da6bf29afee378409bf45a759e7ac319ee26da88892a1220d`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:56cd76645c8885461893d0152046a0fe2d76864fc559b988a44077b3dbc9c9bf`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:d6e92992ba1622fc74a4a0d9e448c6b0e21f9aad2363158a161b7326417b9af5`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b861349c12e4f58a24702e2547eba10526320f92acd081f467db031c169d7f7`  
-		Last Modified: Wed, 16 Dec 2026 01:03:57 GMT  
-		Size: 55.8 MB (55771737 bytes)  
+	-	`sha256:cf165bbd85e3047e67b8db5205255817c5a2716a57ec0b4b430f20f37afbc033`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 55.8 MB (55771111 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27a9c6e384e33972d24e8b88b1be6a3ce725ec4bb0b1f77f0dcaf3f625fe9395`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 21.6 KB (21603 bytes)  
+	-	`sha256:4792d5b10956d686ce4e26f6fe4cc99429f1567fd88dd86621ab93276c1dcb1b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.6 KB (21606 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972d515487e2c4175f1679d713dc98de3aecfc82d59e2367597cd268635a0de1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
+	-	`sha256:591ffa27dcd443ba892b395d4421c1d3e06a48f24d7034754437b2f77361abed`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1188b765838d1120ac5cde045048824cb85b60b271e789a8007d20ea05be8521`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 184.0 B  
+	-	`sha256:9ea5484edf89f6ddd0e93de27cc1e97d1f979700d45d99b88321a37046c2a2bc`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:19.0-trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:d9a15f38af7c006c5a38507fe89aab42affd105ab105326a874ce5265e7ab188
+$ docker pull postgres@sha256:bf23d38359802963def98a9717c670f2aee26aa2af333eed883ee0a4b1674078
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5576241 bytes)**  
+-	Total Size: **5.6 MB (5576305 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:381cda036274e1ae709729fa98458ab77c37485257c5ce91e1c42437f76775ad`
+-	Image ID: `sha256:5b4e99bcad4f5ae96272e7fbb306f94880dfd68b46bca72ca38d613afbf5f95c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eabf7ea89f2717f9ebfb64c0954845d8b0831e04a501670664221273493350c4`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 5.5 MB (5525403 bytes)  
+	-	`sha256:a1dfb71ecef385fb2562bb91a87ff6d28ab9bad24d134e45522b93eb5515b209`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.5 MB (5525475 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1485c738769a9e8074a73ae9251df7c9e320fd9119bfea9ecde7ffd13b35bb00`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 50.8 KB (50838 bytes)  
+	-	`sha256:895c5287534cd753f912ad53efea4aeb5cf7885722988b76201c512bcee509b0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 50.8 KB (50830 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:19.0-trixie` - linux; ppc64le
@@ -62835,7 +62835,7 @@ $ docker pull postgres@sha256:704e23f7ac8c4cdda8e371fd411acea1b12099061df558bff9
 ## `postgres:bookworm`
 
 ```console
-$ docker pull postgres@sha256:4a7c215292cef3a2bfa4c9340285d8009d0cb99a4781729a7733ef229b509be7
+$ docker pull postgres@sha256:b6dbb022a3832df5910dc1e70e02ac21439eac242e6e7a0e0efb9a4a2e79bc63
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -62854,137 +62854,137 @@ $ docker pull postgres@sha256:4a7c215292cef3a2bfa4c9340285d8009d0cb99a4781729a77
 ### `postgres:bookworm` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:b18739933634c5e3dd70141a856b82a431f17be78cc9e9a1dd57eb4c8496802d
+$ docker pull postgres@sha256:f421e087ff12ad46b3e93ae17172e618f48084308185c87d187140ed3c0bc4ed
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **173.7 MB (173741273 bytes)**  
+-	Total Size: **165.0 MB (164979100 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9b119c9d922d0aa0ba57f654246c9ba33b6f06a76ff39467c9383f97a3d1505b`
+-	Image ID: `sha256:9487e36582e594cc117587fd35a0c7ce4ca6e565607cefe7e0c6ce0cffa1c788`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:54:40 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:30:49 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:45 GMT
+# Sat, 19 Dec 2026 02:30:53 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:51 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:51 GMT
+# Sat, 19 Dec 2026 02:31:00 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:58 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:58 GMT
+# Sat, 19 Dec 2026 02:31:03 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:55:01 GMT
+# Sat, 19 Dec 2026 02:31:07 GMT
 ENV PG_VERSION=19.0-2.pgdg12+1
-# Wed, 16 Dec 2026 00:55:19 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:55:20 GMT
+# Sat, 19 Dec 2026 02:31:23 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:b1dd3d113aab1041fd80cc61d9db7ffbc058f756bf46fc149a0d9aa8b85935f4`  
-		Last Modified: Tue, 24 Nov 2026 03:39:57 GMT  
-		Size: 28.2 MB (28247960 bytes)  
+	-	`sha256:4f533ded413922a274cb1da49863b31e97ccade8007d1238b7644a7534bc3200`  
+		Last Modified: Sat, 19 Dec 2026 01:16:14 GMT  
+		Size: 28.3 MB (28253783 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6ff56af30f379057f85a906b221a0b28d932e251ee390ad32de5969a4f426998`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 1.3 KB (1326 bytes)  
+	-	`sha256:41b1c5a9b9f0b5cdce26d7047a07ce04ef9342d79278ce69fb39244119972c6c`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 1.3 KB (1324 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:83bc6c55d5eb5a748754faa59f25f7a009041d53b11442294ab6c2151ca21977`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 4.5 MB (4534211 bytes)  
+	-	`sha256:6a1005bab8c6b26856915af74d1cd2e3018cc790622c8afb9154c82d31f60117`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 4.5 MB (4534323 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:50c6029131ac643826fb91073a799f28be81b9a4d8e3aeb6f17cf9866c6c9464`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 1.3 MB (1251392 bytes)  
+	-	`sha256:0002b02093c6fc77c9c7c58df3b7491e6785bae7b20e1573d5ca2ff09e5fccd6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 1.3 MB (1251455 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7a7dad3f1e9dddaf725cb4a428a1e45c3fc8b34d3fc9546340de2d3194a991b0`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 13.9 MB (13853768 bytes)  
+	-	`sha256:f89ec649c3f950d8049c0985c900905bfc7cf9f183827dcb08cf24e140b25edf`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 8.1 MB (8066552 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b63b9cfa04ea2fddf9f77730784c7c9d88ce669bad01dddd2d2d39bd974c2ab0`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
-		Size: 1.5 MB (1536259 bytes)  
+	-	`sha256:ca6be2f6e4f7fd8a411bc9aca02908c5f85ef93135635076c472aeb0fd4fc19a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
+		Size: 1.2 MB (1197437 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4d4901e97930608675e18f3c697d18b41c25fa826ca92d2f77de51c849181ee`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
+	-	`sha256:0c782997ab8d20cd8414324d157c16473aec585e37da6844640d09f7971baa4a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ad55d964ba31384aa08c4f0852afcc422034e98d9ea7447e0980b86460278ee`  
-		Last Modified: Wed, 16 Dec 2026 00:55:43 GMT  
-		Size: 3.1 KB (3141 bytes)  
+	-	`sha256:80de04b1dde5e807259e131e53d7b29d615f1622ed552cda9ee408fc1e5adac1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:45 GMT  
+		Size: 3.1 KB (3144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1f1062819a6dea4185dc9389a1dfac6381d85db68b82366c44e6fe083d90f99a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:46 GMT  
-		Size: 124.3 MB (124285241 bytes)  
+	-	`sha256:255fee29a793ba23d3cbb1be2c36a3f5f4f442435daef5b35c53c916d894a4a0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:49 GMT  
+		Size: 121.6 MB (121643104 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2f3e59aac1998a682544ec51971ce6d2088ba900ebf4e80188c4604ffd2b28dc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:44 GMT  
+	-	`sha256:7dd89e437124c61a2ee1cef0f7d306a1b9a0be655fb891242e1400c7768cd3db`  
+		Last Modified: Sat, 19 Dec 2026 02:31:46 GMT  
 		Size: 21.5 KB (21506 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac6e3ea80c4eb787934b29fca0c330375e2bc51a0af49b13a596b40fed486279`  
-		Last Modified: Wed, 16 Dec 2026 00:55:44 GMT  
-		Size: 6.2 KB (6170 bytes)  
+	-	`sha256:7cad4b24437cd51fa7dfd7b8bba9f005fbbc71f67ef16e7aecbfec46f68eea31`  
+		Last Modified: Sat, 19 Dec 2026 02:31:46 GMT  
+		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4a517b239d6097133b1adbbb19fa1760239ce6c3fdd4dec7a1519a1e2b421c13`  
-		Last Modified: Wed, 16 Dec 2026 00:55:45 GMT  
-		Size: 183.0 B  
+	-	`sha256:b17f3ec8d5cb63fbc1e6a2ce6cf9bbf4a6416c646dc9d06e5f33a1492e82a6fa`  
+		Last Modified: Sat, 19 Dec 2026 02:31:47 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:80e49072fb3b588b6e0f3313ac715a4caa55188d53a8d055f6dcaac042e576a0
+$ docker pull postgres@sha256:bdb0b0bfc0ba86607fc3fe1d8442381b11bd520bd5511eb35b87777b46691faf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.7 MB (6654882 bytes)**  
+-	Total Size: **6.7 MB (6654926 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:70ba50f5ed2b104dc56a1dff17e8d145ac3d8c69c6ac2be3b6fa7c2cee8a2ad5`
+-	Image ID: `sha256:519ad61b4aee7fe02710e22b2dbbb57b01b34eea0f72dff87c510a8fc786d915`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d8f99cf511255102cce0e74d789a6da644049aa0b2631f5df4cb65740f1333a8`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 6.6 MB (6604870 bytes)  
+	-	`sha256:027b8e1bacb635fa08909f74fb3c68bfe3ac0254d8650b47439eb114c50fe098`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 6.6 MB (6604922 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:8168ec34d5a11225a8bc3a2c8be7feaced3150dae745888ed7d4b12636768161`  
-		Last Modified: Wed, 16 Dec 2026 00:55:42 GMT  
-		Size: 50.0 KB (50012 bytes)  
+	-	`sha256:73f3cbd91e7aeef069095196c99deeb472dd18cbf8fb7d0450c2ad9b3685851e`  
+		Last Modified: Sat, 19 Dec 2026 02:31:44 GMT  
+		Size: 50.0 KB (50004 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:bookworm` - linux; arm variant v7
@@ -63262,137 +63262,137 @@ $ docker pull postgres@sha256:d4832ea410f29133bdd8439e0c0923e36d5d081397f675e189
 ### `postgres:bookworm` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:09f301843d986c51e325f36d5688981c890d4c25c1fc679f9e8f5952b9863ea9
+$ docker pull postgres@sha256:6302e8592237309493691b6730d52d7e08fba5d6ff4cf7956c3b59bb47aaa159
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **110.5 MB (110492724 bytes)**  
+-	Total Size: **101.3 MB (101336686 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:aeac7cb4251629abb0f22b6e0f2b1a4a92adbcc71fba16143bb08e4b0878b289`
+-	Image ID: `sha256:7092f4e9a88235313e2cd65566d9b76842f46ed44d8e336ab354df5a3c7a725c`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1795392000'
-# Wed, 16 Dec 2026 00:54:41 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'bookworm' '@1797552000'
+# Sat, 19 Dec 2026 02:31:00 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:46 GMT
+# Sat, 19 Dec 2026 02:31:05 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:31:13 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:52 GMT
+# Sat, 19 Dec 2026 02:31:13 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:55:00 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:20 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:20 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:55:03 GMT
+# Sat, 19 Dec 2026 02:31:21 GMT
 ENV PG_VERSION=19.0-2.pgdg12+1
-# Wed, 16 Dec 2026 01:03:55 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt bookworm-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:56 GMT
+# Sat, 19 Dec 2026 02:40:42 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:1cde02d171534450b668912ef8ef66ab259bfca33204cf933a2860bfd06fe63b`  
-		Last Modified: Tue, 24 Nov 2026 03:40:03 GMT  
-		Size: 29.2 MB (29239212 bytes)  
+	-	`sha256:ce502e81c411fea7dc8dc984a1aa077481403e8bf74efaf5e9f0ce2b6882a5f3`  
+		Last Modified: Sat, 19 Dec 2026 01:16:22 GMT  
+		Size: 29.2 MB (29242517 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a586c27a3a32fa6906daed13d245e284fffa359286b3512e558aae825a1f871f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:b9e73a1b76d6c873f528d3d73c3194b6413736d69cd9dc040de28c6bbafd9ec0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:197b7486dd434ebc00e5afa553ae9ce8e51f64c795c8af07a0335ce01512ff71`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 5.0 MB (4966160 bytes)  
+	-	`sha256:57736937189f2d87fc31d304a0aaa32b8d8de9f2d6738f914900088d0745c59e`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.0 MB (4966161 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3e18df29dd8433d2d98dda3261d9c6f1f7953bdcdab4592d7b08b701d50c2c96`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 1.2 MB (1219596 bytes)  
+	-	`sha256:b58c99a834015d040af626428dd011ee52c543f3a44fab55b3a8fe8f41470342`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.2 MB (1219608 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3690f08a6db50d1ca79b9af4386a1b4dd0417551137df813b88a616da7a6ea65`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 13.5 MB (13454929 bytes)  
+	-	`sha256:eb30c1c7f7dd02a52aeed718e1a1b52ac30d779b1d9b7602e303de104230c513`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.1 MB (8066565 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:556ddc416d8b44ed58366869e58956e30432601ea1c8054d92d7b88b2f5028d1`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
-		Size: 1.5 MB (1457368 bytes)  
+	-	`sha256:41fc75a12b17f66cd4b8e854d97aec1bbcfe2ec5fff37b22782f3d2f7e5224b9`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 1.1 MB (1138415 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3fe9fce1161effe480d60b4518b45103a41860d106bd24c2d7219a714d419420`  
-		Last Modified: Wed, 16 Dec 2026 00:58:20 GMT  
+	-	`sha256:dc676be4daf46e745b2225f7b27978efe169d5e590af8a50176bb25f7933a102`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5109849133e6d71d3ca6a8d5f12304fd8dbe62d9e34aff168b394472c2565b55`  
-		Last Modified: Wed, 16 Dec 2026 01:04:13 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:3b49b49f8241be06f8ca06cd7344ecbd60e455b8c98959b3e245fa0389495d23`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c4abc483927eca0e3066ff5ea81c2c15f28e58e8c4cae4225ed17dd9106be7e4`  
-		Last Modified: Wed, 16 Dec 2026 01:04:16 GMT  
-		Size: 60.1 MB (60123014 bytes)  
+	-	`sha256:18683aa61c861eebe56d834420871265816b933a35d26148d1584b99e17ff1b9`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 56.7 MB (56670969 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:66c5cbb8b83ba42226eab4fbaeff11210e16d54bd961224caab076f2e76bda92`  
-		Last Modified: Wed, 16 Dec 2026 01:04:14 GMT  
-		Size: 21.5 KB (21509 bytes)  
+	-	`sha256:4bebb01c92a7b88803a5415109d6fdb0bac99506d08ded5f6f6cf46c2b540a5e`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.5 KB (21508 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5a2afb2565f82dc563410124ab3fd8321411e2bdb0ce2091d2c15cbd26d11b38`  
-		Last Modified: Wed, 16 Dec 2026 01:04:14 GMT  
-		Size: 6.2 KB (6172 bytes)  
+	-	`sha256:61bb6fed2d0e9df9d8aa4b65e8e310156979eab5425acdea3e189f56f9404f5a`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 6.2 KB (6174 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b704ce169fcabe1797f86823aa6ba83d442fb058161d3aebfb9cffc340af941f`  
-		Last Modified: Wed, 16 Dec 2026 01:04:15 GMT  
-		Size: 184.0 B  
+	-	`sha256:c90f6a89c07570a3a334773f50001b370a125715d304d0ac61e602507ab560d1`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:bookworm` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:6cf0b550a0b8a62d6ff50856c273a78fc645f10db7655593db51216fb6d26e26
+$ docker pull postgres@sha256:e6b47cc84f546be1785bebe3bcb6400d0183709638eb79b77c183ac0a17748fa
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5845516 bytes)**  
+-	Total Size: **5.8 MB (5780061 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:e5be2968e5c3ea20ee8e870deff23a36cacb2e11d624bb0e189afe0f0a8c6109`
+-	Image ID: `sha256:3250792901d0783ebbac2201ae3639604a01e29e034a403d1f6cbcc47a04f554`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:7e2698d69ccb12c852eb5e0fda5eae8d24bf73f3c08fbf9e2758a658839e21e7`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 5.8 MB (5795553 bytes)  
+	-	`sha256:c00d21e2abeead1d5fba5b52abc8f3610dba1fa4742bde70bf5941860d5bd858`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.7 MB (5730106 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b6412364555c732c3d792e67d3c8a48e69b51bfaca0dd2f1f9ed3917349a01a9`  
-		Last Modified: Wed, 16 Dec 2026 01:04:12 GMT  
-		Size: 50.0 KB (49963 bytes)  
+	-	`sha256:9b3cd7b917fbe61b064efc8e6c167679cbcc0673e5290c8bbc96154b08aaded0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 50.0 KB (49955 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:bookworm` - linux; ppc64le
@@ -63534,7 +63534,7 @@ $ docker pull postgres@sha256:9857f2e50ffdccb82b798d3db85691cee3dde41c6232b5b05f
 ## `postgres:latest`
 
 ```console
-$ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c9270984041e274027
+$ docker pull postgres@sha256:20b384dbfbfa8097f8714aac02995252948d22b8592121637f3dac525d031752
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -63559,137 +63559,137 @@ $ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c927
 ### `postgres:latest` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372
+$ docker pull postgres@sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **179.1 MB (179136157 bytes)**  
+-	Total Size: **170.0 MB (169972229 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a74a5e6d9036770350c0f8083ffe5f4b21381453146a1cdde097f41f5572d657`
+-	Image ID: `sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:14 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07f747268f9e6443a2ab3a4dbcd74197edd46a75c3600ca1cc301e1cd617dec2`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b8e217135b303db13b0f7c1f95c2a6a79020ceefc2217186ba03843b868cc16`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6443001 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bba2d59ed0793625975cbfb123b32342da66d5cf5c88749cb634ed9134f6ce2d`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 4.2 MB (4233412 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48582dfe3c3a045c8ddb68eeaf2241fa9cf2540652ded95c084a10148ad709e5`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 14.1 MB (14128032 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19774180753e1b758b1aeecd9fabd58a37bc98c29dbddebea0fa7fe8ef26821c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 1.7 MB (1671515 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57c278cd3c2800789693ada5e5fdc0106ef959cfdef354b22eea1fa2c30ea733`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6ce114670a8ec505fefa19ea6583fbcff7b3accbf1a3dd629b35f27c226bae7`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 3.1 KB (3146 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6c01c6919b29b8f7878e0ef7b6796eaf6a3694b12ace780271f564faa74265c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:15 GMT  
-		Size: 122.8 MB (122785471 bytes)  
+	-	`sha256:bedcd3df2fb7529bd40b2d493645bd174b99d1b2c61b17de282b6d6ffe1e57a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:25 GMT  
+		Size: 122.8 MB (122785068 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d015c76f7a5d66e0cc588a7c0c541366d37f4d8dc3d6101c920dc829a6b11d8a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
-		Size: 21.6 KB (21602 bytes)  
+	-	`sha256:0dfbc1cd1ed6bb617414cdc72148e983fd03c72995f8200d08b42bb9cb9e3f0a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 21.6 KB (21605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49a8e5355b45f9e7f7c71af443c9f3df7fcc68755d6b6063df629dae400653fc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
+	-	`sha256:d2389964a5f5674347526774db0f6755f48499c2fbe21dd08bcf8b4476b3a4b3`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
 		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e77788ac02bc576cf71f88c3357104a225bdddd70122b935e8be412955f43a63`  
-		Last Modified: Wed, 16 Dec 2026 00:55:14 GMT  
-		Size: 184.0 B  
+	-	`sha256:9a64aceb311e0866edcb9092205eb9aa46a59c82ec834eb2baf6f9eb00a7afec`  
+		Last Modified: Sat, 19 Dec 2026 02:31:24 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:latest` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:2ab418e0ee765cd560886d5a3555da43192e5a5f273dd316c7f1c68792b4c451
+$ docker pull postgres@sha256:5749de7593762f0e2574b99390d161bcb7e16139c1d126bbf4388dd0bac0c79b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6448066 bytes)**  
+-	Total Size: **6.4 MB (6448130 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41fa4633c5ec25811dbaf6f027f49a662057c0f7b7894253a58a84d139b9e158`
+-	Image ID: `sha256:4c6ce1972effbac991cd64d9a1519489727332c1bcf3a1458be4a3ec1b12dee0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:70fd91b8255cad0c775410f6222b805b1bab2c1f423cceadd29726f51fb6d5c6`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6397164 bytes)  
+	-	`sha256:fb6e144a332203e4687c0cc53844f2c155a13907a19dc4a72b0749ad713d8b19`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6397236 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:af9dab86c68d8592cbad4c8c9d195a923167ba6b51202526b9164c69fd8fc98a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 50.9 KB (50902 bytes)  
+	-	`sha256:12351a210c99ef8bd3a0f0029a053cb1d8e3390fabd51db7efea90b54d4562c1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 50.9 KB (50894 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:latest` - linux; arm variant v5
@@ -64103,137 +64103,137 @@ $ docker pull postgres@sha256:ea14b897cf3cc6a4517d98a822fb841b509c211686b6562f46
 ### `postgres:latest` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:915993c95f517eb203aa500b9694c899ca25a32b8072093ec9dd60a5e7975f4b
+$ docker pull postgres@sha256:ebfdc9dd35ede4e5c25b72c0367c519bb7aa8130041f69f59c5baf7cb80ada0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **113.3 MB (113330363 bytes)**  
+-	Total Size: **104.6 MB (104627773 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5e96c4fbc6f783477b15cbbec643cdd0c5947d6ad8c10fec57996dde742b49b`
+-	Image ID: `sha256:46aacb4e127cf9a0c7feb456ac7df43d70a05ba6146bde4dd77a7b3c6012f9c6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:51 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:40 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:19c75428322eb982e961f72446ff8442e37126a1e1e103815bb28fd1d921e5e2`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:2fcfc4f1d0ce1ccfb40488e000b7741c9c765bdbee078a4d057e8c6bd2e94398`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 6.6 MB (6631589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:ebc9c0170866affae89729a4e366e94b69fbffd6b05106f4aeb5995cc2f7123a`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.2 MB (1230330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:76b150706474fc2720b99386a4e089560083da0d5ffc9162f4685f03cf842228`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.2 MB (8207909 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:7c88584d5eca6e5da6bf29afee378409bf45a759e7ac319ee26da88892a1220d`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:56cd76645c8885461893d0152046a0fe2d76864fc559b988a44077b3dbc9c9bf`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:d6e92992ba1622fc74a4a0d9e448c6b0e21f9aad2363158a161b7326417b9af5`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b861349c12e4f58a24702e2547eba10526320f92acd081f467db031c169d7f7`  
-		Last Modified: Wed, 16 Dec 2026 01:03:57 GMT  
-		Size: 55.8 MB (55771737 bytes)  
+	-	`sha256:cf165bbd85e3047e67b8db5205255817c5a2716a57ec0b4b430f20f37afbc033`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 55.8 MB (55771111 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27a9c6e384e33972d24e8b88b1be6a3ce725ec4bb0b1f77f0dcaf3f625fe9395`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 21.6 KB (21603 bytes)  
+	-	`sha256:4792d5b10956d686ce4e26f6fe4cc99429f1567fd88dd86621ab93276c1dcb1b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.6 KB (21606 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972d515487e2c4175f1679d713dc98de3aecfc82d59e2367597cd268635a0de1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
+	-	`sha256:591ffa27dcd443ba892b395d4421c1d3e06a48f24d7034754437b2f77361abed`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1188b765838d1120ac5cde045048824cb85b60b271e789a8007d20ea05be8521`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 184.0 B  
+	-	`sha256:9ea5484edf89f6ddd0e93de27cc1e97d1f979700d45d99b88321a37046c2a2bc`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:latest` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:d9a15f38af7c006c5a38507fe89aab42affd105ab105326a874ce5265e7ab188
+$ docker pull postgres@sha256:bf23d38359802963def98a9717c670f2aee26aa2af333eed883ee0a4b1674078
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5576241 bytes)**  
+-	Total Size: **5.6 MB (5576305 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:381cda036274e1ae709729fa98458ab77c37485257c5ce91e1c42437f76775ad`
+-	Image ID: `sha256:5b4e99bcad4f5ae96272e7fbb306f94880dfd68b46bca72ca38d613afbf5f95c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eabf7ea89f2717f9ebfb64c0954845d8b0831e04a501670664221273493350c4`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 5.5 MB (5525403 bytes)  
+	-	`sha256:a1dfb71ecef385fb2562bb91a87ff6d28ab9bad24d134e45522b93eb5515b209`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.5 MB (5525475 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1485c738769a9e8074a73ae9251df7c9e320fd9119bfea9ecde7ffd13b35bb00`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 50.8 KB (50838 bytes)  
+	-	`sha256:895c5287534cd753f912ad53efea4aeb5cf7885722988b76201c512bcee509b0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 50.8 KB (50830 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:latest` - linux; ppc64le
@@ -64647,7 +64647,7 @@ $ docker pull postgres@sha256:94c7a4ce638deee8bc5a79f153bcd43855541b8b25a292e0bc
 ## `postgres:trixie`
 
 ```console
-$ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c9270984041e274027
+$ docker pull postgres@sha256:20b384dbfbfa8097f8714aac02995252948d22b8592121637f3dac525d031752
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -64672,137 +64672,137 @@ $ docker pull postgres@sha256:063f4a764cad949f953a00cc1495682c3f4cffdf8412b2c927
 ### `postgres:trixie` - linux; amd64
 
 ```console
-$ docker pull postgres@sha256:daf0de86e8e4383cbd4ed02785a77d0e86968feb0610c6e928720394a5d1f372
+$ docker pull postgres@sha256:d455254c50c665d80688ad9e17f061fcb1ce9c317a213ef8a3816022f10efd81
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **179.1 MB (179136157 bytes)**  
+-	Total Size: **170.0 MB (169972229 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a74a5e6d9036770350c0f8083ffe5f4b21381453146a1cdde097f41f5572d657`
+-	Image ID: `sha256:aaedd39cfb96d19ad2b279709e36360b25a6e1fd6251e65979eb71d3e96dd021`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:07 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:19 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:14 GMT
+# Sat, 19 Dec 2026 02:30:25 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:21 GMT
+# Sat, 19 Dec 2026 02:30:32 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:27 GMT
+# Sat, 19 Dec 2026 02:30:37 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:30 GMT
+# Sat, 19 Dec 2026 02:30:40 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:30:41 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 00:54:47 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 00:54:48 GMT
+# Sat, 19 Dec 2026 02:30:59 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:40748add9f4f6f944f334cbfc286590d6e93f60fb06f6ee7ffa1b894080ad861`  
-		Last Modified: Tue, 24 Nov 2026 03:40:27 GMT  
-		Size: 29.8 MB (29842182 bytes)  
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:07f747268f9e6443a2ab3a4dbcd74197edd46a75c3600ca1cc301e1cd617dec2`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 1.3 KB (1324 bytes)  
+	-	`sha256:0347c1bf629e9ee8d97c909f5c30613e0f54147dce236120bec0b8a183eb8ebc`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 KB (1328 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5b8e217135b303db13b0f7c1f95c2a6a79020ceefc2217186ba03843b868cc16`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6443001 bytes)  
+	-	`sha256:1ad96e3d26bbf588bc3b392097271d321d47160636d4ada8a10705f2352fc40a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6443102 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:bba2d59ed0793625975cbfb123b32342da66d5cf5c88749cb634ed9134f6ce2d`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 4.2 MB (4233412 bytes)  
+	-	`sha256:dac87e3a267d6b22c3c512d60c71b366474ac2779e8bf6e29b4d45a892ec51b0`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 1.3 MB (1261762 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:48582dfe3c3a045c8ddb68eeaf2241fa9cf2540652ded95c084a10148ad709e5`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 14.1 MB (14128032 bytes)  
+	-	`sha256:3bf7f1cb790c4c7a2de71ebbfea307736cce8695617ca1b3620b6962886da9c9`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 8.2 MB (8207742 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:19774180753e1b758b1aeecd9fabd58a37bc98c29dbddebea0fa7fe8ef26821c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 1.7 MB (1671515 bytes)  
+	-	`sha256:d80ce70e30389e7dd6514d3504217e47f8fd1c5d40d0ce09223443c62ce0e8c4`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
+		Size: 1.3 MB (1312192 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:57c278cd3c2800789693ada5e5fdc0106ef959cfdef354b22eea1fa2c30ea733`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
+	-	`sha256:fb4ee8d51eafff00ddc714f2471ecc1d95889cb842a7bcdd877f1956a375a921`  
+		Last Modified: Sat, 19 Dec 2026 02:31:22 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d6ce114670a8ec505fefa19ea6583fbcff7b3accbf1a3dd629b35f27c226bae7`  
-		Last Modified: Wed, 16 Dec 2026 00:55:12 GMT  
-		Size: 3.1 KB (3146 bytes)  
+	-	`sha256:46f3d694b4cda45c64a9c6746189012f0c8918cc1e0be6294379757013e4880a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 3.1 KB (3142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e6c01c6919b29b8f7878e0ef7b6796eaf6a3694b12ace780271f564faa74265c`  
-		Last Modified: Wed, 16 Dec 2026 00:55:15 GMT  
-		Size: 122.8 MB (122785471 bytes)  
+	-	`sha256:bedcd3df2fb7529bd40b2d493645bd174b99d1b2c61b17de282b6d6ffe1e57a6`  
+		Last Modified: Sat, 19 Dec 2026 02:31:25 GMT  
+		Size: 122.8 MB (122785068 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d015c76f7a5d66e0cc588a7c0c541366d37f4d8dc3d6101c920dc829a6b11d8a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
-		Size: 21.6 KB (21602 bytes)  
+	-	`sha256:0dfbc1cd1ed6bb617414cdc72148e983fd03c72995f8200d08b42bb9cb9e3f0a`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
+		Size: 21.6 KB (21605 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:49a8e5355b45f9e7f7c71af443c9f3df7fcc68755d6b6063df629dae400653fc`  
-		Last Modified: Wed, 16 Dec 2026 00:55:13 GMT  
+	-	`sha256:d2389964a5f5674347526774db0f6755f48499c2fbe21dd08bcf8b4476b3a4b3`  
+		Last Modified: Sat, 19 Dec 2026 02:31:23 GMT  
 		Size: 6.2 KB (6172 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:e77788ac02bc576cf71f88c3357104a225bdddd70122b935e8be412955f43a63`  
-		Last Modified: Wed, 16 Dec 2026 00:55:14 GMT  
-		Size: 184.0 B  
+	-	`sha256:9a64aceb311e0866edcb9092205eb9aa46a59c82ec834eb2baf6f9eb00a7afec`  
+		Last Modified: Sat, 19 Dec 2026 02:31:24 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:2ab418e0ee765cd560886d5a3555da43192e5a5f273dd316c7f1c68792b4c451
+$ docker pull postgres@sha256:5749de7593762f0e2574b99390d161bcb7e16139c1d126bbf4388dd0bac0c79b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **6.4 MB (6448066 bytes)**  
+-	Total Size: **6.4 MB (6448130 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:41fa4633c5ec25811dbaf6f027f49a662057c0f7b7894253a58a84d139b9e158`
+-	Image ID: `sha256:4c6ce1972effbac991cd64d9a1519489727332c1bcf3a1458be4a3ec1b12dee0`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:70fd91b8255cad0c775410f6222b805b1bab2c1f423cceadd29726f51fb6d5c6`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 6.4 MB (6397164 bytes)  
+	-	`sha256:fb6e144a332203e4687c0cc53844f2c155a13907a19dc4a72b0749ad713d8b19`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 6.4 MB (6397236 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:af9dab86c68d8592cbad4c8c9d195a923167ba6b51202526b9164c69fd8fc98a`  
-		Last Modified: Wed, 16 Dec 2026 00:55:11 GMT  
-		Size: 50.9 KB (50902 bytes)  
+	-	`sha256:12351a210c99ef8bd3a0f0029a053cb1d8e3390fabd51db7efea90b54d4562c1`  
+		Last Modified: Sat, 19 Dec 2026 02:31:21 GMT  
+		Size: 50.9 KB (50894 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:trixie` - linux; arm variant v5
@@ -65216,137 +65216,137 @@ $ docker pull postgres@sha256:ea14b897cf3cc6a4517d98a822fb841b509c211686b6562f46
 ### `postgres:trixie` - linux; 386
 
 ```console
-$ docker pull postgres@sha256:915993c95f517eb203aa500b9694c899ca25a32b8072093ec9dd60a5e7975f4b
+$ docker pull postgres@sha256:ebfdc9dd35ede4e5c25b72c0367c519bb7aa8130041f69f59c5baf7cb80ada0c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **113.3 MB (113330363 bytes)**  
+-	Total Size: **104.6 MB (104627773 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a5e96c4fbc6f783477b15cbbec643cdd0c5947d6ad8c10fec57996dde742b49b`
+-	Image ID: `sha256:46aacb4e127cf9a0c7feb456ac7df43d70a05ba6146bde4dd77a7b3c6012f9c6`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["postgres"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'i386' out/ 'trixie' '@1795392000'
-# Wed, 16 Dec 2026 00:54:17 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'i386' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 02:30:51 GMT
 RUN set -eux; 	groupadd -r postgres --gid=999; 	useradd -r -g postgres --uid=999 --home-dir=/var/lib/postgresql --shell=/bin/bash postgres; 		install --verbose --directory --owner postgres --group postgres --mode 1777 /var/lib/postgresql; 		install --verbose --directory --owner postgres --group postgres --mode 3777 /run/postgresql; 		mkdir -p /usr/local/lib/tmpfiles.d; 	printf '%s\n' 		'd /var/lib/postgresql 1777 postgres postgres' 		'd /run/postgresql 3777 postgres postgres' 		> /usr/local/lib/tmpfiles.d/postgresql-common.conf # buildkit
-# Wed, 16 Dec 2026 00:54:23 GMT
+# Sat, 19 Dec 2026 02:30:58 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		gnupg 		less 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 ENV GOSU_VERSION=1.20
-# Wed, 16 Dec 2026 00:54:31 GMT
+# Sat, 19 Dec 2026 02:31:06 GMT
 RUN set -eux; 	savedAptMark="$(apt-mark showmanual)"; 	apt-get update; 	apt-get install -y --no-install-recommends ca-certificates wget; 	rm -rf /var/lib/apt/lists/*; 	dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 	apt-mark auto '.*' > /dev/null; 	[ -z "$savedAptMark" ] || apt-mark manual $savedAptMark > /dev/null; 	apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false; 	chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 RUN set -eux; 	if [ -f /etc/dpkg/dpkg.cfg.d/docker ]; then 		grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 		sed -ri '/\/usr\/share\/locale/d' /etc/dpkg/dpkg.cfg.d/docker; 		! grep -q '/usr/share/locale' /etc/dpkg/dpkg.cfg.d/docker; 	fi; 	apt-get update; apt-get install -y --no-install-recommends locales; rm -rf /var/lib/apt/lists/*; 	echo 'en_US.UTF-8 UTF-8' >> /etc/locale.gen; 	locale-gen; 	locale -a | grep 'en_US.utf8' # buildkit
-# Wed, 16 Dec 2026 00:54:39 GMT
+# Sat, 19 Dec 2026 02:31:12 GMT
 ENV LANG=en_US.utf8
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		libnss-wrapper 		xz-utils 		zstd 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:16 GMT
 RUN mkdir /docker-entrypoint-initdb.d # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 RUN set -ex; 	key='B97B0AFCAA1A47F044F244A07FCC7D46ACCC4CF8'; 	export GNUPGHOME="$(mktemp -d)"; 	mkdir -p /usr/local/share/keyrings/; 	gpg --batch --keyserver keyserver.ubuntu.com --recv-keys "$key"; 	gpg --batch --export --armor "$key" > /usr/local/share/keyrings/postgres.gpg.asc; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" # buildkit
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_MAJOR=19
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/lib/postgresql/19/bin
-# Wed, 16 Dec 2026 00:54:43 GMT
+# Sat, 19 Dec 2026 02:31:17 GMT
 ENV PG_VERSION=19.0-2.pgdg13+1
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:40 GMT
 RUN set -ex; 		export PYTHONDONTWRITEBYTECODE=1; 		dpkgArch="$(dpkg --print-architecture)"; 	aptRepo="[ signed-by=/usr/local/share/keyrings/postgres.gpg.asc ] http://apt.postgresql.org/pub/repos/apt trixie-pgdg main $PG_MAJOR"; 	case "$dpkgArch" in 		amd64 | arm64 | loong64 | ppc64el) 			echo "deb $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 			apt-get update; 			;; 		*) 			echo "deb-src $aptRepo" > /etc/apt/sources.list.d/pgdg.list; 						savedAptMark="$(apt-mark showmanual)"; 						tempDir="$(mktemp -d)"; 			cd "$tempDir"; 						apt-get update; 			apt-get install -y --no-install-recommends dpkg-dev; 			echo "deb [ trusted=yes ] file://$tempDir ./" > /etc/apt/sources.list.d/temp.list; 			_update_repo() { 				dpkg-scanpackages . > Packages; 				apt-get -o Acquire::GzipIndexes=false update; 			}; 			_update_repo; 						nproc="$(nproc)"; 			export DEB_BUILD_OPTIONS="nocheck parallel=$nproc"; 			apt-get build-dep -y postgresql-common-dev; 			apt-get source --compile postgresql-common-dev; 			_update_repo; 			apt-get build-dep -y "postgresql-$PG_MAJOR=$PG_VERSION"; 			apt-get source --compile "postgresql-$PG_MAJOR=$PG_VERSION"; 									apt-mark showmanual | xargs apt-mark auto > /dev/null; 			apt-mark manual $savedAptMark; 						ls -lAFh; 			_update_repo; 			grep '^Package: ' Packages; 			cd /; 			;; 	esac; 		apt-get install -y --no-install-recommends postgresql-common; 	sed -ri 's/#(create_main_cluster) .*$/\1 = false/' /etc/postgresql-common/createcluster.conf; 	apt-get install -y --no-install-recommends 		"postgresql-$PG_MAJOR=$PG_VERSION" 	; 	if apt-get install -s "postgresql-$PG_MAJOR-jit" > /dev/null 2>&1; then 		apt-get install -y --no-install-recommends "postgresql-$PG_MAJOR-jit=$PG_VERSION"; 	fi; 		rm -rf /var/lib/apt/lists/*; 		if [ -n "$tempDir" ]; then 		apt-get purge -y --auto-remove; 		rm -rf "$tempDir" /etc/apt/sources.list.d/temp.list; 	fi; 		find /usr -name '*.pyc' -type f -exec bash -c 'for pyc; do dpkg -S "$pyc" &> /dev/null || rm -vf "$pyc"; done' -- '{}' +; 		postgres --version # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN set -eux; 	dpkg-divert --add --rename --divert "/usr/share/postgresql/postgresql.conf.sample.dpkg" "/usr/share/postgresql/$PG_MAJOR/postgresql.conf.sample"; 	cp -v /usr/share/postgresql/postgresql.conf.sample.dpkg /usr/share/postgresql/postgresql.conf.sample; 	ln -sv ../postgresql.conf.sample "/usr/share/postgresql/$PG_MAJOR/"; 	sed -ri "s!^#?(listen_addresses)\s*=\s*\S+.*!\1 = '*'!" /usr/share/postgresql/postgresql.conf.sample; 	grep -F "listen_addresses = '*'" /usr/share/postgresql/postgresql.conf.sample # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENV PGDATA=/var/lib/postgresql/19/docker
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 VOLUME [/var/lib/postgresql]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 COPY docker-entrypoint.sh docker-ensure-initdb.sh /usr/local/bin/ # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 RUN ln -sT docker-ensure-initdb.sh /usr/local/bin/docker-enforce-initdb.sh # buildkit
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 STOPSIGNAL SIGINT
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 EXPOSE map[5432/tcp:{}]
-# Wed, 16 Dec 2026 01:03:37 GMT
+# Sat, 19 Dec 2026 02:40:41 GMT
 CMD ["postgres"]
 ```
 
 -	Layers:
-	-	`sha256:7fb9e5f471a439ab129e9fe258623bccb6c4da1d0313890202b55fd6b5839533`  
-		Last Modified: Tue, 24 Nov 2026 03:40:30 GMT  
-		Size: 31.4 MB (31357919 bytes)  
+	-	`sha256:fa3b425bceec8c30f26c22d8a5db7c56ee56338a3482a586601cac5c53df26c6`  
+		Last Modified: Sat, 19 Dec 2026 01:16:48 GMT  
+		Size: 31.4 MB (31445065 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6dc505bb97e2b4ea570ea84622f0e42c1bf152b645d8fa195a3d5e63db401bb0`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 1.3 KB (1325 bytes)  
+	-	`sha256:19c75428322eb982e961f72446ff8442e37126a1e1e103815bb28fd1d921e5e2`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.3 KB (1326 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b8d0497ef4a8d4fb49e344d315378e603882e06739892aab90e7c1a260922acc`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 6.6 MB (6631412 bytes)  
+	-	`sha256:2fcfc4f1d0ce1ccfb40488e000b7741c9c765bdbee078a4d057e8c6bd2e94398`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 6.6 MB (6631589 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3ee0778db130b9505958fc2c6be4a3db37e0c268df5dacbcf9deaf5b99a28cf1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 4.1 MB (4137212 bytes)  
+	-	`sha256:ebc9c0170866affae89729a4e366e94b69fbffd6b05106f4aeb5995cc2f7123a`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 1.2 MB (1230330 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:228f7ba310abdf8c66b109e148c84e003df0507ee01cfb56a7708854896c5789`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 13.7 MB (13724950 bytes)  
+	-	`sha256:76b150706474fc2720b99386a4e089560083da0d5ffc9162f4685f03cf842228`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 8.2 MB (8207909 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc0718506f6163168f2dfd66991c730cd697594c571e6e725497d1a6fe36a7dd`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 1.7 MB (1674594 bytes)  
+	-	`sha256:7c88584d5eca6e5da6bf29afee378409bf45a759e7ac319ee26da88892a1220d`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 1.3 MB (1309222 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5d08ccb7d0ae6f67456ea23d6f901ab6617cb8d15807e50113305c6000cf0794`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
+	-	`sha256:56cd76645c8885461893d0152046a0fe2d76864fc559b988a44077b3dbc9c9bf`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
 		Size: 116.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a65dc6a4b1c4967e53d5c3491d055a54cfda9d06fc9dce7f35768befe644c1a2`  
-		Last Modified: Wed, 16 Dec 2026 01:03:55 GMT  
-		Size: 3.1 KB (3140 bytes)  
+	-	`sha256:d6e92992ba1622fc74a4a0d9e448c6b0e21f9aad2363158a161b7326417b9af5`  
+		Last Modified: Sat, 19 Dec 2026 02:40:59 GMT  
+		Size: 3.1 KB (3143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9b861349c12e4f58a24702e2547eba10526320f92acd081f467db031c169d7f7`  
-		Last Modified: Wed, 16 Dec 2026 01:03:57 GMT  
-		Size: 55.8 MB (55771737 bytes)  
+	-	`sha256:cf165bbd85e3047e67b8db5205255817c5a2716a57ec0b4b430f20f37afbc033`  
+		Last Modified: Sat, 19 Dec 2026 02:41:01 GMT  
+		Size: 55.8 MB (55771111 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:27a9c6e384e33972d24e8b88b1be6a3ce725ec4bb0b1f77f0dcaf3f625fe9395`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 21.6 KB (21603 bytes)  
+	-	`sha256:4792d5b10956d686ce4e26f6fe4cc99429f1567fd88dd86621ab93276c1dcb1b`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 21.6 KB (21606 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:972d515487e2c4175f1679d713dc98de3aecfc82d59e2367597cd268635a0de1`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
+	-	`sha256:591ffa27dcd443ba892b395d4421c1d3e06a48f24d7034754437b2f77361abed`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
 		Size: 6.2 KB (6171 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1188b765838d1120ac5cde045048824cb85b60b271e789a8007d20ea05be8521`  
-		Last Modified: Wed, 16 Dec 2026 01:03:56 GMT  
-		Size: 184.0 B  
+	-	`sha256:9ea5484edf89f6ddd0e93de27cc1e97d1f979700d45d99b88321a37046c2a2bc`  
+		Last Modified: Sat, 19 Dec 2026 02:41:00 GMT  
+		Size: 185.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `postgres:trixie` - unknown; unknown
 
 ```console
-$ docker pull postgres@sha256:d9a15f38af7c006c5a38507fe89aab42affd105ab105326a874ce5265e7ab188
+$ docker pull postgres@sha256:bf23d38359802963def98a9717c670f2aee26aa2af333eed883ee0a4b1674078
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.6 MB (5576241 bytes)**  
+-	Total Size: **5.6 MB (5576305 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:381cda036274e1ae709729fa98458ab77c37485257c5ce91e1c42437f76775ad`
+-	Image ID: `sha256:5b4e99bcad4f5ae96272e7fbb306f94880dfd68b46bca72ca38d613afbf5f95c`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:eabf7ea89f2717f9ebfb64c0954845d8b0831e04a501670664221273493350c4`  
-		Last Modified: Wed, 16 Dec 2026 01:03:54 GMT  
-		Size: 5.5 MB (5525403 bytes)  
+	-	`sha256:a1dfb71ecef385fb2562bb91a87ff6d28ab9bad24d134e45522b93eb5515b209`  
+		Last Modified: Sat, 19 Dec 2026 02:40:58 GMT  
+		Size: 5.5 MB (5525475 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:1485c738769a9e8074a73ae9251df7c9e320fd9119bfea9ecde7ffd13b35bb00`  
-		Last Modified: Wed, 16 Dec 2026 01:03:53 GMT  
-		Size: 50.8 KB (50838 bytes)  
+	-	`sha256:895c5287534cd753f912ad53efea4aeb5cf7885722988b76201c512bcee509b0`  
+		Last Modified: Sat, 19 Dec 2026 02:40:57 GMT  
+		Size: 50.8 KB (50830 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `postgres:trixie` - linux; ppc64le
