@@ -1,7 +1,7 @@
 ## `buildpack-deps:jammy-scm`
 
 ```console
-$ docker pull buildpack-deps@sha256:16ea7a1366475cf34f30e970ade9f6884705882287addb672ea414b42ab2b8b3
+$ docker pull buildpack-deps@sha256:4aac812b52162fbc8aad7c2ec9b4f07931667204122a538e0f122c6e893f1cbb
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -290,68 +290,68 @@ $ docker pull buildpack-deps@sha256:81b595766c39f67430a44d072f17b50bc17096c9cd14
 ### `buildpack-deps:jammy-scm` - linux; riscv64
 
 ```console
-$ docker pull buildpack-deps@sha256:12bc4e3f8a3c127abd80aba304141f8251c1ffebce6342227fe1a5a40d1610bc
+$ docker pull buildpack-deps@sha256:a9fb8cf3ccb5b2903ebc5bc835fb4d5621deb62f0ae483a95190bb91568c5062
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **77.0 MB (77027033 bytes)**  
+-	Total Size: **79.0 MB (78969286 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1d011c56c194e954e97867dad98c7378a7b88f10cdfcdd1e21baf79e18c486e4`
+-	Image ID: `sha256:7b27e17c4fb5c38afd0a67ada0bc44f0704e58f8b58547bba06aa211a02ea68a`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Tue, 17 Nov 2026 09:48:46 GMT
+# Mon, 14 Dec 2026 21:25:44 GMT
 ARG RELEASE
-# Tue, 17 Nov 2026 09:48:46 GMT
+# Mon, 14 Dec 2026 21:25:44 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Tue, 17 Nov 2026 09:48:47 GMT
+# Mon, 14 Dec 2026 21:25:45 GMT
 LABEL org.opencontainers.image.version=22.04
-# Tue, 17 Nov 2026 09:49:47 GMT
-ADD file:5cb55490ea5f3b03b8adabd666a708215955e91df90b627429a5fd2bfc0b56cf in / 
-# Tue, 17 Nov 2026 09:49:52 GMT
+# Mon, 14 Dec 2026 21:26:22 GMT
+ADD file:9df05b520497eab31aa04e9efbcb1a9706ece27d7914d3ac3b8dd9c5504e8b13 in / 
+# Mon, 14 Dec 2026 21:26:25 GMT
 CMD ["/bin/bash"]
-# Tue, 24 Nov 2026 06:36:17 GMT
+# Thu, 17 Dec 2026 18:54:42 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		wget 		tzdata 	; 	rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 27 Nov 2026 01:35:05 GMT
+# Sun, 20 Dec 2026 08:41:36 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	rm -rf /var/lib/apt/lists/* # buildkit
 ```
 
 -	Layers:
-	-	`sha256:57f7480e5d470d9469c16ae82de1e28ee3e3a55326c6c3318db95aeace42add5`  
-		Last Modified: Tue, 17 Nov 2026 10:29:33 GMT  
-		Size: 27.6 MB (27618859 bytes)  
+	-	`sha256:efc888c63f6f5375be71e5281173e84a8141a358df54135e85482b249b4718c7`  
+		Last Modified: Mon, 14 Dec 2026 21:35:58 GMT  
+		Size: 27.4 MB (27425117 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aa88174789ae5df45b7644617411dd9729562614526dcc816beda933be3ae4a`  
-		Last Modified: Tue, 24 Nov 2026 06:37:20 GMT  
-		Size: 7.1 MB (7074312 bytes)  
+	-	`sha256:c85bc25dee5e90c928209c11810d4727e11f92fc31a0f819cc8899c26f0ba635`  
+		Last Modified: Thu, 17 Dec 2026 18:55:41 GMT  
+		Size: 7.1 MB (7060026 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4f815151f05adaedcfb3cb381c048441d341a654b31aaefd3100d2f8840dc544`  
-		Last Modified: Fri, 27 Nov 2026 01:37:35 GMT  
-		Size: 42.3 MB (42333862 bytes)  
+	-	`sha256:8658eff9aa05ae74795bc37c8c9d44504baabb56ed0c5aeb671c0615bba102ab`  
+		Last Modified: Sun, 20 Dec 2026 08:44:46 GMT  
+		Size: 44.5 MB (44484143 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `buildpack-deps:jammy-scm` - unknown; unknown
 
 ```console
-$ docker pull buildpack-deps@sha256:9eb7cdfa82ca9067cd50792d8b8311f9e35a2852836c60713f9b6acccf051d87
+$ docker pull buildpack-deps@sha256:dadab4dbdd3cf9549963b258af63c737f747cc50bdea1b4aee1da39dafa1800f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **5.8 MB (5795560 bytes)**  
+-	Total Size: **5.8 MB (5829068 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f74ef25d830a7bc5bd040693327373e25b12fd57f6feac7619a13dbf842fe16e`
+-	Image ID: `sha256:2b211927b1f928437a37c740c7a8cbd5a7903018c19078b31e91b78eb355e107`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:d09a505a6123adedb8624c06ff4095fa4d00bbdfb3afc23faf385120ed165ea0`  
-		Last Modified: Fri, 27 Nov 2026 01:37:29 GMT  
-		Size: 5.8 MB (5788248 bytes)  
+	-	`sha256:7cec1ee0e84a3c21b3be42667d7971745a2572fd54692d7a673fa980735b4142`  
+		Last Modified: Sun, 20 Dec 2026 08:44:40 GMT  
+		Size: 5.8 MB (5821755 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:b624b4e0bc2ea9e6f0cc0d64ef1f55762073b416b6163e503d4422ec72dc1ac8`  
-		Last Modified: Fri, 27 Nov 2026 01:37:28 GMT  
-		Size: 7.3 KB (7312 bytes)  
+	-	`sha256:1810c85e3ca1cfddf3e415a945fffc51287d8d05a30bc611579606548b9466ab`  
+		Last Modified: Sun, 20 Dec 2026 08:44:39 GMT  
+		Size: 7.3 KB (7313 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `buildpack-deps:jammy-scm` - linux; s390x
