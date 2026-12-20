@@ -1,7 +1,7 @@
 ## `debian:forky`
 
 ```console
-$ docker pull debian@sha256:fe964c8b496a569e955f769df9d826f953e6d08359ac775ebc7364d88d0879c4
+$ docker pull debian@sha256:d284dd278f6a1c62dccd4ec5f6a3fe6a4f332ffc73a9d9cc402886177026e754
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -239,44 +239,44 @@ $ docker pull debian@sha256:702578a072b5fc22eb08d49c88053e94cf1a479139d96d07493a
 ### `debian:forky` - linux; riscv64
 
 ```console
-$ docker pull debian@sha256:2f6cb6ad871fbacea8857b3e764579b759bbddfb418f00354ba4031edc3836c0
+$ docker pull debian@sha256:d6a323dadf18e9cc5c195e3e356f0dec93d738558027e8874ce6ac106e2c5fcb
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.1 MB (48100548 bytes)**  
+-	Total Size: **48.3 MB (48328257 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:131149d20da5e689e23bdad9c30e1b02539e61a05a214f114460203380c384f1`
+-	Image ID: `sha256:e32d647f3c127c17fdcd778795ce108745d7d0b8ab002f3a6e63f94b3fa7b5ee`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'riscv64' out/ 'forky' '@1795392000'
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'forky' '@1797552000'
 ```
 
 -	Layers:
-	-	`sha256:9ae642270aa4f1e1f8d23fee33eeb561a6e80628179606cfd2f855c39e24bc7d`  
-		Last Modified: Tue, 24 Nov 2026 03:41:07 GMT  
-		Size: 48.1 MB (48100548 bytes)  
+	-	`sha256:f0e16e429482db6f54c0d2f1c2172e094540f6af9bf9c064cd052b3ef5e591b8`  
+		Last Modified: Sun, 20 Dec 2026 18:50:46 GMT  
+		Size: 48.3 MB (48328257 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `debian:forky` - unknown; unknown
 
 ```console
-$ docker pull debian@sha256:229ba108249f0fe043d09b9eb9f2bd9f45b9a76eda017417371c0744d8cc864c
+$ docker pull debian@sha256:0ff4d85a15046ebfcd9750e4307c3e64410564a90b49754a0b797e2b0836b0ca
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 MB (3183769 bytes)**  
+-	Total Size: **3.2 MB (3198853 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2b2ef9bfdff1ca468a042021d9e954ca90dcb502a90fbb7d8826b83818a7785e`
+-	Image ID: `sha256:3daf8e1fea466e8f2b0ca53ada20ec5a08361d087abf4ca436848143803aa76a`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e738bf87277a928adf6daa7ab138b11b3da491d2531811d0950b82cb9b41987d`  
-		Last Modified: Tue, 24 Nov 2026 03:40:59 GMT  
-		Size: 3.2 MB (3183769 bytes)  
+	-	`sha256:bb25f6538eaab3e5d7340da247034f44a8665e249a1262fa18527711b5d3177d`  
+		Last Modified: Sun, 20 Dec 2026 18:50:39 GMT  
+		Size: 3.2 MB (3198853 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `debian:forky` - linux; s390x

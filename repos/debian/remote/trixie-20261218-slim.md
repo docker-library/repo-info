@@ -1,11 +1,11 @@
 ## `debian:trixie-20261218-slim`
 
 ```console
-$ docker pull debian@sha256:00c35bfc1a290d7051b4578277483e0d386a7e89d18490173875d510fb2688cb
+$ docker pull debian@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 14
+-	Platforms: 16
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v5
@@ -17,6 +17,8 @@ $ docker pull debian@sha256:00c35bfc1a290d7051b4578277483e0d386a7e89d18490173875
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -277,6 +279,49 @@ $ docker pull debian@sha256:af35b997c194e37a08dd90cee3fad081430acdf1853da9a7e08f
 	-	`sha256:71cddf2a2b1fe7507972a164c8bcd29a2629e78f305c26c1ffcfdea68e199c6d`  
 		Last Modified: Sat, 19 Dec 2026 01:18:23 GMT  
 		Size: 2.0 MB (1996946 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `debian:trixie-20261218-slim` - linux; riscv64
+
+```console
+$ docker pull debian@sha256:e80ec8948745d20aceb13c503b8d28fd213603643bba98e4911767d431584224
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **28.4 MB (28421088 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ac70e5dfd28cd0c3a23b6660f58692c4b3b3b3fbb920467308757287f690e0c1`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1797552000'
+```
+
+-	Layers:
+	-	`sha256:362dad510b7f6181c39890e4ed5b0d8bd028eb7bcd74c82a1c9cbf8aa5d964e7`  
+		Last Modified: Sun, 20 Dec 2026 19:07:14 GMT  
+		Size: 28.4 MB (28421088 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `debian:trixie-20261218-slim` - unknown; unknown
+
+```console
+$ docker pull debian@sha256:2dab009a094c2074f57b9c6e3706fc42914a7af352231bafbb4afc9f5803e857
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (1987606 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:44f86f578ed2e1dd89ccdc25435e1526840c472c05baa2bc908477a38548fe53`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:22033fbdc8d36d12ef794cc7fe4906b9fa70a897d9b1c12d9e8199920c075706`  
+		Last Modified: Sun, 20 Dec 2026 19:07:10 GMT  
+		Size: 2.0 MB (1987606 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `debian:trixie-20261218-slim` - linux; s390x

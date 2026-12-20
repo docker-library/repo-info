@@ -1,11 +1,11 @@
 ## `debian:testing-20261218-slim`
 
 ```console
-$ docker pull debian@sha256:2bfddf6130c0d535f675e4f6dc62603a1e2f0c28942053bfc739f1bf7dc7887a
+$ docker pull debian@sha256:c6d4cef12c1a0f453bf3ef1c52ec1f04011339e201b839d8d81cb9ad400c10e0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v7
@@ -15,6 +15,8 @@ $ docker pull debian@sha256:2bfddf6130c0d535f675e4f6dc62603a1e2f0c28942053bfc739
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -232,6 +234,49 @@ $ docker pull debian@sha256:b7731c8b23868028fda9468eb027f67c4ae7994a7e1ba79d9e7f
 	-	`sha256:3472d642b154d98ac901ea018818287ca139c84b023db4693450055ed1b4eeb6`  
 		Last Modified: Sat, 19 Dec 2026 01:18:55 GMT  
 		Size: 2.0 MB (2035367 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `debian:testing-20261218-slim` - linux; riscv64
+
+```console
+$ docker pull debian@sha256:81c7940c2a071b50356bd5c6e8eb8858b7953ae4c677da6a8a0d36a808ac0d6d
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **28.9 MB (28941219 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:94fe1df3eee89c8820af43e1c09917798ef300aa633a2e389604e21d82dc3503`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'testing' '@1797552000'
+```
+
+-	Layers:
+	-	`sha256:00762f42c2aca746dfb51b15409128e2d8a3f6598029bdf7846daac727378c77`  
+		Last Modified: Sun, 20 Dec 2026 19:03:35 GMT  
+		Size: 28.9 MB (28941219 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `debian:testing-20261218-slim` - unknown; unknown
+
+```console
+$ docker pull debian@sha256:6d9047c9af265b0177fadbc9ed4e1c312a5e5918b34355e3986c026acd1241b0
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **2.0 MB (2025753 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:37c64a8c92138855b4c914863178dc363aa445896d9151d917a7320b2537f972`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:e8ef11c71c9d255a002cdb77a36939f38ae937be6182ee5d1a6a8489e45ef168`  
+		Last Modified: Sun, 20 Dec 2026 19:03:31 GMT  
+		Size: 2.0 MB (2025753 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `debian:testing-20261218-slim` - linux; s390x
