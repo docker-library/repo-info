@@ -1,7 +1,7 @@
 ## `rust:trixie`
 
 ```console
-$ docker pull rust@sha256:a3425cc9e3be1e8aca3742fa9d3e149779c8c53f444da067f6747d5d0d6af882
+$ docker pull rust@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -324,75 +324,75 @@ $ docker pull rust@sha256:0c239590029f558505484481ad2d7ad01c867eef5269d9eb2009c2
 ### `rust:trixie` - linux; ppc64le
 
 ```console
-$ docker pull rust@sha256:a48b5cd03c834e313c32b7ce6e85444d02383062cb693bc1ea5ae2a75933f9d2
+$ docker pull rust@sha256:3433f5340e3e6d3a33094af95a28e415056d3ac6f5dcfd17dd3676d6cec485c6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **691.8 MB (691763914 bytes)**  
+-	Total Size: **686.3 MB (686292775 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0369fdffbf463197a0dfc0fd98ed5882b2789f1be466bf589bab223eb4d756a0`
+-	Image ID: `sha256:5f9146e9a570c8749dc57589922f9828531499875c68300dcb5fdcdbda31db28`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1795392000'
-# Tue, 24 Nov 2026 06:52:44 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
+# Sat, 19 Dec 2026 04:48:30 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		ca-certificates 		curl 		gnupg 		netbase 		sq 		wget 	; 	apt-get dist-clean # buildkit
-# Tue, 24 Nov 2026 14:04:57 GMT
+# Sat, 19 Dec 2026 11:50:04 GMT
 RUN set -eux; 	apt-get update; 	apt-get install -y --no-install-recommends 		git 		mercurial 		openssh-client 		subversion 				procps 	; 	apt-get dist-clean # buildkit
-# Fri, 04 Dec 2026 21:37:56 GMT
+# Sat, 19 Dec 2026 14:52:46 GMT
 RUN set -ex; 	apt-get update; 	apt-get install -y --no-install-recommends 		autoconf 		automake 		bzip2 		default-libmysqlclient-dev 		dpkg-dev 		file 		g++ 		gcc 		imagemagick 		libbz2-dev 		libc6-dev 		libcrypt-dev 		libcurl4-openssl-dev 		libdb-dev 		libevent-dev 		libffi-dev 		libgdbm-dev 		libglib2.0-dev 		libgmp-dev 		libjpeg-dev 		libkrb5-dev 		liblzma-dev 		libmagickcore-dev 		libmagickwand-dev 		libmaxminddb-dev 		libncurses5-dev 		libncursesw5-dev 		libpng-dev 		libpq-dev 		libreadline-dev 		libsqlite3-dev 		libssl-dev 		libtool 		libwebp-dev 		libxml2-dev 		libxslt-dev 		libyaml-dev 		make 		patch 		unzip 		xz-utils 		zlib1g-dev 	; 	apt-get dist-clean # buildkit
-# Fri, 18 Dec 2026 00:19:09 GMT
+# Sat, 19 Dec 2026 20:50:45 GMT
 LABEL org.opencontainers.image.source=https://github.com/rust-lang/docker-rust
-# Fri, 18 Dec 2026 00:19:09 GMT
+# Sat, 19 Dec 2026 20:50:45 GMT
 ENV RUSTUP_HOME=/usr/local/rustup CARGO_HOME=/usr/local/cargo PATH=/usr/local/cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUST_VERSION=1.100.1
-# Fri, 18 Dec 2026 00:19:09 GMT
+# Sat, 19 Dec 2026 20:50:45 GMT
 RUN set -eux;         arch="$(dpkg --print-architecture)";     case "$arch" in         'amd64')             rustArch='x86_64-unknown-linux-gnu';             rustupSha256='dd881cd289f588cae10e098b675fe77e2dc66cba7246a2ef2381f33a0f363c13';             ;;         'armhf')             rustArch='armv7-unknown-linux-gnueabihf';             rustupSha256='b36e6cef201ba6415b5297efa92ad8eac704a9ce20a3e976ee233bb03b88018b';             ;;         'arm64')             rustArch='aarch64-unknown-linux-gnu';             rustupSha256='62688ed6e38d7331725d3d7d6029811188350be85d74f07f6edf22929a8a9125';             ;;         'i386')             rustArch='i686-unknown-linux-gnu';             rustupSha256='09a2d27c8ff885f355a83bf66cd1a40954db00515a6951dc47fae9512a3f9f78';             ;;         'ppc64el')             rustArch='powerpc64le-unknown-linux-gnu';             rustupSha256='63d4cd9ce9ed3378f2860aa1b2a1a2dad0670af1351666c6b504cd5d60c3bd23';             ;;         's390x')             rustArch='s390x-unknown-linux-gnu';             rustupSha256='83f31340b5beb1ad56fd256b0137f5342e50ca093fb41f2eddd4c90d46b72f6e';             ;;         'riscv64')             rustArch='riscv64gc-unknown-linux-gnu';             rustupSha256='a9a62c079b69cfe52bbd7cf24f0632235bdf05ea9137f4e50b475c453be85be2';             ;;         *)             echo >&2 "unsupported architecture: $arch";             exit 1;             ;;     esac;         url="https://static.rust-lang.org/rustup/archive/1.29.4/${rustArch}/rustup-init";     wget --progress=dot:giga "$url";     echo "${rustupSha256} *rustup-init" | sha256sum -c -;         chmod +x rustup-init;     ./rustup-init -y --no-modify-path --profile minimal --default-toolchain $RUST_VERSION --default-host ${rustArch};     rm rustup-init;     chmod -R a+w $RUSTUP_HOME $CARGO_HOME;         rustup --version;     cargo --version;     rustc --version; # buildkit
 ```
 
 -	Layers:
-	-	`sha256:093f53d0e9f641810a7485217f02bd22f1e2ef53f6967daec0ea023f2413dcba`  
-		Last Modified: Tue, 24 Nov 2026 03:42:43 GMT  
-		Size: 53.2 MB (53229845 bytes)  
+	-	`sha256:0022686b008a333e95308c2bb3708bad5250a99871df4041929dceb0da7791e7`  
+		Last Modified: Sat, 19 Dec 2026 01:17:57 GMT  
+		Size: 53.3 MB (53312999 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:97f511b5b325c69d6a4a96a572a778958b1386314d7c6a837c0a1d614395b62b`  
-		Last Modified: Tue, 24 Nov 2026 06:53:10 GMT  
-		Size: 27.0 MB (27042631 bytes)  
+	-	`sha256:4b91f841e0071f4f2ef762056db3b592084cc72120e0fa489e432107ac0cf38a`  
+		Last Modified: Sat, 19 Dec 2026 04:48:53 GMT  
+		Size: 27.0 MB (27004931 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1fb0c5e858e334a1201fd045983093765bfba0cfd88b8f8f40614e0937845326`  
-		Last Modified: Tue, 24 Nov 2026 14:05:39 GMT  
-		Size: 73.1 MB (73087385 bytes)  
+	-	`sha256:f5d91be04e76ff55d2063a4e5af59fcb157a6458da30c59cb1faaca8395841c3`  
+		Last Modified: Sat, 19 Dec 2026 11:50:46 GMT  
+		Size: 73.3 MB (73299722 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9eee56741b41bfc0519f77ac7c36448302efc81d7621ab877476d5a5437caf8b`  
-		Last Modified: Fri, 04 Dec 2026 21:39:35 GMT  
-		Size: 238.4 MB (238358203 bytes)  
+	-	`sha256:568dde57ac282a29f8a8331a8f0c81bf2188a41589529d946eced1c86ec1b925`  
+		Last Modified: Sat, 19 Dec 2026 14:54:15 GMT  
+		Size: 232.6 MB (232629364 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89455abe272307a024fad684e7710e848f788a6015711779a82256664750adae`  
-		Last Modified: Fri, 18 Dec 2026 00:22:23 GMT  
-		Size: 300.0 MB (300045850 bytes)  
+	-	`sha256:c21fe3885706df54180fb5ea6566b972ad2d99f66c832ef7a5f9d114ee923c5d`  
+		Last Modified: Sat, 19 Dec 2026 20:53:32 GMT  
+		Size: 300.0 MB (300045759 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `rust:trixie` - unknown; unknown
 
 ```console
-$ docker pull rust@sha256:8b8faaffc44e10a32dc0e2f1cd0ee8330b7acfa669997153150b79115eec3222
+$ docker pull rust@sha256:f7f0681f215bc68a5bb74d6598862347210d0c1352a6b058992db1545d181486
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.5 MB (17474114 bytes)**  
+-	Total Size: **17.5 MB (17501068 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:864b812cc14823d28508f4a87024a674fc489e7f2ab996fbbe536c6e4143390d`
+-	Image ID: `sha256:a69c61205c12a40b328a1b340c762c3764f1ce306832b2a781fd8b75c467b2d1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f9bfb8a7ef5c00e08db300f54e011ddc68abaafefb101d970cba1e23b1515551`  
-		Last Modified: Fri, 18 Dec 2026 00:22:17 GMT  
-		Size: 17.5 MB (17458631 bytes)  
+	-	`sha256:b27b115b60ed65ce2874746bb84149cd58cd64f38b736212b5a4dadb50146259`  
+		Last Modified: Sat, 19 Dec 2026 20:53:26 GMT  
+		Size: 17.5 MB (17485585 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:ca2304ff780487ed585366e9d30f2e427d0ab6509335b0704c23b8971c1c7047`  
-		Last Modified: Fri, 18 Dec 2026 00:22:16 GMT  
+	-	`sha256:41aff8455e05e0f2fd825bd21fc23e4a0e8edf6998dc08aa93a3a6d3c4d37a69`  
+		Last Modified: Sat, 19 Dec 2026 20:53:25 GMT  
 		Size: 15.5 KB (15483 bytes)  
 		MIME: application/vnd.in-toto+json
 
