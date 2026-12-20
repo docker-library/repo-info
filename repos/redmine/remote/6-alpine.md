@@ -1,7 +1,7 @@
 ## `redmine:6-alpine`
 
 ```console
-$ docker pull redmine@sha256:e142f3fe6eb464604ec42d4d352603d6c3a9e4b34d332cb7f3525241f610ed23
+$ docker pull redmine@sha256:be6104b56033fb5b1cabcaf9a4ccf8ee4bd55acb0d8af050abd9edd5667fddea
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -774,150 +774,150 @@ $ docker pull redmine@sha256:41ceedec6c82127614c204b61fb41164cb3606695a6bdbb5bc8
 ### `redmine:6-alpine` - linux; riscv64
 
 ```console
-$ docker pull redmine@sha256:c838e818b44b6d60fc0cefed911262f46e823fd3fd9c52bb8704eb4e2dc285fc
+$ docker pull redmine@sha256:ac9fdfd107589c1e0bdf50a757d9be2149677c653ac3f80ddd7338e57b554a42
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **243.1 MB (243062019 bytes)**  
+-	Total Size: **243.1 MB (243112039 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4f769efe7c8c15de18fed0b7c0818dbb48ebdb315715004e61b084e95e2e4618`
+-	Image ID: `sha256:b7c1413dd1314d21ea4303d47381c67e35f9ceb1befbf38d7ecd7f1fe6d02fb3`
 -	Entrypoint: `["\/docker-entrypoint.sh"]`
 -	Default Command: `["rails","server","-b","0.0.0.0"]`
 
 ```dockerfile
-# Fri, 04 Dec 2026 03:17:46 GMT
-ADD alpine-minirootfs-3.25.0-riscv64.tar.gz / # buildkit
-# Fri, 04 Dec 2026 03:17:46 GMT
+# Wed, 16 Dec 2026 01:38:20 GMT
+ADD alpine-minirootfs-3.25.1-riscv64.tar.gz / # buildkit
+# Wed, 16 Dec 2026 01:38:20 GMT
 CMD ["/bin/sh"]
-# Fri, 11 Dec 2026 21:04:11 GMT
+# Fri, 18 Dec 2026 06:28:25 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Sat, 12 Dec 2026 05:17:39 GMT
+# Fri, 18 Dec 2026 13:13:28 GMT
 ENV LANG=C.UTF-8
-# Sat, 12 Dec 2026 05:17:39 GMT
+# Fri, 18 Dec 2026 13:13:28 GMT
 ENV RUBY_VERSION=3.4.13
-# Sat, 12 Dec 2026 05:17:39 GMT
+# Fri, 18 Dec 2026 13:13:28 GMT
 ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/3.4/ruby-3.4.13.tar.xz
-# Sat, 12 Dec 2026 05:17:39 GMT
+# Fri, 18 Dec 2026 13:13:28 GMT
 ENV RUBY_DOWNLOAD_SHA256=6474dff9c02ea685fc44877a4807a27366bf109b176dad182108bb8c96d09589
-# Sat, 12 Dec 2026 05:17:39 GMT
+# Fri, 18 Dec 2026 13:13:28 GMT
 RUN set -eux; 		apk add --no-cache --virtual .ruby-builddeps 		autoconf 		bzip2 		bzip2-dev 		ca-certificates 		coreutils 		dpkg-dev dpkg 		g++ 		gcc 		gdbm-dev 		glib-dev 		gmp-dev 		libc-dev 		libffi-dev 		libxml2-dev 		libxslt-dev 		linux-headers 		make 		ncurses-dev 		openssl 		openssl-dev 		patch 		procps 		yaml-dev 		zlib-dev 		ruby 		tar 		xz 		yaml-dev 		zlib-dev 	; 		rustArch=; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') rustArch='x86_64-unknown-linux-musl'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-musl/rustup-init'; rustupSha256='e6599a1c7be58a2d8eaca66a80e0dc006d87bbcf780a58b7343d6e14c1605cb2' ;; 		'aarch64') rustArch='aarch64-unknown-linux-musl'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-musl/rustup-init'; rustupSha256='a97c8f56d7462908695348dd8c71ea6740c138ce303715793a690503a94fc9a9' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		wget -O 'thread-stack-fix.patch' 'https://bugs.ruby-lang.org/attachments/download/7081/0001-thread_pthread.c-make-get_main_stack-portable-on-lin.patch'; 	echo '3ab628a51d92fdf0d2b5835e93564857aea73e0c1de00313864a94a6255cb645 *thread-stack-fix.patch' | sha256sum --check --strict; 	patch -p1 -i thread-stack-fix.patch; 	rm thread-stack-fix.patch; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .ruby-rundeps $runDeps; 	apk del --no-network .ruby-builddeps; 		cd /; 	rm -r /usr/src/ruby; 	if 		apk --no-network list --installed 			| grep -v '^[.]ruby-' 			| grep -i ruby 	; then 		exit 1; 	fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Sat, 12 Dec 2026 05:17:39 GMT
+# Fri, 18 Dec 2026 13:13:28 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Sat, 12 Dec 2026 05:17:39 GMT
+# Fri, 18 Dec 2026 13:13:28 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Sat, 12 Dec 2026 05:17:39 GMT
+# Fri, 18 Dec 2026 13:13:28 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 12 Dec 2026 05:17:40 GMT
+# Fri, 18 Dec 2026 13:13:29 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Sat, 12 Dec 2026 05:17:40 GMT
+# Fri, 18 Dec 2026 13:13:29 GMT
 CMD ["irb"]
-# Sun, 13 Dec 2026 13:26:15 GMT
+# Sun, 20 Dec 2026 12:34:59 GMT
 RUN addgroup -S -g 1000 redmine && adduser -S -H -G redmine -u 999 redmine # buildkit
-# Sun, 13 Dec 2026 13:26:45 GMT
+# Sun, 20 Dec 2026 12:35:25 GMT
 RUN set -eux; 	apk add --no-cache 		bash 		breezy 		ca-certificates 		findutils 		ghostscript 		ghostscript-fonts 		git 		imagemagick 		mercurial 		openssh-client 		subversion 		tini 		tzdata 		wget 	; # buildkit
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:35 GMT
 ENV GOSU_VERSION=1.19
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:35 GMT
 RUN set -eux; 		apk add --no-cache --virtual .gosu-deps 		dpkg 		gnupg 	; 		dpkgArch="$(dpkg --print-architecture | awk -F- '{ print $NF }')"; 	wget -O /usr/local/bin/gosu "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch"; 	wget -O /usr/local/bin/gosu.asc "https://github.com/tianon/gosu/releases/download/$GOSU_VERSION/gosu-$dpkgArch.asc"; 	export GNUPGHOME="$(mktemp -d)"; 	gpg --batch --keyserver hkps://keys.openpgp.org --recv-keys B42F6819007F00F88E364FD4036A9C25BF357DD4; 	gpg --batch --verify /usr/local/bin/gosu.asc /usr/local/bin/gosu; 	gpgconf --kill all; 	rm -rf "$GNUPGHOME" /usr/local/bin/gosu.asc; 		apk del --no-network .gosu-deps; 		chmod +x /usr/local/bin/gosu; 	gosu --version; 	gosu nobody true # buildkit
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:35 GMT
 ENV RAILS_ENV=production
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:35 GMT
 WORKDIR /usr/src/redmine
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:35 GMT
 ENV HOME=/home/redmine
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:36 GMT
 RUN set -eux; 	[ ! -d "$HOME" ]; 	mkdir -p "$HOME"; 	chown redmine:redmine "$HOME"; 	chmod 1777 "$HOME" # buildkit
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:36 GMT
 ENV REDMINE_VERSION=6.1.7
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:36 GMT
 ENV REDMINE_DOWNLOAD_URL=https://www.redmine.org/releases/redmine-6.1.7.tar.gz
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:36 GMT
 ENV REDMINE_DOWNLOAD_SHA256=607d24bcbcb44665d3423ec214818150a61167c1d4e1a0d2b5ec020d766a85e3
-# Sun, 13 Dec 2026 13:26:56 GMT
+# Sun, 20 Dec 2026 12:35:36 GMT
 ENV RAILS_LOG_TO_STDOUT=true
-# Sun, 13 Dec 2026 13:27:02 GMT
+# Sun, 20 Dec 2026 12:35:41 GMT
 RUN set -eux; 	wget -O redmine.tar.gz "$REDMINE_DOWNLOAD_URL"; 	echo "$REDMINE_DOWNLOAD_SHA256 *redmine.tar.gz" | sha256sum -c -; 	tar -xf redmine.tar.gz --strip-components=1; 	rm redmine.tar.gz files/delete.me log/delete.me; 	set -- 'config' 'db' 'log' 'public/assets' 'sqlite' 'tmp' 'tmp/pdf' 'tmp/pids'; 	mkdir -p "$@"; 	chown -R redmine:redmine ./; 	chmod -R ugo=rwX "$@"; 	find "$@" -type d -exec chmod 1777 '{}' + # buildkit
-# Sun, 13 Dec 2026 14:56:32 GMT
+# Sun, 20 Dec 2026 14:06:36 GMT
 RUN set -eux; 	apk add --no-cache --virtual .build-deps 		cargo 		clang21-dev 		coreutils 		freetds-dev 		gcc 		make 		mariadb-dev 		musl-dev 		patch 		postgresql-dev 		yaml-dev 	; 		gosu redmine bundle config --local without 'development test'; 	puma="$(grep -E "^[[:space:]]*gem [:'\"]puma['\",[:space:]].*\$" Gemfile)"; 	{ echo; echo "$puma"; } | sed -re 's/^[[:space:]]+//' >> Gemfile; 	echo '# the following entries only exist to force `bundle install` to pre-install all database adapter dependencies -- they can be safely removed/ignored' > ./config/database.yml; 	for adapter in mysql2 postgresql sqlserver sqlite3; do 		echo "$adapter:" >> ./config/database.yml; 		echo "  adapter: $adapter" >> ./config/database.yml; 	done; 	gosu redmine bundle install --jobs "$(nproc)"; 	rm ./config/database.yml; 	chmod -R ugo=rwX Gemfile.lock "$GEM_HOME"; 	rm -rf ~redmine/.bundle; 		rm /usr/local/bundle/gems/rbpdf-font-1.19.*/lib/fonts/ttf2ufm/ttf2ufm; 		runDeps="$( 		scanelf --needed --nobanner --rpath --format '%n|%r|%F' --recursive /usr/local/bundle/gems 		| awk -F '|' '{ 			split($1, libs, ","); 			split($2, rpaths, ":"); 						origin = $3; 			sub("/[^/]+$", "", origin); 						for (i in libs) { 				lib = libs[i]; 				if (lib == "libc.so") continue; 								if (!system("[ -e \"/usr/local/lib/" lib "\" ]")) continue; 								found = 0; 				for (j in rpaths) { 					rpath = rpaths[j]; 										if (sub(/^\$[{]?ORIGIN[}]?/, origin, rpath)) { 						if (!system("[ -e \"" rpath "/" lib "\" ]")) { 							found = 1; 							break; 						} 					} 				} 								if (!found) { 					print "so:" lib; 				} 			} 		}' 		| sort -u 	)"; 	apk add --no-network --virtual .redmine-rundeps $runDeps; 	apk del --no-network .build-deps; 	gosu redmine bundle exec rake time:zones:all | grep -q 'Kyiv' # buildkit
-# Sun, 13 Dec 2026 14:56:32 GMT
+# Sun, 20 Dec 2026 14:06:36 GMT
 VOLUME [/usr/src/redmine/files]
-# Sun, 13 Dec 2026 14:56:33 GMT
+# Sun, 20 Dec 2026 14:06:37 GMT
 COPY docker-entrypoint.sh / # buildkit
-# Sun, 13 Dec 2026 14:56:33 GMT
+# Sun, 20 Dec 2026 14:06:37 GMT
 ENTRYPOINT ["/docker-entrypoint.sh"]
-# Sun, 13 Dec 2026 14:56:33 GMT
+# Sun, 20 Dec 2026 14:06:37 GMT
 EXPOSE map[3000/tcp:{}]
-# Sun, 13 Dec 2026 14:56:33 GMT
+# Sun, 20 Dec 2026 14:06:37 GMT
 CMD ["rails" "server" "-b" "0.0.0.0"]
 ```
 
 -	Layers:
-	-	`sha256:0d1701ffbb80f163afe2631dd823ed5785e7db0144464aaf85b3838326ae8d5b`  
-		Last Modified: Fri, 04 Dec 2026 03:18:21 GMT  
-		Size: 3.6 MB (3595988 bytes)  
+	-	`sha256:b3ef933f454808f8384f7f8545aaaa8c27a19fbf1669cb69fcc6d314c5eb0d64`  
+		Last Modified: Wed, 16 Dec 2026 01:38:50 GMT  
+		Size: 3.6 MB (3599252 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:393d95dbc25932f526b8f42a35965a6bbbb07c02446b26c9d2b91708c6e73692`  
-		Last Modified: Fri, 11 Dec 2026 22:28:21 GMT  
+	-	`sha256:56141a0c6d00600d1206477a78126ad8991623110a540847b093671b3bd03146`  
+		Last Modified: Fri, 18 Dec 2026 07:53:52 GMT  
 		Size: 189.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:2a28f1e231691f793294eebf45658307470d54ee5efc8e69060ab56106d8358a`  
-		Last Modified: Sat, 12 Dec 2026 05:18:59 GMT  
-		Size: 38.3 MB (38266853 bytes)  
+	-	`sha256:ee2ae2c050e509c952c205f2a85c5545746eb966325018fe42f2b08128c17f69`  
+		Last Modified: Fri, 18 Dec 2026 13:16:16 GMT  
+		Size: 38.3 MB (38266820 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0d058910e3e1113508c8d0527f08d35e2802ed89893805a341603a952548a6b9`  
-		Last Modified: Sat, 12 Dec 2026 05:18:52 GMT  
+	-	`sha256:050f2f8e38674f84231144a841d52521078e196811a9b2d3de943d61086a843a`  
+		Last Modified: Fri, 18 Dec 2026 13:16:10 GMT  
 		Size: 139.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:92530d7638b810559fdabcb1a12dc66ed8440a3da427d7f86538f1710198f512`  
-		Last Modified: Sun, 13 Dec 2026 14:59:15 GMT  
-		Size: 913.0 B  
+	-	`sha256:461e56907b47317e21f1fbc99f96999e85e4ea4df87207b05c07b327d7eaeff6`  
+		Last Modified: Sun, 20 Dec 2026 14:09:20 GMT  
+		Size: 914.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7d487c0522a0607e21a57afd26aa2b5a331f5c5c149c1363f2c47f92f5ff2571`  
-		Last Modified: Sun, 13 Dec 2026 14:59:37 GMT  
-		Size: 79.1 MB (79132719 bytes)  
+	-	`sha256:ff0f5fbcb08b00a50c470cd941fe01c0b15243c24f3579c4ce1c92a7e76e2602`  
+		Last Modified: Sun, 20 Dec 2026 14:09:43 GMT  
+		Size: 79.2 MB (79165446 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9860a042ac28c62833fed9132baf6090e7bc5b4e3ad5f5e2c7729a2af1ef18db`  
-		Last Modified: Sun, 13 Dec 2026 14:59:15 GMT  
-		Size: 923.9 KB (923920 bytes)  
+	-	`sha256:cb39ea4b2105cbc369dde7c5190f42bd762e4b18ea22cad5cfe9cf881b833891`  
+		Last Modified: Sun, 20 Dec 2026 14:09:20 GMT  
+		Size: 923.9 KB (923943 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:316a356649248c582971e3e7966e6864bd5ab104c9f2f7ab9fcbf83a8d74bd03`  
-		Last Modified: Sun, 13 Dec 2026 14:59:15 GMT  
-		Size: 135.0 B  
+	-	`sha256:91379a8ed1e8a7e3817d6a1bfa6d7c9fe3af8d53a1550caedf9a1d2457a13266`  
+		Last Modified: Sun, 20 Dec 2026 14:09:20 GMT  
+		Size: 134.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:172dee90a46f20b847ebf927dc844e7dc90dbd6a40356ebcd1ac82ca16ec59ab`  
-		Last Modified: Sun, 13 Dec 2026 14:59:17 GMT  
-		Size: 124.0 B  
+	-	`sha256:c9e08d98060bb13c8ff2bd9b852e0f72a645b92339c569be421736db424df9fd`  
+		Last Modified: Sun, 20 Dec 2026 14:09:21 GMT  
+		Size: 125.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ace5627783c3cab15d659bb94eb179871ae4f0d9abb7e0708fb28bf13a957431`  
-		Last Modified: Sun, 13 Dec 2026 14:59:18 GMT  
-		Size: 4.2 MB (4177749 bytes)  
+	-	`sha256:a8518c7569b411768b847971976c3f96d2101ad6231d2a55d1798b9f6c81dc12`  
+		Last Modified: Sun, 20 Dec 2026 14:09:23 GMT  
+		Size: 4.2 MB (4177789 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4fbbf8ba4bca6d82b84d7b04d6ef3fa7e3f8a7437e1162fe2932c2cd3238a4f3`  
-		Last Modified: Sun, 13 Dec 2026 14:59:44 GMT  
-		Size: 117.0 MB (116960877 bytes)  
+	-	`sha256:35e09e705904da6338d224aef236cbae04c0653a92f38379e476ee785e188208`  
+		Last Modified: Sun, 20 Dec 2026 14:09:50 GMT  
+		Size: 117.0 MB (116974875 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4d42543125d1261e1816b941bb096dd4c89a9a935d892a9b541ca18ef51b77cb`  
-		Last Modified: Sun, 13 Dec 2026 14:59:19 GMT  
+	-	`sha256:3a6706db98e86700baa24ec1d21b100c9b85a29eaf08f5902e2dc416b93b756b`  
+		Last Modified: Sun, 20 Dec 2026 14:09:24 GMT  
 		Size: 2.4 KB (2413 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `redmine:6-alpine` - unknown; unknown
 
 ```console
-$ docker pull redmine@sha256:05bcc695371a9a489daaffc17f004b4184cb43873c1451ae87a3ecc4231ff990
+$ docker pull redmine@sha256:501a27071b5d929f85813ab8ba62bb82db417c00de2f5023fe1afb2db5388e5f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **40.6 KB (40558 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:c5a55ab0d7fa34abde7b89641f282fd48947f06f5d284b09712515887a45b823`
+-	Image ID: `sha256:3be95e85f043641fb58eff34ed45c78c1ecdfb9246b76c89baed44c88b574594`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:3bed8e3b31d9af5a7df560b7826eded34a1d4b218ef5923dd5fafe98624ebeab`  
-		Last Modified: Sun, 13 Dec 2026 14:59:15 GMT  
+	-	`sha256:f28feb197919f83a5f962d4387841258c841a17a6baca7a17efeda85f48ef50a`  
+		Last Modified: Sun, 20 Dec 2026 14:09:20 GMT  
 		Size: 40.6 KB (40558 bytes)  
 		MIME: application/vnd.in-toto+json
 
