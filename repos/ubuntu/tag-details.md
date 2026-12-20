@@ -357,7 +357,7 @@ $ docker pull ubuntu@sha256:409f84f3a166b05defcbdb35955f57c23077c9828a607de763f2
 ## `ubuntu:24.04`
 
 ```console
-$ docker pull ubuntu@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+$ docker pull ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -586,53 +586,53 @@ $ docker pull ubuntu@sha256:fb98b04e5e77ad8b9f67a10628cdecf75aa05f3c7be4da0700d2
 ### `ubuntu:24.04` - linux; riscv64
 
 ```console
-$ docker pull ubuntu@sha256:262a1c079a812edcb96f5738ba57f17406caf433a8ea9c473440b4b61608cd24
+$ docker pull ubuntu@sha256:f8becc51cbafb38d88010b718904d43a62816d9e36a6f2bd152d46dc4b7ebd3f
 ```
 
 -	Docker Version: 26.1.3
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **31.1 MB (31076243 bytes)**  
+-	Total Size: **31.1 MB (31084477 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1d8c6ce13d487d26f4f25d216275c905fb6f91001f8f52bd6aa7d580e370e82e`
+-	Image ID: `sha256:2c58a276a3cd01c7d6ae1768938743af574224625b0f0f84e2ef99f8a58697a7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 11:30:50 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 11:30:51 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 11:30:52 GMT
+# Mon, 14 Dec 2026 22:03:58 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 11:32:07 GMT
-ADD file:11a713a9a797cb86ad3a489100570c594d5ae65bd079a39c4262452c2738d5ad in / 
-# Mon, 23 Nov 2026 11:32:12 GMT
+# Mon, 14 Dec 2026 22:04:43 GMT
+ADD file:4a5d134186ebc862ae60c9847dcf356989ccdcca248f0315c13114d25b29f2c7 in / 
+# Mon, 14 Dec 2026 22:04:47 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:450670351b749817ae0d0fc4a71f3efa133c8758ea1c400977f650e624e03b81`  
-		Last Modified: Mon, 23 Nov 2026 11:43:57 GMT  
-		Size: 31.1 MB (31076243 bytes)  
+	-	`sha256:b1e902ac146954a50369d2431b05cdee8a4e62a0636b2dc2efdd94a9e1699a53`  
+		Last Modified: Mon, 14 Dec 2026 22:16:24 GMT  
+		Size: 31.1 MB (31084477 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ubuntu:24.04` - unknown; unknown
 
 ```console
-$ docker pull ubuntu@sha256:232c5b4359be54fed2ba2b628baa005cc4e8ccab10e6197cc69d1cbebc43dd36
+$ docker pull ubuntu@sha256:4ae5c4e078bfb491c8a1e1439fabe5aee90c54bf6942623b2aea7a8efd88ebd4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.9 MB (1932599 bytes)**  
+-	Total Size: **1.9 MB (1943574 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a45d3f527e3eb2f58122c9744378aa704d7ac619d3ebffa2cfcd558b02ba23c0`
+-	Image ID: `sha256:ea685c0f4630895038d09c25d01378899e71a281449fcd8e877a9527e532060e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:60bbd92b2b24fe05322dbaabc05d58f515e28a98637980fdc3c78429524dbf9f`  
-		Last Modified: Thu, 03 Dec 2026 02:54:43 GMT  
-		Size: 1.9 MB (1932599 bytes)  
+	-	`sha256:00391ab0f84d0db9f6b5f594afa46c22ec5d49c1a13f0c9c0dccfb50402ded71`  
+		Last Modified: Sun, 20 Dec 2026 16:50:54 GMT  
+		Size: 1.9 MB (1943574 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ubuntu:24.04` - linux; s390x
@@ -3445,7 +3445,7 @@ $ docker pull ubuntu@sha256:39e85717a31cbf329e11abeefbb72ae69b29bc7365d95941b48d
 ## `ubuntu:noble`
 
 ```console
-$ docker pull ubuntu@sha256:b70dd3c4c01054b2d52f59986b17a9b070612a0a8eee1bc8a8dde885bd120e18
+$ docker pull ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3674,53 +3674,53 @@ $ docker pull ubuntu@sha256:fb98b04e5e77ad8b9f67a10628cdecf75aa05f3c7be4da0700d2
 ### `ubuntu:noble` - linux; riscv64
 
 ```console
-$ docker pull ubuntu@sha256:262a1c079a812edcb96f5738ba57f17406caf433a8ea9c473440b4b61608cd24
+$ docker pull ubuntu@sha256:f8becc51cbafb38d88010b718904d43a62816d9e36a6f2bd152d46dc4b7ebd3f
 ```
 
 -	Docker Version: 26.1.3
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **31.1 MB (31076243 bytes)**  
+-	Total Size: **31.1 MB (31084477 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:1d8c6ce13d487d26f4f25d216275c905fb6f91001f8f52bd6aa7d580e370e82e`
+-	Image ID: `sha256:2c58a276a3cd01c7d6ae1768938743af574224625b0f0f84e2ef99f8a58697a7`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 11:30:50 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 11:30:51 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 11:30:52 GMT
+# Mon, 14 Dec 2026 22:03:58 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 11:32:07 GMT
-ADD file:11a713a9a797cb86ad3a489100570c594d5ae65bd079a39c4262452c2738d5ad in / 
-# Mon, 23 Nov 2026 11:32:12 GMT
+# Mon, 14 Dec 2026 22:04:43 GMT
+ADD file:4a5d134186ebc862ae60c9847dcf356989ccdcca248f0315c13114d25b29f2c7 in / 
+# Mon, 14 Dec 2026 22:04:47 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:450670351b749817ae0d0fc4a71f3efa133c8758ea1c400977f650e624e03b81`  
-		Last Modified: Mon, 23 Nov 2026 11:43:57 GMT  
-		Size: 31.1 MB (31076243 bytes)  
+	-	`sha256:b1e902ac146954a50369d2431b05cdee8a4e62a0636b2dc2efdd94a9e1699a53`  
+		Last Modified: Mon, 14 Dec 2026 22:16:24 GMT  
+		Size: 31.1 MB (31084477 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ubuntu:noble` - unknown; unknown
 
 ```console
-$ docker pull ubuntu@sha256:232c5b4359be54fed2ba2b628baa005cc4e8ccab10e6197cc69d1cbebc43dd36
+$ docker pull ubuntu@sha256:4ae5c4e078bfb491c8a1e1439fabe5aee90c54bf6942623b2aea7a8efd88ebd4
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **1.9 MB (1932599 bytes)**  
+-	Total Size: **1.9 MB (1943574 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a45d3f527e3eb2f58122c9744378aa704d7ac619d3ebffa2cfcd558b02ba23c0`
+-	Image ID: `sha256:ea685c0f4630895038d09c25d01378899e71a281449fcd8e877a9527e532060e`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:60bbd92b2b24fe05322dbaabc05d58f515e28a98637980fdc3c78429524dbf9f`  
-		Last Modified: Thu, 03 Dec 2026 02:54:43 GMT  
-		Size: 1.9 MB (1932599 bytes)  
+	-	`sha256:00391ab0f84d0db9f6b5f594afa46c22ec5d49c1a13f0c9c0dccfb50402ded71`  
+		Last Modified: Sun, 20 Dec 2026 16:50:54 GMT  
+		Size: 1.9 MB (1943574 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ubuntu:noble` - linux; s390x
@@ -3778,11 +3778,11 @@ $ docker pull ubuntu@sha256:f39c1da3d6beabad827c1b799412e484840b3d04126ed2ce27ee
 ## `ubuntu:noble-20261214`
 
 ```console
-$ docker pull ubuntu@sha256:3522709d0341bc4a004aafa891fec36add8f47028abeef3c69bce60d028d969a
+$ docker pull ubuntu@sha256:541f4bc68ba6724c7bbf055e3f8e9fd1be134f690a5521a22e7904249ed82f09
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 10
+-	Platforms: 12
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v7
@@ -3790,6 +3790,8 @@ $ docker pull ubuntu@sha256:3522709d0341bc4a004aafa891fec36add8f47028abeef3c69bc
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -4000,6 +4002,58 @@ $ docker pull ubuntu@sha256:fb98b04e5e77ad8b9f67a10628cdecf75aa05f3c7be4da0700d2
 	-	`sha256:ea01851fc2f4efdcf12037f4e3ff00e8904fd2ca3037741a1abb92167a42677d`  
 		Last Modified: Wed, 16 Dec 2026 01:27:32 GMT  
 		Size: 2.0 MB (1953906 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `ubuntu:noble-20261214` - linux; riscv64
+
+```console
+$ docker pull ubuntu@sha256:f8becc51cbafb38d88010b718904d43a62816d9e36a6f2bd152d46dc4b7ebd3f
+```
+
+-	Docker Version: 26.1.3
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **31.1 MB (31084477 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2c58a276a3cd01c7d6ae1768938743af574224625b0f0f84e2ef99f8a58697a7`
+-	Default Command: `["\/bin\/bash"]`
+
+```dockerfile
+# Mon, 14 Dec 2026 22:03:57 GMT
+ARG RELEASE
+# Mon, 14 Dec 2026 22:03:57 GMT
+ARG LAUNCHPAD_BUILD_ARCH
+# Mon, 14 Dec 2026 22:03:58 GMT
+LABEL org.opencontainers.image.version=24.04
+# Mon, 14 Dec 2026 22:04:43 GMT
+ADD file:4a5d134186ebc862ae60c9847dcf356989ccdcca248f0315c13114d25b29f2c7 in / 
+# Mon, 14 Dec 2026 22:04:47 GMT
+CMD ["/bin/bash"]
+```
+
+-	Layers:
+	-	`sha256:b1e902ac146954a50369d2431b05cdee8a4e62a0636b2dc2efdd94a9e1699a53`  
+		Last Modified: Mon, 14 Dec 2026 22:16:24 GMT  
+		Size: 31.1 MB (31084477 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `ubuntu:noble-20261214` - unknown; unknown
+
+```console
+$ docker pull ubuntu@sha256:4ae5c4e078bfb491c8a1e1439fabe5aee90c54bf6942623b2aea7a8efd88ebd4
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **1.9 MB (1943574 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:ea685c0f4630895038d09c25d01378899e71a281449fcd8e877a9527e532060e`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:00391ab0f84d0db9f6b5f594afa46c22ec5d49c1a13f0c9c0dccfb50402ded71`  
+		Last Modified: Sun, 20 Dec 2026 16:50:54 GMT  
+		Size: 1.9 MB (1943574 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ubuntu:noble-20261214` - linux; s390x
