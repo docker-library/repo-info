@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:a61b44cd520df5edf8e9b955124b897711455b5f23355f83953990531310ee51`
-- Created: `2026-12-14T21:44:32.281786744Z`
-- Virtual Size: ~ 873.14 Mb  
+- Image ID: `sha256:0d6401d9a4185df13e155f55744defd4d569fd917fb43fdce58ec6605369c930`
+- Created: `2026-12-18T21:30:38.700364496Z`
+- Virtual Size: ~ 873.18 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["tini","-g","--","/startup/docker-entrypoint.sh"]`
@@ -19,7 +19,7 @@
   - `LANG=C.UTF-8`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-14T06:18:20Z`
+  - `build-date=2026-12-17T08:46:21Z`
   - `com.redhat.component=ubi10-minimal-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -34,12 +34,12 @@
   - `io.openshift.tags=minimal rhel10`
   - `maintainer=Red Hat, Inc.`
   - `name=ubi10/ubi-minimal`
-  - `org.opencontainers.image.created=2026-12-14T06:18:20Z`
-  - `org.opencontainers.image.revision=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7`
-  - `release=1797228972`
+  - `org.opencontainers.image.created=2026-12-17T08:46:21Z`
+  - `org.opencontainers.image.revision=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
+  - `release=1797496997`
   - `summary=Provides the latest release of the minimal Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=2898f2f2eda3cd80b14c14bb24929c1dc417f0d7`
+  - `vcs-ref=7a6622f00aac7ec5bc380c5ec81692ed3d374218`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`
@@ -1461,12 +1461,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): BSD-3-Clause AND GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url shadow-utils-4.15.0-13.el10
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/s/shadow-utils-4.15.0-13.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `sqlite-libs-3.46.1-7.el10_3.x86_64`
 
