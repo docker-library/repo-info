@@ -1,11 +1,11 @@
 ## `debian:experimental-20261218`
 
 ```console
-$ docker pull debian@sha256:f65bf778778c6edb5eb0706538679f50e6e2060499e2914f1bde57dc8fdcad80
+$ docker pull debian@sha256:c0273bb296a7f44de4967bd5c5cb6b0035d9b68d2390d5ef7b18944bef619a08
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 12
+-	Platforms: 14
 	-	linux; amd64
 	-	unknown; unknown
 	-	linux; arm variant v7
@@ -15,6 +15,8 @@ $ docker pull debian@sha256:f65bf778778c6edb5eb0706538679f50e6e2060499e2914f1bde
 	-	linux; 386
 	-	unknown; unknown
 	-	linux; ppc64le
+	-	unknown; unknown
+	-	linux; riscv64
 	-	unknown; unknown
 	-	linux; s390x
 	-	unknown; unknown
@@ -281,6 +283,59 @@ $ docker pull debian@sha256:51a25666789f03e160152019629497f3b61d26d0397137c70071
 		MIME: application/vnd.in-toto+json
 	-	`sha256:28e1777e3e54b358c3cbcd25a585114a7f035ca8aedfd95ca1f94b29c854c8df`  
 		Last Modified: Sat, 19 Dec 2026 02:12:54 GMT  
+		Size: 6.1 KB (6133 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `debian:experimental-20261218` - linux; riscv64
+
+```console
+$ docker pull debian@sha256:96aca3630a2214e5ea4f8d076a7b73a75b74842a60211d851f8bf3bf960ff377
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **50.2 MB (50217544 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:fa4aa6a599693559a8075faec37907f330182c288475276bcc37d6bccf0e46d7`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'unstable' '@1797552000'
+# Mon, 21 Dec 2026 11:52:22 GMT
+RUN echo 'deb http://deb.debian.org/debian experimental main' > /etc/apt/sources.list.d/experimental.list # buildkit
+```
+
+-	Layers:
+	-	`sha256:86e718a23635027becdffbb060348aefa88abcf5ff32b76d57178ee0bc012d84`  
+		Last Modified: Sun, 20 Dec 2026 19:09:34 GMT  
+		Size: 50.2 MB (50217325 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:a16b34bf279bf5d74f1a14aba99a8e1673259d790595fd98017175c1b0b7aae6`  
+		Last Modified: Mon, 21 Dec 2026 11:53:19 GMT  
+		Size: 219.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `debian:experimental-20261218` - unknown; unknown
+
+```console
+$ docker pull debian@sha256:15621359649f12cd9f346bd629e3d76d50a97de416fd84505a2069af32ba3df6
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **3.3 MB (3341743 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:f3eea6875649a029fe2affcf96ed55d497dfd28501009ca877cf9efe913563c5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:41b98cafea9b4b55c001587d1bd6643ba904e11714f82e02935cb3193865ef8e`  
+		Last Modified: Mon, 21 Dec 2026 11:53:19 GMT  
+		Size: 3.3 MB (3335610 bytes)  
+		MIME: application/vnd.in-toto+json
+	-	`sha256:068ce12567bc6b9146600a07f8e05c1f3ae394fdc991160353718b13a982a364`  
+		Last Modified: Mon, 21 Dec 2026 11:53:19 GMT  
 		Size: 6.1 KB (6133 bytes)  
 		MIME: application/vnd.in-toto+json
 

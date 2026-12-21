@@ -1,7 +1,7 @@
 ## `debian:trixie-backports`
 
 ```console
-$ docker pull debian@sha256:e561405395edc0dfe8aaca2c6568bccb2d4d175b1d9c49500aca27611ac257ea
+$ docker pull debian@sha256:c28f86f12ea3c26acbb98422e2272c20038116d252efd8b21f5c7468819e8ca6
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -344,53 +344,53 @@ $ docker pull debian@sha256:60a6b4e0942f60b65ff76e165445c918e180c2cda25777de4672
 ### `debian:trixie-backports` - linux; riscv64
 
 ```console
-$ docker pull debian@sha256:a1574e73e80996f194e1f2b8bb352575b48e4fa22d3e99607bee9b236ba7d384
+$ docker pull debian@sha256:a045bb68a9dc316fd689dafe8c2b3c3cf18a3e96f2010f9da808a4264767f524
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **47.9 MB (47895355 bytes)**  
+-	Total Size: **48.0 MB (47991869 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:0faf60754529006da116d6daf656e91dbcf3596b139f205c8fae36ce90b0bc45`
+-	Image ID: `sha256:6b59854bdd1be252d606c587971a7071c505b3e4d3dc8db986171ed8e5477449`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
-# Wed, 25 Nov 2026 17:36:25 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1797552000'
+# Mon, 21 Dec 2026 11:50:34 GMT
 RUN echo 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sources.list.d/backports.list # buildkit
 ```
 
 -	Layers:
-	-	`sha256:7e2a264f16d9da2cf2c29cfb971a35bc9c10b3f0d4b549dcc67cdd18cd01a72c`  
-		Last Modified: Tue, 24 Nov 2026 03:55:41 GMT  
-		Size: 47.9 MB (47895133 bytes)  
+	-	`sha256:0689aa6edeaaeab6408a6555eefba2b4e210567030df329e46afdbe9787e3019`  
+		Last Modified: Sun, 20 Dec 2026 19:05:39 GMT  
+		Size: 48.0 MB (47991644 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:76f39673e1a3102d6d622b4912ceef161a36c9893d3f3206c01fd1067f3a7f3a`  
-		Last Modified: Wed, 25 Nov 2026 17:37:50 GMT  
-		Size: 222.0 B  
+	-	`sha256:39fe0ff5e6d15a9f2105e8863144b2b051f6f35a361fa15a15b37c27e2609c9f`  
+		Last Modified: Mon, 21 Dec 2026 11:51:29 GMT  
+		Size: 225.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `debian:trixie-backports` - unknown; unknown
 
 ```console
-$ docker pull debian@sha256:75ed05a88d62358347f4ded6763d2f02e71777e2f548d2797fe8c31d1fc218b8
+$ docker pull debian@sha256:a66c762c24edc44ef6628b56ed6f58fb5bcef61caf193f6e3e710ddde1798eb8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 MB (3178235 bytes)**  
+-	Total Size: **3.2 MB (3189900 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:01027be4da1b7baa76e32223f3b30cf679c7b8e8bb203e3a7188803d081a8a42`
+-	Image ID: `sha256:d4aae44f0c1a071b39fa2d339545682e7f76967f70a41cf346ec065a1f7f9651`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:faa9e2c5d26b45488e3e1e6eaf78507adfc57eaa85f304ad8720f12ab2328574`  
-		Last Modified: Wed, 25 Nov 2026 17:37:51 GMT  
-		Size: 3.2 MB (3172425 bytes)  
+	-	`sha256:8b4edc4dffa2d58f981f5d77348012d80faf55afa229ae88743a06270abfc3e6`  
+		Last Modified: Mon, 21 Dec 2026 11:51:30 GMT  
+		Size: 3.2 MB (3184090 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:bc71121bd229bacf47e0166d10800b3d6d5153ead6ddb9a399cd300df87b133e`  
-		Last Modified: Wed, 25 Nov 2026 17:37:50 GMT  
+	-	`sha256:421a2e92dbb132e5f0ada24f1867fd1f5d31dce1e745bbf831457ca259d2329e`  
+		Last Modified: Mon, 21 Dec 2026 11:51:29 GMT  
 		Size: 5.8 KB (5810 bytes)  
 		MIME: application/vnd.in-toto+json
 

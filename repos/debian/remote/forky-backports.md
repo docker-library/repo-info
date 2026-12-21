@@ -1,7 +1,7 @@
 ## `debian:forky-backports`
 
 ```console
-$ docker pull debian@sha256:fb49a590ba95ffd6c4be27ff850f408c0ec05cd37ece6eb688de78a395847681
+$ docker pull debian@sha256:2b547525f9a5663ad2398132fadf119ea1b4408c717f2afa7b8d9240076d8698
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -289,53 +289,53 @@ $ docker pull debian@sha256:459a0fdc227beb189fce95b6ecfa065b4029461700ed39bdd75a
 ### `debian:forky-backports` - linux; riscv64
 
 ```console
-$ docker pull debian@sha256:0463ddb97c51d5503bc5ca045e42f50ea38e1d70dbb4655b3c660f43aa8e7750
+$ docker pull debian@sha256:0bbbc79fda712f09293565a4068c17040c3c70d96ce18bcef5c249748e1be9b8
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.1 MB (48100770 bytes)**  
+-	Total Size: **48.3 MB (48328481 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ae17500e4a7bd4fa7ff0a5334fee24cf78672fb8b2fa23a39627e1a1785fe348`
+-	Image ID: `sha256:f7631b8524052007911857c78dd09a58b707439fd620ef74262597c5cb2d2ca2`
 -	Default Command: `["bash"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'riscv64' out/ 'forky' '@1795392000'
-# Wed, 25 Nov 2026 17:22:02 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'forky' '@1797552000'
+# Mon, 21 Dec 2026 11:45:08 GMT
 RUN echo 'deb http://deb.debian.org/debian forky-backports main' > /etc/apt/sources.list.d/backports.list # buildkit
 ```
 
 -	Layers:
-	-	`sha256:9ae642270aa4f1e1f8d23fee33eeb561a6e80628179606cfd2f855c39e24bc7d`  
-		Last Modified: Tue, 24 Nov 2026 03:41:07 GMT  
-		Size: 48.1 MB (48100548 bytes)  
+	-	`sha256:f0e16e429482db6f54c0d2f1c2172e094540f6af9bf9c064cd052b3ef5e591b8`  
+		Last Modified: Sun, 20 Dec 2026 18:50:46 GMT  
+		Size: 48.3 MB (48328257 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab39ac77e329970bc8042d456afb8b534893b3b63bd630ac93976d731166e5ed`  
-		Last Modified: Wed, 25 Nov 2026 17:23:14 GMT  
-		Size: 222.0 B  
+	-	`sha256:4cf0627c9719041b864f00f54aa36bf6df8bec5428a5c754273e54a74bf1286a`  
+		Last Modified: Mon, 21 Dec 2026 11:46:04 GMT  
+		Size: 224.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `debian:forky-backports` - unknown; unknown
 
 ```console
-$ docker pull debian@sha256:8c23c3232a5356b3aac2d918d81c4d4351fbfc4a1d1a7b8d73d9808b9342c8b6
+$ docker pull debian@sha256:692c8c7874170e4fea39f3b97007114e399509c8183479806127ee9618a8bdd7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.2 MB (3190119 bytes)**  
+-	Total Size: **3.2 MB (3205203 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:56ca01c1b3dda4d6be9431de39ccd06e1539c6abbea12822d9dccef04fb607d6`
+-	Image ID: `sha256:dad507ee65b29eabe271e621dc2a73c814602a81b0f3d58a73267b7d9659c175`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a09ba2fe6e06be1c655d7072e942052c92cf18a6b68c1f41f5c9160530a71fb3`  
-		Last Modified: Wed, 25 Nov 2026 17:23:15 GMT  
-		Size: 3.2 MB (3184315 bytes)  
+	-	`sha256:f7e9b9cd58b11294027eb7f729377c3312c76378ec0fadc3e3a7874418073eff`  
+		Last Modified: Mon, 21 Dec 2026 11:46:04 GMT  
+		Size: 3.2 MB (3199399 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:2fc245f8c0ff94d13e30420d4f44a6e6de24deae2a53d695d019506033081f99`  
-		Last Modified: Wed, 25 Nov 2026 17:23:14 GMT  
+	-	`sha256:4577c3a6dc20ce3407610a00b54676ebce44fe731a13054ec9e6db6881f4b2a2`  
+		Last Modified: Mon, 21 Dec 2026 11:46:04 GMT  
 		Size: 5.8 KB (5804 bytes)  
 		MIME: application/vnd.in-toto+json
 
