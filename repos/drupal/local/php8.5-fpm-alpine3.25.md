@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:2ed44e1e8c8fd36884c6ac51fdf8e30e8a396a2d9105f94476613f5b342fd1da`
-- Created: `2026-12-16T23:38:13.149750886Z`
-- Virtual Size: ~ 204.72 Mb  
+- Image ID: `sha256:3002aa6d3b38d21bba628f7502789f2e1e0bd0915de3b16d899a7dd42e104227`
+- Created: `2026-12-18T22:59:33.79434129Z`
+- Virtual Size: ~ 204.8 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-php-entrypoint"]`
@@ -17,10 +17,10 @@
   - `PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_LDFLAGS=-Wl,-O1 -pie`
   - `GPG_KEYS=1198C0117593497A5EC5C199286AF1F9897469DC 49D9AF6BC72A80D6691719C8AA23F5BE9C7097D4 D95C03BC702BE9515344AE3374E44BC9067701A5`
-  - `PHP_VERSION=8.5.13`
-  - `PHP_URL=https://www.php.net/distributions/php-8.5.13.tar.xz`
-  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.5.13.tar.xz.asc`
-  - `PHP_SHA256=607602acaf0c3061818e9916ec44a058e8b3d43959a83862b9cd3ec7bf5b785f`
+  - `PHP_VERSION=8.5.14`
+  - `PHP_URL=https://www.php.net/distributions/php-8.5.14.tar.xz`
+  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.5.14.tar.xz.asc`
+  - `PHP_SHA256=1aa2b57cb65747377cb76c54c21780b6fb5b1906af431f8e2812e5ab3435e17e`
   - `DRUPAL_VERSION=12.0.1`
   - `COMPOSER_ALLOW_SUPERUSER=1`
 
@@ -828,16 +828,16 @@ GPL-2.0-only
 ### `apk` package: `sqlite-libs`
 
 ```console
-sqlite-libs-3.54.1-r0 description:
+sqlite-libs-3.54.1-r1 description:
 C library that implements an SQL database engine (libraries)
 
-sqlite-libs-3.54.1-r0 webpage:
+sqlite-libs-3.54.1-r1 webpage:
 https://www.sqlite.org/
 
-sqlite-libs-3.54.1-r0 installed size:
+sqlite-libs-3.54.1-r1 installed size:
 1625 KiB
 
-sqlite-libs-3.54.1-r0 license:
+sqlite-libs-3.54.1-r1 license:
 blessing
 
 ```
