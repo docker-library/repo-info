@@ -1089,15 +1089,9 @@ Licenses: (parsed from: `/usr/share/doc/perl-base/copyright`)
 - `Unicode`
 - `ZLIB`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris perl=5.42.3-1ubuntu0.1
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.42.3.orig-regen-configure.tar.xz' perl_5.42.3.orig-regen-configure.tar.xz 421372 SHA512:ed18fed5a0da26679517fef0a7f7257d93f3516e20ec8a71991db03a065c7aad4956317f26779da11794ac2b273fbcee0b549ff8fd67c9f9489f616e2f6e91f4
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.42.3.orig.tar.xz' perl_5.42.3.orig.tar.xz 14495300 SHA512:1b4596bf8bd537514121dec30657d015b5bae7e993d3ada91481aa15483e725308bbbd846d24cf93b278d13be154dc4d20849a216b7aecafe852009aa50150a9
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.42.3-1ubuntu0.1.debian.tar.xz' perl_5.42.3-1ubuntu0.1.debian.tar.xz 169352 SHA512:179d97aa9e4c0d1a4852089c9fe2dd2d568ef7f921a13c4a75b1ffa27fe4ece25af819ee4027cf51d6a87c09a28fd31a0ccee3a02ac51684e6f2d52f4fff608a
-'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.42.3-1ubuntu0.1.dsc' perl_5.42.3-1ubuntu0.1.dsc 3052 SHA512:f0bbb7a7894e9a7eeb8fdd9b4fadf564a920c391162ee39a2d25d948656b1af346dec51b58d3f50b4ed6f1febf857c045417f35d6540865a7bbda92cf1150d4c
-```
 
 ### `dpkg` source package: `procps=2:4.0.6-3ubuntu1`
 
