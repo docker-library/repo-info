@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:be4a7c4d980a77fa21cba66ac598c1edfcfc77c31dceed70351207057abeab24`
-- Created: `2026-12-16T18:55:46.733546431Z`
-- Virtual Size: ~ 293.35 Mb  
+- Image ID: `sha256:a34ddbe9d922c54479fe44f922bf3e80df8139d9c4cca005bb268fa8b24ec7fa`
+- Created: `2026-12-17T15:21:18.265973798Z`
+- Virtual Size: ~ 291.77 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -17,10 +17,10 @@
   - `PHP_CPPFLAGS=-fstack-protector-strong -fpic -fpie -O2 -D_LARGEFILE_SOURCE -D_FILE_OFFSET_BITS=64`
   - `PHP_LDFLAGS=-Wl,-O1 -pie`
   - `GPG_KEYS=AFD8691FDAEDF03BDF6E460563F15A9B715376CA 9D7F99A0CB8F05C8A6958D6256A97AF7600A39A6 0616E93D95AF471243E26761770426E17EBBB3DD`
-  - `PHP_VERSION=8.4.28`
-  - `PHP_URL=https://www.php.net/distributions/php-8.4.28.tar.xz`
-  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.4.28.tar.xz.asc`
-  - `PHP_SHA256=0c8ec360e5dd8154f270b2fd50cd44ecc824e6ee39c85f911312b80d4daecd72`
+  - `PHP_VERSION=8.4.29`
+  - `PHP_URL=https://www.php.net/distributions/php-8.4.29.tar.xz`
+  - `PHP_ASC_URL=https://www.php.net/distributions/php-8.4.29.tar.xz.asc`
+  - `PHP_SHA256=f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47`
   - `ESPOCRM_VERSION=10.1.7`
   - `ESPOCRM_SHA256=2f82db2e2400e9e39165290e4cb14ee6f6cc63804889bd21f7902393f509940f`
 - Labels:
