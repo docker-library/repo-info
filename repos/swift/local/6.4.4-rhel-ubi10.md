@@ -2,8 +2,8 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:6d2d32fc84889727a500d0b08997e827b4aea449036f88710bf820d15e7de894`
-- Created: `2026-12-15T19:11:11.397719197Z`
+- Image ID: `sha256:5078187fd443cbb89435dfff3a31bafc6828ebd360f8fa5755b6315ec5c3e5f8`
+- Created: `2026-12-18T21:32:32.567115954Z`
 - Virtual Size: ~ 4.35 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -18,7 +18,7 @@
   - `SWIFT_WEBROOT=https://download.swift.org`
 - Labels:
   - `architecture=x86_64`
-  - `build-date=2026-12-14T09:38:16Z`
+  - `build-date=2026-12-17T08:46:03Z`
   - `com.redhat.component=ubi10-container`
   - `com.redhat.license_terms=https://www.redhat.com/en/about/red-hat-end-user-license-agreements#UBI`
   - `cpe=cpe:/o:redhat:enterprise_linux:10.3`
@@ -33,12 +33,12 @@
   - `io.openshift.tags=base rhel10`
   - `maintainer=Swift Infrastructure <swift-infrastructure@forums.swift.org>`
   - `name=ubi10/ubi`
-  - `org.opencontainers.image.created=2026-12-14T09:38:16Z`
-  - `org.opencontainers.image.revision=c0ed7128efbeae02434f8b0b216332488cfde6b6`
-  - `release=1797240951`
+  - `org.opencontainers.image.created=2026-12-17T08:46:03Z`
+  - `org.opencontainers.image.revision=d77ad518c9cb74890a7ba94efe7fd205805d00c0`
+  - `release=1797496979`
   - `summary=Provides the latest release of Red Hat Universal Base Image 10.`
   - `url=https://catalog.redhat.com/en/search?searchType=containers`
-  - `vcs-ref=c0ed7128efbeae02434f8b0b216332488cfde6b6`
+  - `vcs-ref=d77ad518c9cb74890a7ba94efe7fd205805d00c0`
   - `vcs-type=git`
   - `vendor=Red Hat, Inc.`
   - `version=10.3`
@@ -967,12 +967,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): MIT AND ISC-Veillard AND W3C
 
-Source:
-
-```console
-$ dnf --quiet download --source --url libxml2-2.12.5-15.el10_3.2
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/l/libxml2-2.12.5-15.el10_3.2.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `libyaml-0.2.5-16.el10.x86_64`
 
@@ -1465,12 +1460,7 @@ https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source
 
 Licenses (from `rpm --query`): BSD-3-Clause AND GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url shadow-utils-4.15.0-13.el10
-https://cdn-ubi.redhat.com/content/public/ubi/dist/ubi10/10/x86_64/baseos/source/SRPMS/Packages/s/shadow-utils-4.15.0-13.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `sqlite-libs-3.46.1-7.el10_3.x86_64`
 

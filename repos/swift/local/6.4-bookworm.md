@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:b1ff5de8442c275404540fe772ed2934361fab028e583582e75e835aaaf613eb`
-- Created: `2026-12-15T19:09:58.12041299Z`
-- Virtual Size: ~ 4.4 Gb  
+- Image ID: `sha256:0f977c82fe827ff62588ea7f6f38831396d230b90d9efbd315918585795a54bf`
+- Created: `2026-12-19T03:08:49.352631521Z`
+- Virtual Size: ~ 4.37 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
@@ -840,20 +840,13 @@ Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`, `/usr/share/doc/li
 
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris expat=2.5.0-1+deb12u5
-'http://deb.debian.org/debian-security/pool/updates/main/e/expat/expat_2.5.0-1%2bdeb12u5.dsc' expat_2.5.0-1+deb12u5.dsc 1427 SHA256:ef1c606d8e386052d3aea9b3b5ec43f3902107c007150960521781aa59ab1247
-'http://deb.debian.org/debian-security/pool/updates/main/e/expat/expat_2.5.0.orig.tar.gz' expat_2.5.0.orig.tar.gz 8320988 SHA256:ab00ee05c7067fd10a35c5d2a4922ebba746ddd50ff83b79c828da17bbdf1757
-'http://deb.debian.org/debian-security/pool/updates/main/e/expat/expat_2.5.0-1%2bdeb12u5.debian.tar.xz' expat_2.5.0-1+deb12u5.debian.tar.xz 67940 SHA256:08bda5605c940a2068a8f5df2a798524d8f403eae6d01e4f7039074a8e244d9e
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/expat/2.5.0-1+deb12u5/
 
-- https://sources.debian.net/src/expat/2.5.0-1+deb12u5/ (for browsing the source)
-- https://sources.debian.net/src/expat/2.5.0-1+deb12u5/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/expat/2.5.0-1+deb12u5/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `findutils=4.9.0-4`
 
@@ -2820,11 +2813,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libyuv/0.0~git20230123.b2528b0-1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libyuv/0.0~git20230123.b2528b0-1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `libzstd=1.5.4+dfsg2-5`
+### `dpkg` source package: `libzstd=1.5.4+dfsg2-5+deb12u1`
 
 Binary Packages:
 
-- `libzstd1:amd64=1.5.4+dfsg2-5`
+- `libzstd1:amd64=1.5.4+dfsg2-5+deb12u1`
 
 Licenses: (parsed from: `/usr/share/doc/libzstd1/copyright`)
 
@@ -2836,24 +2829,24 @@ Licenses: (parsed from: `/usr/share/doc/libzstd1/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris libzstd=1.5.4+dfsg2-5
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.4%2bdfsg2-5.dsc' libzstd_1.5.4+dfsg2-5.dsc 2589 SHA256:8f602f92b575aa8b5e979196fb6ee82d78f233521dc9636526d3ecba1f63c1b1
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.4%2bdfsg2.orig.tar.xz' libzstd_1.5.4+dfsg2.orig.tar.xz 1582660 SHA256:8cf4bbb65e77ec348d052c8d6230eba66d435bddf64c8b5be2fcb16880c19953
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.4%2bdfsg2.orig.tar.xz.asc' libzstd_1.5.4+dfsg2.orig.tar.xz.asc 833 SHA256:be007507630aabfc7d88d5d3c467115935ca22025253491d525e0119bbb23d40
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.5.4%2bdfsg2-5.debian.tar.xz' libzstd_1.5.4+dfsg2-5.debian.tar.xz 216092 SHA256:82ce911445772861d0838bd4545f93bc50658bc7f3cefdb17a307dfb8ffca5d8
+$ apt-get source -qq --print-uris libzstd=1.5.4+dfsg2-5+deb12u1
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.4%2bdfsg2-5%2bdeb12u1.dsc' libzstd_1.5.4+dfsg2-5+deb12u1.dsc 2621 SHA256:712e003018d933a86d128747157e41fbf8901487791931239998c83cb0926a2b
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.4%2bdfsg2.orig.tar.xz' libzstd_1.5.4+dfsg2.orig.tar.xz 1582660 SHA256:8cf4bbb65e77ec348d052c8d6230eba66d435bddf64c8b5be2fcb16880c19953
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.4%2bdfsg2.orig.tar.xz.asc' libzstd_1.5.4+dfsg2.orig.tar.xz.asc 833 SHA256:be007507630aabfc7d88d5d3c467115935ca22025253491d525e0119bbb23d40
+'http://deb.debian.org/debian-security/pool/updates/main/libz/libzstd/libzstd_1.5.4%2bdfsg2-5%2bdeb12u1.debian.tar.xz' libzstd_1.5.4+dfsg2-5+deb12u1.debian.tar.xz 223552 SHA256:3fc65ef89cc6f2e0e31846122fa93b0ec2ad6e0c3a18480d82fc4ecfbf7fb5d4
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/libzstd/1.5.4+dfsg2-5/ (for browsing the source)
-- https://sources.debian.net/src/libzstd/1.5.4+dfsg2-5/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libzstd/1.5.4+dfsg2-5/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/libzstd/1.5.4+dfsg2-5+deb12u1/ (for browsing the source)
+- https://sources.debian.net/src/libzstd/1.5.4+dfsg2-5+deb12u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/libzstd/1.5.4+dfsg2-5+deb12u1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `linux=6.1.194-1`
+### `dpkg` source package: `linux=6.1.195-1`
 
 Binary Packages:
 
-- `linux-libc-dev:amd64=6.1.194-1`
+- `linux-libc-dev:amd64=6.1.195-1`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -2868,17 +2861,17 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=6.1.194-1
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.194-1.dsc' linux_6.1.194-1.dsc 399396 SHA256:622ab6a1a51d40229867d9ca0af645d059d16ff60917bc6b2413eca79883c975
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.194.orig.tar.xz' linux_6.1.194.orig.tar.xz 138759352 SHA256:5e89b5ad3cd141e4d8bb35c77371ed59aac04c359d52f100092a6a4979c5acb0
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.194-1.debian.tar.xz' linux_6.1.194-1.debian.tar.xz 2034536 SHA256:d143346cb1d848314ab2971a3a3953a20e625271919660a363376858764c75d6
+$ apt-get source -qq --print-uris linux=6.1.195-1
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.195-1.dsc' linux_6.1.195-1.dsc 399396 SHA256:a9d37af2fdc423145f620618f19c709851221f9a39c0fc1de92517004f6dab6a
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.195.orig.tar.xz' linux_6.1.195.orig.tar.xz 138767144 SHA256:4fc0d60867bad992a0e23f419bb9957b45b5f6d4710c32f69d75b5a3f106e9dc
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.1.195-1.debian.tar.xz' linux_6.1.195-1.debian.tar.xz 2044408 SHA256:bcd3ce96db9394fea2d35e2c5b7efbefecaf6a1de8951164b657a8b2a6a26b25
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/linux/6.1.194-1/ (for browsing the source)
-- https://sources.debian.net/src/linux/6.1.194-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/linux/6.1.194-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/linux/6.1.195-1/ (for browsing the source)
+- https://sources.debian.net/src/linux/6.1.195-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/linux/6.1.195-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `lz4=1.9.4-1`
 
@@ -3337,14 +3330,14 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/p11-kit/0.24.1-2/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/p11-kit/0.24.1-2/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `pam=1.5.2-6+deb12u2`
+### `dpkg` source package: `pam=1.5.2-6+deb12u3`
 
 Binary Packages:
 
-- `libpam-modules:amd64=1.5.2-6+deb12u2`
-- `libpam-modules-bin=1.5.2-6+deb12u2`
-- `libpam-runtime=1.5.2-6+deb12u2`
-- `libpam0g:amd64=1.5.2-6+deb12u2`
+- `libpam-modules:amd64=1.5.2-6+deb12u3`
+- `libpam-modules-bin=1.5.2-6+deb12u3`
+- `libpam-runtime=1.5.2-6+deb12u3`
+- `libpam0g:amd64=1.5.2-6+deb12u3`
 
 Licenses: (parsed from: `/usr/share/doc/libpam-modules/copyright`, `/usr/share/doc/libpam-modules-bin/copyright`, `/usr/share/doc/libpam-runtime/copyright`, `/usr/share/doc/libpam0g/copyright`)
 
@@ -3363,17 +3356,17 @@ Licenses: (parsed from: `/usr/share/doc/libpam-modules/copyright`, `/usr/share/d
 Source:
 
 ```console
-$ apt-get source -qq --print-uris pam=1.5.2-6+deb12u2
-'http://deb.debian.org/debian/pool/main/p/pam/pam_1.5.2-6%2bdeb12u2.dsc' pam_1.5.2-6+deb12u2.dsc 2038 SHA256:049316ffb7c8be35b14e6815351397b52d65f283041f90fecf884db2c0bec7b1
-'http://deb.debian.org/debian/pool/main/p/pam/pam_1.5.2.orig.tar.xz' pam_1.5.2.orig.tar.xz 988784 SHA256:e4ec7131a91da44512574268f493c6d8ca105c87091691b8e9b56ca685d4f94d
-'http://deb.debian.org/debian/pool/main/p/pam/pam_1.5.2-6%2bdeb12u2.debian.tar.xz' pam_1.5.2-6+deb12u2.debian.tar.xz 137648 SHA256:17f5ead07046651fd2847b13f657e559af8ef6b43d2092cf1c5a7eea305ae01c
+$ apt-get source -qq --print-uris pam=1.5.2-6+deb12u3
+'http://deb.debian.org/debian-security/pool/updates/main/p/pam/pam_1.5.2-6%2bdeb12u3.dsc' pam_1.5.2-6+deb12u3.dsc 2526 SHA256:ad288c0700cddd69063a76cbd4075087ee0025f8d8446524662223e774815f15
+'http://deb.debian.org/debian-security/pool/updates/main/p/pam/pam_1.5.2.orig.tar.xz' pam_1.5.2.orig.tar.xz 988784 SHA256:e4ec7131a91da44512574268f493c6d8ca105c87091691b8e9b56ca685d4f94d
+'http://deb.debian.org/debian-security/pool/updates/main/p/pam/pam_1.5.2-6%2bdeb12u3.debian.tar.xz' pam_1.5.2-6+deb12u3.debian.tar.xz 140684 SHA256:fad7c4884a52e17f38b6b74bd58470cf24d157dc1a111dc95b0614f233bb7d5a
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/pam/1.5.2-6+deb12u2/ (for browsing the source)
-- https://sources.debian.net/src/pam/1.5.2-6+deb12u2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/pam/1.5.2-6+deb12u2/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/pam/1.5.2-6+deb12u3/ (for browsing the source)
+- https://sources.debian.net/src/pam/1.5.2-6+deb12u3/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/pam/1.5.2-6+deb12u3/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `patch=2.7.6-7+deb12u1`
 
@@ -3764,12 +3757,12 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/sed/4.9-1+deb12u1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/sed/4.9-1+deb12u1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `shadow=1:4.13+dfsg1-1+deb12u2`
+### `dpkg` source package: `shadow=1:4.13.1+dfsg1-0+deb12u1`
 
 Binary Packages:
 
-- `login=1:4.13+dfsg1-1+deb12u2`
-- `passwd=1:4.13+dfsg1-1+deb12u2`
+- `login=1:4.13.1+dfsg1-0+deb12u1`
+- `passwd=1:4.13.1+dfsg1-0+deb12u1`
 
 Licenses: (parsed from: `/usr/share/doc/login/copyright`, `/usr/share/doc/passwd/copyright`)
 
@@ -3782,17 +3775,17 @@ Licenses: (parsed from: `/usr/share/doc/login/copyright`, `/usr/share/doc/passwd
 Source:
 
 ```console
-$ apt-get source -qq --print-uris shadow=1:4.13+dfsg1-1+deb12u2
-'http://deb.debian.org/debian/pool/main/s/shadow/shadow_4.13%2bdfsg1-1%2bdeb12u2.dsc' shadow_4.13+dfsg1-1+deb12u2.dsc 2433 SHA256:624b24453887abb8d1e60cb6a159180685682ff149393095ba0a55fb2960e4f0
-'http://deb.debian.org/debian/pool/main/s/shadow/shadow_4.13%2bdfsg1.orig.tar.xz' shadow_4.13+dfsg1.orig.tar.xz 1811752 SHA256:a8bb3a2aceff1cbe39d0f50687dcc1d7e7be0516a9d954d8e2eedb93f5906207
-'http://deb.debian.org/debian/pool/main/s/shadow/shadow_4.13%2bdfsg1-1%2bdeb12u2.debian.tar.xz' shadow_4.13+dfsg1-1+deb12u2.debian.tar.xz 82876 SHA256:76272ade06e374596e8d90af58e859dc83293a2fb85cb77ab407687b4f4fdb66
+$ apt-get source -qq --print-uris shadow=1:4.13.1+dfsg1-0+deb12u1
+'http://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.13.1%2bdfsg1-0%2bdeb12u1.dsc' shadow_4.13.1+dfsg1-0+deb12u1.dsc 1873 SHA256:caffa89ba4b3b331a4ca3d64622074b3309f15be3d819f57fd94e4e2a01a31f3
+'http://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.13.1%2bdfsg1.orig.tar.xz' shadow_4.13.1+dfsg1.orig.tar.xz 1867432 SHA256:92a8158c7b39dca3b26939e2ed364ab4a1c94485f417617779a319023245815f
+'http://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.13.1%2bdfsg1-0%2bdeb12u1.debian.tar.xz' shadow_4.13.1+dfsg1-0+deb12u1.debian.tar.xz 82972 SHA256:67e6afd665bd723d0c96daf513402a7f4c61362d50f4a8b2528b2fc7d08432d8
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/shadow/1:4.13+dfsg1-1+deb12u2/ (for browsing the source)
-- https://sources.debian.net/src/shadow/1:4.13+dfsg1-1+deb12u2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/shadow/1:4.13+dfsg1-1+deb12u2/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/shadow/1:4.13.1+dfsg1-0+deb12u1/ (for browsing the source)
+- https://sources.debian.net/src/shadow/1:4.13.1+dfsg1-0+deb12u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/shadow/1:4.13.1+dfsg1-0+deb12u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `sqlite3=3.40.1-2+deb12u2`
 

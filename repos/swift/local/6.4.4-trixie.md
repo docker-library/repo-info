@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:efa00407528238c6ad9a887e3eb10f7eba3c2b0d0b247a7472f3b05f7a41eee5`
-- Created: `2026-12-15T19:10:14.068580771Z`
-- Virtual Size: ~ 4.51 Gb  
+- Image ID: `sha256:390e313e18ce115ab543397dc6af36ea68078a2a91098cdb0a38ae8fdf4f40ac`
+- Created: `2026-12-19T03:09:12.12442501Z`
+- Virtual Size: ~ 4.48 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["bash"]`
@@ -2473,11 +2473,11 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/libzstd/1.5.7+dfsg-1+deb13u1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/libzstd/1.5.7+dfsg-1+deb13u1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `linux=6.12.121-1`
+### `dpkg` source package: `linux=6.12.122-1`
 
 Binary Packages:
 
-- `linux-libc-dev=6.12.121-1`
+- `linux-libc-dev=6.12.122-1`
 
 Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 
@@ -2491,17 +2491,17 @@ Licenses: (parsed from: `/usr/share/doc/linux-libc-dev/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris linux=6.12.121-1
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.121-1.dsc' linux_6.12.121-1.dsc 290424 SHA256:f797eb2d85d439f91bb4a9b581a66194f1f562448f0f868fe47ec956d05fead3
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.121.orig.tar.xz' linux_6.12.121.orig.tar.xz 152123912 SHA256:62da24bb5ea2645455afe626a41c9ad939ef615814d2a619a626d980f55424dd
-'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.121-1.debian.tar.xz' linux_6.12.121-1.debian.tar.xz 2061388 SHA256:4b4d643a56b6e2600f69920e0ae9d35f687eb2736f77497280b4cd2e8ab26b81
+$ apt-get source -qq --print-uris linux=6.12.122-1
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.122-1.dsc' linux_6.12.122-1.dsc 290424 SHA256:fdda8f8dbdf5eb09a1c3c05dadac2f7666c0cc11fadaefec352c796496c01c25
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.122.orig.tar.xz' linux_6.12.122.orig.tar.xz 152162596 SHA256:3fea74c2b35232d805ab085dfae85cb606a99f42153ea42a2794fb29c60f8a4f
+'http://deb.debian.org/debian-security/pool/updates/main/l/linux/linux_6.12.122-1.debian.tar.xz' linux_6.12.122-1.debian.tar.xz 2067960 SHA256:ce9ec9253b83ac663b10b5ee82ffb8a79bf4545a829b7286ac5b19d33c0e676d
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/linux/6.12.121-1/ (for browsing the source)
-- https://sources.debian.net/src/linux/6.12.121-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/linux/6.12.121-1/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/linux/6.12.122-1/ (for browsing the source)
+- https://sources.debian.net/src/linux/6.12.122-1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/linux/6.12.122-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `lz4=1.10.0-4`
 
@@ -3508,12 +3508,12 @@ Other potentially useful URLs:
 - https://sources.debian.net/src/sed/4.9-2+deb13u1/debian/copyright/ (for direct copyright/license information)
 - http://snapshot.debian.org/package/sed/4.9-2+deb13u1/ (for access to the source package after it no longer exists in the archive)
 
-### `dpkg` source package: `shadow=1:4.17.4-2`
+### `dpkg` source package: `shadow=1:4.17.5-0+deb13u1`
 
 Binary Packages:
 
-- `login.defs=1:4.17.4-2`
-- `passwd=1:4.17.4-2`
+- `login.defs=1:4.17.5-0+deb13u1`
+- `passwd=1:4.17.5-0+deb13u1`
 
 Licenses: (parsed from: `/usr/share/doc/login.defs/copyright`, `/usr/share/doc/passwd/copyright`)
 
@@ -3525,18 +3525,18 @@ Licenses: (parsed from: `/usr/share/doc/login.defs/copyright`, `/usr/share/doc/p
 Source:
 
 ```console
-$ apt-get source -qq --print-uris shadow=1:4.17.4-2
-'http://deb.debian.org/debian/pool/main/s/shadow/shadow_4.17.4-2.dsc' shadow_4.17.4-2.dsc 2851 SHA256:920de0d3be5303f2c0511d5531c1815abc258b15af8f9c511c8aa6d8e1a91a86
-'http://deb.debian.org/debian/pool/main/s/shadow/shadow_4.17.4.orig.tar.xz' shadow_4.17.4.orig.tar.xz 2326584 SHA256:554801054694ff7d8a7abdf0d6ece34e2f16e111673cc01b8c9ee1278451181e
-'http://deb.debian.org/debian/pool/main/s/shadow/shadow_4.17.4.orig.tar.xz.asc' shadow_4.17.4.orig.tar.xz.asc 488 SHA256:82437d2b54790b3a6734c526b757e693cd0c734ec6afd69f9a9cf0eb1dad8dc4
-'http://deb.debian.org/debian/pool/main/s/shadow/shadow_4.17.4-2.debian.tar.xz' shadow_4.17.4-2.debian.tar.xz 167792 SHA256:97eaf0b3682a8a1a1ae6e4c4fac00885a7433d2487e636bde7c1c406e66bdb23
+$ apt-get source -qq --print-uris shadow=1:4.17.5-0+deb13u1
+'http://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.17.5-0%2bdeb13u1.dsc' shadow_4.17.5-0+deb13u1.dsc 2278 SHA256:dae5ace68b44a9d2cf832c46fcf264cd4a7110be481df2d96eb13408d11c5855
+'http://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.17.5.orig.tar.xz' shadow_4.17.5.orig.tar.xz 2329156 SHA256:6c1aa7a3784221462bb80f959bd72add9109f019fcfbd13062f38226a66f3744
+'http://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.17.5.orig.tar.xz.asc' shadow_4.17.5.orig.tar.xz.asc 488 SHA256:43f094cdf6e11396886b9b054dba2d69b376d31b9daf29703c7f31650e658d06
+'http://deb.debian.org/debian-security/pool/updates/main/s/shadow/shadow_4.17.5-0%2bdeb13u1.debian.tar.xz' shadow_4.17.5-0+deb13u1.debian.tar.xz 171060 SHA256:8d337cd156ae632f89d8e58162c96248463fbc698c66b9e2d15ebaaaf9af3797
 ```
 
 Other potentially useful URLs:
 
-- https://sources.debian.net/src/shadow/1:4.17.4-2/ (for browsing the source)
-- https://sources.debian.net/src/shadow/1:4.17.4-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/shadow/1:4.17.4-2/ (for access to the source package after it no longer exists in the archive)
+- https://sources.debian.net/src/shadow/1:4.17.5-0+deb13u1/ (for browsing the source)
+- https://sources.debian.net/src/shadow/1:4.17.5-0+deb13u1/debian/copyright/ (for direct copyright/license information)
+- http://snapshot.debian.org/package/shadow/1:4.17.5-0+deb13u1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `sqlite3=3.46.1-7+deb13u2`
 
