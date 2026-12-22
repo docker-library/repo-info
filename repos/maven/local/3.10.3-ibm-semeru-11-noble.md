@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:4cb6b3cfc7541d75923f5baa778e7ecaf913d52f7d8c19b405de5827f48aef62`
-- Created: `2026-12-17T02:10:33.295813099Z`
-- Virtual Size: ~ 594.49 Mb  
+- Image ID: `sha256:a51b5688e1d96db553030d0a241a0e508ae83ee74987ca063bf325ea91e3ab20`
+- Created: `2026-12-22T02:20:16.066287092Z`
+- Virtual Size: ~ 594.46 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["/usr/local/bin/mvn-entrypoint.sh"]`
@@ -14,7 +14,7 @@
   - `LANG=en_US.UTF-8`
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
-  - `JAVA_VERSION=11.0.33.0`
+  - `JAVA_VERSION=11.0.33.10`
   - `JAVA_HOME=/opt/java/openjdk`
   - `JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+PortableSharedCache -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal`
   - `MAVEN_HOME=/usr/share/maven`
@@ -308,13 +308,13 @@ $ apt-get source -qq --print-uris coreutils=9.4-3ubuntu6.3
 'http://archive.ubuntu.com/ubuntu/pool/main/c/coreutils/coreutils_9.4-3ubuntu6.3.dsc' coreutils_9.4-3ubuntu6.3.dsc 2030 SHA512:80505334592653a7ee541b5aa5d6bc400232a8cf2a01aa7407c5d94073b2b7210a86b9b133835ffa6d5c48050ea74db89d74234cad1ae83b1e98ba1d9ee87624
 ```
 
-### `dpkg` source package: `curl=8.5.0-2ubuntu10.16`
+### `dpkg` source package: `curl=8.5.0-2ubuntu10.17`
 
 Binary Packages:
 
-- `curl=8.5.0-2ubuntu10.16`
-- `libcurl3t64-gnutls:amd64=8.5.0-2ubuntu10.16`
-- `libcurl4t64:amd64=8.5.0-2ubuntu10.16`
+- `curl=8.5.0-2ubuntu10.17`
+- `libcurl3t64-gnutls:amd64=8.5.0-2ubuntu10.17`
+- `libcurl4t64:amd64=8.5.0-2ubuntu10.17`
 
 Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl3t64-gnutls/copyright`, `/usr/share/doc/libcurl4t64/copyright`)
 
@@ -331,9 +331,14 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris curl=8.5.0-2ubuntu10.17
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0.orig.tar.gz' curl_8.5.0.orig.tar.gz 4372979 SHA512:1ff70e8fd5f233b373dea2a031d46698c03ed35f384c2eacbe9368f9daed65e91d7f45ade350c3ac3dd3d662c913b17cdc8702a0c23879b0c78fbd396fd0b926
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17.debian.tar.xz' curl_8.5.0-2ubuntu10.17.debian.tar.xz 100140 SHA512:6b56c2180238786409f1f3348fcc25708decce414eefbedccfe665c65a27fa9c4eb78a6569ad7fc7db68b91146ccb6a22d744253419d55f7fefc51fda66c8790
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_8.5.0-2ubuntu10.17.dsc' curl_8.5.0-2ubuntu10.17.dsc 3058 SHA512:6efd32ba948e045b62b65cd3a877fd7cd79367a1a2aadffc87746c5616852c2dfd210cb1563dccb1f13f10996be5a61b68d82334003c7092592ba321410340ca
+```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-5ubuntu3.2`
 
@@ -994,14 +999,14 @@ $ apt-get source -qq --print-uris keyutils=1.6.3-3build1
 'http://archive.ubuntu.com/ubuntu/pool/main/k/keyutils/keyutils_1.6.3-3build1.debian.tar.xz' keyutils_1.6.3-3build1.debian.tar.xz 13456 SHA512:ef729447f8f4adebdb986d115e227bd908b346e26115eb7a0385a084ad69f6772c914744d8c24928587247cd5fc329ed1305e9b006db276d0445b9614f20603f
 ```
 
-### `dpkg` source package: `krb5=1.20.1-6ubuntu2.12`
+### `dpkg` source package: `krb5=1.20.1-6ubuntu2.13`
 
 Binary Packages:
 
-- `libgssapi-krb5-2:amd64=1.20.1-6ubuntu2.12`
-- `libk5crypto3:amd64=1.20.1-6ubuntu2.12`
-- `libkrb5-3:amd64=1.20.1-6ubuntu2.12`
-- `libkrb5support0:amd64=1.20.1-6ubuntu2.12`
+- `libgssapi-krb5-2:amd64=1.20.1-6ubuntu2.13`
+- `libk5crypto3:amd64=1.20.1-6ubuntu2.13`
+- `libkrb5-3:amd64=1.20.1-6ubuntu2.13`
+- `libkrb5support0:amd64=1.20.1-6ubuntu2.13`
 
 Licenses: (parsed from: `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share/doc/libk5crypto3/copyright`, `/usr/share/doc/libkrb5-3/copyright`, `/usr/share/doc/libkrb5support0/copyright`)
 
@@ -1010,10 +1015,10 @@ Licenses: (parsed from: `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share
 Source:
 
 ```console
-$ apt-get source -qq --print-uris krb5=1.20.1-6ubuntu2.12
+$ apt-get source -qq --print-uris krb5=1.20.1-6ubuntu2.13
 'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1.orig.tar.gz' krb5_1.20.1.orig.tar.gz 8661660 SHA512:6f57479f13f107cd84f30de5c758eb6b9fc59171329c13e5da6073b806755f8d163eb7bd84767ea861ad6458ea0c9eeb00ee044d3bcad01ef136e9888564b6a2
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1-6ubuntu2.12.debian.tar.xz' krb5_1.20.1-6ubuntu2.12.debian.tar.xz 150340 SHA512:173191b5c74e00e0228579d3e9da839e280fb9cad86b977d9a3f9c7a1bf65e11c9ccf96e70e3dd60c2422bafe4c0c55689411da212830968b506430bf6a18f4c
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1-6ubuntu2.12.dsc' krb5_1.20.1-6ubuntu2.12.dsc 3846 SHA512:4b8710a8812d2aecefa0d8c7166dc82707fa5ec60d7c014201145e5388f1997087f6a71f0baadee5dcfd6647a133a03bb5a1d758754552ff3a307c3dbe533e26
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1-6ubuntu2.13.debian.tar.xz' krb5_1.20.1-6ubuntu2.13.debian.tar.xz 154428 SHA512:8360329ad97a509481bc35ffd8077eeaf7286d2c1a86c303f8ad05034c01d9c1291f311c4d35c1292b08d1b15b93832a21262f833a65bc49e69fd65f11369fbe
+'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1-6ubuntu2.13.dsc' krb5_1.20.1-6ubuntu2.13.dsc 3887 SHA512:ade6b00bcde76fde2d797129e29ab3f8fc402166c96b277df51969d55d3c23e5d18db8b13499e70271dc02d64ba331c8b674dd5965f38c66660a35167da7358e
 ```
 
 ### `dpkg` source package: `libassuan=2.5.6-1build1`
@@ -1904,14 +1909,14 @@ $ apt-get source -qq --print-uris pcre2=10.42-4ubuntu2.2
 'http://archive.ubuntu.com/ubuntu/pool/main/p/pcre2/pcre2_10.42-4ubuntu2.2.dsc' pcre2_10.42-4ubuntu2.2.dsc 2317 SHA512:7755bae9f52a617174be3be837d2f12409eba2658cf5f0a5cc7a01c17158131e06e1a72a50915f68a67109f6783e2dbd66b9e88df0877c0c238a9d2ee304afe0
 ```
 
-### `dpkg` source package: `perl=5.38.2-3.2ubuntu0.8`
+### `dpkg` source package: `perl=5.38.2-3.2ubuntu0.9`
 
 Binary Packages:
 
-- `libperl5.38t64:amd64=5.38.2-3.2ubuntu0.8`
-- `perl=5.38.2-3.2ubuntu0.8`
-- `perl-base=5.38.2-3.2ubuntu0.8`
-- `perl-modules-5.38=5.38.2-3.2ubuntu0.8`
+- `libperl5.38t64:amd64=5.38.2-3.2ubuntu0.9`
+- `perl=5.38.2-3.2ubuntu0.9`
+- `perl-base=5.38.2-3.2ubuntu0.9`
+- `perl-modules-5.38=5.38.2-3.2ubuntu0.9`
 
 Licenses: (parsed from: `/usr/share/doc/libperl5.38t64/copyright`, `/usr/share/doc/perl/copyright`, `/usr/share/doc/perl-base/copyright`, `/usr/share/doc/perl-modules-5.38/copyright`)
 
@@ -1941,9 +1946,15 @@ Licenses: (parsed from: `/usr/share/doc/libperl5.38t64/copyright`, `/usr/share/d
 - `Unicode`
 - `ZLIB`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris perl=5.38.2-3.2ubuntu0.9
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2.orig-regen-configure.tar.xz' perl_5.38.2.orig-regen-configure.tar.xz 418808 SHA512:c4ea40ce9eda247c2ced678a75bdbd8bc292baee5ec3490cb00b1947277e1e0e9e5160d108676380efff13d4f1304f0c8d4eaa2c7e66e543ecd57e513075cb8c
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2.orig.tar.xz' perl_5.38.2.orig.tar.xz 13679524 SHA512:0ca51e447c7a18639627c281a1c7ae6662c773745ea3c86bede46336d5514ecc97ded2c61166e1ac15635581489dc596368907aa3a775b34db225b76d7402d10
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2-3.2ubuntu0.9.debian.tar.xz' perl_5.38.2-3.2ubuntu0.9.debian.tar.xz 196840 SHA512:0d3edae0eb1a96e156e9594aaf6787278a038c971fe6ede2bb45b6e65659e44b1087467643bd0d71d7d412691fd49e1359abec0115c4d870a6aac563402012dd
+'http://archive.ubuntu.com/ubuntu/pool/main/p/perl/perl_5.38.2-3.2ubuntu0.9.dsc' perl_5.38.2-3.2ubuntu0.9.dsc 3036 SHA512:c0ba0c428c892f8e6e623657367e9b3734d9b54aa9e734660e37ef978f9dbbce9e07df6770a70fbeaa874e67718b0ae8aa9b1993be99d22a017b94955daae3a6
+```
 
 ### `dpkg` source package: `procps=2:4.0.4-4ubuntu3.3`
 
