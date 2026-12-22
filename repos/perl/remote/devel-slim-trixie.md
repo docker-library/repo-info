@@ -1,7 +1,7 @@
 ## `perl:devel-slim-trixie`
 
 ```console
-$ docker pull perl@sha256:3a549a2245c7e8e0f2d1b5004d2f981ef244b738c9d26662f75bca330b44462f
+$ docker pull perl@sha256:6750d7f1116b3335ff7d61f73b8f1da03a701a7e0321a0a089d63e5f02c80bc8
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -292,26 +292,26 @@ $ docker pull perl@sha256:cd648e455adcb33134527b51bc893cc45cf5f35a6ec7c7bf6f6a78
 ### `perl:devel-slim-trixie` - linux; ppc64le
 
 ```console
-$ docker pull perl@sha256:93613daacc0ed7cec7efd2b42da9ff497d114eed247469a0dbee9823d0ad430a
+$ docker pull perl@sha256:582ccacd8bbfbf5588664cbe728a28b5b32abee30be013986ed03ba0afbb2305
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **67.2 MB (67190207 bytes)**  
+-	Total Size: **67.2 MB (67212165 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3f9a8f2b63568f70c3bd93e1145273357b03eb5203c5e9f417bf8d800a719fb`
--	Default Command: `["perl5.45.5","-de0"]`
+-	Image ID: `sha256:105f53bc810602c8bd932b1514b6d193b05df86f1f7f3927ce480146294cb955`
+-	Default Command: `["perl5.45.6","-de0"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'ppc64el' out/ 'trixie' '@1797552000'
 # Sat, 19 Dec 2026 05:00:55 GMT
 WORKDIR /usr/src/perl
-# Sat, 19 Dec 2026 06:08:47 GMT
-RUN apt-get update     && apt-get install -y --no-install-recommends        bzip2        ca-certificates        curl        dpkg-dev        gcc        libc6-dev        make        netbase        patch        zlib1g-dev        xz-utils        libssl-dev     && curl -fL https://cpan.metacpan.org/authors/id/E/EH/EHERMAN/perl-5.45.5.tar.gz -o perl-5.45.5.tar.gz     && echo '43942ec8a80396abe4d688a6abbc27287442a8073e1a563fb70feb74676db131 *perl-5.45.5.tar.gz' | sha256sum --strict --check -     && tar --strip-components=1 -xaf perl-5.45.5.tar.gz -C /usr/src/perl     && rm perl-5.45.5.tar.gz     && cat *.patch | patch -p1     && gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"     && archBits="$(dpkg-architecture --query DEB_BUILD_ARCH_BITS)"     && archFlag="$([ "$archBits" = '64' ] && echo '-Duse64bitall' || echo '-Duse64bitint')"     && ./Configure -Darchname="$gnuArch" "$archFlag" -Duseshrplib -Dvendorprefix=/usr/local -Dusedevel -Dversiononly=undef -des     && make -j$(nproc)     && TEST_JOBS=$(nproc) make test_harness     && make install     && cd /usr/src     && curl -fLO https://www.cpan.org/authors/id/M/MI/MIYAGAWA/App-cpanminus-1.7049.tar.gz     && echo 'b9ffb88e62a06aa91bd7d5a28ef6bdbb942608aea90e3969aa29b33640035214 *App-cpanminus-1.7049.tar.gz' | sha256sum --strict --check -     && tar -xzf App-cpanminus-1.7049.tar.gz && cd App-cpanminus-1.7049     && perl -pi -E 's{http://(www\.cpan\.org|backpan\.perl\.org|cpan\.metacpan\.org|fastapi\.metacpan\.org|cpanmetadb\.plackperl\.org)}{https://$1}g' bin/cpanm     && perl -pi -E 's{try_lwp=>1}{try_lwp=>0}g' bin/cpanm     && perl bin/cpanm . && cd /root     && curl -fLO 'https://www.cpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-1.96.tar.gz'     && echo 'ab213691685fb2a576c669cbc8d9266f8165a31563ad15b7c4030b94adfc0753 *Net-SSLeay-1.96.tar.gz' | sha256sum --strict --check -     && cpanm --notest --from $PWD Net-SSLeay-1.96.tar.gz     && curl -fLO 'https://www.cpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz'     && echo 'a0be800ff4852b1567ee5500e772417ad7a360abff80c01b5b875c15d44be832 *IO-Socket-SSL-2.099.tar.gz' | sha256sum --strict --check -     && SSL_CERT_DIR=/etc/ssl/certs cpanm --from $PWD IO-Socket-SSL-2.099.tar.gz     && curl -fL https://raw.githubusercontent.com/skaji/cpm/v1.1.7/cpm -o /usr/local/bin/cpm     && echo '7375479d039ed1fc97e79e6a333b72e5536247d6fd52ca7e2aac16b0142da959 */usr/local/bin/cpm' | sha256sum --strict --check -     && chmod +x /usr/local/bin/cpm     && savedPackages="ca-certificates curl make netbase zlib1g-dev libssl-dev"     && apt-mark auto '.*' > /dev/null     && apt-mark manual $savedPackages     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && rm -fr /var/cache/apt/* /var/lib/apt/lists/*     && rm -fr /root/.cpanm /root/Net-SSLeay-1.96* /root/IO-Socket-SSL-2.099* /usr/src/perl /usr/src/App-cpanminus-1.7049* /tmp/*     && cpanm --version && cpm --version # buildkit
-# Sat, 19 Dec 2026 06:08:47 GMT
+# Tue, 22 Dec 2026 03:17:40 GMT
+RUN apt-get update     && apt-get install -y --no-install-recommends        bzip2        ca-certificates        curl        dpkg-dev        gcc        libc6-dev        make        netbase        patch        zlib1g-dev        xz-utils        libssl-dev     && curl -fL https://cpan.metacpan.org/authors/id/C/CO/CORION/perl-5.45.6.tar.gz -o perl-5.45.6.tar.gz     && echo 'b26065040d58bc4edd724b77b779bb85eb7cbaca2b2ac0ec8ebbad6c41dd3141 *perl-5.45.6.tar.gz' | sha256sum --strict --check -     && tar --strip-components=1 -xaf perl-5.45.6.tar.gz -C /usr/src/perl     && rm perl-5.45.6.tar.gz     && cat *.patch | patch -p1     && gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"     && archBits="$(dpkg-architecture --query DEB_BUILD_ARCH_BITS)"     && archFlag="$([ "$archBits" = '64' ] && echo '-Duse64bitall' || echo '-Duse64bitint')"     && ./Configure -Darchname="$gnuArch" "$archFlag" -Duseshrplib -Dvendorprefix=/usr/local -Dusedevel -Dversiononly=undef -des     && make -j$(nproc)     && TEST_JOBS=$(nproc) make test_harness     && make install     && cd /usr/src     && curl -fLO https://www.cpan.org/authors/id/M/MI/MIYAGAWA/App-cpanminus-1.7049.tar.gz     && echo 'b9ffb88e62a06aa91bd7d5a28ef6bdbb942608aea90e3969aa29b33640035214 *App-cpanminus-1.7049.tar.gz' | sha256sum --strict --check -     && tar -xzf App-cpanminus-1.7049.tar.gz && cd App-cpanminus-1.7049     && perl -pi -E 's{http://(www\.cpan\.org|backpan\.perl\.org|cpan\.metacpan\.org|fastapi\.metacpan\.org|cpanmetadb\.plackperl\.org)}{https://$1}g' bin/cpanm     && perl -pi -E 's{try_lwp=>1}{try_lwp=>0}g' bin/cpanm     && perl bin/cpanm . && cd /root     && curl -fLO 'https://www.cpan.org/authors/id/C/CH/CHRISN/Net-SSLeay-2.00.tar.gz'     && echo '627696f75665d85f6ad0a1b46bbe1e2aec0d4e6a194d9b7168c81f477df8923f *Net-SSLeay-2.00.tar.gz' | sha256sum --strict --check -     && cpanm --notest --from $PWD Net-SSLeay-2.00.tar.gz     && curl -fLO 'https://www.cpan.org/authors/id/S/SU/SULLR/IO-Socket-SSL-2.099.tar.gz'     && echo 'a0be800ff4852b1567ee5500e772417ad7a360abff80c01b5b875c15d44be832 *IO-Socket-SSL-2.099.tar.gz' | sha256sum --strict --check -     && SSL_CERT_DIR=/etc/ssl/certs cpanm --from $PWD IO-Socket-SSL-2.099.tar.gz     && curl -fL https://raw.githubusercontent.com/skaji/cpm/v1.1.7/cpm -o /usr/local/bin/cpm     && echo '7375479d039ed1fc97e79e6a333b72e5536247d6fd52ca7e2aac16b0142da959 */usr/local/bin/cpm' | sha256sum --strict --check -     && chmod +x /usr/local/bin/cpm     && savedPackages="ca-certificates curl make netbase zlib1g-dev libssl-dev"     && apt-mark auto '.*' > /dev/null     && apt-mark manual $savedPackages     && apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false     && rm -fr /var/cache/apt/* /var/lib/apt/lists/*     && rm -fr /root/.cpanm /root/Net-SSLeay-2.00* /root/IO-Socket-SSL-2.099* /usr/src/perl /usr/src/App-cpanminus-1.7049* /tmp/*     && cpanm --version && cpm --version # buildkit
+# Tue, 22 Dec 2026 03:17:41 GMT
 WORKDIR /usr/src/app
-# Sat, 19 Dec 2026 06:08:47 GMT
-CMD ["perl5.45.5" "-de0"]
+# Tue, 22 Dec 2026 03:17:41 GMT
+CMD ["perl5.45.6" "-de0"]
 ```
 
 -	Layers:
@@ -323,37 +323,37 @@ CMD ["perl5.45.5" "-de0"]
 		Last Modified: Sat, 19 Dec 2026 05:11:06 GMT  
 		Size: 135.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ec5c37554484d880ca982fef20804d1c5ef277f40fd809d58654ef77a9d1171b`  
-		Last Modified: Sat, 19 Dec 2026 06:09:19 GMT  
-		Size: 33.5 MB (33451602 bytes)  
+	-	`sha256:971ed7413c4103bc21356c7f23a4df752c59968bb98e0d4d9184c43c183fc338`  
+		Last Modified: Tue, 22 Dec 2026 03:18:13 GMT  
+		Size: 33.5 MB (33473559 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ac475bceb2ce5963ba7cedd8c45cf99d9fda7a5a54e202728ee5c619bf7a57c1`  
-		Last Modified: Sat, 19 Dec 2026 06:09:18 GMT  
-		Size: 131.0 B  
+	-	`sha256:4dccdd696cae2d7e74c0938dec6c4cb95a92fefa351621f943df515d28dea2c9`  
+		Last Modified: Tue, 22 Dec 2026 03:18:12 GMT  
+		Size: 132.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `perl:devel-slim-trixie` - unknown; unknown
 
 ```console
-$ docker pull perl@sha256:625b466a678e2c64421761ffaf69b30ffcce5c6afccfd3ca412619e0c4063136
+$ docker pull perl@sha256:ac6a91aab92b8bc9a794a6d21f2cf9bea96f0a0fd095b1e4c1fcfcf5fd0fa29c
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **4.0 MB (4047689 bytes)**  
+-	Total Size: **4.0 MB (4047685 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a9b1c96761ff3345b70c8de988aba096096851f3b86c3feb21b63713436ecd71`
+-	Image ID: `sha256:c21dd7b29ea1560bd6a39156214b67d3645ef0d29d3f47ccc645f5651c7245f7`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:01bfe15ec060f977ac496a36699e6966325b0872b64b57bb181c65f57f4b5fb8`  
-		Last Modified: Sat, 19 Dec 2026 06:09:18 GMT  
+	-	`sha256:65e2c13ead9c7deb1b4a34dd3e4ab0e61ca0583d9572cf7373a97ffe0003e27e`  
+		Last Modified: Tue, 22 Dec 2026 03:18:12 GMT  
 		Size: 4.0 MB (4028507 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:e7d3252a5a0a89c2f4bd0f2b765948c46995da83a0cb6650bccb5a79b059158b`  
-		Last Modified: Sat, 19 Dec 2026 06:09:18 GMT  
-		Size: 19.2 KB (19182 bytes)  
+	-	`sha256:b5cdf4832c291c6863e25b4767b3dee5d5067fa3aeb8ec4dc5f6e1d0bf311a29`  
+		Last Modified: Tue, 22 Dec 2026 03:18:12 GMT  
+		Size: 19.2 KB (19178 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `perl:devel-slim-trixie` - linux; riscv64
