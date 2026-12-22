@@ -1,7 +1,7 @@
 ## `archlinux:base-devel`
 
 ```console
-$ docker pull archlinux@sha256:77c25013573c376b92eb96021aa0e2920d7430c0cb81c44dcfe98838d4b05b4a
+$ docker pull archlinux@sha256:754e5935939a70ad97ee24578ecab61bd0d04575d9d6ad0a4063bda57c825d36
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -12,76 +12,76 @@ $ docker pull archlinux@sha256:77c25013573c376b92eb96021aa0e2920d7430c0cb81c44dc
 ### `archlinux:base-devel` - linux; amd64
 
 ```console
-$ docker pull archlinux@sha256:3dde0fca7dc76d464db92f9efeeb5a2d0559719c94b7dbb646b52f73fc1bff5e
+$ docker pull archlinux@sha256:9ab5aada7a50a0605f5ec839d8f8ea9213b64739cc9a0e4785d63f3b076eff28
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **312.2 MB (312190853 bytes)**  
+-	Total Size: **312.1 MB (312099337 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:bd39b1358917459b14044d2534b498aa34af6dda481bbc1077107b1ed648e33d`
+-	Image ID: `sha256:fb6052c21658a73a12c77864692192be6af83978c7c5a1a56529bc48c6231098`
 -	Default Command: `["\/usr\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
 LABEL org.opencontainers.image.title=Arch Linux base-devel Image
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
 LABEL org.opencontainers.image.description=Official containerd image of Arch Linux, a simple, lightweight Linux distribution aimed for flexibility.
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
 LABEL org.opencontainers.image.authors=Santiago Torres-Arias <santiago@archlinux.org> (@SantiagoTorres), Christian Rebischke <Chris.Rebischke@archlinux.org> (@shibumi), Justin Kromlinger <hashworks@archlinux.org> (@hashworks)
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
 LABEL org.opencontainers.image.url=https://gitlab.archlinux.org/archlinux/archlinux-docker/-/blob/master/README.md
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
 LABEL org.opencontainers.image.documentation=https://wiki.archlinux.org/title/Docker#Arch_Linux
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
 LABEL org.opencontainers.image.source=https://gitlab.archlinux.org/archlinux/archlinux-docker
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
 LABEL org.opencontainers.image.licenses=GPL-3.0-or-later
-# Mon, 14 Dec 2026 19:20:03 GMT
-LABEL org.opencontainers.image.version=20261213.0.638843
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
+LABEL org.opencontainers.image.version=20261220.0.641360
+# Tue, 22 Dec 2026 01:06:22 GMT
 LABEL org.opencontainers.image.revision=d9f7a01562208910488140c54ffe402c3e7a231e
-# Mon, 14 Dec 2026 19:20:03 GMT
-LABEL org.opencontainers.image.created=2026-12-13T00:08:58+00:00
-# Mon, 14 Dec 2026 19:20:03 GMT
+# Tue, 22 Dec 2026 01:06:22 GMT
+LABEL org.opencontainers.image.created=2026-12-20T00:09:15+00:00
+# Tue, 22 Dec 2026 01:06:22 GMT
 COPY /rootfs/ / # buildkit
-# Mon, 14 Dec 2026 19:20:10 GMT
-RUN ldconfig &&     sed -i '/BUILD_ID/a VERSION_ID=20261213.0.638843' /etc/os-release # buildkit
-# Mon, 14 Dec 2026 19:20:10 GMT
+# Tue, 22 Dec 2026 01:06:29 GMT
+RUN ldconfig &&     sed -i '/BUILD_ID/a VERSION_ID=20261220.0.641360' /etc/os-release # buildkit
+# Tue, 22 Dec 2026 01:06:29 GMT
 ENV LANG=C.UTF-8
-# Mon, 14 Dec 2026 19:20:10 GMT
+# Tue, 22 Dec 2026 01:06:29 GMT
 CMD ["/usr/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:e613a21a4da75cbade6b5e10a3ab97f332b102bd949a363e3e4391db7103898e`  
-		Last Modified: Mon, 14 Dec 2026 19:21:01 GMT  
-		Size: 312.2 MB (312179298 bytes)  
+	-	`sha256:b8e53f45f4956125c97c14a5ecc923f84acdbb46c735b1b1b0dbe1fe9e411a2a`  
+		Last Modified: Tue, 22 Dec 2026 01:07:30 GMT  
+		Size: 312.1 MB (312087777 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:fdab3c208516ac255c473476929747377ecdf28f5dd27a8ee2b9675074e8b7e9`  
-		Last Modified: Mon, 14 Dec 2026 19:20:55 GMT  
-		Size: 11.6 KB (11555 bytes)  
+	-	`sha256:6f29c61bd4eda4a9fdcca006ca4ff305697d881d94ef3eba22d2099505b9b7c6`  
+		Last Modified: Tue, 22 Dec 2026 01:07:20 GMT  
+		Size: 11.6 KB (11560 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `archlinux:base-devel` - unknown; unknown
 
 ```console
-$ docker pull archlinux@sha256:e47c8ce29fcacd09c8d46a67e4225aea75cc86e6bab4294d7e3fa3009a915265
+$ docker pull archlinux@sha256:780a8fc07a5a6377c4ac8d2509ed8a0e4d84bf2ff684337b953b8e0c0a8a443e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **14.6 MB (14582649 bytes)**  
+-	Total Size: **14.6 MB (14614056 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:7b344233f4127d8fe707e214d210cca5891698dca3ab11a868cf922b52f26927`
+-	Image ID: `sha256:8e04579e036ec88806a21db752f4d4b6ee7c20d1697cd4a6bcafff55764fbaf9`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c204b6a10b1144da3f269eacc75b7f12676b647cdf8876be7e1c73be9ce36b92`  
-		Last Modified: Mon, 14 Dec 2026 19:20:56 GMT  
-		Size: 14.6 MB (14570937 bytes)  
+	-	`sha256:5733092260f22960902843821ef7d23cc72d445fb223efb9b2d2183ce917cec5`  
+		Last Modified: Tue, 22 Dec 2026 01:07:21 GMT  
+		Size: 14.6 MB (14602345 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:4c9734c4ca27febae0cc506f9a91657c4768e4a2cb0c84d15c36ad3cba030682`  
-		Last Modified: Mon, 14 Dec 2026 19:20:56 GMT  
-		Size: 11.7 KB (11712 bytes)  
+	-	`sha256:996c8aefe11b3fc11ff6decb9323525f6f580e59972bd9d66085acfdbdf5f44a`  
+		Last Modified: Tue, 22 Dec 2026 01:07:20 GMT  
+		Size: 11.7 KB (11711 bytes)  
 		MIME: application/vnd.in-toto+json
