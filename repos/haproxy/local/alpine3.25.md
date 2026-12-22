@@ -1,19 +1,19 @@
-# `haproxy:3.5.0-alpine`
+# `haproxy:3.5.1-alpine`
 
 ## Docker Metadata
 
-- Image ID: `sha256:e2b9203f0ff096bb4570ae35b950ee52c8f37a846f8e6a6552fd774b77a4896b`
-- Created: `2026-12-16T02:13:49.086767178Z`
-- Virtual Size: ~ 45.16 Mb  
+- Image ID: `sha256:5743be11a05571f9699031f6b89866c1b8c445c02d44ce07fffa29578383a7af`
+- Created: `2026-12-18T21:41:44.794264232Z`
+- Virtual Size: ~ 45.21 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
 - Command: `["haproxy","-f","/usr/local/etc/haproxy/haproxy.cfg"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `HAPROXY_VERSION=3.5.0`
-  - `HAPROXY_URL=https://www.haproxy.org/download/3.5/src/haproxy-3.5.0.tar.gz`
-  - `HAPROXY_SHA256=0b020ef39f9dc4eaa1e27bbb66c857666bbf0564530153fe4adf66fd62924d6c`
+  - `HAPROXY_VERSION=3.5.1`
+  - `HAPROXY_URL=https://www.haproxy.org/download/3.5/src/haproxy-3.5.1.tar.gz`
+  - `HAPROXY_SHA256=a3913d802e364dfe6be7d4ccea4b52960167b5a7060933a262b904b39242ec9f`
 
 ## `apk` (`.apk`-based packages)
 
