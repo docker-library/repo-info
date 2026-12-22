@@ -5,7 +5,7 @@
 -	[`photon:3.0`](#photon30)
 -	[`photon:3.0-20250316`](#photon30-20250316)
 -	[`photon:4.0`](#photon40)
--	[`photon:4.0-20261213`](#photon40-20261213)
+-	[`photon:4.0-20261220`](#photon40-20261220)
 -	[`photon:5.0`](#photon50)
 -	[`photon:5.0-20261022`](#photon50-20261022)
 -	[`photon:latest`](#photonlatest)
@@ -243,7 +243,7 @@ $ docker pull photon@sha256:5e38b87ec874b17519e564b6bc24a71ad61f5fb2e8546cc1f7ed
 ## `photon:4.0`
 
 ```console
-$ docker pull photon@sha256:afb1d1ff6eb18ee18e142287e06bbb96bc4bbadc102d582754a11678d1af2027
+$ docker pull photon@sha256:aa7ac52abf2ae910562dfe4b52afb7e5b3e39bac7f63ebb70bd9e2cc30472ac0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -256,72 +256,72 @@ $ docker pull photon@sha256:afb1d1ff6eb18ee18e142287e06bbb96bc4bbadc102d582754a1
 ### `photon:4.0` - linux; amd64
 
 ```console
-$ docker pull photon@sha256:831b0c5eca758ef37c2f5ec9db49aae05217a1cd69034725a34f30ae56280596
+$ docker pull photon@sha256:2f5d414f089024e6a79ac5c832ce6b8ea28fd618fc812e4af7b86bc548957a6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.4 MB (17373417 bytes)**  
+-	Total Size: **17.4 MB (17373826 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f9fdcd11fca1e89f7d0b999cfcaf3ecbf016302fa4844b65115df35b0bae666`
+-	Image ID: `sha256:b0ea247a919230c04406547a4f45690cdd0c455b6721993f1e448f1695e1f5f4`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 14 Dec 2026 19:31:55 GMT
-ADD photon-rootfs-4.0-173ecb877.tar.gz / # buildkit
-# Mon, 14 Dec 2026 19:31:55 GMT
-LABEL name=Photon OS x86_64/4.0 Base Image vendor=VMware build-date=20261213
-# Mon, 14 Dec 2026 19:31:55 GMT
+# Tue, 22 Dec 2026 00:31:28 GMT
+ADD photon-rootfs-4.0-cb95c52c5.tar.gz / # buildkit
+# Tue, 22 Dec 2026 00:31:28 GMT
+LABEL name=Photon OS x86_64/4.0 Base Image vendor=VMware build-date=20261220
+# Tue, 22 Dec 2026 00:31:28 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:86c88fbf5e2ce9331d89e22aa06e8606a391de97cf07b4f0c4e50ea3f2b39db0`  
-		Last Modified: Mon, 14 Dec 2026 19:32:03 GMT  
-		Size: 17.4 MB (17373417 bytes)  
+	-	`sha256:804c90d92cc1867ccc55812bd3b935e77255834d77c32766e90df71095c3fddb`  
+		Last Modified: Tue, 22 Dec 2026 00:31:35 GMT  
+		Size: 17.4 MB (17373826 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `photon:4.0` - unknown; unknown
 
 ```console
-$ docker pull photon@sha256:c60e200973ced476152b932187c77bf85d73026762341187c32b8bf6864da953
+$ docker pull photon@sha256:dd6f6b52cbd6ab01360b8a1f6f9006f29cb41b7a5c4c6e5dee6c320e36c00a7f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **365.3 KB (365265 bytes)**  
+-	Total Size: **373.4 KB (373390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a9bd74c3a65bf04c62c96de41d55cdc572ea2b68a6cbc48c9e1b3bf739c9b9fc`
+-	Image ID: `sha256:9594791374429b2c904bd216598ec88be1355d20d16078f90fd1f5a57b2de4ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:37e9c0b05d863dd5a0c2bb9aee8814e663edd241800589b1d09ea3db6c0f3548`  
-		Last Modified: Mon, 14 Dec 2026 19:32:02 GMT  
-		Size: 360.1 KB (360072 bytes)  
+	-	`sha256:61c0d204fa9c1b4bccb6cb5d5596ba0f8a3e1a8dcc6ab836b6ff92c264fe95c4`  
+		Last Modified: Tue, 22 Dec 2026 00:31:34 GMT  
+		Size: 368.2 KB (368197 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3c56bacfb20ea4f7f0da103525a00db9298baf0720201ee6d240abdc7760fc02`  
-		Last Modified: Mon, 14 Dec 2026 19:32:02 GMT  
+	-	`sha256:1fe5cd8b8a3a89bbe05f1b92c3e121ad1e08ccf6ab1d102ca307b662889dd6f9`  
+		Last Modified: Tue, 22 Dec 2026 00:31:34 GMT  
 		Size: 5.2 KB (5193 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `photon:4.0` - linux; arm64 variant v8
 
 ```console
-$ docker pull photon@sha256:96be03c2b64eedbe5f04c0c5cb4caed9cebc3a3d3faaaa4db93bd1fff14ebae9
+$ docker pull photon@sha256:1c21724f49c6b073e83f0ac79397b9e2456046a5de8f0918017a24fe8a6257a5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.1 MB (16088733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eac3c5ba81089dee5d8471964593d07b942f5dc96a800135ecb717db291e03ac`
+-	Image ID: `sha256:3c25fd258837f68067c21a75ed95b1f95dedb1b1a1c5dd7c2fac5c1a6bb1f46c`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 14 Dec 2026 19:32:02 GMT
+# Tue, 22 Dec 2026 00:32:59 GMT
 ADD photon-rootfs-4.0-4c1185d9d.tar.gz / # buildkit
-# Mon, 14 Dec 2026 19:32:02 GMT
-LABEL name=Photon OS aarch64/4.0 Base Image vendor=VMware build-date=20261213
-# Mon, 14 Dec 2026 19:32:02 GMT
+# Tue, 22 Dec 2026 00:32:59 GMT
+LABEL name=Photon OS aarch64/4.0 Base Image vendor=VMware build-date=20261220
+# Tue, 22 Dec 2026 00:32:59 GMT
 CMD ["/bin/bash"]
 ```
 
@@ -334,31 +334,31 @@ CMD ["/bin/bash"]
 ### `photon:4.0` - unknown; unknown
 
 ```console
-$ docker pull photon@sha256:140b96ad7977ccefad0c51cd22eba29f06a97491cc2a9af33c935ea253def923
+$ docker pull photon@sha256:1698b35cd8811c9608d6249e69dbeb097842e66282a77be974a9fc43040d7d78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **342.7 KB (342711 bytes)**  
+-	Total Size: **350.8 KB (350837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b1ed53bfe6c66df150f46b9b259bba03e254859ad00c02fa3525689f23f3409`
+-	Image ID: `sha256:4e04262a049af741c5c23fd633e7941d85c010c77312969298400e7332262667`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f46db6bc417c69c253e84b7ade84e3db841c9be0d0def398526df3ead7ea0f58`  
-		Last Modified: Mon, 14 Dec 2026 19:32:09 GMT  
-		Size: 337.5 KB (337479 bytes)  
+	-	`sha256:7ee5b9fd077cd6ffb930df3054fd2d6e9fe240508958094c7bfc9fa8fa3a822a`  
+		Last Modified: Tue, 22 Dec 2026 00:33:08 GMT  
+		Size: 345.6 KB (345604 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62c2744669adf6922b405b53763d50000a73dd556379daaa7181875ff1799d15`  
-		Last Modified: Mon, 14 Dec 2026 19:32:09 GMT  
-		Size: 5.2 KB (5232 bytes)  
+	-	`sha256:ff139f2df6e366942014a2092223730acde9147985cad5d972b2a43421a14107`  
+		Last Modified: Tue, 22 Dec 2026 00:33:07 GMT  
+		Size: 5.2 KB (5233 bytes)  
 		MIME: application/vnd.in-toto+json
 
-## `photon:4.0-20261213`
+## `photon:4.0-20261220`
 
 ```console
-$ docker pull photon@sha256:afb1d1ff6eb18ee18e142287e06bbb96bc4bbadc102d582754a11678d1af2027
+$ docker pull photon@sha256:aa7ac52abf2ae910562dfe4b52afb7e5b3e39bac7f63ebb70bd9e2cc30472ac0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -368,75 +368,75 @@ $ docker pull photon@sha256:afb1d1ff6eb18ee18e142287e06bbb96bc4bbadc102d582754a1
 	-	linux; arm64 variant v8
 	-	unknown; unknown
 
-### `photon:4.0-20261213` - linux; amd64
+### `photon:4.0-20261220` - linux; amd64
 
 ```console
-$ docker pull photon@sha256:831b0c5eca758ef37c2f5ec9db49aae05217a1cd69034725a34f30ae56280596
+$ docker pull photon@sha256:2f5d414f089024e6a79ac5c832ce6b8ea28fd618fc812e4af7b86bc548957a6e
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **17.4 MB (17373417 bytes)**  
+-	Total Size: **17.4 MB (17373826 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:2f9fdcd11fca1e89f7d0b999cfcaf3ecbf016302fa4844b65115df35b0bae666`
+-	Image ID: `sha256:b0ea247a919230c04406547a4f45690cdd0c455b6721993f1e448f1695e1f5f4`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 14 Dec 2026 19:31:55 GMT
-ADD photon-rootfs-4.0-173ecb877.tar.gz / # buildkit
-# Mon, 14 Dec 2026 19:31:55 GMT
-LABEL name=Photon OS x86_64/4.0 Base Image vendor=VMware build-date=20261213
-# Mon, 14 Dec 2026 19:31:55 GMT
+# Tue, 22 Dec 2026 00:31:28 GMT
+ADD photon-rootfs-4.0-cb95c52c5.tar.gz / # buildkit
+# Tue, 22 Dec 2026 00:31:28 GMT
+LABEL name=Photon OS x86_64/4.0 Base Image vendor=VMware build-date=20261220
+# Tue, 22 Dec 2026 00:31:28 GMT
 CMD ["/bin/bash"]
 ```
 
 -	Layers:
-	-	`sha256:86c88fbf5e2ce9331d89e22aa06e8606a391de97cf07b4f0c4e50ea3f2b39db0`  
-		Last Modified: Mon, 14 Dec 2026 19:32:03 GMT  
-		Size: 17.4 MB (17373417 bytes)  
+	-	`sha256:804c90d92cc1867ccc55812bd3b935e77255834d77c32766e90df71095c3fddb`  
+		Last Modified: Tue, 22 Dec 2026 00:31:35 GMT  
+		Size: 17.4 MB (17373826 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `photon:4.0-20261213` - unknown; unknown
+### `photon:4.0-20261220` - unknown; unknown
 
 ```console
-$ docker pull photon@sha256:c60e200973ced476152b932187c77bf85d73026762341187c32b8bf6864da953
+$ docker pull photon@sha256:dd6f6b52cbd6ab01360b8a1f6f9006f29cb41b7a5c4c6e5dee6c320e36c00a7f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **365.3 KB (365265 bytes)**  
+-	Total Size: **373.4 KB (373390 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a9bd74c3a65bf04c62c96de41d55cdc572ea2b68a6cbc48c9e1b3bf739c9b9fc`
+-	Image ID: `sha256:9594791374429b2c904bd216598ec88be1355d20d16078f90fd1f5a57b2de4ee`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:37e9c0b05d863dd5a0c2bb9aee8814e663edd241800589b1d09ea3db6c0f3548`  
-		Last Modified: Mon, 14 Dec 2026 19:32:02 GMT  
-		Size: 360.1 KB (360072 bytes)  
+	-	`sha256:61c0d204fa9c1b4bccb6cb5d5596ba0f8a3e1a8dcc6ab836b6ff92c264fe95c4`  
+		Last Modified: Tue, 22 Dec 2026 00:31:34 GMT  
+		Size: 368.2 KB (368197 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:3c56bacfb20ea4f7f0da103525a00db9298baf0720201ee6d240abdc7760fc02`  
-		Last Modified: Mon, 14 Dec 2026 19:32:02 GMT  
+	-	`sha256:1fe5cd8b8a3a89bbe05f1b92c3e121ad1e08ccf6ab1d102ca307b662889dd6f9`  
+		Last Modified: Tue, 22 Dec 2026 00:31:34 GMT  
 		Size: 5.2 KB (5193 bytes)  
 		MIME: application/vnd.in-toto+json
 
-### `photon:4.0-20261213` - linux; arm64 variant v8
+### `photon:4.0-20261220` - linux; arm64 variant v8
 
 ```console
-$ docker pull photon@sha256:96be03c2b64eedbe5f04c0c5cb4caed9cebc3a3d3faaaa4db93bd1fff14ebae9
+$ docker pull photon@sha256:1c21724f49c6b073e83f0ac79397b9e2456046a5de8f0918017a24fe8a6257a5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **16.1 MB (16088733 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:eac3c5ba81089dee5d8471964593d07b942f5dc96a800135ecb717db291e03ac`
+-	Image ID: `sha256:3c25fd258837f68067c21a75ed95b1f95dedb1b1a1c5dd7c2fac5c1a6bb1f46c`
 -	Default Command: `["\/bin\/bash"]`
 
 ```dockerfile
-# Mon, 14 Dec 2026 19:32:02 GMT
+# Tue, 22 Dec 2026 00:32:59 GMT
 ADD photon-rootfs-4.0-4c1185d9d.tar.gz / # buildkit
-# Mon, 14 Dec 2026 19:32:02 GMT
-LABEL name=Photon OS aarch64/4.0 Base Image vendor=VMware build-date=20261213
-# Mon, 14 Dec 2026 19:32:02 GMT
+# Tue, 22 Dec 2026 00:32:59 GMT
+LABEL name=Photon OS aarch64/4.0 Base Image vendor=VMware build-date=20261220
+# Tue, 22 Dec 2026 00:32:59 GMT
 CMD ["/bin/bash"]
 ```
 
@@ -446,28 +446,28 @@ CMD ["/bin/bash"]
 		Size: 16.1 MB (16088733 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
-### `photon:4.0-20261213` - unknown; unknown
+### `photon:4.0-20261220` - unknown; unknown
 
 ```console
-$ docker pull photon@sha256:140b96ad7977ccefad0c51cd22eba29f06a97491cc2a9af33c935ea253def923
+$ docker pull photon@sha256:1698b35cd8811c9608d6249e69dbeb097842e66282a77be974a9fc43040d7d78
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **342.7 KB (342711 bytes)**  
+-	Total Size: **350.8 KB (350837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:5b1ed53bfe6c66df150f46b9b259bba03e254859ad00c02fa3525689f23f3409`
+-	Image ID: `sha256:4e04262a049af741c5c23fd633e7941d85c010c77312969298400e7332262667`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:f46db6bc417c69c253e84b7ade84e3db841c9be0d0def398526df3ead7ea0f58`  
-		Last Modified: Mon, 14 Dec 2026 19:32:09 GMT  
-		Size: 337.5 KB (337479 bytes)  
+	-	`sha256:7ee5b9fd077cd6ffb930df3054fd2d6e9fe240508958094c7bfc9fa8fa3a822a`  
+		Last Modified: Tue, 22 Dec 2026 00:33:08 GMT  
+		Size: 345.6 KB (345604 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62c2744669adf6922b405b53763d50000a73dd556379daaa7181875ff1799d15`  
-		Last Modified: Mon, 14 Dec 2026 19:32:09 GMT  
-		Size: 5.2 KB (5232 bytes)  
+	-	`sha256:ff139f2df6e366942014a2092223730acde9147985cad5d972b2a43421a14107`  
+		Last Modified: Tue, 22 Dec 2026 00:33:07 GMT  
+		Size: 5.2 KB (5233 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ## `photon:5.0`
