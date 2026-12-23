@@ -1140,14 +1140,9 @@ Licenses: (parsed from: `/usr/share/doc/krb5-locales/copyright`, `/usr/share/doc
 
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris krb5=1.22.1-2ubuntu4.3
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1.orig.tar.gz' krb5_1.22.1.orig.tar.gz 8747101 SHA512:c33bfada5e0c035133436031d9818ad97b0ff08578691c832b743c55751a2cf9460501d3cc658ab79655ed7a0f9f4795ba94b363d6b616795d9bdca668825c52
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.3.debian.tar.xz' krb5_1.22.1-2ubuntu4.3.debian.tar.xz 128920 SHA512:b8d51b76d81628a39a5a19be0bdd7dbc3aadb64f4155108087c2af46943da2e31371f60216c2336a0f84ee41983cd57591a3c7f3f3843f16180a3a26bc0b62be
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.22.1-2ubuntu4.3.dsc' krb5_1.22.1-2ubuntu4.3.dsc 3879 SHA512:6103d3e4139d4d56d26baac18b63bd04dbbff36c40c8c8e50c8a4bae9f116647770f8d6baae0c25ae772d81616a4ea6c935071f56e24d6db0664ef0c10b03ad3
-```
 
 ### `dpkg` source package: `less=668-1build1`
 
