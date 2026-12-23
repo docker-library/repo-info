@@ -1,7 +1,7 @@
 ## `spiped:latest`
 
 ```console
-$ docker pull spiped@sha256:470413dd48a58c0b969a2f30d68070f3113ece9edb19b3699d64d97b3370b254
+$ docker pull spiped@sha256:1732438b6de9177516bbc2367c43197478500960b8eafe6205ff91dd84929527
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -542,86 +542,86 @@ $ docker pull spiped@sha256:b639eef31958eaef3d026ffe2410585abe946bd5241c39edd39f
 ### `spiped:latest` - linux; riscv64
 
 ```console
-$ docker pull spiped@sha256:1b534d57c908b807dae556817abfb6024c5b9ee05948c55139e7d00fbc772c4a
+$ docker pull spiped@sha256:917e5a2e74061ec4c11a42de9aa9d3123599dbde390af8d4a300f97c250438b6
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **37.7 MB (37686119 bytes)**  
+-	Total Size: **37.8 MB (37775189 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b9d59be3d80a4aed1d1e80e547878479419bed73217137dadf3ac63eeb05eda3`
+-	Image ID: `sha256:d3ac1b6a07444a1b91ddc11046a6af3153c6145284b041ab89d07afc330b46b7`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["spiped"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 00:00:00 GMT
-RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1795392000'
-# Thu, 26 Nov 2026 23:55:19 GMT
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'riscv64' out/ 'trixie' '@1797552000'
+# Tue, 22 Dec 2026 22:44:16 GMT
 RUN set -x &&	groupadd -r spiped &&	useradd -r -g spiped spiped # buildkit
-# Thu, 26 Nov 2026 23:55:54 GMT
+# Tue, 22 Dec 2026 22:44:47 GMT
 RUN export DEBIAN_FRONTEND="noninteractive" &&	set -x &&	apt-get update &&	apt-get install -y libssl3t64 --no-install-recommends &&	rm -rf /var/lib/apt/lists/* # buildkit
-# Thu, 26 Nov 2026 23:59:07 GMT
+# Tue, 22 Dec 2026 22:48:00 GMT
 ENV SPIPED_VERSION=1.6.4 SPIPED_DOWNLOAD_SHA256=424fb4d3769d912b04de43d21cc32748cdfd3121c4f1d26d549992a54678e06a
-# Thu, 26 Nov 2026 23:59:07 GMT
+# Tue, 22 Dec 2026 22:48:00 GMT
 RUN export DEBIAN_FRONTEND="noninteractive" &&	set -x &&	buildDeps='libssl-dev libc-dev gcc make curl ca-certificates' &&	apt-get update &&	apt-get install -y $buildDeps --no-install-recommends &&	rm -rf /var/lib/apt/lists/* &&	curl -fsSL "https://www.tarsnap.com/spiped/spiped-$SPIPED_VERSION.tgz" -o spiped.tar.gz &&	echo "$SPIPED_DOWNLOAD_SHA256 *spiped.tar.gz" |sha256sum -c - &&	mkdir -p /usr/local/src/spiped &&	tar xzf "spiped.tar.gz" -C /usr/local/src/spiped --strip-components=1 &&	rm "spiped.tar.gz" &&	CC=gcc make -C /usr/local/src/spiped &&	make -C /usr/local/src/spiped install &&	rm -rf /usr/local/src/spiped &&	apt-get purge -y --auto-remove $buildDeps # buildkit
-# Thu, 26 Nov 2026 23:59:07 GMT
+# Tue, 22 Dec 2026 22:48:00 GMT
 VOLUME [/spiped]
-# Thu, 26 Nov 2026 23:59:07 GMT
+# Tue, 22 Dec 2026 22:48:00 GMT
 WORKDIR /spiped
-# Thu, 26 Nov 2026 23:59:07 GMT
+# Tue, 22 Dec 2026 22:48:00 GMT
 COPY *.sh /usr/local/bin/ # buildkit
-# Thu, 26 Nov 2026 23:59:07 GMT
+# Tue, 22 Dec 2026 22:48:00 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Thu, 26 Nov 2026 23:59:07 GMT
+# Tue, 22 Dec 2026 22:48:00 GMT
 CMD ["spiped"]
 ```
 
 -	Layers:
-	-	`sha256:b07b5cc48f273ac97ec9a206cde2c52bcddea72c7c92bb45fdccce25449d7ee7`  
-		Last Modified: Tue, 24 Nov 2026 03:57:16 GMT  
-		Size: 28.3 MB (28333648 bytes)  
+	-	`sha256:362dad510b7f6181c39890e4ed5b0d8bd028eb7bcd74c82a1c9cbf8aa5d964e7`  
+		Last Modified: Sun, 20 Dec 2026 19:07:14 GMT  
+		Size: 28.4 MB (28421088 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ab0eaa67362247ed839a5c46547bcc3e8ed73ec9562a37de981ad096fa903b19`  
-		Last Modified: Fri, 27 Nov 2026 00:00:22 GMT  
-		Size: 1.1 KB (1104 bytes)  
+	-	`sha256:0a1322f2df46498cbc31d8149e3123a735dabad185637ea4123749e0857640f7`  
+		Last Modified: Tue, 22 Dec 2026 22:49:14 GMT  
+		Size: 1.1 KB (1103 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8e69bbdaecd822d83f57cc97e0fdcb6ea9e17a3df8d58aa25cc1f5b9b24c359a`  
-		Last Modified: Fri, 27 Nov 2026 00:00:23 GMT  
-		Size: 824.0 B  
+	-	`sha256:d6e814d5fbdff4924f72d8633a34c93a7a215f51875aa0f88710a045f91450f6`  
+		Last Modified: Tue, 22 Dec 2026 22:49:14 GMT  
+		Size: 939.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:763e467ce11a86a91c9714bf6a237d6e0fc8f1a0deb244b8168c93b0e3abd285`  
-		Last Modified: Fri, 27 Nov 2026 00:00:24 GMT  
-		Size: 9.4 MB (9350109 bytes)  
+	-	`sha256:5143382cafa83ce8105dbec9a00fda4155b8a9ddf7e11c5884015c54812cc982`  
+		Last Modified: Tue, 22 Dec 2026 22:49:15 GMT  
+		Size: 9.4 MB (9351625 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:709e1f6e8bcead6e728b1db06e90b802b409740422bd996f00a5f0746c96a7a9`  
-		Last Modified: Fri, 27 Nov 2026 00:00:22 GMT  
+	-	`sha256:dd09e0271876174eae590630676bc94e5349967b77f60d117c881e064855f669`  
+		Last Modified: Tue, 22 Dec 2026 22:49:14 GMT  
 		Size: 96.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:55b01397df808d48e34d706fb79b7b76cd42c09387945ba5562757f55da1b6b4`  
-		Last Modified: Fri, 27 Nov 2026 00:00:23 GMT  
+	-	`sha256:47e267d58dc6d8ddbe6b031ad736b33f96fd429082e11934dcc61dfea4fe8166`  
+		Last Modified: Tue, 22 Dec 2026 22:49:15 GMT  
 		Size: 338.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `spiped:latest` - unknown; unknown
 
 ```console
-$ docker pull spiped@sha256:137e0b06f912f6e7517ae362b214ac4ee04a49d5b14c81feabacb4f4d3332818
+$ docker pull spiped@sha256:ce7a8b6cc96b785265792d73a8712bad859eb42d94ff618864dac4cc3e7b00a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.6 MB (3635249 bytes)**  
+-	Total Size: **3.6 MB (3649069 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a2759d769a21219b3569e2e15149cfbb29d395465c53971448ac375b9cb258d7`
+-	Image ID: `sha256:525bc36be59611cee55639a160781ca05376390eb15be6eb02708375dc7c7973`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:e286a2ebfa6167c89237296f0d8f8e315c57439bef231c4b17b095c143196029`  
-		Last Modified: Fri, 27 Nov 2026 00:00:23 GMT  
-		Size: 3.6 MB (3620219 bytes)  
+	-	`sha256:830c8e7570e05fe68932ed4756a610dbe9424beea950699ad92179b9a0347ef9`  
+		Last Modified: Tue, 22 Dec 2026 22:49:15 GMT  
+		Size: 3.6 MB (3634039 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:42578de6a249a0a65175a334b2ee061a267d377806ae915c424b84f59cfeb2a2`  
-		Last Modified: Fri, 27 Nov 2026 00:00:23 GMT  
+	-	`sha256:1c1f4176a65d0e26de753c6496704b28f7d54961e689f6d2c40c5adcd491ae25`  
+		Last Modified: Tue, 22 Dec 2026 22:49:14 GMT  
 		Size: 15.0 KB (15030 bytes)  
 		MIME: application/vnd.in-toto+json
 
