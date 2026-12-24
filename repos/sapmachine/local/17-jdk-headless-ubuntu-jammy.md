@@ -576,15 +576,9 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `GPL-2`
 - `LGPL-2.1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris glibc=2.35-0ubuntu3.19
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz' glibc_2.35.orig.tar.xz 18165952 SHA512:e7336ce27561be5d7c217832a1136fb327e057bd8d3f92925b35c97e3e9f9e486948b5a1e03e5e4090772ef06437a074d10b82e68f17f1ad8f22077ee39e1b66
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz.asc' glibc_2.35.orig.tar.xz.asc 833 SHA512:2a1c152511dac05f9b4e48f7e7a6b59dbf2d8b71fea54f128173113357be26e86216e13c9865f617049e6858396a221a5abc704f65a786b22453945fd80265e9
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.debian.tar.xz' glibc_2.35-0ubuntu3.19.debian.tar.xz 988084 SHA512:2201e38d7070d22456e04b6b24d0477644a14ff0f15f6625d2e48c8427ec38fc68a5a7286e59d164dd686ecaa2803b543276343498b20d61539eaa19a1b5a241
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.dsc' glibc_2.35-0ubuntu3.19.dsc 8888 SHA512:85f0255ebc9b4c96bbc297c9fa65be4b8f37b8e956af4149d128d0a1c3dd55c414ea50be5ffc368ed7d68c65fdd4636d00b5562c6b47d7981f0410be8da46f12
-```
 
 ### `dpkg` source package: `gmp=2:6.2.1+dfsg-3ubuntu1`
 
@@ -788,14 +782,9 @@ Licenses: (parsed from: `/usr/share/doc/libgssapi-krb5-2/copyright`, `/usr/share
 
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris krb5=1.19.2-2ubuntu0.12
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2.orig.tar.gz' krb5_1.19.2.orig.tar.gz 8741053 SHA512:b90d6ed0e1e8a87eb5cb2c36d88b823a6a6caabf85e5d419adb8a930f7eea09a5f8491464e7e454cca7ba88be09d19415962fe0036ad2e31fc584f9fc0bbd470
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.12.debian.tar.xz' krb5_1.19.2-2ubuntu0.12.debian.tar.xz 145892 SHA512:2b31080da26699ef76445501488c74daee04d6a0f1344fb6d3f2a20eb218a1d4c59976f910287758d4221f691345e79d8a022cc3b156ff05bac85c71af7ec06b
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.19.2-2ubuntu0.12.dsc' krb5_1.19.2-2ubuntu0.12.dsc 3656 SHA512:1122ec44edcadd7c06474f5d2737d0abd153ea460d63efeb7263c1b42ffd32b89f9c97b339e69a5bf6317c19afe5b42ee4376b023a1a8c5c15033578d40a3833
-```
 
 ### `dpkg` source package: `libcap-ng=0.7.9-2.2build3`
 
