@@ -1,13 +1,13 @@
-# `perl:5.45.5-threaded-bookworm`
+# `perl:5.45.6-threaded-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:82e65c4060728dd08a55c1ba8aa08c0d29baef18a5cbe86843319dafcb0d3a70`
-- Created: `2026-12-19T05:28:56.282661108Z`
-- Virtual Size: ~ 994.14 Mb  
+- Image ID: `sha256:165c36292a8c02bff53c16af032e9ee24bb01609b4de3f8c4557474329572e7f`
+- Created: `2026-12-22T01:02:02.897278032Z`
+- Virtual Size: ~ 994.19 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
-- Command: `["perl5.45.5","-de0"]`
+- Command: `["perl5.45.6","-de0"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
 

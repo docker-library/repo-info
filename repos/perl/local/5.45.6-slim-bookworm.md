@@ -1,13 +1,13 @@
-# `perl:5.45.5-slim-bookworm`
+# `perl:5.45.6-slim-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:0eb19dfd481d1c3cd36503e577b7347ec046c8ceb455756c6c97bfbd98a38720`
-- Created: `2026-12-19T02:55:31.213296636Z`
-- Virtual Size: ~ 184.6 Mb  
+- Image ID: `sha256:4080defd08566e9973c3e77e99d6e2311abdf800cb9c6cdc01de0da9a2b104b1`
+- Created: `2026-12-22T00:59:35.491509849Z`
+- Virtual Size: ~ 184.65 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
-- Command: `["perl5.45.5","-de0"]`
+- Command: `["perl5.45.6","-de0"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
 

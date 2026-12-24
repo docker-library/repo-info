@@ -1,13 +1,13 @@
-# `perl:5.45.5-slim`
+# `perl:5.45.6-slim`
 
 ## Docker Metadata
 
-- Image ID: `sha256:10432d9ffda2e9366314759f97cb5ad047d12a642f2d4b1b564e3ad23e2692a5`
-- Created: `2026-12-19T02:55:04.477571549Z`
-- Virtual Size: ~ 197 Mb  
+- Image ID: `sha256:849a51cbb3c77147c0f18f07e68abb92f3618e32e9775ad13f18709b03f692e4`
+- Created: `2026-12-22T00:59:54.096297143Z`
+- Virtual Size: ~ 197.06 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
-- Command: `["perl5.45.5","-de0"]`
+- Command: `["perl5.45.6","-de0"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
 
