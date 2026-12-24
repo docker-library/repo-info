@@ -2,20 +2,20 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:1097af26419089b28a97d83185030cac932c627ff700db2c1f2841debf4b7d7c`
-- Created: `2026-12-19T03:45:31.392962964Z`
-- Virtual Size: ~ 314.93 Mb  
+- Image ID: `sha256:a3a77a7f8d5ee4d386dca6ba3c19f262c02b06dd09996429833725f93892e4b1`
+- Created: `2026-12-22T01:18:53.630577645Z`
+- Virtual Size: ~ 314.95 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["iex"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `OTP_VERSION=28.5.0.10`
+  - `OTP_VERSION=28.5.0.11`
   - `REBAR3_VERSION=3.27.0`
   - `ELIXIR_VERSION=v1.20.5`
   - `LANG=C.UTF-8`
 - Labels:
-  - `org.opencontainers.image.version=28.5.0.10`
+  - `org.opencontainers.image.version=28.5.0.11`
 
 ## `dpkg` (`.deb`-based packages)
 

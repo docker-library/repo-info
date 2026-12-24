@@ -2,20 +2,20 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:193d98c8660f7fe7403c37bbd0d177454c97e8bbfed986ccddeec712887e2d94`
-- Created: `2026-12-18T19:08:55.747359473Z`
-- Virtual Size: ~ 105.18 Mb  
+- Image ID: `sha256:e38ad9e1889f682766f31a8982eba0395b6a7bb3a95fd2c2b43968e946c15b3d`
+- Created: `2026-12-22T01:18:27.722577407Z`
+- Virtual Size: ~ 105.19 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["iex"]`
 - Environment:
   - `PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin`
-  - `OTP_VERSION=29.2`
+  - `OTP_VERSION=29.2.1`
   - `REBAR3_VERSION=3.27.0`
   - `ELIXIR_VERSION=v1.20.5`
   - `LANG=C.UTF-8`
 - Labels:
-  - `org.opencontainers.image.version=29.2`
+  - `org.opencontainers.image.version=29.2.1`
 
 ## `apk` (`.apk`-based packages)
 
