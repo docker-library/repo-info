@@ -1187,14 +1187,9 @@ Licenses: (parsed from: `/usr/share/doc/krb5-locales/copyright`, `/usr/share/doc
 
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris krb5=1.20.1-6ubuntu2.12
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1.orig.tar.gz' krb5_1.20.1.orig.tar.gz 8661660 SHA512:6f57479f13f107cd84f30de5c758eb6b9fc59171329c13e5da6073b806755f8d163eb7bd84767ea861ad6458ea0c9eeb00ee044d3bcad01ef136e9888564b6a2
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1-6ubuntu2.12.debian.tar.xz' krb5_1.20.1-6ubuntu2.12.debian.tar.xz 150340 SHA512:173191b5c74e00e0228579d3e9da839e280fb9cad86b977d9a3f9c7a1bf65e11c9ccf96e70e3dd60c2422bafe4c0c55689411da212830968b506430bf6a18f4c
-'http://archive.ubuntu.com/ubuntu/pool/main/k/krb5/krb5_1.20.1-6ubuntu2.12.dsc' krb5_1.20.1-6ubuntu2.12.dsc 3846 SHA512:4b8710a8812d2aecefa0d8c7166dc82707fa5ec60d7c014201145e5388f1997087f6a71f0baadee5dcfd6647a133a03bb5a1d758754552ff3a307c3dbe533e26
-```
 
 ### `dpkg` source package: `lerc=4.0.0+ds-4ubuntu2`
 
@@ -1569,14 +1564,9 @@ Licenses: (parsed from: `/usr/share/doc/libheif-plugin-aomdec/copyright`, `/usr/
 - `LGPL-3+`
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libheif=1.17.6-1ubuntu4.11
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6.orig.tar.gz' libheif_1.17.6.orig.tar.gz 1433302 SHA512:47d93df4f584979cea26af74cd8543b13398356b5fd46b1b378f7738cee471e80b7e117f6ce307674a549182f5ce22a577c6e79a6e72fe166421efc4be04687a
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6-1ubuntu4.11.debian.tar.xz' libheif_1.17.6-1ubuntu4.11.debian.tar.xz 42620 SHA512:d27ece013a0fd1b7decfd23f0f837bdd50335071c384d2e6a7a896a41a507bb0dcb8e32b6b2868979a1ec9ff8ce439a4c4fdb86146d563866f1c27abb4f9e242
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6-1ubuntu4.11.dsc' libheif_1.17.6-1ubuntu4.11.dsc 3528 SHA512:d9b1bb6de6456db8d8737b85d20d71694ac36b8353dc8628f6bd0fe17e9e5c1081c71062cb9c0df5cc2c0aa125f09d21c99ba6ce7a93bdcfcbacd40cf9c3d307
-```
 
 ### `dpkg` source package: `libidn2=2.3.7-2build1.1`
 
@@ -2143,9 +2133,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris linux=6.8.0-155.155
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0.orig.tar.gz' linux_6.8.0.orig.tar.gz 230060117 SHA512:296f93b24e1f7d116377ba8ccd0d8a977e82248ef469586e52db496190092572e90bc05704760424d215261fcbf62e7240819dffd0976b0f6407361e1eac380c
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.diff.gz' linux_6.8.0-155.155.diff.gz 12587903 SHA512:609280096976c13a4879de104bbfee393b52440907b7c315a48254ea03207c36d94f008e0e45ab4973afcf4b37c2097e7b189a059b1410fa71f4076c4c8e1b93
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.dsc' linux_6.8.0-155.155.dsc 9351 SHA512:fa7688cdb5feb6f243286b0026ca1385e9e7275977bb9f5d573539357a9561433429bbe7b36b6f54b360e329fd58d228f8058155a4d9d3ed6a82f7aab26f9758
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0.orig.tar.gz' linux_6.8.0.orig.tar.gz 230060117 SHA512:296f93b24e1f7d116377ba8ccd0d8a977e82248ef469586e52db496190092572e90bc05704760424d215261fcbf62e7240819dffd0976b0f6407361e1eac380c
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.diff.gz' linux_6.8.0-155.155.diff.gz 12587903 SHA512:609280096976c13a4879de104bbfee393b52440907b7c315a48254ea03207c36d94f008e0e45ab4973afcf4b37c2097e7b189a059b1410fa71f4076c4c8e1b93
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.dsc' linux_6.8.0-155.155.dsc 9351 SHA512:fa7688cdb5feb6f243286b0026ca1385e9e7275977bb9f5d573539357a9561433429bbe7b36b6f54b360e329fd58d228f8058155a4d9d3ed6a82f7aab26f9758
 ```
 
 ### `dpkg` source package: `lz4=1.9.4-1build1.1`
