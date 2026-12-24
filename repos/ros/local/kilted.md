@@ -935,14 +935,9 @@ Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`, `/usr/share/doc/li
 
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris expat=2.6.1-2ubuntu0.9
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.6.1.orig.tar.gz' expat_2.6.1.orig.tar.gz 8414649 SHA512:cf6c64fc0ca55dd172ca8a6ca10d1fb2c915d0f941b0068f42cb90488022dea73e04119c49a1bd4ab9a5d425ddc132ae5f22260ff6d2e25204637a1169e7bd4f
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.6.1-2ubuntu0.9.debian.tar.xz' expat_2.6.1-2ubuntu0.9.debian.tar.xz 99356 SHA512:a5bf52dba0fe5c8160a3fbc48c51cfbe939f979fdda9e864bdffed930e4e660216bac02b9895c2ada05908e0b56ec81d5287d88e9c20b89f28394efa1d9cd2f9
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.6.1-2ubuntu0.9.dsc' expat_2.6.1-2ubuntu0.9.dsc 2079 SHA512:7eefabf693fcbdd42dda6f78dd96108ca560b39dfbb07a768dd50f56465a1b8aae417ddafa4a514aa821ebda917aed01a1ec1435af79d6d252afbc244b654329
-```
 
 ### `dpkg` source package: `findutils=4.9.0-5build1`
 
@@ -1475,15 +1470,9 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `GPL-2`
 - `LGPL-2.1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris glibc=2.39-0ubuntu8.13
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39.orig.tar.xz' glibc_2.39.orig.tar.xz 18520988 SHA512:818f58172a52815b4338ea9f2a69ecaa3335492b9f8f64cbf8afb24c0d737982341968ecd79631cae3d3074ab0ae4bc6056fc4ba3ffe790849dc374835cd57e2
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39.orig.tar.xz.asc' glibc_2.39.orig.tar.xz.asc 833 SHA512:5c054af523bbf5c2453363c023eadd1a75b6a5ff55c739011030115d3b117dbfc7d80cc74fbf157ea74a8d24aa14ff560c675374f875ec5c1ed3030e26a5ee07
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39-0ubuntu8.13.debian.tar.xz' glibc_2.39-0ubuntu8.13.debian.tar.xz 518964 SHA512:06074bb3f746d58b529d7ae867f111111f637c6af72c41469d2197c803cab396609e21d85c3a116dc5aa502db35d92d9465113f68dcf74497d1121c635599485
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.39-0ubuntu8.13.dsc' glibc_2.39-0ubuntu8.13.dsc 9391 SHA512:0a1097aeff67999c4c5c7d3d7725b9d3c8aa62b4c29895779c2c05793920c7ba8e3ea2502d786d9cc314efc02ff22fe24b295b556b37dcdc49acd137775208b4
-```
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-2ubuntu6.1`
 
@@ -2303,14 +2292,9 @@ Licenses: (parsed from: `/usr/share/doc/libheif-plugin-aomdec/copyright`, `/usr/
 - `LGPL-3+`
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libheif=1.17.6-1ubuntu4.11
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6.orig.tar.gz' libheif_1.17.6.orig.tar.gz 1433302 SHA512:47d93df4f584979cea26af74cd8543b13398356b5fd46b1b378f7738cee471e80b7e117f6ce307674a549182f5ce22a577c6e79a6e72fe166421efc4be04687a
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6-1ubuntu4.11.debian.tar.xz' libheif_1.17.6-1ubuntu4.11.debian.tar.xz 42620 SHA512:d27ece013a0fd1b7decfd23f0f837bdd50335071c384d2e6a7a896a41a507bb0dcb8e32b6b2868979a1ec9ff8ce439a4c4fdb86146d563866f1c27abb4f9e242
-'http://archive.ubuntu.com/ubuntu/pool/main/libh/libheif/libheif_1.17.6-1ubuntu4.11.dsc' libheif_1.17.6-1ubuntu4.11.dsc 3528 SHA512:d9b1bb6de6456db8d8737b85d20d71694ac36b8353dc8628f6bd0fe17e9e5c1081c71062cb9c0df5cc2c0aa125f09d21c99ba6ce7a93bdcfcbacd40cf9c3d307
-```
 
 ### `dpkg` source package: `libice=2:1.0.10-1build3`
 
@@ -3141,9 +3125,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris linux=6.8.0-155.155
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0.orig.tar.gz' linux_6.8.0.orig.tar.gz 230060117 SHA512:296f93b24e1f7d116377ba8ccd0d8a977e82248ef469586e52db496190092572e90bc05704760424d215261fcbf62e7240819dffd0976b0f6407361e1eac380c
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.diff.gz' linux_6.8.0-155.155.diff.gz 12587903 SHA512:609280096976c13a4879de104bbfee393b52440907b7c315a48254ea03207c36d94f008e0e45ab4973afcf4b37c2097e7b189a059b1410fa71f4076c4c8e1b93
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.dsc' linux_6.8.0-155.155.dsc 9351 SHA512:fa7688cdb5feb6f243286b0026ca1385e9e7275977bb9f5d573539357a9561433429bbe7b36b6f54b360e329fd58d228f8058155a4d9d3ed6a82f7aab26f9758
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0.orig.tar.gz' linux_6.8.0.orig.tar.gz 230060117 SHA512:296f93b24e1f7d116377ba8ccd0d8a977e82248ef469586e52db496190092572e90bc05704760424d215261fcbf62e7240819dffd0976b0f6407361e1eac380c
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.diff.gz' linux_6.8.0-155.155.diff.gz 12587903 SHA512:609280096976c13a4879de104bbfee393b52440907b7c315a48254ea03207c36d94f008e0e45ab4973afcf4b37c2097e7b189a059b1410fa71f4076c4c8e1b93
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_6.8.0-155.155.dsc' linux_6.8.0-155.155.dsc 9351 SHA512:fa7688cdb5feb6f243286b0026ca1385e9e7275977bb9f5d573539357a9561433429bbe7b36b6f54b360e329fd58d228f8058155a4d9d3ed6a82f7aab26f9758
 ```
 
 ### `dpkg` source package: `lsb-release-minimal=12.0-2`
