@@ -1756,7 +1756,7 @@ $ docker pull solr@sha256:947408730368e5036911931513ed4da58dca6ce34c9e0080c63dde
 ## `solr:10.0`
 
 ```console
-$ docker pull solr@sha256:5e84b7ce497ae480ab6385fe4cbcb999f9999232e94a9c738b7b738dbf3d4cdb
+$ docker pull solr@sha256:84e1b33218ec22baf4c756740d1853644f93c5625501bbee68262aa07373f2c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2282,142 +2282,142 @@ $ docker pull solr@sha256:35a8010b86836a79d93c8f3088533148c774b53d88f95d1fdd3b11
 ### `solr:10.0` - linux; riscv64
 
 ```console
-$ docker pull solr@sha256:3120768d38fd1eac0bcb0a60b1294177979429033d9a73b9b564050e8af022d4
+$ docker pull solr@sha256:e6bb78f61ed9d4381d29aa1dfde05ee45dbc486e130273877980b3fd85373541
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **470.5 MB (470499302 bytes)**  
+-	Total Size: **468.4 MB (468353108 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9c7fd5139cd2f21496a7d980265a363c7a9d4fd2f3a385991bffe5c6bc58e420`
+-	Image ID: `sha256:0842347a8b53dec3f43f73a16d91549b205f768075eec2aa6825c91cf0eed876`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["solr-foreground"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 11:30:50 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 11:30:51 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 11:30:52 GMT
+# Mon, 14 Dec 2026 22:03:58 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 11:32:07 GMT
-ADD file:11a713a9a797cb86ad3a489100570c594d5ae65bd079a39c4262452c2738d5ad in / 
-# Mon, 23 Nov 2026 11:32:12 GMT
+# Mon, 14 Dec 2026 22:04:43 GMT
+ADD file:4a5d134186ebc862ae60c9847dcf356989ccdcca248f0315c13114d25b29f2c7 in / 
+# Mon, 14 Dec 2026 22:04:47 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV JAVA_VERSION=jdk-25.0.5.1+2
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:01 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='2edef9e4f81ec5ee426d023336d4cfbd7b4644e99884e7a73a6a867b70b17acf';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        arm64)          ESUM='c6161dcfb365024fbfbcda265343d562d6f821c78dd8e7aeaeaf294893f6ff8b';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_aarch64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        ppc64el)          ESUM='cd4e122c3d32cf0d4a19cf283ab06a99a0bf6694b7d11444c0ea046aaa17faa7';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_ppc64le_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        riscv64)          ESUM='0748da253ca1ed7a936d7149a553809217ae6e32f863047a258beb8bd44a4b70';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_riscv64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        s390x)          ESUM='4bc1628ef796f26aa31b98698fb1d0a222b20e1c264665d4761646902855acca';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_s390x_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     savedAptMark="$(apt-mark showmanual)";     apt-get update;     apt-get install -y --no-install-recommends wget gnupg;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark > /dev/null;     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     rm -rf /var/lib/apt/lists/*;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:01 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:02 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:02 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_VERSION=10.0.0
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_DIST=
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   apt-get update;   apt-get -y --no-install-recommends install wget gpg gnupg dirmngr;   rm -rf /var/lib/apt/lists/*;   export SOLR_BINARY="solr-$SOLR_VERSION$SOLR_DIST.tgz";   MAX_REDIRECTS=3;   case "${SOLR_DOWNLOAD_SERVER}" in     (*"apache.org"*);;     (*)       MAX_REDIRECTS=4 &&       SKIP_GPG_CHECK=true;;   esac;   export DOWNLOAD_URL="$SOLR_DOWNLOAD_SERVER/$SOLR_VERSION/$SOLR_BINARY";   echo "downloading $DOWNLOAD_URL";   if ! wget -t 10 --max-redirect $MAX_REDIRECTS --retry-connrefused -nv "$DOWNLOAD_URL" -O "/opt/$SOLR_BINARY"; then rm -f "/opt/$SOLR_BINARY"; fi;   if [ ! -f "/opt/$SOLR_BINARY" ]; then echo "failed download attempt for $SOLR_BINARY"; exit 1; fi;   echo "$SOLR_SHA512 */opt/$SOLR_BINARY" | sha512sum -c -;   if [ -z "$SKIP_GPG_CHECK" ]; then     export GNUPGHOME="/tmp/gnupg_home";     mkdir -p "$GNUPGHOME";     chmod 700 "$GNUPGHOME";     echo "disable-ipv6" >> "$GNUPGHOME/dirmngr.conf";     if [ -n "$SOLR_KEYS" ]; then       wget -nv "https://downloads.apache.org/solr/KEYS" -O- |         gpg --batch --import --key-origin 'url,https://downloads.apache.org/solr/KEYS';       release_keys="$(gpg --batch --export -a ${SOLR_KEYS})";       rm -rf "$GNUPGHOME"/*;       echo "${release_keys}" | gpg --batch --import;     fi;     echo "downloading $DOWNLOAD_URL.asc";     wget -nv "$DOWNLOAD_URL.asc" -O "/opt/$SOLR_BINARY.asc";     (>&2 ls -l "/opt/$SOLR_BINARY" "/opt/$SOLR_BINARY.asc");     gpg --batch --verify "/opt/$SOLR_BINARY.asc" "/opt/$SOLR_BINARY";     { command -v gpgconf; gpgconf --kill all || :; };     rm -r "$GNUPGHOME";   else     echo "Skipping GPG validation due to non-Apache build";   fi;   tar -C /opt --extract --preserve-permissions --file "/opt/$SOLR_BINARY";   rm "/opt/$SOLR_BINARY"*;   apt-get -y remove gpg dirmngr && apt-get -y autoremove; # buildkit
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.title=Apache Solr
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.description=Solr is the blazing-fast, open source, multi-modal search platform built on Apache Lucene. It powers full-text, vector, and geospatial search at many of the world's largest organizations.
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.authors=The Apache Solr Project
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.url=https://solr.apache.org
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.source=https://github.com/apache/solr
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.documentation=https://solr.apache.org/guide/
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.version=10.0.0
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.licenses=Apache-2.0
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ENV SOLR_USER=solr SOLR_UID=8983 SOLR_GROUP=solr SOLR_GID=8983 PATH=/opt/solr/bin:/opt/solr/docker/scripts:/opt/solr/cross-dc-manager/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin SOLR_INCLUDE=/etc/default/solr.in.sh SOLR_HOME=/var/solr/data SOLR_PID_DIR=/var/solr SOLR_LOGS_DIR=/var/solr/logs LOG4J_PROPS=/var/solr/log4j2.xml SOLR_HOST_BIND=0.0.0.0 SOLR_ZOOKEEPER_EMBEDDED_HOST=0.0.0.0
-# Fri, 04 Dec 2026 22:45:02 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   groupadd -r --gid "$SOLR_GID" "$SOLR_GROUP";   useradd -r --uid "$SOLR_UID" --gid "$SOLR_GID" "$SOLR_USER" # buildkit
-# Fri, 04 Dec 2026 22:45:02 GMT
+# Thu, 24 Dec 2026 02:58:48 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   (cd /opt; ln -s solr-*/ solr);   rm -Rf /opt/solr/docs /opt/solr/docker/Dockerfile; # buildkit
-# Fri, 04 Dec 2026 22:45:03 GMT
+# Thu, 24 Dec 2026 02:58:48 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   mkdir -p /opt/solr/server/solr/lib /docker-entrypoint-initdb.d;   cp /opt/solr/bin/solr.in.sh /etc/default/solr.in.sh;   mv /opt/solr/bin/solr.in.sh /opt/solr/bin/solr.in.sh.orig;   mv /opt/solr/bin/solr.in.cmd /opt/solr/bin/solr.in.cmd.orig;   chmod 0664 /etc/default/solr.in.sh;   mkdir -p -m0770 /var/solr;   chown -R "$SOLR_USER:0" /var/solr; # buildkit
-# Fri, 04 Dec 2026 22:45:55 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;     apt-get update;     apt-get -y --no-install-recommends install curl acl lsof procps wget netcat-openbsd gosu tini jattach;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Fri, 04 Dec 2026 22:45:55 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 VOLUME [/var/solr]
-# Fri, 04 Dec 2026 22:45:55 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 EXPOSE map[8983/tcp:{}]
-# Fri, 04 Dec 2026 22:45:56 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 WORKDIR /opt/solr
-# Fri, 04 Dec 2026 22:45:56 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 USER 8983
-# Fri, 04 Dec 2026 22:45:56 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 04 Dec 2026 22:45:56 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 CMD ["solr-foreground"]
 ```
 
 -	Layers:
-	-	`sha256:450670351b749817ae0d0fc4a71f3efa133c8758ea1c400977f650e624e03b81`  
-		Last Modified: Mon, 23 Nov 2026 11:43:57 GMT  
-		Size: 31.1 MB (31076243 bytes)  
+	-	`sha256:b1e902ac146954a50369d2431b05cdee8a4e62a0636b2dc2efdd94a9e1699a53`  
+		Last Modified: Mon, 14 Dec 2026 22:16:24 GMT  
+		Size: 31.1 MB (31084477 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1dd5a539ba559f851f4794d24280840ec6d95c6c747bd7ba3a958615b38348b6`  
-		Last Modified: Fri, 04 Dec 2026 04:10:53 GMT  
-		Size: 13.7 MB (13690120 bytes)  
+	-	`sha256:6a9e9683d5528ab829e3ac9d637563db8a98a60b96309a9c533e3bfd054522a4`  
+		Last Modified: Mon, 21 Dec 2026 02:53:35 GMT  
+		Size: 11.5 MB (11533615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a073ad3216ebbdaf9850183b4639c30cfe74e0c31693a1f02cef593ef3153b30`  
-		Last Modified: Fri, 04 Dec 2026 04:11:00 GMT  
-		Size: 61.7 MB (61740355 bytes)  
+	-	`sha256:e48a5e10e164b41066d6769982e014351ba1b75cf64c98c5d3692aaae1be21d9`  
+		Last Modified: Mon, 21 Dec 2026 02:53:43 GMT  
+		Size: 61.7 MB (61740144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65d99dab63abbc34f042df3cb6c4728e263c6c5e88b92ab749cf8d0fa3225e12`  
-		Last Modified: Fri, 04 Dec 2026 04:10:48 GMT  
+	-	`sha256:182656f2eafc81c53b844c9fb2e10ac758986a515072e2d74fa08243352bb3a1`  
+		Last Modified: Mon, 21 Dec 2026 02:53:32 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:94894b6580f36c710c84f2b6c005704bae6c17fb195875ccc51dfe484350225e`  
-		Last Modified: Fri, 04 Dec 2026 22:53:43 GMT  
-		Size: 360.2 MB (360215367 bytes)  
+	-	`sha256:0d593aaf802e9805d0e0e986f70fd1db22d89d258af424eefb72b140bae10bed`  
+		Last Modified: Thu, 24 Dec 2026 03:13:08 GMT  
+		Size: 360.2 MB (360216763 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef1000826a94217faee3d0fb9c3141c16d17dd7fc73b17afd2d792a7094c8854`  
-		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
+	-	`sha256:cf74afe9eaa27b0d91b294ae6cac675201686917672d4d698213823c7c99ee07`  
+		Last Modified: Thu, 24 Dec 2026 03:12:15 GMT  
 		Size: 1.2 KB (1154 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:22b527a629c75812b10a941a1fcba4f39650d97bda061d82321e1701531a53df`  
-		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
-		Size: 206.0 B  
+	-	`sha256:5c8751149c94f164a665e16f60b9900210a80a81a042d186aca47a32ebc441ef`  
+		Last Modified: Thu, 24 Dec 2026 03:12:15 GMT  
+		Size: 207.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5d7538b356fa50a36bc63536cfde1f1847e389e29e31e2986403ce160a43b4c`  
-		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
-		Size: 10.3 KB (10312 bytes)  
+	-	`sha256:de148317c9555438534e8bde34064fe795aaae16f574a99ef42182f97525bc62`  
+		Last Modified: Thu, 24 Dec 2026 03:12:15 GMT  
+		Size: 10.3 KB (10302 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:796ca4fbe0157b0424dedf81819a7fc3bc540d648044284966791ffbfb1bf414`  
-		Last Modified: Fri, 04 Dec 2026 22:52:51 GMT  
-		Size: 3.8 MB (3763018 bytes)  
+	-	`sha256:5c0c2fa547db534288a54b25ebf072cf249cb977c928c5048108c83511169736`  
+		Last Modified: Thu, 24 Dec 2026 03:12:17 GMT  
+		Size: 3.8 MB (3763919 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -2427,24 +2427,24 @@ CMD ["solr-foreground"]
 ### `solr:10.0` - unknown; unknown
 
 ```console
-$ docker pull solr@sha256:905eba63b10f014fb14dafd440ecdd1de59bcfa05435b971772e0227c9f14658
+$ docker pull solr@sha256:376669948c7b3b1a541de6fb6ecf200d932674ab2da7b79c6e1ef11eedfe341b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3748820 bytes)**  
+-	Total Size: **4.0 MB (4046237 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ef9788773f036a64c743333eeb891ccbe74f8c45f00e5f14f430f1a625d96592`
+-	Image ID: `sha256:f4cddd9f2aef65a3b45d7f4dc1b37eda547b79b5b2e9e37d42b051d17c8e73b1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5137583545e872acb390829e20efc36e678a216d461d04bc0c92b8b9cf57363a`  
-		Last Modified: Fri, 04 Dec 2026 22:52:49 GMT  
-		Size: 3.7 MB (3715720 bytes)  
+	-	`sha256:b966d4753667fc8d9a9d4fa8189aff9b1479364c773b7bd31585b19cea659cfc`  
+		Last Modified: Thu, 24 Dec 2026 03:12:16 GMT  
+		Size: 4.0 MB (4013137 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62d19185b6eafb923438adc870eae820b030e225fbdf6b0c6d949ebb97b6a305`  
-		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
+	-	`sha256:7c6fee93313b9dca20c32798d1eb2f6cfb126514901bf1c22aad763c32dbc4ff`  
+		Last Modified: Thu, 24 Dec 2026 03:12:15 GMT  
 		Size: 33.1 KB (33100 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2620,7 +2620,7 @@ $ docker pull solr@sha256:caee179545136f9bd0108b3c9307b55509beceb211855f460db314
 ## `solr:10.0-slim`
 
 ```console
-$ docker pull solr@sha256:57877286a7e232072da963c039f6498efe7457be445f7d4fc4119760beb4319b
+$ docker pull solr@sha256:f3a4573e4b9a720df56fb26e7aa2b1d647f965ffbb363c5c2c2609cf558ab454
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -3146,142 +3146,142 @@ $ docker pull solr@sha256:3571eefad49b6492f40cb7b567cb34e34277a87e1eff62342544b4
 ### `solr:10.0-slim` - linux; riscv64
 
 ```console
-$ docker pull solr@sha256:901960070a6f6ab5192c1f20529ad5f8cd7a2046edeea5aa60e9c1bde2ff4643
+$ docker pull solr@sha256:d7690cd6d09bd1dc6eeb41706cb4855de26c931e6745d8d35a861cf10229ec0f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **189.3 MB (189344587 bytes)**  
+-	Total Size: **187.2 MB (187198384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3db837a975edadb6ca01673e6389b37225535609689147738e8c9e36495dd170`
+-	Image ID: `sha256:6fd5c1d5dc631a4565249bcbcc9feb25cff82fb5c3a50c7643354e87c4cf5418`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["solr-foreground"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 11:30:50 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 11:30:51 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 11:30:52 GMT
+# Mon, 14 Dec 2026 22:03:58 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 11:32:07 GMT
-ADD file:11a713a9a797cb86ad3a489100570c594d5ae65bd079a39c4262452c2738d5ad in / 
-# Mon, 23 Nov 2026 11:32:12 GMT
+# Mon, 14 Dec 2026 22:04:43 GMT
+ADD file:4a5d134186ebc862ae60c9847dcf356989ccdcca248f0315c13114d25b29f2c7 in / 
+# Mon, 14 Dec 2026 22:04:47 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV JAVA_VERSION=jdk-25.0.5.1+2
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:01 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='2edef9e4f81ec5ee426d023336d4cfbd7b4644e99884e7a73a6a867b70b17acf';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        arm64)          ESUM='c6161dcfb365024fbfbcda265343d562d6f821c78dd8e7aeaeaf294893f6ff8b';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_aarch64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        ppc64el)          ESUM='cd4e122c3d32cf0d4a19cf283ab06a99a0bf6694b7d11444c0ea046aaa17faa7';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_ppc64le_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        riscv64)          ESUM='0748da253ca1ed7a936d7149a553809217ae6e32f863047a258beb8bd44a4b70';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_riscv64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        s390x)          ESUM='4bc1628ef796f26aa31b98698fb1d0a222b20e1c264665d4761646902855acca';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_s390x_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     savedAptMark="$(apt-mark showmanual)";     apt-get update;     apt-get install -y --no-install-recommends wget gnupg;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark > /dev/null;     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     rm -rf /var/lib/apt/lists/*;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:01 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:02 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:02 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_VERSION=10.0.0
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_DIST=-slim
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   apt-get update;   apt-get -y --no-install-recommends install wget gpg gnupg dirmngr;   rm -rf /var/lib/apt/lists/*;   export SOLR_BINARY="solr-$SOLR_VERSION$SOLR_DIST.tgz";   MAX_REDIRECTS=3;   case "${SOLR_DOWNLOAD_SERVER}" in     (*"apache.org"*);;     (*)       MAX_REDIRECTS=4 &&       SKIP_GPG_CHECK=true;;   esac;   export DOWNLOAD_URL="$SOLR_DOWNLOAD_SERVER/$SOLR_VERSION/$SOLR_BINARY";   echo "downloading $DOWNLOAD_URL";   if ! wget -t 10 --max-redirect $MAX_REDIRECTS --retry-connrefused -nv "$DOWNLOAD_URL" -O "/opt/$SOLR_BINARY"; then rm -f "/opt/$SOLR_BINARY"; fi;   if [ ! -f "/opt/$SOLR_BINARY" ]; then echo "failed download attempt for $SOLR_BINARY"; exit 1; fi;   echo "$SOLR_SHA512 */opt/$SOLR_BINARY" | sha512sum -c -;   if [ -z "$SKIP_GPG_CHECK" ]; then     export GNUPGHOME="/tmp/gnupg_home";     mkdir -p "$GNUPGHOME";     chmod 700 "$GNUPGHOME";     echo "disable-ipv6" >> "$GNUPGHOME/dirmngr.conf";     if [ -n "$SOLR_KEYS" ]; then       wget -nv "https://downloads.apache.org/solr/KEYS" -O- |         gpg --batch --import --key-origin 'url,https://downloads.apache.org/solr/KEYS';       release_keys="$(gpg --batch --export -a ${SOLR_KEYS})";       rm -rf "$GNUPGHOME"/*;       echo "${release_keys}" | gpg --batch --import;     fi;     echo "downloading $DOWNLOAD_URL.asc";     wget -nv "$DOWNLOAD_URL.asc" -O "/opt/$SOLR_BINARY.asc";     (>&2 ls -l "/opt/$SOLR_BINARY" "/opt/$SOLR_BINARY.asc");     gpg --batch --verify "/opt/$SOLR_BINARY.asc" "/opt/$SOLR_BINARY";     { command -v gpgconf; gpgconf --kill all || :; };     rm -r "$GNUPGHOME";   else     echo "Skipping GPG validation due to non-Apache build";   fi;   tar -C /opt --extract --preserve-permissions --file "/opt/$SOLR_BINARY";   rm "/opt/$SOLR_BINARY"*;   apt-get -y remove gpg dirmngr && apt-get -y autoremove; # buildkit
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.title=Apache Solr
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.description=Solr is the blazing-fast, open source, multi-modal search platform built on Apache Lucene. It powers full-text, vector, and geospatial search at many of the world's largest organizations.
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.authors=The Apache Solr Project
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.url=https://solr.apache.org
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.source=https://github.com/apache/solr
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.documentation=https://solr.apache.org/guide/
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.version=10.0.0
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.licenses=Apache-2.0
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ENV SOLR_USER=solr SOLR_UID=8983 SOLR_GROUP=solr SOLR_GID=8983 PATH=/opt/solr/bin:/opt/solr/docker/scripts:/opt/solr/cross-dc-manager/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin SOLR_INCLUDE=/etc/default/solr.in.sh SOLR_HOME=/var/solr/data SOLR_PID_DIR=/var/solr SOLR_LOGS_DIR=/var/solr/logs LOG4J_PROPS=/var/solr/log4j2.xml SOLR_HOST_BIND=0.0.0.0 SOLR_ZOOKEEPER_EMBEDDED_HOST=0.0.0.0
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:55 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   groupadd -r --gid "$SOLR_GID" "$SOLR_GROUP";   useradd -r --uid "$SOLR_UID" --gid "$SOLR_GID" "$SOLR_USER" # buildkit
-# Fri, 04 Dec 2026 22:56:47 GMT
+# Thu, 24 Dec 2026 03:15:55 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   (cd /opt; ln -s solr-*/ solr);   rm -Rf /opt/solr/docs /opt/solr/docker/Dockerfile; # buildkit
-# Fri, 04 Dec 2026 22:56:47 GMT
+# Thu, 24 Dec 2026 03:15:56 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   mkdir -p /opt/solr/server/solr/lib /docker-entrypoint-initdb.d;   cp /opt/solr/bin/solr.in.sh /etc/default/solr.in.sh;   mv /opt/solr/bin/solr.in.sh /opt/solr/bin/solr.in.sh.orig;   mv /opt/solr/bin/solr.in.cmd /opt/solr/bin/solr.in.cmd.orig;   chmod 0664 /etc/default/solr.in.sh;   mkdir -p -m0770 /var/solr;   chown -R "$SOLR_USER:0" /var/solr; # buildkit
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;     apt-get update;     apt-get -y --no-install-recommends install curl acl lsof procps wget netcat-openbsd gosu tini jattach;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 VOLUME [/var/solr]
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 EXPOSE map[8983/tcp:{}]
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 WORKDIR /opt/solr
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 USER 8983
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 CMD ["solr-foreground"]
 ```
 
 -	Layers:
-	-	`sha256:450670351b749817ae0d0fc4a71f3efa133c8758ea1c400977f650e624e03b81`  
-		Last Modified: Mon, 23 Nov 2026 11:43:57 GMT  
-		Size: 31.1 MB (31076243 bytes)  
+	-	`sha256:b1e902ac146954a50369d2431b05cdee8a4e62a0636b2dc2efdd94a9e1699a53`  
+		Last Modified: Mon, 14 Dec 2026 22:16:24 GMT  
+		Size: 31.1 MB (31084477 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1dd5a539ba559f851f4794d24280840ec6d95c6c747bd7ba3a958615b38348b6`  
-		Last Modified: Fri, 04 Dec 2026 04:10:53 GMT  
-		Size: 13.7 MB (13690120 bytes)  
+	-	`sha256:6a9e9683d5528ab829e3ac9d637563db8a98a60b96309a9c533e3bfd054522a4`  
+		Last Modified: Mon, 21 Dec 2026 02:53:35 GMT  
+		Size: 11.5 MB (11533615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a073ad3216ebbdaf9850183b4639c30cfe74e0c31693a1f02cef593ef3153b30`  
-		Last Modified: Fri, 04 Dec 2026 04:11:00 GMT  
-		Size: 61.7 MB (61740355 bytes)  
+	-	`sha256:e48a5e10e164b41066d6769982e014351ba1b75cf64c98c5d3692aaae1be21d9`  
+		Last Modified: Mon, 21 Dec 2026 02:53:43 GMT  
+		Size: 61.7 MB (61740144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65d99dab63abbc34f042df3cb6c4728e263c6c5e88b92ab749cf8d0fa3225e12`  
-		Last Modified: Fri, 04 Dec 2026 04:10:48 GMT  
+	-	`sha256:182656f2eafc81c53b844c9fb2e10ac758986a515072e2d74fa08243352bb3a1`  
+		Last Modified: Mon, 21 Dec 2026 02:53:32 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f4fa1e6536d97f7b5a7c6caf858faad2c3042b20e751f802cd481da6eb685ec`  
-		Last Modified: Fri, 04 Dec 2026 23:00:59 GMT  
-		Size: 79.1 MB (79060665 bytes)  
+	-	`sha256:b0b8039ae3b4885771631f8caa3ab394954498e64c5767a52bc196bc28aa9481`  
+		Last Modified: Thu, 24 Dec 2026 03:26:02 GMT  
+		Size: 79.1 MB (79062008 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0e80ecf95971852cd46f6cc829bb925356e60dbc061ff92b01c2526aa7ee96d`  
-		Last Modified: Fri, 04 Dec 2026 23:00:46 GMT  
-		Size: 1.2 KB (1153 bytes)  
+	-	`sha256:1deb5f8c722ebac4a647be1ec819409fc812e80b50d831d3b9d0ab69b81de360`  
+		Last Modified: Thu, 24 Dec 2026 03:25:49 GMT  
+		Size: 1.2 KB (1155 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b314514376368fdd638b1aff3dad5682d3501b554f7e35887d77872df1b46418`  
-		Last Modified: Fri, 04 Dec 2026 23:00:46 GMT  
-		Size: 216.0 B  
+	-	`sha256:cd156ba48179d4f59ceeb3a49a50aec8919810bc8251dc3e0d500e88fd70b85e`  
+		Last Modified: Thu, 24 Dec 2026 03:25:49 GMT  
+		Size: 213.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:368fd59981d80afc787894fff44e2559f18127898c0af01c23570767d5ad369f`  
-		Last Modified: Fri, 04 Dec 2026 23:00:46 GMT  
-		Size: 10.3 KB (10310 bytes)  
+	-	`sha256:0b51cef8f384f73147b6513ee11ffeb005af07d6ae2a6b603f0d6d3a89d4df55`  
+		Last Modified: Thu, 24 Dec 2026 03:25:49 GMT  
+		Size: 10.3 KB (10311 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4bff0b1285575f237bbb2f0f2a36e1f5d7c08503630c2904a2bfafb70915c66a`  
-		Last Modified: Fri, 04 Dec 2026 23:00:49 GMT  
-		Size: 3.8 MB (3762998 bytes)  
+	-	`sha256:76380dddb08da06b1d701d2ccfac23c06d7f5fafb5877fcea6ed21df89f54c8c`  
+		Last Modified: Thu, 24 Dec 2026 03:25:52 GMT  
+		Size: 3.8 MB (3763934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -3291,24 +3291,24 @@ CMD ["solr-foreground"]
 ### `solr:10.0-slim` - unknown; unknown
 
 ```console
-$ docker pull solr@sha256:22c843087e65107acd20acd7a9b306fc102dd7b8d90edfc002d2b825df800ef4
+$ docker pull solr@sha256:c7f07cba8e72a169534f5fe9992ae0ee066554ee348cbff0d06ca93fd190d085
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.5 MB (3451160 bytes)**  
+-	Total Size: **3.6 MB (3568277 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f185154e8e40ca8e10f16feb693e70233c779ef26343e6e8bb15a59f04f9df64`
+-	Image ID: `sha256:f7c4d2040efbe4c529a2419a2ce59d70c19ee10b83d0920c0e4a4eb303eef027`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b7c4f0946f4d6bac1ad8a56677504d6a4d3e6033641d6eac4e49e5b5717bfd7`  
-		Last Modified: Fri, 04 Dec 2026 23:00:47 GMT  
-		Size: 3.4 MB (3418007 bytes)  
+	-	`sha256:640ea4cc24fae4149189e6aaaa92ab7f7fdce61f943a92aa310b798c65e2b6ec`  
+		Last Modified: Thu, 24 Dec 2026 03:25:50 GMT  
+		Size: 3.5 MB (3535124 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:86c7b6cf78efad652e1836399a182868f29174da086c60efe3bb3c2604d3fa6e`  
-		Last Modified: Fri, 04 Dec 2026 23:00:46 GMT  
+	-	`sha256:5b8e672f5a807645705b792376aca88f725f8ad64f8cd079c747e545898d2ed8`  
+		Last Modified: Thu, 24 Dec 2026 03:25:49 GMT  
 		Size: 33.2 KB (33153 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -3484,7 +3484,7 @@ $ docker pull solr@sha256:a9198bc6a0144ad5c155ba549057f06b68016646092194ac64b618
 ## `solr:10.0.0`
 
 ```console
-$ docker pull solr@sha256:5e84b7ce497ae480ab6385fe4cbcb999f9999232e94a9c738b7b738dbf3d4cdb
+$ docker pull solr@sha256:84e1b33218ec22baf4c756740d1853644f93c5625501bbee68262aa07373f2c0
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4010,142 +4010,142 @@ $ docker pull solr@sha256:35a8010b86836a79d93c8f3088533148c774b53d88f95d1fdd3b11
 ### `solr:10.0.0` - linux; riscv64
 
 ```console
-$ docker pull solr@sha256:3120768d38fd1eac0bcb0a60b1294177979429033d9a73b9b564050e8af022d4
+$ docker pull solr@sha256:e6bb78f61ed9d4381d29aa1dfde05ee45dbc486e130273877980b3fd85373541
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **470.5 MB (470499302 bytes)**  
+-	Total Size: **468.4 MB (468353108 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:9c7fd5139cd2f21496a7d980265a363c7a9d4fd2f3a385991bffe5c6bc58e420`
+-	Image ID: `sha256:0842347a8b53dec3f43f73a16d91549b205f768075eec2aa6825c91cf0eed876`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["solr-foreground"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 11:30:50 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 11:30:51 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 11:30:52 GMT
+# Mon, 14 Dec 2026 22:03:58 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 11:32:07 GMT
-ADD file:11a713a9a797cb86ad3a489100570c594d5ae65bd079a39c4262452c2738d5ad in / 
-# Mon, 23 Nov 2026 11:32:12 GMT
+# Mon, 14 Dec 2026 22:04:43 GMT
+ADD file:4a5d134186ebc862ae60c9847dcf356989ccdcca248f0315c13114d25b29f2c7 in / 
+# Mon, 14 Dec 2026 22:04:47 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV JAVA_VERSION=jdk-25.0.5.1+2
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:01 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='2edef9e4f81ec5ee426d023336d4cfbd7b4644e99884e7a73a6a867b70b17acf';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        arm64)          ESUM='c6161dcfb365024fbfbcda265343d562d6f821c78dd8e7aeaeaf294893f6ff8b';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_aarch64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        ppc64el)          ESUM='cd4e122c3d32cf0d4a19cf283ab06a99a0bf6694b7d11444c0ea046aaa17faa7';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_ppc64le_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        riscv64)          ESUM='0748da253ca1ed7a936d7149a553809217ae6e32f863047a258beb8bd44a4b70';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_riscv64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        s390x)          ESUM='4bc1628ef796f26aa31b98698fb1d0a222b20e1c264665d4761646902855acca';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_s390x_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     savedAptMark="$(apt-mark showmanual)";     apt-get update;     apt-get install -y --no-install-recommends wget gnupg;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark > /dev/null;     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     rm -rf /var/lib/apt/lists/*;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:01 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:02 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:02 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_VERSION=10.0.0
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_DIST=
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ARG SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   apt-get update;   apt-get -y --no-install-recommends install wget gpg gnupg dirmngr;   rm -rf /var/lib/apt/lists/*;   export SOLR_BINARY="solr-$SOLR_VERSION$SOLR_DIST.tgz";   MAX_REDIRECTS=3;   case "${SOLR_DOWNLOAD_SERVER}" in     (*"apache.org"*);;     (*)       MAX_REDIRECTS=4 &&       SKIP_GPG_CHECK=true;;   esac;   export DOWNLOAD_URL="$SOLR_DOWNLOAD_SERVER/$SOLR_VERSION/$SOLR_BINARY";   echo "downloading $DOWNLOAD_URL";   if ! wget -t 10 --max-redirect $MAX_REDIRECTS --retry-connrefused -nv "$DOWNLOAD_URL" -O "/opt/$SOLR_BINARY"; then rm -f "/opt/$SOLR_BINARY"; fi;   if [ ! -f "/opt/$SOLR_BINARY" ]; then echo "failed download attempt for $SOLR_BINARY"; exit 1; fi;   echo "$SOLR_SHA512 */opt/$SOLR_BINARY" | sha512sum -c -;   if [ -z "$SKIP_GPG_CHECK" ]; then     export GNUPGHOME="/tmp/gnupg_home";     mkdir -p "$GNUPGHOME";     chmod 700 "$GNUPGHOME";     echo "disable-ipv6" >> "$GNUPGHOME/dirmngr.conf";     if [ -n "$SOLR_KEYS" ]; then       wget -nv "https://downloads.apache.org/solr/KEYS" -O- |         gpg --batch --import --key-origin 'url,https://downloads.apache.org/solr/KEYS';       release_keys="$(gpg --batch --export -a ${SOLR_KEYS})";       rm -rf "$GNUPGHOME"/*;       echo "${release_keys}" | gpg --batch --import;     fi;     echo "downloading $DOWNLOAD_URL.asc";     wget -nv "$DOWNLOAD_URL.asc" -O "/opt/$SOLR_BINARY.asc";     (>&2 ls -l "/opt/$SOLR_BINARY" "/opt/$SOLR_BINARY.asc");     gpg --batch --verify "/opt/$SOLR_BINARY.asc" "/opt/$SOLR_BINARY";     { command -v gpgconf; gpgconf --kill all || :; };     rm -r "$GNUPGHOME";   else     echo "Skipping GPG validation due to non-Apache build";   fi;   tar -C /opt --extract --preserve-permissions --file "/opt/$SOLR_BINARY";   rm "/opt/$SOLR_BINARY"*;   apt-get -y remove gpg dirmngr && apt-get -y autoremove; # buildkit
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.title=Apache Solr
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.description=Solr is the blazing-fast, open source, multi-modal search platform built on Apache Lucene. It powers full-text, vector, and geospatial search at many of the world's largest organizations.
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.authors=The Apache Solr Project
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.url=https://solr.apache.org
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.source=https://github.com/apache/solr
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.documentation=https://solr.apache.org/guide/
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.version=10.0.0
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 LABEL org.opencontainers.image.licenses=Apache-2.0
-# Fri, 04 Dec 2026 22:45:01 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 ENV SOLR_USER=solr SOLR_UID=8983 SOLR_GROUP=solr SOLR_GID=8983 PATH=/opt/solr/bin:/opt/solr/docker/scripts:/opt/solr/cross-dc-manager/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin SOLR_INCLUDE=/etc/default/solr.in.sh SOLR_HOME=/var/solr/data SOLR_PID_DIR=/var/solr SOLR_LOGS_DIR=/var/solr/logs LOG4J_PROPS=/var/solr/log4j2.xml SOLR_HOST_BIND=0.0.0.0 SOLR_ZOOKEEPER_EMBEDDED_HOST=0.0.0.0
-# Fri, 04 Dec 2026 22:45:02 GMT
+# Thu, 24 Dec 2026 02:58:47 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   groupadd -r --gid "$SOLR_GID" "$SOLR_GROUP";   useradd -r --uid "$SOLR_UID" --gid "$SOLR_GID" "$SOLR_USER" # buildkit
-# Fri, 04 Dec 2026 22:45:02 GMT
+# Thu, 24 Dec 2026 02:58:48 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   (cd /opt; ln -s solr-*/ solr);   rm -Rf /opt/solr/docs /opt/solr/docker/Dockerfile; # buildkit
-# Fri, 04 Dec 2026 22:45:03 GMT
+# Thu, 24 Dec 2026 02:58:48 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   mkdir -p /opt/solr/server/solr/lib /docker-entrypoint-initdb.d;   cp /opt/solr/bin/solr.in.sh /etc/default/solr.in.sh;   mv /opt/solr/bin/solr.in.sh /opt/solr/bin/solr.in.sh.orig;   mv /opt/solr/bin/solr.in.cmd /opt/solr/bin/solr.in.cmd.orig;   chmod 0664 /etc/default/solr.in.sh;   mkdir -p -m0770 /var/solr;   chown -R "$SOLR_USER:0" /var/solr; # buildkit
-# Fri, 04 Dec 2026 22:45:55 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST= SOLR_SHA512=825ab4e92a839802d9f5d570600b622881ddfe4f700cab569afb7d8220590a59d11088f4e10d4dcf9395073c35d73a420cc275a9ed7b18e2f84178bfcb49ae82 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;     apt-get update;     apt-get -y --no-install-recommends install curl acl lsof procps wget netcat-openbsd gosu tini jattach;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Fri, 04 Dec 2026 22:45:55 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 VOLUME [/var/solr]
-# Fri, 04 Dec 2026 22:45:55 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 EXPOSE map[8983/tcp:{}]
-# Fri, 04 Dec 2026 22:45:56 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 WORKDIR /opt/solr
-# Fri, 04 Dec 2026 22:45:56 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 USER 8983
-# Fri, 04 Dec 2026 22:45:56 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 04 Dec 2026 22:45:56 GMT
+# Thu, 24 Dec 2026 02:59:39 GMT
 CMD ["solr-foreground"]
 ```
 
 -	Layers:
-	-	`sha256:450670351b749817ae0d0fc4a71f3efa133c8758ea1c400977f650e624e03b81`  
-		Last Modified: Mon, 23 Nov 2026 11:43:57 GMT  
-		Size: 31.1 MB (31076243 bytes)  
+	-	`sha256:b1e902ac146954a50369d2431b05cdee8a4e62a0636b2dc2efdd94a9e1699a53`  
+		Last Modified: Mon, 14 Dec 2026 22:16:24 GMT  
+		Size: 31.1 MB (31084477 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1dd5a539ba559f851f4794d24280840ec6d95c6c747bd7ba3a958615b38348b6`  
-		Last Modified: Fri, 04 Dec 2026 04:10:53 GMT  
-		Size: 13.7 MB (13690120 bytes)  
+	-	`sha256:6a9e9683d5528ab829e3ac9d637563db8a98a60b96309a9c533e3bfd054522a4`  
+		Last Modified: Mon, 21 Dec 2026 02:53:35 GMT  
+		Size: 11.5 MB (11533615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a073ad3216ebbdaf9850183b4639c30cfe74e0c31693a1f02cef593ef3153b30`  
-		Last Modified: Fri, 04 Dec 2026 04:11:00 GMT  
-		Size: 61.7 MB (61740355 bytes)  
+	-	`sha256:e48a5e10e164b41066d6769982e014351ba1b75cf64c98c5d3692aaae1be21d9`  
+		Last Modified: Mon, 21 Dec 2026 02:53:43 GMT  
+		Size: 61.7 MB (61740144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65d99dab63abbc34f042df3cb6c4728e263c6c5e88b92ab749cf8d0fa3225e12`  
-		Last Modified: Fri, 04 Dec 2026 04:10:48 GMT  
+	-	`sha256:182656f2eafc81c53b844c9fb2e10ac758986a515072e2d74fa08243352bb3a1`  
+		Last Modified: Mon, 21 Dec 2026 02:53:32 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:94894b6580f36c710c84f2b6c005704bae6c17fb195875ccc51dfe484350225e`  
-		Last Modified: Fri, 04 Dec 2026 22:53:43 GMT  
-		Size: 360.2 MB (360215367 bytes)  
+	-	`sha256:0d593aaf802e9805d0e0e986f70fd1db22d89d258af424eefb72b140bae10bed`  
+		Last Modified: Thu, 24 Dec 2026 03:13:08 GMT  
+		Size: 360.2 MB (360216763 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:ef1000826a94217faee3d0fb9c3141c16d17dd7fc73b17afd2d792a7094c8854`  
-		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
+	-	`sha256:cf74afe9eaa27b0d91b294ae6cac675201686917672d4d698213823c7c99ee07`  
+		Last Modified: Thu, 24 Dec 2026 03:12:15 GMT  
 		Size: 1.2 KB (1154 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:22b527a629c75812b10a941a1fcba4f39650d97bda061d82321e1701531a53df`  
-		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
-		Size: 206.0 B  
+	-	`sha256:5c8751149c94f164a665e16f60b9900210a80a81a042d186aca47a32ebc441ef`  
+		Last Modified: Thu, 24 Dec 2026 03:12:15 GMT  
+		Size: 207.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b5d7538b356fa50a36bc63536cfde1f1847e389e29e31e2986403ce160a43b4c`  
-		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
-		Size: 10.3 KB (10312 bytes)  
+	-	`sha256:de148317c9555438534e8bde34064fe795aaae16f574a99ef42182f97525bc62`  
+		Last Modified: Thu, 24 Dec 2026 03:12:15 GMT  
+		Size: 10.3 KB (10302 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:796ca4fbe0157b0424dedf81819a7fc3bc540d648044284966791ffbfb1bf414`  
-		Last Modified: Fri, 04 Dec 2026 22:52:51 GMT  
-		Size: 3.8 MB (3763018 bytes)  
+	-	`sha256:5c0c2fa547db534288a54b25ebf072cf249cb977c928c5048108c83511169736`  
+		Last Modified: Thu, 24 Dec 2026 03:12:17 GMT  
+		Size: 3.8 MB (3763919 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -4155,24 +4155,24 @@ CMD ["solr-foreground"]
 ### `solr:10.0.0` - unknown; unknown
 
 ```console
-$ docker pull solr@sha256:905eba63b10f014fb14dafd440ecdd1de59bcfa05435b971772e0227c9f14658
+$ docker pull solr@sha256:376669948c7b3b1a541de6fb6ecf200d932674ab2da7b79c6e1ef11eedfe341b
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.7 MB (3748820 bytes)**  
+-	Total Size: **4.0 MB (4046237 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:ef9788773f036a64c743333eeb891ccbe74f8c45f00e5f14f430f1a625d96592`
+-	Image ID: `sha256:f4cddd9f2aef65a3b45d7f4dc1b37eda547b79b5b2e9e37d42b051d17c8e73b1`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5137583545e872acb390829e20efc36e678a216d461d04bc0c92b8b9cf57363a`  
-		Last Modified: Fri, 04 Dec 2026 22:52:49 GMT  
-		Size: 3.7 MB (3715720 bytes)  
+	-	`sha256:b966d4753667fc8d9a9d4fa8189aff9b1479364c773b7bd31585b19cea659cfc`  
+		Last Modified: Thu, 24 Dec 2026 03:12:16 GMT  
+		Size: 4.0 MB (4013137 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:62d19185b6eafb923438adc870eae820b030e225fbdf6b0c6d949ebb97b6a305`  
-		Last Modified: Fri, 04 Dec 2026 22:52:48 GMT  
+	-	`sha256:7c6fee93313b9dca20c32798d1eb2f6cfb126514901bf1c22aad763c32dbc4ff`  
+		Last Modified: Thu, 24 Dec 2026 03:12:15 GMT  
 		Size: 33.1 KB (33100 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -4348,7 +4348,7 @@ $ docker pull solr@sha256:caee179545136f9bd0108b3c9307b55509beceb211855f460db314
 ## `solr:10.0.0-slim`
 
 ```console
-$ docker pull solr@sha256:57877286a7e232072da963c039f6498efe7457be445f7d4fc4119760beb4319b
+$ docker pull solr@sha256:f3a4573e4b9a720df56fb26e7aa2b1d647f965ffbb363c5c2c2609cf558ab454
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -4874,142 +4874,142 @@ $ docker pull solr@sha256:3571eefad49b6492f40cb7b567cb34e34277a87e1eff62342544b4
 ### `solr:10.0.0-slim` - linux; riscv64
 
 ```console
-$ docker pull solr@sha256:901960070a6f6ab5192c1f20529ad5f8cd7a2046edeea5aa60e9c1bde2ff4643
+$ docker pull solr@sha256:d7690cd6d09bd1dc6eeb41706cb4855de26c931e6745d8d35a861cf10229ec0f
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **189.3 MB (189344587 bytes)**  
+-	Total Size: **187.2 MB (187198384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:3db837a975edadb6ca01673e6389b37225535609689147738e8c9e36495dd170`
+-	Image ID: `sha256:6fd5c1d5dc631a4565249bcbcc9feb25cff82fb5c3a50c7643354e87c4cf5418`
 -	Entrypoint: `["docker-entrypoint.sh"]`
 -	Default Command: `["solr-foreground"]`
 
 ```dockerfile
-# Mon, 23 Nov 2026 11:30:50 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG RELEASE
-# Mon, 23 Nov 2026 11:30:51 GMT
+# Mon, 14 Dec 2026 22:03:57 GMT
 ARG LAUNCHPAD_BUILD_ARCH
-# Mon, 23 Nov 2026 11:30:52 GMT
+# Mon, 14 Dec 2026 22:03:58 GMT
 LABEL org.opencontainers.image.version=24.04
-# Mon, 23 Nov 2026 11:32:07 GMT
-ADD file:11a713a9a797cb86ad3a489100570c594d5ae65bd079a39c4262452c2738d5ad in / 
-# Mon, 23 Nov 2026 11:32:12 GMT
+# Mon, 14 Dec 2026 22:04:43 GMT
+ADD file:4a5d134186ebc862ae60c9847dcf356989ccdcca248f0315c13114d25b29f2c7 in / 
+# Mon, 14 Dec 2026 22:04:47 GMT
 CMD ["/bin/bash"]
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV JAVA_HOME=/opt/java/openjdk
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV PATH=/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV LANG=en_US.UTF-8 LANGUAGE=en_US:en LC_ALL=en_US.UTF-8
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 RUN set -eux;     apt-get update;     DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends         fontconfig         ca-certificates p11-kit         tzdata         locales     ;     echo "en_US.UTF-8 UTF-8" >> /etc/locale.gen;     locale-gen en_US.UTF-8;     rm -rf /var/lib/apt/lists/* # buildkit
-# Fri, 04 Dec 2026 04:05:43 GMT
+# Mon, 21 Dec 2026 02:43:51 GMT
 ENV JAVA_VERSION=jdk-25.0.5.1+2
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:01 GMT
 RUN set -eux;     ARCH="$(dpkg --print-architecture)";     case "${ARCH}" in        amd64)          ESUM='2edef9e4f81ec5ee426d023336d4cfbd7b4644e99884e7a73a6a867b70b17acf';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_x64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        arm64)          ESUM='c6161dcfb365024fbfbcda265343d562d6f821c78dd8e7aeaeaf294893f6ff8b';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_aarch64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        ppc64el)          ESUM='cd4e122c3d32cf0d4a19cf283ab06a99a0bf6694b7d11444c0ea046aaa17faa7';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_ppc64le_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        riscv64)          ESUM='0748da253ca1ed7a936d7149a553809217ae6e32f863047a258beb8bd44a4b70';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_riscv64_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        s390x)          ESUM='4bc1628ef796f26aa31b98698fb1d0a222b20e1c264665d4761646902855acca';          BINARY_URL='https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jre_s390x_linux_hotspot_25.0.5.1_2.tar.gz';          ;;        *)          echo "Unsupported arch: ${ARCH}";          exit 1;          ;;     esac;     savedAptMark="$(apt-mark showmanual)";     apt-get update;     apt-get install -y --no-install-recommends wget gnupg;     wget --progress=dot:giga -O /tmp/openjdk.tar.gz ${BINARY_URL};     wget --progress=dot:giga -O /tmp/openjdk.tar.gz.sig ${BINARY_URL}.sig;     export GNUPGHOME="$(mktemp -d)";     gpg --batch --keyserver keyserver.ubuntu.com --recv-keys 3B04D753C9050D9A5D343F39843C48A565F8F04B;     gpg --batch --verify /tmp/openjdk.tar.gz.sig /tmp/openjdk.tar.gz;     rm -rf "${GNUPGHOME}" /tmp/openjdk.tar.gz.sig;     echo "${ESUM} */tmp/openjdk.tar.gz" | sha256sum -c -;     mkdir -p "$JAVA_HOME";     tar --extract         --file /tmp/openjdk.tar.gz         --directory "$JAVA_HOME"         --strip-components 1         --no-same-owner     ;     rm -f /tmp/openjdk.tar.gz;     apt-mark auto '.*' > /dev/null;     apt-mark manual $savedAptMark > /dev/null;     apt-get purge -y --auto-remove -o APT::AutoRemove::RecommendsImportant=false;     rm -rf /var/lib/apt/lists/*;     find "$JAVA_HOME/lib" -name '*.so' -exec dirname '{}' ';' | sort -u > /etc/ld.so.conf.d/docker-openjdk.conf;     ldconfig;     java -Xshare:dump; # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:01 GMT
 RUN set -eux;     echo "Verifying install ...";     echo "java --version"; java --version;     echo "Complete." # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:02 GMT
 COPY --chmod=755 entrypoint.sh /__cacert_entrypoint.sh # buildkit
-# Fri, 04 Dec 2026 04:07:53 GMT
+# Mon, 21 Dec 2026 02:46:02 GMT
 ENTRYPOINT ["/__cacert_entrypoint.sh"]
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_VERSION=10.0.0
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_DIST=-slim
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ARG SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   apt-get update;   apt-get -y --no-install-recommends install wget gpg gnupg dirmngr;   rm -rf /var/lib/apt/lists/*;   export SOLR_BINARY="solr-$SOLR_VERSION$SOLR_DIST.tgz";   MAX_REDIRECTS=3;   case "${SOLR_DOWNLOAD_SERVER}" in     (*"apache.org"*);;     (*)       MAX_REDIRECTS=4 &&       SKIP_GPG_CHECK=true;;   esac;   export DOWNLOAD_URL="$SOLR_DOWNLOAD_SERVER/$SOLR_VERSION/$SOLR_BINARY";   echo "downloading $DOWNLOAD_URL";   if ! wget -t 10 --max-redirect $MAX_REDIRECTS --retry-connrefused -nv "$DOWNLOAD_URL" -O "/opt/$SOLR_BINARY"; then rm -f "/opt/$SOLR_BINARY"; fi;   if [ ! -f "/opt/$SOLR_BINARY" ]; then echo "failed download attempt for $SOLR_BINARY"; exit 1; fi;   echo "$SOLR_SHA512 */opt/$SOLR_BINARY" | sha512sum -c -;   if [ -z "$SKIP_GPG_CHECK" ]; then     export GNUPGHOME="/tmp/gnupg_home";     mkdir -p "$GNUPGHOME";     chmod 700 "$GNUPGHOME";     echo "disable-ipv6" >> "$GNUPGHOME/dirmngr.conf";     if [ -n "$SOLR_KEYS" ]; then       wget -nv "https://downloads.apache.org/solr/KEYS" -O- |         gpg --batch --import --key-origin 'url,https://downloads.apache.org/solr/KEYS';       release_keys="$(gpg --batch --export -a ${SOLR_KEYS})";       rm -rf "$GNUPGHOME"/*;       echo "${release_keys}" | gpg --batch --import;     fi;     echo "downloading $DOWNLOAD_URL.asc";     wget -nv "$DOWNLOAD_URL.asc" -O "/opt/$SOLR_BINARY.asc";     (>&2 ls -l "/opt/$SOLR_BINARY" "/opt/$SOLR_BINARY.asc");     gpg --batch --verify "/opt/$SOLR_BINARY.asc" "/opt/$SOLR_BINARY";     { command -v gpgconf; gpgconf --kill all || :; };     rm -r "$GNUPGHOME";   else     echo "Skipping GPG validation due to non-Apache build";   fi;   tar -C /opt --extract --preserve-permissions --file "/opt/$SOLR_BINARY";   rm "/opt/$SOLR_BINARY"*;   apt-get -y remove gpg dirmngr && apt-get -y autoremove; # buildkit
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.title=Apache Solr
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.description=Solr is the blazing-fast, open source, multi-modal search platform built on Apache Lucene. It powers full-text, vector, and geospatial search at many of the world's largest organizations.
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.authors=The Apache Solr Project
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.url=https://solr.apache.org
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.source=https://github.com/apache/solr
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.documentation=https://solr.apache.org/guide/
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.version=10.0.0
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 LABEL org.opencontainers.image.licenses=Apache-2.0
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:54 GMT
 ENV SOLR_USER=solr SOLR_UID=8983 SOLR_GROUP=solr SOLR_GID=8983 PATH=/opt/solr/bin:/opt/solr/docker/scripts:/opt/solr/cross-dc-manager/bin:/opt/java/openjdk/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin SOLR_INCLUDE=/etc/default/solr.in.sh SOLR_HOME=/var/solr/data SOLR_PID_DIR=/var/solr SOLR_LOGS_DIR=/var/solr/logs LOG4J_PROPS=/var/solr/log4j2.xml SOLR_HOST_BIND=0.0.0.0 SOLR_ZOOKEEPER_EMBEDDED_HOST=0.0.0.0
-# Fri, 04 Dec 2026 22:56:46 GMT
+# Thu, 24 Dec 2026 03:15:55 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   groupadd -r --gid "$SOLR_GID" "$SOLR_GROUP";   useradd -r --uid "$SOLR_UID" --gid "$SOLR_GID" "$SOLR_USER" # buildkit
-# Fri, 04 Dec 2026 22:56:47 GMT
+# Thu, 24 Dec 2026 03:15:55 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   (cd /opt; ln -s solr-*/ solr);   rm -Rf /opt/solr/docs /opt/solr/docker/Dockerfile; # buildkit
-# Fri, 04 Dec 2026 22:56:47 GMT
+# Thu, 24 Dec 2026 03:15:56 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;   mkdir -p /opt/solr/server/solr/lib /docker-entrypoint-initdb.d;   cp /opt/solr/bin/solr.in.sh /etc/default/solr.in.sh;   mv /opt/solr/bin/solr.in.sh /opt/solr/bin/solr.in.sh.orig;   mv /opt/solr/bin/solr.in.cmd /opt/solr/bin/solr.in.cmd.orig;   chmod 0664 /etc/default/solr.in.sh;   mkdir -p -m0770 /var/solr;   chown -R "$SOLR_USER:0" /var/solr; # buildkit
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 # ARGS: SOLR_VERSION=10.0.0 SOLR_DIST=-slim SOLR_SHA512=18817965956567405f5788f391ac94b88777ecb2ebb0ee11ef88e6bd117508461b735f926cdf2e138b9ffb48c51700c104f3f20722f85d4e5bc8c9f790d16ef1 SOLR_KEYS=EDF961FF03E647F9CA8A9C2C758051CCA3A13A7F SOLR_DOWNLOAD_SERVER=https://www.apache.org/dyn/closer.lua?action=download&filename=/solr/solr
 RUN set -ex;     apt-get update;     apt-get -y --no-install-recommends install curl acl lsof procps wget netcat-openbsd gosu tini jattach;     rm -rf /var/lib/apt/lists/*; # buildkit
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 VOLUME [/var/solr]
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 EXPOSE map[8983/tcp:{}]
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 WORKDIR /opt/solr
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 USER 8983
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 ENTRYPOINT ["docker-entrypoint.sh"]
-# Fri, 04 Dec 2026 22:57:37 GMT
+# Thu, 24 Dec 2026 03:16:49 GMT
 CMD ["solr-foreground"]
 ```
 
 -	Layers:
-	-	`sha256:450670351b749817ae0d0fc4a71f3efa133c8758ea1c400977f650e624e03b81`  
-		Last Modified: Mon, 23 Nov 2026 11:43:57 GMT  
-		Size: 31.1 MB (31076243 bytes)  
+	-	`sha256:b1e902ac146954a50369d2431b05cdee8a4e62a0636b2dc2efdd94a9e1699a53`  
+		Last Modified: Mon, 14 Dec 2026 22:16:24 GMT  
+		Size: 31.1 MB (31084477 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:1dd5a539ba559f851f4794d24280840ec6d95c6c747bd7ba3a958615b38348b6`  
-		Last Modified: Fri, 04 Dec 2026 04:10:53 GMT  
-		Size: 13.7 MB (13690120 bytes)  
+	-	`sha256:6a9e9683d5528ab829e3ac9d637563db8a98a60b96309a9c533e3bfd054522a4`  
+		Last Modified: Mon, 21 Dec 2026 02:53:35 GMT  
+		Size: 11.5 MB (11533615 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:a073ad3216ebbdaf9850183b4639c30cfe74e0c31693a1f02cef593ef3153b30`  
-		Last Modified: Fri, 04 Dec 2026 04:11:00 GMT  
-		Size: 61.7 MB (61740355 bytes)  
+	-	`sha256:e48a5e10e164b41066d6769982e014351ba1b75cf64c98c5d3692aaae1be21d9`  
+		Last Modified: Mon, 21 Dec 2026 02:53:43 GMT  
+		Size: 61.7 MB (61740144 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:65d99dab63abbc34f042df3cb6c4728e263c6c5e88b92ab749cf8d0fa3225e12`  
-		Last Modified: Fri, 04 Dec 2026 04:10:48 GMT  
+	-	`sha256:182656f2eafc81c53b844c9fb2e10ac758986a515072e2d74fa08243352bb3a1`  
+		Last Modified: Mon, 21 Dec 2026 02:53:32 GMT  
 		Size: 2.5 KB (2463 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f4fa1e6536d97f7b5a7c6caf858faad2c3042b20e751f802cd481da6eb685ec`  
-		Last Modified: Fri, 04 Dec 2026 23:00:59 GMT  
-		Size: 79.1 MB (79060665 bytes)  
+	-	`sha256:b0b8039ae3b4885771631f8caa3ab394954498e64c5767a52bc196bc28aa9481`  
+		Last Modified: Thu, 24 Dec 2026 03:26:02 GMT  
+		Size: 79.1 MB (79062008 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:d0e80ecf95971852cd46f6cc829bb925356e60dbc061ff92b01c2526aa7ee96d`  
-		Last Modified: Fri, 04 Dec 2026 23:00:46 GMT  
-		Size: 1.2 KB (1153 bytes)  
+	-	`sha256:1deb5f8c722ebac4a647be1ec819409fc812e80b50d831d3b9d0ab69b81de360`  
+		Last Modified: Thu, 24 Dec 2026 03:25:49 GMT  
+		Size: 1.2 KB (1155 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b314514376368fdd638b1aff3dad5682d3501b554f7e35887d77872df1b46418`  
-		Last Modified: Fri, 04 Dec 2026 23:00:46 GMT  
-		Size: 216.0 B  
+	-	`sha256:cd156ba48179d4f59ceeb3a49a50aec8919810bc8251dc3e0d500e88fd70b85e`  
+		Last Modified: Thu, 24 Dec 2026 03:25:49 GMT  
+		Size: 213.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:368fd59981d80afc787894fff44e2559f18127898c0af01c23570767d5ad369f`  
-		Last Modified: Fri, 04 Dec 2026 23:00:46 GMT  
-		Size: 10.3 KB (10310 bytes)  
+	-	`sha256:0b51cef8f384f73147b6513ee11ffeb005af07d6ae2a6b603f0d6d3a89d4df55`  
+		Last Modified: Thu, 24 Dec 2026 03:25:49 GMT  
+		Size: 10.3 KB (10311 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:4bff0b1285575f237bbb2f0f2a36e1f5d7c08503630c2904a2bfafb70915c66a`  
-		Last Modified: Fri, 04 Dec 2026 23:00:49 GMT  
-		Size: 3.8 MB (3762998 bytes)  
+	-	`sha256:76380dddb08da06b1d701d2ccfac23c06d7f5fafb5877fcea6ed21df89f54c8c`  
+		Last Modified: Thu, 24 Dec 2026 03:25:52 GMT  
+		Size: 3.8 MB (3763934 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
@@ -5019,24 +5019,24 @@ CMD ["solr-foreground"]
 ### `solr:10.0.0-slim` - unknown; unknown
 
 ```console
-$ docker pull solr@sha256:22c843087e65107acd20acd7a9b306fc102dd7b8d90edfc002d2b825df800ef4
+$ docker pull solr@sha256:c7f07cba8e72a169534f5fe9992ae0ee066554ee348cbff0d06ca93fd190d085
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **3.5 MB (3451160 bytes)**  
+-	Total Size: **3.6 MB (3568277 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f185154e8e40ca8e10f16feb693e70233c779ef26343e6e8bb15a59f04f9df64`
+-	Image ID: `sha256:f7c4d2040efbe4c529a2419a2ce59d70c19ee10b83d0920c0e4a4eb303eef027`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:0b7c4f0946f4d6bac1ad8a56677504d6a4d3e6033641d6eac4e49e5b5717bfd7`  
-		Last Modified: Fri, 04 Dec 2026 23:00:47 GMT  
-		Size: 3.4 MB (3418007 bytes)  
+	-	`sha256:640ea4cc24fae4149189e6aaaa92ab7f7fdce61f943a92aa310b798c65e2b6ec`  
+		Last Modified: Thu, 24 Dec 2026 03:25:50 GMT  
+		Size: 3.5 MB (3535124 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:86c7b6cf78efad652e1836399a182868f29174da086c60efe3bb3c2604d3fa6e`  
-		Last Modified: Fri, 04 Dec 2026 23:00:46 GMT  
+	-	`sha256:5b8e672f5a807645705b792376aca88f725f8ad64f8cd079c747e545898d2ed8`  
+		Last Modified: Thu, 24 Dec 2026 03:25:49 GMT  
 		Size: 33.2 KB (33153 bytes)  
 		MIME: application/vnd.in-toto+json
 
