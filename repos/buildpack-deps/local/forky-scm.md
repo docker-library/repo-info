@@ -419,21 +419,13 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `X11`
 - `curl`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris curl=8.24.0~rc2-1
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc2-1.dsc' curl_8.24.0~rc2-1.dsc 3601 SHA256:7321d91637b23cfd568b0c783f29d47a9a68f5199199b061e576b4871c3c2223
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc2.orig.tar.xz' curl_8.24.0~rc2.orig.tar.xz 3010400 SHA256:ac732bf80ed1b4c23d084778476caa12dd8945efb810e5dad9bcbd1443c143e3
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc2.orig.tar.xz.asc' curl_8.24.0~rc2.orig.tar.xz.asc 488 SHA256:a8d60c0ba4ed640c82d87f0287dfb7490ec062876bc653c0190082b1eb3e8539
-'http://deb.debian.org/debian/pool/main/c/curl/curl_8.24.0%7erc2-1.debian.tar.xz' curl_8.24.0~rc2-1.debian.tar.xz 65616 SHA256:33275df05b9704ba3b0f5327532ad362982fe3715e81a4ac54acf6196fe93d69
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/curl/8.24.0~rc2-1/
 
-- https://sources.debian.net/src/curl/8.24.0~rc2-1/ (for browsing the source)
-- https://sources.debian.net/src/curl/8.24.0~rc2-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/curl/8.24.0~rc2-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.28+dfsg1-13`
 
@@ -601,19 +593,13 @@ Licenses: (parsed from: `/usr/share/doc/debianutils/copyright`)
 - `SMAIL-GPL`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris debianutils=5.24
-'http://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.24.dsc' debianutils_5.24.dsc 1631 SHA256:ad439aa6c596e74d6a72fd76029543d2d58145bb6bb79036e8fa8be77f6f35a7
-'http://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.24.tar.xz' debianutils_5.24.tar.xz 83012 SHA256:bf79c301ad48e82ddb09d8c0770f6d44294ee9529ae5e54164072f7bf5c57016
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/debianutils/5.24/
 
-- https://sources.debian.net/src/debianutils/5.24/ (for browsing the source)
-- https://sources.debian.net/src/debianutils/5.24/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/debianutils/5.24/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `diffutils=1:3.12-1`
 
@@ -1447,20 +1433,13 @@ Licenses: (parsed from: `/usr/share/doc/liberror-perl/copyright`)
 - `GPL-1+`
 - `MIT/X11`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris liberror-perl=0.17031-1
-'http://deb.debian.org/debian/pool/main/libe/liberror-perl/liberror-perl_0.17031-1.dsc' liberror-perl_0.17031-1.dsc 2361 SHA256:23964edeb9c56f4c5ea1de1aa452ec00a231614875935c072e49dce24cd7f842
-'http://deb.debian.org/debian/pool/main/libe/liberror-perl/liberror-perl_0.17031.orig.tar.gz' liberror-perl_0.17031.orig.tar.gz 33644 SHA256:0a85374cf9cbde5a5075f16e62246e5d36abde63ec08c5c5694f128f4546852f
-'http://deb.debian.org/debian/pool/main/libe/liberror-perl/liberror-perl_0.17031-1.debian.tar.xz' liberror-perl_0.17031-1.debian.tar.xz 4708 SHA256:2f305712124131b11587d8af31665b428b4c521c6d913469ad095273305b2aa5
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/liberror-perl/0.17031-1/
 
-- https://sources.debian.net/src/liberror-perl/0.17031-1/ (for browsing the source)
-- https://sources.debian.net/src/liberror-perl/0.17031-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/liberror-perl/0.17031-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `libffi=3.8.3-2`
 
@@ -2016,20 +1995,13 @@ Licenses: (parsed from: `/usr/share/doc/libzstd1/copyright`)
 - `GPL-2`
 - `zlib`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libzstd=1.6.0+dfsg-0.4
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg-0.4.dsc' libzstd_1.6.0+dfsg-0.4.dsc 2442 SHA256:e2183a6eeee67c3b81e0c6a979ccb949890055c72ea5128a1761fc7eee0b2d5e
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg.orig.tar.xz' libzstd_1.6.0+dfsg.orig.tar.xz 1930696 SHA256:48a893bf7b1a2e216a1d6710604ffd447d1d5b7b857da50fd347f70f5d6cd204
-'http://deb.debian.org/debian/pool/main/libz/libzstd/libzstd_1.6.0%2bdfsg-0.4.debian.tar.xz' libzstd_1.6.0+dfsg-0.4.debian.tar.xz 25224 SHA256:5ce61f764e1d4acfa6d324e8bc49c450c3e4755be73193ae593d944aa05e1cf9
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/libzstd/1.6.0+dfsg-0.4/
 
-- https://sources.debian.net/src/libzstd/1.6.0+dfsg-0.4/ (for browsing the source)
-- https://sources.debian.net/src/libzstd/1.6.0+dfsg-0.4/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/libzstd/1.6.0+dfsg-0.4/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `lmdb=0.9.35-1`
 
@@ -2723,20 +2695,13 @@ Licenses: (parsed from: `/usr/share/doc/libproc2-1/copyright`, `/usr/share/doc/p
 - `LGPL-2.1`
 - `LGPL-2.1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris procps=2:4.0.8-1
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.8-1.dsc' procps_4.0.8-1.dsc 2124 SHA256:d7e345e16fbdda4cc1d8fa145d81ca09dc9e5fe3d3d615e716a351db3746cf83
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.8.orig.tar.xz' procps_4.0.8.orig.tar.xz 1636484 SHA256:1e557516b0f6e5272eb477df5520086958c72c127eae3e0c8d93084fa8a61933
-'http://deb.debian.org/debian/pool/main/p/procps/procps_4.0.8-1.debian.tar.xz' procps_4.0.8-1.debian.tar.xz 30276 SHA256:08d7a22656e3f53abf2f1442f4f66f5ca41c59f36fb31d0c9fa426af51565ced
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/procps/2:4.0.8-1/
 
-- https://sources.debian.net/src/procps/2:4.0.8-1/ (for browsing the source)
-- https://sources.debian.net/src/procps/2:4.0.8-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/procps/2:4.0.8-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `python-cffi=2.1.1-2`
 
@@ -2777,20 +2742,13 @@ Licenses: (parsed from: `/usr/share/doc/python3-zstandard/copyright`)
 - `GPL-2`
 - `GPL-2.0-only`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris python-zstandard=0.25.0-2
-'http://deb.debian.org/debian/pool/main/p/python-zstandard/python-zstandard_0.25.0-2.dsc' python-zstandard_0.25.0-2.dsc 3089 SHA256:997304801d91efa19175b7692d1dd09f3910fde3918687e122f8d578043a09d5
-'http://deb.debian.org/debian/pool/main/p/python-zstandard/python-zstandard_0.25.0.orig.tar.gz' python-zstandard_0.25.0.orig.tar.gz 795455 SHA256:851846ffe25681f7936ab2fd89130acf62b214a77b8c54e4319824f3510ab395
-'http://deb.debian.org/debian/pool/main/p/python-zstandard/python-zstandard_0.25.0-2.debian.tar.xz' python-zstandard_0.25.0-2.debian.tar.xz 9976 SHA256:86a08248a779e69aa80f2806be8e500b1cad2f010bfc593730ded53c3b0b2517
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/python-zstandard/0.25.0-2/
 
-- https://sources.debian.net/src/python-zstandard/0.25.0-2/ (for browsing the source)
-- https://sources.debian.net/src/python-zstandard/0.25.0-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/python-zstandard/0.25.0-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `python3-defaults=3.14.8-1`
 
@@ -3063,21 +3021,13 @@ Licenses: (parsed from: `/usr/share/doc/libsqlite3-0/copyright`)
 - `GPL-2+`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sqlite3=3.54.1-2
-'http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_3.54.1-2.dsc' sqlite3_3.54.1-2.dsc 2648 SHA256:4112cab5cabf3892c5ad01bf0768e7784ea204afe2249e564d30d994979443ef
-'http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_3.54.1.orig-www.tar.xz' sqlite3_3.54.1.orig-www.tar.xz 6403124 SHA256:67906ee141109bebe43cdcf197892806397dabc79f5cd7f05f1278f47b0c5e25
-'http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_3.54.1.orig.tar.xz' sqlite3_3.54.1.orig.tar.xz 8871620 SHA256:faeff7682200b3dd58c8f0f229892a7271c73c1fdabc86e7315eb31eb7cb6e83
-'http://deb.debian.org/debian/pool/main/s/sqlite3/sqlite3_3.54.1-2.debian.tar.xz' sqlite3_3.54.1-2.debian.tar.xz 32344 SHA256:ec8e9bb58db16bd661c6f44426855536831f3a004ac1aa8292d24db2ac504999
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/sqlite3/3.54.1-2/
 
-- https://sources.debian.net/src/sqlite3/3.54.1-2/ (for browsing the source)
-- https://sources.debian.net/src/sqlite3/3.54.1-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/sqlite3/3.54.1-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `subversion=1.15.0-3`
 
@@ -3171,20 +3121,13 @@ Licenses: (parsed from: `/usr/share/doc/sysvinit-utils/copyright`)
 - `LGPL-2.1`
 - `LGPL-2.1+`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris sysvinit=3.18-2
-'http://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.18-2.dsc' sysvinit_3.18-2.dsc 2379 SHA256:d1f03ad259a7d54fd0db40ed146395c38ebc6d890c1a55df0d93b4e943eb45ac
-'http://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.18.orig.tar.gz' sysvinit_3.18.orig.tar.gz 512421 SHA256:be9fdd55f2c1d1469a1f9d69e9d6abf47a2c0003df987b72605c653e92e5bb14
-'http://deb.debian.org/debian/pool/main/s/sysvinit/sysvinit_3.18-2.debian.tar.xz' sysvinit_3.18-2.debian.tar.xz 123020 SHA256:da8692af83cb61b2af015cc8ad329b5635be8e822ff9bec18c8a38967e9b8c63
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/sysvinit/3.18-2/
 
-- https://sources.debian.net/src/sysvinit/3.18-2/ (for browsing the source)
-- https://sources.debian.net/src/sysvinit/3.18-2/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/sysvinit/3.18-2/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `tar=1.35+dfsg-7`
 

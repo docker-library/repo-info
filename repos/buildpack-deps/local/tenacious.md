@@ -624,13 +624,13 @@ Licenses: (parsed from: `/usr/share/doc/debianutils/copyright`)
 - `SMAIL-GPL`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris debianutils=5.24
-'http://archive.ubuntu.com/ubuntu/pool/main/d/debianutils/debianutils_5.24.dsc' debianutils_5.24.dsc 1631 SHA512:3b7ffd5bd9a4c526c03c01acb056d7bd9db25fd6264dc2fa43f859ec7e8c5daa1b93b2a6f993742cf92ad74ec725264fa0bd6bc4842187b3c203a085811f76c7
-'http://archive.ubuntu.com/ubuntu/pool/main/d/debianutils/debianutils_5.24.tar.xz' debianutils_5.24.tar.xz 83012 SHA512:808d80aa706f616ab365acffdd8671410eb159656c69e54acfc4ffed209a873d0106635443612f2a25bde83cb4f036ed62f198fe605fb4d364189d3dd288ac88
-```
+The source package *may* still be available for download from:
+
+- http://snapshot.debian.org/package/debianutils/5.24/
+
 
 ### `dpkg` source package: `diffutils=1:3.12-1ubuntu2`
 
@@ -681,14 +681,13 @@ Licenses: (parsed from: `/usr/share/doc/libdjvulibre-dev/copyright`, `/usr/share
 
 - `GPL-2`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris djvulibre=3.5.30.1-3
-'http://archive.ubuntu.com/ubuntu/pool/main/d/djvulibre/djvulibre_3.5.30.1-3.dsc' djvulibre_3.5.30.1-3.dsc 1797 SHA512:49fbae5484f64e73d8941f922c3a75bc55b4dbb9f56d28f228224570a7bda2daf0c1c9464bb7046b28830409342613f8b84b6d512a6cb457b1eb1349f38147f4
-'http://archive.ubuntu.com/ubuntu/pool/main/d/djvulibre/djvulibre_3.5.30.1.orig.tar.xz' djvulibre_3.5.30.1.orig.tar.xz 2959780 SHA512:4383b464135527a617cf13d5676ab1ade27e6e7b26a8b130e0abf50baf76b751a1c01f9d21a7e26718a15d89754a2c9ae939ae9e5d71c53c4b97e8a81965bf64
-'http://archive.ubuntu.com/ubuntu/pool/main/d/djvulibre/djvulibre_3.5.30.1-3.debian.tar.xz' djvulibre_3.5.30.1-3.debian.tar.xz 21536 SHA512:bdb50ee616eb22c0e1f1638dd1087469ca7b522af1c0bad8446058a41d92ac632362c97d6a32a5e37e57e54d849786a8479b8d12b701351c617754b2409a48fe
-```
+The source package *may* still be available for download from:
+
+- http://snapshot.debian.org/package/djvulibre/3.5.30.1-3/
+
 
 ### `dpkg` source package: `dpkg=1.23.12ubuntu1`
 
@@ -1445,14 +1444,13 @@ Licenses: (parsed from: `/usr/share/doc/libharfbuzz0b/copyright`)
 - `SGI-OpenGL`
 - `Unicode`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris harfbuzz=14.4.0+ds-1
-'http://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/harfbuzz_14.4.0%2bds-1.dsc' harfbuzz_14.4.0+ds-1.dsc 3093 SHA512:01d0b7203d777840b1c96026b0c33ef5b3412509e5ca347fc318e2ebaafe961aeb0bb813f84b3ed37f4fbf681eee89de5967d6dfca8b43c5079bb34cdc444873
-'http://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/harfbuzz_14.4.0%2bds.orig.tar.xz' harfbuzz_14.4.0+ds.orig.tar.xz 19732908 SHA512:c150f2b921c978451d9d5eedb5b5b03ee1aa4a07bb244c6ff9e6e67872a2233b7eebf2db9542ac4160ca27dae486911f1ce14af3457bcc4d48192648c5027275
-'http://archive.ubuntu.com/ubuntu/pool/main/h/harfbuzz/harfbuzz_14.4.0%2bds-1.debian.tar.xz' harfbuzz_14.4.0+ds-1.debian.tar.xz 22628 SHA512:cc3b304024f51530756f11dc5b13d9cef41d735eeb45414852d38f8a823c24b3d649452698a10c10c47d0218bafd53da3e24f9e8ebc3dcf1f6bf55c512e8dc50
-```
+The source package *may* still be available for download from:
+
+- http://snapshot.debian.org/package/harfbuzz/14.4.0+ds-1/
+
 
 ### `dpkg` source package: `hicolor-icon-theme=0.18-2build1`
 
@@ -2956,14 +2954,13 @@ Licenses: (parsed from: `/usr/share/doc/libzstd-dev/copyright`, `/usr/share/doc/
 - `GPL-2`
 - `zlib`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris libzstd=1.5.7+dfsg-4
-'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-4.dsc' libzstd_1.5.7+dfsg-4.dsc 2507 SHA512:b017f2d585378650db539582a69f742b9496667c803bb88b60003ecc2c5ba416ec063ff66e06c5531cc20d97887f224b111d53f6e4bc5bdc2f04adf4cd3d3182
-'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg.orig.tar.xz' libzstd_1.5.7+dfsg.orig.tar.xz 1834780 SHA512:74604a877f899df6a47e88b895334c0fe35af9d096d472f535e772b156bf61e5529833173ea766dbf5e58fc20ce40a2e47ff1cbed8ff7f2bbd506c6634ae5145
-'http://archive.ubuntu.com/ubuntu/pool/main/libz/libzstd/libzstd_1.5.7%2bdfsg-4.debian.tar.xz' libzstd_1.5.7+dfsg-4.debian.tar.xz 22852 SHA512:8e28eee95924b8e9d080dfa29d7c93dddbc5ffa0a7351d8248de72995df3c617ff8a197239c86c066e1c1ba19076acc1af203e61e7252ae35d0bea78d040abcd
-```
+The source package *may* still be available for download from:
+
+- http://snapshot.debian.org/package/libzstd/1.5.7+dfsg-4/
+
 
 ### `dpkg` source package: `linux=7.3.0-9.9`
 
@@ -3379,14 +3376,13 @@ Licenses: (parsed from: `/usr/share/doc/libopenjp2-7/copyright`, `/usr/share/doc
 - `MIT`
 - `ZLIB`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris openjpeg2=2.5.4-1.1
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.5.4-1.1.dsc' openjpeg2_2.5.4-1.1.dsc 2606 SHA512:3e68e4a899d0a1c5fbb233be51a2c319091246c9dacc4ee3c4f57129c13800aa9822d6684fc16028a24c915be8b40095fe581420287c9896049011192a4a21a5
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.5.4.orig.tar.xz' openjpeg2_2.5.4.orig.tar.xz 1395184 SHA512:343594a672429833389e2826456dd9800bb0118618ec9e84ea10f3846736bb32b46baa95a702e69b84c93cff70ddc7fa1baec78ae6a801c01b9cc723f072233b
-'http://archive.ubuntu.com/ubuntu/pool/main/o/openjpeg2/openjpeg2_2.5.4-1.1.debian.tar.xz' openjpeg2_2.5.4-1.1.debian.tar.xz 16116 SHA512:f524971892061ba23a62d80865b9d18048b85389565910e18f1788f3a07113c22622803a60445075e592a0aeb6a28a99c6a90b34eefbad0edcf169d2d03705fd
-```
+The source package *may* still be available for download from:
+
+- http://snapshot.debian.org/package/openjpeg2/2.5.4-1.1/
+
 
 ### `dpkg` source package: `openjph=0.33.0-1`
 
