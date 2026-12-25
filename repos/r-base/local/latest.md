@@ -706,19 +706,13 @@ Licenses: (parsed from: `/usr/share/doc/debianutils/copyright`)
 - `SMAIL-GPL`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris debianutils=5.24
-'http://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.24.dsc' debianutils_5.24.dsc 1631 SHA256:ad439aa6c596e74d6a72fd76029543d2d58145bb6bb79036e8fa8be77f6f35a7
-'http://deb.debian.org/debian/pool/main/d/debianutils/debianutils_5.24.tar.xz' debianutils_5.24.tar.xz 83012 SHA256:bf79c301ad48e82ddb09d8c0770f6d44294ee9529ae5e54164072f7bf5c57016
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/debianutils/5.24/
 
-- https://sources.debian.net/src/debianutils/5.24/ (for browsing the source)
-- https://sources.debian.net/src/debianutils/5.24/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/debianutils/5.24/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `diffutils=1:3.12-1`
 
@@ -4579,20 +4573,13 @@ Licenses: (parsed from: `/usr/share/doc/vim-common/copyright`, `/usr/share/doc/v
 - `XPM`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris vim=2:9.2.0858-1
-'http://deb.debian.org/debian/pool/main/v/vim/vim_9.2.0858-1.dsc' vim_9.2.0858-1.dsc 3194 SHA256:e033352db5074393d840118b1adcf10d3ebaf0b317b5788c5afa8cbf0257c89c
-'http://deb.debian.org/debian/pool/main/v/vim/vim_9.2.0858.orig.tar.xz' vim_9.2.0858.orig.tar.xz 13370780 SHA256:6467695560a7a13dd2298584711f7d75623b2211f8ff7b663b16a492762791cf
-'http://deb.debian.org/debian/pool/main/v/vim/vim_9.2.0858-1.debian.tar.xz' vim_9.2.0858-1.debian.tar.xz 163240 SHA256:04464987510e4dd7ff4c2c4b7103a5f46c0f5a2783216642ca8e7ac430e2278a
-```
+The source package *may* still be available for download from:
 
-Other potentially useful URLs:
+- http://snapshot.debian.org/package/vim/2:9.2.0858-1/
 
-- https://sources.debian.net/src/vim/2:9.2.0858-1/ (for browsing the source)
-- https://sources.debian.net/src/vim/2:9.2.0858-1/debian/copyright/ (for direct copyright/license information)
-- http://snapshot.debian.org/package/vim/2:9.2.0858-1/ (for access to the source package after it no longer exists in the archive)
 
 ### `dpkg` source package: `wget=1.25.0-3`
 
