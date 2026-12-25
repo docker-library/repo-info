@@ -161,16 +161,11 @@ Licenses (from `rpm --query`): BSD-Attribution-HPND-disclaimer
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `dbus-1.14.10-6.el10.x86_64`
+### `rpm` package: `dbus-1.14.10-6.el10_3.1.x86_64`
 
 Licenses (from `rpm --query`): (AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url dbus-1.14.10-6.el10
-http://vault.almalinux.org/10-kitten/BaseOS/Source/Packages/dbus-1.14.10-6.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `dbus-broker-36-5.el10_3.x86_64`
 
@@ -178,27 +173,17 @@ Licenses (from `rpm --query`): Apache-2.0 AND LGPL-2.0-or-later AND LGPL-2.1-or-
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `dbus-common-1.14.10-6.el10.noarch`
+### `rpm` package: `dbus-common-1.14.10-6.el10_3.1.noarch`
 
 Licenses (from `rpm --query`): (AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
 
-Source:
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-```console
-$ dnf --quiet download --source --url dbus-common-1.14.10-6.el10.noarch
-http://vault.almalinux.org/10-kitten/BaseOS/Source/Packages/dbus-1.14.10-6.el10.src.rpm
-```
-
-### `rpm` package: `dbus-libs-1.14.10-6.el10.x86_64`
+### `rpm` package: `dbus-libs-1.14.10-6.el10_3.1.x86_64`
 
 Licenses (from `rpm --query`): (AFL-2.1 OR GPL-2.0-or-later) AND GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url dbus-libs-1.14.10-6.el10
-http://vault.almalinux.org/10-kitten/BaseOS/Source/Packages/dbus-1.14.10-6.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `diffutils-3.10-8.el10.x86_64`
 
@@ -262,7 +247,7 @@ $ dnf --quiet download --source --url elfutils-libs-0.195-1.el10
 http://vault.almalinux.org/10-kitten/BaseOS/Source/Packages/elfutils-0.195-1.el10.src.rpm
 ```
 
-### `rpm` package: `expat-2.7.3-2.el10_3.8.x86_64`
+### `rpm` package: `expat-2.7.3-2.el10_3.11.x86_64`
 
 Licenses (from `rpm --query`): MIT
 
@@ -330,19 +315,19 @@ Licenses (from `rpm --query`): LGPL-2.1-or-later
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `glibc-2.39-147.0.1.el10_3.2.x86_64`
+### `rpm` package: `glibc-2.39-147.0.1.el10_3.3.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `glibc-common-2.39-147.0.1.el10_3.2.x86_64`
+### `rpm` package: `glibc-common-2.39-147.0.1.el10_3.3.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
 **WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
-### `rpm` package: `glibc-langpack-en-2.39-147.0.1.el10_3.2.x86_64`
+### `rpm` package: `glibc-langpack-en-2.39-147.0.1.el10_3.3.x86_64`
 
 Licenses (from `rpm --query`): LGPL-2.1-or-later AND SunPro AND LGPL-2.1-or-later WITH GCC-exception-2.0 AND BSD-3-Clause AND GPL-2.0-or-later AND LGPL-2.1-or-later WITH GNU-compiler-exception AND GPL-2.0-only AND ISC AND LicenseRef-Fedora-Public-Domain AND HPND AND CMU-Mach AND LGPL-2.1-only AND LGPL-2.0-or-later AND Unicode-DFS-2015 AND GFDL-1.1-or-later AND GPL-1.0-or-later AND FSFUL AND MIT AND Inner-Net-2.0 AND X11 AND GPL-2.0-or-later WITH GCC-exception-2.0 AND GFDL-1.3-only AND GFDL-1.1-only AND GPL-3.0-or-later AND GPL-3.0-or-later WITH Autoconf-exception-generic-3.0 AND GPL-3.0-or-later WITH Texinfo-exception
 
@@ -872,7 +857,7 @@ $ dnf --quiet download --source --url libxcrypt-4.4.36-10.el10
 http://vault.almalinux.org/10-kitten/BaseOS/Source/Packages/libxcrypt-4.4.36-10.el10.src.rpm
 ```
 
-### `rpm` package: `libxml2-2.12.5-15.el10_3.2.x86_64`
+### `rpm` package: `libxml2-2.12.5-15.el10_3.3.x86_64`
 
 Licenses (from `rpm --query`): MIT AND ISC-Veillard AND W3C
 
@@ -1295,16 +1280,11 @@ $ dnf --quiet download --source --url setup-2.14.5-7.el10.noarch
 http://vault.almalinux.org/10-kitten/BaseOS/Source/Packages/setup-2.14.5-7.el10.src.rpm
 ```
 
-### `rpm` package: `shadow-utils-4.15.0-13.el10.x86_64`
+### `rpm` package: `shadow-utils-4.15.0-13.el10_3.1.x86_64`
 
 Licenses (from `rpm --query`): BSD-3-Clause AND GPL-2.0-or-later
 
-Source:
-
-```console
-$ dnf --quiet download --source --url shadow-utils-4.15.0-13.el10
-http://vault.almalinux.org/10-kitten/BaseOS/Source/Packages/shadow-utils-4.15.0-13.el10.src.rpm
-```
+**WARNING:** unable to find source (`dnf download` failed or returned no results)!
 
 ### `rpm` package: `sqlite-libs-3.46.1-7.el10_3.x86_64`
 
