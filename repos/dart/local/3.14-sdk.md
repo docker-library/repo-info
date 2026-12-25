@@ -1,9 +1,9 @@
-# `dart:3.14.4-sdk`
+# `dart:3.14.5-sdk`
 
 ## Docker Metadata
 
-- Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
-- Created: `2026-12-19T02:41:24.221366823Z`
+- Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
+- Created: `2026-12-24T22:39:06.764747171Z`
 - Virtual Size: ~ 946.02 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
