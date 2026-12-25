@@ -20,7 +20,7 @@
 ## `dart:3`
 
 ```console
-$ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8
+$ docker pull dart@sha256:6cf47e3b392f2960c69c59f819fa32e2476745e01ecc22d6e9ceede6b3ae9b45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -37,30 +37,30 @@ $ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c2
 ### `dart:3` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:bd33f8ffcdf162daf663a22f1b323004bce50932590ff287324fa5fc58507d91
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **346.0 MB (345954416 bytes)**  
+-	Total Size: **346.0 MB (345990837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:12 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:24 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -68,70 +68,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e0cbf9be298d12edafc68c25a9ac85237c608e2a6a21e85b5da6b580869806`  
-		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
-		Size: 42.5 MB (42530016 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b15eba8233e4d4e24fabc1dd85371436615e58ac93055f8d325f9a1c061f6dbd`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 1.9 MB (1866311 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f633273533f0c8cf9da79c5b8f77ce1a09112799c5ac8c392d7a6aa99ad24bd`  
-		Last Modified: Sat, 19 Dec 2026 02:42:00 GMT  
-		Size: 271.6 MB (271628242 bytes)  
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:d156500015ccfa9fd70ea3cd6d2f273ec9582332900a7eba8d80bbf32d1e4182
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.6 KB (20615 bytes)**  
+-	Total Size: **20.6 KB (20616 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:848ecda2659e6df49e9afe2a1437f04a60c9a9d5bb1de27b0304a0d9862dea18`
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d71fb8ffb7178494c255451e061fc455c2027297b8e54dca4cec9cfb1970eab`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 20.6 KB (20615 bytes)  
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:3` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:b6fe269501cdc141502ae90ac86a9968328f93c8f9eac45567608b240bfe949a
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.7 MB (238680453 bytes)**  
+-	Total Size: **238.7 MB (238687384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3e9c0957ffb998c88bda6edd802cf33abaebef9cfc376bbc182cb570c390517`
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:47 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -139,70 +139,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aedcd506795179dfac4578faa3796d3e4d958b46c3163f3a511bf6c6129ecdf`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531758 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5a9370bcf5c9237ba8dc65143439bd5afdb54a0bf8adea6ffba7fe7cfcbdc2`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
-		Size: 1.3 MB (1271389 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e9e50ceec00f4a765d12021a5da858722f24a2996b60d01bc175afa427d1d`  
-		Last Modified: Sat, 19 Dec 2026 03:20:13 GMT  
-		Size: 173.5 MB (173528534 bytes)  
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:21265c7fda964479727cebfc39dd01ca6232873187195749b8fac311b6c13e24
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a709365547546d0a60a8acc97c0573a824f361f7666918ee365fa93c7891af27`
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b59d6947a75681c37076c60258a95f7b974f2962321a167a1242672edd7532b`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
 		Size: 20.8 KB (20770 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:3` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:870973deda53f9c75a84f9d6156e4dbbad7e2490c0a1add709c0ed939b3c62b6
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.0 MB (344049938 bytes)**  
+-	Total Size: **344.1 MB (344064466 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b328f646650e3ce4da4c9f458b55d9a8e27178742a2699e0d78ca9d9f8f21bb3`
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:27 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:39 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -210,40 +210,40 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc92b988aa1e011e34f14cfafcccfef642867ca3f64d93049b60d384559ca242`  
-		Last Modified: Sat, 19 Dec 2026 02:46:12 GMT  
-		Size: 42.3 MB (42333566 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:219a2fcf374403c8d8abad61a585ba32d0590f2191f6b924fedd1158ebe71d4f`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
-		Size: 1.6 MB (1562214 bytes)  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59241754d514d6d3632001edfedac952924e7fb0217f1df1ec7045cb49ce01bc`  
-		Last Modified: Sat, 19 Dec 2026 02:46:16 GMT  
-		Size: 269.9 MB (269869835 bytes)  
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:a823e748b3950866578e3b74c2852a0292bc11beb1efb2741fa38f2d6e4d3027
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2c4fc04dc7587e95da7b1bee85797ff6fc7a4e97a268aee1b0554dc4a865ab5`
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b2cc049e79be69115b6b175472443153dc7a182574998b830c2cbd491281dace`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 20.8 KB (20822 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -321,7 +321,7 @@ $ docker pull dart@sha256:ca804e0fbf73dc72b67e2e0bbd7fdb80c8459e31d651e4ade000e6
 ## `dart:3-sdk`
 
 ```console
-$ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8
+$ docker pull dart@sha256:6cf47e3b392f2960c69c59f819fa32e2476745e01ecc22d6e9ceede6b3ae9b45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -338,30 +338,30 @@ $ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c2
 ### `dart:3-sdk` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:bd33f8ffcdf162daf663a22f1b323004bce50932590ff287324fa5fc58507d91
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **346.0 MB (345954416 bytes)**  
+-	Total Size: **346.0 MB (345990837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:12 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:24 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -369,70 +369,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e0cbf9be298d12edafc68c25a9ac85237c608e2a6a21e85b5da6b580869806`  
-		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
-		Size: 42.5 MB (42530016 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b15eba8233e4d4e24fabc1dd85371436615e58ac93055f8d325f9a1c061f6dbd`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 1.9 MB (1866311 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f633273533f0c8cf9da79c5b8f77ce1a09112799c5ac8c392d7a6aa99ad24bd`  
-		Last Modified: Sat, 19 Dec 2026 02:42:00 GMT  
-		Size: 271.6 MB (271628242 bytes)  
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:d156500015ccfa9fd70ea3cd6d2f273ec9582332900a7eba8d80bbf32d1e4182
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.6 KB (20615 bytes)**  
+-	Total Size: **20.6 KB (20616 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:848ecda2659e6df49e9afe2a1437f04a60c9a9d5bb1de27b0304a0d9862dea18`
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d71fb8ffb7178494c255451e061fc455c2027297b8e54dca4cec9cfb1970eab`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 20.6 KB (20615 bytes)  
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:3-sdk` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:b6fe269501cdc141502ae90ac86a9968328f93c8f9eac45567608b240bfe949a
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.7 MB (238680453 bytes)**  
+-	Total Size: **238.7 MB (238687384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3e9c0957ffb998c88bda6edd802cf33abaebef9cfc376bbc182cb570c390517`
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:47 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -440,70 +440,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aedcd506795179dfac4578faa3796d3e4d958b46c3163f3a511bf6c6129ecdf`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531758 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5a9370bcf5c9237ba8dc65143439bd5afdb54a0bf8adea6ffba7fe7cfcbdc2`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
-		Size: 1.3 MB (1271389 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e9e50ceec00f4a765d12021a5da858722f24a2996b60d01bc175afa427d1d`  
-		Last Modified: Sat, 19 Dec 2026 03:20:13 GMT  
-		Size: 173.5 MB (173528534 bytes)  
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:21265c7fda964479727cebfc39dd01ca6232873187195749b8fac311b6c13e24
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a709365547546d0a60a8acc97c0573a824f361f7666918ee365fa93c7891af27`
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b59d6947a75681c37076c60258a95f7b974f2962321a167a1242672edd7532b`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
 		Size: 20.8 KB (20770 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:3-sdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:870973deda53f9c75a84f9d6156e4dbbad7e2490c0a1add709c0ed939b3c62b6
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.0 MB (344049938 bytes)**  
+-	Total Size: **344.1 MB (344064466 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b328f646650e3ce4da4c9f458b55d9a8e27178742a2699e0d78ca9d9f8f21bb3`
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:27 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:39 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -511,40 +511,40 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc92b988aa1e011e34f14cfafcccfef642867ca3f64d93049b60d384559ca242`  
-		Last Modified: Sat, 19 Dec 2026 02:46:12 GMT  
-		Size: 42.3 MB (42333566 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:219a2fcf374403c8d8abad61a585ba32d0590f2191f6b924fedd1158ebe71d4f`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
-		Size: 1.6 MB (1562214 bytes)  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59241754d514d6d3632001edfedac952924e7fb0217f1df1ec7045cb49ce01bc`  
-		Last Modified: Sat, 19 Dec 2026 02:46:16 GMT  
-		Size: 269.9 MB (269869835 bytes)  
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:a823e748b3950866578e3b74c2852a0292bc11beb1efb2741fa38f2d6e4d3027
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2c4fc04dc7587e95da7b1bee85797ff6fc7a4e97a268aee1b0554dc4a865ab5`
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b2cc049e79be69115b6b175472443153dc7a182574998b830c2cbd491281dace`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 20.8 KB (20822 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -622,7 +622,7 @@ $ docker pull dart@sha256:ca804e0fbf73dc72b67e2e0bbd7fdb80c8459e31d651e4ade000e6
 ## `dart:3.14`
 
 ```console
-$ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8
+$ docker pull dart@sha256:6cf47e3b392f2960c69c59f819fa32e2476745e01ecc22d6e9ceede6b3ae9b45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -639,30 +639,30 @@ $ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c2
 ### `dart:3.14` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:bd33f8ffcdf162daf663a22f1b323004bce50932590ff287324fa5fc58507d91
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **346.0 MB (345954416 bytes)**  
+-	Total Size: **346.0 MB (345990837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:12 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:24 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -670,70 +670,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e0cbf9be298d12edafc68c25a9ac85237c608e2a6a21e85b5da6b580869806`  
-		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
-		Size: 42.5 MB (42530016 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b15eba8233e4d4e24fabc1dd85371436615e58ac93055f8d325f9a1c061f6dbd`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 1.9 MB (1866311 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f633273533f0c8cf9da79c5b8f77ce1a09112799c5ac8c392d7a6aa99ad24bd`  
-		Last Modified: Sat, 19 Dec 2026 02:42:00 GMT  
-		Size: 271.6 MB (271628242 bytes)  
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3.14` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:d156500015ccfa9fd70ea3cd6d2f273ec9582332900a7eba8d80bbf32d1e4182
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.6 KB (20615 bytes)**  
+-	Total Size: **20.6 KB (20616 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:848ecda2659e6df49e9afe2a1437f04a60c9a9d5bb1de27b0304a0d9862dea18`
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d71fb8ffb7178494c255451e061fc455c2027297b8e54dca4cec9cfb1970eab`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 20.6 KB (20615 bytes)  
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:3.14` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:b6fe269501cdc141502ae90ac86a9968328f93c8f9eac45567608b240bfe949a
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.7 MB (238680453 bytes)**  
+-	Total Size: **238.7 MB (238687384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3e9c0957ffb998c88bda6edd802cf33abaebef9cfc376bbc182cb570c390517`
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:47 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -741,70 +741,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aedcd506795179dfac4578faa3796d3e4d958b46c3163f3a511bf6c6129ecdf`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531758 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5a9370bcf5c9237ba8dc65143439bd5afdb54a0bf8adea6ffba7fe7cfcbdc2`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
-		Size: 1.3 MB (1271389 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e9e50ceec00f4a765d12021a5da858722f24a2996b60d01bc175afa427d1d`  
-		Last Modified: Sat, 19 Dec 2026 03:20:13 GMT  
-		Size: 173.5 MB (173528534 bytes)  
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3.14` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:21265c7fda964479727cebfc39dd01ca6232873187195749b8fac311b6c13e24
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a709365547546d0a60a8acc97c0573a824f361f7666918ee365fa93c7891af27`
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b59d6947a75681c37076c60258a95f7b974f2962321a167a1242672edd7532b`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
 		Size: 20.8 KB (20770 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:3.14` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:870973deda53f9c75a84f9d6156e4dbbad7e2490c0a1add709c0ed939b3c62b6
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.0 MB (344049938 bytes)**  
+-	Total Size: **344.1 MB (344064466 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b328f646650e3ce4da4c9f458b55d9a8e27178742a2699e0d78ca9d9f8f21bb3`
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:27 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:39 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -812,40 +812,40 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc92b988aa1e011e34f14cfafcccfef642867ca3f64d93049b60d384559ca242`  
-		Last Modified: Sat, 19 Dec 2026 02:46:12 GMT  
-		Size: 42.3 MB (42333566 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:219a2fcf374403c8d8abad61a585ba32d0590f2191f6b924fedd1158ebe71d4f`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
-		Size: 1.6 MB (1562214 bytes)  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59241754d514d6d3632001edfedac952924e7fb0217f1df1ec7045cb49ce01bc`  
-		Last Modified: Sat, 19 Dec 2026 02:46:16 GMT  
-		Size: 269.9 MB (269869835 bytes)  
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3.14` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:a823e748b3950866578e3b74c2852a0292bc11beb1efb2741fa38f2d6e4d3027
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2c4fc04dc7587e95da7b1bee85797ff6fc7a4e97a268aee1b0554dc4a865ab5`
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b2cc049e79be69115b6b175472443153dc7a182574998b830c2cbd491281dace`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 20.8 KB (20822 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -923,7 +923,7 @@ $ docker pull dart@sha256:ca804e0fbf73dc72b67e2e0bbd7fdb80c8459e31d651e4ade000e6
 ## `dart:3.14-sdk`
 
 ```console
-$ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8
+$ docker pull dart@sha256:6cf47e3b392f2960c69c59f819fa32e2476745e01ecc22d6e9ceede6b3ae9b45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -940,30 +940,30 @@ $ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c2
 ### `dart:3.14-sdk` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:bd33f8ffcdf162daf663a22f1b323004bce50932590ff287324fa5fc58507d91
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **346.0 MB (345954416 bytes)**  
+-	Total Size: **346.0 MB (345990837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:12 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:24 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -971,70 +971,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e0cbf9be298d12edafc68c25a9ac85237c608e2a6a21e85b5da6b580869806`  
-		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
-		Size: 42.5 MB (42530016 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b15eba8233e4d4e24fabc1dd85371436615e58ac93055f8d325f9a1c061f6dbd`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 1.9 MB (1866311 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f633273533f0c8cf9da79c5b8f77ce1a09112799c5ac8c392d7a6aa99ad24bd`  
-		Last Modified: Sat, 19 Dec 2026 02:42:00 GMT  
-		Size: 271.6 MB (271628242 bytes)  
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3.14-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:d156500015ccfa9fd70ea3cd6d2f273ec9582332900a7eba8d80bbf32d1e4182
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.6 KB (20615 bytes)**  
+-	Total Size: **20.6 KB (20616 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:848ecda2659e6df49e9afe2a1437f04a60c9a9d5bb1de27b0304a0d9862dea18`
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d71fb8ffb7178494c255451e061fc455c2027297b8e54dca4cec9cfb1970eab`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 20.6 KB (20615 bytes)  
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:3.14-sdk` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:b6fe269501cdc141502ae90ac86a9968328f93c8f9eac45567608b240bfe949a
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.7 MB (238680453 bytes)**  
+-	Total Size: **238.7 MB (238687384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3e9c0957ffb998c88bda6edd802cf33abaebef9cfc376bbc182cb570c390517`
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:47 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1042,70 +1042,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aedcd506795179dfac4578faa3796d3e4d958b46c3163f3a511bf6c6129ecdf`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531758 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5a9370bcf5c9237ba8dc65143439bd5afdb54a0bf8adea6ffba7fe7cfcbdc2`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
-		Size: 1.3 MB (1271389 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e9e50ceec00f4a765d12021a5da858722f24a2996b60d01bc175afa427d1d`  
-		Last Modified: Sat, 19 Dec 2026 03:20:13 GMT  
-		Size: 173.5 MB (173528534 bytes)  
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3.14-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:21265c7fda964479727cebfc39dd01ca6232873187195749b8fac311b6c13e24
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a709365547546d0a60a8acc97c0573a824f361f7666918ee365fa93c7891af27`
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b59d6947a75681c37076c60258a95f7b974f2962321a167a1242672edd7532b`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
 		Size: 20.8 KB (20770 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:3.14-sdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:870973deda53f9c75a84f9d6156e4dbbad7e2490c0a1add709c0ed939b3c62b6
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.0 MB (344049938 bytes)**  
+-	Total Size: **344.1 MB (344064466 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b328f646650e3ce4da4c9f458b55d9a8e27178742a2699e0d78ca9d9f8f21bb3`
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:27 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:39 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1113,40 +1113,40 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc92b988aa1e011e34f14cfafcccfef642867ca3f64d93049b60d384559ca242`  
-		Last Modified: Sat, 19 Dec 2026 02:46:12 GMT  
-		Size: 42.3 MB (42333566 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:219a2fcf374403c8d8abad61a585ba32d0590f2191f6b924fedd1158ebe71d4f`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
-		Size: 1.6 MB (1562214 bytes)  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59241754d514d6d3632001edfedac952924e7fb0217f1df1ec7045cb49ce01bc`  
-		Last Modified: Sat, 19 Dec 2026 02:46:16 GMT  
-		Size: 269.9 MB (269869835 bytes)  
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:3.14-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:a823e748b3950866578e3b74c2852a0292bc11beb1efb2741fa38f2d6e4d3027
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2c4fc04dc7587e95da7b1bee85797ff6fc7a4e97a268aee1b0554dc4a865ab5`
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b2cc049e79be69115b6b175472443153dc7a182574998b830c2cbd491281dace`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 20.8 KB (20822 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -1224,43 +1224,919 @@ $ docker pull dart@sha256:ca804e0fbf73dc72b67e2e0bbd7fdb80c8459e31d651e4ade000e6
 ## `dart:3.14.5`
 
 ```console
-$ docker pull dart@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+$ docker pull dart@sha256:a91df4fd82323e208b097a3546cc7c9187cd6f3256cb30ce579c1dc734da6f92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 0
+-	Platforms: 6
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `dart:3.14.5` - linux; amd64
+
+```console
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **346.0 MB (345990837 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:38:54 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:38:55 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:38:55 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:38:55 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:38:55 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.14.5` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **20.6 KB (20616 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `dart:3.14.5` - linux; arm variant v7
+
+```console
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **238.7 MB (238687384 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:40:12 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:40:13 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:40:13 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:40:13 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:40:13 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.14.5` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **20.8 KB (20770 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 20.8 KB (20770 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `dart:3.14.5` - linux; arm64 variant v8
+
+```console
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **344.1 MB (344064466 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:40:26 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:40:26 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:40:26 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:40:26 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:40:26 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.14.5` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **20.8 KB (20822 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 20.8 KB (20822 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `dart:3.14.5-sdk`
 
 ```console
-$ docker pull dart@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+$ docker pull dart@sha256:a91df4fd82323e208b097a3546cc7c9187cd6f3256cb30ce579c1dc734da6f92
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 0
+-	Platforms: 6
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `dart:3.14.5-sdk` - linux; amd64
+
+```console
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **346.0 MB (345990837 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:38:54 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:38:55 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:38:55 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:38:55 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:38:55 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.14.5-sdk` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **20.6 KB (20616 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `dart:3.14.5-sdk` - linux; arm variant v7
+
+```console
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **238.7 MB (238687384 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:40:12 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:40:13 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:40:13 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:40:13 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:40:13 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.14.5-sdk` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **20.8 KB (20770 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 20.8 KB (20770 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `dart:3.14.5-sdk` - linux; arm64 variant v8
+
+```console
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **344.1 MB (344064466 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:40:26 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:40:26 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:40:26 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:40:26 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:40:26 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.14.5-sdk` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **20.8 KB (20822 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 20.8 KB (20822 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `dart:3.15.0-235.2.beta`
 
 ```console
-$ docker pull dart@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+$ docker pull dart@sha256:31f8c10017783394612e343fbf6ac92360aacdda26976000d5879bd964abb169
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 0
+-	Platforms: 6
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `dart:3.15.0-235.2.beta` - linux; amd64
+
+```console
+$ docker pull dart@sha256:f0a8954083a71f4dfd738849b49549ec663e911c5abba92890e0329b72e7c7e7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **304.6 MB (304557767 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:03328f0bb331c2c92b159b714a4e81fd5ab2cad863d43dc609430a7e8f6ebf61`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:38:54 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:38:55 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:38:55 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:38:55 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:38:55 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:40:04 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dbe502546e52e82bb60dacf0ab8fbc3acfeef18da5f2a7d2bca2659858565980`  
+		Last Modified: Thu, 24 Dec 2026 22:40:39 GMT  
+		Size: 230.2 MB (230231472 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.15.0-235.2.beta` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:bb72d79937f90b7c8796a2680de0e60abbcf97aaadf30f7c5a67ac43182b2936
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **18.9 KB (18923 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a7e2c533fa28eddc0e78bab58b17bc598226576fb29ccc0785e118dd0e4b6448`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:64b58f1b6309716e66746fb0ec6424ffbdc3d8b983a1d86bb6d191126901ab9a`  
+		Last Modified: Thu, 24 Dec 2026 22:40:34 GMT  
+		Size: 18.9 KB (18923 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `dart:3.15.0-235.2.beta` - linux; arm variant v7
+
+```console
+$ docker pull dart@sha256:9e5d37da327ffe5c003b62483ebcf2faae6812ce4e598f9ba8375948f887d290
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **231.7 MB (231695433 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a13425801fd0f67f4225f7eefe75c9b2d71a9ce27171c15b045b172c100a6a5f`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:40:12 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:40:13 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:40:13 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:40:13 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:40:13 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:41:01 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5afc3d4fb0dff73aebee03ea8f388f954d4cbd62af53e300cfff72ef001ba02b`  
+		Last Modified: Thu, 24 Dec 2026 22:41:26 GMT  
+		Size: 166.5 MB (166543501 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.15.0-235.2.beta` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:6ae33a8d978c87ca32c7e2b506ee38a06f2331a0e170b9943a05ff1617effbda
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **19.0 KB (19029 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8c9f8c55fa406aefc1ff88a850e514cdbfa2bce1b88ac232b6a6138f591d2cd5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:1344e9fe429949dd314457f09eea778dc9df0bc5cbbce599d37b626c9856788a`  
+		Last Modified: Thu, 24 Dec 2026 22:41:22 GMT  
+		Size: 19.0 KB (19029 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `dart:3.15.0-235.2.beta` - linux; arm64 variant v8
+
+```console
+$ docker pull dart@sha256:b453397652e9f927f5dc8a4bd32f11cfdd875b713a7d63c470e9ca51c022d3bf
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **302.7 MB (302710154 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d98214a08f92dbf99a0e958a6e9962fe593f27558bc1a9d8edbb1164dd070cf4`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:40:26 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:40:26 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:40:26 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:40:26 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:40:26 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:41:32 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ebe4461259d32044c2a7ffcf48e95ff16dc096b4254e3c3c506f74c9bcf337e8`  
+		Last Modified: Thu, 24 Dec 2026 22:42:06 GMT  
+		Size: 228.5 MB (228529644 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.15.0-235.2.beta` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:9fc3dcafa7cf0152b0be31b9b69efc96ab84a1a7f184ba5e27261f06dbeacba9
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **19.1 KB (19057 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2d52adf60223c8089d7869c60118233db5138c3214f3fd357df819aa362b13b2`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f2f5aa446a02509cc12ddacc20dfce2313dbb579d8c7d3c63f427b4f17ba1cee`  
+		Last Modified: Thu, 24 Dec 2026 22:42:01 GMT  
+		Size: 19.1 KB (19057 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `dart:3.15.0-235.2.beta-sdk`
 
 ```console
-$ docker pull dart@sha256:eb37f58646a901dc7727cf448cae36daaefaba79de33b5058dab79aa4c04aefb
+$ docker pull dart@sha256:31f8c10017783394612e343fbf6ac92360aacdda26976000d5879bd964abb169
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
--	Platforms: 0
+-	Platforms: 6
+	-	linux; amd64
+	-	unknown; unknown
+	-	linux; arm variant v7
+	-	unknown; unknown
+	-	linux; arm64 variant v8
+	-	unknown; unknown
+
+### `dart:3.15.0-235.2.beta-sdk` - linux; amd64
+
+```console
+$ docker pull dart@sha256:f0a8954083a71f4dfd738849b49549ec663e911c5abba92890e0329b72e7c7e7
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **304.6 MB (304557767 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:03328f0bb331c2c92b159b714a4e81fd5ab2cad863d43dc609430a7e8f6ebf61`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:38:54 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:38:55 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:38:55 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:38:55 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:38:55 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:40:04 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:95e67d9a68c49a4851abf3fb57c4ce47e2062edebb16dd0a4bd711b40f37a13b`  
+		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
+		Size: 29.9 MB (29929815 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:dbe502546e52e82bb60dacf0ab8fbc3acfeef18da5f2a7d2bca2659858565980`  
+		Last Modified: Thu, 24 Dec 2026 22:40:39 GMT  
+		Size: 230.2 MB (230231472 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.15.0-235.2.beta-sdk` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:bb72d79937f90b7c8796a2680de0e60abbcf97aaadf30f7c5a67ac43182b2936
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **18.9 KB (18923 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a7e2c533fa28eddc0e78bab58b17bc598226576fb29ccc0785e118dd0e4b6448`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:64b58f1b6309716e66746fb0ec6424ffbdc3d8b983a1d86bb6d191126901ab9a`  
+		Last Modified: Thu, 24 Dec 2026 22:40:34 GMT  
+		Size: 18.9 KB (18923 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `dart:3.15.0-235.2.beta-sdk` - linux; arm variant v7
+
+```console
+$ docker pull dart@sha256:9e5d37da327ffe5c003b62483ebcf2faae6812ce4e598f9ba8375948f887d290
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **231.7 MB (231695433 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:a13425801fd0f67f4225f7eefe75c9b2d71a9ce27171c15b045b172c100a6a5f`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:40:12 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:40:13 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:40:13 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:40:13 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:40:13 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:41:01 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:67ddc0e63a62f9370b2107407107cd4b1bc90be9db4d27a74cd0283f1beac1d2`  
+		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
+		Size: 26.3 MB (26348740 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:5afc3d4fb0dff73aebee03ea8f388f954d4cbd62af53e300cfff72ef001ba02b`  
+		Last Modified: Thu, 24 Dec 2026 22:41:26 GMT  
+		Size: 166.5 MB (166543501 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.15.0-235.2.beta-sdk` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:6ae33a8d978c87ca32c7e2b506ee38a06f2331a0e170b9943a05ff1617effbda
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **19.0 KB (19029 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:8c9f8c55fa406aefc1ff88a850e514cdbfa2bce1b88ac232b6a6138f591d2cd5`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:1344e9fe429949dd314457f09eea778dc9df0bc5cbbce599d37b626c9856788a`  
+		Last Modified: Thu, 24 Dec 2026 22:41:22 GMT  
+		Size: 19.0 KB (19029 bytes)  
+		MIME: application/vnd.in-toto+json
+
+### `dart:3.15.0-235.2.beta-sdk` - linux; arm64 variant v8
+
+```console
+$ docker pull dart@sha256:b453397652e9f927f5dc8a4bd32f11cfdd875b713a7d63c470e9ca51c022d3bf
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **302.7 MB (302710154 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:d98214a08f92dbf99a0e958a6e9962fe593f27558bc1a9d8edbb1164dd070cf4`
+-	Default Command: `["bash"]`
+
+```dockerfile
+# Fri, 18 Dec 2026 00:00:00 GMT
+RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
+# Thu, 24 Dec 2026 22:40:26 GMT
+RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
+# Thu, 24 Dec 2026 22:40:26 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
+# Thu, 24 Dec 2026 22:40:26 GMT
+ENV DART_SDK=/usr/lib/dart
+# Thu, 24 Dec 2026 22:40:26 GMT
+ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+# Thu, 24 Dec 2026 22:40:26 GMT
+WORKDIR /root
+# Thu, 24 Dec 2026 22:41:32 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+```
+
+-	Layers:
+	-	`sha256:9ecb652be573c707bd41b8b97f2597c2edd52a5ca421b966f5c8fc8a118ba6ed`  
+		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
+		Size: 30.3 MB (30284291 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
+		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
+		Size: 32.0 B  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+	-	`sha256:ebe4461259d32044c2a7ffcf48e95ff16dc096b4254e3c3c506f74c9bcf337e8`  
+		Last Modified: Thu, 24 Dec 2026 22:42:06 GMT  
+		Size: 228.5 MB (228529644 bytes)  
+		MIME: application/vnd.oci.image.layer.v1.tar+gzip
+
+### `dart:3.15.0-235.2.beta-sdk` - unknown; unknown
+
+```console
+$ docker pull dart@sha256:9fc3dcafa7cf0152b0be31b9b69efc96ab84a1a7f184ba5e27261f06dbeacba9
+```
+
+-	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
+-	Total Size: **19.1 KB (19057 bytes)**  
+	(compressed transfer size, not on-disk size)
+-	Image ID: `sha256:2d52adf60223c8089d7869c60118233db5138c3214f3fd357df819aa362b13b2`
+
+```dockerfile
+```
+
+-	Layers:
+	-	`sha256:f2f5aa446a02509cc12ddacc20dfce2313dbb579d8c7d3c63f427b4f17ba1cee`  
+		Last Modified: Thu, 24 Dec 2026 22:42:01 GMT  
+		Size: 19.1 KB (19057 bytes)  
+		MIME: application/vnd.in-toto+json
 
 ## `dart:beta`
 
 ```console
-$ docker pull dart@sha256:cca47e271100bcdf265bc44bb2805140e56eb29a96d28d6cdc3d3e23f6fe2b30
+$ docker pull dart@sha256:fef40af63ca6fdd0b6899658ee2642889c638dce6f8f3f56d195ac2baea0ff1e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1277,30 +2153,30 @@ $ docker pull dart@sha256:cca47e271100bcdf265bc44bb2805140e56eb29a96d28d6cdc3d3e
 ### `dart:beta` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:88d67297ddb7cf401119e2d7717b0840581b1204c91ae1e15447d67a2da43a6a
+$ docker pull dart@sha256:f0a8954083a71f4dfd738849b49549ec663e911c5abba92890e0329b72e7c7e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **304.6 MB (304558816 bytes)**  
+-	Total Size: **304.6 MB (304557767 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59bfba941dabb473b1973dff11a498597aacda9b1287cb9a9b923876775b7af0`
+-	Image ID: `sha256:03328f0bb331c2c92b159b714a4e81fd5ab2cad863d43dc609430a7e8f6ebf61`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:23 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=f94a3570d44ff715772a132f50b602d5250c890e7f5b601b5ad2f8c7e8577c22;             SDK_ARCH="x64";;         armhf)             DART_SHA256=8526f83d863a7fe68603344faf87542fac00f07db24e5d13dc6c748b712987f0;             SDK_ARCH="arm";;         arm64)             DART_SHA256=c9ddbd2c49cc1793a74e59bd76952ce4f9d1e1fbabd862b1df2684f421e50846;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=b41cdde7d56a0511d0a0109e3c014b7946222614a7232c665f1d5adba734df13;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.1.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:04 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1308,70 +2184,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40d9f455a6d02ae61cab8a4840e3a87efc6de9dadb33b6903bea2688e61a61db`  
-		Last Modified: Sat, 19 Dec 2026 02:41:51 GMT  
-		Size: 42.5 MB (42530081 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7ea13913340aef8cd0e5fdc92fb16307f50be8dccd13b4d7866a2498de88983e`  
-		Last Modified: Sat, 19 Dec 2026 02:41:49 GMT  
-		Size: 1.9 MB (1866312 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f05abcc2903555e26f4869457251b926eca7c4c09f211757b37aa62580a6625b`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 230.2 MB (230232576 bytes)  
+	-	`sha256:dbe502546e52e82bb60dacf0ab8fbc3acfeef18da5f2a7d2bca2659858565980`  
+		Last Modified: Thu, 24 Dec 2026 22:40:39 GMT  
+		Size: 230.2 MB (230231472 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:beta` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:c2027df0dabfaa495db617215e7b6011883cd9f1d5deef62ce976c9b7e985303
+$ docker pull dart@sha256:bb72d79937f90b7c8796a2680de0e60abbcf97aaadf30f7c5a67ac43182b2936
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **18.9 KB (18922 bytes)**  
+-	Total Size: **18.9 KB (18923 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8c54d8c559d0b3af3a99d124af895f06c644c833024367659a9dbfafd20c3418`
+-	Image ID: `sha256:a7e2c533fa28eddc0e78bab58b17bc598226576fb29ccc0785e118dd0e4b6448`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b30ac7015f22ff572956ee50aae1140e556da6011347d847e907294d5ee335c9`  
-		Last Modified: Sat, 19 Dec 2026 02:41:49 GMT  
-		Size: 18.9 KB (18922 bytes)  
+	-	`sha256:64b58f1b6309716e66746fb0ec6424ffbdc3d8b983a1d86bb6d191126901ab9a`  
+		Last Modified: Thu, 24 Dec 2026 22:40:34 GMT  
+		Size: 18.9 KB (18923 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:beta` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:d936bcf2f039fa219946de24336accb5770bb84e025f7afd7551285def058f7d
+$ docker pull dart@sha256:9e5d37da327ffe5c003b62483ebcf2faae6812ce4e598f9ba8375948f887d290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.7 MB (231695212 bytes)**  
+-	Total Size: **231.7 MB (231695433 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d71dadbbb08f660fe47aef6cb886dadbe61839916dfcefbed33128a8aca96c8c`
+-	Image ID: `sha256:a13425801fd0f67f4225f7eefe75c9b2d71a9ce27171c15b045b172c100a6a5f`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:40 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:40 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:40 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:40 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:48 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=f94a3570d44ff715772a132f50b602d5250c890e7f5b601b5ad2f8c7e8577c22;             SDK_ARCH="x64";;         armhf)             DART_SHA256=8526f83d863a7fe68603344faf87542fac00f07db24e5d13dc6c748b712987f0;             SDK_ARCH="arm";;         arm64)             DART_SHA256=c9ddbd2c49cc1793a74e59bd76952ce4f9d1e1fbabd862b1df2684f421e50846;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=b41cdde7d56a0511d0a0109e3c014b7946222614a7232c665f1d5adba734df13;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.1.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:41:01 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1379,70 +2255,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:936d925493d0acdd6f15af8b430a9b147d146621d13bd501f35e11a86deb1b06`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531819 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89e31582d9e7dcf7dfed7757dcb6087df1eccb14ff676d9ff6a8d44a813b37e3`  
-		Last Modified: Sat, 19 Dec 2026 03:20:10 GMT  
-		Size: 1.3 MB (1271396 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ad6905177c0a6cb042802424272622231d1390834db8477921e2930c803c476`  
-		Last Modified: Sat, 19 Dec 2026 03:20:14 GMT  
-		Size: 166.5 MB (166543225 bytes)  
+	-	`sha256:5afc3d4fb0dff73aebee03ea8f388f954d4cbd62af53e300cfff72ef001ba02b`  
+		Last Modified: Thu, 24 Dec 2026 22:41:26 GMT  
+		Size: 166.5 MB (166543501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:beta` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:28252fa32b8c337625bd4c53de6a9678c1894852790771a3db0896787a4d20c4
+$ docker pull dart@sha256:6ae33a8d978c87ca32c7e2b506ee38a06f2331a0e170b9943a05ff1617effbda
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **19.0 KB (19029 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a1ea8864ea68e781c1c39ad4c72493d193ece43eee15ee82331b9c7c7fe6ce06`
+-	Image ID: `sha256:8c9f8c55fa406aefc1ff88a850e514cdbfa2bce1b88ac232b6a6138f591d2cd5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a0a8ee4f8d8ef57101e6929280f63ea91cf29a4c04552619577f3e341142c80f`  
-		Last Modified: Sat, 19 Dec 2026 03:20:10 GMT  
+	-	`sha256:1344e9fe429949dd314457f09eea778dc9df0bc5cbbce599d37b626c9856788a`  
+		Last Modified: Thu, 24 Dec 2026 22:41:22 GMT  
 		Size: 19.0 KB (19029 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:beta` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:5b3b9ae2ca707603655cae4a0cb1592f03501735b603947401ab3f7cab187d7f
+$ docker pull dart@sha256:b453397652e9f927f5dc8a4bd32f11cfdd875b713a7d63c470e9ca51c022d3bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **302.7 MB (302709941 bytes)**  
+-	Total Size: **302.7 MB (302710154 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f32ffe08fd6fd240c2453a527ec02dc575fc771e6f8b26579954e22c9d57ea51`
+-	Image ID: `sha256:d98214a08f92dbf99a0e958a6e9962fe593f27558bc1a9d8edbb1164dd070cf4`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:29 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:29 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:29 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:40 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=f94a3570d44ff715772a132f50b602d5250c890e7f5b601b5ad2f8c7e8577c22;             SDK_ARCH="x64";;         armhf)             DART_SHA256=8526f83d863a7fe68603344faf87542fac00f07db24e5d13dc6c748b712987f0;             SDK_ARCH="arm";;         arm64)             DART_SHA256=c9ddbd2c49cc1793a74e59bd76952ce4f9d1e1fbabd862b1df2684f421e50846;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=b41cdde7d56a0511d0a0109e3c014b7946222614a7232c665f1d5adba734df13;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.1.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:41:32 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1450,41 +2326,41 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c87439e8ac4784569bb70c98a208f40fb37c8529a21b63d688ae40978f8dc5b6`  
-		Last Modified: Sat, 19 Dec 2026 02:46:08 GMT  
-		Size: 42.3 MB (42333995 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:daeb4f72cb6e8a4060d4da10cb59a210093c145b90b36e43cf5af5c2c898a839`  
-		Last Modified: Sat, 19 Dec 2026 02:46:06 GMT  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0108e5331e07ad0b2a5cab3c47814b6732f0e1e962658faa8fa76a164489eac0`  
-		Last Modified: Sat, 19 Dec 2026 02:46:11 GMT  
-		Size: 228.5 MB (228529411 bytes)  
+	-	`sha256:ebe4461259d32044c2a7ffcf48e95ff16dc096b4254e3c3c506f74c9bcf337e8`  
+		Last Modified: Thu, 24 Dec 2026 22:42:06 GMT  
+		Size: 228.5 MB (228529644 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:beta` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:dba3a2947dcff926857aa67e9ee1366833d88b3220dd48c7167ea744a5c1bf1f
+$ docker pull dart@sha256:9fc3dcafa7cf0152b0be31b9b69efc96ab84a1a7f184ba5e27261f06dbeacba9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **19.1 KB (19055 bytes)**  
+-	Total Size: **19.1 KB (19057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fbacd218beee7655c5cdf4f3317b7d694694d7b7d842a7f53a725b9f56491ba`
+-	Image ID: `sha256:2d52adf60223c8089d7869c60118233db5138c3214f3fd357df819aa362b13b2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bdbafd8b139c9ef9d67837a1c0a42c70ccbfce375af4fa55e21c2d0a9fbf566c`  
-		Last Modified: Sat, 19 Dec 2026 02:46:06 GMT  
-		Size: 19.1 KB (19055 bytes)  
+	-	`sha256:f2f5aa446a02509cc12ddacc20dfce2313dbb579d8c7d3c63f427b4f17ba1cee`  
+		Last Modified: Thu, 24 Dec 2026 22:42:01 GMT  
+		Size: 19.1 KB (19057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:beta` - linux; riscv64
@@ -1561,7 +2437,7 @@ $ docker pull dart@sha256:6388b05852cbc4d445187c1f80b0cf4bb58ca0e74b5fbd35dbd213
 ## `dart:beta-sdk`
 
 ```console
-$ docker pull dart@sha256:cca47e271100bcdf265bc44bb2805140e56eb29a96d28d6cdc3d3e23f6fe2b30
+$ docker pull dart@sha256:fef40af63ca6fdd0b6899658ee2642889c638dce6f8f3f56d195ac2baea0ff1e
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1578,30 +2454,30 @@ $ docker pull dart@sha256:cca47e271100bcdf265bc44bb2805140e56eb29a96d28d6cdc3d3e
 ### `dart:beta-sdk` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:88d67297ddb7cf401119e2d7717b0840581b1204c91ae1e15447d67a2da43a6a
+$ docker pull dart@sha256:f0a8954083a71f4dfd738849b49549ec663e911c5abba92890e0329b72e7c7e7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **304.6 MB (304558816 bytes)**  
+-	Total Size: **304.6 MB (304557767 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:59bfba941dabb473b1973dff11a498597aacda9b1287cb9a9b923876775b7af0`
+-	Image ID: `sha256:03328f0bb331c2c92b159b714a4e81fd5ab2cad863d43dc609430a7e8f6ebf61`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:23 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=f94a3570d44ff715772a132f50b602d5250c890e7f5b601b5ad2f8c7e8577c22;             SDK_ARCH="x64";;         armhf)             DART_SHA256=8526f83d863a7fe68603344faf87542fac00f07db24e5d13dc6c748b712987f0;             SDK_ARCH="arm";;         arm64)             DART_SHA256=c9ddbd2c49cc1793a74e59bd76952ce4f9d1e1fbabd862b1df2684f421e50846;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=b41cdde7d56a0511d0a0109e3c014b7946222614a7232c665f1d5adba734df13;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.1.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:04 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1609,70 +2485,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:40d9f455a6d02ae61cab8a4840e3a87efc6de9dadb33b6903bea2688e61a61db`  
-		Last Modified: Sat, 19 Dec 2026 02:41:51 GMT  
-		Size: 42.5 MB (42530081 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:7ea13913340aef8cd0e5fdc92fb16307f50be8dccd13b4d7866a2498de88983e`  
-		Last Modified: Sat, 19 Dec 2026 02:41:49 GMT  
-		Size: 1.9 MB (1866312 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:f05abcc2903555e26f4869457251b926eca7c4c09f211757b37aa62580a6625b`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 230.2 MB (230232576 bytes)  
+	-	`sha256:dbe502546e52e82bb60dacf0ab8fbc3acfeef18da5f2a7d2bca2659858565980`  
+		Last Modified: Thu, 24 Dec 2026 22:40:39 GMT  
+		Size: 230.2 MB (230231472 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:beta-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:c2027df0dabfaa495db617215e7b6011883cd9f1d5deef62ce976c9b7e985303
+$ docker pull dart@sha256:bb72d79937f90b7c8796a2680de0e60abbcf97aaadf30f7c5a67ac43182b2936
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **18.9 KB (18922 bytes)**  
+-	Total Size: **18.9 KB (18923 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:8c54d8c559d0b3af3a99d124af895f06c644c833024367659a9dbfafd20c3418`
+-	Image ID: `sha256:a7e2c533fa28eddc0e78bab58b17bc598226576fb29ccc0785e118dd0e4b6448`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b30ac7015f22ff572956ee50aae1140e556da6011347d847e907294d5ee335c9`  
-		Last Modified: Sat, 19 Dec 2026 02:41:49 GMT  
-		Size: 18.9 KB (18922 bytes)  
+	-	`sha256:64b58f1b6309716e66746fb0ec6424ffbdc3d8b983a1d86bb6d191126901ab9a`  
+		Last Modified: Thu, 24 Dec 2026 22:40:34 GMT  
+		Size: 18.9 KB (18923 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:beta-sdk` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:d936bcf2f039fa219946de24336accb5770bb84e025f7afd7551285def058f7d
+$ docker pull dart@sha256:9e5d37da327ffe5c003b62483ebcf2faae6812ce4e598f9ba8375948f887d290
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **231.7 MB (231695212 bytes)**  
+-	Total Size: **231.7 MB (231695433 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d71dadbbb08f660fe47aef6cb886dadbe61839916dfcefbed33128a8aca96c8c`
+-	Image ID: `sha256:a13425801fd0f67f4225f7eefe75c9b2d71a9ce27171c15b045b172c100a6a5f`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:40 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:40 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:40 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:40 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:48 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=f94a3570d44ff715772a132f50b602d5250c890e7f5b601b5ad2f8c7e8577c22;             SDK_ARCH="x64";;         armhf)             DART_SHA256=8526f83d863a7fe68603344faf87542fac00f07db24e5d13dc6c748b712987f0;             SDK_ARCH="arm";;         arm64)             DART_SHA256=c9ddbd2c49cc1793a74e59bd76952ce4f9d1e1fbabd862b1df2684f421e50846;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=b41cdde7d56a0511d0a0109e3c014b7946222614a7232c665f1d5adba734df13;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.1.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:41:01 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1680,70 +2556,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:936d925493d0acdd6f15af8b430a9b147d146621d13bd501f35e11a86deb1b06`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531819 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:89e31582d9e7dcf7dfed7757dcb6087df1eccb14ff676d9ff6a8d44a813b37e3`  
-		Last Modified: Sat, 19 Dec 2026 03:20:10 GMT  
-		Size: 1.3 MB (1271396 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:8ad6905177c0a6cb042802424272622231d1390834db8477921e2930c803c476`  
-		Last Modified: Sat, 19 Dec 2026 03:20:14 GMT  
-		Size: 166.5 MB (166543225 bytes)  
+	-	`sha256:5afc3d4fb0dff73aebee03ea8f388f954d4cbd62af53e300cfff72ef001ba02b`  
+		Last Modified: Thu, 24 Dec 2026 22:41:26 GMT  
+		Size: 166.5 MB (166543501 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:beta-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:28252fa32b8c337625bd4c53de6a9678c1894852790771a3db0896787a4d20c4
+$ docker pull dart@sha256:6ae33a8d978c87ca32c7e2b506ee38a06f2331a0e170b9943a05ff1617effbda
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **19.0 KB (19029 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a1ea8864ea68e781c1c39ad4c72493d193ece43eee15ee82331b9c7c7fe6ce06`
+-	Image ID: `sha256:8c9f8c55fa406aefc1ff88a850e514cdbfa2bce1b88ac232b6a6138f591d2cd5`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:a0a8ee4f8d8ef57101e6929280f63ea91cf29a4c04552619577f3e341142c80f`  
-		Last Modified: Sat, 19 Dec 2026 03:20:10 GMT  
+	-	`sha256:1344e9fe429949dd314457f09eea778dc9df0bc5cbbce599d37b626c9856788a`  
+		Last Modified: Thu, 24 Dec 2026 22:41:22 GMT  
 		Size: 19.0 KB (19029 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:beta-sdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:5b3b9ae2ca707603655cae4a0cb1592f03501735b603947401ab3f7cab187d7f
+$ docker pull dart@sha256:b453397652e9f927f5dc8a4bd32f11cfdd875b713a7d63c470e9ca51c022d3bf
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **302.7 MB (302709941 bytes)**  
+-	Total Size: **302.7 MB (302710154 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:f32ffe08fd6fd240c2453a527ec02dc575fc771e6f8b26579954e22c9d57ea51`
+-	Image ID: `sha256:d98214a08f92dbf99a0e958a6e9962fe593f27558bc1a9d8edbb1164dd070cf4`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:29 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:29 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:29 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:40 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=f94a3570d44ff715772a132f50b602d5250c890e7f5b601b5ad2f8c7e8577c22;             SDK_ARCH="x64";;         armhf)             DART_SHA256=8526f83d863a7fe68603344faf87542fac00f07db24e5d13dc6c748b712987f0;             SDK_ARCH="arm";;         arm64)             DART_SHA256=c9ddbd2c49cc1793a74e59bd76952ce4f9d1e1fbabd862b1df2684f421e50846;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=b41cdde7d56a0511d0a0109e3c014b7946222614a7232c665f1d5adba734df13;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.1.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:41:32 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=d3bf1274ce15c95b141d7bf9f7f94c07805b666a86807f14bf1eae13d55836f2;             SDK_ARCH="x64";;         armhf)             DART_SHA256=bc9dd275f804468d6b99fcab8bb5fb8d5df8e11bf3ea705f57cd6dc57566c1f9;             SDK_ARCH="arm";;         arm64)             DART_SHA256=705deb1aef645ad49d3811d08964fd81c21aa4d2882e97e032e4368b89ce794c;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=4a6a9e88e204d0f3101e074a82d726923e77e0ded85210af4dd03b33fa4c0d1b;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/beta/release/3.15.0-235.2.beta/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1751,41 +2627,41 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:c87439e8ac4784569bb70c98a208f40fb37c8529a21b63d688ae40978f8dc5b6`  
-		Last Modified: Sat, 19 Dec 2026 02:46:08 GMT  
-		Size: 42.3 MB (42333995 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:daeb4f72cb6e8a4060d4da10cb59a210093c145b90b36e43cf5af5c2c898a839`  
-		Last Modified: Sat, 19 Dec 2026 02:46:06 GMT  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:0108e5331e07ad0b2a5cab3c47814b6732f0e1e962658faa8fa76a164489eac0`  
-		Last Modified: Sat, 19 Dec 2026 02:46:11 GMT  
-		Size: 228.5 MB (228529411 bytes)  
+	-	`sha256:ebe4461259d32044c2a7ffcf48e95ff16dc096b4254e3c3c506f74c9bcf337e8`  
+		Last Modified: Thu, 24 Dec 2026 22:42:06 GMT  
+		Size: 228.5 MB (228529644 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:beta-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:dba3a2947dcff926857aa67e9ee1366833d88b3220dd48c7167ea744a5c1bf1f
+$ docker pull dart@sha256:9fc3dcafa7cf0152b0be31b9b69efc96ab84a1a7f184ba5e27261f06dbeacba9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **19.1 KB (19055 bytes)**  
+-	Total Size: **19.1 KB (19057 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:4fbacd218beee7655c5cdf4f3317b7d694694d7b7d842a7f53a725b9f56491ba`
+-	Image ID: `sha256:2d52adf60223c8089d7869c60118233db5138c3214f3fd357df819aa362b13b2`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:bdbafd8b139c9ef9d67837a1c0a42c70ccbfce375af4fa55e21c2d0a9fbf566c`  
-		Last Modified: Sat, 19 Dec 2026 02:46:06 GMT  
-		Size: 19.1 KB (19055 bytes)  
+	-	`sha256:f2f5aa446a02509cc12ddacc20dfce2313dbb579d8c7d3c63f427b4f17ba1cee`  
+		Last Modified: Thu, 24 Dec 2026 22:42:01 GMT  
+		Size: 19.1 KB (19057 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:beta-sdk` - linux; riscv64
@@ -1862,7 +2738,7 @@ $ docker pull dart@sha256:6388b05852cbc4d445187c1f80b0cf4bb58ca0e74b5fbd35dbd213
 ## `dart:latest`
 
 ```console
-$ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8
+$ docker pull dart@sha256:6cf47e3b392f2960c69c59f819fa32e2476745e01ecc22d6e9ceede6b3ae9b45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -1879,30 +2755,30 @@ $ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c2
 ### `dart:latest` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:bd33f8ffcdf162daf663a22f1b323004bce50932590ff287324fa5fc58507d91
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **346.0 MB (345954416 bytes)**  
+-	Total Size: **346.0 MB (345990837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:12 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:24 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1910,70 +2786,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e0cbf9be298d12edafc68c25a9ac85237c608e2a6a21e85b5da6b580869806`  
-		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
-		Size: 42.5 MB (42530016 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b15eba8233e4d4e24fabc1dd85371436615e58ac93055f8d325f9a1c061f6dbd`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 1.9 MB (1866311 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f633273533f0c8cf9da79c5b8f77ce1a09112799c5ac8c392d7a6aa99ad24bd`  
-		Last Modified: Sat, 19 Dec 2026 02:42:00 GMT  
-		Size: 271.6 MB (271628242 bytes)  
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:latest` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:d156500015ccfa9fd70ea3cd6d2f273ec9582332900a7eba8d80bbf32d1e4182
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.6 KB (20615 bytes)**  
+-	Total Size: **20.6 KB (20616 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:848ecda2659e6df49e9afe2a1437f04a60c9a9d5bb1de27b0304a0d9862dea18`
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d71fb8ffb7178494c255451e061fc455c2027297b8e54dca4cec9cfb1970eab`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 20.6 KB (20615 bytes)  
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:latest` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:b6fe269501cdc141502ae90ac86a9968328f93c8f9eac45567608b240bfe949a
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.7 MB (238680453 bytes)**  
+-	Total Size: **238.7 MB (238687384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3e9c0957ffb998c88bda6edd802cf33abaebef9cfc376bbc182cb570c390517`
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:47 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -1981,70 +2857,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aedcd506795179dfac4578faa3796d3e4d958b46c3163f3a511bf6c6129ecdf`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531758 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5a9370bcf5c9237ba8dc65143439bd5afdb54a0bf8adea6ffba7fe7cfcbdc2`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
-		Size: 1.3 MB (1271389 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e9e50ceec00f4a765d12021a5da858722f24a2996b60d01bc175afa427d1d`  
-		Last Modified: Sat, 19 Dec 2026 03:20:13 GMT  
-		Size: 173.5 MB (173528534 bytes)  
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:latest` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:21265c7fda964479727cebfc39dd01ca6232873187195749b8fac311b6c13e24
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a709365547546d0a60a8acc97c0573a824f361f7666918ee365fa93c7891af27`
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b59d6947a75681c37076c60258a95f7b974f2962321a167a1242672edd7532b`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
 		Size: 20.8 KB (20770 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:latest` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:870973deda53f9c75a84f9d6156e4dbbad7e2490c0a1add709c0ed939b3c62b6
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.0 MB (344049938 bytes)**  
+-	Total Size: **344.1 MB (344064466 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b328f646650e3ce4da4c9f458b55d9a8e27178742a2699e0d78ca9d9f8f21bb3`
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:27 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:39 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2052,40 +2928,40 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc92b988aa1e011e34f14cfafcccfef642867ca3f64d93049b60d384559ca242`  
-		Last Modified: Sat, 19 Dec 2026 02:46:12 GMT  
-		Size: 42.3 MB (42333566 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:219a2fcf374403c8d8abad61a585ba32d0590f2191f6b924fedd1158ebe71d4f`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
-		Size: 1.6 MB (1562214 bytes)  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59241754d514d6d3632001edfedac952924e7fb0217f1df1ec7045cb49ce01bc`  
-		Last Modified: Sat, 19 Dec 2026 02:46:16 GMT  
-		Size: 269.9 MB (269869835 bytes)  
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:latest` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:a823e748b3950866578e3b74c2852a0292bc11beb1efb2741fa38f2d6e4d3027
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2c4fc04dc7587e95da7b1bee85797ff6fc7a4e97a268aee1b0554dc4a865ab5`
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b2cc049e79be69115b6b175472443153dc7a182574998b830c2cbd491281dace`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 20.8 KB (20822 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2163,7 +3039,7 @@ $ docker pull dart@sha256:ca804e0fbf73dc72b67e2e0bbd7fdb80c8459e31d651e4ade000e6
 ## `dart:sdk`
 
 ```console
-$ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8
+$ docker pull dart@sha256:6cf47e3b392f2960c69c59f819fa32e2476745e01ecc22d6e9ceede6b3ae9b45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2180,30 +3056,30 @@ $ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c2
 ### `dart:sdk` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:bd33f8ffcdf162daf663a22f1b323004bce50932590ff287324fa5fc58507d91
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **346.0 MB (345954416 bytes)**  
+-	Total Size: **346.0 MB (345990837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:12 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:24 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2211,70 +3087,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e0cbf9be298d12edafc68c25a9ac85237c608e2a6a21e85b5da6b580869806`  
-		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
-		Size: 42.5 MB (42530016 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b15eba8233e4d4e24fabc1dd85371436615e58ac93055f8d325f9a1c061f6dbd`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 1.9 MB (1866311 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f633273533f0c8cf9da79c5b8f77ce1a09112799c5ac8c392d7a6aa99ad24bd`  
-		Last Modified: Sat, 19 Dec 2026 02:42:00 GMT  
-		Size: 271.6 MB (271628242 bytes)  
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:d156500015ccfa9fd70ea3cd6d2f273ec9582332900a7eba8d80bbf32d1e4182
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.6 KB (20615 bytes)**  
+-	Total Size: **20.6 KB (20616 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:848ecda2659e6df49e9afe2a1437f04a60c9a9d5bb1de27b0304a0d9862dea18`
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d71fb8ffb7178494c255451e061fc455c2027297b8e54dca4cec9cfb1970eab`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 20.6 KB (20615 bytes)  
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:sdk` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:b6fe269501cdc141502ae90ac86a9968328f93c8f9eac45567608b240bfe949a
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.7 MB (238680453 bytes)**  
+-	Total Size: **238.7 MB (238687384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3e9c0957ffb998c88bda6edd802cf33abaebef9cfc376bbc182cb570c390517`
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:47 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2282,70 +3158,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aedcd506795179dfac4578faa3796d3e4d958b46c3163f3a511bf6c6129ecdf`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531758 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5a9370bcf5c9237ba8dc65143439bd5afdb54a0bf8adea6ffba7fe7cfcbdc2`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
-		Size: 1.3 MB (1271389 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e9e50ceec00f4a765d12021a5da858722f24a2996b60d01bc175afa427d1d`  
-		Last Modified: Sat, 19 Dec 2026 03:20:13 GMT  
-		Size: 173.5 MB (173528534 bytes)  
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:21265c7fda964479727cebfc39dd01ca6232873187195749b8fac311b6c13e24
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a709365547546d0a60a8acc97c0573a824f361f7666918ee365fa93c7891af27`
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b59d6947a75681c37076c60258a95f7b974f2962321a167a1242672edd7532b`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
 		Size: 20.8 KB (20770 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:sdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:870973deda53f9c75a84f9d6156e4dbbad7e2490c0a1add709c0ed939b3c62b6
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.0 MB (344049938 bytes)**  
+-	Total Size: **344.1 MB (344064466 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b328f646650e3ce4da4c9f458b55d9a8e27178742a2699e0d78ca9d9f8f21bb3`
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:27 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:39 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2353,40 +3229,40 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc92b988aa1e011e34f14cfafcccfef642867ca3f64d93049b60d384559ca242`  
-		Last Modified: Sat, 19 Dec 2026 02:46:12 GMT  
-		Size: 42.3 MB (42333566 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:219a2fcf374403c8d8abad61a585ba32d0590f2191f6b924fedd1158ebe71d4f`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
-		Size: 1.6 MB (1562214 bytes)  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59241754d514d6d3632001edfedac952924e7fb0217f1df1ec7045cb49ce01bc`  
-		Last Modified: Sat, 19 Dec 2026 02:46:16 GMT  
-		Size: 269.9 MB (269869835 bytes)  
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:a823e748b3950866578e3b74c2852a0292bc11beb1efb2741fa38f2d6e4d3027
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2c4fc04dc7587e95da7b1bee85797ff6fc7a4e97a268aee1b0554dc4a865ab5`
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b2cc049e79be69115b6b175472443153dc7a182574998b830c2cbd491281dace`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 20.8 KB (20822 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2464,7 +3340,7 @@ $ docker pull dart@sha256:ca804e0fbf73dc72b67e2e0bbd7fdb80c8459e31d651e4ade000e6
 ## `dart:stable`
 
 ```console
-$ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8
+$ docker pull dart@sha256:6cf47e3b392f2960c69c59f819fa32e2476745e01ecc22d6e9ceede6b3ae9b45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2481,30 +3357,30 @@ $ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c2
 ### `dart:stable` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:bd33f8ffcdf162daf663a22f1b323004bce50932590ff287324fa5fc58507d91
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **346.0 MB (345954416 bytes)**  
+-	Total Size: **346.0 MB (345990837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:12 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:24 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2512,70 +3388,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e0cbf9be298d12edafc68c25a9ac85237c608e2a6a21e85b5da6b580869806`  
-		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
-		Size: 42.5 MB (42530016 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b15eba8233e4d4e24fabc1dd85371436615e58ac93055f8d325f9a1c061f6dbd`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 1.9 MB (1866311 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f633273533f0c8cf9da79c5b8f77ce1a09112799c5ac8c392d7a6aa99ad24bd`  
-		Last Modified: Sat, 19 Dec 2026 02:42:00 GMT  
-		Size: 271.6 MB (271628242 bytes)  
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:stable` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:d156500015ccfa9fd70ea3cd6d2f273ec9582332900a7eba8d80bbf32d1e4182
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.6 KB (20615 bytes)**  
+-	Total Size: **20.6 KB (20616 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:848ecda2659e6df49e9afe2a1437f04a60c9a9d5bb1de27b0304a0d9862dea18`
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d71fb8ffb7178494c255451e061fc455c2027297b8e54dca4cec9cfb1970eab`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 20.6 KB (20615 bytes)  
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:stable` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:b6fe269501cdc141502ae90ac86a9968328f93c8f9eac45567608b240bfe949a
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.7 MB (238680453 bytes)**  
+-	Total Size: **238.7 MB (238687384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3e9c0957ffb998c88bda6edd802cf33abaebef9cfc376bbc182cb570c390517`
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:47 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2583,70 +3459,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aedcd506795179dfac4578faa3796d3e4d958b46c3163f3a511bf6c6129ecdf`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531758 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5a9370bcf5c9237ba8dc65143439bd5afdb54a0bf8adea6ffba7fe7cfcbdc2`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
-		Size: 1.3 MB (1271389 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e9e50ceec00f4a765d12021a5da858722f24a2996b60d01bc175afa427d1d`  
-		Last Modified: Sat, 19 Dec 2026 03:20:13 GMT  
-		Size: 173.5 MB (173528534 bytes)  
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:stable` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:21265c7fda964479727cebfc39dd01ca6232873187195749b8fac311b6c13e24
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a709365547546d0a60a8acc97c0573a824f361f7666918ee365fa93c7891af27`
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b59d6947a75681c37076c60258a95f7b974f2962321a167a1242672edd7532b`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
 		Size: 20.8 KB (20770 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:stable` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:870973deda53f9c75a84f9d6156e4dbbad7e2490c0a1add709c0ed939b3c62b6
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.0 MB (344049938 bytes)**  
+-	Total Size: **344.1 MB (344064466 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b328f646650e3ce4da4c9f458b55d9a8e27178742a2699e0d78ca9d9f8f21bb3`
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:27 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:39 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2654,40 +3530,40 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc92b988aa1e011e34f14cfafcccfef642867ca3f64d93049b60d384559ca242`  
-		Last Modified: Sat, 19 Dec 2026 02:46:12 GMT  
-		Size: 42.3 MB (42333566 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:219a2fcf374403c8d8abad61a585ba32d0590f2191f6b924fedd1158ebe71d4f`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
-		Size: 1.6 MB (1562214 bytes)  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59241754d514d6d3632001edfedac952924e7fb0217f1df1ec7045cb49ce01bc`  
-		Last Modified: Sat, 19 Dec 2026 02:46:16 GMT  
-		Size: 269.9 MB (269869835 bytes)  
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:stable` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:a823e748b3950866578e3b74c2852a0292bc11beb1efb2741fa38f2d6e4d3027
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2c4fc04dc7587e95da7b1bee85797ff6fc7a4e97a268aee1b0554dc4a865ab5`
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b2cc049e79be69115b6b175472443153dc7a182574998b830c2cbd491281dace`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 20.8 KB (20822 bytes)  
 		MIME: application/vnd.in-toto+json
 
@@ -2765,7 +3641,7 @@ $ docker pull dart@sha256:ca804e0fbf73dc72b67e2e0bbd7fdb80c8459e31d651e4ade000e6
 ## `dart:stable-sdk`
 
 ```console
-$ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c28ed6c7efd8
+$ docker pull dart@sha256:6cf47e3b392f2960c69c59f819fa32e2476745e01ecc22d6e9ceede6b3ae9b45
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -2782,30 +3658,30 @@ $ docker pull dart@sha256:a13cce24105ed39b6d44637815dada6c8ac9e8cb977f91597a18c2
 ### `dart:stable-sdk` - linux; amd64
 
 ```console
-$ docker pull dart@sha256:bd33f8ffcdf162daf663a22f1b323004bce50932590ff287324fa5fc58507d91
+$ docker pull dart@sha256:f5d6a19407db353f7e7413e1913dd57952ed3799085de01f433c8b1a8a6a3dc7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **346.0 MB (345954416 bytes)**  
+-	Total Size: **346.0 MB (345990837 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b71b742826147a82be647d88856547200bc8dc9544bd0d98b45e9ec06065a638`
+-	Image ID: `sha256:8901b4b73d1fd1368e91dd442d8be8e0770b1ad3e38543840e1c2ebc6cfe146c`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'amd64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:41:12 GMT
+# Thu, 24 Dec 2026 22:38:54 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:41:13 GMT
+# Thu, 24 Dec 2026 22:38:55 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:41:24 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:39:06 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2813,70 +3689,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:39 GMT  
 		Size: 29.9 MB (29929815 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:13e0cbf9be298d12edafc68c25a9ac85237c608e2a6a21e85b5da6b580869806`  
-		Last Modified: Sat, 19 Dec 2026 02:41:56 GMT  
-		Size: 42.5 MB (42530016 bytes)  
+	-	`sha256:55052bf2b529bf960ef20419549c08077fafdb6650d439564743958040dddfc3`  
+		Last Modified: Thu, 24 Dec 2026 22:39:44 GMT  
+		Size: 42.5 MB (42530142 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:b15eba8233e4d4e24fabc1dd85371436615e58ac93055f8d325f9a1c061f6dbd`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 1.9 MB (1866311 bytes)  
+	-	`sha256:718d89616f2c6eb73417fcecc352d5a6a45b4ff4279b8ed36d3423a522da8e69`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 1.9 MB (1866306 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9f633273533f0c8cf9da79c5b8f77ce1a09112799c5ac8c392d7a6aa99ad24bd`  
-		Last Modified: Sat, 19 Dec 2026 02:42:00 GMT  
-		Size: 271.6 MB (271628242 bytes)  
+	-	`sha256:ace32e6b8abbdf6275076a9d0a4d68c42c9ace98a7ddfcc804a52c03c93ab654`  
+		Last Modified: Thu, 24 Dec 2026 22:39:48 GMT  
+		Size: 271.7 MB (271664542 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:stable-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:d156500015ccfa9fd70ea3cd6d2f273ec9582332900a7eba8d80bbf32d1e4182
+$ docker pull dart@sha256:6bdb326a33d205d90854d1766481710e7a97f4a6740cb3fdfadadc89cd40d383
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **20.6 KB (20615 bytes)**  
+-	Total Size: **20.6 KB (20616 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:848ecda2659e6df49e9afe2a1437f04a60c9a9d5bb1de27b0304a0d9862dea18`
+-	Image ID: `sha256:c8e5edb5e6954fe0e7300acf5afbbd520b8c882d8cf3f267b35bb9061ae69e66`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:5d71fb8ffb7178494c255451e061fc455c2027297b8e54dca4cec9cfb1970eab`  
-		Last Modified: Sat, 19 Dec 2026 02:41:54 GMT  
-		Size: 20.6 KB (20615 bytes)  
+	-	`sha256:9f40cc8be11a7d0117dd721bd1d68b25882a3612d4d6bb0dba8f9ab03a608946`  
+		Last Modified: Thu, 24 Dec 2026 22:39:42 GMT  
+		Size: 20.6 KB (20616 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:stable-sdk` - linux; arm variant v7
 
 ```console
-$ docker pull dart@sha256:b6fe269501cdc141502ae90ac86a9968328f93c8f9eac45567608b240bfe949a
+$ docker pull dart@sha256:b4e37648301af838972ebd5eda2440ccc3bdb0914238915ffea5d984789312a9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **238.7 MB (238680453 bytes)**  
+-	Total Size: **238.7 MB (238687384 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d3e9c0957ffb998c88bda6edd802cf33abaebef9cfc376bbc182cb570c390517`
+-	Image ID: `sha256:cee67718c810246356c2b56b91a3448419571bda4b8cc9cedadaa84d7af70cc3`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'armhf' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:12 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 03:19:39 GMT
+# Thu, 24 Dec 2026 22:40:13 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 03:19:47 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:21 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2884,70 +3760,70 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:15:40 GMT  
 		Size: 26.3 MB (26348740 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:5aedcd506795179dfac4578faa3796d3e4d958b46c3163f3a511bf6c6129ecdf`  
-		Last Modified: Sat, 19 Dec 2026 03:20:11 GMT  
-		Size: 37.5 MB (37531758 bytes)  
+	-	`sha256:c3268acdbc7db8f53c277aba41b8c53b8e3d4a33ba8442f4c25b996c2c0485bc`  
+		Last Modified: Thu, 24 Dec 2026 22:40:44 GMT  
+		Size: 37.5 MB (37531766 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:9c5a9370bcf5c9237ba8dc65143439bd5afdb54a0bf8adea6ffba7fe7cfcbdc2`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
-		Size: 1.3 MB (1271389 bytes)  
+	-	`sha256:6e18ad25374d72a5a2a84f11514fb3a0e728d183912362af32c4716cde3c5149`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
+		Size: 1.3 MB (1271394 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:6a2e9e50ceec00f4a765d12021a5da858722f24a2996b60d01bc175afa427d1d`  
-		Last Modified: Sat, 19 Dec 2026 03:20:13 GMT  
-		Size: 173.5 MB (173528534 bytes)  
+	-	`sha256:67176a23aed2052d7cabdf1f4f6058c4635c7d2e1d634984aa34fb9e89c499b6`  
+		Last Modified: Thu, 24 Dec 2026 22:40:47 GMT  
+		Size: 173.5 MB (173535452 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:stable-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:21265c7fda964479727cebfc39dd01ca6232873187195749b8fac311b6c13e24
+$ docker pull dart@sha256:8d2f87257ca72cd2c2b799a1579726fb145153963d18af9d240144d6b713a5a7
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20770 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a709365547546d0a60a8acc97c0573a824f361f7666918ee365fa93c7891af27`
+-	Image ID: `sha256:b6cc814c00fc93299f0d4c028f4fefe379b0d7c4c29c767a95596abc0cecc81b`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:6b59d6947a75681c37076c60258a95f7b974f2962321a167a1242672edd7532b`  
-		Last Modified: Sat, 19 Dec 2026 03:20:09 GMT  
+	-	`sha256:89f26d7b4b2270618b88022b22a771e448d2e5088ebaabfb7798700b47bf442d`  
+		Last Modified: Thu, 24 Dec 2026 22:40:43 GMT  
 		Size: 20.8 KB (20770 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `dart:stable-sdk` - linux; arm64 variant v8
 
 ```console
-$ docker pull dart@sha256:870973deda53f9c75a84f9d6156e4dbbad7e2490c0a1add709c0ed939b3c62b6
+$ docker pull dart@sha256:4e46ae73d416652f8ec9a33db08e0910c33f977ba25228dfff829359a953b962
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **344.0 MB (344049938 bytes)**  
+-	Total Size: **344.1 MB (344064466 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:b328f646650e3ce4da4c9f458b55d9a8e27178742a2699e0d78ca9d9f8f21bb3`
+-	Image ID: `sha256:c3bf222683881bdc1bc2d40a25fee96d5095e2df46329b15d83cea00832862a0`
 -	Default Command: `["bash"]`
 
 ```dockerfile
 # Fri, 18 Dec 2026 00:00:00 GMT
 RUN # debian.sh --arch 'arm64' out/ 'trixie' '@1797552000'
-# Sat, 19 Dec 2026 02:45:27 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     apt-get update;     apt-get install -y --no-install-recommends         ca-certificates         curl         dnsutils         git         openssh-client         unzip     ;     rm -rf /var/lib/apt/lists/* # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             TRIPLET="x86_64-linux-gnu" ;             FILES="/lib64/ld-linux-x86-64.so.2" ;;         armhf)             TRIPLET="arm-linux-gnueabihf" ;             FILES="/lib/ld-linux-armhf.so.3                 /lib/arm-linux-gnueabihf/ld-linux-armhf.so.3";;         arm64)             TRIPLET="aarch64-linux-gnu" ;             FILES="/lib/ld-linux-aarch64.so.1                 /lib/aarch64-linux-gnu/ld-linux-aarch64.so.1" ;;         riscv64)             TRIPLET="riscv64-linux-gnu" ;             FILES="/lib/ld-linux-riscv64-lp64d.so.1                 /lib/riscv64-linux-gnu/ld-linux-riscv64-lp64d.so.1" ;;         *)             echo "Unsupported architecture" ;             exit 5;;     esac;     FILES="$FILES         /etc/nsswitch.conf         /etc/ssl/certs         /usr/share/ca-certificates         /lib/$TRIPLET/libc.so.6         /lib/$TRIPLET/libdl.so.2         /lib/$TRIPLET/libm.so.6         /lib/$TRIPLET/libnss_dns.so.2         /lib/$TRIPLET/libpthread.so.0         /lib/$TRIPLET/libresolv.so.2         /lib/$TRIPLET/librt.so.1";     for f in $FILES; do         dir=$(dirname "$f");         mkdir -p "/runtime$dir";         cp --archive --link --dereference --no-target-directory "$f" "/runtime$f";     done # buildkit
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV DART_SDK=/usr/lib/dart
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 ENV PATH=/usr/lib/dart/bin:/root/.pub-cache/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Sat, 19 Dec 2026 02:45:28 GMT
+# Thu, 24 Dec 2026 22:40:26 GMT
 WORKDIR /root
-# Sat, 19 Dec 2026 02:45:39 GMT
-RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=182f6749b1e8c5e3dd7befbed531e0ef99b63f6880b4caba99f6719b503d5070;             SDK_ARCH="x64";;         armhf)             DART_SHA256=ccdb79e8c7dbee7abbed2b89c273b4a31404e25e815be7a32a452a754d8053fe;             SDK_ARCH="arm";;         arm64)             DART_SHA256=be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.4/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
+# Thu, 24 Dec 2026 22:40:38 GMT
+RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)             DART_SHA256=a3adc63537fd9b84a3cc53bd3efff002f9360afb73ca9da6c43e1295e1b1051c;             SDK_ARCH="x64";;         armhf)             DART_SHA256=2d9b9631fff0ff097062bdfbea1c5bfb90105edbe36ba680663bf80c4998af21;             SDK_ARCH="arm";;         arm64)             DART_SHA256=7558b59d3e4c1155a18227a57cbeef7d03169037cb56c08a7e09dca0b80bf8f5;             SDK_ARCH="arm64";;         riscv64)             DART_SHA256=2bbb6e1cb57fd491a9034af2bc9c81dc8c35aed76f05db4b1adc8b078482f598;             SDK_ARCH="riscv64";;     esac;     SDK="dartsdk-linux-${SDK_ARCH}-release.zip";     BASEURL="https://storage.googleapis.com/dart-archive/channels";     URL="$BASEURL/stable/release/3.14.5/sdk/$SDK";     echo "SDK: $URL" >> dart_setup.log ;     curl -fLO "$URL";     echo "$DART_SHA256 *$SDK"         | sha256sum --check --status --strict -;     unzip "$SDK" && mv dart-sdk "$DART_SDK" && rm "$SDK"         && chmod 755 "$DART_SDK" && chmod 755 "$DART_SDK/bin"; # buildkit
 ```
 
 -	Layers:
@@ -2955,40 +3831,40 @@ RUN set -eux;     case "$(dpkg --print-architecture)" in         amd64)         
 		Last Modified: Sat, 19 Dec 2026 01:16:50 GMT  
 		Size: 30.3 MB (30284291 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:dc92b988aa1e011e34f14cfafcccfef642867ca3f64d93049b60d384559ca242`  
-		Last Modified: Sat, 19 Dec 2026 02:46:12 GMT  
-		Size: 42.3 MB (42333566 bytes)  
+	-	`sha256:84e25487672435abcbe085e708fbd3ba9d87dfdaa001855bceccc032c454560c`  
+		Last Modified: Thu, 24 Dec 2026 22:41:12 GMT  
+		Size: 42.3 MB (42333975 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:219a2fcf374403c8d8abad61a585ba32d0590f2191f6b924fedd1158ebe71d4f`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
-		Size: 1.6 MB (1562214 bytes)  
+	-	`sha256:474efaf7558407d1d2c966c8896f068f4375ad5506a06e96d8e1b1f1f5d0bbec`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
+		Size: 1.6 MB (1562212 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 	-	`sha256:4f4fb700ef54461cfa02571ae0db9a0dc1e0cdb5577484a6d75e68dc38e8acc1`  
 		Last Modified: Tue, 07 Mar 2017 15:01:14 GMT  
 		Size: 32.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:59241754d514d6d3632001edfedac952924e7fb0217f1df1ec7045cb49ce01bc`  
-		Last Modified: Sat, 19 Dec 2026 02:46:16 GMT  
-		Size: 269.9 MB (269869835 bytes)  
+	-	`sha256:d65953b22439fd8c8ebf37fb9b17287985671e4b749432630dd6d0b1d0eb58d3`  
+		Last Modified: Thu, 24 Dec 2026 22:41:15 GMT  
+		Size: 269.9 MB (269883956 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `dart:stable-sdk` - unknown; unknown
 
 ```console
-$ docker pull dart@sha256:a823e748b3950866578e3b74c2852a0292bc11beb1efb2741fa38f2d6e4d3027
+$ docker pull dart@sha256:b37d8e9d368ab2868c96c612e24136de7394eaae09b16759de72890dcb8edac5
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
 -	Total Size: **20.8 KB (20822 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:d2c4fc04dc7587e95da7b1bee85797ff6fc7a4e97a268aee1b0554dc4a865ab5`
+-	Image ID: `sha256:efde6e9ccbb8bf6c378b81871be1b949c41396d61983e481d5bb5a011651ee63`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:b2cc049e79be69115b6b175472443153dc7a182574998b830c2cbd491281dace`  
-		Last Modified: Sat, 19 Dec 2026 02:46:10 GMT  
+	-	`sha256:fceed36d53a7f7b1d57db94bc429d650c5cc2c5566fb9406aa5e687262fcd48f`  
+		Last Modified: Thu, 24 Dec 2026 22:41:10 GMT  
 		Size: 20.8 KB (20822 bytes)  
 		MIME: application/vnd.in-toto+json
 
