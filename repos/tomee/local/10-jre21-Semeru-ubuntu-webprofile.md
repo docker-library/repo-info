@@ -2,9 +2,9 @@
 
 ## Docker Metadata
 
-- Image ID: `sha256:7fbc28cef28a0f0d26fc41943c6296d3ea2dbbad270148bd910ab261a4151df5`
-- Created: `2026-12-16T04:07:15.182081408Z`
-- Virtual Size: ~ 390.06 Mb  
+- Image ID: `sha256:037a05d4e616818965683a9ce65c0af0f63c28df4284aabb9abad0e8a9adf98f`
+- Created: `2026-12-22T02:18:57.706354252Z`
+- Virtual Size: ~ 390.04 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Command: `["catalina.sh","run"]`
@@ -13,7 +13,7 @@
   - `LANG=en_US.UTF-8`
   - `LANGUAGE=en_US:en`
   - `LC_ALL=en_US.UTF-8`
-  - `JAVA_VERSION=21.0.13.0`
+  - `JAVA_VERSION=21.0.13.10`
   - `JAVA_HOME=/opt/java/openjdk`
   - `JAVA_TOOL_OPTIONS=-XX:+IgnoreUnrecognizedVMOptions -XX:+PortableSharedCache -XX:+IdleTuningGcOnIdle -Xshareclasses:name=openj9_system_scc,cacheDir=/opt/java/.scc,readonly,nonFatal`
   - `TOMEE_VER=10.3.0`
@@ -281,12 +281,12 @@ $ apt-get source -qq --print-uris coreutils=8.32-4.1ubuntu1.4
 'http://archive.ubuntu.com/ubuntu/pool/main/c/coreutils/coreutils_8.32-4.1ubuntu1.4.dsc' coreutils_8.32-4.1ubuntu1.4.dsc 2027 SHA512:cc0b47976933acc36010800551bfd9ce8808582176e1ae2e611e70ead70bdf4e5cd5ac725acb7aee4a47b5c668875084742e28d66b0619f24b75c6a421fb3fed
 ```
 
-### `dpkg` source package: `curl=7.81.0-1ubuntu1.30`
+### `dpkg` source package: `curl=7.81.0-1ubuntu1.32`
 
 Binary Packages:
 
-- `curl=7.81.0-1ubuntu1.30`
-- `libcurl4:amd64=7.81.0-1ubuntu1.30`
+- `curl=7.81.0-1ubuntu1.32`
+- `libcurl4:amd64=7.81.0-1ubuntu1.32`
 
 Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl4/copyright`)
 
@@ -297,9 +297,15 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `other`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris curl=7.81.0-1ubuntu1.32
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz' curl_7.81.0.orig.tar.gz 4188040 SHA512:e3084f0fa083f7f93eac923edbfdddb5fd0a372b94673ba9d4427a2b95508898c15ecdf63b99a1c1f6cf3215e27b06cbaa2b7073df038d43b362e586f92495d3
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz.asc' curl_7.81.0.orig.tar.gz.asc 488 SHA512:92bc5ede831551285d67b03abe8400c609ad31c9d33e324ee5c41b92dd5c2a0245a09a396bd76807b3e44bcfef944b1e16ac266264f7b85d27cc1c072a6e82bd
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.32.debian.tar.xz' curl_7.81.0-1ubuntu1.32.debian.tar.xz 119148 SHA512:b2437ad10bbd89c3e61da2b8ad6a8928a6e2ee8761a2298aa78a343b0cf2c1f9783791088f450244ec29267d01df6d1f1acf2cdf3f579e05322ab2c131f11716
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.32.dsc' curl_7.81.0-1ubuntu1.32.dsc 3172 SHA512:6639947c1a9440d586d59bfb8c05e109fb9bbab58586dea6c6d0b7325183ad2036c3ad85e915d83922e4f64319a1b89120722d30d378afabeeb6e7c9f5a4e573
+```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.27+dfsg2-3ubuntu1.4`
 
@@ -494,14 +500,9 @@ Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`)
 
 - `MIT`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris expat=2.4.7-1ubuntu0.13
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7.orig.tar.gz' expat_2.4.7.orig.tar.gz 8316374 SHA512:91bc9792c4ba1d0ad835f633d8cfa62130692f48308eea8932ec5e13a01542120561b0f255b4adc58b1adae6f83632cbabf428b5b5c0d2ac6de542478a951232
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.13.debian.tar.xz' expat_2.4.7-1ubuntu0.13.debian.tar.xz 86088 SHA512:08932fcb4640a9cad1c29eeed59640c22127407f97f4347ec0e7ac81e65f9689c3fed5ade160128362db1d2c648f33228bf7ace083c2ed96882db1151ceeee44
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.13.dsc' expat_2.4.7-1ubuntu0.13.dsc 2100 SHA512:9cca46d2e6a6fbc79a16a0ac2c9bfde27fa23977487b5833ec93b2a5302fdd7dc1f89304add4e36c0b196282ab9bc440c94b2027afc0380669cdeb1ea7351bf8
-```
 
 ### `dpkg` source package: `findutils=4.8.0-1ubuntu3`
 
@@ -640,15 +641,9 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `GPL-2`
 - `LGPL-2.1`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris glibc=2.35-0ubuntu3.19
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz' glibc_2.35.orig.tar.xz 18165952 SHA512:e7336ce27561be5d7c217832a1136fb327e057bd8d3f92925b35c97e3e9f9e486948b5a1e03e5e4090772ef06437a074d10b82e68f17f1ad8f22077ee39e1b66
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz.asc' glibc_2.35.orig.tar.xz.asc 833 SHA512:2a1c152511dac05f9b4e48f7e7a6b59dbf2d8b71fea54f128173113357be26e86216e13c9865f617049e6858396a221a5abc704f65a786b22453945fd80265e9
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.debian.tar.xz' glibc_2.35-0ubuntu3.19.debian.tar.xz 988084 SHA512:2201e38d7070d22456e04b6b24d0477644a14ff0f15f6625d2e48c8427ec38fc68a5a7286e59d164dd686ecaa2803b543276343498b20d61539eaa19a1b5a241
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.dsc' glibc_2.35-0ubuntu3.19.dsc 8888 SHA512:85f0255ebc9b4c96bbc297c9fa65be4b8f37b8e956af4149d128d0a1c3dd55c414ea50be5ffc368ed7d68c65fdd4636d00b5562c6b47d7981f0410be8da46f12
-```
 
 ### `dpkg` source package: `gmp=2:6.2.1+dfsg-3ubuntu1`
 
