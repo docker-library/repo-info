@@ -991,15 +991,9 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 - `Univ-Coimbra`
 - `public-domain`
 
-Source:
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
 
-```console
-$ apt-get source -qq --print-uris glibc=2.43-2ubuntu2.8
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz' glibc_2.43.orig.tar.xz 20297012 SHA512:25765f86bf54a22fc69dd13023ec9be59bd7e1f9d6ea1630cf21851898df2043bb8a01538c4b5fdd06495d0163289362b0768b391b0617f709b89a777168291c
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43.orig.tar.xz.asc' glibc_2.43.orig.tar.xz.asc 1018 SHA512:6e26f0edee146710bcb73c3890c455e8b479009f99d284c43ea695b73bfe45e4ba47d1460300ce8c7496689b0c21a1c77e6359e005957973648b86755160c8f5
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.8.debian.tar.xz' glibc_2.43-2ubuntu2.8.debian.tar.xz 556116 SHA512:eea3613eae9350b29819b5787045fc469a8db0545c6a7776417a9a2bd0aa719aac12953646173a276983181ecd5e4f2a00c15de76085a72441a0c0802cbaa058
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.43-2ubuntu2.8.dsc' glibc_2.43-2ubuntu2.8.dsc 9078 SHA512:327154af5b59b36cc613a366a1e497c81ba42dcd8f3da235d798a3abd5765841993617773793444c74badbf4e801108fbe03e6240754fd166e1e02994e8f3ec7
-```
 
 ### `dpkg` source package: `gmp=2:6.3.0+dfsg-5ubuntu2`
 
@@ -2546,9 +2540,9 @@ Source:
 
 ```console
 $ apt-get source -qq --print-uris linux=7.0.0-48.48
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0.orig.tar.gz' linux_7.0.0.orig.tar.gz 254937830 SHA512:d7906686b560bf771c919278f44285e0d646baf20e7a794b17a1759b49c122d373bdfe2069fbe0baa5b57fe49d5b7eb534939cd3cce4ca71d975d1ed1551587a
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-48.48.diff.gz' linux_7.0.0-48.48.diff.gz 7511720 SHA512:0401097468261acc7c4557d48c2fb31a07b276d6208f50251a474247c0ee060bf372d13e451699c3b73ab6e99a9e937ce00bdb0b48ca53dccd4e123d8011066f
-'http://archive.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-48.48.dsc' linux_7.0.0-48.48.dsc 7845 SHA512:c6dc9c67f24453787e0870cffa701ef19e56990e5fdcdbcad4001e31904966577ae81553220a24988fcac88324123ef721c8c8552289a75b2abfa95711da4110
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0.orig.tar.gz' linux_7.0.0.orig.tar.gz 254937830 SHA512:d7906686b560bf771c919278f44285e0d646baf20e7a794b17a1759b49c122d373bdfe2069fbe0baa5b57fe49d5b7eb534939cd3cce4ca71d975d1ed1551587a
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-48.48.diff.gz' linux_7.0.0-48.48.diff.gz 7511720 SHA512:0401097468261acc7c4557d48c2fb31a07b276d6208f50251a474247c0ee060bf372d13e451699c3b73ab6e99a9e937ce00bdb0b48ca53dccd4e123d8011066f
+'http://security.ubuntu.com/ubuntu/pool/main/l/linux/linux_7.0.0-48.48.dsc' linux_7.0.0-48.48.dsc 7845 SHA512:c6dc9c67f24453787e0870cffa701ef19e56990e5fdcdbcad4001e31904966577ae81553220a24988fcac88324123ef721c8c8552289a75b2abfa95711da4110
 ```
 
 ### `dpkg` source package: `lz4=1.10.0-8`
