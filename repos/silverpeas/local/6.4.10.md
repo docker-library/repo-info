@@ -1,9 +1,9 @@
-# `silverpeas:6.4.9`
+# `silverpeas:6.4.10`
 
 ## Docker Metadata
 
-- Image ID: `sha256:dc168e67530a7e3a1e665994afba33265f7d6334a38e603e0ede3970a12e0d5a`
-- Created: `2026-12-17T00:43:56.685394717Z`
+- Image ID: `sha256:bc3a6c80c80f8b9cb5d8dfd27b9ec4d57b404a85a31dbfa1cddc4c13ad14efa0`
+- Created: `2026-12-24T22:33:41.91598798Z`
 - Virtual Size: ~ 2.87 Gb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
@@ -18,15 +18,15 @@
   - `JAVA_HOME=/docker-java-home`
   - `SILVERPEAS_HOME=/opt/silverpeas`
   - `JBOSS_HOME=/opt/wildfly`
-  - `SILVERPEAS_VERSION=6.4.9`
+  - `SILVERPEAS_VERSION=6.4.10`
   - `WILDFLY_VERSION=26.1.3`
 - Labels:
   - `build=1`
-  - `description=Image to install and to run Silverpeas 6.4.9`
-  - `name=Silverpeas 6.4.9`
+  - `description=Image to install and to run Silverpeas 6.4.10`
+  - `name=Silverpeas 6.4.10`
   - `org.opencontainers.image.version=22.04`
   - `vendor=Silverpeas`
-  - `version=6.4.9`
+  - `version=6.4.10`
 
 ## `dpkg` (`.deb`-based packages)
 
@@ -570,13 +570,13 @@ $ apt-get source -qq --print-uris cups=2.4.1op1-1ubuntu4.24
 'http://archive.ubuntu.com/ubuntu/pool/main/c/cups/cups_2.4.1op1-1ubuntu4.24.dsc' cups_2.4.1op1-1ubuntu4.24.dsc 3139 SHA512:d76269c3de71b46d4b1c9e98eb45545211705582528413c40479396b59aa9b335c0bc2d54a2a7f2fc5e05dec584749ed616fe3060e4dfd6ed0c8e9f9320c13ca
 ```
 
-### `dpkg` source package: `curl=7.81.0-1ubuntu1.30`
+### `dpkg` source package: `curl=7.81.0-1ubuntu1.32`
 
 Binary Packages:
 
-- `curl=7.81.0-1ubuntu1.30`
-- `libcurl3-gnutls:amd64=7.81.0-1ubuntu1.30`
-- `libcurl4:amd64=7.81.0-1ubuntu1.30`
+- `curl=7.81.0-1ubuntu1.32`
+- `libcurl3-gnutls:amd64=7.81.0-1ubuntu1.32`
+- `libcurl4:amd64=7.81.0-1ubuntu1.32`
 
 Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl3-gnutls/copyright`, `/usr/share/doc/libcurl4/copyright`)
 
@@ -587,9 +587,15 @@ Licenses: (parsed from: `/usr/share/doc/curl/copyright`, `/usr/share/doc/libcurl
 - `other`
 - `public-domain`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris curl=7.81.0-1ubuntu1.32
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz' curl_7.81.0.orig.tar.gz 4188040 SHA512:e3084f0fa083f7f93eac923edbfdddb5fd0a372b94673ba9d4427a2b95508898c15ecdf63b99a1c1f6cf3215e27b06cbaa2b7073df038d43b362e586f92495d3
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0.orig.tar.gz.asc' curl_7.81.0.orig.tar.gz.asc 488 SHA512:92bc5ede831551285d67b03abe8400c609ad31c9d33e324ee5c41b92dd5c2a0245a09a396bd76807b3e44bcfef944b1e16ac266264f7b85d27cc1c072a6e82bd
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.32.debian.tar.xz' curl_7.81.0-1ubuntu1.32.debian.tar.xz 119148 SHA512:b2437ad10bbd89c3e61da2b8ad6a8928a6e2ee8761a2298aa78a343b0cf2c1f9783791088f450244ec29267d01df6d1f1acf2cdf3f579e05322ab2c131f11716
+'http://archive.ubuntu.com/ubuntu/pool/main/c/curl/curl_7.81.0-1ubuntu1.32.dsc' curl_7.81.0-1ubuntu1.32.dsc 3172 SHA512:6639947c1a9440d586d59bfb8c05e109fb9bbab58586dea6c6d0b7325183ad2036c3ad85e915d83922e4f64319a1b89120722d30d378afabeeb6e7c9f5a4e573
+```
 
 ### `dpkg` source package: `cyrus-sasl2=2.1.27+dfsg2-3ubuntu1.4`
 
@@ -865,11 +871,11 @@ $ apt-get source -qq --print-uris elfutils=0.186-1ubuntu0.2
 'http://archive.ubuntu.com/ubuntu/pool/main/e/elfutils/elfutils_0.186-1ubuntu0.2.dsc' elfutils_0.186-1ubuntu0.2.dsc 3308 SHA512:f7cb60d9138ae069e79be41f2909188352a2cd4fff32788e2ed24052e4c46eb75957e3c64a60efb9de23b423c3e848cb991b8b087bced1818c8490787fb956e7
 ```
 
-### `dpkg` source package: `expat=2.4.7-1ubuntu0.13`
+### `dpkg` source package: `expat=2.4.7-1ubuntu0.14`
 
 Binary Packages:
 
-- `libexpat1:amd64=2.4.7-1ubuntu0.13`
+- `libexpat1:amd64=2.4.7-1ubuntu0.14`
 
 Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`)
 
@@ -878,10 +884,10 @@ Licenses: (parsed from: `/usr/share/doc/libexpat1/copyright`)
 Source:
 
 ```console
-$ apt-get source -qq --print-uris expat=2.4.7-1ubuntu0.13
+$ apt-get source -qq --print-uris expat=2.4.7-1ubuntu0.14
 'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7.orig.tar.gz' expat_2.4.7.orig.tar.gz 8316374 SHA512:91bc9792c4ba1d0ad835f633d8cfa62130692f48308eea8932ec5e13a01542120561b0f255b4adc58b1adae6f83632cbabf428b5b5c0d2ac6de542478a951232
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.13.debian.tar.xz' expat_2.4.7-1ubuntu0.13.debian.tar.xz 86088 SHA512:08932fcb4640a9cad1c29eeed59640c22127407f97f4347ec0e7ac81e65f9689c3fed5ade160128362db1d2c648f33228bf7ace083c2ed96882db1151ceeee44
-'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.13.dsc' expat_2.4.7-1ubuntu0.13.dsc 2100 SHA512:9cca46d2e6a6fbc79a16a0ac2c9bfde27fa23977487b5833ec93b2a5302fdd7dc1f89304add4e36c0b196282ab9bc440c94b2027afc0380669cdeb1ea7351bf8
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.14.debian.tar.xz' expat_2.4.7-1ubuntu0.14.debian.tar.xz 89044 SHA512:037f948b040629bb0d7c741d7bf1cc7bb4c7b738b95b5bc1e289eb705304ab9012eacbd4940f5f59380272fd28946239f28dd768d502ecb966807cd996633bb5
+'http://archive.ubuntu.com/ubuntu/pool/main/e/expat/expat_2.4.7-1ubuntu0.14.dsc' expat_2.4.7-1ubuntu0.14.dsc 2100 SHA512:ffca394a2010b19bf3ed91c80e12eda19fe839f59fec2440db774dfcb508f537fac2f20680300882c33c26cc88ee0a3c9d5b85dcf84c4993c5120c3f0814c691
 ```
 
 ### `dpkg` source package: `ffmpeg=7:4.4.2-0ubuntu0.22.04.1`
@@ -1285,9 +1291,24 @@ Binary Packages:
 
 - `libc-bin=2.35-0ubuntu3.19`
 - `libc6:amd64=2.35-0ubuntu3.19`
-- `locales=2.35-0ubuntu3.19`
 
-Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc6/copyright`, `/usr/share/doc/locales/copyright`)
+Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/libc6/copyright`)
+
+- `GFDL-1.3`
+- `GPL-2`
+- `LGPL-2.1`
+
+**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
+This is *usually* due to a new package version being released and the old version being removed.
+
+
+### `dpkg` source package: `glibc=2.35-0ubuntu3.20`
+
+Binary Packages:
+
+- `locales=2.35-0ubuntu3.20`
+
+Licenses: (parsed from: `/usr/share/doc/locales/copyright`)
 
 - `GFDL-1.3`
 - `GPL-2`
@@ -1296,11 +1317,11 @@ Licenses: (parsed from: `/usr/share/doc/libc-bin/copyright`, `/usr/share/doc/lib
 Source:
 
 ```console
-$ apt-get source -qq --print-uris glibc=2.35-0ubuntu3.19
+$ apt-get source -qq --print-uris glibc=2.35-0ubuntu3.20
 'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz' glibc_2.35.orig.tar.xz 18165952 SHA512:e7336ce27561be5d7c217832a1136fb327e057bd8d3f92925b35c97e3e9f9e486948b5a1e03e5e4090772ef06437a074d10b82e68f17f1ad8f22077ee39e1b66
 'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35.orig.tar.xz.asc' glibc_2.35.orig.tar.xz.asc 833 SHA512:2a1c152511dac05f9b4e48f7e7a6b59dbf2d8b71fea54f128173113357be26e86216e13c9865f617049e6858396a221a5abc704f65a786b22453945fd80265e9
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.debian.tar.xz' glibc_2.35-0ubuntu3.19.debian.tar.xz 988084 SHA512:2201e38d7070d22456e04b6b24d0477644a14ff0f15f6625d2e48c8427ec38fc68a5a7286e59d164dd686ecaa2803b543276343498b20d61539eaa19a1b5a241
-'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.19.dsc' glibc_2.35-0ubuntu3.19.dsc 8888 SHA512:85f0255ebc9b4c96bbc297c9fa65be4b8f37b8e956af4149d128d0a1c3dd55c414ea50be5ffc368ed7d68c65fdd4636d00b5562c6b47d7981f0410be8da46f12
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.20.debian.tar.xz' glibc_2.35-0ubuntu3.20.debian.tar.xz 990496 SHA512:8b86952ce90d366b8768e8405dfcd256a29c14fea94c7cb75645051b594680cd02e51d898f7e060a27d3ae3d15e80b570f74636c1300f4495133addbfa1d592f
+'http://archive.ubuntu.com/ubuntu/pool/main/g/glibc/glibc_2.35-0ubuntu3.20.dsc' glibc_2.35-0ubuntu3.20.dsc 8888 SHA512:226071bd492e9332fcee956e19ce85f4482f9b8a2e84ffa72bcc7517ef0fcf7897d2f59ab2e9265fe1a6cad77fa34ebb0db9056fe3ff6ca26050b85c55518ef8
 ```
 
 ### `dpkg` source package: `gmp=2:6.2.1+dfsg-3ubuntu1`
@@ -1521,11 +1542,11 @@ $ apt-get source -qq --print-uris gst-plugins-base1.0=1.20.1-1ubuntu0.11
 'http://archive.ubuntu.com/ubuntu/pool/main/g/gst-plugins-base1.0/gst-plugins-base1.0_1.20.1-1ubuntu0.11.dsc' gst-plugins-base1.0_1.20.1-1ubuntu0.11.dsc 3829 SHA512:fe8338a0df126393dde48337361eb2cea8d9d7bd7be79a657530e2aec59c6495d6b53774bf0ef8e07d9fd5653fc179dab2c222851687930d668eeb6d19b5a461
 ```
 
-### `dpkg` source package: `gstreamer1.0=1.20.3-0ubuntu1.2`
+### `dpkg` source package: `gstreamer1.0=1.20.3-0ubuntu1.3`
 
 Binary Packages:
 
-- `libgstreamer1.0-0:amd64=1.20.3-0ubuntu1.2`
+- `libgstreamer1.0-0:amd64=1.20.3-0ubuntu1.3`
 
 Licenses: (parsed from: `/usr/share/doc/libgstreamer1.0-0/copyright`)
 
@@ -1535,9 +1556,14 @@ Licenses: (parsed from: `/usr/share/doc/libgstreamer1.0-0/copyright`)
 - `LGPL-2+`
 - `LGPL-2.1+`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris gstreamer1.0=1.20.3-0ubuntu1.3
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.20.3.orig.tar.xz' gstreamer1.0_1.20.3.orig.tar.xz 2681088 SHA512:e93f9fbf2d7a839dcbe2030ed16dd53eb250741db7c2f1cea396c23e4fabf9a0caff6be4babf7c10aec4b56dc8319a970b1b0bfa6eea2e36aed3e6e1265d9278
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.20.3-0ubuntu1.3.debian.tar.xz' gstreamer1.0_1.20.3-0ubuntu1.3.debian.tar.xz 49928 SHA512:30739ecd2a29157efa1291dc06e9ac2588684497e1664387c9bd57aa3de455ae5758bae59399b126fed45f1da54f0de855bd088eb6bcfdd5618f4f7921f597c0
+'http://archive.ubuntu.com/ubuntu/pool/main/g/gstreamer1.0/gstreamer1.0_1.20.3-0ubuntu1.3.dsc' gstreamer1.0_1.20.3-0ubuntu1.3.dsc 2997 SHA512:fe7c84ed7fdbff21e4535ca1199119badb5f93068772d11f074442f1fd321599b174de0dc54d9aea6443d1b1dcdc7f4112cb41c40495daec62faac8dcc784135
+```
 
 ### `dpkg` source package: `gzip=1.10-4ubuntu4.2`
 
@@ -2320,19 +2346,24 @@ $ apt-get source -qq --print-uris libbsd=0.11.5-1
 'http://archive.ubuntu.com/ubuntu/pool/main/libb/libbsd/libbsd_0.11.5-1.debian.tar.xz' libbsd_0.11.5-1.debian.tar.xz 17604 SHA512:438911ae479952b00aa81cdf2f12863b82a01bc2abf3acb4bf22223f4c851504a77217087b2e2edabf6cf61187314f1c3061f2794de7a38abd953451e2f0d931
 ```
 
-### `dpkg` source package: `libcaca=0.99.beta19-2.2ubuntu4.2`
+### `dpkg` source package: `libcaca=0.99.beta19-2.2ubuntu4.3`
 
 Binary Packages:
 
-- `libcaca0:amd64=0.99.beta19-2.2ubuntu4.2`
+- `libcaca0:amd64=0.99.beta19-2.2ubuntu4.3`
 
 Licenses: (parsed from: `/usr/share/doc/libcaca0/copyright`)
 
 - `LGPL`
 
-**WARNING:** unable to find source (`apt-get source` failed or returned no results)!  
-This is *usually* due to a new package version being released and the old version being removed.
+Source:
 
+```console
+$ apt-get source -qq --print-uris libcaca=0.99.beta19-2.2ubuntu4.3
+'http://archive.ubuntu.com/ubuntu/pool/main/libc/libcaca/libcaca_0.99.beta19.orig.tar.gz' libcaca_0.99.beta19.orig.tar.gz 1203495 SHA512:780fc7684d40207cc10df3f87d6d8f1d47ddfffa0e76e41a5ce671b82d5c7f090facb054c3d49ca7c4ea1a619625bb9085ce52f837f50792b4a2d776a4c68e15
+'http://archive.ubuntu.com/ubuntu/pool/main/libc/libcaca/libcaca_0.99.beta19-2.2ubuntu4.3.debian.tar.xz' libcaca_0.99.beta19-2.2ubuntu4.3.debian.tar.xz 18232 SHA512:d1ca08261a3e3d3fc95a61a7f7997b7a3873a641b8603d36988af70bfbd7c10e3fa08ea7e7f9da4e9382cbabf39e06547dcad84882fe0d1304f793697f4b0ee1
+'http://archive.ubuntu.com/ubuntu/pool/main/libc/libcaca/libcaca_0.99.beta19-2.2ubuntu4.3.dsc' libcaca_0.99.beta19-2.2ubuntu4.3.dsc 2209 SHA512:fcae14773fd4e57c8cd00aa021787feef8c40e5e01af81eaabba472f897c026ab14e8c14f8e19f6c7b38eee22b02711f05bbfb64c58903a0ad23abd8401789bc
+```
 
 ### `dpkg` source package: `libcap-ng=0.7.9-2.2build3`
 
