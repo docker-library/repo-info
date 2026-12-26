@@ -1,10 +1,10 @@
-# `ghost:6.85.0-bookworm`
+# `ghost:6.85.1-bookworm`
 
 ## Docker Metadata
 
-- Image ID: `sha256:60866bec68d16cbbb3d32d351b3cef34763fd44d1d871ee79f860dec03fa2473`
-- Created: `2026-12-19T03:47:21.250869673Z`
-- Virtual Size: ~ 668.92 Mb  
+- Image ID: `sha256:aab4cafc3700533c68c8f4ce7b0573d80b5b42d3a60b34250c2ab82d7ae010d3`
+- Created: `2026-12-24T22:23:06.193096342Z`
+- Virtual Size: ~ 667.23 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -20,7 +20,7 @@
   - `GHOST_CLI_INSTALL=/usr/local/lib/ghost-cli`
   - `GHOST_INSTALL=/var/lib/ghost`
   - `GHOST_CONTENT=/var/lib/ghost/content`
-  - `GHOST_VERSION=6.85.0`
+  - `GHOST_VERSION=6.85.1`
 
 ## `dpkg` (`.deb`-based packages)
 

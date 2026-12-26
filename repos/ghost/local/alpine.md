@@ -1,10 +1,10 @@
-# `ghost:6.85.0-alpine3.24`
+# `ghost:6.85.1-alpine3.24`
 
 ## Docker Metadata
 
-- Image ID: `sha256:262a4753254182fd76b088014dd13f3cd4472ea5e69e29f49a53fd0c821c70d6`
-- Created: `2026-12-18T23:26:14.865481611Z`
-- Virtual Size: ~ 607.62 Mb  
+- Image ID: `sha256:6cb52a8d70fda256e64dc5e2b4984cb49b022187f75575695cfd148c56a53279`
+- Created: `2026-12-24T22:23:20.534061409Z`
+- Virtual Size: ~ 605.95 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["docker-entrypoint.sh"]`
@@ -20,7 +20,7 @@
   - `GHOST_CLI_INSTALL=/usr/local/lib/ghost-cli`
   - `GHOST_INSTALL=/var/lib/ghost`
   - `GHOST_CONTENT=/var/lib/ghost/content`
-  - `GHOST_VERSION=6.85.0`
+  - `GHOST_VERSION=6.85.1`
 
 ## `apk` (`.apk`-based packages)
 
