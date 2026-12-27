@@ -1,10 +1,10 @@
-# `adminer:6.3.2-fastcgi`
+# `adminer:6.3.4-fastcgi`
 
 ## Docker Metadata
 
-- Image ID: `sha256:665feb666f8aa128e09ff8285c183982cb7874fad3e44a15b57aa49e617f2553`
-- Created: `2026-12-17T15:19:43.578070769Z`
-- Virtual Size: ~ 110.98 Mb  
+- Image ID: `sha256:0b49c846107266b30bd54b4ec6cce1164635e27bcca01a9c76ad52b9a430f945`
+- Created: `2026-12-26T23:20:22.720963951Z`
+- Virtual Size: ~ 110.99 Mb  
   (total size of all layers on-disk)
 - Arch: `linux`/`amd64`
 - Entrypoint: `["entrypoint.sh","docker-php-entrypoint"]`
@@ -21,9 +21,9 @@
   - `PHP_URL=https://www.php.net/distributions/php-8.6.1.tar.xz`
   - `PHP_ASC_URL=https://www.php.net/distributions/php-8.6.1.tar.xz.asc`
   - `PHP_SHA256=0f10e14e6ba8727db99623ec63f71db63f7057bb64553b6da5b6332673cb95dd`
-  - `ADMINER_VERSION=6.3.2`
-  - `ADMINER_DOWNLOAD_SHA256=ce483970a327d069b1e07e979b1e5fe201f5ba831a6f133b16edb8e404fc8ee3`
-  - `ADMINER_SRC_DOWNLOAD_SHA256=2643cc8cb7ec50ac9b634fa93a14eb4531c78ddf400e73a3eae39ba0989adc30`
+  - `ADMINER_VERSION=6.3.4`
+  - `ADMINER_DOWNLOAD_SHA256=97c850d110c9b3207ccdea5f83c6314f2e4faacff2607e9d9d143ac89a826b70`
+  - `ADMINER_SRC_DOWNLOAD_SHA256=0eae8b4d9419e27666b3ab3a04fa9f8e0f50a00092cacde4b4e011e078502a0a`
 
 ## `apk` (`.apk`-based packages)
 
