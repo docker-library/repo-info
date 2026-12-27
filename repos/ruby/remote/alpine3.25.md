@@ -1,7 +1,7 @@
 ## `ruby:alpine3.25`
 
 ```console
-$ docker pull ruby@sha256:a90f6c6cbff7d2ee09b60f701c5443583079e524cdbe2efc1fe3d58f2b9756b1
+$ docker pull ruby@sha256:f349524e251e49b841eb3211f59a7d817d1c500be936c122f6b7f8bed66508da
 ```
 
 -	Manifest MIME: `application/vnd.oci.image.index.v1+json`
@@ -520,13 +520,13 @@ $ docker pull ruby@sha256:d94a614ea751a85785e69aced78e4ec8c0b686f44e0036dd924147
 ### `ruby:alpine3.25` - linux; riscv64
 
 ```console
-$ docker pull ruby@sha256:c8dc85fa359150ea55615ce851f120f477685d8907f7380ac1e8758a463e1d07
+$ docker pull ruby@sha256:019239f7b41d784016f48d2a0af5fe30387d0a69f7a3f39f0ecbccb29d17a894
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **48.2 MB (48194779 bytes)**  
+-	Total Size: **50.6 MB (50575867 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:a9f0a58a71e3889d20f4a0750b91d4c63cdc660b522b207867bda46cfe30c5d7`
+-	Image ID: `sha256:f3ce83770a83e98af9f5f9cfc2853867a26ae9191c94de649929ada5b5cc8033`
 -	Default Command: `["irb"]`
 
 ```dockerfile
@@ -534,27 +534,27 @@ $ docker pull ruby@sha256:c8dc85fa359150ea55615ce851f120f477685d8907f7380ac1e875
 ADD alpine-minirootfs-3.25.1-riscv64.tar.gz / # buildkit
 # Wed, 16 Dec 2026 01:38:20 GMT
 CMD ["/bin/sh"]
-# Fri, 18 Dec 2026 06:28:25 GMT
+# Sun, 27 Dec 2026 16:53:54 GMT
 RUN set -eux; 	mkdir -p /usr/local/etc; 	echo 'gem: --no-document' >> /usr/local/etc/gemrc # buildkit
-# Fri, 18 Dec 2026 10:26:03 GMT
+# Sun, 27 Dec 2026 18:20:12 GMT
 ENV LANG=C.UTF-8
-# Fri, 18 Dec 2026 10:26:03 GMT
-ENV RUBY_VERSION=4.0.10
-# Fri, 18 Dec 2026 10:26:03 GMT
-ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.0/ruby-4.0.10.tar.xz
-# Fri, 18 Dec 2026 10:26:03 GMT
-ENV RUBY_DOWNLOAD_SHA256=1537f7a6003c436546ecab6b48b6e7725a9af2328f45a8af7f42f41c5df90ab8
-# Fri, 18 Dec 2026 10:26:03 GMT
-RUN set -eux; 		apk add --no-cache --virtual .ruby-builddeps 		autoconf 		bzip2 		bzip2-dev 		ca-certificates 		coreutils 		dpkg-dev dpkg 		g++ 		gcc 		gdbm-dev 		glib-dev 		gmp-dev 		libc-dev 		libffi-dev 		libxml2-dev 		libxslt-dev 		linux-headers 		make 		ncurses-dev 		openssl 		openssl-dev 		patch 		procps 		yaml-dev 		zlib-dev 		ruby 		tar 		xz 		yaml-dev 		zlib-dev 	; 		rustArch=; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') rustArch='x86_64-unknown-linux-musl'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-musl/rustup-init'; rustupSha256='e6599a1c7be58a2d8eaca66a80e0dc006d87bbcf780a58b7343d6e14c1605cb2' ;; 		'aarch64') rustArch='aarch64-unknown-linux-musl'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-musl/rustup-init'; rustupSha256='a97c8f56d7462908695348dd8c71ea6740c138ce303715793a690503a94fc9a9' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		wget -O 'thread-stack-fix.patch' 'https://bugs.ruby-lang.org/attachments/download/7081/0001-thread_pthread.c-make-get_main_stack-portable-on-lin.patch'; 	echo '3ab628a51d92fdf0d2b5835e93564857aea73e0c1de00313864a94a6255cb645 *thread-stack-fix.patch' | sha256sum --check --strict; 	patch -p1 -i thread-stack-fix.patch; 	rm thread-stack-fix.patch; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .ruby-rundeps $runDeps; 	apk del --no-network .ruby-builddeps; 		cd /; 	rm -r /usr/src/ruby; 	if 		apk --no-network list --installed 			| grep -v '^[.]ruby-' 			| grep -i ruby 	; then 		exit 1; 	fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
-# Fri, 18 Dec 2026 10:26:03 GMT
+# Sun, 27 Dec 2026 18:20:12 GMT
+ENV RUBY_VERSION=4.1.0
+# Sun, 27 Dec 2026 18:20:12 GMT
+ENV RUBY_DOWNLOAD_URL=https://cache.ruby-lang.org/pub/ruby/4.1/ruby-4.1.0.tar.xz
+# Sun, 27 Dec 2026 18:20:12 GMT
+ENV RUBY_DOWNLOAD_SHA256=8376efd7f7bc01d7ab3af91da06f84eac2116092a06f1d01123eef4c0aba0236
+# Sun, 27 Dec 2026 18:20:12 GMT
+RUN set -eux; 		apk add --no-cache --virtual .ruby-builddeps 		autoconf 		bzip2 		bzip2-dev 		ca-certificates 		coreutils 		dpkg-dev dpkg 		g++ 		gcc 		gdbm-dev 		glib-dev 		gmp-dev 		libc-dev 		libffi-dev 		libxml2-dev 		libxslt-dev 		linux-headers 		make 		ncurses-dev 		openssl 		openssl-dev 		patch 		procps 		yaml-dev 		zlib-dev 		ruby 		tar 		xz 		yaml-dev 		zlib-dev 	; 		rustArch=; 	apkArch="$(apk --print-arch)"; 	case "$apkArch" in 		'x86_64') rustArch='x86_64-unknown-linux-musl'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/x86_64-unknown-linux-musl/rustup-init'; rustupSha256='e6599a1c7be58a2d8eaca66a80e0dc006d87bbcf780a58b7343d6e14c1605cb2' ;; 		'aarch64') rustArch='aarch64-unknown-linux-musl'; rustupUrl='https://static.rust-lang.org/rustup/archive/1.28.2/aarch64-unknown-linux-musl/rustup-init'; rustupSha256='a97c8f56d7462908695348dd8c71ea6740c138ce303715793a690503a94fc9a9' ;; 	esac; 		if [ -n "$rustArch" ]; then 		mkdir -p /tmp/rust; 				wget -O /tmp/rust/rustup-init "$rustupUrl"; 		echo "$rustupSha256 */tmp/rust/rustup-init" | sha256sum --check --strict; 		chmod +x /tmp/rust/rustup-init; 				export RUSTUP_HOME='/tmp/rust/rustup' CARGO_HOME='/tmp/rust/cargo'; 		export PATH="$CARGO_HOME/bin:$PATH"; 		/tmp/rust/rustup-init -y --no-modify-path --profile minimal --default-toolchain '1.91.1' --default-host "$rustArch"; 				rustc --version; 		cargo --version; 	fi; 		wget -O ruby.tar.xz "$RUBY_DOWNLOAD_URL"; 	echo "$RUBY_DOWNLOAD_SHA256 *ruby.tar.xz" | sha256sum --check --strict; 		mkdir -p /usr/src/ruby; 	tar -xJf ruby.tar.xz -C /usr/src/ruby --strip-components=1; 	rm ruby.tar.xz; 		cd /usr/src/ruby; 		sed -ri -e 's/__u(32|64) /uint\1_t /' file.c; 		autoconf; 	gnuArch="$(dpkg-architecture --query DEB_BUILD_GNU_TYPE)"; 	export LDFLAGS='-Wl,-z,relro -Wl,-z,now'; 	./configure 		--build="$gnuArch" 		--disable-install-doc 		--enable-shared 		${rustArch:+--enable-yjit} 		${rustArch:+--enable-zjit} 	; 	make -j "$(nproc)"; 	make install; 		rm -rf /tmp/rust; 	runDeps="$( 		scanelf --needed --nobanner --format '%n#p' --recursive /usr/local 			| tr ',' '\n' 			| sort -u 			| awk 'system("[ -e /usr/local/lib/" $1 " ]") == 0 { next } { print "so:" $1 }' 	)"; 	apk add --no-network --virtual .ruby-rundeps $runDeps; 	apk del --no-network .ruby-builddeps; 		cd /; 	rm -r /usr/src/ruby; 	if 		apk --no-network list --installed 			| grep -v '^[.]ruby-' 			| grep -i ruby 	; then 		exit 1; 	fi; 	[ "$(command -v ruby)" = '/usr/local/bin/ruby' ]; 	ruby --version; 	gem --version; 	bundle --version # buildkit
+# Sun, 27 Dec 2026 18:20:12 GMT
 ENV GEM_HOME=/usr/local/bundle
-# Fri, 18 Dec 2026 10:26:03 GMT
+# Sun, 27 Dec 2026 18:20:12 GMT
 ENV BUNDLE_SILENCE_ROOT_WARNING=1 BUNDLE_APP_CONFIG=/usr/local/bundle
-# Fri, 18 Dec 2026 10:26:03 GMT
+# Sun, 27 Dec 2026 18:20:12 GMT
 ENV PATH=/usr/local/bundle/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
-# Fri, 18 Dec 2026 10:26:04 GMT
+# Sun, 27 Dec 2026 18:20:13 GMT
 RUN set -eux; 	mkdir "$GEM_HOME"; 	chmod 1777 "$GEM_HOME" # buildkit
-# Fri, 18 Dec 2026 10:26:04 GMT
+# Sun, 27 Dec 2026 18:20:13 GMT
 CMD ["irb"]
 ```
 
@@ -563,41 +563,41 @@ CMD ["irb"]
 		Last Modified: Wed, 16 Dec 2026 01:38:50 GMT  
 		Size: 3.6 MB (3599252 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:56141a0c6d00600d1206477a78126ad8991623110a540847b093671b3bd03146`  
-		Last Modified: Fri, 18 Dec 2026 07:53:52 GMT  
-		Size: 189.0 B  
+	-	`sha256:633ae83d15e626b455c2fc00d1595d567fdeccff2a86e0d70483b05631f31f3a`  
+		Last Modified: Sun, 27 Dec 2026 18:23:51 GMT  
+		Size: 188.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:3f7c382bc941bc36fc660d64c929bba931b1485b3137eb0f51b82dc82540d612`  
-		Last Modified: Fri, 18 Dec 2026 10:29:07 GMT  
-		Size: 44.6 MB (44595199 bytes)  
+	-	`sha256:040047366681cc361e670c7e518c1a897709952e6f1d5eebfaaa56c8cbe2e953`  
+		Last Modified: Sun, 27 Dec 2026 18:23:58 GMT  
+		Size: 47.0 MB (46976287 bytes)  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
-	-	`sha256:867e17916539af6264ed63fee2cd792c11c3f857ecdfecbbb91c2203a5f226d5`  
-		Last Modified: Fri, 18 Dec 2026 10:29:00 GMT  
-		Size: 139.0 B  
+	-	`sha256:d1606d66466611363b1b1220c30a06e4f69f0ba19796f98128b873f5cafd948e`  
+		Last Modified: Sun, 27 Dec 2026 18:23:51 GMT  
+		Size: 140.0 B  
 		MIME: application/vnd.oci.image.layer.v1.tar+gzip
 
 ### `ruby:alpine3.25` - unknown; unknown
 
 ```console
-$ docker pull ruby@sha256:d370633ddf267944af1f32d194d97de43903542be2b5fef0488c37fb9ff8219c
+$ docker pull ruby@sha256:104bde9a951a6daf2db0f3717aa5155c6be5d6d6295c1a8c27a3d43e1639cdf9
 ```
 
 -	Manifest MIME: `application/vnd.docker.distribution.manifest.v2+json`
--	Total Size: **232.7 KB (232696 bytes)**  
+-	Total Size: **228.9 KB (228859 bytes)**  
 	(compressed transfer size, not on-disk size)
--	Image ID: `sha256:6084845d78a3b7aa7276cb75fa1e1be2348279d0518da7edaa335db90e1537c2`
+-	Image ID: `sha256:cc1a183d2e38a997476b5beae409bea78df633e07a53e1849b180d8c38ed2327`
 
 ```dockerfile
 ```
 
 -	Layers:
-	-	`sha256:c7b31452893dcf53ed6e6d9ffd44eec2eba152674ab54b152117ab3c0c3f2c82`  
-		Last Modified: Fri, 18 Dec 2026 10:29:00 GMT  
-		Size: 208.2 KB (208156 bytes)  
+	-	`sha256:569262e670154061a1cc8e826590ece931f5b3f501ca13eef2ddb4aac469ac1e`  
+		Last Modified: Sun, 27 Dec 2026 18:23:51 GMT  
+		Size: 205.5 KB (205495 bytes)  
 		MIME: application/vnd.in-toto+json
-	-	`sha256:fab86f2f13c5f4e0deda94ce1d51679a604067279cc1a5f6449602e8597c5c00`  
-		Last Modified: Fri, 18 Dec 2026 10:29:00 GMT  
-		Size: 24.5 KB (24540 bytes)  
+	-	`sha256:f3b86b9b58489f7d9e9842013cb45335250c92981e752b78e11d1a86cb87933a`  
+		Last Modified: Sun, 27 Dec 2026 18:23:51 GMT  
+		Size: 23.4 KB (23364 bytes)  
 		MIME: application/vnd.in-toto+json
 
 ### `ruby:alpine3.25` - linux; s390x
